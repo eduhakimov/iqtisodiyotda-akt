@@ -1,0 +1,456 @@
+<!--meta
+{
+  "lead": "Ma’ruzada bulut nima ekanini va nima uchun iqtisodiy jihatdan foydali ekanini ko‘rdingiz. Bugun — startap ofisidagi amaliy kun: bulutli diskda kompaniya papkalarini tuzasiz, hujjatni hamkasblar bilan <b>xavfsiz ulashasiz</b>, jadvalda birgalikda ishlaysiz, <b>3-2-1 zaxira rejasi</b>ni tuzasiz va yakunda kichik Andijon firmasini bulutga ko‘chirish loyihasini himoya qilasiz.",
+  "goals": [
+    "bulutli diskda (Google Drive, OneDrive, Yandex Disk kabi) kompaniya uchun mantiqiy papka tuzilmasini yarata olasiz",
+    "fayl va papkalarni rollar (egasi, muharrir, izohlovchi, o‘quvchi) bo‘yicha eng kam huquq tamoyiliga mos ulasha olasiz",
+    "bulutli jadval va hujjatlarda hamkorlikda ishlash, izoh qoldirish va versiyalar tarixidan foydalana olasiz",
+    "3-2-1 qoidasi asosida korxona ma’lumotlari uchun zaxira rejasini tuza olasiz",
+    "kichik biznes ehtiyojiga mos SaaS-xizmatlar to‘plamini tanlab, bulutga o‘tish rejasini asoslay olasiz"
+  ],
+  "z": "Ulash — lekin aqlli ulash",
+  "pyto": "Amaliyot qoidasi: har bir faylni ulashishdan oldin o‘zingizga uchta savol bering — <b>kimga?</b> <b>qanday huquq bilan?</b> <b>qancha muddatga?</b> Shu uch savol bulutdagi xatolarning ko‘pchiligidan saqlaydi."
+}
+-->
+<div class="hook"><b class="q">Bitta havola firmaning barcha maoshlarini oshkor qilishi mumkinmi?</b><p>Tasavvur qiling: buxgalter «Maosh_2026.xlsx» faylini direktorga tezroq yuborish uchun «havolasi bor har kim ko‘ra oladi» rejimini tanladi va havolani umumiy Telegram-guruhga tashladi. Guruhda esa yangi kelgan stajyorlar, yetkazib beruvchilar va eski xodimlar ham bor… Bulut juda qulay — lekin qulaylik bilan birga <b>mas’uliyat</b> ham keladi. Bugun bulut bilan qanday to‘g‘ri ishlashni amalda mashq qilamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Bulutli disk (cloud storage)","d":"Fayllarni provayder serverida saqlab, istalgan qurilmadan ochish va ulashish xizmati (Google Drive, OneDrive, Yandex Disk, Dropbox)."},
+   {"t":"Sinxronlash (sync)","d":"Kompyuterdagi papka va bulutdagi nusxani avtomatik bir xil holatda ushlab turish. Diqqat: o‘chirish ham sinxronlanadi!"},
+   {"t":"Ulashish (sharing)","d":"Faylga boshqa foydalanuvchilarga ma’lum huquq bilan kirish berish: aniq odamga yoki havola orqali."},
+   {"t":"Kirish huquqi (rol)","d":"Egasi (owner), muharrir (editor), izohlovchi (commenter), o‘quvchi (viewer) — har biri turli amallarga ruxsat beradi."},
+   {"t":"Eng kam huquq tamoyili","d":"Har bir foydalanuvchiga ishini bajarish uchun zarur bo‘lgan eng kichik huquq beriladi. Ko‘rish yetsa — tahrirlash bermang."},
+   {"t":"Versiyalar tarixi","d":"Hujjatning avvalgi holatlarini saqlash va kerak bo‘lsa tiklash imkoniyati. Tasodifiy o‘chirish va noto‘g‘ri tahrirdan qutqaradi."},
+   {"t":"3-2-1 qoidasi","d":"Zaxira strategiyasi: ma’lumotning kamida 3 nusxasi, 2 xil turdagi saqlovchida, ulardan 1 tasi boshqa joyda (offsite)."},
+   {"t":"Ikki bosqichli autentifikatsiya (2FA)","d":"Paroldan tashqari ikkinchi tasdiq (SMS-kod, autentifikator ilova). Parol o‘g‘irlansa ham hisob himoyalangan qoladi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="table-wrap"><div class="cap">5.1-jadval. Bulutli xizmatlar bilan ishlashda asosiy tushunchalar</div>
+  <table><thead><tr><th>Tushuncha</th><th>Qisqacha</th><th>Amaliyotdagi savol</th></tr></thead><tbody>
+    <tr><td>SaaS / PaaS / IaaS</td><td>Tayyor dastur / platforma / infratuzilma</td><td>Bizga tayyor dastur kerakmi yoki o‘z tizimimizni quramizmi?</td></tr>
+    <tr><td>Ommaviy / xususiy / gibrid</td><td>Kimga va qayerda joylashtirilgan</td><td>Ma’lumot qanchalik maxfiy, qonun nima talab qiladi?</td></tr>
+    <tr><td>CAPEX → OPEX</td><td>Sotib olish o‘rniga obuna</td><td>Oylik obuna byudjetga sig‘adimi, TCO qancha?</td></tr>
+    <tr><td>Umumiy mas’uliyat</td><td>Provayder — bulutni, mijoz — bulutdagini himoya qiladi</td><td>Huquqlar, parollar, zaxira — kimda?</td></tr>
+  </tbody></table></div>
+  <div class="table-wrap"><div class="cap">5.2-jadval. Ulashishdagi rollar (Google Drive va OneDrive’dagi umumiy mantiq)</div>
+  <table><thead><tr><th>Rol</th><th>Ko‘rish</th><th>Izoh qoldirish</th><th>Tahrirlash</th><th>Boshqalarga ulashish / o‘chirish</th></tr></thead><tbody>
+    <tr><td>O‘quvchi (viewer)</td><td>✓</td><td>✕</td><td>✕</td><td>✕</td></tr>
+    <tr><td>Izohlovchi (commenter)</td><td>✓</td><td>✓</td><td>✕</td><td>✕</td></tr>
+    <tr><td>Muharrir (editor)</td><td>✓</td><td>✓</td><td>✓</td><td>sozlamaga bog‘liq</td></tr>
+    <tr><td>Egasi (owner)</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+  </tbody></table></div>
+  <div class="callout note"><span class="ct">Eslatma</span><p>Turli xizmatlarda menyu nomlari biroz farq qiladi (masalan, «Kirish huquqi», «Доступ», «Share»), lekin rollar mantig‘i deyarli bir xil. Interfeys yangilanib tursa ham, <b>tamoyil</b> o‘zgarmaydi.</p></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Izohlovchi (commenter) hujjat matnini o‘zgartira oladi.","a":false,"e":"Izohlovchi faqat izoh va takliflar qoldiradi; matnni o‘zgartirish — muharrir huquqi."},
+   {"s":"Sinxronlanadigan papkada kompyuterdan o‘chirilgan fayl bulutdan ham o‘chadi.","a":true,"e":"Sinxronlash — zaxira emas. O‘chirish ham ko‘chiriladi (odatda vaqtincha «Savat»da turadi)."},
+   {"s":"Hisobotni faqat ko‘rib chiqish kerak bo‘lgan auditorga muharrir huquqini berish to‘g‘ri.","a":false,"e":"Eng kam huquq: ko‘rish yoki izoh qoldirish yetarli."},
+   {"s":"2FA yoqilgan hisobga faqat parolni bilgan begona odam kira olmaydi.","a":true,"e":"Ikkinchi omil (kod, ilova tasdig‘i) ham kerak bo‘ladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Bulut bilan ishlash" data-sub="5-amaliy">
+  <h2>Bulutli texnologiyalar va ular bilan ishlash</h2>
+  <p class="lead-p">Shartli kompaniya: <b>«Andijon Meva Eksport» MChJ</b> — 12 xodimli kichik firma: direktor, 2 buxgalter, 4 savdo menejeri, 3 omborchi, 1 marketolog, 1 stajyor. Firma hamma hujjatini bulutli diskka ko‘chirmoqchi. Uchta namunaviy topshiriqni qadamma-qadam bajaramiz. Har bir bosqichni bajargach «Bajardim» tugmasini bosing.</p>
+
+  <h3>Namunaviy topshiriq 1. Kompaniya papkalari tuzilmasi</h3>
+  <p><b>Shart:</b> o‘z bulutli diskingizda (Google Drive, OneDrive yoki Yandex Disk — qaysi biri qulay bo‘lsa) firma uchun papkalar tuzilmasini yarating. Tuzilma bo‘limlar bo‘yicha bo‘lsin va fayl nomlash qoidasi belgilansin.</p>
+  <ol class="steps">
+    <li><div class="st-title">Hisobni himoyalang</div><p>Ishni boshlashdan oldin hisobingizda <b>ikki bosqichli autentifikatsiya</b>ni yoqing (hisob sozlamalari → Xavfsizlik). Bu — bulutdagi birinchi va eng muhim qadam.</p></li>
+    <li><div class="st-title">Ildiz papka</div><p><code>AndijonMeva_Kompaniya</code> nomli asosiy papka yarating. Barcha firma fayllari faqat shu yerda bo‘ladi — shaxsiy fayllar bilan aralashmaydi.</p></li>
+    <li><div class="st-title">Bo‘lim papkalari</div><p>Ichida: <code>01_Rahbariyat</code>, <code>02_Buxgalteriya</code>, <code>03_Savdo</code>, <code>04_Ombor</code>, <code>05_Marketing</code>, <code>99_Arxiv</code>. Raqamli prefiks papkalarni doim bir xil tartibda ushlaydi.</p></li>
+    <li><div class="st-title">Fayl nomlash qoidasi</div><p>Format: <code>YYYY-MM-DD_Bo‘lim_Mazmun_vN</code>, masalan <code>2026-11-28_Savdo_Hisobot_v2.xlsx</code>. Sana boshida bo‘lsa, fayllar xronologik saralanadi; «yangi_final_oxirgi(2).xlsx» kabi nomlar yo‘qoladi.</p></li>
+    <li><div class="st-title">Tekshiring</div><p>Telefoningizdagi ilova orqali ham papkalarni oching — sinxronlash va «keng tarmoq orqali kirish» amalda qanday ishlashini ko‘ring.</p></li>
+  </ol>
+
+  <figure class="fig">
+    <svg viewBox="0 0 640 210" role="img" aria-label="Kompaniya papkalari daraxti">
+      <g font-family="Roboto Mono, monospace" font-size="13" fill="currentColor">
+        <rect x="20" y="85" width="190" height="36" rx="9" fill="#10B981" fill-opacity=".15" stroke="#10B981"/><text x="115" y="108" text-anchor="middle">📁 AndijonMeva_Kompaniya</text>
+        <path d="M210 103 H250 V20 H280 M250 52 H280 M250 84 H280 M250 116 H280 M250 148 H280 M250 180 H280" stroke="#F59E0B" fill="none" stroke-width="2"/>
+        <text x="288" y="25">📁 01_Rahbariyat    → faqat direktor</text>
+        <text x="288" y="57">📁 02_Buxgalteriya  → 2 buxgalter (muharrir)</text>
+        <text x="288" y="89">📁 03_Savdo         → menejerlar (muharrir)</text>
+        <text x="288" y="121">📁 04_Ombor         → omborchilar (muharrir)</text>
+        <text x="288" y="153">📁 05_Marketing     → marketolog + stajyor</text>
+        <text x="288" y="185">📁 99_Arxiv         → hammaga faqat ko‘rish</text>
+      </g>
+    </svg>
+    <figcaption><b>5.1-rasm.</b> Papkalar tuzilmasi va huquqlar xaritasi: huquq papka darajasida beriladi, ichidagi fayllar uni meros qilib oladi</figcaption>
+  </figure>
+
+  <h3>Namunaviy topshiriq 2. Huquqlarni to‘g‘ri berish</h3>
+  <p><b>Shart:</b> har bir xodimga faqat kerakli papkaga, kerakli darajada huquq bering. Avval simulyatorda mashq qiling — har bir vaziyatda rol va havola rejimini tanlang. Simulyator xavf darajasini hisoblaydi.</p>
+  <div class="card" id="a05-share">
+    <style>
+      #a05-share .a05-doc{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}
+      #a05-share .a05-doc .ic{font-size:1.8rem}
+      #a05-share .a05-doc small{color:var(--text-2)}
+      #a05-share .a05-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+      @media (max-width:640px){#a05-share .a05-row{grid-template-columns:1fr}}
+      #a05-share label{font-size:.88rem;color:var(--text-2);display:block;margin-bottom:4px}
+      #a05-share select{width:100%;padding:9px 10px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit}
+      #a05-share .a05-risk{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:12px}
+      #a05-share .a05-risk i{display:block;height:100%;transition:width .3s,background .3s}
+      #a05-share .a05-f{margin-top:10px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);min-height:46px}
+      #a05-share .a05-n{font:600 .85rem var(--f-mono);color:var(--text-2)}
+    </style>
+    <h4 style="margin-top:0">🔐 Ulashish simulyatori</h4>
+    <div class="a05-n"></div>
+    <div class="a05-doc"><span class="ic">📄</span><div><b class="a05-t"></b><br><small class="a05-s"></small></div></div>
+    <div class="a05-row">
+      <div><label for="a05-rol">Qanday rol berasiz?</label><select id="a05-rol"><option value="v">O‘quvchi (faqat ko‘rish)</option><option value="c">Izohlovchi</option><option value="e">Muharrir</option></select></div>
+      <div><label for="a05-hav">Ulashish usuli</label><select id="a05-hav"><option value="p">Faqat aniq odamga (e-pochta bo‘yicha)</option><option value="o">Tashkilot ichidagi hammaga</option><option value="a">Havolasi bor har kim</option></select></div>
+    </div>
+    <div class="row" style="margin-top:12px"><button class="btn sm primary a05-go" type="button">✓ Tasdiqlash</button><button class="btn sm a05-next" type="button" disabled>Keyingi vaziyat →</button></div>
+    <div class="a05-risk"><i></i></div>
+    <div class="a05-f">Rol va usulni tanlab, «Tasdiqlash»ni bosing.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a05-share'); if(!w) return;
+    var D=[
+      {t:'2026-11_Buxgalteriya_Maosh.xlsx',s:'Kimga: direktor (faqat tanishib chiqadi)',r:'v',h:'p',e:'Maosh — maxfiy ma’lumot. Faqat aniq odamga va faqat ko‘rish huquqi.'},
+      {t:'Savdo_Narxlar_2026.xlsx',s:'Kimga: 4 savdo menejeri (narxlarni yangilab turadi)',r:'e',h:'p',e:'Menejerlar narxni yangilashi kerak — muharrir, lekin faqat aniq odamlarga.'},
+      {t:'Shartnoma_loyihasi_Hamkor.docx',s:'Kimga: hamkor firma yuristi (o‘z takliflarini yozadi, matnni biz o‘zgartiramiz)',r:'c',h:'p',e:'Tashqi yurist taklif qoldirsin, lekin matnni o‘zgartirmasin — izohlovchi.'},
+      {t:'Kompaniya_Ichki_Tartib_Qoidalari.pdf',s:'Kimga: barcha 12 xodim (tanishib chiqishi kerak)',r:'v',h:'o',e:'Hamma o‘qishi kerak, hech kim o‘zgartirmasin — tashkilot ichida, faqat ko‘rish.'},
+      {t:'Mahsulot_katalogi_rasmlar.pdf',s:'Kimga: istalgan xaridor (saytda va Telegram-kanalda e’lon qilinadi)',r:'v',h:'a',e:'Ommaviy reklama materiali — havola orqali ko‘rish xavfsiz, chunki maxfiy ma’lumot yo‘q.'},
+      {t:'Ombor_Qoldiq_Hisobi.xlsx',s:'Kimga: 3 omborchi (har kuni qoldiqni kiritadi)',r:'e',h:'p',e:'Omborchilar ma’lumot kiritadi — muharrir, faqat aniq odamlarga.'}];
+    var ROL={v:0,c:1,e:2}, HAV={p:0,o:1,a:2};
+    var i=0, ok=0, sel1=w.querySelector('#a05-rol'), sel2=w.querySelector('#a05-hav');
+    function show(){ var d=D[i]; w.querySelector('.a05-t').textContent=d.t; w.querySelector('.a05-s').textContent=d.s; w.querySelector('.a05-n').textContent='Vaziyat '+(i+1)+' / '+D.length+' · to‘g‘ri: '+ok;
+      sel1.value='e'; sel2.value='a'; w.querySelector('.a05-go').disabled=false; w.querySelector('.a05-next').disabled=true; w.querySelector('.a05-f').textContent='Rol va usulni tanlab, «Tasdiqlash»ni bosing.'; w.querySelector('.a05-risk i').style.width='0'; }
+    w.querySelector('.a05-go').addEventListener('click',function(){
+      var d=D[i], r=sel1.value, h=sel2.value;
+      var ortiq=Math.max(0,ROL[r]-ROL[d.r])+Math.max(0,HAV[h]-HAV[d.h]), kam=(ROL[r]<ROL[d.r]||HAV[h]<HAV[d.h]);
+      var risk=Math.min(100,ortiq*35+(h==='a'&&d.h!=='a'?30:0));
+      var bar=w.querySelector('.a05-risk i'); bar.style.width=Math.max(risk,6)+'%'; bar.style.background=risk>=50?'var(--bad)':risk>0?'var(--warn)':'var(--ok)';
+      var f=w.querySelector('.a05-f'), good=(r===d.r&&h===d.h);
+      if(good){ ok++; f.innerHTML='✅ <b>To‘g‘ri!</b> '+d.e; }
+      else if(ortiq>0) f.innerHTML='⚠ <b>Ortiqcha huquq — xavf '+risk+'%.</b> '+d.e;
+      else if(kam) f.innerHTML='🔒 <b>Huquq yetarli emas</b> — xodim ishini bajara olmaydi. '+d.e;
+      w.querySelector('.a05-go').disabled=true;
+      if(i<D.length-1) w.querySelector('.a05-next').disabled=false;
+      else { w.querySelector('.a05-n').textContent='Yakun: '+ok+' / '+D.length; f.innerHTML+='<br><b>🎯 Natija: '+ok+' / '+D.length+'.</b> Qoidani eslang: kimga? qanday huquq? qancha muddat?'; if(window.KG&&window.KG.setScore) window.KG.setScore('a05-share',ok,D.length,'Ulashish simulyatori'); }
+    });
+    w.querySelector('.a05-next').addEventListener('click',function(){ i++; show(); });
+    show();
+  })();
+  </script>
+  <ol class="steps">
+    <li><div class="st-title">Endi haqiqiy diskda</div><p>Kursdoshingiz bilan juftlikka bo‘lining. <code>03_Savdo</code> papkasini sherigingizga <b>muharrir</b>, <code>99_Arxiv</code> papkasini <b>o‘quvchi</b> sifatida e-pochta orqali ulashing.</p></li>
+    <li><div class="st-title">Sherik tomonidan tekshiruv</div><p>Sherigingiz arxivdagi faylni tahrirlashga urinib ko‘rsin — tizim ruxsat bermasligi kerak. Savdo papkasida esa yangi fayl yarata olsin.</p></li>
+    <li><div class="st-title">Huquqni qaytarib olish</div><p>«Xodim ishdan ketdi» deb faraz qilib, sherigingiz huquqini o‘chiring. Unga havola endi ochilmasligini tekshirtiring. Bu — ishdan bo‘shash jarayonining majburiy qismi.</p></li>
+  </ol>
+
+  <h3>Namunaviy topshiriq 3. Hamkorlikda jadval: savdo hisoboti</h3>
+  <p><b>Shart:</b> bulutli jadvalda (Google Sheets yoki Excel Online) 3 kishi bir vaqtda haftalik savdo hisobotini to‘ldiradi; rahbar izoh qoldiradi; xato tahrir versiyalar tarixidan tiklanadi.</p>
+  <ol class="steps">
+    <li><div class="st-title">Jadval yarating</div><p><code>03_Savdo</code> ichida <code>2026-11-28_Savdo_Haftalik_v1</code> jadvalini oching. Ustunlar: <b>Sana, Menejer, Mahsulot, Miqdor (kg), Narx (so‘m), Summa</b>. Summa ustuniga formula: <code>=D2*E2</code>, oxirida jami: <code>=SUM(F2:F20)</code> (2-ma’ruzadagi formulalarni eslang).</p></li>
+    <li><div class="st-title">Bir vaqtda tahrirlash</div><p>Jadvalni 2 sherigingizga muharrir sifatida ulashing. Uchalangiz bir vaqtda turli qatorlarni to‘ldiring — har bir ishtirokchining kursori boshqa rangda ko‘rinadi. Fayl elektron pochtada «aylanib yurmaydi» — hamma bitta nusxada ishlaydi.</p></li>
+    <li><div class="st-title">Izoh va topshiriq</div><p>Bitta katakka izoh qo‘shing va unda sherigingizni <code>@</code> belgisi bilan eslating (masalan, «@Aziz, narx to‘g‘rimi?»). U bildirishnoma oladi.</p></li>
+    <li><div class="st-title">Versiyalar tarixi</div><p>Kimdir ataylab Summa ustunini o‘chirib yuborsin. Keyin <b>Fayl → Versiyalar tarixi</b> orqali avvalgi holatni toping va tiklang. Kim, qachon, nimani o‘zgartirganini ko‘ring — bu <b>yaxlitlik</b> va javobgarlik vositasi.</p></li>
+  </ol>
+  <div class="callout tip"><span class="ct">Iqtisodiy samara</span><p>«Fayl_final_v7_Aziz_tuzatdi.xlsx» kabi nusxalarni pochtada almashish o‘rniga bitta jonli hujjat — bu vaqtni tejaydi va «qaysi versiya to‘g‘ri?» degan xatolarni yo‘qotadi. Kichik firmada ham bu haftasiga bir necha soatlik ish vaqti demakdir.</p></div>
+
+  <h3>Laboratoriya: 3-2-1 zaxira rejasi</h3>
+  <p>Firma ma’lumotlari (1C bazasi, shartnomalar, savdo jadvallari) uchun zaxira rejasini tuzing. Nusxalarni tanlang — rejalashtiruvchi 3-2-1 qoidasiga mosligini va qaysi xavfdan himoya qilinganini ko‘rsatadi.</p>
+  <div class="card" id="a05-bak">
+    <style>
+      #a05-bak .a05-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}
+      #a05-bak .a05-opts label{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);cursor:pointer;font-size:.92rem}
+      #a05-bak .a05-opts input{accent-color:var(--accent);margin-top:3px}
+      #a05-bak .a05-k{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+      #a05-bak .a05-k span{padding:6px 11px;border-radius:99px;font:600 .82rem var(--f-mono);border:1px solid var(--line)}
+      #a05-bak .a05-k span.ok{border-color:var(--ok);color:var(--ok)}
+      #a05-bak .a05-k span.no{border-color:var(--bad);color:var(--bad)}
+      #a05-bak .a05-th{margin-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+      #a05-bak .a05-th div{padding:10px 12px;border-radius:10px;border:1px solid var(--line);font-size:.88rem}
+      #a05-bak .a05-th div.ok{background:rgba(var(--accent-rgb),.10);border-color:var(--ok)}
+      #a05-bak .a05-th div.no{background:rgba(220,38,38,.06);border-color:var(--bad)}
+    </style>
+    <h4 style="margin-top:0">💾 Zaxira rejalashtiruvchi</h4>
+    <div class="a05-opts">
+      <label><input type="checkbox" data-n="pc" checked> Asl nusxa: ofisdagi buxgalter kompyuteri (ishchi nusxa)</label>
+      <label><input type="checkbox" data-n="usb"> Har hafta tashqi diskka nusxa (ofis seyfida saqlanadi)</label>
+      <label><input type="checkbox" data-n="usbhome"> Har hafta tashqi diskka nusxa (direktor uyida saqlanadi)</label>
+      <label><input type="checkbox" data-n="sync"> Bulutli disk bilan sinxronlash (o‘chirish ham ko‘chadi)</label>
+      <label><input type="checkbox" data-n="cloudbak"> Bulutli zaxira xizmati: kunlik nusxa, 30 kunlik versiyalar</label>
+      <label><input type="checkbox" data-n="pc2"> Ofisdagi ikkinchi kompyuterga nusxa</label>
+    </div>
+    <div class="a05-k"></div>
+    <div class="a05-th"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a05-bak'); if(!w) return;
+    var O={pc:{tur:'disk',joy:'ofis',ver:0},usb:{tur:'tashqi',joy:'ofis',ver:1},usbhome:{tur:'tashqi',joy:'boshqa',ver:1},sync:{tur:'bulut',joy:'boshqa',ver:0},cloudbak:{tur:'bulut',joy:'boshqa',ver:1},pc2:{tur:'disk',joy:'ofis',ver:0}};
+    var done=false;
+    function upd(){
+      var s=[].slice.call(w.querySelectorAll('input:checked')).map(function(x){return x.dataset.n;});
+      var n=s.length, turlar={}, boshqa=0, ver=0;
+      s.forEach(function(k){turlar[O[k].tur]=1; if(O[k].joy==='boshqa') boshqa++; if(O[k].ver) ver++;});
+      var t=Object.keys(turlar).length;
+      var K=[['3 nusxa',n>=3],['2 xil saqlovchi',t>=2],['1 tasi boshqa joyda',boshqa>=1]];
+      w.querySelector('.a05-k').innerHTML=K.map(function(k){return '<span class="'+(k[1]?'ok':'no')+'">'+(k[1]?'✓ ':'✕ ')+k[0]+'</span>';}).join('');
+      var ofisdan=s.some(function(k){return O[k].joy==='boshqa';});
+      var verOk=s.some(function(k){return O[k].ver;});
+      var nosoz=n>=2;
+      var T=[['💥 Kompyuter diski buzildi',nosoz,'Kamida bitta qo‘shimcha nusxa kerak.'],
+        ['🔥 Ofisda yong‘in yoki o‘g‘irlik',ofisdan,'Ofisdan tashqaridagi nusxa kerak (uy yoki bulut).'],
+        ['🦠 To‘lov-virus fayllarni shifrladi',verOk&&(s.indexOf('cloudbak')>=0||s.indexOf('usbhome')>=0||s.indexOf('usb')>=0),'Uzilgan yoki versiyali nusxa kerak; oddiy sinxronlash shifrlangan fayllarni ham ko‘chiradi.'],
+        ['🗑 Xodim kerakli faylni o‘chirib yubordi',verOk,'Versiyalar/tarix saqlanadigan zaxira kerak.']];
+      w.querySelector('.a05-th').innerHTML=T.map(function(x){return '<div class="'+(x[1]?'ok':'no')+'"><b>'+x[0]+'</b><br>'+(x[1]?'✅ Himoyalangan':'❌ Himoya yo‘q: '+x[2])+'</div>';}).join('');
+      var all=K.every(function(k){return k[1];})&&T.every(function(x){return x[1];});
+      if(all&&!done){ done=true; if(window.KG){ window.KG.setScore('a05-bak',1,1,'3-2-1 zaxira rejasi'); window.KG.toast('🎉 Zaxira rejasi 3-2-1 qoidasiga to‘liq mos!'); } }
+    }
+    w.querySelectorAll('input').forEach(function(x){x.addEventListener('change',upd);});
+    upd();
+  })();
+  </script>
+  <div class="callout warn"><span class="ct">Diqqat</span><p>Sinxronlash ≠ zaxira nusxa. Agar virus kompyuterdagi fayllarni shifrlasa yoki xodim papkani o‘chirsa, sinxronlash bu o‘zgarishni bulutga ham «sodiqlik bilan» olib chiqadi. Zaxira — <b>mustaqil</b> va <b>versiyali</b> bo‘lishi kerak.</p></div>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Natijani oldindan ayting"><script type="application/json">
+  [{"t":"Papka huquqlari merosi","task":"<p><code>02_Buxgalteriya</code> papkasi buxgalterga <b>muharrir</b> sifatida ulashilgan. Siz shu papka ichida yangi <code>Hisobot.xlsx</code> faylini yaratdingiz va uni alohida ulashmadingiz.</p>","predict":{"q":"Buxgalter yangi faylni ko‘ra oladimi?","o":["Ha, papka huquqi ichidagi fayllarga ham tarqaladi","Yo‘q, har bir faylni alohida ulashish kerak","Faqat ertasi kuni ko‘radi","Faqat egasi ko‘radi"],"a":0},"result":"Ha — buxgalter faylni ko‘radi va tahrirlay oladi.","why":"Bulutli disklarda papkaga berilgan huquq odatda ichidagi barcha fayl va papkalarga meros bo‘lib o‘tadi.","more":"Shuning uchun maxfiy faylni «umumiy» papkaga qo‘yishdan oldin o‘ylang."},
+   {"t":"Havola rejimi","task":"<p>Fayl «Havolasi bor har kim — o‘quvchi» rejimida. Havola tasodifan ommaviy Telegram-kanalga tushib qoldi.</p>","predict":{"q":"Kim faylni ko‘ra oladi?","o":["Havolani olgan har kim, hatto ro‘yxatdan o‘tmagan","Faqat tashkilot xodimlari","Hech kim","Faqat egasi"],"a":0},"result":"Havolani bilgan istalgan odam ko‘ra oladi.","why":"Bu rejimda havola — o‘ziga xos «kalit». Uni kim olsa, o‘sha kiradi.","more":"Yechim: maxfiy fayllarni faqat aniq odamlarga ulashing; ommaviy havolani o‘chiring yoki muddat belgilang."},
+   {"t":"Sinxronlashdagi o‘chirish","task":"<p>Kompyuterdagi sinxronlanadigan <code>04_Ombor</code> papkasidan omborchi tasodifan 20 ta faylni o‘chirdi.</p>","predict":{"q":"Bulutda nima bo‘ladi?","o":["Fayllar bulutdan ham o‘chadi (vaqtincha savatga tushadi)","Bulutda hammasi joyida qoladi","Bulut o‘chirishni bloklaydi","Fayllar ikki nusxa bo‘lib qoladi"],"a":0},"result":"Fayllar bulutda ham o‘chadi va savatga tushadi.","why":"Sinxronlash ikkala tomonni bir xil holatga keltiradi — o‘chirishni ham.","more":"Ko‘pchilik xizmatlarda o‘chirilgan fayllar ma’lum muddat savatda saqlanadi — tezda tiklang, va mustaqil zaxira yuriting."},
+   {"t":"Izohlovchi huquqi","task":"<p>Hamkor yuristga shartnoma <b>izohlovchi</b> sifatida ulashildi. U shartnomadagi summani o‘zgartirmoqchi.</p>","predict":{"q":"U nima qila oladi?","o":["Faqat izoh yoki taklif qoldiradi; summa o‘zgarmaydi","Summani to‘g‘ridan-to‘g‘ri o‘zgartiradi","Faylni o‘chiradi","Faylni boshqalarga ulashadi"],"a":0},"result":"Faqat izoh/taklif qoldira oladi.","why":"Izohlovchi rolida matnni bevosita tahrirlash huquqi yo‘q; taklifni egasi yoki muharrir qabul qiladi.","more":"Bu — tashqi hamkorlar bilan ishlashda eng to‘g‘ri rol."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Oson → qiyin tartibida 7 ta topshiriq. Har birida natija avtomatik tekshiriladi. Oxirgi topshiriqni haqiqiy bulutli diskda bajarib, bajarganlarini belgilang.</p>
+
+  <div class="w-match" data-title="1. Ehtiyoj va bulutli xizmat turi" data-desc="Biznes ehtiyojini mos xizmat turi bilan juftlang."><script type="application/json">
+  [["Xodimlar fayllarni saqlab, istalgan qurilmadan ochishi","Bulutli disk"],["Bir nechta odam bir vaqtda hisobot jadvalini to‘ldirishi","Onlayn jadval (hamkorlikda tahrirlash)"],["Haftalik yig‘ilishni masofadan o‘tkazish","Videokonferensiya xizmati"],["Mijozlar va bitimlar tarixini yuritish","Bulutli CRM"],["Hisob-kitob va hisobotlarni brauzerda yuritish","Onlayn-buxgalteriya (SaaS)"],["Kompyuter buzilsa ham ma’lumotni tiklash","Bulutli zaxira xizmati"]]
+  </script></div>
+
+  <div class="w-quiz" data-title="2. To‘g‘ri huquqni tanlang" data-desc="Har bir vaziyatda eng kam huquq tamoyiliga mos javobni tanlang."><script type="application/json">
+  [{"q":"Stajyor marketing papkasidagi bannerlar maketlarini faqat ko‘rib, o‘rganishi kerak.","o":["O‘quvchi","Muharrir","Egasi","Havolasi bor har kim — muharrir"],"a":0,"e":"Faqat ko‘rish yetarli."},
+   {"q":"Auditor yillik hisobotni tekshirib, savollarini hujjat chetiga yozadi.","o":["Izohlovchi","Muharrir","Egasi","O‘quvchi"],"a":0,"e":"Savol yozish — izoh; matnni o‘zgartirmaydi."},
+   {"q":"Bosh buxgalter yangi oylik hisobot faylini to‘ldirib boradi.","o":["Muharrir","O‘quvchi","Izohlovchi","Hech qanday huquq"],"a":0,"e":"Faylni to‘ldirish — tahrirlash huquqi."},
+   {"q":"Xodim ishdan ketdi. Uning huquqlari bilan nima qilinadi?","o":["Darhol o‘chiriladi, fayllar egaligi kompaniya hisobiga o‘tkaziladi","O‘quvchi qilib qoldiriladi","Hech narsa qilinmaydi","Unga egalik huquqi beriladi"],"a":0,"e":"Ishdan ketishda huquqlar darhol bekor qilinadi — ichki tahdidning oldi olinadi."}]
+  </script></div>
+
+  <div class="w-order" data-title="3. Faylni xavfsiz ulashish tartibi" data-desc="Qadamlarni to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Faylda maxfiy ma’lumot bor-yo‘qligini aniqlash","Kimga ulashish kerakligini aniqlash (aniq odamlar ro‘yxati)","Har biri uchun eng kam yetarli rolni tanlash","Aniq e-pochtalarga ulashish, havola rejimini «cheklangan» qoldirish","Kerak bo‘lsa, kirish muddatini belgilash","Ish tugagach huquqlarni ko‘rib chiqish va keraksizini o‘chirish"]
+  </script></div>
+
+  <div class="w-tf" data-title="4. Bulut gigiyenasi: to‘g‘ri yoki noto‘g‘ri?"><script type="application/json">
+  [{"s":"Ommaviy Wi-Fi’da bulutli diskka kirishda shifrlangan ulanish (https) muhim.","a":true,"e":"Shifrlanmagan ulanishda login va ma’lumotlar tutib olinishi mumkin."},
+   {"s":"Kompaniya fayllarini xodimning shaxsiy hisobida saqlash — yaxshi amaliyot.","a":false,"e":"Xodim ketsa, fayllar ham u bilan ketadi. Fayllar kompaniya hisobida bo‘lishi kerak."},
+   {"s":"Bitta parolni bulutli disk, pochta va ijtimoiy tarmoq uchun ishlatish xavfli.","a":true,"e":"Bitta sayt buzilsa, qolgan hisoblar ham ochilib qoladi."},
+   {"s":"«Savat»dagi fayllar abadiy saqlanadi.","a":false,"e":"Odatda ma’lum muddatdan keyin butunlay o‘chiriladi — muddat xizmatga bog‘liq."},
+   {"s":"Ulashilgan fayllar ro‘yxatini muntazam ko‘rib chiqish — xavfsizlik chorasi.","a":true,"e":"Bu «noto‘g‘ri sozlash» xavfini kamaytiradi."}]
+  </script></div>
+
+  <div class="w-match" data-title="5. Bulutli xizmat va model" data-desc="Xizmatni modeliga moslang."><script type="application/json">
+  [["Brauzerdagi onlayn-buxgalteriyaga oylik obuna","SaaS"],["Virtual server ijarasi, OT’ni o‘zimiz o‘rnatamiz","IaaS"],["Ilova kodini yuklaymiz, platformani provayder boshqaradi","PaaS"],["O‘z binomizdagi serverda 1C bazasi","On-premise (bulut emas)"]]
+  </script></div>
+
+  <h3>6. SaaS-to‘plamni tanlash: kichik firma uchun</h3>
+  <p>«Andijon Meva Eksport» uchun har bir ehtiyojga eng mos yechimni tanlang. Tanlovlaringiz <b>shartli</b> oylik byudjet (3 mln so‘m) va xavfsizlik talablari bo‘yicha baholanadi.</p>
+  <div class="card" id="a05-saas">
+    <style>
+      #a05-saas .a05-q{display:grid;grid-template-columns:minmax(160px,1fr) 2fr;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+      @media (max-width:640px){#a05-saas .a05-q{grid-template-columns:1fr}}
+      #a05-saas select{width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit;font-size:.9rem}
+      #a05-saas .a05-res{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--surface-2);font-size:.93rem}
+      #a05-saas .a05-sum{font:700 1.2rem var(--f-mono)}
+    </style>
+    <h4 style="margin-top:0">🧩 SaaS konstruktor (shartli narxlar, ming so‘m/oy)</h4>
+    <div class="a05-qs"></div>
+    <div class="row" style="margin-top:12px"><button class="btn sm primary a05-chk" type="button">🧪 Tekshirish</button></div>
+    <div class="a05-res">Har bir qatorda variant tanlang va «Tekshirish»ni bosing.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a05-saas'); if(!w) return;
+    var Q=[
+      {n:'📁 Fayllar va hujjatlar',o:[['Har bir xodim shaxsiy bepul hisobidan foydalanadi',0,'Fayllar xodimlarda tarqoq, ketganda yo‘qoladi'],['Kompaniya hisobi bilan ofis SaaS to‘plami (pochta + disk + hujjatlar)',1200,''],['O‘z serverimizni sotib olamiz',0,'Bu SaaS emas va katta CAPEX talab qiladi']],a:1},
+      {n:'🧮 Buxgalteriya',o:[['Onlayn-buxgalteriya (SaaS), bank va soliq xizmatlari bilan bog‘lanish imkoniyati',600,''],['Qog‘oz daftar',0,'Masofadan ishlash va avtomatlashtirish yo‘q'],['Bitta kompyuterdagi baza, zaxirasiz',0,'Kompyuter buzilsa — baza yo‘qoladi']],a:0},
+      {n:'🤝 Mijozlar bilan ish',o:[['Bulutli CRM (bitimlar, mijozlar tarixi)',700,''],['Menejerlarning shaxsiy Telegram yozishmalari',0,'Menejer ketsa — mijozlar tarixi ham ketadi'],['Eng qimmat korporativ ERP-tizim',4000,'12 xodimli firma uchun ortiqcha va byudjetdan oshadi']],a:0},
+      {n:'💾 Zaxira',o:[['Faqat sinxronlash yetadi',0,'Sinxronlash zaxira emas'],['Bulutli zaxira xizmati + oylik tashqi disk (3-2-1)',300,''],['Zaxira umuman kerak emas',0,'Ma’lumot yo‘qolishi xavfi juda yuqori']],a:1},
+      {n:'🔐 Kirish xavfsizligi',o:[['Hamma uchun bitta umumiy parol',0,'Kim nima qilgani noma’lum, bitta sizish — hammasi ochiq'],['Har kimga alohida hisob + majburiy 2FA + rollar',0,''],['Parolni monitorga yopishtirib qo‘yish',0,'Jismoniy sizib chiqish']],a:1}];
+    var box=w.querySelector('.a05-qs');
+    box.innerHTML=Q.map(function(q,i){return '<div class="a05-q"><b>'+q.n+'</b><select data-i="'+i+'"><option value="">— tanlang —</option>'+q.o.map(function(o,j){return '<option value="'+j+'">'+o[0]+(o[1]?' ('+o[1]+')':'')+'</option>';}).join('')+'</select></div>';}).join('');
+    w.querySelector('.a05-chk').addEventListener('click',function(){
+      var sum=0, ok=0, msg=[];
+      Q.forEach(function(q,i){ var v=w.querySelector('select[data-i="'+i+'"]').value; if(v===''){msg.push('⬜ '+q.n+': tanlanmagan'); return;} var o=q.o[+v]; sum+=o[1]; if(+v===q.a){ok++;} else msg.push('❌ '+q.n+': '+o[2]); });
+      var byud=sum<=3000;
+      var r=w.querySelector('.a05-res');
+      r.innerHTML='<div class="a05-sum">Oylik xarajat: '+sum.toLocaleString('ru-RU')+' ming so‘m '+(byud?'✅':'⚠ byudjetdan oshdi')+'</div>To‘g‘ri tanlovlar: <b>'+ok+' / '+Q.length+'</b>'+(msg.length?'<br>'+msg.join('<br>'):'<br>🎉 Ajoyib to‘plam: byudjetga sig‘adi, ma’lumot kompaniyaga tegishli, zaxira va 2FA bor. Bir martalik CAPEX — nol.');
+      if(window.KG&&window.KG.setScore) window.KG.setScore('a05-saas',(ok===Q.length&&byud)?Q.length:ok,Q.length,'SaaS konstruktor');
+    });
+  })();
+  </script>
+
+  <h3>7. Haqiqiy bulutli diskda bajaring</h3>
+  <p>Quyidagilarni o‘z hisobingizda bajaring va bajarganingizni belgilang. Ekran rasmlarini hisobotga qo‘shing.</p>
+  <ul class="checklist">
+    <li data-pts="1">Hisobda ikki bosqichli autentifikatsiya yoqildi</li>
+    <li data-pts="1">Firma papkalari tuzilmasi (6 ta bo‘lim papkasi) yaratildi</li>
+    <li data-pts="1">Fayllar nomlash qoidasi bo‘yicha nomlandi (kamida 3 ta fayl)</li>
+    <li data-pts="2">Sherik bilan muharrir va o‘quvchi huquqlari sinab ko‘rildi, so‘ng huquq qaytarib olindi</li>
+    <li data-pts="2">Hamkorlikdagi savdo jadvali yaratildi, @eslatma bilan izoh qoldirildi</li>
+    <li data-pts="2">Versiyalar tarixidan o‘chirilgan ma’lumot tiklandi</li>
+    <li data-pts="1">Ulashilgan fayllar ro‘yxati ko‘rib chiqildi, keraksiz ommaviy havola o‘chirildi</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Maxfiy faylni «havolasi bor har kim» rejimida ulashish</td><td>Havola tarqalsa, istalgan odam ko‘radi</td><td>Aniq odamlarga, eng kam huquq bilan</td></tr>
+    <tr><td>Hammaga «muharrir» berish — «qulay bo‘lsin»</td><td>Tasodifiy o‘chirish va o‘zgartirishlar, javobgar noma’lum</td><td>Rolni vazifaga qarab tanlash</td></tr>
+    <tr><td>Kompaniya fayllari xodimning shaxsiy hisobida</td><td>Xodim ketsa, fayllar ham ketadi</td><td>Kompaniya hisobi, egalikni kompaniyaga o‘tkazish</td></tr>
+    <tr><td>Sinxronlashni zaxira deb hisoblash</td><td>O‘chirish va virus bulutga ham ko‘chadi</td><td>Mustaqil, versiyali zaxira (3-2-1)</td></tr>
+    <tr><td>Ishdan ketgan xodim huquqi qoldirilgan</td><td>Ichki tahdid, ma’lumot sizishi</td><td>Ishdan ketish tartibida huquqlarni darhol o‘chirish</td></tr>
+    <tr><td>«final_oxirgi_aniq(3).xlsx» kabi nomlar</td><td>Qaysi versiya to‘g‘riligi noma’lum</td><td>Bitta jonli hujjat + versiyalar tarixi + nomlash qoidasi</td></tr>
+    <tr><td>2FA yoqilmagan</td><td>Fishing orqali parol o‘g‘irlansa — hisob qo‘ldan ketadi</td><td>2FA har bir ish hisobida majburiy</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: «Andijon Meva Eksport»ni bulutga ko‘chirish</h3>
+    <p>Siz firmaning IT-maslahatchisisiz. Direktor uchta shartni qo‘ydi: <b>(1)</b> bir martalik kapital xarajat 10 mln so‘mdan oshmasin, <b>(2)</b> oylik xarajat 4 mln so‘mdan oshmasin, <b>(3)</b> xavfsizlik bali kamida 80 bo‘lsin. Loyiha komponentlarini tanlang va rejangizni «himoya qiling». Barcha narxlar <b>shartli</b>. <span class="xp">+50 XP</span></p>
+    <div class="card" id="a05-boss">
+      <style>
+        #a05-boss .a05-grp{margin:10px 0}
+        #a05-boss .a05-grp b{display:block;margin-bottom:6px}
+        #a05-boss label{display:flex;gap:8px;align-items:flex-start;padding:7px 10px;border-radius:9px;border:1px solid var(--line);margin:4px 0;font-size:.9rem;cursor:pointer;background:var(--surface)}
+        #a05-boss input{accent-color:var(--accent);margin-top:3px}
+        #a05-boss .a05-dash{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+        @media (max-width:640px){#a05-boss .a05-dash{grid-template-columns:1fr}}
+        #a05-boss .a05-dash div{padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);text-align:center}
+        #a05-boss .a05-dash span{display:block;font:700 1.3rem var(--f-mono)}
+        #a05-boss .a05-dash .ok{border-color:var(--ok)} #a05-boss .a05-dash .no{border-color:var(--bad)}
+        #a05-boss .a05-v{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+      </style>
+      <div class="a05-grp"><b>1. Asosiy platforma (bittasini tanlang)</b>
+        <label><input type="radio" name="a05-p" value="srv"> O‘z serveri ofisda: CAPEX 45 mln, oyiga 1,5 mln (elektr, xizmat)</label>
+        <label><input type="radio" name="a05-p" value="saas"> Ofis SaaS to‘plami 12 kishiga: oyiga 1,2 mln</label>
+        <label><input type="radio" name="a05-p" value="iaas"> IaaS virtual server + administrator autsorsing: oyiga 3,5 mln</label>
+      </div>
+      <div class="a05-grp"><b>2. Ilovalar</b>
+        <label><input type="checkbox" data-k="buh"> Onlayn-buxgalteriya: oyiga 0,6 mln</label>
+        <label><input type="checkbox" data-k="crm"> Bulutli CRM: oyiga 0,7 mln</label>
+      </div>
+      <div class="a05-grp"><b>3. Xavfsizlik va uzluksizlik</b>
+        <label><input type="checkbox" data-k="fa"> Barcha hisoblarda majburiy 2FA: 0</label>
+        <label><input type="checkbox" data-k="rol"> Rollar va papka huquqlari matritsasi: 0</label>
+        <label><input type="checkbox" data-k="bak"> Bulutli zaxira + oylik tashqi disk: CAPEX 1 mln, oyiga 0,3 mln</label>
+        <label><input type="checkbox" data-k="edu"> Xodimlar uchun fishingga qarshi trening: CAPEX 2 mln</label>
+        <label><input type="checkbox" data-k="off"> Ishdan ketish tartibi (huquqlarni o‘chirish yo‘riqnomasi): 0</label>
+        <label><input type="checkbox" data-k="nout"> Hamma uchun yangi noutbuklar: CAPEX 96 mln</label>
+      </div>
+      <div class="a05-dash"><div data-d="c"><small>Bir martalik (CAPEX)</small><span>0</span></div><div data-d="o"><small>Oylik (OPEX)</small><span>0</span></div><div data-d="s"><small>Xavfsizlik bali</small><span>0</span></div></div>
+      <div class="row" style="margin-top:12px"><button class="btn sm primary a05-def" type="button">🎤 Rejani himoya qilish</button></div>
+      <div class="a05-v">Komponentlarni tanlang — ko‘rsatkichlar avtomatik yangilanadi.</div>
+    </div>
+    <script>
+    (function(){
+      var w=document.getElementById('a05-boss'); if(!w) return;
+      var P={srv:[45,1.5,10],saas:[0,1.2,25],iaas:[0,3.5,20]};
+      var K={buh:[0,0.6,5],crm:[0,0.7,5],fa:[0,0,20],rol:[0,0,15],bak:[1,0.3,20],edu:[2,0,10],off:[0,0,10],nout:[96,0,0]};
+      function calc(){
+        var p=w.querySelector('input[name="a05-p"]:checked'), c=0,o=0,s=0;
+        if(p){c+=P[p.value][0];o+=P[p.value][1];s+=P[p.value][2];}
+        w.querySelectorAll('input[data-k]:checked').forEach(function(x){var k=K[x.dataset.k];c+=k[0];o+=k[1];s+=k[2];});
+        s=Math.min(s,100);
+        return {p:p&&p.value,c:c,o:Math.round(o*10)/10,s:s,buh:!!w.querySelector('[data-k=buh]:checked')};
+      }
+      function upd(){ var r=calc();
+        var d=[['c',r.c+' mln',r.c<=10],['o',r.o+' mln',r.o<=4],['s',r.s,r.s>=80]];
+        d.forEach(function(x){var el=w.querySelector('[data-d='+x[0]+']'); el.querySelector('span').textContent=x[1]; el.className=x[2]?'ok':'no';});
+      }
+      w.querySelectorAll('input').forEach(function(x){x.addEventListener('change',upd);});
+      w.querySelector('.a05-def').addEventListener('click',function(){
+        var r=calc(), v=w.querySelector('.a05-v'), e=[];
+        if(!r.p) e.push('Asosiy platforma tanlanmagan.');
+        if(r.c>10) e.push('Bir martalik xarajat '+r.c+' mln — direktor limiti 10 mln. Katta CAPEX talab qiluvchi komponentlarni qayta ko‘ring.');
+        if(r.o>4) e.push('Oylik xarajat '+r.o+' mln — limit 4 mln.');
+        if(r.s<80) e.push('Xavfsizlik bali '+r.s+' — kamida 80 kerak. Qaysi «bepul», lekin muhim chora tanlanmadi?');
+        if(!r.buh) e.push('Buxgalteriya hisobini yuritish uchun vosita tanlanmagan — firma hisobotsiz qola olmaydi.');
+        if(e.length){ v.innerHTML='❌ <b>Direktor rejani qaytardi:</b><br>'+e.join('<br>'); if(window.KG) window.KG.setScore('a05-boss',0,1,'Boss: bulutga ko‘chirish'); }
+        else { v.innerHTML='🏆 <b>Reja tasdiqlandi!</b> CAPEX '+r.c+' mln, oyiga '+r.o+' mln, xavfsizlik '+r.s+'. Kapital tejaldi, xarajat oylik va bashorat qilinadigan, xavfsizlik — umumiy mas’uliyat modeliga mos. +50 XP'; if(window.KG){ window.KG.setScore('a05-boss',1,1,'Boss: bulutga ko‘chirish'); window.KG.toast('🏆 Boss level yengildi!'); } }
+      });
+      upd();
+    })();
+    </script>
+    <p style="margin-bottom:0"><b>Maslahat:</b> eng qimmat chora har doim eng samarali emas. Bepul tashkiliy choralar (2FA, rollar, ishdan ketish tartibi) xavfsizlik balining katta qismini beradi.</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Hamkor firma yuristi shartnomaga faqat takliflarini yozishi kerak. Qaysi rol to‘g‘ri?","o":["Izohlovchi","Muharrir","Egasi","Havolasi bor har kim — muharrir"],"a":0,"e":"Takliflar — izoh; matn o‘zgarmaydi."},
+   {"q":"3-2-1 qoidasidagi «1» nimani bildiradi?","o":["Kamida bitta nusxa boshqa joyda (ofisdan tashqarida) saqlanadi","Faqat bitta nusxa yetarli","Bir kunda bir marta zaxira","Bitta parol"],"a":0,"e":"3 nusxa, 2 xil saqlovchi, 1 tasi offsite."},
+   {"q":"Nima uchun sinxronlash zaxira nusxa o‘rnini bosa olmaydi?","o":["O‘chirish va shifrlash (virus) ham bulutga ko‘chadi","Sinxronlash juda sekin","Sinxronlash pullik","Sinxronlash faqat rasm uchun"],"a":0,"e":"Sinxronlash ikkala tomonni bir xil qiladi — xatoni ham."},
+   {"q":"Versiyalar tarixi qaysi xavfsizlik tamoyilini qo‘llab-quvvatlaydi?","o":["Yaxlitlik (va tiklash orqali mavjudlik)","Faqat maxfiylik","Hech qaysi","Faqat tezlik"],"a":0,"e":"Kim, qachon, nimani o‘zgartirgani ko‘rinadi va avvalgi holat tiklanadi."},
+   {"q":"Kichik firma uchun bulutga o‘tishning asosiy iqtisodiy afzalligi?","o":["Katta bir martalik kapital xarajat o‘rniga bashorat qilinadigan oylik to‘lov","Soliqlardan ozod bo‘lish","Internetga ehtiyojning yo‘qolishi","Xodimlarga ehtiyojning yo‘qolishi"],"a":0,"e":"CAPEX → OPEX."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Bulutli diskda kompaniya papkalarini qanday tuzish maqsadga muvofiq?</summary><p>Bitta ildiz papka, ichida bo‘limlar bo‘yicha raqamli prefiksli papkalar va yagona fayl nomlash qoidasi (sana_bo‘lim_mazmun_versiya). Huquqlar papka darajasida beriladi.</p></details>
+    <details class="qa"><summary>O‘quvchi, izohlovchi, muharrir va egasi rollari qanday farqlanadi?</summary><p>O‘quvchi — faqat ko‘radi; izohlovchi — ko‘radi va izoh qoldiradi; muharrir — tahrirlaydi; egasi — hammasini, jumladan ulashish va o‘chirishni boshqaradi.</p></details>
+    <details class="qa"><summary>Eng kam huquq tamoyili nima va u nima uchun kerak?</summary><p>Har kimga faqat ishi uchun zarur minimal huquq beriladi. Bu tasodifiy xatolar, sizishlar va ichki tahdidlar ta’sirini kamaytiradi.</p></details>
+    <details class="qa"><summary>«Havolasi bor har kim» rejimi qachon maqbul, qachon xavfli?</summary><p>Ommaviy materiallar (katalog, reklama) uchun maqbul; maxfiy ma’lumotli fayllar (maosh, shartnoma, mijozlar bazasi) uchun xavfli.</p></details>
+    <details class="qa"><summary>Hamkorlikda tahrirlashning iqtisodiy foydasi nimada?</summary><p>Bitta jonli hujjat: versiyalar chalkashligi yo‘q, pochtada fayl almashish vaqti tejaladi, izohlar va eslatmalar bilan vazifalar tez hal bo‘ladi.</p></details>
+    <details class="qa"><summary>Versiyalar tarixi qanday vaziyatlarda yordam beradi?</summary><p>Ma’lumot tasodifan o‘chirilganda yoki noto‘g‘ri o‘zgartirilganda avvalgi holatni tiklash va kim nimani o‘zgartirganini aniqlashda.</p></details>
+    <details class="qa"><summary>3-2-1 qoidasini tushuntiring va misol keltiring.</summary><p>3 nusxa, 2 xil saqlovchi, 1 tasi boshqa joyda. Misol: ish kompyuteri + tashqi disk + bulutli zaxira xizmati.</p></details>
+    <details class="qa"><summary>Xodim ishdan ketganda bulutli xizmatlarda nima qilinadi?</summary><p>Hisobi bloklanadi, unga berilgan huquqlar o‘chiriladi, uning fayllari egaligi kompaniya hisobiga o‘tkaziladi, umumiy parollar (agar bo‘lsa) almashtiriladi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim topshirig‘i (6 soat): <b>«Bulutli texnologiyalarning iqtisodiyotdagi amaliy imkoniyatlarini tahlil qilish: Cloud computing tushunchasini izohlang; SaaS, PaaS va IaaS modellarini taqqoslang. Bulutli texnologiyalardan foydalanadigan iqtisodiy tizimlarga misollar keltiring. Soliq, buxgalteriya va bank tizimlarida bulutli xizmatlardan foydalanish imkoniyatlarini tahlil qiling.Bulutli muhitdagi 5 ta xavfni aniqlang.Ma’lumotlarni himoyalash uchun xavfsizlik choralarini taklif qiling. Ijodiy topshiriq: “Korxonani bulutli infratuzilmaga o‘tkazish modeli”ni ishlab chiqing.»</b></p>
+  <p>Amaliy mashg‘ulotda bu topshiriqning <b>amaliy qismi</b>ni bajarasiz: variantingizdagi korxona uchun bulutli ish muhitini haqiqatda yaratib, uni hisobot bilan himoya qilasiz.</p>
+  <ol class="num-list">
+    <li>Variantdagi korxona uchun bulutli diskda papkalar tuzilmasi va nomlash qoidasini yarating (ekran rasmlari).</li>
+    <li>Rollar va huquqlar matritsasini tuzing: xodim × papka × rol (jadval).</li>
+    <li>Korxona uchun kerakli SaaS-xizmatlar to‘plamini tanlang va SaaS/PaaS/IaaS nuqtayi nazaridan asoslang; shartli oylik xarajatni hisoblang.</li>
+    <li>Korxona uchun 5 ta bulut xavfi va himoya choralarini, jumladan 3-2-1 zaxira rejasini yozing.</li>
+    <li>«Korxonani bulutli infratuzilmaga o‘tkazish modeli»: 5–6 bosqichli reja (tahlil → tanlov → pilot → o‘qitish → ko‘chirish → nazorat).</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Qurilish materiallari do‘koni (8 xodim, 2 ta filial: Andijon va Asaka).","Repetitorlik markazi (10 o‘qituvchi, 300 o‘quvchi, onlayn darslar).","Avtoservis (6 usta, mijozlar avtomobillari tarixi).","Dorixona tarmog‘i (3 ta dorixona, qoldiq hisobi).","Tarjima byurosi (masofaviy tarjimonlar, mijoz hujjatlari maxfiy).","Mebel ishlab chiqaruvchi sex (dizayn chizmalari, buyurtmalar).","Turistik agentlik (bron, mijozlar pasport ma’lumotlari).","Nashriyot-matbaa korxonasi (katta hajmdagi maket fayllari).","Fermer xo‘jaligi (dala hisobotlari, telefon orqali kiritiladi).","Go‘zallik saloni (mijozlar yozilish jadvali, Instagram orqali buyurtma).","Kichik bank filiali ofisi (faqat ichki hujjatlar; mijoz hisoblari asosiy bank tizimida).","Andijondagi IT-ta’lim kurslari (kurs materiallari, video darslar)."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (mustaqil ish)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Papkalar tuzilmasi va nomlash qoidasi real diskda yaratilgan (ekran rasmlari)</td><td>1</td></tr>
+    <tr><td>Huquqlar matritsasi eng kam huquq tamoyiliga mos</td><td>1</td></tr>
+    <tr><td>SaaS to‘plami va modellar taqqoslanishi asoslangan, shartli xarajat hisobi bor</td><td>1</td></tr>
+    <tr><td>5 ta xavf, himoya choralari va 3-2-1 zaxira rejasi</td><td>1</td></tr>
+    <tr><td>Ko‘chirish modeli bosqichlari aniq va mantiqiy</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Tartib — birinchi</b>Ildiz papka, bo‘lim papkalari, yagona nomlash qoidasi.</div>
+    <div><b>Eng kam huquq</b>O‘quvchi → izohlovchi → muharrir: kerakli darajadan ortiq bermang.</div>
+    <div><b>Havolaga ehtiyot bo‘ling</b>«Havolasi bor har kim» — faqat ommaviy materiallar uchun.</div>
+    <div><b>Jonli hujjat</b>Hamkorlikda tahrirlash, izoh va @eslatmalar — pochtadagi nusxalar o‘rniga.</div>
+    <div><b>Versiyalar tarixi</b>Yaxlitlik va tiklash: kim, qachon, nimani o‘zgartirgani ko‘rinadi.</div>
+    <div><b>3-2-1</b>Sinxronlash zaxira emas: 3 nusxa, 2 saqlovchi, 1 tasi boshqa joyda.</div>
+    <div><b>2FA va ishdan ketish tartibi</b>Bepul, lekin eng samarali xavfsizlik choralari.</div>
+    <div><b>Iqtisodiy hisob</b>SaaS to‘plami: kichik CAPEX, bashorat qilinadigan OPEX — byudjet va xavfsizlik birga baholanadi.</div>
+  </div>
+</section>

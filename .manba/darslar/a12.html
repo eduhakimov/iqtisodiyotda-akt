@@ -1,0 +1,438 @@
+<!--meta
+{
+  "lead": "Onlayn do‘kon «Sizga yoqishi mumkin» deb aynan kerakli mahsulotni ko‘rsatadi, bank ilovasi tug‘ilgan kuningizdan oldin keshbek taklif qiladi, chatbot kechasi soat 2 da kartangizni bloklab beradi. Bu — <b>shaxsiy xizmatlarning intellektuallashuvi</b>. Bugun shunday tizimlarning ichini ochamiz: <b>tavsiya tizimini</b> qo‘lda hisoblaysiz, <b>bank chatbotining niyat aniqlagichini</b> sinaysiz va shaxsiylashtirishning <b>axloqiy chegaralarini</b> belgilaysiz.",
+  "goals": [
+    "shaxsiy xizmatlarni intellektuallashtirish darajalarini (ommaviy → segment → qoidaga asoslangan → SI → generativ yordamchi) farqlay olasiz",
+    "kollaborativ va kontentga asoslangan tavsiya usullarini tushuntirib, oddiy misolda o‘xshashlikni hisoblay olasiz",
+    "kosinus o‘xshashlik va Jakkar koeffitsiyentini Python’da hisoblay olasiz",
+    "chatbotda niyat (intent) aniqlash va operatorga uzatish mantiqini sinab, uning cheklovlarini baholay olasiz",
+    "shaxsiylashtirishdagi maxfiylik, rozilik, filtr pufagi va narx kamsitilishi xavflarini aniqlab, ularga qarshi choralar taklif qila olasiz"
+  ],
+  "z": "Har bir mijoz — alohida olam",
+  "pyto": "Tavsiya tizimining sirli formulasi yo‘q — asosiy g‘oya juda oddiy: <b>«sizga o‘xshash odamlar nimani yoqtirgan bo‘lsa, sizga ham yoqishi mumkin»</b>. Bugun buni sonlar bilan isbotlaymiz 🪙"
+}
+-->
+<div class="hook"><b class="q">Ilova sizni o‘zingizdan yaxshiroq biladimi?</b><p>Siz «Bozor24» onlayn do‘konida ikki marta sport kiyimi ko‘rdingiz — ertasi kuni bosh sahifa krossovkalar bilan to‘lib ketdi. Bu sehr emas: tizim sizning <b>xatti-harakatlaringizni</b> (ko‘rishlar, xaridlar, baholar) minglab boshqa xaridorlar bilan solishtirdi. Shaxsiylashtirish biznesga sotuvni, mijozga vaqtni tejaydi. Lekin u qaysi nuqtada «g‘amxo‘rlik»dan «kuzatuv»ga aylanadi? Bugun ikkala tomonni ham ko‘ramiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Shaxsiylashtirish (personalization)","d":"Xizmat, taklif yoki kontentni har bir foydalanuvchining ma’lumotlari va xulqiga moslashtirish."},
+   {"t":"Tavsiya tizimi (recommender system)","d":"Foydalanuvchiga qiziqarli bo‘lishi mumkin bo‘lgan mahsulot, film, xizmat yoki kontentni avtomatik taklif qiluvchi tizim."},
+   {"t":"Kollaborativ filtrlash","d":"O‘xshash didli foydalanuvchilar (yoki birga tanlanadigan mahsulotlar) asosida tavsiya berish: «sizga o‘xshaganlar buni ham olgan»."},
+   {"t":"Kontentga asoslangan filtrlash","d":"Mahsulot xususiyatlari (toifa, brend, teglar) foydalanuvchi qiziqishlariga qanchalik mosligiga qarab tavsiya berish."},
+   {"t":"Kosinus o‘xshashlik","d":"Ikki vektor orasidagi burchak kosinusi: 1 ga yaqin — juda o‘xshash, 0 — umumiylik yo‘q. Foydalanuvchilarning baholar vektorini solishtirishda ishlatiladi."},
+   {"t":"Sovuq start muammosi","d":"Yangi foydalanuvchi yoki yangi mahsulot haqida ma’lumot yo‘qligi sababli tavsiya berish qiyinligi."},
+   {"t":"Niyat (intent)","d":"Chatbotda foydalanuvchi xabarining maqsadi: «kartani bloklash», «balansni bilish», «operator bilan gaplashish»."},
+   {"t":"Rozilik (consent)","d":"Foydalanuvchining shaxsiy ma’lumotlari muayyan maqsadda ishlatilishiga ongli va erkin ruxsati. Uni qaytarib olish imkoni ham bo‘lishi kerak."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <p>«Shaxsiy xizmatlar» — bu bank, savdo, ta’lim, sog‘liqni saqlash, transport, davlat xizmatlari kabi sohalarda <b>aniq bir insonga</b> ko‘rsatiladigan xizmatlar. Ularni intellektuallashtirish bosqichma-bosqich rivojlangan:</p>
+  <div class="table-wrap"><div class="cap">12.1-jadval. Shaxsiy xizmatlarni intellektuallashtirish darajalari</div>
+  <table><thead><tr><th>Daraja</th><th>Qanday ishlaydi</th><th>Bank misolida</th></tr></thead><tbody>
+    <tr><td>0. Ommaviy xizmat</td><td>Hammaga bir xil taklif</td><td>Barcha mijozlarga bir xil SMS-reklama</td></tr>
+    <tr><td>1. Segmentatsiya</td><td>Mijozlar guruhlarga bo‘linadi</td><td>Talabalar, pensionerlar, tadbirkorlar uchun alohida tariflar</td></tr>
+    <tr><td>2. Qoidaga asoslangan</td><td>«Agar … bo‘lsa, taklif qil»</td><td>Oylik maosh kelsa — omonat taklifi</td></tr>
+    <tr><td>3. SI / mashinali o‘qitish</td><td>Model xulqdan har bir mijoz uchun ehtimolni hisoblaydi</td><td>Kimga qaysi keshbek toifasi ko‘proq foydali — model taklif qiladi</td></tr>
+    <tr><td>4. Generativ yordamchi / agent</td><td>Mijoz bilan tabiiy tilda muloqot qilib, vazifani bajaradi</td><td>«Oylik xarajatlarimni tahlil qil va tejash rejasini tuz» — ilova ichidagi SI-yordamchi</td></tr>
+  </tbody></table></div>
+  <p>Tavsiya tizimlari tarixidan ikki fakt: Amazon kompaniyasi 2003-yilda «mahsulotdan mahsulotga» kollaborativ filtrlash usulini tavsiflagan maqola chop etgan; Netflix esa 2006–2009-yillarda tavsiya algoritmini 10% ga yaxshilagan jamoaga 1 million dollar mukofot berilgan «Netflix Prize» tanlovini o‘tkazgan.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 760 150" role="img" aria-label="Shaxsiylashtirish sikli">
+      <g font-family="Inter, sans-serif" font-size="13" text-anchor="middle">
+        <rect x="10" y="40" width="130" height="64" rx="12" style="fill:var(--surface-2);stroke:var(--accent)" stroke-width="2"/><text x="75" y="68" style="fill:var(--text)" font-weight="700">Ma’lumot</text><text x="75" y="88" style="fill:var(--text-2)" font-size="11">ko‘rish, xarid, baho</text>
+        <rect x="165" y="40" width="130" height="64" rx="12" style="fill:var(--surface-2);stroke:var(--accent)" stroke-width="2"/><text x="230" y="68" style="fill:var(--text)" font-weight="700">Profil</text><text x="230" y="88" style="fill:var(--text-2)" font-size="11">qiziqishlar vektori</text>
+        <rect x="320" y="40" width="130" height="64" rx="12" style="fill:rgba(var(--accent-rgb),.14);stroke:var(--accent)" stroke-width="2"/><text x="385" y="68" style="fill:var(--text)" font-weight="700">Model</text><text x="385" y="88" style="fill:var(--text-2)" font-size="11">o‘xshashlik, ehtimol</text>
+        <rect x="475" y="40" width="130" height="64" rx="12" style="fill:var(--surface-2);stroke:var(--accent)" stroke-width="2"/><text x="540" y="68" style="fill:var(--text)" font-weight="700">Taklif</text><text x="540" y="88" style="fill:var(--text-2)" font-size="11">tavsiya, javob</text>
+        <rect x="630" y="40" width="120" height="64" rx="12" style="fill:var(--surface-2);stroke:var(--accent-2)" stroke-width="2"/><text x="690" y="68" style="fill:var(--text)" font-weight="700">Reaksiya</text><text x="690" y="88" style="fill:var(--text-2)" font-size="11">bosdi / o‘tkazdi</text>
+        <g style="stroke:var(--muted)" stroke-width="2"><path d="M140 72h22M295 72h22M450 72h22M605 72h22"/></g>
+        <path d="M690 104 v26 H75 v-26" style="stroke:var(--accent-2)" stroke-width="2" fill="none" stroke-dasharray="6 5"/>
+        <text x="380" y="145" style="fill:var(--accent-2)" font-size="12">fikr-mulohaza modelni yangilaydi (rozilik va maxfiylik doirasida)</text>
+      </g>
+    </svg>
+    <figcaption><b>12.1-rasm.</b> Shaxsiylashtirish sikli: ma’lumot → profil → model → taklif → reaksiya</figcaption>
+  </figure>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Kollaborativ filtrlash mahsulot tavsifini o‘qimasdan ham tavsiya bera oladi.","a":true,"e":"U faqat foydalanuvchilar xulqi (baholar, xaridlar) bo‘yicha o‘xshashlikni ishlatadi."},
+   {"s":"Yangi ro‘yxatdan o‘tgan mijozga kollaborativ filtrlash eng aniq tavsiya beradi.","a":false,"e":"Uning tarixi yo‘q — bu sovuq start muammosi."},
+   {"s":"Segmentatsiya — har bir mijozga mutlaqo individual taklif berish.","a":false,"e":"Segmentatsiyada taklif guruhga beriladi; individual shaxsiylashtirish — keyingi darajalar."},
+   {"s":"Kosinus o‘xshashlik 1 ga teng bo‘lsa, ikki vektor yo‘nalishi bir xil.","a":true,"e":"Ya’ni baholar «profili» proporsional."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Intellektual xizmatlar" data-sub="12-amaliy">
+  <h2>Shaxsiy xizmatlar tizimining intellektuallashtirilishi</h2>
+  <p class="lead-p">Uchta namunaviy topshiriq: tavsiya tizimini qo‘lda «qurish», bank chatbotining niyat aniqlagichini sinash va shaxsiy xizmatni mas’uliyatli loyihalash.</p>
+
+  <h3>Namunaviy topshiriq 1. Kollaborativ tavsiya: «Bozor24» do‘koni</h3>
+  <p><b>Shart:</b> 4 ta xaridor 6 ta mahsulotni 1–5 ball bilan baholagan (0 — baholamagan). Siz — beshinchi xaridorsiz. O‘z baholaringizni qo‘ying: tizim sizga eng o‘xshash xaridorlarni topadi va siz hali baholamagan mahsulotlar uchun bashorat beradi.</p>
+  <ol class="steps">
+    <li><div class="st-title">Baholar vektori</div><p>Har bir xaridor — 6 ta sondan iborat vektor. Masalan, Aziz: [5, 4, 0, 1, 0, 2].</p></li>
+    <li><div class="st-title">O‘xshashlik</div><p>Siz va har bir xaridor uchun kosinus o‘xshashlik: <code>cos = (a·b) / (|a|·|b|)</code>. Bu yerda a·b — mos elementlar ko‘paytmalari yig‘indisi, |a| — kvadratlar yig‘indisining ildizi.</p></li>
+    <li><div class="st-title">Bashorat</div><p>Siz baholamagan mahsulot uchun: uni baholagan xaridorlar ballarining o‘xshashlik bilan tortilgan o‘rtachasi.</p></li>
+    <li><div class="st-title">Tavsiya</div><p>Bashorati eng yuqori va ≥ 3,5 bo‘lgan mahsulot taklif qilinadi va <b>sababi tushuntiriladi</b> (shaffoflik!).</p></li>
+  </ol>
+
+  <div class="card" id="a12-rc">
+    <style>
+      #a12-rc .a12-t{width:100%;border-collapse:collapse;font-size:.88rem}
+      #a12-rc .a12-t th,#a12-rc .a12-t td{padding:6px;border-bottom:1px solid var(--line);text-align:center}
+      #a12-rc .a12-t th:first-child,#a12-rc .a12-t td:first-child{text-align:left;white-space:nowrap}
+      #a12-rc .a12-t tr.me td{background:rgba(var(--accent-rgb),.10)}
+      #a12-rc .a12-s{display:inline-flex;gap:1px;cursor:pointer;user-select:none}
+      #a12-rc .a12-s span{font-size:1.05rem;opacity:.3}
+      #a12-rc .a12-s span.on{opacity:1}
+      #a12-rc .a12-pr{font:700 .82rem var(--f-mono);color:var(--accent-2)}
+      #a12-rc .a12-sim{font-family:var(--f-mono)}
+      #a12-rc .a12-out{margin-top:10px;padding:12px 14px;border-radius:12px;border:1px dashed var(--accent);font-size:.94rem}
+    </style>
+    <h4 style="margin-top:0">🛍 Tavsiya tizimi simulyatori</h4>
+    <div class="table-wrap"><table class="a12-t"><thead class="a12-h"></thead><tbody class="a12-b"></tbody></table></div>
+    <p style="font-size:.85rem;color:var(--text-2);margin:6px 0 0">Yulduzchani bosing — baho qo‘yiladi; shu yulduzchani qayta bossangiz, baho olib tashlanadi (0). Sariq raqam — tizim bashorati.</p>
+    <div class="a12-out"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a12-rc'); if(!w) return;
+    var IT=['👟 Krossovka','🎧 Quloqchin','📚 Kitob','🍳 Tova','⌚ Fitnes-soat','🎒 Ryukzak'];
+    var U=[['Aziz',[5,4,0,1,0,2]],['Dilnoza',[4,0,0,1,5,4]],['Kamola',[1,2,5,5,0,1]],['Jasur',[5,5,1,0,4,0]]];
+    var me=[5,0,0,1,0,0];
+    var th=w.querySelector('.a12-h'),tb=w.querySelector('.a12-b'),out=w.querySelector('.a12-out');
+    th.innerHTML='<tr><th>Xaridor</th>'+IT.map(function(t){return '<th>'+t+'</th>';}).join('')+'<th>O‘xshashlik</th></tr>';
+    function cos(a,b){var d=0,x=0,y=0;for(var i=0;i<a.length;i++){d+=a[i]*b[i];x+=a[i]*a[i];y+=b[i]*b[i];}return (x&&y)?d/Math.sqrt(x*y):0;}
+    function stars(v,i){var s='';for(var k=1;k<=5;k++)s+='<span data-i="'+i+'" data-k="'+k+'" class="'+(k<=v?'on':'')+'">★</span>';return '<span class="a12-s">'+s+'</span>';}
+    function draw(){
+      var sims=U.map(function(u){return cos(me,u[1]);});
+      var pred=me.map(function(v,i){if(v)return null;var n=0,d=0;U.forEach(function(u,j){if(u[1][i]&&sims[j]>0){n+=sims[j]*u[1][i];d+=sims[j];}});return d?n/d:null;});
+      var h='';U.forEach(function(u,j){h+='<tr><td>'+u[0]+'</td>'+u[1].map(function(v){return '<td>'+(v||'—')+'</td>';}).join('')+'<td class="a12-sim">'+sims[j].toFixed(2)+'</td></tr>';});
+      h+='<tr class="me"><td><b>Siz</b></td>'+me.map(function(v,i){return '<td>'+stars(v,i)+(pred[i]!==null&&pred[i]!==undefined?'<br><span class="a12-pr">≈'+pred[i].toFixed(1)+'</span>':'')+'</td>';}).join('')+'<td>—</td></tr>';
+      tb.innerHTML=h;
+      var rated=me.filter(function(v){return v;}).length;
+      if(!rated){out.innerHTML='❄ <b>Sovuq start:</b> siz hali hech narsani baholamadingiz — tizim sizni hech kim bilan solishtira olmaydi. Bunday paytda odatda «eng ommabop mahsulotlar» ko‘rsatiladi.';return;}
+      var best=-1;pred.forEach(function(p,i){if(p!==null&&p!==undefined&&(best<0||p>pred[best]))best=i;});
+      var top=0;sims.forEach(function(s,j){if(s>sims[top])top=j;});
+      if(best<0){out.innerHTML='Siz barcha mahsulotlarni baholadingiz yoki o‘xshash xaridorlar ular haqida ma’lumot bermagan — tavsiya uchun yangi mahsulot kerak.';return;}
+      out.innerHTML=(pred[best]>=3.5?'✅ <b>Tavsiya: '+IT[best]+'</b> (bashorat ≈ '+pred[best].toFixed(1)+' ball).':'🤔 Eng yuqori bashorat — '+IT[best]+' (≈ '+pred[best].toFixed(1)+'), lekin u 3,5 dan past: tizim hech narsa tavsiya qilmaydi.')+'<br>Nega? Sizga eng o‘xshash xaridor — <b>'+U[top][0]+'</b> (o‘xshashlik '+sims[top].toFixed(2)+'). Tizim sizga o‘xshash odamlar yuqori baholagan mahsulotlarni taklif qiladi.<br><span style="color:var(--text-2)">Tajriba: 📚 Kitob va 🍳 Tovaga 5 ball qo‘ying — eng o‘xshash xaridor Kamolaga almashadi; qolgan mahsulotlar bashorati qanday o‘zgarganini kuzating. Keyin ⌚ Fitnes-soatga 1 ball qo‘ying — tavsiya natijasi ham o‘zgaradi.</span>';
+    }
+    tb.addEventListener('click',function(e){var s=e.target.closest('span[data-k]');if(!s)return;var i=+s.dataset.i,k=+s.dataset.k;me[i]=(me[i]===k?0:k);draw();});
+    draw();
+  })();
+  </script>
+
+  <p>Endi xuddi shu kosinus o‘xshashlikni Python’da hisoblaymiz. Bu kod keyingi mustaqil topshiriqlar va boss uchun asos:</p>
+  <div class="w-py" data-title="Kosinus o‘xshashlik: Siz va Aziz" data-desc="▶ bosing. Keyin b ro‘yxatini Kamolaning baholariga [1, 2, 5, 5, 0, 1] almashtirib, natijani solishtiring.">
+  <script type="text/plain" class="kod">
+import math
+
+a = [5, 0, 0, 1, 0, 0]   # Siz
+b = [5, 4, 0, 1, 0, 2]   # Aziz
+
+skalyar = sum(x * y for x, y in zip(a, b))
+uzun_a = math.sqrt(sum(x * x for x in a))
+uzun_b = math.sqrt(sum(y * y for y in b))
+cos = skalyar / (uzun_a * uzun_b)
+print("Skalyar ko‘paytma:", skalyar)
+print("O‘xshashlik:", round(cos, 2))
+  </script></div>
+
+  <h3>Namunaviy topshiriq 2. Bank chatboti: niyatni aniqlash va operatorga uzatish</h3>
+  <p><b>Shart:</b> shartli «Fintex Andijon» banki ilovasidagi yordamchi mijoz xabaridan uning <b>niyatini</b> aniqlashi kerak. Eng sodda usul — kalit so‘zlar bo‘yicha ball yig‘ish. Ishonch past bo‘lsa yoki mavzu nozik bo‘lsa (firibgarlik, shikoyat), suhbat <b>insonga — operatorga</b> uzatiladi. Xabar yozing yoki tayyor misollarni bosing.</p>
+  <ol class="steps">
+    <li><div class="st-title">Niyatlar ro‘yxati</div><p>Balans, kartani bloklash, kredit, kommunal to‘lov, operator. Har biriga kalit so‘zlar to‘plami.</p></li>
+    <li><div class="st-title">Ball va ishonch</div><p>Xabardagi har bir mos kalit so‘z niyatga ball qo‘shadi; ishonch = eng katta ball / jami ball.</p></li>
+    <li><div class="st-title">Inson nazorati qoidasi</div><p>Ishonch &lt; 60% yoki «firibgar», «o‘g‘irlandi», «shikoyat» so‘zlari bo‘lsa — operatorga. Kartani bloklash esa xavfsizlik uchun darhol taklif qilinadi.</p></li>
+  </ol>
+
+  <div class="card" id="a12-bt">
+    <style>
+      #a12-bt .a12-in{display:flex;gap:8px;flex-wrap:wrap}
+      #a12-bt input[type=text]{flex:1;min-width:200px;padding:9px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit}
+      #a12-bt .a12-ex{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+      #a12-bt .a12-ex button{font-size:.82rem;padding:5px 10px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);cursor:pointer}
+      #a12-bt .a12-row{display:grid;grid-template-columns:160px 1fr 50px;gap:8px;align-items:center;font-size:.88rem;margin:4px 0}
+      #a12-bt .a12-row .b{height:12px;border-radius:6px;background:var(--surface-2);overflow:hidden}
+      #a12-bt .a12-row .b span{display:block;height:100%;background:var(--accent);transition:width .3s}
+      #a12-bt .a12-chat{margin-top:10px;padding:12px;border-radius:14px;background:var(--surface-2)}
+      #a12-bt .a12-msg{max-width:85%;padding:8px 12px;border-radius:14px;margin:4px 0;font-size:.92rem}
+      #a12-bt .a12-msg.u{margin-left:auto;background:rgba(var(--accent-rgb),.18)}
+      #a12-bt .a12-msg.b{background:var(--surface);border:1px solid var(--line)}
+    </style>
+    <h4 style="margin-top:0">🤖 Niyat aniqlagich (intent router)</h4>
+    <div class="a12-in"><input type="text" class="a12-q" placeholder="Masalan: kartamni yo‘qotib qo‘ydim, bloklang" aria-label="mijoz xabari"><button class="btn sm primary a12-go" type="button">Yuborish</button></div>
+    <div class="a12-ex">
+      <button type="button">Balansimda qancha pul qoldi?</button>
+      <button type="button">Kartamni yo‘qotdim, tezda bloklang</button>
+      <button type="button">Gaz va svet uchun to‘lov qilmoqchiman</button>
+      <button type="button">Kredit olsam foizi qancha?</button>
+      <button type="button">Hisobimdan pul o‘g‘irlandi, firibgar qo‘ng‘iroq qildi</button>
+      <button type="button">Salom, ob-havo qanday?</button>
+    </div>
+    <div class="a12-bars"></div>
+    <div class="a12-chat"><div class="a12-msg b">Assalomu alaykum! Men «Fintex Andijon» SI-yordamchisiman. Savolingizni yozing — kerak bo‘lsa, sizni operatorga ulayman.</div></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a12-bt'); if(!w) return;
+    var I=[['Balans',['balans','qoldi','qancha pul','hisobim','qoldiq'],'Joriy balansingiz ilovaning bosh sahifasida ko‘rinadi. Ko‘rsatib beraymi?'],
+      ['Kartani bloklash',['blok','bloklang','yo‘qotdim','yo‘qoldi','o‘g‘irla','karta'],'Xavfsizlik uchun kartangizni vaqtincha bloklashni taklif qilaman. Tasdiqlaysizmi? (Tasdiq SMS-kod orqali)'],
+      ['Kredit',['kredit','qarz','foiz','muddatli','ipoteka'],'Kredit shartlari haqida umumiy ma’lumot beraman; aniq qaror va hisob-kitobni kredit mutaxassisi tasdiqlaydi.'],
+      ['Kommunal to‘lov',['gaz','svet','elektr','suv','kommunal','to‘lov'],'Kommunal to‘lovlar bo‘limini ochaman. Qaysi xizmatni tanlaysiz?'],
+      ['Operator',['operator','inson','xodim','shikoyat','gaplashmoqchi'],'Sizni operatorga ulayapman…']];
+    var RISK=['firibgar','o‘g‘irlandi','o‘g‘irla','shikoyat','aldab'];
+    var q=w.querySelector('.a12-q'),bars=w.querySelector('.a12-bars'),chat=w.querySelector('.a12-chat');
+    function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+    function run(txt){
+      txt=txt.trim();if(!txt)return;var t=txt.toLowerCase().replace(/[’']/g,'‘');
+      var sc=I.map(function(it){return it[1].filter(function(k){return t.indexOf(k)>=0;}).length;});
+      var tot=sc.reduce(function(a,b){return a+b;},0),best=0;sc.forEach(function(s,i){if(s>sc[best])best=i;});
+      var conf=tot?sc[best]/tot:0, risk=RISK.some(function(r){return t.indexOf(r)>=0;});
+      bars.innerHTML=I.map(function(it,i){var p=tot?sc[i]/tot*100:0;return '<div class="a12-row"><span>'+it[0]+'</span><span class="b"><span style="width:'+p+'%"></span></span><b style="font-family:var(--f-mono)">'+Math.round(p)+'%</b></div>';}).join('');
+      var ans;
+      if(!tot)ans='Kechirasiz, savolingizni tushunmadim (ishonch 0%). Men bank xizmatlari bo‘yicha yordam beraman. Operatorga ulaymi? <i>[Qoida: tushunilmagan so‘rov — to‘qib javob bermaslik]</i>';
+      else if(risk)ans='⚠ Bu nozik vaziyat. '+(sc[1]?'Avval kartangizni darhol bloklashni taklif qilaman. ':'')+'Sizni <b>xavfsizlik bo‘limi operatoriga</b> ulayapman. Hech kimga SMS-kod va karta ma’lumotlarini aytmang. <i>[Qoida: firibgarlik — inson nazorati]</i>';
+      else if(conf<0.6)ans='Savolingiz bir nechta mavzuga tegishli bo‘lishi mumkin (ishonch '+Math.round(conf*100)+'%). Aniqlashtiring yoki operatorga ulaymi? <i>[Qoida: ishonch &lt; 60% — so‘rash yoki insonga uzatish]</i>';
+      else ans=I[best][2]+' <i>[Niyat: '+I[best][0]+', ishonch '+Math.round(conf*100)+'%]</i>';
+      chat.insertAdjacentHTML('beforeend','<div class="a12-msg u">'+esc(txt)+'</div><div class="a12-msg b">'+ans+'</div>');
+      while(chat.children.length>9)chat.removeChild(chat.children[1]);
+      q.value='';
+    }
+    w.querySelector('.a12-go').addEventListener('click',function(){run(q.value);});
+    q.addEventListener('keydown',function(e){if(e.key==='Enter')run(q.value);});
+    w.querySelectorAll('.a12-ex button').forEach(function(b){b.addEventListener('click',function(){run(b.textContent);});});
+  })();
+  </script>
+  <div class="callout info"><span class="ct">Haqiqiy tizimlarda</span><p>Zamonaviy chatbotlarda kalit so‘zlar o‘rniga mashinali o‘qitish yoki katta til modellari ishlatiladi: ular «karta yo‘qoldi» va «plastigim qayoqqadir g‘oyib bo‘ldi» bir xil niyat ekanini tushunadi. Lekin <b>inson nazorati qoidalari</b> (nozik mavzular, past ishonch, pul o‘tkazish tasdig‘i) baribir qat’iy dasturlanadi — bu model qaroriga qoldirilmaydi.</p></div>
+
+  <h3>Namunaviy topshiriq 3. Mas’uliyatli shaxsiylashtirish</h3>
+  <p><b>Shart:</b> «Bozor24» yangi «shaxsiy narx» funksiyasini o‘ylamoqda: tizim har bir xaridorga uning to‘lov qobiliyatiga qarab boshqacha narx ko‘rsatadi. Loyihani quyidagi tekshiruv ro‘yxati bo‘yicha baholang — har bir bandni bajarilgan deb belgilang.</p>
+  <ul class="checklist">
+    <li data-pts="2"><b>Maqsad va mutanosiblik:</b> shaxsiylashtirish mijoz uchun ham foydali; yig‘iladigan ma’lumot maqsadga mutanosib.</li>
+    <li data-pts="2"><b>Rozilik:</b> mijoz qaysi ma’lumot nima uchun ishlatilishini biladi va shaxsiylashtirishni o‘chira oladi.</li>
+    <li data-pts="2"><b>Shaffoflik:</b> «Nega bu tavsiya?» tugmasi — sababi oddiy tilda tushuntiriladi.</li>
+    <li data-pts="2"><b>Adolat:</b> narx yoki shartlar himoyalangan belgilar (jins, millat, sog‘liq) yoki ularning yashirin vakillari bo‘yicha farqlanmaydi.</li>
+    <li data-pts="2"><b>Filtr pufagiga qarshi:</b> tavsiyalarga xilma-xillik qo‘shiladi, mijoz «yangi narsalar»ni ham ko‘radi.</li>
+    <li data-pts="2"><b>Zaif guruhlar:</b> qarzga moyil yoki voyaga yetmagan foydalanuvchilarga agressiv takliflar cheklanadi.</li>
+    <li data-pts="2"><b>Inson nazorati va shikoyat:</b> mijoz avtomatik qaror ustidan shikoyat qilib, inson ko‘rib chiqishini so‘ray oladi.</li>
+  </ul>
+  <div class="callout warn"><span class="ct">Xulosa</span><p>«To‘lov qobiliyatiga qarab shaxsiy narx» — bu ko‘p mamlakatlarda iste’molchi huquqlari nuqtayi nazaridan juda bahsli amaliyot: u ishonchni yo‘qotadi va kamsitishga olib kelishi mumkin. Shaxsiylashtirishning xavfsizroq yo‘li — <b>qulaylik</b> (tavsiya, eslatma, qulay to‘lov rejasi), narxni yashirincha o‘zgartirish emas.</p></div>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Natijani oldindan ayting"><script type="application/json">
+  [{"t":"Ortogonal vektorlar","task":"<p>Xaridor A: [5, 0, 0], xaridor B: [0, 4, 3]. Ular umumiy mahsulotni baholamagan.</p>","predict":{"q":"Kosinus o‘xshashlik qancha?","o":["0","1","0,5","−1"],"a":0},"result":"0.","why":"Skalyar ko‘paytma 5·0 + 0·4 + 0·3 = 0. Umumiylik yo‘q — tizim bu ikki xaridorni o‘xshash deb hisoblamaydi.","more":"Shuning uchun ma’lumoti juda kam (siyrak) bo‘lgan foydalanuvchilarga tavsiya berish qiyin."},
+   {"t":"Proporsional baholar","task":"<p>A: [2, 4, 2], B: [1, 2, 1].</p>","predict":{"q":"Kosinus o‘xshashlik?","o":["1","0,5","2","0"],"a":0},"result":"1.","why":"B — A ning aynan yarmi: yo‘nalish bir xil, faqat «qattiqqo‘llik» farq qiladi. Kosinus baholar shkalasidagi farqni emas, didlar profilini solishtiradi.","more":"Ba’zi tizimlarda shu sababli baholardan foydalanuvchining o‘rtacha bahosi ayirib tashlanadi (markazlashtirish)."},
+   {"t":"Yangi mahsulot","task":"<p>Do‘konga hali hech kim baholamagan yangi smartfon qo‘shildi.</p>","predict":{"q":"Qaysi usul uni darhol tavsiya qila oladi?","o":["Kontentga asoslangan (toifa, brend, xususiyatlar bo‘yicha)","Faqat kollaborativ filtrlash","Hech qaysi","Faqat tasodifiy tanlov"],"a":0},"result":"Kontentga asoslangan usul.","why":"Kollaborativ filtrlashga baholar kerak — yangi mahsulotda ular yo‘q (sovuq start). Kontent usuli esa mahsulot xususiyatlarini xaridor qiziqishlariga solishtiradi.","more":"Amalda ikkalasi birlashtirilgan gibrid tizimlar ishlatiladi."},
+   {"t":"Chatbot va noaniq savol","task":"<p>Mijoz: «Kartam ishlamayapti, to‘lov o‘tmadi». Bot «Kartani bloklash» niyatiga 45%, «Kommunal to‘lov»ga 35% ishonch berdi.</p>","predict":{"q":"To‘g‘ri harakat?","o":["Kartani darhol bloklash","Aniqlashtiruvchi savol berish yoki operatorga ulash","Kommunal to‘lov sahifasini ochish","Javob bermaslik"],"a":1},"result":"Aniqlashtirish yoki insonga uzatish.","why":"Ishonch 60% dan past — noto‘g‘ri harakat (kartani keraksiz bloklash) mijozga zarar keltiradi.","more":"Past ishonchda «bilmayman, aniqlashtiring» deyish — mas’uliyatli SI belgisi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Oson → qiyin tartibida 7 ta topshiriq. Python topshiriqlarida <code>input()</code> ni taklif matnisiz yozing.</p>
+
+  <div class="w-match" data-title="1. Xizmat va intellektual texnologiya" data-desc="Har bir shaxsiy xizmatni unda ishlatiladigan asosiy SI texnologiyasi bilan juftlang."><script type="application/json">
+  [["Onlayn do‘kondagi «Sizga yoqishi mumkin» bloki","Tavsiya tizimi (kollaborativ filtrlash)"],["Bank ilovasidagi 24/7 yordamchi","Niyatni aniqlovchi chatbot / LLM"],["Karta orqali shubhali tranzaksiyani to‘xtatish","Anomaliyani aniqlash modeli"],["Musiqa ilovasining shaxsiy pleylisti","Kontent va xulq asosidagi tavsiya"],["Tilni o‘rganish ilovasida mashqlar qiyinligining moslashuvi","Adaptiv ta’lim algoritmi"]]
+  </script></div>
+
+  <div class="w-order" data-title="2. Shaxsiylashtirish loyihasi bosqichlari" data-desc="Bank ilovasida shaxsiy keshbek takliflarini joriy etish bosqichlarini tartiblang."><script type="application/json">
+  ["Biznes maqsad va mijoz uchun foydani aniqlash","Rozilik va maxfiylik qoidalarini belgilash","Ma’lumotlarni yig‘ish va tozalash","Modelni o‘qitish va adolatni sinash","Kichik guruhda A/B sinov","«Nega bu taklif?» tushuntirishi bilan joriy etish","Natijalar va shikoyatlarni monitoring qilish"]
+  </script></div>
+
+  <div class="w-quiz" data-title="3. Tavsiya usullari"><script type="application/json">
+  [{"q":"«Bu mahsulotni olganlar quyidagilarni ham olgan» — qaysi usul?","o":["Kollaborativ filtrlash","Kontentga asoslangan filtrlash","Qoidaga asoslangan segmentatsiya","Ommaviy reklama"],"a":0,"e":"Boshqa foydalanuvchilar xulqiga asoslanadi."},
+   {"q":"Sovuq start muammosi qachon yuzaga keladi?","o":["Yangi foydalanuvchi yoki mahsulot haqida ma’lumot yo‘q bo‘lganda","Server qizib ketganda","Qishda savdo kamayganda","Baholar juda ko‘p bo‘lganda"],"a":0,"e":"Tarixsiz o‘xshashlikni hisoblab bo‘lmaydi."},
+   {"q":"Filtr pufagini kamaytirish uchun nima qilinadi?","o":["Tavsiyalarga xilma-xillik va yangi toifalar qo‘shiladi","Faqat eng ko‘p bosilgan kontent ko‘rsatiladi","Foydalanuvchi sozlamalari yashiriladi","Tavsiyalar soni ko‘paytiriladi"],"a":0,"e":"Xilma-xillik — muvozanat vositasi."},
+   {"q":"Chatbot qaysi holatda suhbatni operatorga uzatishi kerak?","o":["Ishonch past bo‘lsa yoki firibgarlik kabi nozik mavzu bo‘lsa","Hech qachon","Faqat mijoz salom bersa","Har bir xabardan keyin"],"a":0,"e":"Inson nazorati qoidasi."}]
+  </script></div>
+
+  <div class="w-py" data-title="4. Kosinus o‘xshashlik" data-desc="Ikki qatorda probel bilan ajratilgan baholar (bir xil uzunlikdagi butun sonlar) kiritiladi. Kosinus o‘xshashlikni 2 xona aniqlikda chiqaring (f-satrda {x:.2f}). Vektorlardan biri to‘liq nol bo‘lsa — 0.00." data-stdin="5 0 0 1 0 0\n5 4 0 1 0 2">
+  <script type="text/plain" class="kod">
+import math
+a = list(map(int, input().split()))
+b = list(map(int, input().split()))
+# o‘xshashlikni hisoblang
+  </script>
+  <script type="application/json" class="testlar">[{"in":"5 0 0 1 0 0\n5 4 0 1 0 2","out":"0.75","nom":"Siz va Aziz"},{"in":"2 4 2\n1 2 1","out":"1.00","nom":"proporsional"},{"in":"5 0 0\n0 4 3","out":"0.00","nom":"umumiylik yo‘q"},{"in":"0 0 0\n3 4 5","out":"0.00","nom":"nol vektor"}]</script>
+  <script type="text/plain" class="yechim">
+import math
+a = list(map(int, input().split()))
+b = list(map(int, input().split()))
+s = sum(x * y for x, y in zip(a, b))
+na = math.sqrt(sum(x * x for x in a))
+nb = math.sqrt(sum(y * y for y in b))
+cos = s / (na * nb) if na and nb else 0
+print(f"{cos:.2f}")
+  </script></div>
+
+  <div class="w-py" data-title="5. Jakkar koeffitsiyenti (kontentga asoslangan)" data-desc="Birinchi qatorda xaridor qiziqishlari, ikkinchisida mahsulot teglari (probel bilan ajratilgan so‘zlar). Jakkar koeffitsiyenti = umumiy teglar soni / barcha har xil teglar soni. 2 xona aniqlikda chiqaring." data-stdin="sport musiqa texnika\ntexnika sport simsiz">
+  <script type="text/plain" class="kod">
+x = set(input().split())
+y = set(input().split())
+# & — kesishma, | — birlashma
+  </script>
+  <script type="application/json" class="testlar">[{"in":"sport musiqa texnika\ntexnika sport simsiz","out":"0.50","nom":"2 / 4"},{"in":"kitob tarix\nkitob tarix","out":"1.00","nom":"to‘liq mos"},{"in":"oshxona\nsport texnika","out":"0.00","nom":"umumiy yo‘q"},{"in":"a b c d e\na","out":"0.20","nom":"1 / 5"}]</script>
+  <script type="text/plain" class="yechim">
+x = set(input().split())
+y = set(input().split())
+j = len(x & y) / len(x | y)
+print(f"{j:.2f}")
+  </script></div>
+
+  <div class="w-py" data-title="6. Top-2 tavsiya" data-desc="Birinchi qatorda n, keyin n ta qator: «mahsulot bashorat» (mahsulot nomi — bitta so‘z, bashorat — kasr son). Bashorati 3.5 dan kichik bo‘lmagan mahsulotlardan eng yuqori 2 tasini kamayish tartibida bitta qatorda probel bilan chiqaring (teng bo‘lsa — oldin kiritilgani). Mos mahsulot bo‘lmasa — «Tavsiya yo‘q»." data-stdin="4\nkrossovka 4.6\nkitob 2.1\nsoat 4.9\nryukzak 3.7">
+  <script type="text/plain" class="kod">
+n = int(input())
+mahsulotlar = []
+for _ in range(n):
+    nom, ball = input().split()
+    mahsulotlar.append((nom, float(ball)))
+# saralash: sorted(..., key=lambda m: -m[1])
+  </script>
+  <script type="application/json" class="testlar">[{"in":"4\nkrossovka 4.6\nkitob 2.1\nsoat 4.9\nryukzak 3.7","out":"soat krossovka"},{"in":"3\nA 2.0\nB 3.4\nC 1.0","out":"Tavsiya yo‘q","nom":"hammasi past"},{"in":"3\ntova 3.5\nchoynak 2\nqoshiq 1","out":"tova","nom":"faqat bitta, chegara 3.5"},{"in":"3\nX 4.0\nY 4.0\nZ 4.5","out":"Z X","nom":"teng ballar — kiritish tartibi"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+mahsulotlar = []
+for _ in range(n):
+    nom, ball = input().split()
+    mahsulotlar.append((nom, float(ball)))
+mos = [m for m in mahsulotlar if m[1] >= 3.5]
+mos = sorted(mos, key=lambda m: -m[1])[:2]
+if mos:
+    print(" ".join(m[0] for m in mos))
+else:
+    print("Tavsiya yo‘q")
+  </script></div>
+
+  <div class="w-tf" data-title="7. Etika va qonun: to‘g‘rimi?"><script type="application/json">
+  [{"s":"Mijoz shaxsiylashtirishni o‘chirish imkoniyatiga ega bo‘lishi kerak.","a":true,"e":"Rozilikni qaytarib olish huquqi — ma’lumotlar himoyasining asosiy tamoyillaridan."},
+   {"s":"Tavsiya sababi tushuntirilsa, mijozning tizimga ishonchi odatda pasayadi, shuning uchun uni yashirish kerak.","a":false,"e":"Shaffoflik ishonchni oshiradi va xatolarni topishga yordam beradi."},
+   {"s":"Sog‘liq haqidagi ma’lumotlar asosida reklama ko‘rsatish alohida ehtiyotkorlik talab qiladi.","a":true,"e":"Sog‘liq ma’lumotlari — maxsus (sezgir) toifa."},
+   {"s":"Chatbot o‘zini inson operator sifatida tanishtirishi mijoz uchun qulay va to‘g‘ri.","a":false,"e":"Mijoz SI bilan muloqotda ekanini bilishi kerak (shaffoflik)."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Kosinusda maxrajni nolga tekshirmaslik</td><td>ZeroDivisionError (yangi foydalanuvchida)</td><td><code>if na and nb</code> — aks holda 0</td></tr>
+    <tr><td>Baholanmagan mahsulotni «0 ball» deb tushunish</td><td>«Yoqmadi» va «ko‘rmagan» aralashib ketadi</td><td>Bashoratda faqat baholanganlarni hisobga olish</td></tr>
+    <tr><td>Faqat ommabop mahsulotlarni tavsiya qilish</td><td>Har kimga bir xil tavsiya, kichik brendlar ko‘rinmaydi</td><td>Shaxsiy o‘xshashlik + xilma-xillik</td></tr>
+    <tr><td>Chatbotga «har doim javob ber» buyrug‘i</td><td>Tushunmagan savolga to‘qima javob</td><td>Past ishonchda aniqlashtirish yoki operator</td></tr>
+    <tr><td>Rozilik olmasdan ma’lumot yig‘ish</td><td>Qonun buzilishi, ishonch yo‘qolishi</td><td>Aniq, ixtiyoriy, qaytarib olinadigan rozilik</td></tr>
+    <tr><td>Tavsiya sababini yashirish</td><td>Mijoz manipulyatsiya deb o‘ylaydi</td><td>«Nega bu tavsiya?» tushuntirishi</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: «Bozor24» uchun kollaborativ tavsiya dvigateli</h3>
+    <p>Birinchi qatorda xaridorlar soni <code>n</code>. Ikkinchi qatorda <b>sizning</b> baholaringiz (probel bilan, 0 — baholanmagan). Keyin <code>n</code> ta qatorda boshqa xaridorlarning baholari (bir xil uzunlikda). Dastur: <span class="xp">+50 XP</span></p>
+    <ol class="num-list">
+      <li>Har bir xaridor bilan kosinus o‘xshashlikni hisoblasin (nol vektor bo‘lsa — 0).</li>
+      <li>Eng o‘xshash xaridorni topsin (teng bo‘lsa — birinchisi) va <code>Eng o‘xshash: k</code> deb chiqarsin (k — 1 dan boshlanadigan tartib raqami).</li>
+      <li>Siz baholamagan (0) va o‘sha xaridor <b>4 yoki 5</b> qo‘ygan mahsulotlar raqamlarini (1 dan boshlab) o‘sish tartibida <code>Tavsiya: 2 5</code> ko‘rinishida chiqarsin; bo‘lmasa — <code>Tavsiya yo‘q</code>.</li>
+      <li>Agar barcha o‘xshashliklar 0 bo‘lsa (masalan, siz hech narsa baholamagansiz), faqat <code>Sovuq start</code> deb chiqarsin.</li>
+    </ol>
+    <div class="w-py" data-title="Boss: tavsiya dvigateli" data-stdin="4\n5 0 0 1 0 0\n5 4 0 1 0 2\n4 0 0 1 5 4\n1 2 5 5 0 1\n5 5 1 0 4 0" data-rows="18">
+    <script type="text/plain" class="kod">
+import math
+n = int(input())
+men = list(map(int, input().split()))
+boshqalar = [list(map(int, input().split())) for _ in range(n)]
+
+def cos(a, b):
+    # kosinus o‘xshashlik
+    return 0
+
+# davom ettiring
+    </script>
+    <script type="application/json" class="testlar">[{"in":"4\n5 0 0 1 0 0\n5 4 0 1 0 2\n4 0 0 1 5 4\n1 2 5 5 0 1\n5 5 1 0 4 0","out":"Eng o‘xshash: 1\nTavsiya: 2","nom":"darsdagi misol"},{"in":"2\n0 5 5 0\n1 4 5 4\n5 0 0 5","out":"Eng o‘xshash: 1\nTavsiya: 4","nom":"1 ball tavsiya emas"},{"in":"2\n0 0 0\n5 4 3\n1 1 1","out":"Sovuq start","nom":"hech narsa baholanmagan"},{"in":"2\n5 5 0\n5 5 3\n4 4 2","out":"Eng o‘xshash: 2\nTavsiya yo‘q","nom":"o‘xshash bor, lekin yuqori baho yo‘q"},{"in":"3\n4 0 0 0\n0 5 5 0\n4 0 0 0\n4 4 0 5","out":"Eng o‘xshash: 2\nTavsiya yo‘q","nom":"aynan bir xil xaridor"}]</script>
+    <script type="text/plain" class="yechim">
+import math
+n = int(input())
+men = list(map(int, input().split()))
+boshqalar = [list(map(int, input().split())) for _ in range(n)]
+
+def cos(a, b):
+    s = sum(x * y for x, y in zip(a, b))
+    na = math.sqrt(sum(x * x for x in a))
+    nb = math.sqrt(sum(y * y for y in b))
+    return s / (na * nb) if na and nb else 0
+
+sims = [cos(men, b) for b in boshqalar]
+if max(sims) == 0:
+    print("Sovuq start")
+else:
+    k = sims.index(max(sims))
+    print("Eng o‘xshash:", k + 1)
+    tav = [str(i + 1) for i in range(len(men)) if men[i] == 0 and boshqalar[k][i] >= 4]
+    if tav:
+        print("Tavsiya:", " ".join(tav))
+    else:
+        print("Tavsiya yo‘q")
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"A = [1, 0], B = [1, 1]. Kosinus o‘xshashlik taxminan qancha?","o":["0,71","1","0","0,5"],"a":0,"e":"1 / (1 · √2) ≈ 0,71."},
+   {"q":"Bank «oylik maosh kelsa — omonat taklif qil» qoidasini ishlatmoqda. Bu qaysi daraja?","o":["Qoidaga asoslangan shaxsiylashtirish","Generativ SI-yordamchi","Ommaviy xizmat","Kollaborativ filtrlash"],"a":0,"e":"«Agar–u holda» qoidasi."},
+   {"q":"Gibrid tavsiya tizimi nima?","o":["Kollaborativ va kontentga asoslangan usullarni birlashtirgan tizim","Faqat insonlar tavsiya beradigan tizim","Ikki serverda ishlaydigan tizim","Faqat reklamadan iborat tizim"],"a":0,"e":"Har birining zaif tomonini ikkinchisi qoplaydi."},
+   {"q":"Chatbot ishonchi 40% bo‘lsa, eng to‘g‘ri harakat?","o":["Aniqlashtiruvchi savol berish yoki operatorga ulash","Eng ehtimolli niyat bo‘yicha darhol amal bajarish","Suhbatni yopish","Tasodifiy javob berish"],"a":0,"e":"Past ishonch — inson nazorati."},
+   {"q":"Shaxsiylashtirishda qaysi amaliyot eng ko‘p etik xavf tug‘diradi?","o":["To‘lov qobiliyatiga qarab yashirin narx belgilash","«Nega bu tavsiya?» tugmasi","Shaxsiylashtirishni o‘chirish imkoniyati","Tavsiyalarga xilma-xillik qo‘shish"],"a":0,"e":"Yashirin narx kamsitilishi ishonchni buzadi va adolatsiz bo‘lishi mumkin."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Shaxsiy xizmatlarni intellektuallashtirishning qanday darajalari bor?</summary><p>Ommaviy xizmat → segmentatsiya → qoidaga asoslangan shaxsiylashtirish → SI/mashinali o‘qitish → generativ yordamchi va agentlar.</p></details>
+    <details class="qa"><summary>Kollaborativ va kontentga asoslangan filtrlash qanday farqlanadi?</summary><p>Kollaborativ — o‘xshash foydalanuvchilar xulqiga asoslanadi; kontentga asoslangan — mahsulot xususiyatlarini foydalanuvchi qiziqishlariga solishtiradi.</p></details>
+    <details class="qa"><summary>Kosinus o‘xshashlik qanday hisoblanadi va nima ko‘rsatadi?</summary><p>cos = (a·b) / (|a|·|b|). 1 ga yaqin — didlar profili o‘xshash, 0 — umumiylik yo‘q.</p></details>
+    <details class="qa"><summary>Sovuq start muammosi nima va uni qanday yumshatish mumkin?</summary><p>Yangi foydalanuvchi yoki mahsulot haqida ma’lumot yo‘qligi. Yechimlar: ommabop mahsulotlar, kontentga asoslangan usul, ro‘yxatdan o‘tishda qiziqishlarni so‘rash.</p></details>
+    <details class="qa"><summary>Chatbotda niyat aniqlash va ishonch chegarasi nima uchun kerak?</summary><p>Niyat — xabarning maqsadi; ishonch chegarasi past ishonchli holatlarda noto‘g‘ri harakat o‘rniga aniqlashtirish yoki operatorga uzatishni ta’minlaydi.</p></details>
+    <details class="qa"><summary>Shaxsiylashtirishning asosiy etik xavflarini sanang.</summary><p>Maxfiylik buzilishi, roziliksiz ma’lumot yig‘ish, filtr pufagi, narx va shartlarda kamsitish, zaif guruhlarni manipulyatsiya qilish, shaffoflik yo‘qligi.</p></details>
+    <details class="qa"><summary>«Nega bu tavsiya?» funksiyasi qanday tamoyilni amalga oshiradi?</summary><p>Shaffoflik va tushuntiriluvchanlikni: mijoz tavsiya sababini tushunadi, xato bo‘lsa — tuzatishi mumkin.</p></details>
+    <details class="qa"><summary>Davlat xizmatlarini shaxsiylashtirishga misol keltiring.</summary><p>Proaktiv xizmatlar: fuqaroga hujjat muddati tugashi haqida eslatma, huquqi bo‘lgan nafaqa yoki imtiyozni o‘zi taklif qilish — rozilik va ma’lumotlar himoyasi doirasida.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim topshirig‘i (6 soat, 12-hafta): <b>«AI ta’sirini quyidagi yo‘nalishlar bo‘yicha o‘rganing: mehnat bozori; biznes; davlat boshqaruvi; ta’lim; tibbiyot; ilmiy tadqiqot; media va kommunikatsiya. Har bir yo‘nalish uchun: AI imkoniyati → kutilayotgan o‘zgarish → potensial xavf → inson roli modelini to‘ldiring.»</b></p>
+  <p>Ushbu amaliy mashg‘ulot doirasida modelni <b>shaxsiy xizmatlar</b> kesimida chuqurlashtiring: variantingizdagi xizmat qanday intellektuallashayotganini tahlil qiling.</p>
+  <ol class="num-list">
+    <li>Variantingizdagi xizmat uchun 12.1-jadvaldagi 5 daraja bo‘yicha «hozir qayerda, keyingi qadam qanday» tahlilini yozing.</li>
+    <li>«AI imkoniyati → kutilayotgan o‘zgarish → potensial xavf → inson roli» modelini shu xizmat uchun to‘ldiring.</li>
+    <li>Mas’uliyatli shaxsiylashtirish tekshiruv ro‘yxati (7 band) bo‘yicha xizmatni baholang va kamida 3 ta yaxshilash taklif qiling.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: shaxsiy xizmat"><script type="application/json">
+  ["Bank ilovasida shaxsiy keshbek va tejash maslahatlari.","Onlayn do‘konda mahsulot tavsiyalari va shaxsiy chegirmalar.","Taksi ilovasida marshrut, narx va haydovchi tanlash.","Musiqa va video xizmatida shaxsiy tavsiyalar.","Til o‘rganish ilovasida adaptiv mashqlar.","Poliklinikada qabulga yozilish va eslatmalar.","Mobil operatorda shaxsiy tarif tavsiyasi.","Davlat xizmatlari portalida proaktiv xizmatlar.","Sug‘urta kompaniyasida shaxsiy polis narxi.","Fitnes ilovasida mashg‘ulot va ovqatlanish rejasi.","Kitob do‘konida kitob tavsiyalari va o‘qish rejasi.","Universitetning talabalar uchun SI-maslahatchi xizmati."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Intellektuallashtirish darajalari bo‘yicha tahlil asoslangan</td><td>1</td></tr>
+    <tr><td>To‘rt bosqichli model to‘liq va real hayotga mos</td><td>2</td></tr>
+    <tr><td>Tekshiruv ro‘yxati bo‘yicha baho va yaxshilash takliflari</td><td>1</td></tr>
+    <tr><td>Manbalar, rasmiylashtirish va xulosalar</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Darajalar</b>Ommaviy → segment → qoida → SI → generativ yordamchi.</div>
+    <div><b>Kollaborativ filtrlash</b>«Sizga o‘xshaganlar buni yoqtirgan» — kosinus o‘xshashlik.</div>
+    <div><b>Kontentga asoslangan</b>Mahsulot xususiyatlari ↔ qiziqishlar; sovuq startga yordam beradi.</div>
+    <div><b>Chatbot</b>Niyat + ishonch; past ishonch va nozik mavzu — operatorga.</div>
+    <div><b>Shaffoflik</b>«Nega bu tavsiya?» — ishonch va xatoni tuzatish vositasi.</div>
+    <div><b>Rozilik</b>Aniq, ixtiyoriy, qaytarib olinadigan.</div>
+    <div><b>Chegaralar</b>Yashirin narx kamsitilishi, filtr pufagi, zaif guruhlar manipulyatsiyasi — yo‘q.</div>
+  </div>
+</section>

@@ -1,0 +1,450 @@
+<!--meta
+{
+  "lead": "SI modeli qanchalik aqlli bo‘lmasin, unga «iflos» ma’lumot bersangiz — natija ham iflos bo‘ladi. Bugun qo‘l bilan ishlash kuni: shartli «Vodiy Savdo» MCHJ ning savdo ma’lumotlarini <b>inventarizatsiya qilasiz</b>, <b>sifatini tekshirasiz</b>, <b>tozalaysiz</b> va oddiy <b>ETL quvuri</b>ni yig‘asiz. Oxirida — boss level: butun quvurni bitta dasturda ishga tushirish.",
+  "goals": [
+    "ma’lumot resurslari, ma’lumotlar boshqaruvi (data governance) va ma’lumotlar muhandisligi tushunchalarini farqlay olasiz",
+    "ma’lumot sifatining asosiy o‘lchamlari (to‘liqlik, yagonalik, izchillik, yaroqlilik, dolzarblik, aniqlik) bo‘yicha jadvalni audit qila olasiz",
+    "takrorlar, bo‘sh qiymatlar, noto‘g‘ri formatlar kabi xatolarni topib tozalay olasiz va ularning iqtisodiy ko‘rsatkichlarga ta’sirini baholay olasiz",
+    "ETL (Extract – Transform – Load) quvurining bosqichlarini tuzib, oddiy SQL va Python amallari bilan bajara olasiz",
+    "korxona uchun ma’lumotlar katalogi va ma’lumot egalari (data owner, steward) rollarini belgilay olasiz"
+  ],
+  "z": "Toza ma’lumot — aqlli qaror",
+  "pyto": "Amaliyot qoidasi: <b>avval o‘lchang, keyin tozalang</b>. Har bir tozalash amalidan oldin va keyin yozuvlar sonini va asosiy ko‘rsatkichni (masalan, jami tushum) yozib boring — shunda nima o‘zgarganini isbotlay olasiz 🪙"
+}
+-->
+<div class="hook"><b class="q">Nega hisobotda Andijon savdosi ikki baravar ko‘p chiqdi?</b><p>«Vodiy Savdo» buxgalteri oylik hisobotni ochdi va hayron qoldi: Andijon filiali tushumi rekord darajada! Keyin ma’lum bo‘ldiki, kassa dasturi uzilib-ulanganda bir xil cheklar <b>ikki marta</b> yuklangan, «Andijon», «ANDIJON» va « andijon» esa uchta alohida hudud deb hisoblangan. Agar shu ma’lumot asosida SI modeli kelasi oy uchun tovar buyurtma qilganida — ombor ortiqcha tovarga to‘lib ketardi. Bugun shunday xatolarni topishni va tuzatishni o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Ma’lumot resursi","d":"Tashkilot uchun qiymatga ega bo‘lgan ma’lumotlar to‘plami: mijozlar bazasi, savdo tarixi, hisob-fakturalar, sensor ma’lumotlari. Iqtisodiy aktiv kabi boshqariladi."},
+   {"t":"Ma’lumotlar boshqaruvi (data governance)","d":"Ma’lumotlar uchun qoidalar, mas’ul shaxslar, sifat standartlari va kirish huquqlarini belgilovchi tizim."},
+   {"t":"Ma’lumotlar muhandisligi (data engineering)","d":"Ma’lumotlarni yig‘ish, tozalash, o‘zgartirish, saqlash va tahlilchilarga yetkazib berish quvurlarini loyihalash va qurish faoliyati."},
+   {"t":"ETL","d":"Extract – Transform – Load: manbadan olish → tozalash va o‘zgartirish → omborga yuklash. ELT variantida avval yuklanib, keyin ombor ichida o‘zgartiriladi."},
+   {"t":"Ma’lumotlar ombori (data warehouse)","d":"Tahlil uchun tuzilgan, tozalangan va birlashtirilgan ma’lumotlar saqlanadigan markaziy baza."},
+   {"t":"Ma’lumotlar ko‘li (data lake)","d":"Har xil formatdagi xom ma’lumotlar (jadval, matn, rasm, log) asl ko‘rinishida saqlanadigan ombor."},
+   {"t":"Metama’lumot","d":"Ma’lumot haqidagi ma’lumot: ustun nomi, turi, manbasi, egasi, yangilanish sanasi. Ma’lumotlar katalogining asosi."},
+   {"t":"Ma’lumot egasi va styuardi","d":"Data owner — ma’lumot uchun biznes jihatidan javobgar rahbar; data steward — kundalik sifat va qoidalarga rioya qilishni ta’minlovchi mutaxassis."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <p>Ma’lumot ham xom ashyo kabi: uni qazib olish, tozalash, qayta ishlash va iste’molchiga yetkazish kerak. SI va tahlil — bu zanjirning oxirgi bo‘g‘ini. Amalda tahlil loyihalarida vaqtning katta qismi aynan ma’lumotni tayyorlashga ketadi.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 760 150" role="img" aria-label="Ma’lumot hayotiy sikli">
+      <g font-family="Inter, sans-serif" font-size="13" text-anchor="middle">
+        <rect x="10" y="45" width="110" height="60" rx="12" style="fill:var(--surface-2);stroke:var(--accent)" stroke-width="2"/><text x="65" y="72" style="fill:var(--text)" font-weight="700">Yig‘ish</text><text x="65" y="92" style="fill:var(--text-2)" font-size="11">kassa, sayt, 1C</text>
+        <rect x="160" y="45" width="110" height="60" rx="12" style="fill:var(--surface-2);stroke:var(--accent)" stroke-width="2"/><text x="215" y="72" style="fill:var(--text)" font-weight="700">Saqlash</text><text x="215" y="92" style="fill:var(--text-2)" font-size="11">baza, ko‘l</text>
+        <rect x="310" y="45" width="110" height="60" rx="12" style="fill:rgba(var(--accent-rgb),.14);stroke:var(--accent)" stroke-width="2"/><text x="365" y="72" style="fill:var(--text)" font-weight="700">Tozalash</text><text x="365" y="92" style="fill:var(--text-2)" font-size="11">sifat, standart</text>
+        <rect x="460" y="45" width="110" height="60" rx="12" style="fill:var(--surface-2);stroke:var(--accent)" stroke-width="2"/><text x="515" y="72" style="fill:var(--text)" font-weight="700">Tahlil / SI</text><text x="515" y="92" style="fill:var(--text-2)" font-size="11">hisobot, model</text>
+        <rect x="610" y="45" width="140" height="60" rx="12" style="fill:var(--surface-2);stroke:var(--accent-2)" stroke-width="2"/><text x="680" y="72" style="fill:var(--text)" font-weight="700">Arxiv / o‘chirish</text><text x="680" y="92" style="fill:var(--text-2)" font-size="11">saqlash muddati</text>
+        <g style="stroke:var(--muted)" stroke-width="2"><path d="M120 75h38M270 75h38M420 75h38M570 75h38"/></g>
+        <text x="380" y="135" style="fill:var(--accent)" font-size="12">Har bosqichda: mas’ul shaxs · kirish huquqi · sifat nazorati · xavfsizlik (data governance)</text>
+      </g>
+    </svg>
+    <figcaption><b>10.1-rasm.</b> Ma’lumotning hayotiy sikli va uni qamrab oluvchi boshqaruv</figcaption>
+  </figure>
+  <div class="table-wrap"><div class="cap">10.1-jadval. Ma’lumot sifatining asosiy o‘lchamlari</div>
+  <table><thead><tr><th>O‘lcham</th><th>Savol</th><th>Xato misoli</th></tr></thead><tbody>
+    <tr><td>To‘liqlik (completeness)</td><td>Kerakli qiymatlar bormi?</td><td>Narx ustuni bo‘sh</td></tr>
+    <tr><td>Yagonalik (uniqueness)</td><td>Takrorlar yo‘qmi?</td><td>Bitta chek ikki marta yozilgan</td></tr>
+    <tr><td>Izchillik (consistency)</td><td>Bir xil narsa bir xil yozilganmi?</td><td>«Andijon», «ANDIJON», « andijon»</td></tr>
+    <tr><td>Yaroqlilik (validity)</td><td>Qiymat qoidaga mosmi?</td><td>Sotuv soni −5, sana «31.02.2026»</td></tr>
+    <tr><td>Dolzarblik (timeliness)</td><td>Ma’lumot yangimi?</td><td>Narxlar jadvali yarim yil yangilanmagan</td></tr>
+    <tr><td>Aniqlik (accuracy)</td><td>Haqiqatga mosmi?</td><td>Mijoz telefoni boshqa odamniki</td></tr>
+  </tbody></table></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Takroriy yozuvlar jami tushumni sun’iy ravishda oshirib yuborishi mumkin.","a":true,"e":"Har bir takror summa yig‘indisiga yana bir marta qo‘shiladi."},
+   {"s":"«Toshkent» va «toshkent» kompyuter uchun har doim bir xil qiymat.","a":false,"e":"Satrlarni taqqoslash katta-kichik harf va bo‘sh joyga sezgir; standartlash kerak."},
+   {"s":"ETL dagi T harfi «Transfer» (ko‘chirish) degani.","a":false,"e":"Transform — o‘zgartirish va tozalash."},
+   {"s":"Data steward ma’lumot sifatini kundalik nazorat qiluvchi mutaxassis.","a":true,"e":"Ega (owner) biznes javobgarlikni oladi, styuard esa amaliy nazoratni."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ma’lumot muhandisligi" data-sub="10-amaliy">
+  <h2>Ma’lumot resurslarini boshqarish va ma’lumotlar muhandisligi</h2>
+  <p class="lead-p">Uchta namunaviy topshiriqni qadamma-qadam bajaramiz: ma’lumotlar inventarizatsiyasi, sifat auditi va tozalash, ETL quvuri. «Bajardim» tugmalarini bosib boring.</p>
+
+  <h3>Namunaviy topshiriq 1. Ma’lumotlar inventarizatsiyasi (katalog)</h3>
+  <p><b>Shart:</b> «Vodiy Savdo» MCHJ (3 ta do‘kon, onlayn sotuv, 25 xodim) qanday ma’lumot resurslariga ega ekanini aniqlang va ularning katalogini tuzing.</p>
+  <ol class="steps">
+    <li><div class="st-title">Manbalarni sanang</div><p>Kassa dasturi (cheklar), buxgalteriya dasturi (hisob-fakturalar, ish haqi), onlayn do‘kon sayti (buyurtmalar, mijozlar), Telegram-bot (murojaatlar), ombor jadvali (Excel).</p></li>
+    <li><div class="st-title">Har biriga metama’lumot yozing</div><p>Nomi, tarkibi (asosiy ustunlar), formati, yangilanish chastotasi, egasi, maxfiylik darajasi.</p></li>
+    <li><div class="st-title">Maxfiylikni belgilang</div><p><b>Ochiq</b> (narxlar ro‘yxati), <b>ichki</b> (savdo hajmi), <b>maxfiy</b> (mijoz telefonlari, ish haqi). Maxfiy ma’lumot SI servislariga yuborilmaydi (11-ma’ruza).</p></li>
+    <li><div class="st-title">Egalarni tayinlang</div><p>Savdo ma’lumotlari egasi — tijorat direktori; styuard — savdo tahlilchisi; ish haqi egasi — bosh buxgalter.</p></li>
+  </ol>
+  <div class="table-wrap"><div class="cap">10.2-jadval. Ma’lumotlar katalogi namunasi</div>
+  <table><thead><tr><th>Resurs</th><th>Asosiy maydonlar</th><th>Format</th><th>Yangilanish</th><th>Egasi</th><th>Maxfiylik</th></tr></thead><tbody>
+    <tr><td>Kassa cheklari</td><td>sana, do‘kon, mahsulot, soni, narx</td><td>Baza (SQL)</td><td>Real vaqt</td><td>Tijorat direktori</td><td>Ichki</td></tr>
+    <tr><td>Mijozlar bazasi</td><td>ism, telefon, shahar, bonus karta</td><td>Baza (SQL)</td><td>Kunlik</td><td>Marketing boshlig‘i</td><td>Maxfiy</td></tr>
+    <tr><td>Ombor qoldig‘i</td><td>mahsulot, qoldiq, minimal zaxira</td><td>Excel</td><td>Haftalik</td><td>Omborchi</td><td>Ichki</td></tr>
+    <tr><td>Telegram murojaatlari</td><td>sana, matn, javob holati</td><td>Matn (JSON)</td><td>Real vaqt</td><td>Mijozlar xizmati</td><td>Maxfiy</td></tr>
+  </tbody></table></div>
+
+  <h3>Namunaviy topshiriq 2. Sifat auditi va tozalash</h3>
+  <p><b>Shart:</b> «Vodiy Savdo»ning bir kunlik savdo jadvalida 12 ta yozuv bor. Sifat muammolarini aniqlang, ularni tozalang va <b>jami tushum</b> qanday o‘zgarganini kuzating. Har bir tugma — bitta tozalash amali. Tartibi ham muhim: avval standartlash, keyin takrorlarni olib tashlash!</p>
+
+  <div class="card" id="a10-cl">
+    <style>
+      #a10-cl .a10-t{width:100%;border-collapse:collapse;font-size:.86rem}
+      #a10-cl .a10-t th,#a10-cl .a10-t td{padding:5px 7px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+      #a10-cl .a10-t tr.dup td{background:rgba(251,191,36,.18)}
+      #a10-cl .a10-t td.err{background:rgba(251,113,133,.25);font-weight:700}
+      #a10-cl .a10-t td.fix{background:rgba(52,211,153,.18)}
+      #a10-cl .a10-btn{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+      #a10-cl .a10-btn button[disabled]{opacity:.45;cursor:default}
+      #a10-cl .a10-k{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+      @media (max-width:640px){#a10-cl .a10-k{grid-template-columns:1fr 1fr}}
+      #a10-cl .a10-k div{padding:10px;border-radius:12px;background:var(--surface-2);font-size:.82rem}
+      #a10-cl .a10-k b{display:block;font:700 1.25rem var(--f-mono)}
+      #a10-cl .a10-bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:5px}
+      #a10-cl .a10-bar span{display:block;height:100%;transition:width .4s}
+      #a10-cl .a10-log{margin-top:10px;font:.84rem var(--f-mono);white-space:pre-wrap;padding:10px 12px;border-radius:12px;background:var(--surface-2);max-height:180px;overflow:auto}
+      #a10-cl .a10-kpi{margin-top:8px;padding:10px 14px;border-radius:12px;border:1px dashed var(--accent);font-weight:600}
+    </style>
+    <h4 style="margin-top:0">🧹 Ma’lumot tozalash dashboardi — «Vodiy Savdo», 15-oktabr</h4>
+    <div class="table-wrap"><table class="a10-t"><thead><tr><th>#</th><th>chek</th><th>hudud</th><th>mahsulot</th><th>soni</th><th>narx</th><th>summa</th></tr></thead><tbody class="a10-b"></tbody></table></div>
+    <div class="a10-btn">
+      <button class="btn sm a10-a" data-a="std" type="button">1. Hudud nomlarini standartlash</button>
+      <button class="btn sm a10-a" data-a="dup" type="button">2. Takrorlarni o‘chirish</button>
+      <button class="btn sm a10-a" data-a="nul" type="button">3. Narxi yo‘q yozuvlarni karantinga</button>
+      <button class="btn sm a10-a" data-a="neg" type="button">4. Yaroqsiz sonlarni karantinga</button>
+      <button class="btn sm a10-rs" type="button">↺ Qaytadan</button>
+    </div>
+    <div class="a10-k"></div>
+    <div class="a10-kpi"></div>
+    <div class="a10-log"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a10-cl'); if(!w) return;
+    var RAW=[[1001,'Andijon','Shakar 1 kg',20,14000],[1002,'ANDIJON','Un 2 kg',10,22000],[1003,'Namangan','Yog‘ 1 l',15,26000],[1002,' andijon','Un 2 kg',10,22000],[1004,'Farg‘ona','Choy 100 g',30,9000],[1005,'namangan ','Guruch 1 kg',25,null],[1006,'Andijon','Shakar 1 kg',-4,14000],[1007,'Farg‘ona','Un 2 kg',12,22000],[1004,'farg‘ona','Choy 100 g',30,9000],[1008,'Namangan','Makaron',40,8000],[1009,'Andijon','Yog‘ 1 l',0,26000],[1010,'Andijon','Guruch 1 kg',18,17000]];
+    var rows,done,log,base;
+    var tb=w.querySelector('.a10-b'),kp=w.querySelector('.a10-k'),kpi=w.querySelector('.a10-kpi'),lg=w.querySelector('.a10-log');
+    function cap(s){s=s.trim().toLowerCase();return s.charAt(0).toUpperCase()+s.slice(1);}
+    function sum(rs){return rs.reduce(function(a,r){return a+((r[3]>0&&r[4])?r[3]*r[4]:0);},0);}
+    function fmt(n){return n.toLocaleString('ru-RU').replace(/,/g,' ');}
+    function key(r){return [r[0],r[1],r[2],r[3],r[4]].join('|');}
+    function metrics(){
+      var n=rows.length,nul=rows.filter(function(r){return r[4]===null;}).length,neg=rows.filter(function(r){return !(r[3]>0);}).length;
+      var reg={};rows.forEach(function(r){reg[r[1]]=1;});var regs=Object.keys(reg).length;
+      var seen={},dup=0;rows.forEach(function(r){var k=[r[0],cap(r[1]),r[2]].join('|');if(seen[k])dup++;seen[k]=1;});
+      var M=[['To‘liqlik',n?1-nul/n:1,nul+' ta bo‘sh narx'],['Yagonalik',n?1-dup/n:1,dup+' ta takror'],['Izchillik',regs<=3?1:3/regs,regs+' xil hudud yozuvi (3 bo‘lishi kerak)'],['Yaroqlilik',n?1-neg/n:1,neg+' ta yaroqsiz son']];
+      kp.innerHTML=M.map(function(m){var p=Math.round(m[1]*100),c=p>=99?'var(--ok)':p>=80?'var(--warn)':'var(--bad)';return '<div>'+m[0]+'<b style="color:'+c+'">'+p+'%</b><span style="color:var(--text-2)">'+m[2]+'</span><div class="a10-bar"><span style="width:'+p+'%;background:'+c+'"></span></div></div>';}).join('');
+      var s=sum(rows);var regSum={};rows.forEach(function(r){if(r[3]>0&&r[4]){var k=r[1];regSum[k]=(regSum[k]||0)+r[3]*r[4];}});
+      kpi.innerHTML='💰 Jami tushum: <span style="font-family:var(--f-mono)">'+fmt(s)+'</span> so‘m'+(s!==base?' <span style="color:var(--text-2)">(boshida '+fmt(base)+' — farq '+fmt(base-s)+' so‘m)</span>':'')+'<br>🗺 Hududlar bo‘yicha: '+Object.keys(regSum).sort().map(function(k){return '«'+k+'» '+fmt(regSum[k]);}).join(' · ');
+    }
+    function draw(){
+      var seen={};tb.innerHTML=rows.map(function(r,i){var k=[r[0],cap(r[1]),r[2]].join('|'),d=seen[k];seen[k]=1;
+        var rc=(r[1]!==cap(r[1]))?' class="err"':(done.std?' class="fix"':'');
+        return '<tr'+(d?' class="dup"':'')+'><td>'+(i+1)+'</td><td>'+r[0]+'</td><td'+rc+'>«'+r[1]+'»</td><td>'+r[2]+'</td><td'+(r[3]>0?'':' class="err"')+'>'+r[3]+'</td><td'+(r[4]===null?' class="err">NULL':'>'+fmt(r[4]))+'</td><td>'+(r[3]>0&&r[4]?fmt(r[3]*r[4]):'—')+'</td></tr>';}).join('');
+      metrics();lg.textContent=log.join('\n');
+      w.querySelectorAll('.a10-a').forEach(function(b){b.disabled=!!done[b.dataset.a];});
+    }
+    function reset(){rows=RAW.map(function(r){return r.slice();});done={};base=sum(rows);log=['Boshlang‘ich holat: '+rows.length+' ta yozuv. Sariq qator — takror, qizil katak — xato.'];draw();}
+    w.addEventListener('click',function(e){var b=e.target.closest('.a10-a');if(!b||b.disabled)return;var a=b.dataset.a,n0=rows.length;
+      if(a==='std'){var c=0;rows.forEach(function(r){var v=cap(r[1]);if(v!==r[1]){r[1]=v;c++;}});log.push('✓ Standartlash: '+c+' ta hudud nomi tuzatildi (TRIM + bosh harf).');}
+      if(a==='dup'){var s={},out=[];rows.forEach(function(r){var k=key(r);if(!s[k]){s[k]=1;out.push(r);}});rows=out;log.push('✓ Takrorlar: '+(n0-rows.length)+' ta o‘chirildi.'+(done.std?'':' ⚠ Diqqat: standartlashdan OLDIN bajarildi — «ANDIJON» va « andijon» har xil deb qaraldi, ayrim takrorlar qolib ketdi!'));}
+      if(a==='nul'){rows=rows.filter(function(r){return r[4]!==null;});log.push('✓ Karantin: narxi yo‘q '+(n0-rows.length)+' ta yozuv alohida jadvalga o‘tkazildi (o‘chirilmadi — narxni aniqlab, qaytariladi).');}
+      if(a==='neg'){rows=rows.filter(function(r){return r[3]>0;});log.push('✓ Karantin: soni ≤ 0 bo‘lgan '+(n0-rows.length)+' ta yozuv ajratildi (qaytarish yoki kiritish xatosi — tekshiriladi).');}
+      done[a]=1;
+      if(done.std&&done.dup&&done.nul&&done.neg)log.push('🎉 Tayyor! Toza jadval: '+rows.length+' ta yozuv. Endi bu ma’lumotni hisobot va SI modeliga berish mumkin.');
+      draw();});
+    w.querySelector('.a10-rs').addEventListener('click',reset);
+    reset();
+  })();
+  </script>
+  <div class="callout tip"><span class="ct">Xulosa qiling</span><p>Tozalashdan keyin jami tushum qanchaga kamaydi? Bu farq — «iflos» ma’lumot tufayli rahbariyatga noto‘g‘ri ko‘rsatilgan summa. Eslatma: noto‘g‘ri yozuvlarni darhol <b>o‘chirmang</b>, balki <b>karantin</b>ga (alohida jadvalga) o‘tkazing — keyin sababini aniqlab, tuzatish mumkin.</p></div>
+
+  <h3>Namunaviy topshiriq 3. Oddiy ETL quvuri</h3>
+  <p><b>Shart:</b> filiallardan kelgan matnli savdo yozuvlarini (Extract) tozalab (Transform), hududlar bo‘yicha jamlangan jadvalga (Load) aylantirish. Quyidagi Python kodi quvurning har bir bosqichini alohida funksiya qilib ko‘rsatadi. Ishga tushiring, keyin ma’lumotga yangi qator qo‘shib ko‘ring.</p>
+  <ol class="steps">
+    <li><div class="st-title">Extract (olish)</div><p>Manbadan xom qatorlarni o‘qiymiz. Real hayotda bu — kassa bazasi, CSV fayl yoki API.</p></li>
+    <li><div class="st-title">Transform (o‘zgartirish)</div><p>Bo‘sh joylarni olib tashlash, hudud nomini standartlash, son va narxni tekshirish, takrorlarni o‘chirish.</p></li>
+    <li><div class="st-title">Load (yuklash)</div><p>Natijani omborga — bizning holatda lug‘atga (hudud → tushum) yozamiz va hisobot chiqaramiz.</p></li>
+  </ol>
+  <div class="w-py" data-title="ETL quvuri: Extract → Transform → Load" data-desc="▶ bilan ishga tushiring. XOM ro‘yxatiga o‘z qatoringizni qo‘shib, natija qanday o‘zgarishini kuzating.">
+  <script type="text/plain" class="kod">
+XOM = [
+    "1001; Andijon ;Shakar;20;14000",
+    "1002;ANDIJON;Un;10;22000",
+    "1002; andijon;Un;10;22000",
+    "1003;Namangan;Yog‘;15;26000",
+    "1004;namangan ;Guruch;25;",
+    "1005;Farg‘ona;Choy;-3;9000",
+]
+
+def extract(qatorlar):
+    return [q.split(";") for q in qatorlar]
+
+def transform(yozuvlar):
+    toza, korilgan, rad = [], set(), 0
+    for chek, hudud, mahsulot, soni, narx in yozuvlar:
+        hudud = hudud.strip().capitalize()
+        if not soni.strip().isdigit() or not narx.strip().isdigit() or int(soni) <= 0:
+            rad += 1
+            continue
+        kalit = (chek.strip(), hudud, mahsulot.strip())
+        if kalit in korilgan:
+            continue
+        korilgan.add(kalit)
+        toza.append((hudud, int(soni) * int(narx)))
+    return toza, rad
+
+def load(toza):
+    ombor = {}
+    for hudud, summa in toza:
+        ombor[hudud] = ombor.get(hudud, 0) + summa
+    return ombor
+
+toza, rad = transform(extract(XOM))
+ombor = load(toza)
+for hudud in sorted(ombor):
+    print(f"{hudud}: {ombor[hudud]} so‘m")
+print("Karantinga:", rad, "ta yozuv")
+  </script></div>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Natijani oldindan ayting"><script type="application/json">
+  [{"t":"Tartib muhimmi?","task":"<p>Jadvalda «ANDIJON;Un;10» va « andijon;Un;10» bor (bir xil chek). Avval <b>takrorlarni o‘chirish</b>, keyin <b>standartlash</b> bajarildi.</p>","predict":{"q":"Nechta yozuv qoladi?","o":["1 ta","2 ta","0 ta","Xato chiqadi"],"a":1},"result":"2 ta — takror ushlanmadi.","why":"Takrorni qidirish paytida «ANDIJON» va « andijon» hali har xil satr edi. Standartlash takrorlarni o‘chirishdan oldin bajarilishi kerak.","more":"Qoida: avval normallashtirish, keyin solishtirish."},
+   {"t":"Bo‘sh narx","task":"<p>Excel’da jami tushum <code>=SUM(G2:G13)</code> bilan hisoblanadi. Bir qatorda narx bo‘sh, shuning uchun summa ustuni ham bo‘sh.</p>","predict":{"q":"Jami tushum qanday chiqadi?","o":["Xato (#VALUE!)","Bo‘sh katak hisobga olinmay, kamroq summa chiqadi","Bo‘sh katak o‘rtacha narx bilan to‘ldiriladi","Jadval ochilmaydi"],"a":1},"result":"SUM bo‘sh kataklarni o‘tkazib yuboradi.","why":"Xato ko‘rinmaydi — bu eng xavflisi: hisobot «toza» ko‘rinadi, lekin tushum kam ko‘rsatilgan.","more":"Shuning uchun to‘liqlik o‘lchami alohida tekshiriladi (COUNTBLANK)."},
+   {"t":"Manfiy son","task":"<p>Kassada «soni = −4» yozuvi bor. Tahlilchi uni jadvaldan o‘chirib tashladi.</p>","predict":{"q":"Eng to‘g‘ri yondashuv qaysi edi?","o":["O‘chirish to‘g‘ri — xato ma’lumot keraksiz","Karantinga olib, sababini aniqlash (qaytarishmi yoki kiritish xatosimi)","4 ga almashtirish","Hammasini 0 qilish"],"a":1},"result":"Karantin va tekshiruv.","why":"Manfiy son tovar qaytarilganini bildirishi mumkin — bu real iqtisodiy hodisa. Uni o‘chirish tushum va qoldiq hisobini buzadi.","more":"Ma’lumot styuardi bunday qoidalarni (qaytarish qanday yoziladi) hujjatlashtiradi."},
+   {"t":"Katalogda maxfiylik","task":"<p>Marketolog SI servisidan mijozlar segmentatsiyasini so‘ramoqchi va to‘liq mijozlar bazasini (ism, telefon, xaridlar) yuklamoqchi.</p>","predict":{"q":"Ma’lumotlar boshqaruvi nuqtayi nazaridan qanday qilish kerak?","o":["Yuklash mumkin — tez natija muhim","Ism va telefonni olib tashlab (anonimlashtirib), faqat xarid ko‘rsatkichlarini yuborish va ruxsat olish","Bazani ijtimoiy tarmoqqa joylash","Hech narsa qilmaslik"],"a":1},"result":"Anonimlashtirish + ma’lumot egasining ruxsati.","why":"Mijozlar bazasi katalogda «maxfiy» deb belgilangan. Segmentatsiya uchun shaxsiy identifikatorlar kerak emas.","more":"Bu — «ma’lumotlarni minimallashtirish» tamoyilining amaliy qo‘llanishi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Oson → qiyin tartibida 7 ta topshiriq. Har biri avtomatik tekshiriladi. SQL topshiriqlarida jadval nomi — <code>savdo</code>, ustunlar: <code>chek, hudud, mahsulot, soni, narx</code>.</p>
+
+  <div class="w-order" data-title="1. ETL quvurini yig‘ing" data-desc="Kassa ma’lumotlaridan oylik hisobotgacha bo‘lgan qadamlarni to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Kassa bazasidan kunlik cheklarni olish (Extract)","Bo‘sh joylarni olib tashlash va hudud nomlarini standartlash","Takroriy cheklarni o‘chirish","Yaroqsiz yozuvlarni karantinga ajratish","Hududlar va mahsulotlar bo‘yicha jamlash","Ma’lumotlar omboriga yuklash (Load)","Dashboard va SI prognoz modelini yangilash"]
+  </script></div>
+
+  <div class="w-match" data-title="2. Sifat o‘lchami va xato" data-desc="Har bir xatoni u buzgan sifat o‘lchami bilan juftlang."><script type="application/json">
+  [["Mijoz telefoni ustunida 30% bo‘sh","To‘liqlik"],["Bitta buyurtma ikki marta yozilgan","Yagonalik"],["«Toshkent sh.» va «Toshkent shahri»","Izchillik"],["Tug‘ilgan yil: 2087","Yaroqlilik"],["Narxlar ro‘yxati 8 oy yangilanmagan","Dolzarblik"],["Mahsulot og‘irligi 1 kg o‘rniga 10 kg yozilgan","Aniqlik"]]
+  </script></div>
+
+  <div class="w-quiz" data-title="3. Rollar va tushunchalar"><script type="application/json">
+  [{"q":"Savdo ma’lumotlari uchun biznes jihatidan javobgar rahbar kim?","o":["Ma’lumot egasi (data owner)","Ma’lumot styuardi","Ma’lumot muhandisi","Har bir kassir"],"a":0,"e":"Ega qoidalarni tasdiqlaydi va kirish huquqi beradi."},
+   {"q":"Har xil formatdagi xom ma’lumotlar (log, rasm, jadval) asl holida saqlanadigan joy?","o":["Ma’lumotlar ko‘li (data lake)","Ma’lumotlar ombori (data warehouse)","Excel shabloni","Arxiv qog‘ozlari"],"a":0,"e":"Ombor — tuzilgan va tozalangan; ko‘l — xom va xilma-xil."},
+   {"q":"Ma’lumotlarni yig‘ish va tozalash quvurlarini quruvchi mutaxassis?","o":["Ma’lumotlar muhandisi (data engineer)","Kadrlar bo‘limi xodimi","Marketolog","Yurist"],"a":0,"e":"Data engineering — quvurlar va infratuzilma."},
+   {"q":"Ustun nomi, turi, manbasi, egasi, yangilanish sanasi — bu nima?","o":["Metama’lumot","Xom ma’lumot","Takroriy ma’lumot","Shifrlangan ma’lumot"],"a":0,"e":"Ma’lumot haqidagi ma’lumot — katalog asosi."}]
+  </script></div>
+
+  <div class="w-sql" data-title="4. Hududlar bo‘yicha toza tushum (SQL)" data-desc="Faqat soni > 0 va narxi bor (NOT NULL) yozuvlar bo‘yicha har bir hudud tushumini (soni*narx) hisoblang. Ustunlar: hudud, tushum. Hudud bo‘yicha alifbo tartibida.">
+  <script type="text/plain" class="baza">
+CREATE TABLE savdo(chek INTEGER, hudud TEXT, mahsulot TEXT, soni INTEGER, narx INTEGER);
+INSERT INTO savdo VALUES (1001,'Andijon','Shakar',20,14000),(1002,'Andijon','Un',10,22000),(1003,'Namangan','Yog‘',15,26000),(1004,'Farg‘ona','Choy',30,9000),(1005,'Namangan','Guruch',25,NULL),(1006,'Andijon','Shakar',-4,14000),(1007,'Farg‘ona','Un',12,22000),(1008,'Namangan','Makaron',40,8000),(1009,'Andijon','Yog‘',0,26000);
+  </script>
+  <script type="text/plain" class="kod">
+SELECT hudud, SUM(soni * narx) AS tushum
+FROM savdo
+-- shu yerga WHERE shartini yozing
+GROUP BY hudud
+ORDER BY hudud;
+  </script>
+  <script type="text/plain" class="yechim">
+SELECT hudud, SUM(soni * narx) AS tushum
+FROM savdo
+WHERE soni > 0 AND narx IS NOT NULL
+GROUP BY hudud
+ORDER BY hudud;
+  </script></div>
+
+  <div class="w-sql" data-title="5. Takroriy cheklarni toping (SQL)" data-desc="Bir xil chek raqami bir necha marta uchraydigan yozuvlarni toping. Ustunlar: chek, nechta (COUNT). Chek raqami bo‘yicha o‘sish tartibida.">
+  <script type="text/plain" class="baza">
+CREATE TABLE savdo(chek INTEGER, hudud TEXT, mahsulot TEXT, soni INTEGER, narx INTEGER);
+INSERT INTO savdo VALUES (1001,'Andijon','Shakar',20,14000),(1002,'Andijon','Un',10,22000),(1002,'Andijon','Un',10,22000),(1003,'Namangan','Yog‘',15,26000),(1004,'Farg‘ona','Choy',30,9000),(1004,'Farg‘ona','Choy',30,9000),(1004,'Farg‘ona','Choy',30,9000),(1005,'Namangan','Guruch',25,17000);
+  </script>
+  <script type="text/plain" class="kod">
+SELECT chek, COUNT(*) AS nechta
+FROM savdo
+GROUP BY chek
+-- guruhlarni filtrlash uchun HAVING ishlatiladi
+ORDER BY chek;
+  </script>
+  <script type="text/plain" class="yechim">
+SELECT chek, COUNT(*) AS nechta
+FROM savdo
+GROUP BY chek
+HAVING COUNT(*) > 1
+ORDER BY chek;
+  </script></div>
+
+  <div class="w-sql" data-title="6. Hudud nomlarini standartlang (UPDATE)" data-desc="Hudud nomlaridagi bo‘sh joylarni olib tashlang va «Birinchi harf katta, qolgani kichik» ko‘rinishga keltiring (Andijon, Namangan). Bitta UPDATE yozing. Maslahat: TRIM, UPPER, LOWER, SUBSTR va || (satrlarni ulash)." data-tekshir="SELECT DISTINCT hudud FROM savdo ORDER BY hudud">
+  <script type="text/plain" class="baza">
+CREATE TABLE savdo(chek INTEGER, hudud TEXT, mahsulot TEXT, soni INTEGER, narx INTEGER);
+INSERT INTO savdo VALUES (1001,'Andijon','Shakar',20,14000),(1002,'ANDIJON','Un',10,22000),(1003,' andijon','Yog‘',5,26000),(1004,'namangan ','Choy',30,9000),(1005,'NAMANGAN','Guruch',25,17000),(1006,'Namangan','Un',8,22000);
+  </script>
+  <script type="text/plain" class="kod">
+UPDATE savdo
+SET hudud = TRIM(hudud);
+-- hozircha faqat bo‘sh joy olib tashlandi; harflarni ham standartlang
+SELECT DISTINCT hudud FROM savdo ORDER BY hudud;
+  </script>
+  <script type="text/plain" class="yechim">
+UPDATE savdo
+SET hudud = UPPER(SUBSTR(TRIM(hudud), 1, 1)) || LOWER(SUBSTR(TRIM(hudud), 2));
+SELECT DISTINCT hudud FROM savdo ORDER BY hudud;
+  </script></div>
+
+  <div class="w-py" data-title="7. To‘liqlik auditi (Python)" data-desc="Birinchi qatorda yozuvlar soni n, keyin n ta qator «ism;telefon;shahar». Kamida bitta maydoni bo‘sh (bo‘sh joylardan tashqari hech narsa yo‘q) bo‘lgan yozuvlarni sanang. Chiqish: «To‘liq: A» va «Bo‘sh maydonli: B» (ikki qatorda). Kod tayyor — faqat shartni yozing." data-stdin="4\nAli;901234567;Andijon\nVali;;Namangan\nSoli;933334455; \nGuli;911112233;Farg‘ona">
+  <script type="text/plain" class="kod">
+n = int(input())
+toliq = 0
+bosh = 0
+for _ in range(n):
+    maydonlar = input().split(";")
+    # shart: maydonlardan birortasi strip() qilingach bo‘sh satr bo‘lsa
+    if False:
+        bosh += 1
+    else:
+        toliq += 1
+print("To‘liq:", toliq)
+print("Bo‘sh maydonli:", bosh)
+  </script>
+  <script type="application/json" class="testlar">[{"in":"4\nAli;901234567;Andijon\nVali;;Namangan\nSoli;933334455; \nGuli;911112233;Farg‘ona","out":"To‘liq: 2\nBo‘sh maydonli: 2","nom":"namuna"},{"in":"3\nA;1;X\nB;2;Y\nC;3;Z","out":"To‘liq: 3\nBo‘sh maydonli: 0","nom":"hammasi to‘liq"},{"in":"2\n;;\n  ;5;Q","out":"To‘liq: 0\nBo‘sh maydonli: 2","nom":"faqat bo‘sh joy ham bo‘sh hisoblanadi"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+toliq = 0
+bosh = 0
+for _ in range(n):
+    maydonlar = input().split(";")
+    if any(m.strip() == "" for m in maydonlar):
+        bosh += 1
+    else:
+        toliq += 1
+print("To‘liq:", toliq)
+print("Bo‘sh maydonli:", bosh)
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Takrorlarni standartlashdan oldin o‘chirish</td><td>« andijon» va «Andijon» har xil deb qaraladi, takrorlar qoladi</td><td>Avval TRIM + yagona registr, keyin takror qidirish</td></tr>
+    <tr><td>Xato yozuvlarni darhol o‘chirish</td><td>Qaytarishlar, kiritish xatolari izsiz yo‘qoladi</td><td>Karantin jadvali va sababini aniqlash</td></tr>
+    <tr><td>Bo‘sh qiymatni 0 bilan almashtirish</td><td>O‘rtacha narx va tushum buziladi</td><td>NULL ni alohida hisobga olish yoki manbadan aniqlash</td></tr>
+    <tr><td>Asl (xom) ma’lumotni ustidan yozish</td><td>Xato bo‘lsa, orqaga qaytib bo‘lmaydi</td><td>Xom nusxa saqlanadi, tozalangani alohida</td></tr>
+    <tr><td>Egasi va qoidasi yo‘q ma’lumot</td><td>Har bo‘lim o‘z «haqiqati»ga ega bo‘lib qoladi</td><td>Katalog, ega va styuard tayinlash</td></tr>
+    <tr><td>Maxfiy ustunlarni tahlil uchun tashqi servisga yuborish</td><td>Qonun va mijoz ishonchi buziladi</td><td>Anonimlashtirish, minimallashtirish, ruxsat</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: «Vodiy Savdo» uchun to‘liq ETL quvuri</h3>
+    <p>Birinchi qatorda yozuvlar soni <code>n</code>, keyin <code>n</code> ta qator: <code>hudud;mahsulot;soni;narx</code>. Quvur quyidagilarni bajarsin <span class="xp">+50 XP</span>:</p>
+    <ol class="num-list">
+      <li><b>Standartlash:</b> barcha maydonlarda chetdagi bo‘sh joylarni olib tashlang; hudud nomi — <code>capitalize()</code> (Andijon, Namangan).</li>
+      <li><b>Yaroqlilik:</b> soni yoki narx raqam bo‘lmasa (<code>isdigit()</code> emas), bo‘sh bo‘lsa yoki soni 0 bo‘lsa — yozuv <b>rad etiladi</b>.</li>
+      <li><b>Yagonalik:</b> standartlashdan keyin bir xil bo‘lib qolgan (hudud, mahsulot, soni, narx) yozuv ikkinchi marta uchrasa — <b>takror</b>, hisobga olinmaydi.</li>
+      <li><b>Yuklash:</b> har bir hudud bo‘yicha tushum (soni × narx) — hudud nomi alifbo tartibida, <code>Hudud: summa</code>.</li>
+      <li>Oxirida ikki qator: <code>Rad etilgan: R</code> va <code>Takror: T</code>.</li>
+    </ol>
+    <div class="w-py" data-title="Boss: ETL quvuri" data-stdin="6\n Andijon ;Shakar;20;14000\nANDIJON;Shakar;20;14000\nNamangan;Un;10;22000\nnamangan;Yog‘;;26000\nFarg‘ona;Choy;-3;9000\nFarg‘ona;Choy;30;9000" data-rows="16">
+    <script type="text/plain" class="kod">
+n = int(input())
+ombor = {}
+rad = 0
+takror = 0
+korilgan = set()
+for _ in range(n):
+    hudud, mahsulot, soni, narx = input().split(";")
+    # 1) standartlash  2) yaroqlilik  3) yagonalik  4) yuklash
+print("Rad etilgan:", rad)
+print("Takror:", takror)
+    </script>
+    <script type="application/json" class="testlar">[{"in":"6\n Andijon ;Shakar;20;14000\nANDIJON;Shakar;20;14000\nNamangan;Un;10;22000\nnamangan;Yog‘;;26000\nFarg‘ona;Choy;-3;9000\nFarg‘ona;Choy;30;9000","out":"Andijon: 280000\nFarg‘ona: 270000\nNamangan: 220000\nRad etilgan: 2\nTakror: 1","nom":"namuna"},{"in":"3\nqo‘qon;Un;5;20000\nQO‘QON;Un;5;20000\nQo‘qon;Un;5;20000","out":"Qo‘qon: 100000\nRad etilgan: 0\nTakror: 2","nom":"uchta bir xil"},{"in":"4\nAndijon;Shakar;0;14000\nAndijon;Un;abc;22000\nNamangan;Choy;3;9000\nNamangan;Choy;4;9000","out":"Namangan: 63000\nRad etilgan: 2\nTakror: 0","nom":"0, matn va farqli soni (takror emas)"},{"in":"2\nAndijon;Shakar;1;\nNamangan;Un;;5","out":"Rad etilgan: 2\nTakror: 0","nom":"hammasi rad etildi"}]</script>
+    <script type="text/plain" class="yechim">
+n = int(input())
+ombor = {}
+rad = 0
+takror = 0
+korilgan = set()
+for _ in range(n):
+    hudud, mahsulot, soni, narx = input().split(";")
+    hudud = hudud.strip().capitalize()
+    mahsulot = mahsulot.strip()
+    soni = soni.strip()
+    narx = narx.strip()
+    if not soni.isdigit() or not narx.isdigit() or int(soni) == 0:
+        rad += 1
+        continue
+    kalit = (hudud, mahsulot, soni, narx)
+    if kalit in korilgan:
+        takror += 1
+        continue
+    korilgan.add(kalit)
+    ombor[hudud] = ombor.get(hudud, 0) + int(soni) * int(narx)
+for h in sorted(ombor):
+    print(f"{h}: {ombor[h]}")
+print("Rad etilgan:", rad)
+print("Takror:", takror)
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Tozalash amallarining to‘g‘ri tartibi qaysi?","o":["Standartlash → takrorlarni o‘chirish → yaroqsizlarni karantinga","Takrorlarni o‘chirish → standartlash","Yuklash → olish → tozalash","Faqat takrorlarni o‘chirish yetarli"],"a":0,"e":"Takror faqat standartlashgan qiymatlar orasida aniq topiladi."},
+   {"q":"12 ta yozuvdan 2 tasida narx bo‘sh. To‘liqlik darajasi qancha?","o":["≈83%","≈17%","100%","50%"],"a":0,"e":"10 / 12 ≈ 0,83."},
+   {"q":"ELT ning ETL dan farqi nimada?","o":["Ma’lumot avval omborga yuklanib, keyin ombor ichida o‘zgartiriladi","ELT da ma’lumot umuman tozalanmaydi","ELT faqat qog‘oz hujjatlar uchun","Farqi yo‘q"],"a":0,"e":"Zamonaviy bulutli omborlarda ELT keng tarqalgan."},
+   {"q":"Mijozlar bazasi katalogda «maxfiy» deb belgilangan. Bu nimani anglatadi?","o":["Kirish cheklangan, tashqi servislarga yuborilmaydi, himoya talab qilinadi","Uni hamma ko‘rishi mumkin","Uni o‘chirib yuborish kerak","Faqat Excel’da saqlanadi"],"a":0,"e":"Maxfiylik darajasi — boshqaruv qoidasi."},
+   {"q":"Nima uchun SI loyihasida ma’lumot sifati muhim?","o":["Model iflos ma’lumotdagi xatolarni o‘rganib, noto‘g‘ri prognoz beradi","SI ma’lumotni o‘zi avtomatik tozalaydi, shuning uchun muhim emas","Faqat ma’lumot hajmi muhim","Sifat faqat dizayn uchun kerak"],"a":0,"e":"«Garbage in — garbage out»: axlat kirsa, axlat chiqadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Ma’lumot resursi nima va nega uni iqtisodiy aktiv sifatida boshqarish kerak?</summary><p>Tashkilot uchun qiymatli ma’lumot to‘plami. U qarorlar, mijoz bilan ishlash va SI modellarining asosi; yo‘qolishi yoki sifatsizligi real moliyaviy zarar keltiradi.</p></details>
+    <details class="qa"><summary>Ma’lumotlar boshqaruvi va ma’lumotlar muhandisligi farqi nimada?</summary><p>Boshqaruv — qoidalar, rollar, sifat standartlari, kirish huquqlari («nima va kim»). Muhandislik — quvurlar va infratuzilmani texnik qurish («qanday»).</p></details>
+    <details class="qa"><summary>Ma’lumot sifatining olti o‘lchamini sanang.</summary><p>To‘liqlik, yagonalik, izchillik, yaroqlilik, dolzarblik, aniqlik.</p></details>
+    <details class="qa"><summary>ETL bosqichlarini misol bilan tushuntiring.</summary><p>Extract — kassa bazasidan cheklarni olish; Transform — standartlash, takror va yaroqsizlarni ajratish; Load — omborga yuklab, hisobot va modelni yangilash.</p></details>
+    <details class="qa"><summary>Nega xato yozuvlarni o‘chirish o‘rniga karantinga olish tavsiya etiladi?</summary><p>Xato real hodisa (masalan, qaytarish) bo‘lishi mumkin; sababini aniqlab, tuzatish yoki to‘g‘ri hisobga olish uchun.</p></details>
+    <details class="qa"><summary>Ma’lumotlar ombori va ma’lumotlar ko‘li qanday farqlanadi?</summary><p>Ombor — tozalangan, tuzilgan, tahlilga tayyor ma’lumot; ko‘l — har xil formatdagi xom ma’lumot asl holatida.</p></details>
+    <details class="qa"><summary>Ma’lumotlar katalogida qaysi metama’lumotlar bo‘lishi kerak?</summary><p>Nomi, tarkibi, formati, manbasi, yangilanish chastotasi, egasi, styuardi, maxfiylik darajasi.</p></details>
+    <details class="qa"><summary>«Garbage in — garbage out» tamoyili SIga qanday tegishli?</summary><p>Model ma’lumotdagi xato va tarafkashliklarni o‘rganadi; sifatsiz ma’lumot har qanday aqlli modelni noto‘g‘ri xulosaga olib keladi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim topshirig‘i (6 soat, 10-hafta): <b>«Topshiriq: Katta model tushunchasini izohlang. Katta modellar va an’anaviy Machine Learning modellarini taqqoslang. Transformer arxitekturasining umumiy ishlash prinsipini o‘rganing. Katta modellarning asosiy texnologik yutuqlarini aniqlang. Katta modellarning iqtisodiyotdagi qo‘llanilish yo‘nalishlarini aniqlang. Katta modellarning cheklovlarini tahlil qiling. Amaliy topshiriq: Bitta iqtisodiy vazifa uchun AI modelidan foydalanish ssenariysini ishlab chiqing. Yakuniy mahsulot: AI foydalanish modeli + 6–8 betlik tahliliy hisobot.»</b></p>
+  <p>Ushbu amaliy mashg‘ulot bo‘yicha AI foydalanish ssenariyingizning <b>ma’lumotlar qismi</b>ni ishlab chiqing: modelga qanday ma’lumot kerak, u qayerdan olinadi, qanday tozalanadi va kim javobgar.</p>
+  <ol class="num-list">
+    <li>Variantingizdagi tashkilot uchun kamida 5 ta ma’lumot resursidan iborat <b>katalog</b> tuzing (10.2-jadval namunasida).</li>
+    <li>Asosiy resurs uchun sifat auditi o‘tkazing: 6 o‘lcham bo‘yicha mumkin bo‘lgan xatolar va tekshirish usuli.</li>
+    <li>AI ssenariysi uchun ETL quvuri sxemasini chizing (manba → tozalash qadamlari → ombor → model) va mas’ul rollarni belgilang.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: tashkilot va AI vazifasi"><script type="application/json">
+  ["Supermarketlar tarmog‘i: kunlik talabni prognozlash.","Tijorat banki: mijoz murojaatlarini avtomatik tasniflash.","Onlayn do‘kon: mahsulot tavsiyalari tizimi.","Mikromoliya tashkiloti: kredit arizalarini dastlabki saralash.","Dorixonalar tarmog‘i: dori zaxiralarini boshqarish.","Mehmonxona: narxlarni mavsumga qarab belgilash.","Logistika kompaniyasi: yetkazib berish vaqtini bashorat qilish.","Telekom operatori: mijoz ketish xavfini aniqlash.","Fermer kooperativi: hosildorlikni prognozlash.","Soliq maslahat firmasi: hujjatlardan ma’lumot ajratib olish.","Avtosalon: ehtiyot qismlarga talabni bashorat qilish.","Xususiy klinika: qabulga yozilishlar va bekor qilishlarni prognozlash."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Katalog to‘liq: metama’lumot, ega, maxfiylik darajasi</td><td>1</td></tr>
+    <tr><td>Sifat auditi 6 o‘lcham bo‘yicha asoslangan</td><td>1</td></tr>
+    <tr><td>ETL quvuri sxemasi mantiqiy, tozalash tartibi to‘g‘ri</td><td>2</td></tr>
+    <tr><td>AI ssenariysi bilan bog‘liqlik va rasmiylashtirish</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Ma’lumot — aktiv</b>Uni xom ashyo kabi boshqarish, tozalash va himoyalash kerak.</div>
+    <div><b>Boshqaruv</b>Katalog, ega, styuard, maxfiylik darajasi, qoidalar.</div>
+    <div><b>Sifat o‘lchamlari</b>To‘liqlik, yagonalik, izchillik, yaroqlilik, dolzarblik, aniqlik.</div>
+    <div><b>Tozalash tartibi</b>Standartlash → takrorlar → yaroqsizlar karantinga.</div>
+    <div><b>ETL</b>Olish → o‘zgartirish → yuklash; xom nusxa saqlanadi.</div>
+    <div><b>KPI ta’siri</b>Iflos ma’lumot tushum va prognozni buzadi.</div>
+    <div><b>SI uchun</b>Axlat kirsa — axlat chiqadi: model sifati ma’lumot sifatidan oshmaydi.</div>
+  </div>
+</section>

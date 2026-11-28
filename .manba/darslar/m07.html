@@ -1,0 +1,563 @@
+<!--meta
+{
+  "lead": "Raqamli iqtisodiyotda pul — bu ma’lumot: hisobdagi qoldiq, karta raqami, buyurtmalar bazasi, soliq hisoboti. Ma’lumot o‘g‘irlansa, buzilsa yoki ishlamay qolsa — korxona pul, mijoz va obro‘ yo‘qotadi. Bu darsda axborot xavfsizligining uchta ustuni (maxfiylik, yaxlitlik, mavjudlik), korxonani himoyalashning huquqiy, tashkiliy va texnik usullari hamda <b>kriptografiya</b> — shifrlash, xesh va elektron raqamli imzo qanday ishlashini o‘z qo‘lingiz bilan sinab ko‘rasiz.",
+  "goals": [
+    "axborot xavfsizligi tushunchasini va uning uchta asosiy tamoyilini (CIA triadasi) hayotiy misollar bilan tushuntira olasiz",
+    "tahdidlarni manbasi va turi bo‘yicha tasniflay olasiz va ular uchun himoya choralarini tanlay olasiz",
+    "huquqiy, tashkiliy va texnik himoya usullarini farqlab, kichik korxona uchun xavf matritsasini tuza olasiz",
+    "kuchli parol, ikki bosqichli autentifikatsiya va zaxira nusxa (3-2-1) qoidalarini amalda qo‘llay olasiz",
+    "simmetrik va asimmetrik shifrlashni, xesh-funksiyani taqqoslab, ularning qayerda ishlatilishini ayta olasiz",
+    "elektron raqamli imzo qanday yaratilishi va tekshirilishini sxema asosida tushuntira olasiz"
+  ],
+  "z": "Pul — bu ma’lumot",
+  "pyto": "Salom, men Tanga 🪙 — raqamli moliya bo‘yicha yo‘ldoshingiz. Bugungi qoida: <b>hech kimga SMS-kodni aytmang</b> — hatto «bankdan» qo‘ng‘iroq qilishsa ham. Haqiqiy bank xodimi kodni hech qachon so‘ramaydi."
+}
+-->
+<div class="hook"><b class="q">Bitta SMS-kod qancha turadi?</b><p>Kechqurun sizga Telegram’da xabar keladi: «Tabriklaymiz! Siz stipendiya tanlovida g‘olib bo‘ldingiz. Pulni olish uchun karta raqamingiz va SMS-kodni yuboring». Bir daqiqalik ehtiyotsizlik — va kartadagi pul boshqa hisobga o‘tib ketadi. Endi tasavvur qiling: bu xabar sizga emas, kichik do‘konning buxgalteriga kelgan va u korxona hisob raqamiga kirish kodini yuborgan… Bugun ana shunday vaziyatlardan himoyalanish tizimini — <b>axborot xavfsizligini</b> o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Axborot xavfsizligi (information security)","d":"Axborotni ruxsatsiz kirish, o‘zgartirish, yo‘q qilish va ishdan chiqarishdan himoyalangan holat hamda shunga erishish choralari majmui."},
+   {"t":"Maxfiylik (confidentiality)","d":"Axborotni faqat ruxsati bor shaxslar ko‘ra olishi. Masalan, mijozning karta raqamini faqat to‘lov tizimi ko‘radi."},
+   {"t":"Yaxlitlik (integrity)","d":"Axborot ruxsatsiz o‘zgartirilmaganligi. Hisob-fakturadagi summa 1 000 000 edi — 1 000 000 bo‘lib qolishi kerak."},
+   {"t":"Mavjudlik (availability)","d":"Ruxsati bor foydalanuvchi axborotdan kerakli vaqtda foydalana olishi. Bank ilovasi 24/7 ishlashi kerak."},
+   {"t":"Tahdid (threat)","d":"Axborotga zarar yetkazishi mumkin bo‘lgan har qanday hodisa yoki harakat: virus, firibgar, yong‘in, xodim xatosi."},
+   {"t":"Zaiflik (vulnerability)","d":"Tizimdagi «teshik»: yangilanmagan dastur, oddiy parol, o‘qitilmagan xodim. Tahdid zaiflik orqali hujumga aylanadi."},
+   {"t":"Fishing (phishing)","d":"Ishonchli tashkilot (bank, Click, Payme, my.gov.uz) nomidan soxta xabar yoki sayt orqali parol, karta ma’lumotlari va kodlarni o‘g‘irlash."},
+   {"t":"Autentifikatsiya","d":"Foydalanuvchi o‘zi aytgan shaxs ekanini tekshirish: parol, SMS-kod, barmoq izi, kalit-kartochka."},
+   {"t":"Shifrlash (encryption)","d":"Ochiq matnni kalit yordamida begonalar tushunmaydigan shifrmatnga aylantirish. Teskarisi — deshifrlash."},
+   {"t":"Elektron raqamli imzo (ERI)","d":"Hujjatning muallifini va o‘zgartirilmaganini tasdiqlovchi kriptografik rekvizit. O‘zbekistonda E-IMZO kalitlari bilan my.gov.uz, soliq xizmatlarida ishlatiladi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Xavfsizlik tushunchasi" data-sub="7.1-mavzu">
+  <h2>Axborot xavfsizligi tushunchasi va zaruriyati</h2>
+  <p class="lead-p">Oldingi darsda elektron to‘lov, internet-banking va mobil tijoratni ko‘rdingiz. Ularning barchasi bitta narsaga tayanadi — <b>ishonch</b>ga. Mijoz pul o‘tkazayotganda «summa o‘zgarmaydi, karta ma’lumotim o‘g‘irlanmaydi, ilova kerakli paytda ishlaydi» deb ishonadi. Bu ishonchni ta’minlovchi soha — axborot xavfsizligi.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Axborot xavfsizligi</strong> — axborot va uni qayta ishlovchi tizimlarning tasodifiy yoki qasddan qilingan, egasiga va foydalanuvchilariga zarar keltiruvchi ta’sirlardan himoyalanganlik holati. Amaliyotda u uchta tamoyil orqali o‘lchanadi: <b>maxfiylik, yaxlitlik, mavjudlik</b> (inglizcha bosh harflari bo‘yicha — <b>CIA triadasi</b>).</p></div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 640 260" role="img" aria-label="CIA triadasi">
+      <defs><linearGradient id="m07tg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#10B981" stop-opacity=".28"/><stop offset="1" stop-color="#10B981" stop-opacity=".04"/></linearGradient></defs>
+      <polygon points="320,22 540,232 100,232" fill="url(#m07tg)" stroke="#10B981" stroke-width="2"/>
+      <g font-family="Space Grotesk, sans-serif" text-anchor="middle">
+        <circle cx="320" cy="22" r="16" fill="#10B981"/><text x="320" y="28" font-size="15" fill="#06140F" font-weight="700">C</text>
+        <circle cx="100" cy="232" r="16" fill="#F59E0B"/><text x="100" y="238" font-size="15" fill="#06140F" font-weight="700">I</text>
+        <circle cx="540" cy="232" r="16" fill="#60A5FA"/><text x="540" y="238" font-size="15" fill="#06140F" font-weight="700">A</text>
+        <text x="420" y="40" font-size="14" fill="#10B981" text-anchor="start">Maxfiylik — kim ko‘radi?</text>
+        <text x="420" y="58" font-size="12" fill="#6F8C80" text-anchor="start">karta raqami, maosh, mijoz bazasi</text>
+        <text x="40" y="200" font-size="14" fill="#F59E0B" text-anchor="start">Yaxlitlik — to‘g‘rimi?</text>
+        <text x="40" y="218" font-size="12" fill="#6F8C80" text-anchor="start">summa, narx, hisobot</text>
+        <text x="600" y="200" font-size="14" fill="#60A5FA" text-anchor="end">Mavjudlik — ishlayaptimi?</text>
+        <text x="600" y="218" font-size="12" fill="#6F8C80" text-anchor="end">ilova, sayt, kassa 24/7</text>
+        <text x="320" y="160" font-size="20" fill="#10B981" font-weight="700">Ishonch</text>
+        <text x="320" y="182" font-size="12" fill="#6F8C80">raqamli iqtisodiyotning poydevori</text>
+      </g>
+    </svg>
+    <figcaption><b>7.1-rasm.</b> Axborot xavfsizligining uchta ustuni — CIA triadasi. Bittasi buzilsa ham, ishonch yo‘qoladi.</figcaption>
+  </figure>
+
+  <div class="table-wrap"><div class="cap">7.1-jadval. Tamoyillar buzilishining iqtisodiy oqibatlari (shartli misollar)</div>
+  <table><thead><tr><th>Tamoyil</th><th>Nima buziladi?</th><th>Hayotiy misol</th><th>Korxona nima yo‘qotadi?</th></tr></thead><tbody>
+    <tr><td><b>Maxfiylik</b></td><td>Axborot begonaga oshkor bo‘ladi</td><td>Onlayn do‘kon mijozlarining telefon raqamlari va manzillari tarqalib ketdi</td><td>Mijozlar ishonchi, jarima, raqobatchiga ustunlik</td></tr>
+    <tr><td><b>Yaxlitlik</b></td><td>Axborot ruxsatsiz o‘zgaradi</td><td>Firibgar to‘lov topshiriqnomasida qabul qiluvchi hisob raqamini almashtirdi</td><td>To‘g‘ridan-to‘g‘ri pul, noto‘g‘ri hisobot</td></tr>
+    <tr><td><b>Mavjudlik</b></td><td>Axborot yoki xizmat ishlamay qoladi</td><td>Bayram arafasida internet-do‘kon sayti hujum tufayli 5 soat ochilmadi</td><td>O‘sha soatlardagi savdo, reklama xarajati</td></tr>
+  </tbody></table></div>
+
+  <h3>Nega bu masala bugun shunchalik muhim?</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">💳</div><h4>Pul raqamlashdi</h4><p>Maosh kartaga tushadi, kommunal to‘lov ilovada, savdo QR-kod orqali. Naqd pul o‘rnini yozuvlar egalladi — demak, yozuvni o‘g‘irlash pulni o‘g‘irlashdir.</p></div>
+    <div class="feature"><div class="ic">🌐</div><h4>Hamma narsa tarmoqda</h4><p>Buxgalteriya bulutda, kassa internetga ulangan, xodimlar uydan ishlaydi. Har bir ulanish — hujum uchun yangi eshik.</p></div>
+    <div class="feature"><div class="ic">⚖️</div><h4>Qonun talab qiladi</h4><p>Shaxsga doir ma’lumotlarni yig‘adigan har bir korxona ularni himoya qilishga majbur. Buzilish — jarima va javobgarlik.</p></div>
+  </div>
+
+  <h3>Tahdidlar tasnifi</h3>
+  <p>Himoyani rejalashtirishdan oldin «kimdan va nimadan himoyalanamiz?» degan savolga javob berish kerak. Tahdidlar bir necha belgiga ko‘ra tasniflanadi:</p>
+  <div class="table-wrap"><div class="cap">7.2-jadval. Axborot xavfsizligi tahdidlarining asosiy turlari</div>
+  <table><thead><tr><th>Belgi</th><th>Turlari</th><th>Misollar</th></tr></thead><tbody>
+    <tr><td>Manbasiga ko‘ra</td><td>Tabiiy · texnogen · inson omili</td><td>Suv toshqini; server diski buzilishi; xodim xatosi yoki firibgar</td></tr>
+    <tr><td>Joylashuviga ko‘ra</td><td>Ichki · tashqi</td><td>Ishdan ketayotgan xodim bazani nusxalaydi; tashqi xaker sayt orqali kiradi</td></tr>
+    <tr><td>Niyatiga ko‘ra</td><td>Tasodifiy · qasddan</td><td>Faylni adashib o‘chirish; to‘lov-talab virusi (ransomware) bilan shifrlash</td></tr>
+    <tr><td>Ta’sir obyektiga ko‘ra</td><td>Maxfiylik · yaxlitlik · mavjudlik</td><td>Ma’lumot sizib chiqishi; summani o‘zgartirish; DDoS hujumi</td></tr>
+  </tbody></table></div>
+
+  <div class="table-wrap"><div class="cap">7.3-jadval. Iqtisodiyotda eng ko‘p uchraydigan hujum turlari</div>
+  <table><thead><tr><th>Hujum</th><th>Mohiyati</th><th>Qaysi tamoyilga zarba?</th></tr></thead><tbody>
+    <tr><td>Fishing va ijtimoiy muhandislik</td><td>Soxta xabar, qo‘ng‘iroq yoki sayt orqali odamni aldab, ma’lumot olish</td><td>Maxfiylik</td></tr>
+    <tr><td>Zararli dastur (malware)</td><td>Virus, troyan, josus dastur (spyware) — kompyuterga yashirincha o‘rnashadi</td><td>Barchasi</td></tr>
+    <tr><td>To‘lov-talab dasturi (ransomware)</td><td>Fayllarni shifrlab, ochish uchun pul talab qiladi</td><td>Mavjudlik</td></tr>
+    <tr><td>DDoS</td><td>Saytni minglab soxta so‘rov bilan «bo‘g‘ib», ishdan chiqarish</td><td>Mavjudlik</td></tr>
+    <tr><td>«O‘rtadagi odam» (man-in-the-middle)</td><td>Ochiq Wi-Fi’da ikki tomon orasidagi trafikni tutib olish va o‘zgartirish</td><td>Maxfiylik, yaxlitlik</td></tr>
+    <tr><td>Ichki tahdid (insider)</td><td>Ruxsati bor xodim ma’lumotni suiiste’mol qiladi</td><td>Maxfiylik, yaxlitlik</td></tr>
+  </tbody></table></div>
+
+  <h3>Laboratoriya: hodisani triadaga joylang</h3>
+  <p>Quyida «Savdo-Plus» shartli korxonasida sodir bo‘lgan 8 ta hodisa. Har biri uchun <b>asosan qaysi tamoyil buzilganini</b> tanlang. Natija paneli xatolaringizni tushuntiradi.</p>
+  <div class="card" id="m07-cia">
+    <style>
+      #m07-cia .m07-q{font-weight:600;margin:6px 0 10px;min-height:3em}
+      #m07-cia .m07-bs{display:flex;flex-wrap:wrap;gap:8px}
+      #m07-cia .m07-bs button{flex:1 1 150px}
+      #m07-cia .m07-fb{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);min-height:2.6em}
+      #m07-cia .m07-fb.ok{border:1px solid var(--ok)}#m07-cia .m07-fb.no{border:1px solid var(--bad)}
+      #m07-cia .m07-bar{display:flex;gap:4px;margin:8px 0}
+      #m07-cia .m07-bar i{flex:1;height:6px;border-radius:4px;background:var(--line)}
+      #m07-cia .m07-bar i.ok{background:var(--ok)}#m07-cia .m07-bar i.no{background:var(--bad)}
+      #m07-cia .m07-top{display:flex;justify-content:space-between;font:600 .85rem var(--f-mono);color:var(--text-2)}
+    </style>
+    <div class="m07-top"><span>🛡 INCIDENT DESK</span><span class="m07-sc">0 / 8</span></div>
+    <div class="m07-bar"></div>
+    <div class="m07-q"></div>
+    <div class="m07-bs"><button class="btn sm" type="button" data-v="C">🔒 Maxfiylik</button><button class="btn sm" type="button" data-v="I">🧾 Yaxlitlik</button><button class="btn sm" type="button" data-v="A">⚡ Mavjudlik</button></div>
+    <div class="m07-fb">Hodisani o‘qing va tamoyilni tanlang.</div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary m07-nx" type="button" disabled>Keyingi hodisa →</button><button class="btn sm m07-rs" type="button">↻ Qaytadan</button></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m07-cia'); if(!w) return;
+    var D=[
+      ["Buxgalter ish noutbukini kafeda qoldirib ketdi. Unda xodimlarning maosh jadvali shifrlanmagan holda saqlangan edi.","C","Ma’lumot begona qo‘liga tushishi mumkin — maxfiylik. Noutbuk diskini shifrlash bu xavfni kamaytiradi."],
+      ["Onlayn do‘kon saytiga DDoS hujumi bo‘ldi, «qora juma» kuni sayt 3 soat ochilmadi.","A","Xizmat ishlamay qoldi — mavjudlik buzildi. Himoya: DDoS’dan filtrlash xizmatlari, zaxira serverlar."],
+      ["Firibgar ta’minotchining elektron xatini qalbakilashtirib, «yangi hisob raqamimiz» deb boshqa rekvizit yubordi; to‘lov o‘sha raqamga ketdi.","I","To‘lov ma’lumoti (rekvizit) ruxsatsiz o‘zgartirildi — yaxlitlik. Himoya: rekvizit o‘zgarishini telefon orqali qayta tasdiqlash, ERI bilan imzolangan hujjatlar."],
+      ["To‘lov-talab dasturi (ransomware) omborxona bazasini shifrlab qo‘ydi, xodimlar qoldiqni ko‘ra olmayapti.","A","Ma’lumot bor, lekin foydalanib bo‘lmaydi — mavjudlik. Eng yaxshi davo — oflayn zaxira nusxa (3-2-1 qoidasi)."],
+      ["Ishdan bo‘shayotgan menejer mijozlar bazasini flesh-xotiraga ko‘chirib, raqobatchi firmaga olib ketdi.","C","Ichki tahdid, maxfiylik buzildi. Himoya: kirish huquqlarini cheklash, ishdan ketishda akkauntlarni darhol yopish, USB nazorati."],
+      ["Kassa dasturidagi xato sababli kecha kechqurun ba’zi cheklar summasi ikki barobar yozilgan.","I","Ma’lumot noto‘g‘ri bo‘lib qoldi — yaxlitlik (bu yerda tahdid tasodifiy, texnogen). Himoya: dastur yangilanishlarini test qilish, nazorat summalari."],
+      ["Server xonasida konditsioner buzilib, server qizib o‘chdi; buyurtmalar qabul qilinmayapti.","A","Texnogen tahdid, mavjudlik buzildi. Himoya: harorat datchiklari, zaxira quvvat va bulutdagi zaxira server."],
+      ["Xodim ochiq Wi-Fi’da korxona pochtasiga kirdi va kimdir uning sessiyasini tutib, xatlarini o‘qidi.","C","Trafik tutib olindi — maxfiylik. Himoya: faqat HTTPS, korporativ VPN, jamoat Wi-Fi’da muhim tizimlarga kirmaslik."]
+    ];
+    var q=w.querySelector('.m07-q'), fb=w.querySelector('.m07-fb'), nx=w.querySelector('.m07-nx'), bar=w.querySelector('.m07-bar'), sc=w.querySelector('.m07-sc');
+    var bs=w.querySelectorAll('.m07-bs button'), N={C:'Maxfiylik',I:'Yaxlitlik',A:'Mavjudlik'}, i=0, got=0, res=[];
+    function draw(){ bar.innerHTML=''; for(var k=0;k<D.length;k++){ var e=document.createElement('i'); if(res[k]!=null) e.className=res[k]?'ok':'no'; bar.appendChild(e);} sc.textContent=got+' / '+D.length; }
+    function show(){ if(i>=D.length){ q.innerHTML='🏁 Smena tugadi! Natija: <b>'+got+' / '+D.length+'</b>. '+(got>=7?'Siz tayyor xavfsizlik tahlilchisisiz.':got>=5?'Yaxshi, lekin tushuntirishlarni qayta o‘qing.':'Triadani yana bir bor ko‘rib chiqing.'); fb.className='m07-fb'; fb.textContent='Har bir hodisada «asosiy» tamoyil so‘raldi; real hayotda bitta hujum bir nechtasiga zarba berishi mumkin.'; nx.disabled=true; for(var k=0;k<bs.length;k++) bs[k].disabled=true; return; }
+      q.textContent=(i+1)+'. '+D[i][0]; fb.className='m07-fb'; fb.textContent='Qaysi tamoyil buzildi?'; nx.disabled=true; for(var k=0;k<bs.length;k++){ bs[k].disabled=false; bs[k].classList.remove('primary'); } }
+    for(var k=0;k<bs.length;k++){ bs[k].addEventListener('click',function(){ if(i>=D.length||res[i]!=null) return; var ok=this.dataset.v===D[i][1]; res[i]=ok; if(ok) got++; this.classList.add('primary');
+      fb.className='m07-fb '+(ok?'ok':'no'); fb.innerHTML=(ok?'✅ <b>To‘g‘ri.</b> ':'❌ <b>Asosiy javob — '+N[D[i][1]]+'.</b> ')+D[i][2]; for(var j=0;j<bs.length;j++) bs[j].disabled=true; nx.disabled=false; draw(); }); }
+    nx.addEventListener('click',function(){ i++; show(); });
+    w.querySelector('.m07-rs').addEventListener('click',function(){ i=0; got=0; res=[]; draw(); show(); });
+    draw(); show();
+  })();
+  </script>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 7.1-mavzu"><script type="application/json">
+  [{"s":"Axborot xavfsizligi faqat xakerlardan himoyalanishdir.","a":false,"e":"Tahdidlar tabiiy (yong‘in, suv), texnogen (disk buzilishi) va inson xatosi ham bo‘lishi mumkin."},
+   {"s":"Sayt DDoS hujumi tufayli ochilmasa, eng avvalo mavjudlik tamoyili buziladi.","a":true,"e":"Ma’lumot o‘g‘irlanmagan, lekin xizmatdan foydalanib bo‘lmaydi."},
+   {"s":"Zaiflik — bu tizimga zarar yetkazmoqchi bo‘lgan odam.","a":false,"e":"Odam yoki hodisa — tahdid. Zaiflik — tizimdagi «teshik» (oddiy parol, yangilanmagan dastur), tahdid aynan shu orqali amalga oshadi."},
+   {"s":"Ichki xodim ham axborot xavfsizligiga tahdid manbai bo‘lishi mumkin.","a":true,"e":"Ichki tahdid (insider) — xodimning xatosi yoki qasddan qilgan harakati. Shuning uchun huquqlar «zarur minimum» tamoyili bilan beriladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Himoya usullari" data-sub="7.2-mavzu">
+  <h2>Raqamli iqtisodiyotda axborot xavfsizligini ta’minlash usullari</h2>
+  <p class="lead-p">Bitta antivirus o‘rnatish bilan korxona xavfsiz bo‘lib qolmaydi — xuddi bitta qulf bilan bank xavfsiz bo‘lmagani kabi. Himoya <b>qatlamma-qatlam</b> quriladi: qonun, ichki qoidalar, odamlar, texnika va kriptografiya bir-birini to‘ldiradi. Bu yondashuv <b>«chuqur himoya» (defense in depth)</b> deyiladi.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 640 250" role="img" aria-label="Chuqur himoya qatlamlari">
+      <g font-family="Inter, sans-serif" text-anchor="middle">
+        <rect x="20" y="15" width="600" height="220" rx="22" fill="#10B981" fill-opacity=".07" stroke="#10B981" stroke-opacity=".5"/>
+        <text x="320" y="36" font-size="13" fill="#10B981" font-weight="600">1. Huquqiy: qonunlar, shartnomalar, javobgarlik</text>
+        <rect x="60" y="48" width="520" height="177" rx="20" fill="#F59E0B" fill-opacity=".07" stroke="#F59E0B" stroke-opacity=".5"/>
+        <text x="320" y="68" font-size="13" fill="#F59E0B" font-weight="600">2. Tashkiliy: siyosat, huquqlar, o‘qitish, nazorat</text>
+        <rect x="100" y="80" width="440" height="135" rx="18" fill="#60A5FA" fill-opacity=".08" stroke="#60A5FA" stroke-opacity=".5"/>
+        <text x="320" y="100" font-size="13" fill="#60A5FA" font-weight="600">3. Texnik: tarmoqlararo ekran, antivirus, yangilanish, zaxira</text>
+        <rect x="140" y="112" width="360" height="93" rx="16" fill="#A78BFA" fill-opacity=".1" stroke="#A78BFA" stroke-opacity=".6"/>
+        <text x="320" y="132" font-size="13" fill="#A78BFA" font-weight="600">4. Kriptografik: shifrlash, xesh, ERI</text>
+        <rect x="230" y="144" width="180" height="50" rx="14" fill="#10B981" fill-opacity=".25" stroke="#10B981"/>
+        <text x="320" y="166" font-size="14" fill="#10B981" font-weight="700">💾 Ma’lumot</text>
+        <text x="320" y="184" font-size="11" fill="#6F8C80">mijozlar, pul, hisobot</text>
+      </g>
+    </svg>
+    <figcaption><b>7.2-rasm.</b> Chuqur himoya: hujumchi bitta qatlamni yorib o‘tsa ham, keyingisi uni to‘xtatadi.</figcaption>
+  </figure>
+
+  <div class="tabs">
+    <div class="tab" data-label="⚖️ Huquqiy">
+      <p>Huquqiy usullar — davlat qonunlari va korxona shartnomalari orqali himoya. Ular «kim nimaga javob beradi» va qoidabuzarga qanday choralar ko‘rilishini belgilaydi. O‘zbekistonda bu sohani tartibga soluvchi asosiy hujjatlar qatorida <b>«Axborotlashtirish to‘g‘risida»</b>gi, <b>«Shaxsga doir ma’lumotlar to‘g‘risida»</b>gi, <b>«Kiberxavfsizlik to‘g‘risida»</b>gi qonunlar va elektron raqamli imzo haqidagi qonunchilik bor. Hujjatlarning amaldagi tahririni har doim <b>lex.uz</b> dan tekshiring.</p>
+      <ul><li>Xodim bilan <b>maxfiylik to‘g‘risida kelishuv</b> (NDA) imzolash.</li><li>Mijozdan shaxsiy ma’lumotlarini qayta ishlashga <b>rozilik</b> olish.</li><li>Bulut yoki IT-xizmat ko‘rsatuvchi bilan shartnomada ma’lumot qayerda saqlanishi va kim javobgarligini yozish.</li></ul>
+    </div>
+    <div class="tab" data-label="🏢 Tashkiliy">
+      <p>Tashkiliy usullar — korxona ichidagi qoida va jarayonlar. Eng qimmat himoya tizimi ham «parolni stikerga yozib monitorga yopishtirgan» xodim oldida ojiz.</p>
+      <ul><li><b>Axborot xavfsizligi siyosati</b> — korxonaning asosiy hujjati: nimani, kimdan va qanday himoya qilamiz.</li><li><b>«Zarur minimum» tamoyili</b> (least privilege): kassir buxgalteriya bazasini ko‘rmaydi, stajyor ma’lumotni o‘chira olmaydi.</li><li><b>Xodimlarni muntazam o‘qitish</b>: fishing namunalari, parol qoidalari, hodisa haqida kimga xabar berish.</li><li><b>Vazifalarni ajratish</b>: to‘lovni bir xodim tayyorlaydi, boshqasi tasdiqlaydi.</li><li>Ishdan ketgan xodimning barcha akkauntlarini <b>o‘sha kuniyoq</b> yopish.</li></ul>
+    </div>
+    <div class="tab" data-label="🖥 Texnik">
+      <p>Texnik (dasturiy-apparat) usullar — kompyuter, tarmoq va dasturlar darajasidagi himoya.</p>
+      <ul><li><b>Tarmoqlararo ekran</b> (firewall) — tarmoqqa kiruvchi va chiquvchi trafikni qoidalar bo‘yicha filtrlaydi.</li><li><b>Antivirus va EDR</b> — zararli dasturlarni aniqlaydi va to‘xtatadi.</li><li><b>Muntazam yangilash</b> — ma’lum zaifliklarni «yamash» (patch).</li><li><b>Ikki bosqichli autentifikatsiya</b> (2FA) — paroldan tashqari ikkinchi omil.</li><li><b>Zaxira nusxa</b> (backup) — 3-2-1 qoidasi bo‘yicha.</li><li><b>Jurnallar va monitoring</b> — kim, qachon, nimaga kirganini yozib borish.</li></ul>
+    </div>
+    <div class="tab" data-label="🔐 Kriptografik">
+      <p>Kriptografik usullar — matematikaga asoslangan himoya: ma’lumotni shifrlash (maxfiylik), xesh bilan tekshirish (yaxlitlik), elektron raqamli imzo (muallif va yaxlitlik). Ular to‘liq keyingi, 7.3-mavzuda ko‘riladi.</p>
+    </div>
+  </div>
+
+  <h3>Autentifikatsiya: «siz — sizmisiz?»</h3>
+  <p>Tizimga kirishda uch xil isbot (omil) ishlatiladi. Ikki xil omilni birlashtirish <b>ikki bosqichli autentifikatsiya</b> (2FA) deyiladi: parolingiz o‘g‘irlansa ham, firibgarda telefoningiz yo‘q.</p>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">🧠</div><h4>Nimani bilasiz</h4><p>Parol, PIN-kod, maxfiy savol javobi.</p></div>
+    <div class="feature"><div class="ic">📱</div><h4>Nimaga egasiz</h4><p>Telefon (SMS-kod, autentifikator ilova), bank kartasi, ERI kaliti yozilgan token.</p></div>
+    <div class="feature"><div class="ic">🖐</div><h4>Kim ekansiz</h4><p>Barmoq izi, yuz tasviri, ovoz — biometrik omillar.</p></div>
+  </div>
+  <div class="callout warn"><span class="ct">Diqqat</span><p>SMS-kod — sizning «ikkinchi kalitingiz». Uni so‘ragan har qanday odam — «bank xodimi», «kuryer», «Uzum operatori» bo‘lsa ham — sizning hisobingizga kirmoqchi. Kod faqat siz o‘zingiz boshlagan amal uchun va faqat ilova yoki sayt oynasiga kiritiladi.</p></div>
+
+  <h3>Laboratoriya: parol qanchalik kuchli?</h3>
+  <p>Parol kuchi uning <b>uzunligi</b> va <b>belgilar to‘plami</b> (kichik/katta harf, raqam, belgi) bilan aniqlanadi. Vidjet parolning taxminiy <b>entropiyasini</b> (bitlarda) va hujumchi uni tanlab topishi uchun ketadigan vaqtni hisoblaydi. Faraz: hujumchi soniyasiga 10 milliard variantni sinaydi (kuchli videokartalar bilan oflayn tanlash). Bu — o‘quv modeli, real vaqt boshqa omillarga ham bog‘liq.</p>
+  <div class="card" id="m07-pass">
+    <style>
+      #m07-pass input[type=text]{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 1.05rem var(--f-mono)}
+      #m07-pass .m07-meter{height:12px;border-radius:8px;background:var(--line);overflow:hidden;margin:12px 0 6px}
+      #m07-pass .m07-meter i{display:block;height:100%;width:0;transition:.3s}
+      #m07-pass .m07-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:8px}
+      #m07-pass .m07-kpi div{padding:10px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}
+      #m07-pass .m07-kpi small{display:block;color:var(--text-2);font-size:.78rem}
+      #m07-pass .m07-kpi b{font:700 1.05rem var(--f-mono)}
+      #m07-pass ul{margin:10px 0 0;padding-left:1.2em;color:var(--text-2);font-size:.92rem}
+    </style>
+    <h4 style="margin-top:0">🔑 Parol laboratoriyasi <small style="color:var(--text-2);font-weight:400">(parol hech qayerga yuborilmaydi — hisob shu brauzerda)</small></h4>
+    <input type="text" value="andijon2007" aria-label="parol" autocomplete="off" spellcheck="false">
+    <div class="row" style="margin-top:8px"><button class="btn sm" type="button" data-p="123456">123456</button><button class="btn sm" type="button" data-p="Aziz2007">Aziz2007</button><button class="btn sm" type="button" data-p="Q7#mZ!p2">Q7#mZ!p2</button><button class="btn sm" type="button" data-p="choynak-olma-tramvay-2026">choynak-olma-tramvay-2026</button></div>
+    <div class="m07-meter"><i></i></div>
+    <div class="m07-verdict" style="font-weight:700"></div>
+    <div class="m07-kpi"><div><small>Uzunlik</small><b class="k-len">0</b></div><div><small>Belgilar to‘plami</small><b class="k-set">0</b></div><div><small>Entropiya</small><b class="k-ent">0</b></div><div><small>Tanlab topish vaqti*</small><b class="k-time">—</b></div></div>
+    <ul class="m07-tips"></ul>
+    <p style="font-size:.8rem;color:var(--text-2);margin:.6em 0 0">* O‘rtacha holat: variantlarning yarmi sinalganda topiladi deb olinadi. Lug‘atdagi so‘z yoki mashhur parol bo‘lsa, vaqt deyarli nolga teng.</p>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m07-pass'); if(!w) return;
+    var inp=w.querySelector('input'), bar=w.querySelector('.m07-meter i'), ver=w.querySelector('.m07-verdict'), tips=w.querySelector('.m07-tips');
+    var COMMON=['123456','12345678','123456789','qwerty','password','parol','111111','000000','admin','iloveyou','qwerty123','1q2w3e4r','abc123','123123','salom','uzbekistan'];
+    function vaqt(s){ if(s<1) return 'bir zumda'; var u=[[31536000*1e6,'mln yil'],[31536000*1e3,'ming yil'],[31536000,'yil'],[86400,'kun'],[3600,'soat'],[60,'daqiqa'],[1,'soniya']];
+      for(var i=0;i<u.length;i++){ if(s>=u[i][0]){ var v=s/u[i][0]; if(i===0&&v>=1e6) return '> trln yil'; return (v>=100?Math.round(v):v.toFixed(1))+' '+u[i][1]; } } return 'bir zumda'; }
+    function upd(){
+      var p=inp.value, L=p.length, set=0, t=[];
+      var lo=/[a-z]/.test(p), up=/[A-Z]/.test(p), di=/[0-9]/.test(p), sy=/[^a-zA-Z0-9]/.test(p);
+      if(lo) set+=26; if(up) set+=26; if(di) set+=10; if(sy) set+=33;
+      var ent=L&&set?L*Math.log(set)/Math.LN2:0, low=p.toLowerCase();
+      var common=COMMON.indexOf(low)>=0, pattern=/^(.)\1+$/.test(p)||/^(0123|1234|2345|abcd|qwer)/i.test(p);
+      var year=/(19|20)\d\d$/.test(p), word=/^[a-zA-Z]+\d*$/.test(p);
+      if(common||pattern) ent=Math.min(ent,10);
+      else if(word&&L<12) ent=Math.min(ent,24);
+      var sec=Math.pow(2,ent)/2/1e10;
+      w.querySelector('.k-len').textContent=L; w.querySelector('.k-set').textContent=set; w.querySelector('.k-ent').textContent=Math.round(ent)+' bit'; w.querySelector('.k-time').textContent=L?vaqt(sec):'—';
+      var pct=Math.min(100,ent/90*100), col=ent<28?'var(--bad)':ent<50?'var(--warn)':ent<70?'var(--info)':'var(--ok)';
+      bar.style.width=pct+'%'; bar.style.background=col; ver.style.color=col;
+      ver.textContent=!L?'Parol kiriting':common?'❌ Mashhur parol — lug‘atda birinchi qatorda turadi':ent<28?'❌ Juda zaif':ent<50?'⚠ Zaif':ent<70?'🙂 O‘rtacha — bank uchun yetarli emas':'✅ Kuchli';
+      if(L&&L<12) t.push('Uzunlikni kamida 12 belgiga yetkazing — har bir qo‘shimcha belgi variantlar sonini ko‘p marta oshiradi.');
+      if(L&&!(up&&lo&&di)) t.push('Katta va kichik harf hamda raqamni aralashtiring.');
+      if(year) t.push('Oxiridagi tug‘ilgan yil — hujumchilar birinchi sinaydigan narsa.');
+      if(word&&L<12&&!common) t.push('Ism yoki lug‘at so‘zi + raqam — maxsus lug‘atlar bilan tez topiladi.');
+      if(L>=16&&/[-_ ]/.test(p)) t.push('Bir nechta tasodifiy so‘zdan iborat «parol-ibora» — esda qoladi va uzun. Zo‘r tanlov!');
+      t.push('Har bir xizmat uchun alohida parol va parollar menejeridan foydalaning; muhim akkauntlarda 2FA yoqing.');
+      tips.innerHTML=t.map(function(x){return '<li>'+x+'</li>';}).join('');
+    }
+    inp.addEventListener('input',upd);
+    var bs=w.querySelectorAll('button[data-p]'); for(var i=0;i<bs.length;i++) bs[i].addEventListener('click',function(){ inp.value=this.dataset.p; upd(); });
+    upd();
+  })();
+  </script>
+
+  <h3>Zaxira nusxa: 3-2-1 qoidasi</h3>
+  <p>To‘lov-talab virusi, disk buzilishi yoki yong‘inga qarshi eng ishonchli «sug‘urta» — zaxira nusxa. Amaliyotda keng tarqalgan qoida:</p>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">3</div><h4>nusxa</h4><p>Ma’lumotning kamida 3 ta nusxasi bo‘lsin: asl va 2 ta zaxira.</p></div>
+    <div class="feature"><div class="ic">2</div><h4>xil tashuvchi</h4><p>Kamida 2 xil saqlash vositasi: masalan, server diski va tashqi disk (yoki bulut).</p></div>
+    <div class="feature"><div class="ic">1</div><h4>tashqarida</h4><p>Kamida 1 nusxa ofisdan tashqarida yoki oflayn: virus va yong‘in unga yeta olmaydi.</p></div>
+  </div>
+  <div class="callout tip"><span class="ct">Maslahat</span><p>Zaxira nusxa — faqat <b>tiklab ko‘rilgan</b> bo‘lsa haqiqiy zaxira. Har chorakda bitta faylni zaxiradan tiklab sinab ko‘rish jarayonga aylanishi kerak.</p></div>
+
+  <h3>Xavf matritsasi: qaysi tahdiddan boshlash kerak?</h3>
+  <p>Kichik korxonaning byudjeti cheklangan — hammasini birdan himoya qilib bo‘lmaydi. Shuning uchun <b>xavf</b> baholanadi: <code>Xavf = Ehtimollik × Ta’sir</code> (har biri 1 dan 5 gacha). Eng yuqori ballilar birinchi navbatda hal qilinadi. Slayderlarni surib, «Savdo-Plus» uchun o‘z bahoingizni bering — xarita jonli yangilanadi.</p>
+  <div class="card" id="m07-risk">
+    <style>
+      #m07-risk .m07-rg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
+      @media (max-width:720px){#m07-risk .m07-rg{grid-template-columns:1fr}}
+      #m07-risk .m07-it{padding:8px 0;border-bottom:1px dashed var(--line)}
+      #m07-risk .m07-it b{display:block;font-size:.92rem}
+      #m07-risk .m07-it label{display:flex;align-items:center;gap:6px;font-size:.8rem;color:var(--text-2)}
+      #m07-risk .m07-it input{flex:1;accent-color:var(--accent)}
+      #m07-risk .m07-it .sc{font:700 .85rem var(--f-mono);float:right;padding:1px 8px;border-radius:8px}
+      #m07-risk .m07-map{display:grid;grid-template-columns:22px repeat(5,1fr);gap:3px;font:600 .72rem var(--f-mono)}
+      #m07-risk .m07-map div{aspect-ratio:1;border-radius:6px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:2px;padding:2px}
+      #m07-risk .m07-map .ax{background:none;color:var(--text-2);aspect-ratio:auto}
+      #m07-risk .m07-map span{width:18px;height:18px;border-radius:50%;background:var(--bg);color:var(--text);display:grid;place-items:center;font-size:.68rem;border:1px solid var(--line-2)}
+      #m07-risk .m07-top3{margin-top:10px;font-size:.9rem}
+    </style>
+    <h4 style="margin-top:0">📊 Xavf matritsasi — «Savdo-Plus» MChJ (shartli)</h4>
+    <div class="m07-rg"><div class="m07-list"></div><div><div class="m07-map"></div><p style="font-size:.78rem;color:var(--text-2);margin:.4em 0 0">↑ Ta’sir · → Ehtimollik. Raqamlar — chapdagi xavflar.</p><div class="m07-top3"></div></div></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m07-risk'); if(!w) return;
+    var R=[["Xodim fishing xatini ochadi",4,3],["To‘lov-talab virusi bazani shifrlaydi",2,5],["Sayt DDoS sababli to‘xtaydi",2,3],["Noutbuk yo‘qoladi",3,3],["Ishdan ketgan xodim bazani olib ketadi",2,4],["Server diski buziladi",2,4]];
+    var list=w.querySelector('.m07-list'), map=w.querySelector('.m07-map'), top=w.querySelector('.m07-top3');
+    function lvl(s){ return s>=15?['Kritik','rgba(251,113,133,.85)']:s>=10?['Yuqori','rgba(245,158,11,.75)']:s>=5?['O‘rta','rgba(250,204,21,.45)']:['Past','rgba(16,185,129,.35)']; }
+    R.forEach(function(r,i){ var d=document.createElement('div'); d.className='m07-it';
+      d.innerHTML='<b>'+(i+1)+'. '+r[0]+'<span class="sc"></span></b><label>Ehtimollik <input type="range" min="1" max="5" value="'+r[1]+'" data-k="1"> <i>'+r[1]+'</i></label><label>Ta’sir <input type="range" min="1" max="5" value="'+r[2]+'" data-k="2"> <i>'+r[2]+'</i></label>';
+      var ins=d.querySelectorAll('input'); for(var k=0;k<2;k++){ ins[k].addEventListener('input',function(){ r[+this.dataset.k]=+this.value; this.nextElementSibling.textContent=this.value; draw(); }); }
+      list.appendChild(d); });
+    function draw(){
+      var its=list.querySelectorAll('.m07-it');
+      R.forEach(function(r,i){ var s=r[1]*r[2], l=lvl(s), e=its[i].querySelector('.sc'); e.textContent=s+' · '+l[0]; e.style.background=l[1]; });
+      var h=''; for(var t=5;t>=1;t--){ h+='<div class="ax">'+t+'</div>'; for(var p=1;p<=5;p++){ var dots=''; R.forEach(function(r,i){ if(r[1]===p&&r[2]===t) dots+='<span>'+(i+1)+'</span>'; }); h+='<div style="background:'+lvl(p*t)[1]+'">'+dots+'</div>'; } }
+      h+='<div class="ax"></div>'; for(var p2=1;p2<=5;p2++) h+='<div class="ax" style="text-align:center">'+p2+'</div>'; map.innerHTML=h;
+      var s=R.map(function(r,i){return [r[1]*r[2],i];}).sort(function(a,b){return b[0]-a[0];}).slice(0,3);
+      top.innerHTML='<b>Birinchi navbatdagi vazifalar:</b><ol style="margin:.3em 0 0;padding-left:1.2em">'+s.map(function(x){return '<li>'+R[x[1]][0]+' — <b>'+x[0]+'</b> ball</li>';}).join('')+'</ol>';
+    }
+    draw();
+  })();
+  </script>
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>Xavfni boshqarishning to‘rt yo‘li bor: <b>kamaytirish</b> (himoya o‘rnatish), <b>o‘tkazish</b> (sug‘urta, bulut provayderi bilan shartnoma), <b>qochish</b> (xavfli faoliyatdan voz kechish) va <b>qabul qilish</b> (zarar kichik bo‘lsa, ongli ravishda chidash). Iqtisodchi uchun bu — oddiy «xarajat va foyda» tahlili.</p></div>
+
+  <div class="w-quiz" data-title="Tez tekshiruv: 7.2-mavzu"><script type="application/json">
+  [{"q":"Kassir buxgalteriya bazasiga kira olmasligi kerak. Bu qaysi tamoyil?","o":["«Zarur minimum» (least privilege)","3-2-1 qoidasi","Chuqur himoya","Ikki bosqichli autentifikatsiya"],"a":0,"e":"Har bir xodimga faqat ishi uchun zarur huquqlar beriladi."},
+   {"q":"Parol + telefonga kelgan kod — bu…","o":["ikki bosqichli autentifikatsiya","shifrlash","zaxira nusxa","tarmoqlararo ekran"],"a":0,"e":"Ikki xil omil: «bilaman» (parol) va «egaman» (telefon)."},
+   {"q":"Ehtimolligi 3, ta’siri 5 bo‘lgan xavfning bali nechaga teng?","o":["15","8","2","35"],"a":0,"e":"Xavf = Ehtimollik × Ta’sir = 3 × 5 = 15 (kritik daraja)."},
+   {"q":"Qaysi biri tashkiliy himoya usuliga kiradi?","o":["Xodimlarni fishingni tanishga o‘rgatish","Antivirus o‘rnatish","Diskni shifrlash","Firewall sozlash"],"a":0,"e":"Qolganlari texnik yoki kriptografik usullar."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Kriptografiya" data-sub="7.3-mavzu">
+  <h2>Kriptografik axborot xavfsizligi usullarini qo‘llash</h2>
+  <p class="lead-p">Click’da to‘lov qilganingizda, my.gov.uz’ga E-IMZO bilan kirganingizda yoki brauzerda qulf belgisi (HTTPS) ko‘rganingizda — orqa fonda kriptografiya ishlaydi. <b>Kriptografiya</b> (yunoncha «yashirin yozuv») — axborotni matematik usullar bilan himoyalash fani.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Shifrlash</strong> — <b>ochiq matn</b>ni (plaintext) <b>kalit</b> yordamida <b>shifrmatn</b>ga (ciphertext) aylantirish. Kalitni bilmagan odam shifrmatndan ma’no chiqara olmaydi. Zamonaviy kriptografiyaning asosiy qoidasi: algoritm hammaga ma’lum bo‘lishi mumkin — <b>sir faqat kalitda</b> saqlanadi.</p></div>
+
+  <h3>Kriptografiyaning to‘rt vazifasi</h3>
+  <div class="table-wrap"><div class="cap">7.4-jadval. Kriptografik vositalar nimani ta’minlaydi?</div>
+  <table><thead><tr><th>Vazifa</th><th>Vosita</th><th>Iqtisodiyotdagi misol</th></tr></thead><tbody>
+    <tr><td>Maxfiylik</td><td>Shifrlash (simmetrik, asimmetrik)</td><td>Bank ilovasi va server orasidagi trafik, shifrlangan noutbuk diski</td></tr>
+    <tr><td>Yaxlitlik</td><td>Xesh-funksiya</td><td>Yuklab olingan dastur yoki hisobot fayli o‘zgarmaganini tekshirish</td></tr>
+    <tr><td>Muallifni tasdiqlash</td><td>Elektron raqamli imzo, sertifikat</td><td>Soliq hisobotini, shartnomani ERI bilan imzolash</td></tr>
+    <tr><td>Rad etib bo‘lmaslik</td><td>Elektron raqamli imzo</td><td>Direktor «men bu shartnomani imzolamaganman» deya olmaydi</td></tr>
+  </tbody></table></div>
+
+  <h3>Simmetrik va asimmetrik shifrlash</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">🔑 Simmetrik</h4><p>Shifrlash va ochish uchun <b>bitta umumiy kalit</b>. Tez ishlaydi, katta hajmdagi ma’lumot uchun qulay. Muammo: kalitni ikkinchi tomonga xavfsiz yetkazish kerak.</p><p style="margin:0"><b>Misollar:</b> qadimgi Sezar shifri (o‘quv misoli), DES (1977-yilda standart, hozir eskirgan), <b>AES</b> (2001-yildan AQSh standarti, bugun eng keng tarqalgan).</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent-2)">🗝 Asimmetrik (ochiq kalitli)</h4><p><b>Ikkita bog‘liq kalit</b>: <b>ochiq kalit</b> hammaga beriladi, <b>yopiq (maxfiy) kalit</b> faqat egasida. Ochiq kalit bilan shifrlangan xabarni faqat yopiq kalit ochadi. Sekinroq, lekin kalit almashish muammosini hal qiladi.</p><p style="margin:0"><b>Misollar:</b> Diffi–Xellman g‘oyasi (1976), <b>RSA</b> (1977), elliptik egri chiziqlarga asoslangan algoritmlar.</p></div>
+  </div>
+  <div class="table-wrap"><div class="cap">7.5-jadval. Simmetrik va asimmetrik shifrlashni taqqoslash</div>
+  <table><thead><tr><th>Mezon</th><th>Simmetrik</th><th>Asimmetrik</th></tr></thead><tbody>
+    <tr><td>Kalitlar soni</td><td>1 ta umumiy</td><td>2 ta: ochiq + yopiq</td></tr>
+    <tr><td>Tezlik</td><td>Yuqori</td><td>Past (ko‘p hisob talab qiladi)</td></tr>
+    <tr><td>Kalitni yetkazish</td><td>Muammo — maxfiy kanal kerak</td><td>Ochiq kalitni bemalol tarqatish mumkin</td></tr>
+    <tr><td>Asosiy qo‘llanishi</td><td>Katta hajmdagi ma’lumot, disk, trafik</td><td>Kalit almashish, ERI, sertifikatlar</td></tr>
+  </tbody></table></div>
+  <div class="callout note"><span class="ct">Amalda ikkalasi birga</span><p>HTTPS (brauzerdagi qulf belgisi) <b>gibrid</b> sxemada ishlaydi: avval asimmetrik algoritm yordamida bir martalik umumiy kalit kelishiladi, keyin barcha trafik shu kalit bilan tez simmetrik algoritmda shifrlanadi. Ikki usulning kuchli tomonlari birlashadi.</p></div>
+
+  <h3>Xesh-funksiya — ma’lumotning «barmoq izi»</h3>
+  <p><b>Xesh-funksiya</b> istalgan uzunlikdagi ma’lumotdan qat’iy uzunlikdagi «barmoq izi» (xesh) hisoblaydi. Masalan, SHA-256 doim 256 bitli (64 ta o‘n oltilik belgi) natija beradi. Uning uch muhim xossasi bor: bir xil kirish — doim bir xil xesh; kirishdagi <b>bitta belgi</b> o‘zgarsa, xesh butunlay o‘zgaradi («ko‘chki effekti»); xeshdan asl matnni tiklab bo‘lmaydi. Shu sababli saytlar parolingizni ochiq holda emas, <b>xesh</b> ko‘rinishida saqlaydi.</p>
+
+  <h3>Elektron raqamli imzo (ERI) qanday ishlaydi?</h3>
+  <figure class="fig">
+    <svg viewBox="0 0 660 230" role="img" aria-label="ERI sxemasi">
+      <defs><marker id="m07ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker></defs>
+      <g font-family="Inter, sans-serif" font-size="12" text-anchor="middle">
+        <text x="160" y="18" fill="#10B981" font-weight="700" font-size="13">IMZOLOVCHI (korxona)</text>
+        <text x="500" y="18" fill="#60A5FA" font-weight="700" font-size="13">TEKSHIRUVCHI (soliq, bank)</text>
+        <rect x="20" y="32" width="110" height="46" rx="10" fill="#10B981" fill-opacity=".12" stroke="#10B981"/><text x="75" y="52" fill="currentColor">📄 Hujjat</text><text x="75" y="68" fill="#6F8C80" font-size="10">shartnoma.pdf</text>
+        <rect x="190" y="32" width="110" height="46" rx="10" fill="#F59E0B" fill-opacity=".12" stroke="#F59E0B"/><text x="245" y="52" fill="currentColor">#️⃣ Xesh</text><text x="245" y="68" fill="#6F8C80" font-size="10">9f3a…c21</text>
+        <rect x="190" y="120" width="110" height="46" rx="10" fill="#A78BFA" fill-opacity=".14" stroke="#A78BFA"/><text x="245" y="140" fill="currentColor">✍ Imzo</text><text x="245" y="156" fill="#6F8C80" font-size="10">xesh + yopiq kalit</text>
+        <rect x="20" y="120" width="110" height="46" rx="10" fill="#FB7185" fill-opacity=".12" stroke="#FB7185"/><text x="75" y="140" fill="currentColor">🔒 Yopiq kalit</text><text x="75" y="156" fill="#6F8C80" font-size="10">faqat egasida</text>
+        <line x1="130" y1="55" x2="186" y2="55" stroke="#10B981" stroke-width="2" marker-end="url(#m07ar)"/>
+        <line x1="245" y1="78" x2="245" y2="116" stroke="#10B981" stroke-width="2" marker-end="url(#m07ar)"/>
+        <line x1="130" y1="143" x2="186" y2="143" stroke="#10B981" stroke-width="2" marker-end="url(#m07ar)"/>
+        <line x1="300" y1="100" x2="380" y2="100" stroke="#10B981" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#m07ar)"/><text x="340" y="92" fill="#6F8C80" font-size="10">hujjat + imzo</text>
+        <rect x="390" y="32" width="110" height="46" rx="10" fill="#F59E0B" fill-opacity=".12" stroke="#F59E0B"/><text x="445" y="52" fill="currentColor">#️⃣ Xesh A</text><text x="445" y="68" fill="#6F8C80" font-size="10">hujjatdan qayta</text>
+        <rect x="390" y="120" width="110" height="46" rx="10" fill="#F59E0B" fill-opacity=".12" stroke="#F59E0B"/><text x="445" y="140" fill="currentColor">#️⃣ Xesh B</text><text x="445" y="156" fill="#6F8C80" font-size="10">imzo + ochiq kalit</text>
+        <rect x="540" y="76" width="110" height="46" rx="10" fill="#34D399" fill-opacity=".15" stroke="#34D399"/><text x="595" y="96" fill="currentColor">A = B ?</text><text x="595" y="112" fill="#6F8C80" font-size="10">✅ haqiqiy / ❌ soxta</text>
+        <line x1="500" y1="55" x2="536" y2="90" stroke="#10B981" stroke-width="2" marker-end="url(#m07ar)"/>
+        <line x1="500" y1="143" x2="536" y2="110" stroke="#10B981" stroke-width="2" marker-end="url(#m07ar)"/>
+        <text x="330" y="205" fill="#6F8C80" font-size="11">Hujjatdagi bitta raqam o‘zgarsa → Xesh A o‘zgaradi → A ≠ B → imzo yaroqsiz</text>
+      </g>
+    </svg>
+    <figcaption><b>7.3-rasm.</b> ERI: imzolash yopiq kalit bilan, tekshirish — ochiq kalit bilan. Ochiq kalitning egasi kimligini <b>sertifikat</b> (va uni bergan markaz) tasdiqlaydi.</figcaption>
+  </figure>
+  <p>O‘zbekistonda yuridik va jismoniy shaxslar ERI kalitini rasmiy markazlardan oladi; <b>E-IMZO</b> dasturi orqali my.gov.uz, soliq xizmati kabi portallarda hujjat imzolanadi. Imzolangan elektron hujjat qonunda belgilangan tartibda qog‘ozdagi qo‘lda qo‘yilgan imzoli hujjatga tenglashtiriladi. Shuning uchun ERI kaliti — korxona muhri bilan teng qimmatli narsa: uni begonaga berish, parolini kompyuterda ochiq saqlash mumkin emas.</p>
+
+  <h3>Laboratoriya: kriptografiya ustaxonasi</h3>
+  <p>Uchta tajriba: qadimgi <b>Sezar shifri</b> va uni «buzish», <b>xesh</b>ning ko‘chki effekti hamda kichik sonlardagi <b>RSA imzosi</b>. Haqiqiy tizimlarda sonlar yuzlab xonali bo‘ladi — bu yerda g‘oyani ko‘rish uchun kichik sonlar olingan.</p>
+  <div class="card" id="m07-cr">
+    <style>
+      #m07-cr .m07-tb{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+      #m07-cr .m07-pn{display:none}#m07-cr .m07-pn.on{display:block}
+      #m07-cr textarea,#m07-cr input[type=text],#m07-cr input[type=number]{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:500 .95rem var(--f-mono)}
+      #m07-cr textarea{min-height:64px;resize:vertical}
+      #m07-cr .m07-out{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--code-bg);color:#E9F5EF;font:500 .9rem var(--f-mono);word-break:break-all;white-space:pre-wrap}
+      #m07-cr .m07-out b{color:#FBBF24}
+      #m07-cr label{display:block;font-size:.85rem;color:var(--text-2);margin:8px 0 4px}
+      #m07-cr .m07-diff span{color:#FB7185}
+      #m07-cr .m07-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media (max-width:640px){#m07-cr .m07-two{grid-template-columns:1fr}}
+    </style>
+    <div class="m07-tb"><button class="btn sm primary" type="button" data-t="0">🏛 Sezar shifri</button><button class="btn sm" type="button" data-t="1">#️⃣ Xesh (SHA-256)</button><button class="btn sm" type="button" data-t="2">✍ RSA imzo</button></div>
+    <div class="m07-pn on">
+      <label>Ochiq matn</label><textarea class="c-in">TOLOV 500000 SOM SAVDO PLUS HISOBIGA</textarea>
+      <label>Kalit (siljish, 1–25): <b class="c-kv">3</b></label><input type="range" class="c-k" min="1" max="25" value="3" style="width:100%;accent-color:var(--accent)">
+      <div class="m07-out c-out"></div>
+      <div class="row" style="margin-top:8px"><button class="btn sm c-brute" type="button">🔓 Hujumchi bo‘lib ko‘ring: 25 ta kalitni sinash</button></div>
+      <div class="m07-out c-bf" style="display:none;max-height:220px;overflow:auto"></div>
+      <p style="font-size:.85rem;color:var(--text-2)">Sezar shifrida atigi 25 ta kalit bor — kompyuter ularni bir zumda sinab chiqadi. Zamonaviy AES-256 kalitlari soni 2<sup>256</sup> ta: hamma variantni sinash amalda imkonsiz.</p>
+    </div>
+    <div class="m07-pn">
+      <div class="m07-two"><div><label>1-hujjat</label><input type="text" class="h-a" value="Hisob-faktura: 1000000 so‘m"></div><div><label>2-hujjat (bitta belgini o‘zgartiring)</label><input type="text" class="h-b" value="Hisob-faktura: 1000001 so‘m"></div></div>
+      <div class="m07-out h-out"></div>
+      <p style="font-size:.85rem;color:var(--text-2)">Qizil — farq qilgan belgilar. Kirishdagi bitta raqam farqi xeshning deyarli hamma joyini o‘zgartiradi. Bank yoki soliq tizimi hujjat xeshini solishtirib, uning yo‘lda o‘zgarmaganini bir zumda biladi.</p>
+    </div>
+    <div class="m07-pn">
+      <p style="margin-top:0;font-size:.9rem">O‘quv kalitlari: p = 61, q = 53 → <b>n = 3233</b>; ochiq kalit <b>(e = 17, n)</b>; yopiq kalit <b>(d = 2753, n)</b>. Xabar — 1 dan 3232 gacha son (masalan, hujjat xeshining qisqartirilgan qiymati yoki to‘lov summasining kodi).</p>
+      <div class="m07-two"><div><label>Xabar (m)</label><input type="number" class="r-m" value="1234" min="1" max="3232"></div><div><label>Imzo (s) — o‘zgartirib, soxtalashtirib ko‘ring</label><input type="number" class="r-s" value="" min="0" max="3232"></div></div>
+      <div class="row" style="margin-top:8px"><button class="btn sm primary r-sign" type="button">✍ Yopiq kalit bilan imzolash: s = m<sup>d</sup> mod n</button><button class="btn sm r-ver" type="button">✅ Ochiq kalit bilan tekshirish: s<sup>e</sup> mod n</button></div>
+      <div class="m07-out r-out">Avval «Imzolash»ni bosing.</div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m07-cr'); if(!w) return;
+    var tb=w.querySelectorAll('.m07-tb button'), pn=w.querySelectorAll('.m07-pn');
+    for(var i=0;i<tb.length;i++) tb[i].addEventListener('click',function(){ for(var j=0;j<tb.length;j++){ tb[j].classList.toggle('primary',j===+this.dataset.t); pn[j].classList.toggle('on',j===+this.dataset.t);} }.bind(tb[i]));
+    var A='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    function sez(t,k){ return t.toUpperCase().replace(/[A-Z]/g,function(c){ return A[(A.indexOf(c)+k+26)%26]; }); }
+    var ci=w.querySelector('.c-in'), ck=w.querySelector('.c-k'), co=w.querySelector('.c-out'), bf=w.querySelector('.c-bf');
+    function cz(){ var k=+ck.value; w.querySelector('.c-kv').textContent=k; co.innerHTML='Shifrmatn: <b>'+sez(ci.value,k).replace(/</g,'&lt;')+'</b>\nTekshiruv (ochish, −'+k+'): '+sez(sez(ci.value,k),-k).replace(/</g,'&lt;'); }
+    ci.addEventListener('input',cz); ck.addEventListener('input',cz); cz();
+    w.querySelector('.c-brute').addEventListener('click',function(){ var s=sez(ci.value,+ck.value), o=''; for(var k=1;k<=25;k++) o+=(k<10?' ':'')+k+': '+sez(s,-k).replace(/</g,'&lt;')+(k===+ck.value?'   ← ma’noli matn!':'')+'\n'; bf.style.display='block'; bf.innerHTML=o; });
+    function sha256(ascii){
+      function rr(v,a){ return (v>>>a)|(v<<(32-a)); }
+      var mp=Math.pow, mw=mp(2,32), i, j, res='', words=[], bl=ascii.length*8, hash=[], k=[], pc=0, isC={};
+      for(var cand=2; pc<64; cand++){ if(!isC[cand]){ for(i=0;i<313;i+=cand) isC[i]=cand; hash[pc]=(mp(cand,.5)*mw)|0; k[pc++]=(mp(cand,1/3)*mw)|0; } }
+      ascii+='\x80'; while(ascii.length%64-56) ascii+='\x00';
+      for(i=0;i<ascii.length;i++){ j=ascii.charCodeAt(i); if(j>>8) return ''; words[i>>2]|=j<<((3-i)%4)*8; }
+      words[words.length]=((bl/mw)|0); words[words.length]=bl;
+      for(j=0;j<words.length;){ var wd=words.slice(j,j+=16), old=hash; hash=hash.slice(0,8);
+        for(i=0;i<64;i++){ var w15=wd[i-15], w2=wd[i-2], a=hash[0], e=hash[4];
+          var t1=hash[7]+(rr(e,6)^rr(e,11)^rr(e,25))+((e&hash[5])^((~e)&hash[6]))+k[i]+(wd[i]=(i<16)?wd[i]:(wd[i-16]+(rr(w15,7)^rr(w15,18)^(w15>>>3))+wd[i-7]+(rr(w2,17)^rr(w2,19)^(w2>>>10)))|0);
+          var t2=(rr(a,2)^rr(a,13)^rr(a,22))+((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));
+          hash=[(t1+t2)|0].concat(hash); hash[4]=(hash[4]+t1)|0; }
+        for(i=0;i<8;i++) hash[i]=(hash[i]+old[i])|0; }
+      for(i=0;i<8;i++){ for(j=3;j+1;j--){ var b=(hash[i]>>(j*8))&255; res+=((b<16)?0:'')+b.toString(16); } }
+      return res;
+    }
+    function utf(s){ return unescape(encodeURIComponent(s)); }
+    var ha=w.querySelector('.h-a'), hb=w.querySelector('.h-b'), ho=w.querySelector('.h-out');
+    function hz(){ var x=sha256(utf(ha.value)), y=sha256(utf(hb.value)), d=0, o='';
+      for(var i=0;i<y.length;i++){ if(x[i]!==y[i]){ d++; o+='<span>'+y[i]+'</span>'; } else o+=y[i]; }
+      ho.innerHTML='1: '+x+'\n2: '+o+'\n\nFarq qilgan belgilar: <b>'+d+' / 64</b>'+(d===0?' — hujjatlar bir xil.':''); }
+    ha.addEventListener('input',hz); hb.addEventListener('input',hz); hz();
+    function mpow(b,e,m){ var r=1; b%=m; while(e>0){ if(e&1) r=(r*b)%m; b=(b*b)%m; e=Math.floor(e/2); } return r; }
+    var rm=w.querySelector('.r-m'), rs=w.querySelector('.r-s'), ro=w.querySelector('.r-out'), N=3233, E=17, Dk=2753;
+    w.querySelector('.r-sign').addEventListener('click',function(){ var m=parseInt(rm.value,10); if(!(m>=1&&m<N)){ ro.innerHTML='Xabar 1 dan 3232 gacha bo‘lsin.'; return; } var s=mpow(m,Dk,N); rs.value=s; ro.innerHTML='Imzo: s = '+m+'<sup>2753</sup> mod 3233 = <b>'+s+'</b>\nHujjat bilan birga yuboriladi: (m = '+m+', s = '+s+')'; });
+    w.querySelector('.r-ver').addEventListener('click',function(){ var m=parseInt(rm.value,10), s=parseInt(rs.value,10); if(isNaN(s)){ ro.innerHTML='Avval imzo kerak.'; return; } var v=mpow(s,E,N);
+      ro.innerHTML='Tekshiruv: s<sup>17</sup> mod 3233 = <b>'+v+'</b>; xabar m = <b>'+m+'</b>\n'+(v===m?'✅ Mos keldi — imzo haqiqiy: hujjat o‘zgarmagan va uni yopiq kalit egasi imzolagan.':'❌ Mos kelmadi — imzo yaroqsiz: hujjat yoki imzo o‘zgartirilgan. Yopiq kalitsiz to‘g‘ri imzo yasab bo‘lmaydi.'); });
+  })();
+  </script>
+
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>Asimmetrik kriptografiyaning xavfsizligi «bir tomonga oson, teskarisiga juda qiyin» masalalarga tayanadi. RSA’da ikki katta tub sonni ko‘paytirish oson, ammo ko‘paytmadan ularni topish (faktorlash) juda qiyin. Bizning misolda 3233 = 61 × 53 ni qo‘lda ham topsa bo‘ladi, real kalitlarda esa n yuzlab o‘nlik xonali son.</p></div>
+
+  <div class="w-match" data-title="Vazifa va kriptografik vosita"><script type="application/json">
+  [["Mijoz trafigini o‘g‘irlab o‘qishdan himoyalash","Shifrlash (HTTPS)"],["Fayl yo‘lda o‘zgarmaganini tekshirish","Xesh-funksiya"],["Soliq hisobotini kim yuborganini tasdiqlash","Elektron raqamli imzo"],["Ochiq kalit kimga tegishli ekanini kafolatlash","Sertifikat (tasdiqlovchi markaz)"],["Saytda parolni xavfsiz saqlash","Parolning xeshini saqlash"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar va afsonalar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Afsona yoki xato</th><th>Nega xavfli?</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>«Bizning kichik firmamiz xakerlarga qiziq emas»</td><td>Ko‘p hujumlar avtomatlashtirilgan — ular nishon tanlamaydi, zaif joy qidiradi</td><td>Har qanday korxona himoyalanishi kerak; kichiklar ko‘pincha osonroq nishon</td></tr>
+    <tr><td>«Antivirus bor — demak xavfsizmiz»</td><td>Fishing, ichki tahdid, xodim xatosiga antivirus yordam bermaydi</td><td>Chuqur himoya: tashkiliy + texnik + kriptografik</td></tr>
+    <tr><td>Bitta parol hamma joyda</td><td>Bitta sayt sizib chiqsa, hamma akkauntlar ochiladi</td><td>Har xizmatga alohida parol, parollar menejeri, 2FA</td></tr>
+    <tr><td>«Bank xodimi» telefonda SMS-kodni so‘radi — aytdim</td><td>Kod — tranzaksiyani tasdiqlash kaliti</td><td>Kodni hech kimga aytmang; bankka o‘zingiz rasmiy raqam orqali qo‘ng‘iroq qiling</td></tr>
+    <tr><td>Zaxira nusxa o‘sha serverning o‘zida</td><td>Ransomware yoki yong‘in ikkalasini ham yo‘q qiladi</td><td>3-2-1 qoidasi, kamida bitta nusxa oflayn</td></tr>
+    <tr><td>«Xesh — bu shifrlash»</td><td>Xeshdan asl ma’lumotni qaytarib bo‘lmaydi</td><td>Xesh — yaxlitlik uchun, shifrlash — maxfiylik uchun</td></tr>
+    <tr><td>ERI kalitini hisobchiga «vaqtincha» berib qo‘yish</td><td>Uning nomidan qilingan har bir imzo — direktorning imzosi</td><td>Yopiq kalit faqat egasida; kerak bo‘lsa vakolatli xodimga alohida kalit</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li><b>CIA triadasi:</b> maxfiylik (kim ko‘radi), yaxlitlik (to‘g‘rimi), mavjudlik (ishlayaptimi).</li>
+    <li>Tahdid zaiflik orqali hujumga aylanadi; tahdid manbai — tabiat, texnika yoki inson.</li>
+    <li>Himoya qatlamlari: huquqiy → tashkiliy → texnik → kriptografik (chuqur himoya).</li>
+    <li>Xavf = Ehtimollik × Ta’sir; 2FA; zaxira — 3-2-1.</li>
+    <li>Simmetrik — 1 kalit, tez; asimmetrik — ochiq + yopiq kalit; xesh — barmoq izi; ERI — yopiq kalit bilan imzo, ochiq kalit bilan tekshiruv.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">💳</span><b>Click / Payme</b>Har to‘lovda HTTPS shifrlashi, SMS yoki biometrik tasdiq (2FA) va server tomonda firibgarlik monitoringi ishlaydi.</div>
+    <div><span class="e">🏛</span><b>my.gov.uz</b>ERI bilan kirish: portal sizning ochiq kalitingiz va sertifikatingiz orqali shaxsingizni tekshiradi.</div>
+    <div><span class="e">🛒</span><b>Onlayn do‘kon</b>Mijoz bazasi — maxfiylik, narxlar — yaxlitlik, sayt — mavjudlik. Uchala tamoyil ham pulga aylanadi.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Asimmetrik shifrlashda ochiq kalit bilan shifrlangan xabarni yopiq kalit ochadi.","a":true,"e":"Shuning uchun ochiq kalitni hammaga berish xavfsiz."},
+   {"s":"SHA-256 xeshidan asl hujjatni tiklab olish mumkin.","a":false,"e":"Xesh — bir tomonlama funksiya; u faqat solishtirish uchun ishlatiladi."},
+   {"s":"ERI hujjat muallifini ham, uning o‘zgarmaganligini ham tasdiqlaydi.","a":true,"e":"Imzo xeshga bog‘langan: hujjat o‘zgarsa, tekshiruv o‘tmaydi."},
+   {"s":"Zaxira nusxani asl ma’lumot bilan bitta diskda saqlash yetarli.","a":false,"e":"3-2-1: 2 xil tashuvchi va 1 nusxa tashqarida/oflayn."},
+   {"s":"HTTPS simmetrik va asimmetrik shifrlashni birgalikda ishlatadi.","a":true,"e":"Gibrid sxema: kalit asimmetrik usulda kelishiladi, trafik simmetrik usulda shifrlanadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="7-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Axborot xavfsizligining uchta asosiy tamoyili qaysi?","o":["Maxfiylik, yaxlitlik, mavjudlik","Tezlik, arzonlik, qulaylik","Shifrlash, xesh, imzo","Login, parol, kod"],"a":0,"e":"CIA triadasi: Confidentiality, Integrity, Availability."},
+   {"q":"Firibgar to‘lov topshiriqnomasidagi hisob raqamini almashtirdi. Qaysi tamoyil buzildi?","o":["Yaxlitlik","Maxfiylik","Mavjudlik","Hech biri"],"a":0,"e":"Ma’lumot ruxsatsiz o‘zgartirildi."},
+   {"q":"«Zaiflik» tushunchasiga eng mos misol qaysi?","o":["Yangilanmagan dastur va «123456» paroli","Xaker guruhi","Suv toshqini","Antivirus"],"a":0,"e":"Zaiflik — tizimdagi «teshik»; xaker va toshqin — tahdid."},
+   {"q":"Xodimlarni fishingni tanishga o‘rgatish qaysi himoya usuliga kiradi?","o":["Tashkiliy","Huquqiy","Kriptografik","Apparat"],"a":0,"e":"Ichki qoida, o‘qitish va nazorat — tashkiliy usullar."},
+   {"q":"Parol va barmoq izi bilan kirish — bu…","o":["Ikki bosqichli (ikki omilli) autentifikatsiya","Bir omilli autentifikatsiya","Shifrlash","Avtorizatsiya emas, xeshlash"],"a":0,"e":"«Bilaman» + «kim ekanman» — ikki xil omil."},
+   {"q":"3-2-1 qoidasi nimaga tegishli?","o":["Zaxira nusxa","Parol uzunligi","Xavf matritsasi","Sertifikat"],"a":0,"e":"3 nusxa, 2 xil tashuvchi, 1 tasi tashqarida/oflayn."},
+   {"q":"Simmetrik shifrlashning asosiy muammosi nima?","o":["Umumiy kalitni ikkinchi tomonga xavfsiz yetkazish","Juda sekin ishlashi","Ikkita kalit kerakligi","Faqat matnni shifrlay olishi"],"a":0,"e":"Bitta kalit ikkala tomonda bo‘lishi kerak — uni qanday yetkazish masalasi."},
+   {"q":"ERIni yaratishda qaysi kalit ishlatiladi?","o":["Imzolovchining yopiq kaliti","Imzolovchining ochiq kaliti","Tekshiruvchining yopiq kaliti","Umumiy simmetrik kalit"],"a":0,"e":"Imzo yopiq kalit bilan qo‘yiladi, ochiq kalit bilan tekshiriladi."},
+   {"q":"Xesh-funksiyaning «ko‘chki effekti» nimani bildiradi?","o":["Kirishdagi kichik o‘zgarish xeshni butunlay o‘zgartiradi","Xesh uzunligi matnga qarab o‘sadi","Xeshdan matnni tiklash mumkin","Ikki xil matn doim bir xil xesh beradi"],"a":0,"e":"Bitta belgi farqi ham xeshning deyarli barcha belgilarini o‘zgartiradi."},
+   {"q":"Ehtimolligi 4, ta’siri 4 bo‘lgan xavf va ehtimolligi 1, ta’siri 5 bo‘lgan xavfdan qaysi biri birinchi navbatda hal qilinadi?","o":["Birinchisi (16 ball)","Ikkinchisi (5 ball)","Ikkalasi teng","Hech biri"],"a":0,"e":"Xavf = Ehtimollik × Ta’sir: 16 > 5."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Axborot xavfsizligi deganda nima tushuniladi?</summary><p>Axborot va uni qayta ishlovchi tizimlarning tasodifiy yoki qasddan qilingan zararli ta’sirlardan himoyalanganlik holati va shunga erishish choralari majmui.</p></details>
+    <details class="qa"><summary>Maxfiylik, yaxlitlik va mavjudlikni iqtisodiy misollar bilan tushuntiring.</summary><p>Maxfiylik — mijozlar bazasi va maoshlar faqat ruxsatlilarga ko‘rinadi; yaxlitlik — hisob-faktura summasi o‘zgarmaydi; mavjudlik — onlayn do‘kon va kassa kerakli paytda ishlaydi.</p></details>
+    <details class="qa"><summary>Tahdid va zaiflik o‘rtasidagi farq nima?</summary><p>Tahdid — zarar keltirishi mumkin bo‘lgan hodisa yoki shaxs; zaiflik — tizimdagi kamchilik. Hujum tahdid zaiflikdan foydalanganda sodir bo‘ladi.</p></details>
+    <details class="qa"><summary>Tahdidlar qaysi belgilar bo‘yicha tasniflanadi?</summary><p>Manbasi (tabiiy, texnogen, inson), joylashuvi (ichki, tashqi), niyati (tasodifiy, qasddan) va ta’sir obyekti (maxfiylik, yaxlitlik, mavjudlik) bo‘yicha.</p></details>
+    <details class="qa"><summary>Himoyaning huquqiy, tashkiliy va texnik usullariga misol keltiring.</summary><p>Huquqiy — qonunlar, NDA, rozilik; tashkiliy — xavfsizlik siyosati, huquqlarni cheklash, o‘qitish; texnik — firewall, antivirus, yangilanish, 2FA, zaxira nusxa.</p></details>
+    <details class="qa"><summary>Ikki bosqichli autentifikatsiya nima uchun kerak?</summary><p>Parol o‘g‘irlansa ham ikkinchi omil (telefon, biometriya) bo‘lmasa akkauntga kirib bo‘lmaydi.</p></details>
+    <details class="qa"><summary>Xavf matritsasi qanday tuziladi va nima uchun kerak?</summary><p>Har bir xavf uchun ehtimollik va ta’sir (1–5) baholanadi, ko‘paytmasi xavf bali bo‘ladi. Cheklangan byudjetni eng yuqori xavflarga yo‘naltirish imkonini beradi.</p></details>
+    <details class="qa"><summary>Simmetrik va asimmetrik shifrlashning farqi nimada?</summary><p>Simmetrikda bitta umumiy kalit, tez, lekin kalitni yetkazish muammo. Asimmetrikda ochiq va yopiq kalit juftligi, sekinroq, kalit almashish va ERI uchun qulay.</p></details>
+    <details class="qa"><summary>Xesh-funksiya nima va qayerda qo‘llanadi?</summary><p>Istalgan ma’lumotdan qat’iy uzunlikdagi «barmoq izi» hisoblovchi bir tomonlama funksiya. Yaxlitlikni tekshirish, parollarni saqlash, ERIda qo‘llanadi.</p></details>
+    <details class="qa"><summary>Elektron raqamli imzo qanday yaratiladi va tekshiriladi?</summary><p>Hujjat xeshi hisoblanadi va imzolovchining yopiq kaliti bilan imzo hosil qilinadi. Tekshiruvchi imzoni ochiq kalit bilan ochib, hujjatdan qayta hisoblangan xesh bilan solishtiradi; mos kelsa imzo haqiqiy.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim topshirig‘i: <b>«Topshiriq: Axborot xavfsizligi tushunchasini izohlang. Maxfiylik, yaxlitlik va mavjudlik tamoyillarini tushuntiring. Kamida 10 ta axborot xavfsizligi tahdidini aniqlang. Har bir tahdid uchun himoya choralarini belgilang. Simmetrik va assimetrik shifrlashni taqqoslang.Elektron raqamli imzo va autentifikatsiya mexanizmlarini tushuntiring. Amaliy topshiriq: “Korxona axborot xavfsizligi siyosati” loyihasini ishlab chiqing.»</b> (6 soat).</p>
+  <ol class="num-list">
+    <li>Variantingizdagi korxona uchun 1 sahifalik tavsif yozing: faoliyati, qanday ma’lumotlar bilan ishlaydi (mijozlar, to‘lovlar, hisobotlar), qanday AKT vositalaridan foydalanadi.</li>
+    <li>Kamida 10 ta tahdidni jadvalga joylang: tahdid → manba → buziladigan tamoyil (C/I/A) → ehtimollik → ta’sir → xavf bali → himoya chorasi.</li>
+    <li>Simmetrik va asimmetrik shifrlash, ERI va autentifikatsiya omillarini korxonangiz misolida tushuntiring.</li>
+    <li>«Korxona axborot xavfsizligi siyosati» loyihasi (3–5 bet): maqsad, qamrov, rollar va mas’uliyat, parol va kirish qoidalari, zaxira nusxa, hodisaga javob tartibi, xodimlarni o‘qitish rejasi.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: korxona turi"><script type="application/json">
+  ["Onlayn kiyim do‘koni (Instagram va Telegram orqali savdo, kuryer yetkazib berish)","Mikromoliya tashkiloti (onlayn mikroqarz arizalari)","Xususiy klinika (bemorlar kartasi, onlayn navbat)","Logistika kompaniyasi (yuk kuzatuvi, haydovchilar ilovasi)","Restoran tarmog‘i (POS-kassalar, yetkazib berish xizmati bilan integratsiya)","Audit va buxgalteriya firmasi (mijozlar hisobotlari, ERI kalitlari)","Supermarket (sodiqlik kartalari, ombor hisobi)","IT-startap (bulutda SaaS mahsulot, masofaviy jamoa)","Turistik agentlik (pasport ma’lumotlari, onlayn to‘lov)","Ishlab chiqarish korxonasi (to‘quvchilik, eksport hujjatlari)","Xususiy o‘quv markazi (talabalar bazasi, onlayn darslar, to‘lovlar)","Qishloq xo‘jaligi kooperativi (fermerlar bilan elektron shartnomalar, subsidiya hisoboti)"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Tushunchalar (CIA, tahdid, zaiflik) to‘g‘ri va korxona misolida izohlangan</td><td>1</td></tr>
+    <tr><td>Kamida 10 ta tahdid tasniflangan, xavf bali hisoblangan, har biriga aniq chora berilgan</td><td>1.5</td></tr>
+    <tr><td>Shifrlash turlari, ERI va autentifikatsiya to‘g‘ri taqqoslangan</td><td>1</td></tr>
+    <tr><td>Xavfsizlik siyosati loyihasi to‘liq, amaliy va korxonaga moslashtirilgan</td><td>1.5</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Pul — bu ma’lumot</b>Raqamli iqtisodiyotda axborotni himoyalash pulni va ishonchni himoyalashdir.</div>
+    <div><b>CIA triadasi</b>Maxfiylik, yaxlitlik, mavjudlik — bittasi buzilsa ham zarar keladi.</div>
+    <div><b>Tahdid + zaiflik</b>Tahdidni yo‘q qilib bo‘lmaydi, zaiflikni esa yopish mumkin.</div>
+    <div><b>Chuqur himoya</b>Huquqiy, tashkiliy, texnik va kriptografik qatlamlar bir-birini to‘ldiradi.</div>
+    <div><b>Xavf = E × T</b>Byudjet eng yuqori xavflarga birinchi navbatda sarflanadi.</div>
+    <div><b>Odam — birinchi himoya chizig‘i</b>SMS-kodni aytmaslik, kuchli parol, 2FA, fishingni tanish.</div>
+    <div><b>Shifrlash va xesh</b>Simmetrik — tez, bitta kalit; asimmetrik — ochiq/yopiq kalit; xesh — yaxlitlik.</div>
+    <div><b>ERI</b>Yopiq kalit bilan imzo, ochiq kalit bilan tekshiruv — elektron hujjatning «muhri».</div>
+  </div>
+</section>

@@ -1,0 +1,460 @@
+<!--meta
+{
+  "lead": "Ma’ruzada axborot xavfsizligining nazariyasini ko‘rdingiz. Bugun — «kiberxavfsizlik bo‘limi» smenasi: soxta SMS va xatlarni ushlaysiz, xodimlarga kirish huquqlarini taqsimlaysiz, parol siyosatini va shubhali to‘lovlar monitoringini kichik dasturlar ko‘rinishida yozasiz. Oxirida — <b>firibgarlik monitoringi</b> bo‘yicha boss level.",
+  "goals": [
+    "fishing xabar va soxta havolalarni 7 ta belgi bo‘yicha aniqlay olasiz",
+    "«zarur minimum» va vazifalarni ajratish tamoyillari asosida kirish huquqlari matritsasini tuza olasiz",
+    "korxona uchun parol siyosatini tuzib, uni avtomatik tekshiruvchi qoida ko‘rinishida ifodalay olasiz",
+    "xavfsizlik hodisasiga javob berish bosqichlarini to‘g‘ri tartibda bajara olasiz",
+    "oddiy qoidalar asosida shubhali tranzaksiyalarni ajratuvchi monitoring algoritmini tuza olasiz",
+    "o‘zingizning raqamli gigiyenangizni audit qilib, kamchiliklarni tuzata olasiz"
+  ],
+  "z": "Avval tekshir, keyin bos",
+  "pyto": "Amaliyot qoidasi: har bir xabarda <b>uchta savol</b> bering — kim yubordi (manba)? nima so‘rayapti (kod, parol, pul)? nega shoshiltiryapti? Bittasiga ham ishonchli javob bo‘lmasa — havolani bosmang."
+}
+-->
+<div class="hook"><b class="q">Qaysi biri soxta: <code>payme.uz</code> yoki <code>payme.uz-bonus.top</code>?</b><p>Ikkinchisi «payme.uz» bilan boshlansa ham, aslida <b>uz-bonus.top</b> degan begona saytga tegishli: domen nomi o‘ngdan chapga o‘qiladi. Firibgarlar aynan shunday «o‘xshash» manzillarga, «shoshiling, 2 soat qoldi!» degan bosimga va «hisobingiz bloklandi» degan qo‘rquvga tayanadi. Bugun ularni bir qarashda tanishni mashq qilamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Ijtimoiy muhandislik","d":"Texnikani emas, odamni «buzish»: ishonch, qo‘rquv, ochko‘zlik yoki shoshilishdan foydalanib ma’lumot olish."},
+   {"t":"Smishing / vishing","d":"SMS orqali fishing (smishing) va telefon qo‘ng‘irog‘i orqali fishing (vishing, «bank xodimi» qo‘ng‘irog‘i)."},
+   {"t":"Domen","d":"Sayt manzilining asosiy qismi. <code>pay.example.uz/kirish</code> da domen — <code>example.uz</code>. U o‘ngdan chapga o‘qiladi."},
+   {"t":"Kirish huquqlari matritsasi","d":"Jadval: qatorlarda lavozimlar, ustunlarda resurslar, kataklarda — ruxsat bor yoki yo‘q."},
+   {"t":"Vazifalarni ajratish","d":"Muhim amalni ikki kishiga bo‘lish: biri to‘lovni tayyorlaydi, boshqasi tasdiqlaydi. Bitta odam o‘zi tayyorlab o‘zi tasdiqlay olmaydi."},
+   {"t":"Parol siyosati","d":"Korxonadagi parollarga qo‘yiladigan majburiy talablar: uzunlik, belgilar turi, takrorlanmaslik, 2FA."},
+   {"t":"Hodisaga javob (incident response)","d":"Xavfsizlik hodisasi yuz berganda bajariladigan oldindan tayyorlangan qadamlar ketma-ketligi."},
+   {"t":"Firibgarlik monitoringi (fraud monitoring)","d":"To‘lovlarni qoidalar yoki modellar asosida avtomatik tekshirib, odatiy bo‘lmagan operatsiyalarni ushlab qolish."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="table-wrap"><div class="cap">7.1-jadval. Tahdid → asosiy himoya chorasi</div>
+  <table><thead><tr><th>Tahdid</th><th>Buziladigan tamoyil</th><th>Asosiy chora</th></tr></thead><tbody>
+    <tr><td>Fishing, «bank xodimi» qo‘ng‘irog‘i</td><td>Maxfiylik</td><td>Xodimlarni o‘qitish, 2FA, kodni hech kimga aytmaslik</td></tr>
+    <tr><td>Ransomware</td><td>Mavjudlik</td><td>Oflayn zaxira (3-2-1), yangilanishlar, noma’lum ilovalarni ochmaslik</td></tr>
+    <tr><td>Rekvizit almashtirish</td><td>Yaxlitlik</td><td>Rekvizit o‘zgarishini boshqa kanal orqali tasdiqlash, ERI</td></tr>
+    <tr><td>Ichki xodimning suiiste’moli</td><td>Maxfiylik, yaxlitlik</td><td>Zarur minimum huquqlar, vazifalarni ajratish, jurnal</td></tr>
+    <tr><td>Ochiq Wi-Fi’da tutib olish</td><td>Maxfiylik</td><td>HTTPS, VPN, muhim tizimlarga jamoat tarmog‘idan kirmaslik</td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">Fishingning 7 belgisi</span><p>1) Shoshiltirish («2 soat ichida!»); 2) qo‘rqitish («hisobingiz bloklandi»); 3) juda yaxshi taklif («iPhone yutdingiz»); 4) kod, parol, karta raqami yoki CVV so‘rash; 5) o‘xshash, lekin begona domen yoki qisqartirilgan havola; 6) shaxsiy bo‘lmagan murojaat va imlo xatolari; 7) kutilmagan fayl (.apk, .exe, «Hujjat.pdf.exe»).</p></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"<code>https://click.uz.akciya-2026.com</code> manzili Click’ning rasmiy sayti.","a":false,"e":"Domen o‘ngdan o‘qiladi: bu <b>akciya-2026.com</b> sayti, «click.uz» uning boshidagi oddiy qism."},
+   {"s":"Bank xodimi telefon orqali kartangizni «himoyalash» uchun SMS-kod so‘rashi mumkin.","a":false,"e":"Rasmiy bank xodimi kodni hech qachon so‘ramaydi. Kod so‘ralishi — firibgarlikning eng aniq belgisi."},
+   {"s":"Qulf belgisi (HTTPS) saytning firibgarlar sayti emasligini kafolatlaydi.","a":false,"e":"HTTPS faqat aloqa shifrlanganini bildiradi. Firibgar ham o‘z soxta saytiga sertifikat olishi mumkin — domenni tekshiring."},
+   {"s":"To‘lovni bir xodim tayyorlab, boshqasi tasdiqlashi ichki firibgarlik xavfini kamaytiradi.","a":true,"e":"Bu — vazifalarni ajratish tamoyili."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Xavfsizlik amaliyoti" data-sub="7-amaliy">
+  <h2>Axborot xavfsizligini ta’minlash usullari</h2>
+  <p class="lead-p">Amaliyot to‘rt blokdan iborat: (1) fishingni aniqlash, (2) kirish huquqlarini taqsimlash, (3) parol siyosati va shifrlash, (4) shubhali to‘lovlarni ushlash. Har birida avval namunani qadamma-qadam bajaramiz, keyin o‘zingiz mashq qilasiz.</p>
+
+  <h3>Namunaviy topshiriq 1. Fishing xabarni tahlil qilish</h3>
+  <div class="card" style="font-family:var(--f-mono);font-size:.92rem">
+    <b>📩 SMS, jo‘natuvchi: +998 9X XXX XX XX</b><br>
+    «HURMATLI MIJOZ! Kartangiz xavfsizlik tizimi tomonidan BLOKLANDI. 24 soat ichida tasdiqlamasangiz mablag‘ muzlatiladi. Tasdiqlash: http://bit.ly/xxxx — karta raqami va SMS kodni kiriting.»
+  </div>
+  <ol class="steps">
+    <li><div class="st-title">Manbani tekshiring</div><p>Bank xabarlari odatda bankning qisqa nomi (alfa-nomi) bilan keladi, oddiy mobil raqamdan emas. Bu yerda — shaxsiy raqam. <b>1-belgi.</b></p></li>
+    <li><div class="st-title">Hissiy bosimni toping</div><p>«BLOKLANDI», «24 soat ichida», «muzlatiladi» — qo‘rquv va shoshilish. Bosh harflar bilan yozish ham bosim usuli. <b>2-belgi.</b></p></li>
+    <li><div class="st-title">Nima so‘ralyapti?</div><p>Karta raqami <b>va SMS-kod</b>. Kod faqat siz boshlagan amalni tasdiqlash uchun kerak — bu yerda siz hech narsa boshlamagansiz. <b>3-belgi — eng xavflisi.</b></p></li>
+    <li><div class="st-title">Havolani o‘qing (bosmasdan!)</div><p>Qisqartirilgan havola (bit.ly) qayerga olib borishini yashiradi. Rasmiy tashkilot muhim amal uchun bunday havola yubormaydi. <b>4-belgi.</b></p></li>
+    <li><div class="st-title">Harakat</div><p>Havolani bosmang, javob bermang. Bankka <b>kartaning orqasidagi rasmiy raqam</b> yoki rasmiy ilova orqali o‘zingiz murojaat qiling. Xabarni spam deb belgilang.</p></li>
+  </ol>
+
+  <h3>Laboratoriya: «Fishing detektori» smenasi</h3>
+  <p>«Savdo-Plus» MChJ ning ish telefoni va pochtasiga 10 ta xabar keldi. Har birini o‘qib, <b>Xavfsiz</b> yoki <b>Firibgarlik</b> deb belgilang. Javobdan keyin xabardagi «qizil bayroqlar» ko‘rsatiladi. 9–10 to‘g‘ri — «Xavfsizlik chempioni» darajasi.</p>
+  <div class="card" id="a07-ph">
+    <style>
+      #a07-ph .a07-top{display:flex;justify-content:space-between;align-items:center;font:600 .85rem var(--f-mono);color:var(--text-2);margin-bottom:8px}
+      #a07-ph .a07-msg{border:1px solid var(--line-2);border-radius:16px;padding:14px 16px;background:var(--surface-2)}
+      #a07-ph .a07-from{font:600 .82rem var(--f-mono);color:var(--text-2);margin-bottom:6px;display:flex;gap:8px;flex-wrap:wrap}
+      #a07-ph .a07-from span{padding:1px 8px;border-radius:8px;background:var(--surface);border:1px solid var(--line)}
+      #a07-ph .a07-txt{font-size:.98rem;line-height:1.55}
+      #a07-ph .a07-txt u{text-decoration:none;color:var(--info);font-family:var(--f-mono);font-size:.9rem}
+      #a07-ph .a07-bs{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+      #a07-ph .a07-bs button{flex:1 1 160px}
+      #a07-ph .a07-ex{margin-top:10px;padding:10px 14px;border-radius:12px;display:none}
+      #a07-ph .a07-ex.ok{display:block;border:1px solid var(--ok);background:rgba(52,211,153,.08)}
+      #a07-ph .a07-ex.no{display:block;border:1px solid var(--bad);background:rgba(251,113,133,.08)}
+      #a07-ph .a07-ex ul{margin:.3em 0 0;padding-left:1.2em}
+      #a07-ph .a07-prog{height:6px;border-radius:4px;background:var(--line);overflow:hidden;margin-bottom:10px}
+      #a07-ph .a07-prog i{display:block;height:100%;background:var(--accent);width:0;transition:.3s}
+    </style>
+    <div class="a07-top"><span>🛡 FISHING DETEKTORI · Savdo-Plus</span><span class="a07-sc">Ball: 0</span></div>
+    <div class="a07-prog"><i></i></div>
+    <div class="a07-msg"><div class="a07-from"></div><div class="a07-txt"></div></div>
+    <div class="a07-bs"><button class="btn sm" type="button" data-v="0">✅ Xavfsiz</button><button class="btn sm" type="button" data-v="1">🚩 Firibgarlik</button></div>
+    <div class="a07-ex"></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a07-nx" type="button" disabled>Keyingi xabar →</button><button class="btn sm a07-rs" type="button">↻ Qaytadan</button></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a07-ph'); if(!w) return;
+    var M=[
+      {f:["SMS","+998 9X XXX XX XX"],t:"Tabriklaymiz! Siz «Yil xaridori» aksiyasida 5 000 000 so‘m yutdingiz. Pulni olish uchun karta raqami, amal qilish muddati va SMS-kodni yuboring: <u>t.me/yutuq_bonus_uz</u>",p:1,r:["Kutilmagan «yutuq» — juda yaxshi taklif","Karta ma’lumotlari va SMS-kod so‘ralmoqda","Shaxsiy raqam va noma’lum Telegram kanal"]},
+      {f:["SMS","Bank alfa-nomi"],t:"Karta *4417: xarid 85 000 so‘m, «KAFE NAVRO‘Z». Balans: 1 240 300 so‘m.",p:0,r:["Hech narsa so‘ralmaydi, havola yo‘q","Siz o‘zingiz qilgan xarid haqida odatiy bildirishnoma","Shubha bo‘lsa — rasmiy ilovada tarixni tekshiring"]},
+      {f:["E-pochta","buxgalteriya@savdo-p1us.uz"],t:"Assalomu alaykum! Direktor bugun shoshilinch ravishda ta’minotchiga 48 mln so‘m o‘tkazishni so‘radi. Yangi rekvizitlar ilova qilingan. Iltimos, telefon qilmang, majlisdaman.",p:1,r:["Domen «savdo-p<b>1</b>us» — «l» o‘rniga «1» (o‘xshash domen)","Shoshilinch, katta summa, yangi rekvizit","«Telefon qilmang» — tasdiqlashdan qochish (rahbar nomidan firibgarlik)"]},
+      {f:["E-pochta","noreply@my.gov.uz"],t:"Arizangiz №… ko‘rib chiqildi. Natija bilan shaxsiy kabinetingizda tanishishingiz mumkin. Portalga o‘zingiz kiring: my.gov.uz",p:0,r:["Hech qanday ma’lumot yoki kod so‘ralmaydi","Havolani bosish shart emas — portalga o‘zingiz kirasiz","Siz haqiqatan ariza bergan bo‘lsangiz — kutilgan xabar"]},
+      {f:["Telegram","@Uzum_Support_Official24"],t:"Hurmatli sotuvchi! Do‘koningiz qoidabuzarlik uchun yopilmoqda. Apellyatsiya uchun ilovani o‘rnating: <u>Uzum_Seller_Update.apk</u>",p:1,r:["Rasmiy qo‘llab-quvvatlash xizmati shaxsiy Telegram akkauntdan .apk yubormaydi","Qo‘rqitish: «do‘koningiz yopilmoqda»","Noma’lum .apk — zararli dastur (troyan) bo‘lishi mumkin"]},
+      {f:["E-pochta","dekanat@adu.uz"],t:"Hurmatli talabalar! 1-kurs uchun oraliq nazorat jadvali universitet saytida e’lon qilindi. Savollar bo‘lsa, dekanatga murojaat qiling.",p:0,r:["Hech narsa so‘ralmaydi, fayl yoki shubhali havola yo‘q","Kutilgan mazmun, rasmiy manbaga yo‘naltiradi","Shubha bo‘lsa — saytni o‘zingiz oching"]},
+      {f:["Qo‘ng‘iroq","«Bank xavfsizlik xizmati»"],t:"«Sizning kartangizdan shubhali o‘tkazma bo‘lyapti. Uni bekor qilish uchun hozir telefoningizga kelgan kodni ayting, aks holda pul yo‘qoladi».",p:1,r:["Kod so‘ralmoqda — bank hech qachon so‘ramaydi","Qo‘rquv + shoshilish","To‘g‘ri harakat: go‘shakni qo‘yib, bankka o‘zingiz rasmiy raqam orqali qo‘ng‘iroq qiling"]},
+      {f:["E-pochta","hr@savdo-plus.uz (ichki)"],t:"Hamkasblar, ertaga soat 10:00 da yangi xodimlar uchun kiberxavfsizlik treningi bo‘ladi. Majlislar zali, 2-qavat. Ro‘yxatdan o‘tish shart emas.",p:0,r:["Ichki, kutilgan mazmun","Hech qanday havola, fayl yoki ma’lumot so‘ralmaydi"]},
+      {f:["SMS","SOLIQ-INFO"],t:"Sizda 1 250 000 so‘m soliq qarzi bor! Bugun to‘lanmasa, jarima 200%. Tez to‘lash: <u>soliq-tolov.uz.pay-online.top</u>",p:1,r:["Domen aslida <b>pay-online.top</b>","Qo‘rqitish va «bugun» bosimi, mubolag‘ali jarima","Soliq qarzini rasmiy kabinet (soliq.uz) orqali o‘zingiz tekshiring"]},
+      {f:["E-pochta","invoice@xizmat-cloud.com"],t:"Hurmatli mijoz, oylik obuna uchun hisob-faktura ilova qilindi: <u>Hisob_faktura_noyabr.pdf.exe</u>. Ochish uchun makroslarni yoqing.",p:1,r:["Ikkita kengaytma: .pdf<b>.exe</b> — dastur, hujjat emas","«Makroslarni yoqing» — zararli kod ishga tushishi uchun klassik usul","Siz bunday xizmatga obuna bo‘lganmisiz? Kutilmagan hisob-faktura"]}
+    ];
+    var i=0, got=0, ans=[], fr=w.querySelector('.a07-from'), tx=w.querySelector('.a07-txt'), ex=w.querySelector('.a07-ex'), nx=w.querySelector('.a07-nx'), bs=w.querySelectorAll('.a07-bs button'), sc=w.querySelector('.a07-sc'), pr=w.querySelector('.a07-prog i');
+    function show(){ pr.style.width=(i/M.length*100)+'%'; sc.textContent='Ball: '+got+' / '+M.length; ex.className='a07-ex';
+      if(i>=M.length){ fr.innerHTML='<span>Smena yakuni</span>'; tx.innerHTML='Natija: <b>'+got+' / '+M.length+'</b> — '+(got>=9?'🏆 Xavfsizlik chempioni!':got>=7?'👍 Yaxshi detektor, lekin bitta xato ham korxonaga qimmatga tushishi mumkin.':'⚠ «Fishingning 7 belgisi»ni qayta o‘qing va qaytadan urinib ko‘ring.'); nx.disabled=true; for(var k=0;k<bs.length;k++) bs[k].disabled=true; return; }
+      var m=M[i]; fr.innerHTML='<span>'+(i+1)+'/'+M.length+'</span><span>'+m.f[0]+'</span><span>'+m.f[1]+'</span>'; tx.innerHTML=m.t; nx.disabled=true; for(var k2=0;k2<bs.length;k2++) bs[k2].disabled=false; }
+    for(var k=0;k<bs.length;k++) bs[k].addEventListener('click',function(){ var m=M[i]; if(!m||ans[i]!=null) return; var ok=+this.dataset.v===m.p; ans[i]=ok; if(ok) got++;
+      ex.className='a07-ex '+(ok?'ok':'no'); ex.innerHTML=(ok?'✅ <b>To‘g‘ri!</b> ':'❌ <b>Xato.</b> ')+'Bu xabar — <b>'+(m.p?'firibgarlik':'xavfsiz')+'</b>.<ul>'+m.r.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';
+      for(var j=0;j<bs.length;j++) bs[j].disabled=true; nx.disabled=false; sc.textContent='Ball: '+got+' / '+M.length; });
+    nx.addEventListener('click',function(){ i++; show(); });
+    w.querySelector('.a07-rs').addEventListener('click',function(){ i=0; got=0; ans=[]; show(); });
+    show();
+  })();
+  </script>
+
+  <h3>Namunaviy topshiriq 2. Kirish huquqlarini taqsimlash</h3>
+  <p><b>Shart:</b> «Savdo-Plus»da 5 ta lavozim va 6 ta resurs bor. Lavozim yo‘riqnomalariga qarab har kimga faqat ishi uchun zarur huquqni bering («zarur minimum») va to‘lovni <b>tayyorlash</b> hamda <b>tasdiqlash</b> bir odamda bo‘lmasin («vazifalarni ajratish»).</p>
+  <div class="table-wrap"><div class="cap">7.2-jadval. Lavozim yo‘riqnomalari (qisqacha)</div>
+  <table><thead><tr><th>Lavozim</th><th>Vazifalari</th></tr></thead><tbody>
+    <tr><td>Kassir</td><td>Xaridlarni kassaga kiritadi.</td></tr>
+    <tr><td>Savdo menejeri</td><td>Mijozlar bilan ishlaydi, kunlik savdo hisobotini tahlil qiladi.</td></tr>
+    <tr><td>Buxgalter</td><td>Maosh hisoblaydi, to‘lov topshiriqnomalarini tayyorlaydi, savdo hisobotini buxgalteriyada aks ettiradi.</td></tr>
+    <tr><td>Direktor</td><td>To‘lovlarni tasdiqlaydi, savdo hisobotlarini kuzatib boradi.</td></tr>
+    <tr><td>Stajyor</td><td>Faqat kunlik savdo hisobotini o‘qib, ish jarayonini o‘rganadi.</td></tr>
+  </tbody></table></div>
+  <ol class="steps">
+    <li><div class="st-title">Har bir vazifani resursga «tarjima» qiling</div><p>«Xaridlarni kassaga kiritadi» → <i>Kassa: savdo kiritish</i>. «Maosh hisoblaydi» → <i>Maosh jadvali</i>.</p></li>
+    <li><div class="st-title">Yo‘riqnomada yo‘q huquqni bermang</div><p>Direktor bo‘lsa ham, maosh jadvalini tahrirlash uning yo‘riqnomasida yo‘q. «Har ehtimolga qarshi» berilgan huquq — ortiqcha xavf.</p></li>
+    <li><div class="st-title">Vazifalarni ajratishni tekshiring</div><p>«To‘lovni tayyorlash» va «To‘lovni tasdiqlash» ustunlarida bitta qatorda ikkita belgi bo‘lmasligi kerak.</p></li>
+    <li><div class="st-title">Avtomatik tekshiruvdan o‘tkazing</div><p>Pastdagi matritsada katakchalarni belgilang va «Tekshirish»ni bosing.</p></li>
+  </ol>
+  <div class="card" id="a07-ac">
+    <style>
+      #a07-ac table{width:100%;border-collapse:collapse;font-size:.88rem}
+      #a07-ac th,#a07-ac td{border:1px solid var(--line);padding:6px;text-align:center}
+      #a07-ac th{background:var(--surface-2);font-weight:600}
+      #a07-ac td:first-child{text-align:left;font-weight:600;white-space:nowrap}
+      #a07-ac td.x{cursor:pointer;font-size:1.1rem;user-select:none;transition:.15s}
+      #a07-ac td.x:hover{background:rgba(var(--accent-rgb),.08)}
+      #a07-ac td.on{background:rgba(var(--accent-rgb),.18)}
+      #a07-ac td.bad{outline:2px solid var(--bad);outline-offset:-2px}
+      #a07-ac td.miss{outline:2px dashed var(--warn);outline-offset:-2px}
+      #a07-ac .a07-wrap{overflow-x:auto}
+      #a07-ac .a07-r{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2)}
+    </style>
+    <h4 style="margin-top:0">🔐 Kirish huquqlari matritsasi</h4>
+    <div class="a07-wrap"><table><thead><tr><th>Lavozim \ resurs</th><th>Kassa: savdo kiritish</th><th>Savdo hisobotini ko‘rish</th><th>Mijozlar bazasi</th><th>Maosh jadvali</th><th>To‘lovni tayyorlash</th><th>To‘lovni tasdiqlash</th></tr></thead><tbody></tbody></table></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a07-chk" type="button">🧪 Tekshirish</button><button class="btn sm a07-clr" type="button">↻ Tozalash</button></div>
+    <div class="a07-r">Katakchani bosib ruxsat bering (✔) yoki oling.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a07-ac'); if(!w) return;
+    var R=['Kassir','Savdo menejeri','Buxgalter','Direktor','Stajyor'];
+    var OK=[[1,0,0,0,0,0],[0,1,1,0,0,0],[0,1,0,1,1,0],[0,1,0,0,0,1],[0,1,0,0,0,0]];
+    var tb=w.querySelector('tbody'), out=w.querySelector('.a07-r'), S=R.map(function(){return [0,0,0,0,0,0];});
+    R.forEach(function(r,i){ var tr=document.createElement('tr'); tr.innerHTML='<td>'+r+'</td>'; for(var j=0;j<6;j++){ var td=document.createElement('td'); td.className='x'; td.dataset.i=i; td.dataset.j=j; td.textContent='·';
+      td.addEventListener('click',function(){ var a=+this.dataset.i,b=+this.dataset.j; S[a][b]=1-S[a][b]; this.classList.toggle('on',!!S[a][b]); this.textContent=S[a][b]?'✔':'·'; this.classList.remove('bad','miss'); }); tr.appendChild(td);} tb.appendChild(tr); });
+    w.querySelector('.a07-chk').addEventListener('click',function(){ var extra=0, miss=0, sod=[], tds=tb.querySelectorAll('td.x');
+      for(var k=0;k<tds.length;k++){ var a=+tds[k].dataset.i,b=+tds[k].dataset.j; tds[k].classList.remove('bad','miss'); if(S[a][b]&&!OK[a][b]){extra++;tds[k].classList.add('bad');} if(!S[a][b]&&OK[a][b]){miss++;tds[k].classList.add('miss');} }
+      R.forEach(function(r,i){ if(S[i][4]&&S[i][5]) sod.push(r); });
+      if(!extra&&!miss){ out.innerHTML='✅ <b>Mukammal!</b> Har bir lavozimda faqat zarur huquqlar bor va to‘lovni tayyorlash (buxgalter) hamda tasdiqlash (direktor) ajratilgan. +20 XP'; return; }
+      out.innerHTML='Qizil chiziq — <b>ortiqcha huquq</b> ('+extra+' ta), sariq punktir — <b>yetishmayotgan huquq</b> ('+miss+' ta).'+(sod.length?'<br>⚠ Vazifalarni ajratish buzilgan: <b>'+sod.join(', ')+'</b> to‘lovni o‘zi tayyorlab, o‘zi tasdiqlay oladi!':'')+'<br>Yo‘riqnomani qayta o‘qing: har bir ✔ uchun «bu qaysi vazifadan kelib chiqadi?» deb so‘rang.'; });
+    w.querySelector('.a07-clr').addEventListener('click',function(){ S=R.map(function(){return [0,0,0,0,0,0];}); var tds=tb.querySelectorAll('td.x'); for(var k=0;k<tds.length;k++){ tds[k].className='x'; tds[k].textContent='·'; } out.textContent='Katakchani bosib ruxsat bering (✔) yoki oling.'; });
+  })();
+  </script>
+
+  <h3>Namunaviy topshiriq 3. Parol siyosatini qoidaga aylantirish</h3>
+  <p>Korxona parol siyosati qog‘ozda qolib ketmasligi uchun tizim har bir yangi parolni avtomatik tekshiradi. Quyida — shunday tekshiruvchining Python’dagi sodda modeli. Dasturlash bilmasangiz ham qo‘rqmang: kod inglizcha so‘zlarga o‘xshaydi — <code>if</code> «agar», <code>elif</code> «aks holda agar», <code>else</code> «aks holda», <code>len</code> — uzunlik. ▶ tugmasini bosing, keyin «Kiritiladigan qiymatlar» maydonidagi parolni o‘zgartirib sinang.</p>
+  <ol class="steps">
+    <li><div class="st-title">Siyosatni ro‘yxat qiling</div><p>Kamida 12 belgi; kamida bitta raqam; kamida bitta katta harf; mashhur parollar ro‘yxatida bo‘lmasin.</p></li>
+    <li><div class="st-title">Har bir talabni tekshiruvga aylantiring</div><p><code>len(p) &lt; 12</code>; <code>any(c.isdigit() for c in p)</code> — «kamida bitta belgi raqammi?».</p></li>
+    <li><div class="st-title">Sababini aniq ayting</div><p>Foydalanuvchiga «Xato» emas, <b>nima yetishmayotganini</b> aytish kerak — bu xavfsizlikni ham, qulaylikni ham oshiradi.</p></li>
+  </ol>
+  <div class="w-py" data-title="Namuna: parol tekshiruvchi" data-stdin="Savdo-Plus2026" data-desc="Kiritiladigan qiymatni «qwerty», «Andijon2007», «savdoplus2026» ga almashtirib sinang.">
+  <script type="text/plain" class="kod">
+p = input()
+mashhur = ["123456", "qwerty", "password", "parol", "11111111"]
+if p.lower() in mashhur:
+    print("Rad: mashhur parol")
+elif len(p) < 12:
+    print("Rad: kamida 12 belgi kerak, sizda", len(p))
+elif not any(c.isdigit() for c in p):
+    print("Rad: kamida bitta raqam kerak")
+elif not any(c.isupper() for c in p):
+    print("Rad: kamida bitta katta harf kerak")
+else:
+    print("Qabul qilindi ✅")
+  </script></div>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Havola va xabarlar bo‘yicha bashorat"><script type="application/json">
+  [{"t":"Domen o‘ngdan o‘qiladi","task":"<p>Havola: <code>https://bank.uz.kartani-tasdiqlash.com/login</code></p>","predict":{"q":"Bu havola qaysi domenga tegishli?","o":["bank.uz","kartani-tasdiqlash.com","login","uz"],"a":1},"result":"<code>kartani-tasdiqlash.com</code>","why":"Domen — <code>/</code> belgisigacha bo‘lgan qismning <b>oxirgi ikki bo‘lagi</b>: <code>kartani-tasdiqlash.com</code>. «bank.uz» bu yerda shunchaki subdomen nomi, uni istalgan kishi yozishi mumkin.","more":"Qoida: manzilni o‘ngdan chapga, birinchi <code>/</code> dan boshlab o‘qing."},
+   {"t":"Qulf belgisi","task":"<p>Soxta «soliq to‘lovi» sayti brauzerda qulf belgisi (HTTPS) bilan ochildi.</p>","predict":{"q":"Bu nimani bildiradi?","o":["Sayt rasmiy","Sayt bilan aloqa shifrlangan, xolos","Sayt viruslardan tekshirilgan","Davlat tomonidan tasdiqlangan"],"a":1},"result":"Faqat aloqa shifrlangan","why":"HTTPS «gaplashayotganingizni hech kim tinglay olmaydi» degani, lekin «kim bilan gaplashayotganingiz»ni kafolatlamaydi. Firibgarlar ham bepul sertifikat olishadi.","more":"Ishonchni domen nomi va rasmiy manbadan (masalan, bank ilovasi) tekshiring."},
+   {"t":"Fayl kengaytmasi","task":"<p>Xatga <code>Shartnoma_2026.docx.exe</code> fayli ilova qilingan, belgisi Word hujjatiga o‘xshaydi.</p>","predict":{"q":"Ochilsa nima bo‘ladi?","o":["Word hujjat ochiladi","Dastur ishga tushadi","Hech narsa","Fayl o‘chadi"],"a":1},"result":"Dastur (.exe) ishga tushadi","why":"Fayl turi <b>oxirgi</b> kengaytma bilan aniqlanadi. Belgi (ikonka)ni istalgancha almashtirsa bo‘ladi — bu troyan tarqatishning eski usuli.","more":"Windows’da «Fayl kengaytmalarini ko‘rsatish» parametrini yoqib qo‘ying."},
+   {"t":"Rahbar nomidan xat","task":"<p>Direktor pochtasidan: «Hozir 20 mln so‘mni yangi hisobga o‘tkazing, men majlisdaman, qo‘ng‘iroq qilmang».</p>","predict":{"q":"Buxgalter nima qilishi kerak?","o":["Darhol o‘tkazish — direktor buyrug‘i","Xatga javob yozib tasdiq so‘rash","Direktorga boshqa kanal (telefon, shaxsan) orqali tasdiqlatish","Xatni o‘chirib yuborish"],"a":2},"result":"Boshqa kanal orqali tasdiqlash","why":"Pochta buzilgan bo‘lsa, xatga javob yozish firibgarning o‘ziga boradi. Pul bilan bog‘liq g‘ayrioddiy so‘rov <b>mustaqil kanal</b> orqali tekshiriladi.","more":"Bu usul inglizcha «Business Email Compromise» (BEC) deb ataladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">7 ta topshiriq: oson → qiyin. Testli vidjetlar avtomatik tekshiriladi; kod topshiriqlarida 🧪 Tekshirish tugmasini bosing (<code>input()</code> taklif matnisiz).</p>
+
+  <div class="w-match" data-title="1. Tahdid va himoya chorasi"><script type="application/json">
+  [["Xodim parolini stikerga yozib monitorga yopishtirgan","Parol siyosati va parollar menejeri"],["Ransomware fayllarni shifrlab qo‘ydi","Oflayn zaxira nusxadan tiklash"],["Ta’minotchi rekviziti xat orqali «o‘zgardi»","Telefon orqali qayta tasdiqlash"],["Ishdan ketgan xodimning akkaunti ishlab turibdi","Akkauntni o‘sha kuni bloklash"],["Ochiq Wi-Fi’da bank-klientga kirish","VPN va faqat ishonchli tarmoq"],["Dasturdagi ma’lum zaiflik","Muntazam yangilash (patch)"],["Parol o‘g‘irlandi","Ikki bosqichli autentifikatsiya"],["Noutbuk yo‘qoldi","Diskni to‘liq shifrlash"]]
+  </script></div>
+
+  <div class="w-quiz" data-title="2. Havola detektivi"><script type="application/json">
+  [{"q":"Qaysi manzil haqiqatan <code>soliq.uz</code> saytiga tegishli?","o":["<code>https://my.soliq.uz/kabinet</code>","<code>https://soliq.uz.tolov-info.net</code>","<code>https://soliq-uz.com</code>","<code>https://soIiq.uz</code> (katta «I»)"],"a":0,"e":"<code>my.soliq.uz</code> — soliq.uz ning subdomeni. Qolganlari: begona domen, defisli o‘xshash nom va «l» o‘rniga «I»."},
+   {"q":"<code>https://www.example-bank.uz@login-secure.top/</code> havolasi qaysi saytni ochadi?","o":["login-secure.top","example-bank.uz","www.example-bank.uz","Hech qaysi — xato manzil"],"a":0,"e":"Manzildagi <code>@</code> belgisidan oldingi qism «foydalanuvchi nomi» deb qabul qilinadi; brauzer <code>@</code> dan keyingi saytga boradi."},
+   {"q":"Qisqartirilgan havola (bit.ly/…) kelganda eng to‘g‘ri harakat?","o":["Bosmasdan, rasmiy saytni o‘zingiz qidirib ochish","Bosib, sahifa chiroyli bo‘lsa davom etish","Havolani do‘stlarga yuborib so‘rash","Antivirus bor bo‘lsa bemalol bosish"],"a":0,"e":"Qisqa havola manzilni yashiradi. Muhim amallar uchun manzilni o‘zingiz terasiz yoki rasmiy ilovadan foydalanasiz."},
+   {"q":"Qaysi fayl ilovasi eng xavfli?","o":["<code>Akt_sverka.xlsx.exe</code>","<code>Akt_sverka.xlsx</code>","<code>Akt_sverka.pdf</code>","<code>Rasm.jpg</code>"],"a":0,"e":"Oxirgi kengaytma .exe — bu ishga tushadigan dastur."},
+   {"q":"Bank «xavfsizlik xizmati» qo‘ng‘iroq qilib kod so‘radi. Nima qilasiz?","o":["Go‘shakni qo‘yib, bankka rasmiy raqam orqali o‘zim qo‘ng‘iroq qilaman","Kodni aytaman — ular bankdan","Kodning yarmini aytaman","Ismini so‘rab, keyin aytaman"],"a":0,"e":"Kod hech kimga aytilmaydi. Qo‘ng‘iroq qiluvchining raqami ham soxtalashtirilishi mumkin."}]
+  </script></div>
+
+  <div class="w-order" data-title="3. Ransomware hodisasi: javob tartibi" data-desc="Ertalab hisobchi kompyuterida barcha fayllar shifrlangani va to‘lov talab qilingani aniqlandi. Harakatlarni to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Zararlangan kompyuterni darhol tarmoqdan uzish (izolyatsiya)","Mas’ul shaxs va rahbariyatga hodisa haqida xabar berish","Qaysi tizimlar va ma’lumotlar zararlanganini aniqlash","Zararli dasturni yo‘q qilish, tizimni toza holatga qaytarish","Ma’lumotlarni oflayn zaxira nusxadan tiklash","Sabablarni tahlil qilish va xavfsizlik siyosatini yangilash"]
+  </script></div>
+
+  <div class="w-py" data-title="4. Parol siyosati tekshiruvchisi" data-desc="Bitta parol kiritiladi. Tekshiruv tartibi: 1) uzunligi 12 dan kam → «Rad: kamida 12 belgi»; 2) raqam yo‘q → «Rad: raqam yo‘q»; 3) katta harf yo‘q → «Rad: katta harf yo‘q»; 4) kichik harf yo‘q → «Rad: kichik harf yo‘q»; aks holda → «Qabul qilindi»." data-stdin="Aziz2007">
+  <script type="text/plain" class="kod">
+p = input()
+if len(p) < 12:
+    print("Rad: kamida 12 belgi")
+# davom ettiring: elif ... raqam, katta harf, kichik harf; else ...
+  </script>
+  <script type="application/json" class="testlar">[{"in":"Aziz2007","out":"Rad: kamida 12 belgi","nom":"qisqa"},{"in":"SavdoPlusFirma","out":"Rad: raqam yo‘q","nom":"raqamsiz"},{"in":"savdoplus2026x","out":"Rad: katta harf yo‘q","nom":"katta harfsiz"},{"in":"SAVDOPLUS2026","out":"Rad: kichik harf yo‘q","nom":"kichik harfsiz"},{"in":"Savdo-Plus2026","out":"Qabul qilindi","nom":"to‘g‘ri parol"},{"in":"Andijon20260","out":"Qabul qilindi","nom":"aynan 12 belgi"}]</script>
+  <script type="text/plain" class="yechim">
+p = input()
+if len(p) < 12:
+    print("Rad: kamida 12 belgi")
+elif not any(c.isdigit() for c in p):
+    print("Rad: raqam yo‘q")
+elif not any(c.isupper() for c in p):
+    print("Rad: katta harf yo‘q")
+elif not any(c.islower() for c in p):
+    print("Rad: kichik harf yo‘q")
+else:
+    print("Qabul qilindi")
+  </script></div>
+
+  <div class="w-py" data-title="5. Sezar shifrini ochish" data-desc="1-qatorda shifrmatn (lotin bosh harflari, bo‘sh joy va raqamlar o‘zgarmaydi), 2-qatorda kalit k kiritiladi. Har bir harfni alifbo bo‘yicha k ta orqaga suring va ochiq matnni chiqaring." data-stdin="WRORY 500000 VRP\n3">
+  <script type="text/plain" class="kod">
+s = input()
+k = int(input())
+A = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+natija = ""
+for c in s:
+    # c harf bo‘lsa — A ichidagi o‘rnidan k ta orqaga; bo‘lmasa — o‘zgarishsiz
+    natija += c
+print(natija)
+  </script>
+  <script type="application/json" class="testlar">[{"in":"WRORY 500000 VRP\n3","out":"TOLOV 500000 SOM","nom":"k = 3"},{"in":"KLVRELJD\n3","out":"HISOBIGA","nom":"bitta so‘z"},{"in":"BCD\n1","out":"ABC","nom":"k = 1"},{"in":"CDB\n2","out":"ABZ","nom":"alifbo boshidan oxiriga o‘tish"},{"in":"ZRUOG 2026\n13","out":"MEHBT 2026","nom":"k = 13"}]</script>
+  <script type="text/plain" class="yechim">
+s = input()
+k = int(input())
+A = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+natija = ""
+for c in s:
+    if c in A:
+        natija += A[(A.index(c) - k) % 26]
+    else:
+        natija += c
+print(natija)
+  </script></div>
+
+  <div class="w-py" data-title="6. Shubhali to‘lovlar filtri" data-desc="1-qatorda to‘lovlar soni n, keyingi n qatorda «id summa soat» (soat 0–23). To‘lov shubhali, agar summa 5 000 000 dan katta YOKI soat 0 dan 5 gacha (5 ham kiradi) bo‘lsa. Shubhali to‘lovlar id’larini bitta qatorda bo‘sh joy bilan chiqaring; bo‘lmasa — «Shubhali to‘lov yo‘q»." data-stdin="4\nT1 250000 14\nT2 7000000 11\nT3 90000 3\nT4 5000000 9">
+  <script type="text/plain" class="kod">
+n = int(input())
+shubhali = []
+for _ in range(n):
+    t_id, summa, soat = input().split()
+    summa = int(summa)
+    soat = int(soat)
+    # shartni yozing va kerak bo‘lsa shubhali.append(t_id)
+# natijani chiqaring
+  </script>
+  <script type="application/json" class="testlar">[{"in":"4\nT1 250000 14\nT2 7000000 11\nT3 90000 3\nT4 5000000 9","out":"T2 T3","nom":"namuna"},{"in":"2\nA 100 12\nB 4999999 23","out":"Shubhali to‘lov yo‘q","nom":"hammasi toza"},{"in":"3\nX1 10 0\nX2 10 5\nX3 10 6","out":"X1 X2","nom":"tungi chegara 0–5"},{"in":"1\nK 5000001 18","out":"K","nom":"summa chegarasi"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+shubhali = []
+for _ in range(n):
+    t_id, summa, soat = input().split()
+    summa = int(summa)
+    soat = int(soat)
+    if summa > 5000000 or 0 <= soat <= 5:
+        shubhali.append(t_id)
+if shubhali:
+    print(" ".join(shubhali))
+else:
+    print("Shubhali to‘lov yo‘q")
+  </script></div>
+
+  <div class="w-quiz" data-title="7. Xavf matritsasi bo‘yicha qaror"><script type="application/json">
+  [{"q":"Xavf A: ehtimollik 4, ta’sir 2. Xavf B: ehtimollik 2, ta’sir 5. Qaysi biri yuqoriroq?","o":["B (10 ball)","A (8 ball)","Teng","Aniqlab bo‘lmaydi"],"a":0,"e":"A = 4 × 2 = 8, B = 2 × 5 = 10."},
+   {"q":"Korxona yong‘in xavfini sug‘urta kompaniyasiga topshirdi. Bu xavfni boshqarishning qaysi usuli?","o":["O‘tkazish","Kamaytirish","Qochish","Qabul qilish"],"a":0,"e":"Moliyaviy oqibat boshqa tomonga (sug‘urtachiga) o‘tkazildi."},
+   {"q":"Xavf bali 2 (ehtimollik 1, ta’sir 2), himoya narxi juda qimmat. Oqilona qaror?","o":["Xavfni ongli ravishda qabul qilish","Barcha byudjetni shu xavfga sarflash","Korxonani yopish","Hech narsa yozmaslik"],"a":0,"e":"Kichik xavf uchun himoya narxi zarardan oshsa, uni qabul qilish iqtisodiy jihatdan to‘g‘ri — lekin qaror hujjatlashtiriladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Raqamli gigiyena" data-sub="Audit">
+  <h2>Shaxsiy raqamli gigiyena auditi</h2>
+  <p>Iqtisodchi sifatida siz kelajakda korxona pullari va ma’lumotlari bilan ishlaysiz. Xavfsizlik odati hozirdan — o‘z telefoningizdan boshlanadi. Har bir bandni rostgo‘ylik bilan bajaring va belgilang; natija ballarda ko‘rinadi (faqat shu brauzerda saqlanadi).</p>
+  <ul class="checklist">
+    <li data-pts="2">Telegram’da ikki bosqichli tasdiqlash (Cloud Password) yoqilgan</li>
+    <li data-pts="2">Bank ilovasi PIN-kod yoki biometriya bilan himoyalangan, SMS-kodni hech kimga aytmayman</li>
+    <li data-pts="2">Pochta va ijtimoiy tarmoqlar parollari har xil va kamida 12 belgili</li>
+    <li data-pts="1">Telefonda ekran qulfi bor va operatsion tizim yangilangan</li>
+    <li data-pts="1">Ilovalarni faqat rasmiy do‘kondan (Google Play / App Store) o‘rnataman</li>
+    <li data-pts="1">Muhim fayllarimning (diplom ishlari, hujjatlar) bulutda yoki diskda zaxirasi bor</li>
+    <li data-pts="1">Jamoat Wi-Fi’sida bank ilovasi va shaxsiy kabinetlarga kirmayman</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Domen nomini chapdan o‘qish</td><td><code>bank.uz.xxx.top</code> rasmiy ko‘rinadi</td><td>Birinchi <code>/</code> gacha bo‘lgan qismning oxirgi ikki bo‘lagini o‘qing</td></tr>
+    <tr><td>Qulf belgisi = ishonchli sayt deb o‘ylash</td><td>Soxta HTTPS saytga ma’lumot kiritiladi</td><td>HTTPS + to‘g‘ri domen + rasmiy kirish nuqtasi</td></tr>
+    <tr><td>«Har ehtimolga» barcha huquqlarni berish</td><td>Xato yoki suiiste’mol zarari kattalashadi</td><td>Zarur minimum, vaqtinchalik huquq vaqt tugashi bilan olinadi</td></tr>
+    <tr><td>Bitta odam to‘lovni tayyorlaydi va tasdiqlaydi</td><td>Ichki firibgarlikni hech kim sezmaydi</td><td>Vazifalarni ajratish, ikki imzo</td></tr>
+    <tr><td>Hodisada avval «o‘zimiz tuzatamiz» deb kompyuterni tarmoqda qoldirish</td><td>Virus boshqa kompyuterlarga tarqaladi</td><td>Avval izolyatsiya, keyin xabar va tahlil</td></tr>
+    <tr><td>Parol rad etilganda sababini aytmaslik</td><td>Foydalanuvchi oddiyroq parolga o‘tib ketadi</td><td>Aniq talab: «kamida 12 belgi kerak»</td></tr>
+  </tbody></table></div>
+  <div class="w-py" data-bug data-title="Bug hunt 🐞: noto‘g‘ri monitoring" data-desc="Dastur bitta to‘lov summasi va soatini oladi. Summa 5 000 000 dan katta YOKI soat 0–5 oralig‘ida bo‘lsa «Shubhali», aks holda «Toza» chiqishi kerak. Dasturda 3 ta xato bor." data-stdin="7000000\n14">
+  <script type="text/plain" class="kod">
+summa = input()
+soat = int(input())
+if summa > 5000000 and 0 <= soat <= 5:
+    print("Shubhali")
+else
+    print("Toza")
+  </script>
+  <script type="application/json" class="testlar">[{"in":"7000000\n14","out":"Shubhali","nom":"katta summa kunduzi"},{"in":"100000\n3","out":"Shubhali","nom":"kichik summa tunda"},{"in":"100000\n12","out":"Toza"},{"in":"5000000\n6","out":"Toza","nom":"chegaralar"}]</script>
+  <script type="text/plain" class="yechim">
+summa = int(input())
+soat = int(input())
+if summa > 5000000 or 0 <= soat <= 5:
+    print("Shubhali")
+else:
+    print("Toza")
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: banking firibgarlik monitoringi</h3>
+    <p>Siz bankning kichik monitoring tizimini yozasiz. 1-qatorda n, keyingi n qatorda xronologik tartibda <code>id mijoz summa soat</code>. Har bir to‘lov uchun ikki qoida tekshiriladi:</p>
+    <ol>
+      <li><b>«odatdan 3 baravar ko‘p»</b> — mijozning <i>oldingi</i> to‘lovlari bor va joriy summa ularning o‘rtachasidan 3 baravar katta (qat’iy katta);</li>
+      <li><b>«tungi yirik to‘lov»</b> — soat 0–5 (5 ham kiradi) va summa 1 000 000 dan katta.</li>
+    </ol>
+    <p>Shubhali to‘lov uchun <code>id: sabab</code> qatorini chiqaring (ikkala qoida ishlasa, sabablar tartib bilan <code>, </code> orqali). Oxirida <code>Jami shubhali: k</code>. <span class="xp">+60 XP</span></p>
+    <p><b>Maslahat:</b> har bir mijozning oldingi summalarini lug‘atda saqlang: <code>tarix = {}</code>, <code>tarix.setdefault(mijoz, []).append(summa)</code> — tekshiruvdan <b>keyin</b> qo‘shing.</p>
+    <div class="w-py" data-title="Firibgarlik monitoringi" data-stdin="5\nT1 Aziz 200000 13\nT2 Aziz 300000 15\nT3 Aziz 2000000 2\nT4 Malika 1500000 4\nT5 Malika 400000 12" data-rows="16">
+    <script type="text/plain" class="kod">
+n = int(input())
+tarix = {}
+jami = 0
+for _ in range(n):
+    t_id, mijoz, summa, soat = input().split()
+    summa = int(summa)
+    soat = int(soat)
+    sabablar = []
+    # 1-qoida va 2-qoidani tekshiring
+    # ...
+print("Jami shubhali:", jami)
+    </script>
+    <script type="application/json" class="testlar">[{"in":"5\nT1 Aziz 200000 13\nT2 Aziz 300000 15\nT3 Aziz 2000000 2\nT4 Malika 1500000 4\nT5 Malika 400000 12","out":"T3: odatdan 3 baravar ko‘p, tungi yirik to‘lov\nT4: tungi yirik to‘lov\nJami shubhali: 2","nom":"namuna"},{"in":"3\nA1 Bobur 100000 10\nA2 Bobur 300000 11\nA3 Bobur 300001 12","out":"Jami shubhali: 0","nom":"aynan 3 baravar — shubhali emas"},{"in":"4\nB1 Dilnoza 100000 10\nB2 Dilnoza 100000 11\nB3 Dilnoza 300001 12\nB4 Sardor 1000000 3","out":"B3: odatdan 3 baravar ko‘p\nJami shubhali: 1","nom":"chegaralar"},{"in":"2\nC1 Olim 5000000 1\nC2 Olim 900000 23","out":"C1: tungi yirik to‘lov\nJami shubhali: 1","nom":"birinchi to‘lovda tarix yo‘q"}]</script>
+    <script type="text/plain" class="yechim">
+n = int(input())
+tarix = {}
+jami = 0
+for _ in range(n):
+    t_id, mijoz, summa, soat = input().split()
+    summa = int(summa)
+    soat = int(soat)
+    sabablar = []
+    oldingi = tarix.get(mijoz, [])
+    if oldingi and summa > 3 * (sum(oldingi) / len(oldingi)):
+        sabablar.append("odatdan 3 baravar ko‘p")
+    if 0 <= soat <= 5 and summa > 1000000:
+        sabablar.append("tungi yirik to‘lov")
+    if sabablar:
+        jami += 1
+        print(t_id + ":", ", ".join(sabablar))
+    tarix.setdefault(mijoz, []).append(summa)
+print("Jami shubhali:", jami)
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Fishingning eng aniq belgisi qaysi?","o":["SMS-kod yoki parol so‘ralishi","Xabarda emoji borligi","Xabar kechqurun kelgani","Xabar o‘zbek tilida yozilgani"],"a":0,"e":"Rasmiy tashkilotlar kod va parolni hech qachon so‘ramaydi."},
+   {"q":"<code>https://uzum.uz.sotuvchi-yordam.org</code> qaysi domen?","o":["sotuvchi-yordam.org","uzum.uz","uz.sotuvchi","yordam.org.uz"],"a":0,"e":"Domen o‘ngdan o‘qiladi: oxirgi ikki bo‘lak — sotuvchi-yordam.org."},
+   {"q":"Vazifalarni ajratish tamoyiliga misol qaysi?","o":["To‘lovni buxgalter tayyorlaydi, direktor tasdiqlaydi","Direktor hamma tizimga kira oladi","Stajyorga vaqtincha administrator huquqi","Hamma bitta umumiy parol ishlatadi"],"a":0,"e":"Muhim amal ikki kishiga bo‘lingan."},
+   {"q":"Ransomware aniqlanganda birinchi qadam?","o":["Kompyuterni tarmoqdan uzish","To‘lovni to‘lash","Fayllarni qo‘lda ochib ko‘rish","Kompyuterni hech kimga aytmay formatlash"],"a":0,"e":"Avval izolyatsiya — virus tarqalmasin; keyin xabar, tahlil, tiklash."},
+   {"q":"Monitoring qoidasi: «summa &gt; 3 × oldingi o‘rtacha». Mijozning oldingi to‘lovlari 100 000 va 200 000. Qaysi summa shubhali?","o":["450 001","450 000","300 000","150 000"],"a":0,"e":"O‘rtacha = 150 000; 3 × 150 000 = 450 000; qat’iy katta bo‘lishi kerak → 450 001."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Fishing xabarni qaysi belgilar bo‘yicha aniqlash mumkin?</summary><p>Shoshiltirish, qo‘rqitish, juda yaxshi taklif, kod/parol/karta so‘rash, o‘xshash yoki qisqartirilgan havola, shaxsiy bo‘lmagan murojaat va imlo xatolari, kutilmagan fayl (.apk, .exe).</p></details>
+    <details class="qa"><summary>Sayt domenini qanday to‘g‘ri o‘qish kerak?</summary><p>Protokoldan keyin birinchi <code>/</code> gacha bo‘lgan qismni o‘ngdan chapga o‘qing; oxirgi ikki bo‘lak (masalan, <code>soliq.uz</code>) — haqiqiy domen.</p></details>
+    <details class="qa"><summary>«Zarur minimum» tamoyili nima?</summary><p>Har bir foydalanuvchiga faqat vazifasini bajarish uchun zarur bo‘lgan eng kam huquqlar beriladi.</p></details>
+    <details class="qa"><summary>Vazifalarni ajratish ichki firibgarlikdan qanday himoya qiladi?</summary><p>Muhim amal (to‘lov) ikki shaxsga bo‘linadi; firibgarlik uchun ikki kishi kelishishi kerak bo‘ladi, bu ehtimolni keskin kamaytiradi va nazoratni kuchaytiradi.</p></details>
+    <details class="qa"><summary>Yaxshi parol siyosati qanday talablarni o‘z ichiga oladi?</summary><p>Minimal uzunlik (12+), turli belgilar, mashhur parollar taqiqi, har xizmatga alohida parol, muhim tizimlarda 2FA, rad etilganda aniq sabab.</p></details>
+    <details class="qa"><summary>Ransomware hodisasiga javob berish bosqichlarini ayting.</summary><p>Izolyatsiya → xabar berish → zarar ko‘lamini aniqlash → zararli dasturni yo‘q qilish → zaxiradan tiklash → sabablarni tahlil qilib siyosatni yangilash.</p></details>
+    <details class="qa"><summary>Firibgarlik monitoringi qoidalariga misol keltiring.</summary><p>Odatiy o‘rtachadan bir necha baravar katta summa, tungi vaqtda yirik to‘lov, yangi qurilma yoki boshqa davlatdan kirish, qisqa vaqtda ko‘p to‘lov.</p></details>
+    <details class="qa"><summary>HTTPS va qulf belgisi nimani kafolatlaydi, nimani kafolatlamaydi?</summary><p>Brauzer va sayt orasidagi aloqa shifrlanganini kafolatlaydi; saytning rasmiy yoki halol ekanini kafolatlamaydi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim topshirig‘i: <b>«Topshiriq: Axborot xavfsizligi tushunchasini izohlang. Maxfiylik, yaxlitlik va mavjudlik tamoyillarini tushuntiring. Kamida 10 ta axborot xavfsizligi tahdidini aniqlang. Har bir tahdid uchun himoya choralarini belgilang. Simmetrik va assimetrik shifrlashni taqqoslang.Elektron raqamli imzo va autentifikatsiya mexanizmlarini tushuntiring. Amaliy topshiriq: “Korxona axborot xavfsizligi siyosati” loyihasini ishlab chiqing.»</b> (6 soat).</p>
+  <p>Amaliy mashg‘ulot bo‘yicha qism: variantingizdagi korxona uchun xavfsizlik siyosatining <b>amaliy ilovalari</b>ni tayyorlang:</p>
+  <ol class="num-list">
+    <li>Kirish huquqlari matritsasi (kamida 5 lavozim × 6 resurs) va vazifalarni ajratish izohi.</li>
+    <li>Parol siyosati (talablar ro‘yxati) va xodimlar uchun 1 sahifalik «Fishingni qanday tanish mumkin» eslatmasi (korxonaga xos 3 ta soxta xabar namunasi bilan).</li>
+    <li>Variantingizdagi hodisa uchun «hodisaga javob» rejasi: bosqichlar, mas’ul shaxslar, muddatlar.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: korxona va hodisa"><script type="application/json">
+  ["Onlayn kiyim do‘koni — Instagram akkaunti o‘g‘irlandi","Mikromoliya tashkiloti — mijozlar bazasi internetga sizib chiqdi","Xususiy klinika — ransomware bemorlar kartotekasini shifrladi","Logistika kompaniyasi — haydovchilar ilovasiga DDoS hujumi","Restoran tarmog‘i — POS-kassalarda summa noto‘g‘ri yozilmoqda","Audit firmasi — xodim ERI kalitini begona kompyuterda qoldirdi","Supermarket — sodiqlik kartalari ballari firibgarlar tomonidan yechilmoqda","IT-startap — ishdan ketgan dasturchi bulut akkauntiga kirishda davom etmoqda","Turistik agentlik — mijozlarga agentlik nomidan soxta to‘lov havolalari yuborilmoqda","Ishlab chiqarish korxonasi — buxgalterga «direktor nomidan» shoshilinch to‘lov xati keldi","O‘quv markazi — Telegram guruhda .apk «dars jadvali» tarqatildi","Qishloq xo‘jaligi kooperativi — ochiq Wi-Fi orqali bank-klientga kirilganidan keyin shubhali to‘lov"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Kirish huquqlari matritsasi zarur minimum va vazifalarni ajratish tamoyillariga mos</td><td>1.5</td></tr>
+    <tr><td>Parol siyosati va fishing eslatmasi aniq, korxonaga xos misollar bilan</td><td>1</td></tr>
+    <tr><td>Hodisaga javob rejasi to‘g‘ri tartibda, mas’ullar va muddatlar bilan</td><td>1.5</td></tr>
+    <tr><td>Rasmiylashtirish, mustaqillik, nazariy qism (CIA, shifrlash, ERI) bilan bog‘liqlik</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>7 ta qizil bayroq</b>Shoshilish, qo‘rquv, sovg‘a, kod so‘rash, o‘xshash domen, shaxssiz murojaat, kutilmagan fayl.</div>
+    <div><b>Domen o‘ngdan o‘qiladi</b>bank.uz.xxx.top — bu xxx.top sayti.</div>
+    <div><b>HTTPS ≠ ishonch</b>Qulf faqat aloqani shifrlaydi, saytning halolligini emas.</div>
+    <div><b>Zarur minimum</b>Huquq — yo‘riqnomadagi vazifadan kelib chiqadi.</div>
+    <div><b>Vazifalarni ajratish</b>Tayyorlagan tasdiqlamaydi.</div>
+    <div><b>Parol siyosati</b>12+ belgi, turli belgilar, 2FA va aniq rad etish sababi.</div>
+    <div><b>Hodisaga javob</b>Izolyatsiya → xabar → baholash → tozalash → tiklash → saboq.</div>
+    <div><b>Monitoring</b>Oddiy qoidalar (summa, vaqt, odat) ham ko‘p firibgarlikni ushlaydi.</div>
+  </div>
+</section>

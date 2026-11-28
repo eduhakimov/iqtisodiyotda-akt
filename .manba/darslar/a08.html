@@ -1,0 +1,388 @@
+<!--meta
+{
+  "lead": "Ma’ruzada SI’ning ta’riflari va chegaralarini ko‘rdingiz. Bugun o‘zingizni mashina bilan bevosita solishtirasiz: hisoblash poygasida qatnashasiz, «mashina matnni qanday o‘qishini» kichik dasturda ko‘rasiz, inson va SI kuchli tomonlarini radar-diagrammada taqqoslaysiz va oxirida <b>bank uchun gibrid qaror tizimi</b>ni loyihalaysiz: qaysi arizani mashina, qaysisini inson ko‘rib chiqadi?",
+  "goals": [
+    "inson va mashina intellektini kamida 8 ta mezon bo‘yicha taqqoslay olasiz",
+    "Moravek paradoksini va «ko‘p intellekt» g‘oyasini misollar bilan tushuntira olasiz",
+    "mashina matnni «tushunmasdan» statistik qayta ishlashini oddiy dastur orqali ko‘rsata olasiz",
+    "inson va mashina xatolarining turlarini (charchoq, kognitiv tarafkashlik / ma’lumot tarafkashligi, gallyutsinatsiya) farqlay olasiz",
+    "qaror jarayonida mashina va insonning rollarini taqsimlovchi gibrid sxema tuza olasiz"
+  ],
+  "z": "Raqobat emas — hamkorlik",
+  "pyto": "Bugun «kim kuchliroq?» degan savolni «kim nimada kuchliroq?» savoliga almashtiramiz. Iqtisodchi uchun eng qimmat ko‘nikma — ishni to‘g‘ri <b>taqsimlash</b>."
+}
+-->
+<div class="hook"><b class="q">Kim aqlliroq: 4 yoshli bola yoki superkompyuter?</b><p>Superkompyuter bir soniyada milliardlab amal bajaradi, shaxmatda jahon chempionini yutadi. 4 yoshli bola esa ko‘paytirish jadvalini bilmaydi. Lekin bola notanish oshxonada stakanni topib, unga suv quyib keladi, mushukni bir marta ko‘rib, boshqa mushukni ham taniydi va onasi xafa ekanini yuzidan biladi — bu ishlarni robotga o‘rgatish hali ham juda qiyin. Demak, «aqlli» so‘zining o‘zi bir nechta ma’noga ega. Bugun ularni ajratamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Moravek paradoksi","d":"Inson uchun qiyin bo‘lgan «yuqori» aqliy ishlar (hisob, shaxmat) mashina uchun nisbatan oson, inson uchun oson bo‘lgan idrok va harakat (yurish, narsani olish) esa mashina uchun juda qiyin."},
+   {"t":"Ko‘p intellekt nazariyasi","d":"H. Gardner (1983): intellekt yagona emas — lingvistik, mantiqiy-matematik, fazoviy, musiqiy, tana-harakat, shaxslararo, ichki (o‘z-o‘zini anglash), tabiiy-ekologik turlar."},
+   {"t":"Sog‘lom fikr (common sense)","d":"Dunyo qanday ishlashi haqidagi o‘z-o‘zidan tushunarli bilimlar: suv to‘kiladi, odamlar charchaydi, pul ishlab topiladi."},
+   {"t":"Umumlashtirish","d":"Bir nechta misoldan qonuniyatni topib, uni yangi, ko‘rilmagan holatlarga qo‘llash qobiliyati."},
+   {"t":"Kognitiv tarafkashlik","d":"Inson tafakkuridagi muntazam xatolar: birinchi taassurotga bog‘lanib qolish, o‘z fikrini tasdiqlovchi faktlarni qidirish, charchoqda sifatning tushishi."},
+   {"t":"Emotsional intellekt","d":"O‘z va boshqalar his-tuyg‘ularini anglash va boshqarish qobiliyati: mijoz bilan muloqot, jamoani boshqarish."},
+   {"t":"Inson nazoratidagi tizim (human-in-the-loop)","d":"Mashina tavsiya yoki dastlabki qaror beradi, muhim yoki noaniq holatlarda yakuniy qarorni inson qabul qiladi."},
+   {"t":"Ishonch darajasi (confidence)","d":"Model o‘z javobiga qanchalik «ishonishini» bildiruvchi ehtimollik. Past ishonchli holatlar insonga yo‘naltiriladi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="table-wrap"><div class="cap">8.1-jadval. Inson va mashina intellekti: sifatiy taqqoslash</div>
+  <table><thead><tr><th>Mezon</th><th>Inson</th><th>Mashina (bugungi SI)</th></tr></thead><tbody>
+    <tr><td>Hisoblash tezligi</td><td>Sekin, xatoga moyil</td><td>Juda tez va aniq</td></tr>
+    <tr><td>Xotira</td><td>Cheklangan, unutadi, lekin ma’no bo‘yicha eslaydi</td><td>Katta hajm, aniq saqlash</td></tr>
+    <tr><td>Charchoq</td><td>Charchaydi, kayfiyatga bog‘liq</td><td>24/7, bir xil sifatda</td></tr>
+    <tr><td>O‘rganish uchun misollar</td><td>Bir nechta misol yetarli bo‘lishi mumkin</td><td>Odatda juda ko‘p ma’lumot kerak</td></tr>
+    <tr><td>Yangi vaziyat va sog‘lom fikr</td><td>Kuchli: kontekst va hayotiy tajriba</td><td>Zaif: o‘quv ma’lumotidan tashqarida xato qiladi</td></tr>
+    <tr><td>Ijodkorlik</td><td>Maqsad, ma’no va yangi g‘oya</td><td>Ma’lumotdagi naqshlarni qayta birlashtiradi (bahsli mavzu)</td></tr>
+    <tr><td>Empatiya va muloqot</td><td>His qiladi va tushunadi</td><td>His-tuyg‘uni faqat taqlid qilishi mumkin</td></tr>
+    <tr><td>Axloqiy javobgarlik</td><td>Qaror uchun javob beradi</td><td>Javobgarlik — uni qo‘llagan inson va tashkilotda</td></tr>
+    <tr><td>Energiya</td><td>Miya taxminan 20 vatt atrofida quvvat sarflaydi deb baholanadi</td><td>Katta modellarni o‘qitish va ishlatish ko‘p elektr energiyasi talab qiladi</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Ikki xil xato</span><p><b>Inson xatolari:</b> charchoq, shoshilish, birinchi taassurot, o‘z fikrini tasdiqlovchi ma’lumotni qidirish. <b>Mashina xatolari:</b> ma’lumotdagi tarafkashlikni takrorlash, sharoit o‘zgarganini sezmaslik, ishonchli ohangdagi gallyutsinatsiya. Ularning xatolari <b>har xil joyda</b> bo‘lgani uchun hamkorlik ikkalasidan ham yaxshiroq natija berishi mumkin.</p></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Moravek paradoksiga ko‘ra, robotga yurish va narsani ushlashni o‘rgatish shaxmat o‘ynashni o‘rgatishdan osonroq.","a":false,"e":"Aksincha: idrok va harakat mashina uchun qiyinroq bo‘lib chiqdi."},
+   {"s":"Inson ko‘pincha bir nechta misoldan yangi tushunchani o‘rgana oladi.","a":true,"e":"Bola mushukni bir necha marta ko‘rib, boshqa mushuklarni ham taniydi."},
+   {"s":"SI charchamaydi, demak u hech qachon xato qilmaydi.","a":false,"e":"Charchamaydi, lekin ma’lumot va model cheklovlari tufayli boshqa turdagi xatolar qiladi."},
+   {"s":"Gardner nazariyasiga ko‘ra, intellekt bir nechta turdan iborat.","a":true,"e":"Lingvistik, mantiqiy-matematik, fazoviy, musiqiy, tana-harakat, shaxslararo, ichki, tabiiy."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Inson va mashina" data-sub="8-amaliy">
+  <h2>Inson va mashina intellekt mohiyatini taqqoslash</h2>
+  <p class="lead-p">Amaliyot uch tajribadan iborat: (1) hisoblash poygasi — mashinaning kuchli tomoni; (2) «mashina matnni qanday o‘qiydi» — tushunishsiz qayta ishlash; (3) radar-diagrammada umumiy taqqoslash va xulosa — ishni qanday taqsimlash kerak.</p>
+
+  <h3>Namunaviy topshiriq 1. Hisoblash poygasi</h3>
+  <ol class="steps">
+    <li><div class="st-title">Poygani boshlang</div><p>Pastdagi vidjetda 5 ta ko‘paytirish misoli chiqadi (ikki xonali sonlar). Iloji boricha tez va to‘g‘ri yeching — vaqt o‘lchanadi.</p></li>
+    <li><div class="st-title">Mashina navbati</div><p>Brauzeringiz <b>1 000 000</b> ta xuddi shunday ko‘paytirishni bajaradi va vaqtni o‘lchaydi (bu sizning kompyuteringizdagi haqiqiy o‘lchov).</p></li>
+    <li><div class="st-title">Taqqoslang</div><p>Bir misolga ketgan o‘rtacha vaqtni solishtiring. Farq necha marta?</p></li>
+    <li><div class="st-title">Xulosa qiling</div><p>Mashina hisobda «yutdi». Lekin u misolni nima uchun yechayotganini bilmaydi — vazifani inson qo‘ydi.</p></li>
+  </ol>
+  <div class="card" id="a08-race">
+    <style>
+      #a08-race .a08-q{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}
+      #a08-race .a08-q label{display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);font:600 1rem var(--f-mono)}
+      #a08-race .a08-q input{width:70px;padding:6px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:600 1rem var(--f-mono)}
+      #a08-race .a08-q label.ok{border-color:var(--ok)}#a08-race .a08-q label.no{border-color:var(--bad)}
+      #a08-race .a08-sb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+      #a08-race .a08-sb div{padding:12px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line)}
+      #a08-race .a08-sb b{display:block;font:700 1.25rem var(--f-mono);color:var(--accent)}
+      #a08-race .a08-v{margin-top:10px;font-weight:600}
+    </style>
+    <h4 style="margin-top:0">🏁 Inson vs mashina: ko‘paytirish poygasi</h4>
+    <div class="row"><button class="btn sm primary a08-go" type="button">▶ Boshlash</button><button class="btn sm a08-fin" type="button" disabled>✅ Tayyor — tekshirish</button><span class="a08-tm" style="font:600 .95rem var(--f-mono)">⏱ 0.0 s</span></div>
+    <div class="a08-q"></div>
+    <div class="a08-sb"><div>🧑 Siz<b class="a08-h">—</b><small class="a08-hs"></small></div><div>💻 Mashina (1 000 000 ta)<b class="a08-m">—</b><small class="a08-ms"></small></div></div>
+    <div class="a08-v"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a08-race'); if(!w) return;
+    var Q=[], t0=0, iv=null, box=w.querySelector('.a08-q'), tm=w.querySelector('.a08-tm'), fin=w.querySelector('.a08-fin');
+    function r2(){ return 12+Math.floor(Math.random()*88); }
+    w.querySelector('.a08-go').addEventListener('click',function(){ Q=[]; box.innerHTML=''; for(var i=0;i<5;i++){ var a=r2(), b=r2(); Q.push(a*b); var l=document.createElement('label'); l.innerHTML=a+' × '+b+' = <input type="number" inputmode="numeric">'; box.appendChild(l); }
+      t0=performance.now(); clearInterval(iv); iv=setInterval(function(){ tm.textContent='⏱ '+((performance.now()-t0)/1000).toFixed(1)+' s'; },100); fin.disabled=false; w.querySelector('.a08-v').textContent=''; box.querySelector('input').focus(); });
+    fin.addEventListener('click',function(){ clearInterval(iv); var ht=(performance.now()-t0)/1000, ok=0, ins=box.querySelectorAll('input'), ls=box.querySelectorAll('label');
+      for(var i=0;i<ins.length;i++){ var g=+ins[i].value===Q[i]; if(g) ok++; ls[i].className=g?'ok':'no'; if(!g) ls[i].insertAdjacentHTML('beforeend',' <small>('+Q[i]+')</small>'); }
+      fin.disabled=true; w.querySelector('.a08-h').textContent=ht.toFixed(1)+' s'; w.querySelector('.a08-hs').textContent=ok+' / 5 to‘g‘ri · 1 misol ≈ '+(ht/5).toFixed(2)+' s';
+      var s=0, m0=performance.now(); for(var k=0;k<1000000;k++){ s+=((k%88)+12)*(((k*7)%88)+12); } var mt=(performance.now()-m0)/1000; if(mt<=0) mt=0.0005;
+      w.querySelector('.a08-m').textContent=mt.toFixed(4)+' s'; w.querySelector('.a08-ms').textContent='1 000 000 / 1 000 000 to‘g‘ri · 1 misol ≈ '+(mt/1e6*1e9).toFixed(1)+' ns';
+      var ratio=(ht/5)/(mt/1e6); w.querySelector('.a08-v').innerHTML='Bitta misolda mashina sizdan taxminan <b>'+Math.round(ratio).toLocaleString('ru-RU')+'</b> marta tezroq'+(ok<5?' va xato qilmadi':'')+'. Lekin: misollarni kim tuzdi va natija nima uchun kerakligini kim biladi? 🙂'; });
+  })();
+  </script>
+
+  <h3>Namunaviy topshiriq 2. Mashina matnni qanday «o‘qiydi»?</h3>
+  <p>Ko‘p sharh tahlili tizimlari (mijozlar fikri ijobiymi yoki salbiymi?) eng sodda ko‘rinishda <b>so‘zlarni sanaydi</b>: «zo‘r», «yaxshi», «tez» — ijobiy; «yomon», «kech», «sifatsiz» — salbiy. Quyidagi dasturni ishga tushiring, keyin «Kiritiladigan qiymatlar» ga kinoyali (sarkastik) gap yozing: <code>zo‘r xizmat, buyurtmam ikki hafta kech keldi</code>. Mashina nima deydi, siz nima deysiz?</p>
+  <ol class="steps">
+    <li><div class="st-title">Lug‘at tuzing</div><p>Ijobiy va salbiy so‘zlar ro‘yxati — bu «bilim» mashinaga inson tomonidan berilgan.</p></li>
+    <li><div class="st-title">Sanang</div><p>Matndagi har bir so‘z ro‘yxatlarda bormi — tekshirib, ballni hisoblang.</p></li>
+    <li><div class="st-title">Natijani tanqid qiling</div><p>Kinoya, inkor («yomon emas»), kontekst — so‘z sanash ularni ko‘rmaydi. Zamonaviy modellar ancha murakkab, lekin «tushunish» masalasi baribir bahsli (8-ma’ruza, «Xitoy xonasi»).</p></li>
+  </ol>
+  <div class="w-py" data-title="Namuna: sharhlar tahlilchisi" data-stdin="yetkazish tez, sifat zo‘r, rahmat" data-desc="Turli sharhlarni sinang: «yomon emas», «zo‘r xizmat, buyurtmam ikki hafta kech keldi».">
+  <script type="text/plain" class="kod">
+matn = input().lower()
+for belgi in ",.!?":
+    matn = matn.replace(belgi, " ")
+sozlar = matn.split()
+ijobiy = ["zo‘r", "yaxshi", "tez", "rahmat", "sifatli", "arzon"]
+salbiy = ["yomon", "kech", "sifatsiz", "qimmat", "buzuq", "sekin"]
+ball = 0
+for s in sozlar:
+    if s in ijobiy:
+        ball += 1
+    elif s in salbiy:
+        ball -= 1
+print("So‘zlar:", len(sozlar), "| ball:", ball)
+if ball > 0:
+    print("Mashina xulosasi: Ijobiy 🙂")
+elif ball < 0:
+    print("Mashina xulosasi: Salbiy 🙁")
+else:
+    print("Mashina xulosasi: Neytral 😐")
+  </script></div>
+
+  <h3>Namunaviy topshiriq 3. Radar-diagramma: kim nimada kuchli?</h3>
+  <p>Har bir mezon bo‘yicha inson va bugungi SI’ga 1 dan 5 gacha baho bering (5 — juda kuchli). Diagramma darhol chiziladi. «Taqqoslash» tugmasi sizning bahoingizni ma’ruzadagi <b>sifatiy</b> baho bilan solishtiradi va 2 balldan ortiq farq bo‘lgan joylarni izohlaydi. Bu yerda «to‘g‘ri javob» qat’iy emas — muhimi, bahoingizni dalil bilan asoslash.</p>
+  <div class="card" id="a08-rad">
+    <style>
+      #a08-rad .a08-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+      @media (max-width:720px){#a08-rad .a08-g{grid-template-columns:1fr}}
+      #a08-rad .a08-row{display:grid;grid-template-columns:minmax(0,1.4fr) 1fr 1fr;gap:6px;align-items:center;padding:4px 0;border-bottom:1px dashed var(--line);font-size:.86rem}
+      #a08-rad .a08-row input{width:100%}
+      #a08-rad .a08-row .h{accent-color:#F59E0B}#a08-rad .a08-row .m{accent-color:#60A5FA}
+      #a08-rad svg{width:100%;max-width:360px;display:block;margin:0 auto}
+      #a08-rad .a08-cmp{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:.9rem}
+    </style>
+    <h4 style="margin-top:0">🕸 Inson ↔ SI radar-diagrammasi</h4>
+    <div class="a08-g">
+      <div><div class="a08-row" style="font-weight:700"><span>Mezon</span><span style="color:#F59E0B">🧑 Inson</span><span style="color:#60A5FA">💻 SI</span></div><div class="a08-list"></div></div>
+      <div><svg viewBox="-170 -160 340 320" aria-label="radar"></svg></div>
+    </div>
+    <div class="row" style="margin-top:8px"><button class="btn sm primary a08-c" type="button">⚖ Taqqoslash</button></div>
+    <div class="a08-cmp" style="display:none"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a08-rad'); if(!w) return;
+    var C=[["Hisoblash tezligi",2,5,"Mashina hisobda millionlab marta tez — poygada ko‘rdingiz."],["Xotira hajmi va aniqligi",2,5,"Mashina katta hajmni aniq saqlaydi; inson unutadi, lekin ma’noni eslaydi."],["Charchamaslik",1,5,"Inson charchaydi va kayfiyatga bog‘liq; mashina 24/7 bir xil ishlaydi."],["Kam misoldan o‘rganish",5,2,"Inson bir nechta misoldan o‘rganadi; model odatda juda ko‘p ma’lumot talab qiladi."],["Sog‘lom fikr",5,2,"Odam uchun o‘z-o‘zidan tushunarli narsalar mashinaga qiyin."],["Ijodkorlik",5,3,"Munozarali: generativ SI yangi kombinatsiyalar yaratadi, lekin maqsad va ma’no insondan."],["Empatiya",5,1,"Mashina his-tuyg‘uni sezmaydi, faqat matnda taqlid qilishi mumkin."],["Axloqiy javobgarlik",5,1,"Javobgarlik doim inson va tashkilotda."]];
+    var H=C.map(function(){return 3;}), M=C.map(function(){return 3;}), list=w.querySelector('.a08-list'), svg=w.querySelector('svg');
+    C.forEach(function(c,i){ var d=document.createElement('div'); d.className='a08-row'; d.innerHTML='<span>'+c[0]+'</span><input class="h" type="range" min="1" max="5" value="3" aria-label="inson"><input class="m" type="range" min="1" max="5" value="3" aria-label="SI">';
+      var r=d.querySelectorAll('input'); r[0].addEventListener('input',function(){ H[i]=+this.value; draw(); }); r[1].addEventListener('input',function(){ M[i]=+this.value; draw(); }); list.appendChild(d); });
+    function pt(i,v){ var a=-Math.PI/2+i*2*Math.PI/C.length, R=v/5*120; return [Math.cos(a)*R,Math.sin(a)*R]; }
+    function poly(V){ return V.map(function(v,i){ return pt(i,v).join(','); }).join(' '); }
+    function draw(){ var s=''; for(var g=1;g<=5;g++) s+='<polygon points="'+poly(C.map(function(){return g;}))+'" fill="none" stroke="currentColor" stroke-opacity=".15"/>';
+      C.forEach(function(c,i){ var p=pt(i,5), q=pt(i,6.15); s+='<line x1="0" y1="0" x2="'+p[0]+'" y2="'+p[1]+'" stroke="currentColor" stroke-opacity=".15"/><text x="'+q[0]+'" y="'+(q[1]+4)+'" font-size="10" text-anchor="middle" fill="currentColor" opacity=".75">'+c[0].split(' ')[0]+'</text>'; });
+      s+='<polygon points="'+poly(H)+'" fill="#F59E0B" fill-opacity=".25" stroke="#F59E0B" stroke-width="2"/><polygon points="'+poly(M)+'" fill="#60A5FA" fill-opacity=".25" stroke="#60A5FA" stroke-width="2"/>';
+      svg.innerHTML=s; }
+    w.querySelector('.a08-c').addEventListener('click',function(){ var o=[], ok=0; C.forEach(function(c,i){ var dh=Math.abs(H[i]-c[1]), dm=Math.abs(M[i]-c[2]); if(dh>=2||dm>=2) o.push('<li><b>'+c[0]+'</b>: sizda inson '+H[i]+' / SI '+M[i]+', ma’ruzada '+c[1]+' / '+c[2]+'. '+c[3]+'</li>'); else ok++; });
+      var e=w.querySelector('.a08-cmp'); e.style.display='block'; e.innerHTML='Mos kelgan mezonlar: <b>'+ok+' / '+C.length+'</b>.'+(o.length?'<ul style="margin:.4em 0 0;padding-left:1.2em">'+o.join('')+'</ul><p style="margin:.4em 0 0">Farq — xato degani emas. Hisobotingizda o‘z bahoingizni dalil bilan asoslang.</p>':' Bahoingiz ma’ruzadagi tahlilga juda yaqin. 👍'); });
+    draw();
+  })();
+  </script>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Inson va mashina: bashorat qiling"><script type="application/json">
+  [{"t":"Inkor","task":"<p>Sharhlar tahlilchisiga <code>yomon emas</code> deb yozing.</p>","predict":{"q":"Mashina xulosasi qanday bo‘ladi?","o":["Ijobiy","Salbiy","Neytral","Xato beradi"],"a":1},"result":"<code>Salbiy 🙁</code>","why":"Dastur «yomon» so‘zini topdi va −1 qo‘ydi; «emas» uning ro‘yxatida yo‘q. Inson esa «yomon emas»ni ijobiyga yaqin deb tushunadi.","more":"Inkor, kinoya va kontekst — sodda modellarning klassik zaif joyi."},
+   {"t":"Kinoya","task":"<p>Yozing: <code>zo‘r xizmat, buyurtmam ikki hafta kech keldi</code></p>","predict":{"q":"Mashina xulosasi?","o":["Ijobiy","Salbiy","Neytral"],"a":2},"result":"<code>Neytral 😐</code> (ball 0)","why":"«zo‘r» +1, «kech» −1 → 0. Mijoz esa aslida juda norozi.","more":"Shuning uchun sharh tahlilida noaniq holatlar insonga yuboriladi."},
+   {"t":"Ko‘paytirish","task":"<p>Brauzer 1 000 000 ta ikki xonali ko‘paytirishni bajaradi.</p>","predict":{"q":"Qancha vaqt ketadi deb o‘ylaysiz?","o":["Bir necha daqiqa","Bir necha soniya","Soniyaning kichik bir qismi","Bir soat"],"a":2},"result":"Odatda soniyaning kichik bir qismi","why":"Zamonaviy protsessor soniyasiga milliardlab oddiy amal bajaradi.","more":"Aniq vaqt kompyuteringizga bog‘liq — poyga vidjetida o‘lchang."},
+   {"t":"Moravek paradoksi","task":"<p>Ikkita vazifa: (A) 20 ta tovar narxining o‘rtachasini hisoblash; (B) stoldagi tartibsiz turgan har xil buyumlarni olib, qutiga joylash.</p>","predict":{"q":"Qaysi birini robot/dasturga o‘rgatish qiyinroq?","o":["A","B","Ikkalasi bir xil"],"a":1},"result":"B — narsalarni ushlash va joylash","why":"Idrok va nozik harakat millionlab yillik evolyutsiya natijasida bizga «oson» ko‘rinadi, lekin mashina uchun juda murakkab. Hisob esa aniq qoidalarga tushadi.","more":"Shuning uchun ofis hisob-kitoblari avtomatlashgan, uy tozalovchi universal robotlar esa hali kam."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">7 ta topshiriq. Kod topshiriqlarida tayyor «qolip» bor — faqat kerakli qatorlarni qo‘shing va 🧪 Tekshirish tugmasini bosing.</p>
+
+  <div class="w-quiz" data-title="1. Kim yaxshiroq bajaradi?"><script type="application/json">
+  [{"q":"Oylik 2 million tranzaksiyani firibgarlik belgilari bo‘yicha saralash","o":["Mashina","Inson","Ikkalasi bir xil"],"a":0,"e":"Katta hajm va tezlik — mashinaning kuchli tomoni; shubhalilarni keyin inson ko‘radi."},
+   {"q":"Xafa bo‘lgan muhim mijoz bilan nizoni hal qilish uchun muzokara","o":["Inson","Mashina","Ikkalasi bir xil"],"a":0,"e":"Empatiya, kontekst va ishonch — insonning kuchli tomoni."},
+   {"q":"Yangi bozor uchun noodatiy biznes-strategiya tanlash","o":["Inson (SI tahlil yordamida)","Faqat mashina","Hech kim"],"a":0,"e":"SI variantlar va ma’lumot tayyorlaydi; noaniqlik va javobgarlik — inson zimmasida."},
+   {"q":"10 000 ta skanerlangan chekdan summa va sanani ajratib olish","o":["Mashina (inson tanlab tekshiradi)","Faqat inson","Hech biri"],"a":0,"e":"Takroriy idrok vazifasi — avtomatlashtiriladi, sifat tanlab nazorat qilinadi."},
+   {"q":"Xodimni ishdan bo‘shatish to‘g‘risida yakuniy qaror","o":["Inson","Mashina","Tasodifiy tanlov"],"a":0,"e":"Odamlar taqdiriga oid qaror — axloqiy va huquqiy javobgarlik insonda."}]
+  </script></div>
+
+  <div class="w-match" data-title="2. Gardner: intellekt turi va misol"><script type="application/json">
+  [["Lingvistik","Ishontiruvchi biznes-xat yozish"],["Mantiqiy-matematik","Foyda va zarar hisobini tuzish"],["Fazoviy","Do‘kon zalida tovarlar joylashuvini rejalash"],["Shaxslararo","Jamoadagi nizoni yarashtirish"],["Ichki (o‘z-o‘zini anglash)","O‘z kuchli va zaif tomonlarini baholash"],["Tana-harakat","Ustaning nozik qo‘l mehnati"],["Musiqiy","Reklama uchun esda qoladigan kuy"],["Tabiiy-ekologik","Hosil holatini dalada ko‘rib baholash"]]
+  </script></div>
+
+  <div class="w-order" data-title="3. Gibrid kredit qarori: to‘g‘ri tartib" data-desc="Inson va SI hamkorligida kredit arizasini ko‘rib chiqish jarayonini tartiblang."><script type="application/json">
+  ["Mijoz arizani ilovada to‘ldiradi","Tizim ma’lumotlarni tekshiradi va to‘ldiradi (kredit tarixi, daromad)","Model qaytarilish ehtimolini hisoblaydi va ishonch darajasini beradi","Aniq holatlar avtomatik hal qilinadi, noaniq holatlar kredit mutaxassisiga yuboriladi","Mutaxassis qo‘shimcha ma’lumot so‘rab, yakuniy qaror qabul qiladi","Mijozga qaror va uning asosiy sabablari tushuntiriladi","Natijalar model sifatini kuzatish uchun qayd etiladi"]
+  </script></div>
+
+  <div class="w-tf" data-title="4. Inson va mashina xatolari"><script type="application/json">
+  [{"s":"Kun oxirida charchagan kredit mutaxassisining qaror sifati pasayishi mumkin — bu mashinaga xos xato emas.","a":true,"e":"Charchoq — inson xatosining manbai."},
+   {"s":"Model o‘tgan yillardagi adolatsiz qarorlardan o‘rgansa, u adolatsizlikni takrorlashi mumkin.","a":true,"e":"Ma’lumot tarafkashligi — mashinaga xos xato manbai."},
+   {"s":"Inson va mashinaning xatolari doim bir xil joyda bo‘ladi, shuning uchun hamkorlik foydasiz.","a":false,"e":"Xatolar turlicha — shuning uchun ular bir-birini to‘ldiradi."},
+   {"s":"Ishonch darajasi past bo‘lgan holatlarni insonga yuborish — yaxshi amaliyot.","a":true,"e":"Human-in-the-loop yondashuvi."},
+   {"s":"Chat-botning ishonchli ohangi uning javobi to‘g‘ri ekanini kafolatlaydi.","a":false,"e":"Gallyutsinatsiya ham ishonchli ohangda bo‘ladi."}]
+  </script></div>
+
+  <div class="w-py" data-title="5. Skoring qoidasi: kim hal qiladi?" data-desc="Uch son kiritiladi: oylik daromad (so‘m), oylik to‘lov (so‘m), oxirgi yildagi kechikishlar soni. Ulush = to‘lov / daromad. Agar kechikishlar 3 va undan ko‘p YOKI ulush 0.5 dan katta → «Avtomatik rad (tushuntirish bilan)». Aks holda, kechikish 0 VA ulush 0.3 dan oshmasa → «Avtomatik tasdiq». Qolgan barcha holatlar → «Mutaxassis ko‘rib chiqadi»." data-stdin="8000000\n2000000\n0">
+  <script type="text/plain" class="kod">
+daromad = int(input())
+tolov = int(input())
+kechikish = int(input())
+ulush = tolov / daromad
+# shartlarni yozing
+  </script>
+  <script type="application/json" class="testlar">[{"in":"8000000\n2000000\n0","out":"Avtomatik tasdiq","nom":"ulush 0.25"},{"in":"6000000\n1800000\n0","out":"Avtomatik tasdiq","nom":"ulush aynan 0.3"},{"in":"6000000\n2400000\n0","out":"Mutaxassis ko‘rib chiqadi","nom":"ulush 0.4"},{"in":"9000000\n1000000\n1","out":"Mutaxassis ko‘rib chiqadi","nom":"bitta kechikish"},{"in":"5000000\n3000000\n0","out":"Avtomatik rad (tushuntirish bilan)","nom":"ulush 0.6"},{"in":"10000000\n1000000\n3","out":"Avtomatik rad (tushuntirish bilan)","nom":"3 ta kechikish"},{"in":"4000000\n2000000\n2","out":"Mutaxassis ko‘rib chiqadi","nom":"ulush aynan 0.5"}]</script>
+  <script type="text/plain" class="yechim">
+daromad = int(input())
+tolov = int(input())
+kechikish = int(input())
+ulush = tolov / daromad
+if kechikish >= 3 or ulush > 0.5:
+    print("Avtomatik rad (tushuntirish bilan)")
+elif kechikish == 0 and ulush <= 0.3:
+    print("Avtomatik tasdiq")
+else:
+    print("Mutaxassis ko‘rib chiqadi")
+  </script></div>
+
+  <div class="w-py" data-title="6. Mashina sanaydi: eng ko‘p uchragan so‘z" data-desc="Bitta qatorda mijozlar sharhlari matni kiritiladi. Kichik harfga o‘tkazing, vergul va nuqtalarni olib tashlang, so‘zlarni sanang. Eng ko‘p uchragan so‘zni va sonini «so‘z: son» ko‘rinishida chiqaring (teng bo‘lsa — matnda birinchi uchraganini)." data-stdin="Yetkazish tez. Narx qimmat, lekin yetkazish juda tez, sifat ham yaxshi">
+  <script type="text/plain" class="kod">
+matn = input().lower().replace(",", " ").replace(".", " ")
+sozlar = matn.split()
+sanoq = {}
+for s in sozlar:
+    sanoq[s] = sanoq.get(s, 0) + 1
+# eng ko‘p uchraganini toping (teng bo‘lsa — birinchi uchragani)
+  </script>
+  <script type="application/json" class="testlar">[{"in":"Yetkazish tez. Narx qimmat, lekin yetkazish juda tez, sifat ham yaxshi","out":"yetkazish: 2","nom":"namuna (teng — birinchisi)"},{"in":"sifat sifat yaxshi, narx yaxshi, sifat","out":"sifat: 3"},{"in":"Kech keldi. Kech, juda kech","out":"kech: 3","nom":"katta-kichik harf"},{"in":"rahmat","out":"rahmat: 1","nom":"bitta so‘z"}]</script>
+  <script type="text/plain" class="yechim">
+matn = input().lower().replace(",", " ").replace(".", " ")
+sozlar = matn.split()
+sanoq = {}
+for s in sozlar:
+    sanoq[s] = sanoq.get(s, 0) + 1
+eng = sozlar[0]
+for s in sozlar:
+    if sanoq[s] > sanoq[eng]:
+        eng = s
+print(eng + ":", sanoq[eng])
+  </script></div>
+
+  <div class="w-quiz" data-title="7. Tushunchalar"><script type="application/json">
+  [{"q":"Moravek paradoksining mohiyati?","o":["Inson uchun oson idrok va harakat mashina uchun qiyin, murakkab hisob esa oson","Mashina hamma narsada insondan kuchli","Inson hisobda mashinadan tez","Robotlar faqat shaxmat o‘ynay oladi"],"a":0,"e":"«Oson» va «qiyin» tushunchalari inson va mashina uchun teskari."},
+   {"q":"Human-in-the-loop nimani bildiradi?","o":["Muhim yoki noaniq holatlarda yakuniy qarorni inson qabul qiladi","Inson mashina ichida ishlaydi","Mashina insonni nazorat qiladi","Barcha qarorlar avtomatik"],"a":0,"e":"Inson nazoratidagi tizim."},
+   {"q":"Inson va mashina hamkorligi nega foydali?","o":["Ularning kuchli tomonlari va xato turlari har xil, bir-birini to‘ldiradi","Mashina insonni to‘liq almashtiradi","Inson mashinani sekinlashtiradi","Hech qanday foydasi yo‘q"],"a":0,"e":"Tezlik va ko‘lam + kontekst, sog‘lom fikr, javobgarlik."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato fikr</th><th>Nega noto‘g‘ri?</th><th>To‘g‘ri yondashuv</th></tr></thead><tbody>
+    <tr><td>«Mashina tezroq — demak aqlliroq»</td><td>Tezlik — intellektning faqat bitta o‘lchovi</td><td>Ko‘p mezonli taqqoslash</td></tr>
+    <tr><td>«Inson xatosiz qaror qiladi, mashina esa xato qiladi» (yoki aksincha)</td><td>Ikkalasi ham xato qiladi, lekin turlicha</td><td>Xato turlarini bilish va nazorat nuqtalarini qo‘yish</td></tr>
+    <tr><td>Barcha holatlarni avtomatlashtirish</td><td>Noaniq va noodatiy holatlarda mashina xatosi qimmatga tushadi</td><td>Ishonch darajasi bo‘yicha saralash, noaniqlarini insonga</td></tr>
+    <tr><td>Hech narsani avtomatlashtirmaslik</td><td>Inson takroriy ishda charchaydi va xato qiladi, xarajat oshadi</td><td>Rutina — mashinaga, murakkab — insonga</td></tr>
+    <tr><td>Mijozga rad sababini tushuntirmaslik</td><td>Ishonch yo‘qoladi, xato qarorni tuzatib bo‘lmaydi</td><td>Har bir avtomatik qaror uchun sabab va murojaat yo‘li</td></tr>
+  </tbody></table></div>
+  <div class="w-py" data-bug data-title="Bug hunt 🐞: noto‘g‘ri yo‘naltiruvchi" data-desc="Model ishonch darajasi (0–1 oralig‘ida kasr son) kiritiladi. 0.9 va undan yuqori — «Avtomatik», aks holda — «Insonga». Dasturda 3 ta xato bor." data-stdin="0.95">
+  <script type="text/plain" class="kod">
+ishonch = int(input())
+if ishonch > 0.9
+    print("Insonga")
+else:
+    print("Avtomatik")
+  </script>
+  <script type="application/json" class="testlar">[{"in":"0.95","out":"Avtomatik"},{"in":"0.9","out":"Avtomatik","nom":"chegara 0.9"},{"in":"0.42","out":"Insonga"}]</script>
+  <script type="text/plain" class="yechim">
+ishonch = float(input())
+if ishonch >= 0.9:
+    print("Avtomatik")
+else:
+    print("Insonga")
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: bank uchun gibrid qaror tizimi</h3>
+    <p>Bankda bir kunda n ta ariza tushdi. Har bir qatorda: <code>id ehtimollik bayroq</code>, bu yerda ehtimollik — model bergan qaytarish ehtimoli (0–1, kasr), bayroq — <code>0</code> yoki <code>1</code> (1 — g‘ayrioddiy holat: yangi mijoz, hujjat nomuvofiqligi va h.k.). Qoidalar:</p>
+    <ul>
+      <li>bayroq = 1 → har doim <b>INSON</b>;</li>
+      <li>aks holda ehtimollik ≥ 0.8 → <b>TASDIQ</b>; ehtimollik &lt; 0.3 → <b>RAD</b>; qolganlari → <b>INSON</b>.</li>
+    </ul>
+    <p>Har bir ariza uchun <code>id: QAROR</code> chiqaring, oxirida <code>Inson yuklamasi: X%</code> (INSON’ga tushgan arizalar ulushi, butun songa yaxlitlangan — <code>round()</code>). <span class="xp">+60 XP</span></p>
+    <div class="w-py" data-title="Gibrid qaror tizimi" data-stdin="5\nA1 0.92 0\nA2 0.55 0\nA3 0.12 0\nA4 0.97 1\nA5 0.8 0" data-rows="14">
+    <script type="text/plain" class="kod">
+n = int(input())
+inson = 0
+for _ in range(n):
+    a_id, p, bayroq = input().split()
+    p = float(p)
+    bayroq = int(bayroq)
+    # qarorni aniqlang va chiqaring
+print(f"Inson yuklamasi: {round(inson * 100 / n)}%")
+    </script>
+    <script type="application/json" class="testlar">[{"in":"5\nA1 0.92 0\nA2 0.55 0\nA3 0.12 0\nA4 0.97 1\nA5 0.8 0","out":"A1: TASDIQ\nA2: INSON\nA3: RAD\nA4: INSON\nA5: TASDIQ\nInson yuklamasi: 40%","nom":"namuna"},{"in":"3\nB1 0.3 0\nB2 0.29 0\nB3 0.79 0","out":"B1: INSON\nB2: RAD\nB3: INSON\nInson yuklamasi: 67%","nom":"chegaralar"},{"in":"2\nC1 0.99 0\nC2 0.05 0","out":"C1: TASDIQ\nC2: RAD\nInson yuklamasi: 0%"},{"in":"1\nD1 0.1 1","out":"D1: INSON\nInson yuklamasi: 100%","nom":"bayroq ustun"}]</script>
+    <script type="text/plain" class="yechim">
+n = int(input())
+inson = 0
+for _ in range(n):
+    a_id, p, bayroq = input().split()
+    p = float(p)
+    bayroq = int(bayroq)
+    if bayroq == 1:
+        qaror = "INSON"
+    elif p >= 0.8:
+        qaror = "TASDIQ"
+    elif p < 0.3:
+        qaror = "RAD"
+    else:
+        qaror = "INSON"
+    if qaror == "INSON":
+        inson += 1
+    print(f"{a_id}: {qaror}")
+print(f"Inson yuklamasi: {round(inson * 100 / n)}%")
+    </script></div>
+    <p style="margin-bottom:0"><b>O‘ylab ko‘ring:</b> chegaralarni (0.8 va 0.3) o‘zgartirsangiz, inson yuklamasi va xato xavfi qanday o‘zgaradi? Bu — xarajat va sifat o‘rtasidagi klassik iqtisodiy tanlov.</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Qaysi mezonda bugungi SI insondan aniq ustun?","o":["Katta hajmdagi ma’lumotni tez qayta ishlash","Sog‘lom fikr","Empatiya","Axloqiy javobgarlik"],"a":0,"e":"Tezlik va ko‘lam — mashinaning kuchli tomoni."},
+   {"q":"«yomon emas» sharhini so‘z sanovchi dastur salbiy deb baholadi. Sabab?","o":["Dastur kontekst va inkorni hisobga olmaydi","Dastur sekin ishlaydi","Sharh juda uzun","Kompyuter buzilgan"],"a":0,"e":"So‘z sanash ma’noni tushunish emas."},
+   {"q":"Gardner nazariyasiga ko‘ra, jamoadagi nizoni hal qilish qaysi intellekt turiga tegishli?","o":["Shaxslararo","Mantiqiy-matematik","Fazoviy","Musiqiy"],"a":0,"e":"Boshqalarni tushunish va ular bilan muloqot."},
+   {"q":"Gibrid tizimda chegara 0.8 → 0.95 ga oshirilsa, nima bo‘ladi?","o":["Avtomatik tasdiqlar kamayadi, inson yuklamasi oshadi","Inson yuklamasi kamayadi","Hech narsa o‘zgarmaydi","Barcha arizalar rad etiladi"],"a":0,"e":"Kamroq ariza avtomatik tasdiq chegarasidan o‘tadi."},
+   {"q":"Nega muhim qarorlarda yakuniy so‘z inson zimmasida qoldiriladi?","o":["Javobgarlik, kontekst va axloqiy baho insonda","Inson har doim tezroq","Mashina qaror qila olmaydi","Qonun kompyuterlarni taqiqlaydi"],"a":0,"e":"Mashina tavsiya beradi, javobgarlikni esa inson va tashkilot oladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Inson va mashina intellektini qaysi mezonlar bo‘yicha taqqoslash mumkin?</summary><p>Hisoblash tezligi, xotira, charchoq, o‘rganish uchun misollar soni, sog‘lom fikr va yangi vaziyat, ijodkorlik, empatiya, axloqiy javobgarlik, energiya sarfi.</p></details>
+    <details class="qa"><summary>Moravek paradoksini misol bilan tushuntiring.</summary><p>Mashina shaxmatda chempionni yutadi, lekin tartibsiz stoldagi buyumlarni olib qutiga joylashni o‘rganish unga juda qiyin; inson uchun esa aksincha.</p></details>
+    <details class="qa"><summary>Gardnerning ko‘p intellekt nazariyasi SI bilan taqqoslashda nimani ko‘rsatadi?</summary><p>Intellekt ko‘p qirrali; mashina ayrim qirralarda (mantiqiy-matematik hisob) kuchli, boshqalarida (shaxslararo, ichki) juda zaif yoki umuman yo‘q.</p></details>
+    <details class="qa"><summary>Inson xatolari va mashina xatolarining farqi nimada?</summary><p>Inson: charchoq, kayfiyat, kognitiv tarafkashlik. Mashina: ma’lumot tarafkashligi, sharoit o‘zgarishini sezmaslik, gallyutsinatsiya, sog‘lom fikr yo‘qligi.</p></details>
+    <details class="qa"><summary>So‘z sanovchi sharh tahlilchisi nega kinoyani tushunmaydi?</summary><p>U faqat so‘zlarning ro‘yxatda bor-yo‘qligini sanaydi; gapning umumiy ma’nosi, kontekst va ohangni hisobga olmaydi.</p></details>
+    <details class="qa"><summary>Human-in-the-loop tizimi qanday ishlaydi?</summary><p>Mashina aniq holatlarni avtomatik hal qiladi, noaniq yoki g‘ayrioddiy holatlarni ishonch darajasi bo‘yicha insonga yuboradi; yakuniy javobgarlik insonda.</p></details>
+    <details class="qa"><summary>Gibrid tizimda chegaralarni tanlash qanday iqtisodiy tanlovni anglatadi?</summary><p>Avtomatlashtirish ulushi oshsa — xarajat va vaqt kamayadi, lekin xato xavfi oshadi; inson ulushi oshsa — sifat oshishi mumkin, lekin xarajat ko‘payadi.</p></details>
+    <details class="qa"><summary>«AI inson mehnatini to‘liq almashtira oladimi?» degan savolga qisqa asosli javob bering.</summary><p>Ayrim vazifalarni (takroriy hisob, saralash) almashtiradi, lekin kasblar odatda ko‘p vazifadan iborat; kontekst, muloqot, javobgarlik talab qiladigan qism insonda qoladi va kasblar o‘zgaradi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim topshirig‘i: <b>«Topshiriq: Sun’iy intellektga turli ilmiy yondashuvlardagi ta’riflarni tahlil qiling. Zaif AI va kuchli AI tushunchalarini taqqoslang. Machine Learning, Deep Learning va Generative AI o‘rtasidagi farqlarni ko‘rsating. AI imkoniyatlarini iqtisodiy sohalar misolida tahlil qiling. AI texnologiyalarining cheklovlarini aniqlang. Tahliliy topshiriq “AI iqtisodiyotdagi inson mehnatini to‘liq almashtira oladimi?” mavzusida ikki tomonlama argumentlar jadvalini tuzing. Yakuniy mahsulot 5–7 betlik analitik esse + 10 slaydli taqdimot.»</b> (6 soat).</p>
+  <p>Amaliy mashg‘ulot bo‘yicha qism — variantingizdagi kasb misolida:</p>
+  <ol class="num-list">
+    <li>Kasbni kamida 8 ta vazifaga ajrating va har birini jadvalda baholang: «mashina yaxshiroq / inson yaxshiroq / hamkorlik» + qisqa dalil.</li>
+    <li>Kasb uchun inson ↔ SI radar-diagrammasini tuzing (8 mezon) va farqlarni izohlang.</li>
+    <li>«AI bu kasbni to‘liq almashtira oladimi?» — 5 ta «ha» va 5 ta «yo‘q» argumenti hamda gibrid ish sxemasi (kim nimani qiladi, qayerda inson nazorati).</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: kasb"><script type="application/json">
+  ["Bank kredit mutaxassisi","Buxgalter","Soliq inspektori","Marketing menejeri","Sotuv bo‘yicha menejer (call-markaz)","Auditor","Moliyaviy tahlilchi","Kadrlar bo‘limi (HR) mutaxassisi","Logistika dispetcheri","Sug‘urta agenti","Statistika bo‘limi xodimi","Kichik biznes egasi (do‘kon)"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Kasb vazifalari to‘liq ajratilgan va asosli baholangan</td><td>1.5</td></tr>
+    <tr><td>Radar-diagramma va uning izohi</td><td>1</td></tr>
+    <tr><td>Ikki tomonlama argumentlar (dalilli, uydirma statistikasiz)</td><td>1.5</td></tr>
+    <tr><td>Gibrid ish sxemasi va inson nazorati nuqtalari</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Intellekt ko‘p qirrali</b>Tezlik va xotira — mashinada; kontekst, sog‘lom fikr, empatiya — insonda.</div>
+    <div><b>Moravek paradoksi</b>Bizga oson narsa mashinaga qiyin va aksincha.</div>
+    <div><b>Tushunishsiz qayta ishlash</b>So‘z sanash kinoya va inkorni ko‘rmaydi.</div>
+    <div><b>Har xil xatolar</b>Inson charchaydi, mashina ma’lumot va kontekstdan adashadi.</div>
+    <div><b>Hamkorlik</b>Rutina — mashinaga, noaniq va muhim — insonga.</div>
+    <div><b>Ishonch darajasi</b>Yo‘naltirish chegaralari — xarajat va sifat o‘rtasidagi tanlov.</div>
+    <div><b>Javobgarlik</b>Yakuniy qaror va mas’uliyat — insonda.</div>
+  </div>
+</section>

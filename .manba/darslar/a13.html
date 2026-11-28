@@ -1,0 +1,322 @@
+<!--meta
+{
+  "lead": "Bugun siz o‘qituvchi rolidasiz. Vazifa: 1-kurs talabalari uchun «Talab va taklif» mavzusida 80 daqiqalik darsni <b>sun’iy intellekt bilan hamkorlikda</b> loyihalash. SI qoralama, mashq va test variantlarini tayyorlaydi; siz esa maqsadni belgilaysiz, xatolarni topasiz, vaqtni taqsimlaysiz va yakuniy qarorni qabul qilasiz. Dars oxirida «dekanat tanlovi»da o‘z dars modelingizni himoya qilasiz.",
+  "goals": [
+    "«Talaba – O‘qituvchi – SI» hamkorlik modelida har bir tomonning vazifasini aniq belgilay olasiz",
+    "SI’dan dars rejasi, mashq va test qoralamasini olish uchun aniq va to‘liq prompt yoza olasiz",
+    "SI tayyorlagan o‘quv materialidagi faktik va mantiqiy xatolarni topib, tuzata olasiz",
+    "80 daqiqalik darsni bosqichlar, vaqt, yetakchi va SI vositasi bo‘yicha rejalashtira olasiz",
+    "dars rejasini mezonlar (maqsad, faollik, nazorat, refleksiya, halollik) asosida baholay olasiz",
+    "SI’dan foydalanganlik deklaratsiyasi va akademik halollik qoidalarini darsga kirita olasiz"
+  ],
+  "z": "SI taklif qiladi — siz qaror qilasiz",
+  "pyto": "Bugungi amaliyotning oltin qoidasi: <b>SI — tezkor yordamchi, siz — bosh muharrir</b>. SI bergan har bir ta’rif, raqam va misolni darslik bilan solishtiring. Xato topsangiz — bu muvaffaqiyat: aynan shu ko‘nikma sizni SI’dan kuchliroq qiladi."
+}
+-->
+<div class="hook"><b class="q">80 daqiqa, 30 talaba va bitta chatbot — darsni kim o‘tadi?</b><p>Ustoz Kamola Rahimova ertaga «Talab va taklif» mavzusida seminar o‘tkazadi. Kechqurun u chatbotdan «dars rejasini yozib ber» deb so‘radi — 10 soniyada chiroyli reja tayyor bo‘ldi. Lekin o‘qib chiqib, uchta muammoni ko‘rdi: talab qonuni teskari yozilgan, 80 daqiqalik darsga 120 daqiqalik reja tuzilgan, talabalar faqat tinglaydi — birorta muhokama yo‘q. Kamola opa rejani tashlab yubormadi. U SI’ni <b>hamkor</b> sifatida ishlatdi: maqsadni o‘zi qo‘ydi, SI’dan qismlarni so‘radi, har birini tekshirdi va tuzatdi. Bugun siz ham shu yo‘lni bosib o‘tasiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Hamkorlikdagi o‘qitish (human–AI co-teaching)","d":"Dars loyihasi va o‘tkazilishida o‘qituvchi va SI vazifalari aniq taqsimlangan model: SI tezlik va hajmni, o‘qituvchi maqsad, sifat va javobgarlikni ta’minlaydi."},
+   {"t":"Dars ssenariysi","d":"Darsning bosqichma-bosqich rejasi: har bir bosqich vaqti, faoliyati, yetakchisi, vositalari va kutilgan natijasi."},
+   {"t":"Prompt","d":"SI’ga beriladigan topshiriq matni. Yaxshi prompt: rol, kontekst, vazifa, format va cheklovlarni o‘z ichiga oladi."},
+   {"t":"Rubrika","d":"Ishni baholash mezonlari jadvali: har bir mezon va har bir darajada nima talab qilinishi aniq yozilgan."},
+   {"t":"Sokratik usul","d":"Tayyor javob o‘rniga yo‘naltiruvchi savollar berib, talabani o‘zi xulosaga olib borish. SI-tutorni shu rejimda sozlash mumkin."},
+   {"t":"Refleksiya","d":"Dars oxirida talabaning nimani o‘rgangani, nimani tushunmagani va keyin nima qilishini o‘zi tahlil qilishi."},
+   {"t":"Faktlarni tekshirish (fact-checking)","d":"SI bergan ta’rif, raqam va manbalarni ishonchli manba (darslik, rasmiy sayt) bilan solishtirish."},
+   {"t":"SI deklaratsiyasi","d":"Ishda qaysi SI vositasi, qaysi bosqichda va qanday maqsadda ishlatilganini ochiq ko‘rsatuvchi qisqa bayonot."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <p>13-ma’ruzada SI ta’limni qanday o‘zgartirayotganini ko‘rdik. Amaliyotda bu bitta savolga tushadi: <b>darsning qaysi qismini kim bajaradi?</b> Quyidagi uchburchak — bugungi modelning asosi.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 640 300" role="img" aria-label="Talaba, O‘qituvchi va SI hamkorlik uchburchagi">
+      <defs><marker id="a13-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6F8C80"/></marker></defs>
+      <g font-family="Inter, sans-serif" font-size="12.5" text-anchor="middle">
+        <line x1="320" y1="70" x2="130" y2="230" stroke="#6F8C80" stroke-width="1.6" marker-end="url(#a13-ah)"/>
+        <line x1="320" y1="70" x2="510" y2="230" stroke="#6F8C80" stroke-width="1.6" marker-end="url(#a13-ah)"/>
+        <line x1="150" y1="250" x2="490" y2="250" stroke="#6F8C80" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#a13-ah)"/>
+        <circle cx="320" cy="55" r="44" fill="rgba(245,158,11,.15)" stroke="#F59E0B" stroke-width="2"/>
+        <text x="320" y="52" fill="#D97706" font-weight="700" font-size="14">O‘qituvchi</text><text x="320" y="70" fill="#6F8C80" font-size="11">maqsad · nazorat</text>
+        <circle cx="110" cy="250" r="44" fill="rgba(16,185,129,.15)" stroke="#10B981" stroke-width="2"/>
+        <text x="110" y="247" fill="#059669" font-weight="700" font-size="14">Talaba</text><text x="110" y="265" fill="#6F8C80" font-size="11">faollik · halollik</text>
+        <circle cx="530" cy="250" r="44" fill="rgba(96,165,250,.15)" stroke="#60A5FA" stroke-width="2"/>
+        <text x="530" y="247" fill="#2563EB" font-weight="700" font-size="14">SI</text><text x="530" y="265" fill="#6F8C80" font-size="11">tezlik · hajm</text>
+        <text x="180" y="140" fill="#6F8C80" font-size="11.5">yo‘naltiradi, baholaydi</text>
+        <text x="462" y="140" fill="#6F8C80" font-size="11.5">sozlaydi, tekshiradi</text>
+        <text x="320" y="240" fill="#6F8C80" font-size="11.5">talaba SI bilan mashq qiladi (qoidalar doirasida)</text>
+        <text x="320" y="292" fill="#6F8C80" font-size="11.5">Yakuniy baho va qaror — doim o‘qituvchida</text>
+      </g>
+    </svg>
+    <figcaption><b>13.1-rasm.</b> «Talaba – O‘qituvchi – SI» hamkorlik uchburchagi</figcaption>
+  </figure>
+  <div class="table-wrap"><div class="cap">13.1-jadval. Hamkorlik modelida vazifalar</div>
+  <table><thead><tr><th>Tomon</th><th>Asosiy vazifalari</th><th>Nima qilmasligi kerak</th></tr></thead><tbody>
+    <tr><td><b>O‘qituvchi</b></td><td>Maqsad va natijalarni belgilash, SI materialini tekshirish, muhokamani boshqarish, yakuniy baholash</td><td>SI qoralamasini tekshirmasdan ishlatish</td></tr>
+    <tr><td><b>Talaba</b></td><td>Faol ishlash, SI bilan mashq qilish, javoblarni tekshirish, refleksiya, deklaratsiya</td><td>SI javobini o‘ziniki qilib topshirish</td></tr>
+    <tr><td><b>SI</b></td><td>Qoralama, misollar, darajali mashqlar, test variantlari, darhol fikr-mulohaza</td><td>Yakuniy baho qo‘yish, maqsadni belgilash</td></tr>
+  </tbody></table></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Hamkorlik modelida dars maqsadini SI belgilaydi, o‘qituvchi esa uni bajaradi.","a":false,"e":"Maqsad — o‘qituvchi (va fan dasturi) vakolati. SI variantlar taklif qilishi mumkin."},
+   {"s":"SI darajali mashqlar va test variantlarini tez tayyorlashda foydali.","a":true,"e":"Hajm va tezlik — SI’ning kuchli tomoni."},
+   {"s":"Talaba SI’dan foydalanganini yashirishi kerak, aks holda bahosi pasayadi.","a":false,"e":"Hamkorlik modelida deklaratsiya — halollik qoidasi. Ruxsat etilgan foydalanish jazolanmaydi."},
+   {"s":"Darsning oxirida refleksiya talabaning o‘z o‘qishini boshqarishiga yordam beradi.","a":true,"e":"Refleksiya — metakognitiv ko‘nikma: «nimani bildim, nimani bilmayman, keyin nima qilaman»."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Hamkorlikdagi dars modeli" data-sub="13-amaliy">
+  <h2>Inson va sun’iy intellekt hamkorligiga asoslangan dars o‘qitish model</h2>
+  <p class="lead-p">Avval namunaviy topshiriqni qadamma-qadam bajaramiz, keyin sinov ishlari va mustaqil topshiriqlarga o‘tamiz. Oxirida rejalashtiruvchi simulyatorda o‘z darsingizni yig‘asiz.</p>
+
+  <h3>Namunaviy topshiriq. «Talab va taklif» darsini SI bilan loyihalash</h3>
+  <p><b>Shart:</b> 1-kurs iqtisodiyot talabalari (30 kishi), 2 akademik soat (80 daqiqa), auditoriyada proyektor bor, talabalarning aksariyatida smartfon bor. Maqsad — talabalar talab va taklif qonunlarini, muvozanat narxni tushuntira olishi va oddiy grafikni tahlil qila olishi.</p>
+  <ol class="steps">
+    <li><div class="st-title">O‘qituvchi: maqsad va natijalarni yozadi</div><p>«Dars yakunida talaba: (1) talab va taklif qonunlarini ta’riflaydi; (2) muvozanat narxni grafikda topadi; (3) narx o‘zgarishining sabablarini real misolda (masalan, bozorda pomidor narxi) izohlaydi.» Bu qadam SI’ga topshirilmaydi.</p></li>
+    <li><div class="st-title">SI: reja qoralamasi (aniq prompt bilan)</div><p>O‘qituvchi rol, kontekst, vazifa, format va cheklovlarni ko‘rsatgan prompt yozadi (pastdagi namunaga qarang).</p></li>
+    <li><div class="st-title">O‘qituvchi: faktlarni tekshiradi</div><p>Har bir ta’rif darslik bilan solishtiriladi. SI talab qonunini teskari yozgan bo‘lsa — tuzatiladi. Raqamli misollar real bo‘lishi uchun narxlar «shartli» deb belgilanadi yoki rasmiy manbadan olinadi.</p></li>
+    <li><div class="st-title">SI: darajali mashqlar</div><p>Uch daraja: (A) ta’rifni tanlash, (B) grafikdan muvozanat narxni topish, (C) «Ramazon oldidan xurmo narxi nega oshadi?» kabi tahliliy savol. O‘qituvchi eng yaxshilarini tanlaydi.</p></li>
+    <li><div class="st-title">Hamkorlik: baholash</div><p>SI 10 ta test variantini taklif qiladi, o‘qituvchi 5 tasini tanlab tahrirlaydi; rubrikani o‘qituvchi tasdiqlaydi. Yakuniy ballni o‘qituvchi qo‘yadi.</p></li>
+    <li><div class="st-title">Refleksiya va deklaratsiya</div><p>Dars oxirida talabalar 3 savolga javob beradi; o‘qituvchi rejada SI qayerda ishlatilganini qayd etadi (deklaratsiya).</p></li>
+  </ol>
+  <pre class="code"><span class="code-cap">namunaviy prompt</span>Rol: Sen oliy ta’limda iqtisodiyot nazariyasidan dars beruvchi tajribali metodistsan.
+Kontekst: 1-kurs talabalari (30 kishi), o‘zbek tilida, 80 daqiqalik seminar.
+         Mavzu: «Talab va taklif». Talabalar bu mavzuni birinchi marta o‘rganmoqda.
+Vazifa: 6 bosqichli dars rejasi qoralamasini tuz: kirish, yangi mavzu,
+        amaliy mashq, guruh muhokamasi, mini-nazorat, refleksiya.
+Format: jadval — bosqich | daqiqa | faoliyat | kim yetakchi | kutilgan natija.
+Cheklovlar: jami aynan 80 daqiqa; har bosqichda talaba faol bo‘lsin;
+            O‘zbekiston hayotidan misollar (bozor, Uzum, mavsumiy narxlar);
+            aniq statistika o‘ylab topma — kerak bo‘lsa «shartli raqam» deb yoz.</pre>
+
+  <div class="callout warn"><span class="ct">SI qoralamasidan parcha (xatolari bor!)</span><p>1) <b>Talab qonuni:</b> boshqa sharoitlar o‘zgarmasa, tovar narxi oshganda unga bo‘lgan talab miqdori ham oshadi.<br>2) <b>Muvozanat narx</b> — talab va taklif egri chiziqlari kesishgan nuqtadagi narx.<br>3) Agar talabning narx bo‘yicha elastiklik koeffitsiyenti moduli 1 dan katta bo‘lsa (|E| &gt; 1), talab <b>noelastik</b> deyiladi.<br>4) Taklif qonuni: narx oshsa, ishlab chiqaruvchilar taklif miqdorini oshiradi.</p></div>
+
+  <div class="w-trials" data-title="Sinov ishlari: SI qoralamasini tekshiring"><script type="application/json">
+  [{"t":"1-band","task":"<p>Qoralamaning 1-bandini o‘qing: «narx oshganda talab miqdori ham oshadi».</p>","predict":{"q":"Bu ta’rif to‘g‘rimi?","o":["To‘g‘ri","Noto‘g‘ri: narx oshsa, talab miqdori kamayadi","Faqat qimmatbaho tovarlar uchun to‘g‘ri","Faqat xizmatlar uchun to‘g‘ri"],"a":1},"result":"Noto‘g‘ri — teskari bog‘liqlik","why":"Talab qonuni: boshqa sharoitlar o‘zgarmaganda narx va talab miqdori o‘rtasida <b>teskari</b> bog‘liqlik bor. SI ishonchli ohangda xato yozdi — aynan shuning uchun tekshirish shart.","more":"Istisnolar (masalan, Giffen tovarlari) darsliklarda alohida muhokama qilinadi, lekin umumiy qonun teskari bog‘liqlikdir."},
+   {"t":"3-band","task":"<p>3-bandni o‘qing: «|E| &gt; 1 bo‘lsa, talab noelastik».</p>","predict":{"q":"To‘g‘ri atama qaysi?","o":["|E| > 1 — elastik talab","|E| > 1 — noelastik talab","|E| > 1 — birlik elastiklik","|E| > 1 — mutlaq noelastik"],"a":0},"result":"|E| &gt; 1 — elastik talab","why":"|E| &gt; 1 — elastik, |E| &lt; 1 — noelastik, |E| = 1 — birlik elastiklik. SI atamalarni almashtirib yuborgan."},
+   {"t":"Vaqt balansi","task":"<p>SI rejasida bosqichlar: kirish 15, yangi mavzu 40, mashq 25, guruh ishi 20, nazorat 15, refleksiya 5 daqiqa.</p>","predict":{"q":"Asosiy muammo nima?","o":["Jami 120 daqiqa — 80 daqiqaga sig‘maydi","Refleksiya ortiqcha","Mashq yetarli emas","Muammo yo‘q"],"a":0},"result":"Jami 120 daqiqa","why":"SI cheklovlarga har doim ham rioya qilmaydi. O‘qituvchi vaqtni qayta taqsimlaydi: masalan, yangi mavzuni 20, guruh ishini 15 daqiqaga qisqartiradi."}]
+  </script></div>
+
+  <h3>Simulyator: hamkorlikdagi dars rejalashtiruvchisi</h3>
+  <p>Har bir bosqich uchun vaqt, yetakchi va SI vositasini tanlang. Panel rejangizni 7 ta mezon bo‘yicha 100 balldan baholaydi va tavsiyalar beradi.</p>
+  <style>
+  .a13-pl{margin:18px 0;padding:18px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+  .a13-tb{width:100%;border-collapse:collapse;font-size:.88rem}
+  .a13-tb th{text-align:left;font-weight:600;color:var(--muted);font-size:.78rem;padding:6px 4px;border-bottom:1px solid var(--line)}
+  .a13-tb td{padding:6px 4px;border-bottom:1px dashed var(--line)}
+  .a13-tb select{font:500 .85rem var(--f-body);padding:6px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);max-width:100%}
+  .a13-tl{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:14px 0 6px;border:1px solid var(--line)}
+  .a13-tl span{display:grid;place-items:center;font:600 .72rem var(--f-mono);color:#fff;transition:width .3s;overflow:hidden;white-space:nowrap}
+  .a13-sc{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:10px 0}
+  .a13-sc b{font:700 2rem var(--f-mono);color:var(--accent)}
+  .a13-fb{margin:6px 0 0;padding-left:1.2em;font-size:.9rem}.a13-fb li{margin:4px 0}
+  .a13-btn{font:600 .82rem var(--f-body);padding:7px 12px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);cursor:pointer}
+  .a13-boss{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);font-size:.9rem}
+  .a13-boss div{margin:3px 0}
+  .a13-wrap{overflow-x:auto}
+  </style>
+  <div class="a13-pl" id="a13-pl"></div>
+
+  <h3>Mustaqil topshiriqlar</h3>
+  <p>Topshiriqlar osondan qiyinga qarab joylashgan. Har birini bajarib, natijani tekshiring.</p>
+
+  <div class="w-match" data-title="1. Vazifa — kim bajaradi?" data-desc="Har bir vazifani hamkorlik modelidagi eng mos ijrochi bilan juftlang."><script type="application/json">
+  [["Dars maqsadi va o‘quv natijalarini belgilash","O‘qituvchi (fan dasturi va kafedra bilan kelishib)"],["Uch darajadagi 30 ta mashq qoralamasini tayyorlash","SI"],["SI bergan ta’riflarni darslik bilan solishtirish","O‘qituvchi va talaba"],["Mashq paytida har bir urinishga darhol izoh berish","SI-tutor"],["Yakuniy baho qo‘yish va apellyatsiyani ko‘rib chiqish","O‘qituvchi (apellyatsiya komissiyasi bilan)"],["O‘z ishida SI qayerda ishlatilganini deklaratsiya qilish","Talaba"]]
+  </script></div>
+
+  <div class="w-quiz" data-title="2. Prompt ustaxonasi" data-desc="Har bir vaziyat uchun eng samarali promptni tanlang."><script type="application/json">
+  [{"q":"SI’dan dars rejasi qoralamasini olish uchun qaysi prompt eng yaxshi?","o":["«Sen iqtisodiyot metodistisan. 1-kurs, 30 talaba, 80 daqiqa, mavzu: Talab va taklif. 6 bosqichli reja jadval ko‘rinishida: bosqich, daqiqa, faoliyat, yetakchi. Jami 80 daqiqa, statistikani to‘qima.»","«Dars rejasi yoz»","«Talab va taklif haqida hamma narsani ayt»","«Eng zo‘r dars rejasini tuz, iloji boricha uzun bo‘lsin»"],"a":0,"e":"Rol, kontekst, vazifa, format va cheklovlar bor — natija aniq va tekshirishga qulay."},
+   {"q":"Talabalar uchun SI-tutorni qaysi ko‘rsatma bilan sozlash o‘rganishga ko‘proq yordam beradi?","o":["«Javobni darhol aytma: avval talabaga yo‘naltiruvchi savol ber, u xato qilsa, ishora ber»","«Har bir savolga to‘liq yechim yoz»","«Faqat “to‘g‘ri” yoki “xato” deb javob ber»","«Talabaga uy vazifasini yozib ber»"],"a":0,"e":"Sokratik rejim talabani o‘ylashga majbur qiladi; tayyor javob esa o‘rganishni qisqartiradi."},
+   {"q":"SI’dan test savollarini so‘rashda qaysi qo‘shimcha talab sifatni eng ko‘p oshiradi?","o":["«Har bir savol uchun to‘g‘ri javobni va nima uchun boshqa variantlar xato ekanini izohla»","«Savollar qiyin bo‘lsin»","«50 ta savol yoz»","«Savollarni inglizcha yoz»"],"a":0,"e":"Izohlar o‘qituvchiga savolni tez tekshirishga va talabaga fikr-mulohaza berishga imkon beradi."}]
+  </script></div>
+
+  <div class="w-quiz" data-title="3. Bosh muharrir: SI xatolarini toping" data-desc="SI tayyorlagan o‘quv materialidagi xatolarni aniqlang."><script type="application/json">
+  [{"q":"SI: «Talab qonuniga ko‘ra narx oshganda talab miqdori oshadi». To‘g‘ri tahrir qaysi?","o":["Boshqa sharoitlar o‘zgarmasa, narx oshganda talab miqdori kamayadi","Narx oshganda taklif miqdori kamayadi","Narx talabga ta’sir qilmaydi","Faqat daromad oshganda talab kamayadi"],"a":0,"e":"Narx va talab miqdori o‘rtasida teskari bog‘liqlik."},
+   {"q":"SI: «Bozorda tovar taqchilligi narx muvozanat narxdan yuqori bo‘lganda yuzaga keladi». Xato nimada?","o":["Taqchillik narx muvozanatdan past bo‘lganda yuzaga keladi; yuqori narxda ortiqcha taklif bo‘ladi","Taqchillik har doim muvozanatda bo‘ladi","Xato yo‘q","Taqchillik faqat davlat narxni belgilaganda bo‘ladi"],"a":0,"e":"Past narxda talab miqdori taklifdan oshadi — taqchillik; yuqori narxda esa ortiqcha (profitsit)."},
+   {"q":"SI misolida: «O‘zbekistonda 2025-yilda pomidor narxi aynan 3,7 baravar oshgan». O‘qituvchi nima qilishi kerak?","o":["Raqamni rasmiy manbada tekshiradi; tasdiqlanmasa, olib tashlaydi yoki «shartli raqam» deb belgilaydi","Raqam aniq ko‘rinadi — qoldiradi","Raqamni yaxlitlab 4 baravar qiladi","Talabalardan raqamni yod olishni so‘raydi"],"a":0,"e":"Manbasiz aniq statistika — gallyutsinatsiya belgisi bo‘lishi mumkin. Tekshirilmagan raqam darsga kirmaydi."}]
+  </script></div>
+
+  <div class="w-order" data-title="4. Hamkorlikdagi dars ssenariysi" data-desc="Darsni SI bilan tayyorlash va o‘tkazish bosqichlarini to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["O‘qituvchi maqsad va o‘quv natijalarini belgilaydi","Aniq prompt bilan SI’dan reja qoralamasi olinadi","O‘qituvchi faktlar va vaqt balansini tekshirib tuzatadi","SI darajali mashqlar va test variantlarini tayyorlaydi","Darsda talabalar SI-tutor bilan mashq qiladi va guruhda muhokama qiladi","O‘qituvchi mini-nazorat natijalarini baholaydi","Refleksiya va SI deklaratsiyasi bilan dars yakunlanadi"]
+  </script></div>
+
+  <div class="w-tf" data-title="5. Akademik halollik: holatlar"><script type="application/json">
+  [{"s":"Talaba esse rejasini SI bilan muhokama qildi, matnni o‘zi yozdi va deklaratsiyada buni ko‘rsatdi. Bu qoidabuzarlik emas (agar topshiriqda ruxsat berilgan bo‘lsa).","a":true,"e":"Ruxsat etilgan va ochiq ko‘rsatilgan foydalanish — hamkorlik modelining me’yori."},
+   {"s":"Talaba SI yozgan matnni o‘z nomidan, deklaratsiyasiz topshirdi. Bu akademik halollikni buzish.","a":true,"e":"O‘zganing (shu jumladan SI’ning) ishini o‘ziniki qilib ko‘rsatish — halollik buzilishi."},
+   {"s":"O‘qituvchi SI detektori «90% SI» degani uchun talabaga suhbatsiz 0 ball qo‘ydi. Bu adolatli yondashuv.","a":false,"e":"Detektorlar ishonchsiz. Qo‘shimcha dalil va talabaning izohi kerak."},
+   {"s":"O‘qituvchi SI tayyorlagan testni tekshirmasdan imtihonda ishlatdi. Javobgarlik baribir o‘qituvchida.","a":true,"e":"Vosita kim bo‘lishidan qat’i nazar, materialning to‘g‘riligi uchun o‘qituvchi javob beradi."},
+   {"s":"SI’dan foydalanish qoidalari har bir topshiriqda bir xil bo‘lishi shart.","a":false,"e":"Topshiriq maqsadiga qarab qoidalar farqlanadi: ba’zi ishda taqiqlanadi, ba’zida rag‘batlantiriladi. Muhimi — oldindan aniq aytilishi."}]
+  </script></div>
+
+  <div class="card">
+    <h4 style="margin-top:0">6. Dars rejasini tekshirish ro‘yxati</h4>
+    <p style="margin-top:0">Rejalashtiruvchida yoki daftaringizda tuzgan dars rejangizni quyidagi mezonlar bo‘yicha o‘zingiz tekshiring. Bajarilganini belgilang.</p>
+    <ul class="checklist">
+      <li data-pts="1">O‘quv natijalari o‘lchanadigan fe’llar bilan yozilgan («ta’riflaydi», «grafikda topadi», «izohlaydi»).</li>
+      <li data-pts="1">Bosqichlar vaqti jami aynan 80 daqiqa.</li>
+      <li data-pts="1">Har bir bosqichda yetakchi va SI vositasi aniq ko‘rsatilgan.</li>
+      <li data-pts="1">SI bergan barcha ta’rif va raqamlar manba bilan tekshirilgan.</li>
+      <li data-pts="1">Kamida bitta guruh muhokamasi yoki jamoaviy ish bor.</li>
+      <li data-pts="1">Nazorat va yakuniy baho o‘qituvchi tomonidan tasdiqlanadi.</li>
+      <li data-pts="1">Qurilmasi yo‘q talabalar uchun muqobil (juftlikda ishlash, qog‘oz varag‘i) bor.</li>
+      <li data-pts="1">Dars refleksiya va SI deklaratsiyasi bilan yakunlanadi.</li>
+    </ul>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h4 style="margin-top:0">7. Rejalashtiruvchida kamida 85 ball oling</h4>
+    <p style="margin:0">Yuqoridagi simulyatorda «Talab va taklif» darsi rejasini shunday tuzingki, panel kamida <b>85/100</b> ko‘rsatsin. Keyin bitta bosqichning yetakchisini «SI-tutor (mustaqil)» ga o‘zgartirib, ball qanday tushishini kuzating va sababini daftaringizga yozing. <span class="xp">+20 XP</span></p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>«Dars rejasi yoz» kabi qisqa prompt</td><td>Umumiy, kontekstga mos kelmaydigan, vaqti noto‘g‘ri reja</td><td>Rol + kontekst + vazifa + format + cheklovlar</td></tr>
+    <tr><td>SI qoralamasini tekshirmasdan ishlatish</td><td>Talabalarga noto‘g‘ri ta’rif (masalan, teskari talab qonuni) yetadi</td><td>Har bir ta’rif va raqamni manba bilan solishtirish</td></tr>
+    <tr><td>Yangi mavzuni to‘liq SI’ga topshirish</td><td>Motivatsiya va savol-javob yo‘qoladi, xatolar sezilmaydi</td><td>Tushuntirish — o‘qituvchi yoki hamkorlikda</td></tr>
+    <tr><td>Hamma bosqichda SI ishlatish</td><td>Ekranga qaram dars, ijtimoiy o‘rganish yo‘q</td><td>SI ulushi taxminan 20–60%, muhokama — jonli</td></tr>
+    <tr><td>Nazoratni SI’ga to‘liq berish</td><td>Adolat va apellyatsiya muammosi</td><td>SI test taklif qiladi, baholashni o‘qituvchi tasdiqlaydi</td></tr>
+    <tr><td>Qurilmasi yo‘q talabalarni unutish</td><td>Tengsizlik, ayrim talabalar chetda qoladi</td><td>Juftlikda ishlash, auditoriya kompyuterlari, qog‘oz muqobili</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level: dekanat tanlovi</h2>
+  <div class="boss">
+    <h3>Boss level: «Eng yaxshi hamkorlikdagi dars» <span class="xp">+60 XP</span></h3>
+    <p>Dekanat «SI bilan hamkorlikdagi eng yaxshi dars» tanlovini e’lon qildi. Sizning guruhingiz: <b>sirtqi bo‘lim, 2-kurs, 28 talaba, mavzu «Inflyatsiya va uning turlari»</b>. Shartlar qattiq: guruhdagi <b>6 talabada smartfon yoki noutbuk yo‘q</b>, auditoriyada esa bitta proyektor va 10 ta kompyuter bor. Hakamlar quyidagilarni talab qiladi:</p>
+    <ul class="checklist">
+      <li data-pts="1">Rejalashtiruvchi bahosi kamida 90/100.</li>
+      <li data-pts="1">Hech bir bosqichda yetakchi «SI-tutor (mustaqil)» emas — qurilmasiz talabalar chetda qolmasligi kerak.</li>
+      <li data-pts="1">SI ulushi 25–50% oralig‘ida.</li>
+      <li data-pts="1">Nazorat bosqichida test generatori ishlatiladi, lekin yetakchi — o‘qituvchi yoki hamkorlik.</li>
+      <li data-pts="1">Kirish bosqichida analitika paneli ishlatiladi: o‘qituvchi o‘tgan mavzu bo‘yicha guruhning qiyinchiliklarini ko‘rsatadi; guruh ishi kamida 15 daqiqa.</li>
+      <li data-pts="1">Himoya uchun 3 jumlali asoslash yozing: SI qayerda va nima uchun ishlatildi, qayerda ataylab ishlatilmadi.</li>
+    </ul>
+    <div class="a13-pl" id="a13-boss"></div>
+  </div>
+  <script>
+  (function(){
+    var PH=[["Kirish va motivatsiya",10,"o","yoq"],["Yangi mavzu tushuntirish",20,"o","yoq"],["Amaliy mashq",20,"h","tutor"],["Guruh ishi va muhokama",15,"t","yoq"],["Mini-nazorat",10,"h","test"],["Refleksiya va uyga vazifa",5,"o","yoq"]];
+    var LD=[["o","O‘qituvchi"],["h","Hamkorlik: o‘qituvchi + SI"],["t","Talabalar (guruh)"],["ai","SI-tutor (mustaqil)"]];
+    var TL=[["yoq","SI vositasi yo‘q"],["tutor","SI-tutor / chatbot"],["test","Test generatori"],["anal","Analitika paneli"],["vizual","Grafik / vizual generator"]];
+    var COL=["#F59E0B","#60A5FA","#10B981","#8B5CF6","#EF4444","#14B8A6"];
+    function sel(opts,val){ var s=document.createElement("select"); opts.forEach(function(o){ var e=document.createElement("option"); e.value=o[0]; e.textContent=o[1]; if(String(o[0])===String(val)) e.selected=true; s.appendChild(e); }); return s; }
+    function make(id,boss,start){
+      var root=document.getElementById(id); if(!root) return;
+      var st=start.map(function(p){return p.slice(1);});
+      var wrap=document.createElement("div"); wrap.className="a13-wrap";
+      var tb=document.createElement("table"); tb.className="a13-tb";
+      var hr=document.createElement("tr"); ["Bosqich","Daqiqa","Yetakchi","SI vositasi"].forEach(function(h){ var th=document.createElement("th"); th.textContent=h; hr.appendChild(th); }); tb.appendChild(hr);
+      var mins=[]; for(var m=0;m<=40;m+=5) mins.push([m,m+" daq"]);
+      PH.forEach(function(p,i){
+        var tr=document.createElement("tr"), td=document.createElement("td"); td.textContent=(i+1)+". "+p[0]; tr.appendChild(td);
+        [[mins,0],[LD,1],[TL,2]].forEach(function(c){ var t=document.createElement("td"), s=sel(c[0],st[i][c[1]]); s.onchange=function(){ st[i][c[1]]=c[1]===0?+s.value:s.value; draw(); }; t.appendChild(s); tr.appendChild(t); });
+        tb.appendChild(tr);
+      });
+      wrap.appendChild(tb); root.appendChild(wrap);
+      var tl=document.createElement("div"); tl.className="a13-tl"; root.appendChild(tl);
+      var sc=document.createElement("div"); sc.className="a13-sc"; root.appendChild(sc);
+      var fb=document.createElement("ul"); fb.className="a13-fb"; root.appendChild(fb);
+      var bx=null; if(boss){ bx=document.createElement("div"); bx.className="a13-boss"; root.appendChild(bx); }
+      else {
+        var bt=document.createElement("button"); bt.type="button"; bt.className="a13-btn"; bt.textContent="↺ Boshlang‘ich holat"; bt.onclick=function(){ root.innerHTML=""; make(id,boss,start); };
+        var bn=document.createElement("button"); bn.type="button"; bn.className="a13-btn"; bn.style.marginLeft="8px"; bn.textContent="⭐ Namuna rejani ko‘rsatish"; bn.onclick=function(){ root.innerHTML=""; make(id,boss,PH); };
+        root.appendChild(bt); root.appendChild(bn);
+      }
+      function draw(){
+        var tot=0, ait=0, pts=0, f=[];
+        st.forEach(function(r){ tot+=r[0]; if(r[1]==="ai"||r[1]==="h"||r[2]!=="yoq") ait+=r[0]; });
+        tl.innerHTML=""; st.forEach(function(r,i){ if(!r[0]) return; var s=document.createElement("span"); s.style.width=(r[0]/Math.max(tot,80)*100)+"%"; s.style.background=COL[i]; s.textContent=r[0]; s.title=PH[i][0]; tl.appendChild(s); });
+        var share=tot?Math.round(ait/tot*100):0;
+        if(tot===80){ pts+=15; } else f.push("✕ Jami vaqt "+tot+" daqiqa — aynan 80 bo‘lishi kerak (−15).");
+        if(share>=20&&share<=60){ pts+=15; } else if(share<20){ pts+=5; f.push("ℹ SI ulushi "+share+"% — imkoniyatdan kam foydalanilmoqda (−10)."); } else f.push("⚠ SI ulushi "+share+"% — dars ekranga qaram bo‘lib qoldi (−15).");
+        var r2=st[1]; if(r2[1]==="o"||r2[1]==="h") pts+=15; else if(r2[1]==="ai"){ pts+=3; f.push("⚠ Yangi mavzu to‘liq SI’ga topshirilgan: xato va motivatsiya xavfi (−12)."); } else { pts+=8; f.push("ℹ Yangi mavzuni faqat talabalar o‘zi o‘rganmoqda — o‘qituvchi yo‘naltirishi kerak (−7)."); }
+        var r3=st[2]; if(r3[2]==="tutor"||r3[1]==="h"||r3[1]==="ai") pts+=15; else { pts+=7; f.push("ℹ Amaliy mashqda SI-tutor shaxsiylashtirish imkonini berardi (−8)."); }
+        var r4=st[3]; if((r4[1]==="t"||r4[1]==="h")&&r4[0]>=10) pts+=10; else f.push("⚠ Guruh muhokamasi yo‘q yoki 10 daqiqadan kam (−10).");
+        var r5=st[4]; if(r5[0]>=5&&(r5[1]==="o"||r5[1]==="h")){ pts+=10; if(r5[2]==="test"||r5[2]==="anal") pts+=5; else f.push("ℹ Nazoratda test generatori yoki analitika vaqtni tejardi (−5)."); } else f.push("⛔ Nazorat yo‘q yoki baholash SI/talabalarga to‘liq berilgan (−15).");
+        var r6=st[5]; if(r6[0]>=5&&(r6[1]==="o"||r6[1]==="h")) pts+=15; else f.push("⚠ Refleksiya kamida 5 daqiqa va o‘qituvchi ishtirokida bo‘lishi kerak (−15).");
+        sc.innerHTML=""; var b=document.createElement("b"); b.textContent=pts+"/100"; sc.appendChild(b);
+        var sp=document.createElement("span"); sp.textContent="Jami: "+tot+" daq · SI ulushi: "+share+"% · "+(pts>=85?"✅ Kuchli reja":pts>=60?"🟡 Yaxshilash mumkin":"🔴 Qayta ishlang"); sc.appendChild(sp);
+        if(!f.length) f.push("✅ Barcha mezonlar bajarildi: SI tezlik va shaxsiylashtirish beradi, muhim qarorlar insonda.");
+        fb.innerHTML=""; f.forEach(function(t){ var li=document.createElement("li"); li.textContent=t; fb.appendChild(li); });
+        if(bx){
+          var c=[[pts>=90,"Baho ≥ 90 (hozir "+pts+")"],[st.every(function(r){return r[1]!=="ai";}),"Hech bir bosqichda yetakchi «SI-tutor (mustaqil)» emas"],[share>=25&&share<=50,"SI ulushi 25–50% (hozir "+share+"%)"],[r5[2]==="test"&&(r5[1]==="o"||r5[1]==="h"),"Nazoratda test generatori + o‘qituvchi/hamkorlik"],[st[0][2]==="anal","Kirishda analitika paneli (o‘tgan mavzu qiyinchiliklari)"],[st[3][0]>=15&&(st[3][1]==="t"||st[3][1]==="h"),"Guruh ishi kamida 15 daqiqa"]];
+          bx.innerHTML=""; var ok=c.every(function(x){return x[0];});
+          c.forEach(function(x){ var d=document.createElement("div"); d.textContent=(x[0]?"✅ ":"✕ ")+x[1]; bx.appendChild(d); });
+          var d2=document.createElement("div"); d2.style.fontWeight="700"; d2.style.marginTop="6px"; d2.textContent=ok?"🏆 Hakamlar shartlari bajarildi! Endi 3 jumlali asoslashni yozing.":"Hakamlar shartlari hali to‘liq bajarilmagan."; bx.appendChild(d2);
+        }
+      }
+      draw();
+    }
+    var S0=[["",15,"o","yoq"],["",40,"ai","tutor"],["",15,"ai","tutor"],["",0,"t","yoq"],["",10,"ai","test"],["",0,"o","yoq"]];
+    var S1=[["",10,"o","yoq"],["",25,"o","yoq"],["",25,"ai","tutor"],["",10,"t","yoq"],["",10,"ai","test"],["",0,"o","yoq"]];
+    make("a13-pl",false,S0); make("a13-boss",true,S1);
+  })();
+  </script>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Hamkorlik modelida SI’ning eng mos vazifasi qaysi?","o":["Darajali mashq va test qoralamalarini tez tayyorlash","Fan maqsadini belgilash","Yakuniy baho qo‘yish","Apellyatsiyani ko‘rib chiqish"],"a":0,"e":"Hajm va tezlik — SI; maqsad, baho va apellyatsiya — o‘qituvchi."},
+   {"q":"Yaxshi promptning tarkibiy qismlari qaysi qatorda to‘liq berilgan?","o":["Rol, kontekst, vazifa, format, cheklovlar","Faqat mavzu nomi","Mavzu va «tezroq» so‘zi","Faqat format"],"a":0,"e":"Bu beshlik natijani aniq va tekshirishga qulay qiladi."},
+   {"q":"SI qoralamasida manbasiz aniq statistika uchrasa, nima qilinadi?","o":["Rasmiy manbada tekshiriladi, tasdiqlanmasa olib tashlanadi yoki «shartli» deb belgilanadi","O‘zgarishsiz qoldiriladi","Yaxlitlanadi","Talabalarga yodlatiladi"],"a":0,"e":"Tekshirilmagan raqam — gallyutsinatsiya bo‘lishi mumkin."},
+   {"q":"80 daqiqalik hamkorlikdagi darsda SI ulushi uchun oqilona oraliq qaysi (rejalashtiruvchi mezoniga ko‘ra)?","o":["Taxminan 20–60%","0%","100%","90% dan ko‘p"],"a":0,"e":"Juda kam — imkoniyat boy beriladi; juda ko‘p — jonli muloqot yo‘qoladi."},
+   {"q":"Guruhda qurilmasi yo‘q talabalar bo‘lsa, eng to‘g‘ri yechim qaysi?","o":["Juftlikda ishlash, auditoriya kompyuterlari va qog‘oz muqobilini rejaga kiritish","Ularni darsdan ozod qilish","Faqat SI-tutor bilan mustaqil ishlashni talab qilish","Ularga past baho qo‘yish"],"a":0,"e":"Hamkorlik modeli imkoniyat tengligini ta’minlashi kerak."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>«Talaba – O‘qituvchi – SI» hamkorlik modelida har bir tomonning asosiy vazifasi nima?</summary><p>O‘qituvchi — maqsad, sifat nazorati, muhokama va yakuniy baho; talaba — faol o‘rganish, SI javoblarini tekshirish, refleksiya va deklaratsiya; SI — qoralama, mashq, test variantlari va darhol fikr-mulohaza.</p></details>
+    <details class="qa"><summary>Nima uchun dars maqsadini SI’ga topshirib bo‘lmaydi?</summary><p>Maqsad fan dasturi, malaka talablari va guruh ehtiyojlariga bog‘liq; uni belgilash va natija uchun javob berish o‘qituvchi va kafedra vakolati.</p></details>
+    <details class="qa"><summary>Yaxshi prompt qanday tuziladi? Misol keltiring.</summary><p>Rol, kontekst, vazifa, format va cheklovlar ko‘rsatiladi. Masalan: «Sen metodistsan; 1-kurs, 80 daqiqa; 6 bosqichli reja jadvalda; jami 80 daqiqa; statistikani to‘qima».</p></details>
+    <details class="qa"><summary>SI tayyorlagan o‘quv materialini qanday tekshirasiz?</summary><p>Ta’riflarni darslik bilan solishtirish, raqamlarni rasmiy manbada tekshirish, vaqt balansini hisoblash, mantiqiy ketma-ketlikni ko‘rib chiqish, tasdiqlanmagan ma’lumotni olib tashlash.</p></details>
+    <details class="qa"><summary>Sokratik rejimdagi SI-tutor oddiy chatbotdan nimasi bilan farq qiladi?</summary><p>U tayyor javob bermaydi, balki yo‘naltiruvchi savollar va ishoralar orqali talabani o‘zi yechimga olib boradi — bu faol o‘rganishni ta’minlaydi.</p></details>
+    <details class="qa"><summary>Hamkorlikdagi darsda nazorat va baholash qanday tashkil etiladi?</summary><p>SI test variantlari va rubrika bo‘yicha dastlabki tahlilni taklif qiladi; o‘qituvchi savollarni tanlab tahrirlaydi, natijalarni tasdiqlaydi va yakuniy bahoni qo‘yadi.</p></details>
+    <details class="qa"><summary>Refleksiya va SI deklaratsiyasi nima uchun kerak?</summary><p>Refleksiya talabaga o‘z bilimini baholash va keyingi qadamni rejalashtirishga yordam beradi; deklaratsiya SI’dan foydalanishni shaffof qiladi va akademik halollikni ta’minlaydi.</p></details>
+    <details class="qa"><summary>Raqamli tengsizlikni hamkorlikdagi dars rejasida qanday hisobga olasiz?</summary><p>Juftlik va guruhda ishlash, auditoriya kompyuterlari, qog‘oz muqobillari va SI’siz ham bajarsa bo‘ladigan topshiriqlarni rejaga kiritish orqali.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim topshirig‘i (6 soat): <b>«“Talaba – O‘qituvchi – Sun’iy intellekt” uch tomonlama hamkorlik modelini ishlab chiqing. Modelda quyidagilar ko‘rsatilishi kerak: o‘qituvchining vazifalari; talabaning vazifalari; AI vazifalari; ma’lumot almashinuvi; nazorat; baholash; yakuniy qaror qabul qilish. Amaliy vazifa Bitta mavzuni tanlab, uning AI yordamida o‘qitish ssenariysini ishlab chiqing.»</b></p>
+  <ol class="num-list">
+    <li>Uch tomonlama modelni sxema (uchburchak yoki jadval) shaklida chizing: o‘qituvchi, talaba va SI vazifalari, ma’lumot almashinuvi, nazorat, baholash va yakuniy qaror kimda ekanini ko‘rsating.</li>
+    <li>Variantingizdagi mavzu uchun 80 daqiqalik SI yordamidagi o‘qitish ssenariysini tuzing (6 bosqich: vaqt, faoliyat, yetakchi, SI vositasi, kutilgan natija). Darsdagi rejalashtiruvchida baholab, natija skrinshotini ilova qiling.</li>
+    <li>SI’ga bergan promptingizni va SI qoralamasidan kamida 2 ta tuzatgan xatoingizni (yoki tekshirib tasdiqlagan faktingizni) ko‘rsating.</li>
+    <li>Darsingiz uchun SI deklaratsiyasi namunasini yozing.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: ssenariy mavzusi"><script type="application/json">
+  ["Talab elastikligi va uning turlari","Inflyatsiya va uning turlari","Pul va uning funksiyalari","Ishlab chiqarish xarajatlari: doimiy va o‘zgaruvchan","Bozor tuzilmalari: raqobat va monopoliya","Yalpi ichki mahsulot (YaIM) va uni hisoblash usullari","Ishsizlik va uning turlari","Soliqlar va soliq turlari","Bank tizimi va Markaziy bank vazifalari","Kredit va foiz stavkasi","Elektron tijorat modellari (B2B, B2C, C2C)","Kichik biznes uchun biznes-reja tuzish"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Uch tomonlama modelda 7 ta talab qilingan element (vazifalar, ma’lumot almashinuvi, nazorat, baholash, yakuniy qaror) aniq ko‘rsatilgan</td><td>2</td></tr>
+    <tr><td>Ssenariy 80 daqiqaga mos, bosqichlar mantiqiy, rejalashtiruvchi bahosi ≥ 85</td><td>1</td></tr>
+    <tr><td>Prompt va SI qoralamasini tekshirish jarayoni ko‘rsatilgan</td><td>1</td></tr>
+    <tr><td>Deklaratsiya va akademik halollik qoidalari, qurilmasiz talabalar uchun muqobil bor</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Uchburchak</b>O‘qituvchi — maqsad va nazorat; talaba — faollik va halollik; SI — tezlik va hajm.</div>
+    <div><b>Prompt</b>Rol + kontekst + vazifa + format + cheklovlar = aniq va tekshiriladigan natija.</div>
+    <div><b>Bosh muharrir</b>SI qoralamasidagi har bir ta’rif va raqam tekshiriladi — xato topish ham natija.</div>
+    <div><b>Vaqt balansi</b>80 daqiqa — 6 bosqich; SI ulushi taxminan 20–60%.</div>
+    <div><b>Jonli qism</b>Yangi mavzu, muhokama va refleksiya — inson ishtirokida.</div>
+    <div><b>Baholash</b>SI test taklif qiladi, yakuniy baho — o‘qituvchida.</div>
+    <div><b>Tenglik</b>Qurilmasi yo‘q talabalar uchun muqobil yo‘l doim rejada.</div>
+    <div><b>Shaffoflik</b>SI deklaratsiyasi — halol hamkorlikning belgisi.</div>
+  </div>
+</section>

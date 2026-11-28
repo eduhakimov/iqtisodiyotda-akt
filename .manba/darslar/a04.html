@@ -1,0 +1,780 @@
+<!--meta
+{
+  "lead": "Ma’ruzada ma’lumotlar bazasi nima uchun kerakligini ko‘rdingiz. Bugun — «startap ofisi»dagi ish kuni: Andijondagi «Baraka Market» shartli savdo korxonasining bazasi bilan ishlaysiz. Kalitlarni belgilaysiz, jadvallarni yaratasiz va SQL so‘rovlari bilan rahbarning savollariga javob topasiz: qaysi tovar kam qoldi, qaysi to‘lov usuli ko‘proq tushum keltirdi, qaysi mijoz hali xarid qilmadi va <b>qaysi mahsulot eng ko‘p foyda keltirmoqda</b>.",
+  "goals": [
+    "savdo korxonasi bazasining jadvallari, maydonlari, PK va FK larini belgilay olasiz",
+    "CREATE TABLE va INSERT bilan jadval yaratib, uni namunaviy yozuvlar bilan to‘ldira olasiz",
+    "SELECT, WHERE, ORDER BY, LIMIT bilan ma’lumotlarni qidirish, filtrlash va saralashni bajara olasiz",
+    "COUNT, SUM, AVG, MIN, MAX va GROUP BY yordamida iqtisodiy hisobotlar tuza olasiz",
+    "JOIN va LEFT JOIN bilan bir nechta jadvaldagi ma’lumotlarni birlashtira olasiz",
+    "UPDATE va INSERT bilan ma’lumotlarni xavfsiz o‘zgartira olasiz"
+  ],
+  "z": "Bir qator SQL — bir soatlik Excel",
+  "pyto": "Amaliyot qoidasi: so‘rov yozishdan oldin <b>«📋 Jadvallar»</b> tugmasini bosing va ustun nomlarini ko‘ring. Keyin savolni o‘zbekchada «qaysi jadvaldan? qaysi qatorlar? qaysi ustunlar? qanday tartibda?» deb bo‘lib oling — har bir savol SQL’dagi bitta so‘zga mos keladi."
+}
+-->
+<div class="hook"><b class="q">Rahbar 5 daqiqada javob kutmoqda — Excel’da qidirasizmi yoki SQL yozasizmi?</b><p>«Baraka Market» direktori dushanba kuni ertalab xabar yozdi: <i>«Oktyabrda kim nima sotdi, qaysi to‘lov usuli ko‘p ishlatildi va qaysi mijozlar umuman qaytib kelmadi? Yig‘ilishgacha javob kerak.»</i> Excel’da bu — filtrlar, VLOOKUP va qo‘lda hisoblash. Ma’lumotlar bazasida esa har bir savol — 2–4 qatorlik bitta SQL so‘rovi. Bugun aynan shu ko‘nikmani egallaysiz. Barcha mahsulot narxlari, summalar va ismlar <b>shartli</b> — real korxonaga aloqasi yo‘q.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"SELECT … FROM …","d":"Jadvaldan ma’lumot tanlash: <code>SELECT nomi, narx FROM Mahsulotlar</code> — «Mahsulotlar jadvalidan nomi va narxini ko‘rsat»."},
+   {"t":"WHERE","d":"Qatorlarni shart bo‘yicha filtrlash: <code>WHERE narx &gt; 20000 AND toifa = 'Ichimliklar'</code>. Excel’dagi filtrning SQL’dagi ko‘rinishi."},
+   {"t":"ORDER BY / LIMIT","d":"Saralash (ASC — o‘sish, DESC — kamayish) va natijadagi qatorlar sonini cheklash: «TOP-3»."},
+   {"t":"Agregat funksiya","d":"Ko‘p qatordan bitta qiymat hisoblaydi: COUNT (soni), SUM (yig‘indi), AVG (o‘rtacha), MIN, MAX — Excel’dagi SUM/AVERAGE kabi."},
+   {"t":"GROUP BY","d":"Qatorlarni guruhlarga ajratib, har bir guruh uchun agregat hisoblash: har bir toifa bo‘yicha savdo — Pivot Table’ning SQL’dagi o‘xshashi."},
+   {"t":"JOIN","d":"Ikki jadvalni bog‘lovchi maydon (FK = PK) bo‘yicha birlashtirish: buyurtma + mijoz ismi."},
+   {"t":"LEFT JOIN","d":"Chap jadvalning <b>barcha</b> qatorlari qoladi; o‘ng jadvalda mos yozuv bo‘lmasa — NULL. «Hali xarid qilmagan mijozlar»ni topishda kerak."},
+   {"t":"INSERT / UPDATE","d":"Yangi yozuv qo‘shish va mavjud yozuvni o‘zgartirish. UPDATE’da WHERE’ni unutsangiz — <b>barcha</b> qatorlar o‘zgaradi!"}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <p class="lead-p">Bugungi ish bazasi — «Baraka Market»ning 6 ta jadvali. Mustaqil ish talab qilgan 5 ta jadvalga (Mijozlar, Mahsulotlar, Xodimlar, Buyurtmalar, To‘lovlar) bitta <b>bog‘lovchi jadval</b> qo‘shilgan: bitta buyurtmada ko‘p mahsulot bo‘lishi mumkin (M:N), shuning uchun «BuyurtmaTarkibi» kerak.</p>
+  <figure class="fig"><svg viewBox="0 0 700 300" role="img" aria-label="Baraka Market bazasi sxemasi">
+    <g font-family="Roboto Mono, monospace" font-size="11.5">
+      <g><rect x="10" y="20" width="160" height="92" rx="10" fill="rgba(16,185,129,.08)" stroke="#10B981"/><text x="90" y="38" text-anchor="middle" fill="#10B981" font-weight="700">Mijozlar</text><text x="22" y="60" fill="currentColor">🔑 id</text><text x="22" y="78" fill="currentColor">ism</text><text x="22" y="96" fill="currentColor">shahar</text></g>
+      <g><rect x="10" y="180" width="160" height="92" rx="10" fill="rgba(16,185,129,.08)" stroke="#10B981"/><text x="90" y="198" text-anchor="middle" fill="#10B981" font-weight="700">Xodimlar</text><text x="22" y="220" fill="currentColor">🔑 id</text><text x="22" y="238" fill="currentColor">ism</text><text x="22" y="256" fill="currentColor">lavozim</text></g>
+      <g><rect x="250" y="90" width="170" height="110" rx="10" fill="rgba(245,158,11,.08)" stroke="#F59E0B"/><text x="335" y="108" text-anchor="middle" fill="#F59E0B" font-weight="700">Buyurtmalar</text><text x="262" y="130" fill="currentColor">🔑 id</text><text x="262" y="148" fill="currentColor">🔗 mijoz_id</text><text x="262" y="166" fill="currentColor">🔗 xodim_id</text><text x="262" y="184" fill="currentColor">sana</text></g>
+      <g><rect x="500" y="10" width="190" height="92" rx="10" fill="rgba(96,165,250,.08)" stroke="#60A5FA"/><text x="595" y="28" text-anchor="middle" fill="#60A5FA" font-weight="700">BuyurtmaTarkibi</text><text x="512" y="50" fill="currentColor">🔑🔗 buyurtma_id</text><text x="512" y="68" fill="currentColor">🔑🔗 mahsulot_id</text><text x="512" y="86" fill="currentColor">miqdor</text></g>
+      <g><rect x="500" y="122" width="190" height="128" rx="10" fill="rgba(16,185,129,.08)" stroke="#10B981"/><text x="595" y="140" text-anchor="middle" fill="#10B981" font-weight="700">Mahsulotlar</text><text x="512" y="162" fill="currentColor">🔑 id</text><text x="512" y="180" fill="currentColor">nomi, toifa</text><text x="512" y="198" fill="currentColor">narx, tannarx</text><text x="512" y="216" fill="currentColor">qoldiq</text></g>
+      <g><rect x="250" y="226" width="170" height="70" rx="10" fill="rgba(167,139,250,.08)" stroke="#A78BFA"/><text x="335" y="244" text-anchor="middle" fill="#A78BFA" font-weight="700">Tolovlar</text><text x="262" y="264" fill="currentColor">🔑 id · 🔗 buyurtma_id</text><text x="262" y="282" fill="currentColor">summa · usul</text></g>
+      <g stroke="currentColor" opacity=".55" fill="none"><path d="M170 60 C 210 60, 210 144, 250 144"/><path d="M170 220 C 210 220, 210 162, 250 162"/><path d="M420 126 C 460 126, 460 46, 500 46"/><path d="M690 64 C 700 100, 700 150, 690 160"/><path d="M335 200 L 335 226"/></g>
+      <g fill="currentColor" font-size="10.5"><text x="196" y="96">1 : N</text><text x="196" y="206">1 : N</text><text x="440" y="72">1 : N</text><text x="640" y="116">N : 1</text><text x="342" y="216">1 : N</text></g>
+    </g></svg><figcaption><b>4.1-rasm.</b> «Baraka Market» bazasi: 🔑 — birlamchi kalit, 🔗 — tashqi kalit</figcaption></figure>
+
+  <div class="table-wrap"><div class="cap">4.1-jadval. SQL so‘rovining tuzilishi va Excel’dagi o‘xshashi</div>
+  <table><thead><tr><th>Qism</th><th>Savol</th><th>Misol</th><th>Excel’da</th></tr></thead><tbody>
+    <tr><td><code>SELECT</code></td><td>Qaysi ustunlar?</td><td><code>SELECT nomi, narx</code></td><td>Kerakli ustunlarni ko‘rsatish</td></tr>
+    <tr><td><code>FROM … JOIN …</code></td><td>Qaysi jadval(lar)dan?</td><td><code>FROM Buyurtmalar JOIN Mijozlar ON …</code></td><td>VLOOKUP / XLOOKUP</td></tr>
+    <tr><td><code>WHERE</code></td><td>Qaysi qatorlar?</td><td><code>WHERE shahar = 'Andijon'</code></td><td>Avtofiltr</td></tr>
+    <tr><td><code>GROUP BY</code></td><td>Nima bo‘yicha guruhlash?</td><td><code>GROUP BY toifa</code></td><td>Pivot Table qatorlari</td></tr>
+    <tr><td><code>HAVING</code></td><td>Qaysi guruhlar?</td><td><code>HAVING SUM(summa) &gt; 500000</code></td><td>Pivot natijasini filtrlash</td></tr>
+    <tr><td><code>ORDER BY</code></td><td>Qanday tartibda?</td><td><code>ORDER BY narx DESC</code></td><td>Saralash</td></tr>
+    <tr><td><code>LIMIT</code></td><td>Nechta qator?</td><td><code>LIMIT 3</code></td><td>«TOP-3» ni qo‘lda ajratish</td></tr>
+  </tbody></table></div>
+  <div class="callout tip"><span class="ct">Yozilish tartibi qat’iy</span><p>So‘rov qismlari aynan shu tartibda yoziladi: <b>SELECT → FROM → JOIN → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT</b>. Har bir so‘rov oxiriga <code>;</code> qo‘ying. Matnli qiymatlar <b>bittalik qo‘shtirnoq</b>da: <code>'Andijon'</code>. Kalit so‘zlarni katta harf bilan yozish shart emas, lekin o‘qish uchun qulay.</p></div>
+  <div class="w-order" data-title="So‘rov qismlarini tartiblang" data-desc="«Har bir toifa bo‘yicha tushum, eng kattasidan boshlab, faqat 100 000 dan oshganlari» so‘rovini yig‘ing."><script type="application/json">
+  ["<code>SELECT p.toifa, SUM(t.miqdor * p.narx) AS tushum</code>","<code>FROM BuyurtmaTarkibi t JOIN Mahsulotlar p ON p.id = t.mahsulot_id</code>","<code>GROUP BY p.toifa</code>","<code>HAVING SUM(t.miqdor * p.narx) &gt; 100000</code>","<code>ORDER BY tushum DESC;</code>"]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="SQL amaliyoti" data-sub="4-amaliy">
+  <h2>Ma’lumotlar bazalari va ma’lumotlar bilan ishlash texnologiyalari</h2>
+  <p class="lead-p">Uchta namunaviy topshiriqni qadamma-qadam bajaramiz: bazani loyihalash va yaratish, qidirish va saralash, hisobot tuzish. Har qadamdan so‘ng «Bajardim» tugmasini bosing.</p>
+
+  <h3>Namunaviy topshiriq 1. Kalitlarni belgilash va jadval yaratish</h3>
+  <p><b>Shart:</b> «Baraka Market» uchun Mijozlar va Buyurtmalar jadvallarini yarating, ular orasidagi bog‘lanishni tashqi kalit bilan ta’minlang va MBBT mavjud bo‘lmagan mijozga buyurtma yozishga yo‘l qo‘ymasligini tekshiring.</p>
+  <ol class="steps">
+    <li><div class="st-title">Mohiyat va maydonlarni aniqlang</div><p>Mijoz: kim? qayerdan? → <code>id, ism, shahar</code>. Buyurtma: kim? qachon? kim sotdi? → <code>id, mijoz_id, xodim_id, sana</code>.</p></li>
+    <li><div class="st-title">PK tanlang</div><p>Ism takrorlanishi mumkin, shuning uchun sun’iy kalit — <code>id INTEGER PRIMARY KEY</code>. SQLite’da u avtomatik ravishda 1, 2, 3… qiymat oladi.</p></li>
+    <li><div class="st-title">FK bilan bog‘lang</div><p>Bitta mijoz — ko‘p buyurtma (1:N), demak FK «ko‘p» tomonda: <code>mijoz_id INTEGER REFERENCES Mijozlar(id)</code>.</p></li>
+    <li><div class="st-title">Cheklovlarni qo‘shing</div><p><code>NOT NULL</code> — ism bo‘sh bo‘lmasin; <code>CHECK</code> — qiymat oralig‘i. SQLite’da FK nazoratini yoqish uchun <code>PRAGMA foreign_keys = ON;</code> kerak.</p></li>
+    <li><div class="st-title">Sinang</div><p>To‘g‘ri yozuvlar qo‘shiladi; oxirgi izohdagi «noto‘g‘ri» INSERT ni ochib (<code>--</code> ni o‘chirib) bajarsangiz, MBBT uni rad etadi.</p></li>
+  </ol>
+  <div class="w-sql" data-title="Namuna 1: CREATE TABLE va FK" data-desc="▶ Bajaring. So‘ng oxirgi qatordagi «--» belgisini o‘chirib, qayta bajaring: 99-mijoz mavjud emas!" data-rows="14">
+  <script type="text/plain" class="kod">
+PRAGMA foreign_keys = ON;
+CREATE TABLE Mijozlar (
+  id INTEGER PRIMARY KEY,
+  ism TEXT NOT NULL,
+  shahar TEXT
+);
+CREATE TABLE Buyurtmalar (
+  id INTEGER PRIMARY KEY,
+  mijoz_id INTEGER NOT NULL REFERENCES Mijozlar(id),
+  sana TEXT
+);
+INSERT INTO Mijozlar (ism, shahar) VALUES ('Aziz Karimov', 'Andijon'), ('Malika Yusupova', 'Asaka');
+INSERT INTO Buyurtmalar (mijoz_id, sana) VALUES (1, '2026-09-02'), (2, '2026-09-11'), (1, '2026-09-25');
+SELECT * FROM Buyurtmalar;
+-- INSERT INTO Buyurtmalar (mijoz_id, sana) VALUES (99, '2026-10-01');
+  </script></div>
+
+  <p>Endi o‘zingiz «loyihachi» bo‘ling. Quyidagi ustaxonada butun bazaning har bir ustuniga rol bering: ustunni bosib, <b>— → PK → FK → PK+FK</b> holatlari orasida almashtiring, so‘ng tekshiring.</p>
+  <div class="card" id="a04-er">
+    <style>
+      #a04-er .a04e-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:12px 0}
+      #a04-er .a04e-t{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+      #a04-er .a04e-t h5{margin:0;padding:8px 12px;background:rgba(var(--accent-rgb),.12);font:700 .85rem var(--f-mono);color:var(--accent)}
+      #a04-er .a04e-c{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;padding:7px 12px;border:0;border-top:1px solid var(--line);background:transparent;color:var(--text);font:500 .85rem var(--f-mono);cursor:pointer;text-align:left}
+      #a04-er .a04e-c:hover{background:var(--surface-2)}
+      #a04-er .a04e-c span{font-size:.72rem;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+      #a04-er .a04e-c span.PK{background:rgba(245,158,11,.18);color:var(--warn);border-color:var(--warn)}
+      #a04-er .a04e-c span.FK{background:rgba(96,165,250,.18);color:var(--info);border-color:var(--info)}
+      #a04-er .a04e-c span.PKFK{background:rgba(var(--accent-rgb),.18);color:var(--accent);border-color:var(--accent)}
+      #a04-er .a04e-c.ok{box-shadow:inset 4px 0 0 var(--ok)} #a04-er .a04e-c.no{box-shadow:inset 4px 0 0 var(--bad)}
+      #a04-er .a04e-res{margin-top:10px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);font-size:.92rem}
+    </style>
+    <h4 style="margin-top:0">🔑 Kalitlar ustaxonasi</h4>
+    <div class="a04e-g"></div>
+    <div class="row"><button class="btn sm primary a04e-chk" type="button">🧪 Tekshirish</button><button class="btn sm a04e-rst" type="button">↺ Tozalash</button></div>
+    <div class="a04e-res">Har bir jadvalda kamida bitta PK bo‘lishi kerak. Bog‘lovchi jadvalga alohida e’tibor bering!</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a04-er'); if(!w) return;
+    var T=[['Mijozlar',[['id','PK'],['ism',''],['shahar','']]],
+           ['Mahsulotlar',[['id','PK'],['nomi',''],['toifa',''],['narx',''],['tannarx',''],['qoldiq','']]],
+           ['Xodimlar',[['id','PK'],['ism',''],['lavozim','']]],
+           ['Buyurtmalar',[['id','PK'],['mijoz_id','FK'],['xodim_id','FK'],['sana','']]],
+           ['BuyurtmaTarkibi',[['buyurtma_id','PKFK'],['mahsulot_id','PKFK'],['miqdor','']]],
+           ['Tolovlar',[['id','PK'],['buyurtma_id','FK'],['summa',''],['usul','']]]];
+    var R=['','PK','FK','PKFK'], L={'':'—','PK':'PK','FK':'FK','PKFK':'PK+FK'}, g=w.querySelector('.a04e-g'), btns=[];
+    T.forEach(function(t){
+      var d=document.createElement('div'); d.className='a04e-t'; d.innerHTML='<h5>'+t[0]+'</h5>'; g.appendChild(d);
+      t[1].forEach(function(c){
+        var b=document.createElement('button'); b.type='button'; b.className='a04e-c'; b.dataset.r=''; b.dataset.a=c[1];
+        b.innerHTML=c[0]+'<span>—</span>'; d.appendChild(b); btns.push(b);
+        b.addEventListener('click',function(){ var i=(R.indexOf(b.dataset.r)+1)%R.length; b.dataset.r=R[i]; var s=b.querySelector('span'); s.className=R[i]; s.textContent=L[R[i]]; b.classList.remove('ok','no'); });
+      });
+    });
+    w.querySelector('.a04e-chk').addEventListener('click',function(){
+      var ok=0, maslahat='';
+      btns.forEach(function(b){ var t=b.dataset.r===b.dataset.a; if(t) ok++; b.classList.toggle('ok',t); b.classList.toggle('no',!t);
+        if(!t && !maslahat){ if(b.dataset.a==='PKFK') maslahat='BuyurtmaTarkibi’da birlamchi kalit ikki ustundan iborat (kompozit kalit), va ularning har biri boshqa jadvalga havola ham qiladi.'; else if(b.dataset.a==='FK') maslahat='«_id» bilan tugaydigan va boshqa jadval nomiga ishora qiluvchi ustunlar odatda tashqi kalit.'; else if(b.dataset.a==='PK') maslahat='Har bir asosiy jadvalda «id» — birlamchi kalit.'; else maslahat='Oddiy ma’lumot ustunlari (narx, sana, ism…) kalit emas — ular takrorlanishi mumkin.'; } });
+      var r=w.querySelector('.a04e-res'); r.style.borderColor=ok===btns.length?'var(--ok)':'var(--bad)';
+      r.innerHTML=ok===btns.length?'🎉 <b>Mukammal!</b> '+ok+' / '+btns.length+' ustun to‘g‘ri. Siz 6 ta jadval, 6 ta PK va 5 ta FK bog‘lanishli bazani loyihaladingiz.':'To‘g‘ri: <b>'+ok+' / '+btns.length+'</b>. Qizil belgili ustunlarni qayta ko‘ring. 💡 '+maslahat;
+      if(window.KG) window.KG.setScore('a04-er',ok,btns.length,'Kalitlar ustaxonasi');
+    });
+    w.querySelector('.a04e-rst').addEventListener('click',function(){ btns.forEach(function(b){ b.dataset.r=''; var s=b.querySelector('span'); s.className=''; s.textContent='—'; b.classList.remove('ok','no'); }); });
+  })();
+  </script>
+
+  <h3>Namunaviy topshiriq 2. Qidirish, filtrlash va saralash</h3>
+  <p><b>Shart:</b> omborchi so‘rayapti: «Narxi 20 000 so‘mdan yuqori bo‘lgan, lekin omborda 50 tadan kam qolgan tovarlar qaysilar? Eng kam qolganidan boshlab ko‘rsating.»</p>
+  <ol class="steps">
+    <li><div class="st-title">Savolni bo‘laklang</div><p>Qaysi jadval? → <code>Mahsulotlar</code>. Qaysi ustunlar? → <code>nomi, narx, qoldiq</code>. Qaysi qatorlar? → ikki shart. Tartib? → qoldiq o‘sish bo‘yicha.</p></li>
+    <li><div class="st-title">Ikki shartni AND bilan bog‘lang</div><p><code>WHERE narx &gt; 20000 AND qoldiq &lt; 50</code>. Agar «yoki» kerak bo‘lsa — <code>OR</code>, qavslardan foydalaning.</p></li>
+    <li><div class="st-title">Saralang</div><p><code>ORDER BY qoldiq</code> (ASC sukut bo‘yicha). Kamayish uchun <code>DESC</code>.</p></li>
+  </ol>
+  <div class="w-sql" data-title="Namuna 2: filtr va saralash" data-desc="So‘rovni bajaring. Keyin shartni o‘zgartirib ko‘ring: narx &gt; 40000 yoki qoldiq &lt; 100." data-rows="5">
+  <script type="text/plain" class="baza">
+CREATE TABLE Mahsulotlar (id INTEGER PRIMARY KEY, nomi TEXT NOT NULL, toifa TEXT, narx INTEGER, tannarx INTEGER, qoldiq INTEGER);
+INSERT INTO Mahsulotlar VALUES
+ (1,'Choy (ko‘k), 100 g','Ichimliklar',18000,13000,120),(2,'Qahva, 250 g','Ichimliklar',65000,48000,40),
+ (3,'Mineral suv, 1 l','Ichimliklar',5000,3200,300),(4,'Guruch, 1 kg','Oziq-ovqat',22000,17000,200),
+ (5,'Un, 2 kg','Oziq-ovqat',19000,15000,150),(6,'Paxta yog‘i, 1 l','Oziq-ovqat',24000,19500,90),
+ (7,'Shokolad','Shirinliklar',15000,10000,80),(8,'Pishiriq to‘plami','Shirinliklar',42000,30000,25),
+ (9,'Kir yuvish kukuni','Maishiy kimyo',56000,41000,35),(10,'Idish yuvish vositasi','Maishiy kimyo',17000,11500,60);
+  </script>
+  <script type="text/plain" class="kod">
+SELECT nomi, narx, qoldiq
+FROM Mahsulotlar
+WHERE narx > 20000 AND qoldiq < 50
+ORDER BY qoldiq;
+  </script></div>
+  <div class="callout info"><span class="ct">Matnni qidirish: LIKE</span><p><code>WHERE nomi LIKE '%suv%'</code> — nomida «suv» so‘zi bor tovarlar; <code>%</code> — istalgan uzunlikdagi belgilar, <code>_</code> — bitta belgi. Oraliq uchun <code>BETWEEN 15000 AND 25000</code>, ro‘yxat uchun <code>IN ('Asaka', 'Xonobod')</code>.</p></div>
+
+  <p>SQL yozishga hali qo‘rqasizmi? Quyidagi <b>vizual so‘rov konstruktori</b> tugmalar bilan so‘rov yig‘adi va SQL matnini o‘zi yozib beradi — bu MS Access’dagi «Конструктор запросов»ga o‘xshash. Uchta missiyani bajaring.</p>
+  <div class="card" id="a04-qb">
+    <style>
+      #a04-qb .a04q-g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+      @media (max-width:700px){#a04-qb .a04q-g{grid-template-columns:1fr}}
+      #a04-qb fieldset{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:0}
+      #a04-qb legend{font:700 .78rem var(--f-mono);color:var(--accent);padding:0 6px}
+      #a04-qb label{display:inline-flex;align-items:center;gap:5px;margin:3px 10px 3px 0;font-size:.88rem;cursor:pointer}
+      #a04-qb select,#a04-qb input[type=text],#a04-qb input[type=number]{padding:5px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:500 .86rem var(--f-body);max-width:130px}
+      #a04-qb .a04q-sql{margin:12px 0;padding:10px 14px;border-radius:12px;background:var(--code-bg);color:#CFFFE3;font:13px/1.55 var(--f-mono);white-space:pre-wrap}
+      #a04-qb table{width:100%;border-collapse:collapse;font-size:.86rem}
+      #a04-qb th,#a04-qb td{border:1px solid var(--line);padding:5px 8px;text-align:left}
+      #a04-qb th{background:var(--surface-2)}
+      #a04-qb .a04q-m{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+      #a04-qb .a04q-m button.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.14)}
+      #a04-qb .a04q-m button.done::after{content:" ✓";color:var(--ok)}
+      #a04-qb .a04q-task{padding:10px 14px;border-radius:12px;border:1px dashed var(--accent);font-size:.92rem;margin-bottom:10px}
+      #a04-qb .a04q-res{margin-top:8px;font-size:.92rem}
+    </style>
+    <h4 style="margin-top:0">🧩 Vizual so‘rov konstruktori — «Mahsulotlar» jadvali</h4>
+    <div class="a04q-m"><button class="btn sm on" data-m="0" type="button">Missiya 1</button><button class="btn sm" data-m="1" type="button">Missiya 2</button><button class="btn sm" data-m="2" type="button">Missiya 3</button></div>
+    <div class="a04q-task"></div>
+    <div class="a04q-g">
+      <fieldset><legend>SELECT — ustunlar</legend><div class="a04q-cols"></div></fieldset>
+      <fieldset><legend>WHERE — shart</legend>
+        <select class="a04q-wf"><option value="">(shartsiz)</option><option>toifa</option><option>narx</option><option>qoldiq</option></select>
+        <select class="a04q-wo"><option>=</option><option>&gt;</option><option>&lt;</option><option>&gt;=</option><option>&lt;=</option></select>
+        <input type="text" class="a04q-wv" placeholder="qiymat">
+      </fieldset>
+      <fieldset><legend>ORDER BY — tartib</legend>
+        <select class="a04q-of"><option value="">(saralamaslik)</option><option>nomi</option><option>toifa</option><option>narx</option><option>qoldiq</option></select>
+        <select class="a04q-od"><option value="ASC">ASC (o‘sish)</option><option value="DESC">DESC (kamayish)</option></select>
+      </fieldset>
+      <fieldset><legend>LIMIT — qatorlar soni</legend><input type="number" class="a04q-lim" min="0" max="10" placeholder="hammasi"></fieldset>
+    </div>
+    <div class="a04q-sql"></div>
+    <div class="a04q-out"></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a04q-chk" type="button">🧪 Missiyani tekshirish</button></div>
+    <div class="a04q-res"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a04-qb'); if(!w) return;
+    function q(s){return w.querySelector(s);}
+    var D=[[1,'Choy (ko‘k), 100 g','Ichimliklar',18000,120],[2,'Qahva, 250 g','Ichimliklar',65000,40],[3,'Mineral suv, 1 l','Ichimliklar',5000,300],[4,'Guruch, 1 kg','Oziq-ovqat',22000,200],[5,'Un, 2 kg','Oziq-ovqat',19000,150],[6,'Paxta yog‘i, 1 l','Oziq-ovqat',24000,90],[7,'Shokolad','Shirinliklar',15000,80],[8,'Pishiriq to‘plami','Shirinliklar',42000,25],[9,'Kir yuvish kukuni','Maishiy kimyo',56000,35],[10,'Idish yuvish vositasi','Maishiy kimyo',17000,60]];
+    var C=['id','nomi','toifa','narx','qoldiq'];
+    var M=[{t:'<b>Missiya 1.</b> Narxi <b>20 000 so‘mdan arzon</b> mahsulotlarning faqat <b>nomi va narxi</b>ni chiqaring.',cfg:{cols:['nomi','narx'],wf:'narx',wo:'<',wv:'20000',of:'',lim:''},ord:false},
+           {t:'<b>Missiya 2.</b> Eng <b>qimmat 3 ta</b> mahsulotning nomi va narxi (eng qimmatidan boshlab).',cfg:{cols:['nomi','narx'],wf:'',of:'narx',od:'DESC',lim:'3'},ord:true},
+           {t:'<b>Missiya 3.</b> <b>Oziq-ovqat</b> toifasidagi tovarlarning nomi va qoldig‘i, <b>qoldiq kamayish</b> tartibida.',cfg:{cols:['nomi','qoldiq'],wf:'toifa',wo:'=',wv:'Oziq-ovqat',of:'qoldiq',od:'DESC',lim:''},ord:true}];
+    var cur=0, done={};
+    var cb=q('.a04q-cols'); C.forEach(function(c){ var l=document.createElement('label'); l.innerHTML='<input type="checkbox" value="'+c+'"'+(c==='nomi'?' checked':'')+'> '+c; cb.appendChild(l); });
+    function cfg(){ return {cols:[].slice.call(w.querySelectorAll('.a04q-cols input:checked')).map(function(i){return i.value;}),wf:q('.a04q-wf').value,wo:q('.a04q-wo').value,wv:q('.a04q-wv').value.trim(),of:q('.a04q-of').value,od:q('.a04q-od').value,lim:q('.a04q-lim').value}; }
+    function run(c){
+      var cols=c.cols.length?c.cols:C, ix=cols.map(function(x){return C.indexOf(x);}), rows=D.slice();
+      if(c.wf){ var fi=C.indexOf(c.wf), num=c.wf!=='toifa', v=num?parseFloat(c.wv):c.wv.replace(/^'|'$/g,'');
+        rows=rows.filter(function(r){ var a=r[fi]; if(num&&isNaN(v)) return false; switch(c.wo){case '=':return a==v;case '>':return a>v;case '<':return a<v;case '>=':return a>=v;case '<=':return a<=v;} return true; }); }
+      if(c.of){ var oi=C.indexOf(c.of), s=c.od==='DESC'?-1:1; rows.sort(function(a,b){ return (a[oi]>b[oi]?1:a[oi]<b[oi]?-1:0)*s; }); }
+      if(c.lim!=='' && +c.lim>=0) rows=rows.slice(0,+c.lim);
+      return {cols:cols,rows:rows.map(function(r){return ix.map(function(i){return r[i];});})};
+    }
+    function sql(c){
+      var s='SELECT '+(c.cols.length?c.cols.join(', '):'*')+'\nFROM Mahsulotlar';
+      if(c.wf) s+='\nWHERE '+c.wf+' '+c.wo+' '+(c.wf==='toifa'?"'"+c.wv.replace(/^'|'$/g,'')+"'":(c.wv||'?'));
+      if(c.of) s+='\nORDER BY '+c.of+(c.od==='DESC'?' DESC':'');
+      if(c.lim!=='') s+='\nLIMIT '+c.lim;
+      return s+';';
+    }
+    function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+    function draw(){
+      var c=cfg(), r=run(c); q('.a04q-sql').textContent=sql(c);
+      q('.a04q-out').innerHTML='<table><thead><tr>'+r.cols.map(function(x){return '<th>'+x+'</th>';}).join('')+'</tr></thead><tbody>'+(r.rows.length?r.rows.map(function(row){return '<tr>'+row.map(function(v){return '<td>'+esc(v)+'</td>';}).join('')+'</tr>';}).join(''):'<tr><td colspan="'+r.cols.length+'">(0 ta qator)</td></tr>')+'</tbody></table><small style="color:var(--muted)">'+r.rows.length+' ta qator</small>';
+    }
+    function setM(i){ cur=i; q('.a04q-task').innerHTML=M[i].t; w.querySelectorAll('.a04q-m button').forEach(function(b){b.classList.toggle('on',+b.dataset.m===i);}); q('.a04q-res').textContent=''; }
+    w.querySelectorAll('.a04q-m button').forEach(function(b){ b.addEventListener('click',function(){ setM(+b.dataset.m); }); });
+    w.querySelectorAll('input,select').forEach(function(e){ e.addEventListener('input',draw); e.addEventListener('change',draw); });
+    q('.a04q-chk').addEventListener('click',function(){
+      var m=M[cur], a=run(cfg()), e=run(m.cfg), ok=JSON.stringify(a.cols.slice().sort())===JSON.stringify(e.cols.slice().sort());
+      if(ok){ var ci=e.cols.map(function(x){return a.cols.indexOf(x);}); var A=a.rows.map(function(r){return JSON.stringify(ci.map(function(i){return r[i];}));}), E=e.rows.map(function(r){return JSON.stringify(r);});
+        if(!m.ord){A.sort();E.sort();} ok=A.length===E.length && A.every(function(x,i){return x===E[i];}); }
+      var r=q('.a04q-res');
+      if(ok){ done[cur]=1; w.querySelector('.a04q-m button[data-m="'+cur+'"]').classList.add('done'); r.innerHTML='✅ <b>To‘g‘ri!</b> SQL matnini daftaringizga ko‘chirib oling.'; r.style.color='var(--ok)'; }
+      else { r.innerHTML='❌ Natija kutilganidan farq qiladi. Ustunlar, shart, tartib va LIMIT ni tekshiring.'; r.style.color='var(--bad)'; }
+      if(window.KG) window.KG.setScore('a04-qb',Object.keys(done).length,3,'Vizual so‘rov konstruktori');
+    });
+    setM(0); draw();
+  })();
+  </script>
+
+  <h3>Namunaviy topshiriq 3. Hisobot: guruhlash va jadvallarni birlashtirish</h3>
+  <p><b>Shart:</b> direktor so‘raydi: «Har bir oyda nechta buyurtma bo‘ldi va ularning umumiy summasi qancha?» Summalar mahsulot narxi va miqdoridan hisoblanadi.</p>
+  <ol class="steps">
+    <li><div class="st-title">Ma’lumot qaysi jadvallarda?</div><p>Sana — <code>Buyurtmalar</code>da, miqdor — <code>BuyurtmaTarkibi</code>da, narx — <code>Mahsulotlar</code>da. Demak, uch jadval JOIN bilan birlashtiriladi.</p></li>
+    <li><div class="st-title">JOIN shartlarini yozing</div><p><code>t.buyurtma_id = b.id</code> va <code>t.mahsulot_id = p.id</code> — FK = PK. Qisqa nomlar (alias) <code>b, t, p</code> yozuvni ixchamlashtiradi.</p></li>
+    <li><div class="st-title">Oy bo‘yicha guruhlang</div><p>SQLite’da sanadan oyni ajratish: <code>strftime('%Y-%m', b.sana)</code>. Buyurtmalar sonini sanashda <code>COUNT(DISTINCT b.id)</code> — chunki bitta buyurtmada bir nechta mahsulot qatori bor!</p></li>
+    <li><div class="st-title">Natijani tekshiring</div><p>Oylar bo‘yicha summa yig‘indisi barcha buyurtmalar summasiga teng bo‘lishi kerak — bu iqtisodchining «balans tekshiruvi».</p></li>
+  </ol>
+  <div class="w-sql" data-title="Namuna 3: oylik savdo hisoboti" data-desc="So‘rovni bajaring. Keyin COUNT(DISTINCT b.id) ni COUNT(*) ga almashtirib, farqni ko‘ring." data-rows="8">
+  <script type="text/plain" class="baza">
+CREATE TABLE Mijozlar (id INTEGER PRIMARY KEY, ism TEXT NOT NULL, shahar TEXT);
+INSERT INTO Mijozlar VALUES
+ (1,'Aziz Karimov','Andijon'),(2,'Malika Yusupova','Asaka'),(3,'Jasur Tursunov','Andijon'),
+ (4,'Dilnoza Ergasheva','Xonobod'),(5,'Bobur Aliyev','Andijon'),(6,'Sevara Qodirova','Shahrixon'),
+ (7,'Otabek Rahimov','Asaka'),(8,'Nilufar Saidova','Andijon'),(9,'Ulug‘bek Sobirov','Xonobod');
+CREATE TABLE Mahsulotlar (id INTEGER PRIMARY KEY, nomi TEXT NOT NULL, toifa TEXT, narx INTEGER, tannarx INTEGER, qoldiq INTEGER);
+INSERT INTO Mahsulotlar VALUES
+ (1,'Choy (ko‘k), 100 g','Ichimliklar',18000,13000,120),(2,'Qahva, 250 g','Ichimliklar',65000,48000,40),
+ (3,'Mineral suv, 1 l','Ichimliklar',5000,3200,300),(4,'Guruch, 1 kg','Oziq-ovqat',22000,17000,200),
+ (5,'Un, 2 kg','Oziq-ovqat',19000,15000,150),(6,'Paxta yog‘i, 1 l','Oziq-ovqat',24000,19500,90),
+ (7,'Shokolad','Shirinliklar',15000,10000,80),(8,'Pishiriq to‘plami','Shirinliklar',42000,30000,25),
+ (9,'Kir yuvish kukuni','Maishiy kimyo',56000,41000,35),(10,'Idish yuvish vositasi','Maishiy kimyo',17000,11500,60);
+CREATE TABLE Xodimlar (id INTEGER PRIMARY KEY, ism TEXT NOT NULL, lavozim TEXT);
+INSERT INTO Xodimlar VALUES (1,'Rustam Hasanov','Kassir'),(2,'Gulnoza Mirzayeva','Sotuvchi'),(3,'Sardor Usmonov','Sotuvchi'),(4,'Kamola Nazarova','Menejer');
+CREATE TABLE Buyurtmalar (id INTEGER PRIMARY KEY, mijoz_id INTEGER REFERENCES Mijozlar(id), xodim_id INTEGER REFERENCES Xodimlar(id), sana TEXT);
+INSERT INTO Buyurtmalar VALUES
+ (1,1,2,'2026-09-02'),(2,3,2,'2026-09-05'),(3,2,3,'2026-09-11'),(4,5,1,'2026-09-18'),
+ (5,1,3,'2026-09-25'),(6,4,2,'2026-10-03'),(7,8,1,'2026-10-09'),(8,3,3,'2026-10-14'),
+ (9,6,2,'2026-10-21'),(10,1,1,'2026-10-28'),(11,7,3,'2026-11-04'),(12,5,2,'2026-11-12');
+CREATE TABLE BuyurtmaTarkibi (buyurtma_id INTEGER REFERENCES Buyurtmalar(id), mahsulot_id INTEGER REFERENCES Mahsulotlar(id), miqdor INTEGER, PRIMARY KEY (buyurtma_id, mahsulot_id));
+INSERT INTO BuyurtmaTarkibi VALUES
+ (1,1,2),(1,4,5),(1,7,3),(2,2,1),(2,3,6),(3,9,1),(3,10,2),(4,4,10),(4,5,4),(4,6,2),
+ (5,8,1),(5,2,2),(6,1,3),(6,7,4),(7,3,12),(7,5,2),(8,9,2),(8,6,3),(8,1,1),(9,8,2),
+ (10,4,3),(10,10,1),(10,2,1),(11,7,6),(11,3,4),(12,5,5),(12,6,4),(12,9,1);
+CREATE TABLE Tolovlar (id INTEGER PRIMARY KEY, buyurtma_id INTEGER REFERENCES Buyurtmalar(id), summa INTEGER, usul TEXT);
+INSERT INTO Tolovlar VALUES
+ (1,1,191000,'Karta'),(2,2,95000,'Naqd'),(3,3,90000,'Onlayn'),(4,4,344000,'Karta'),
+ (5,5,172000,'Onlayn'),(6,6,114000,'Naqd'),(7,7,98000,'Karta'),(8,8,202000,'Onlayn'),
+ (9,9,84000,'Naqd'),(10,10,148000,'Karta'),(11,11,110000,'Onlayn');
+  </script>
+  <script type="text/plain" class="kod">
+SELECT strftime('%Y-%m', b.sana) AS oy,
+       COUNT(DISTINCT b.id)      AS buyurtmalar,
+       SUM(t.miqdor * p.narx)    AS summa
+FROM Buyurtmalar b
+JOIN BuyurtmaTarkibi t ON t.buyurtma_id = b.id
+JOIN Mahsulotlar p     ON p.id = t.mahsulot_id
+GROUP BY oy
+ORDER BY oy;
+  </script></div>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <p>Har bir so‘rovni pastdagi «Laboratoriya» oynasida bajarib, bashoratingizni tekshiring.</p>
+  <div class="w-trials" data-title="SQL natijasini oldindan ayting"><script type="application/json">
+  [{"t":"Katta-kichik harf","task":"<pre class=\"code\">SELECT COUNT(*) FROM Mahsulotlar\nWHERE toifa = 'ichimliklar';</pre>","predict":{"q":"Natija qanday?","o":["3","0","Xato","1"],"a":1},"result":"<code>0</code>","why":"Bazada «Ichimliklar» katta harf bilan yozilgan. SQLite’da <code>=</code> matnlarni harfma-harf solishtiradi, shuning uchun hech bir qator mos kelmadi.","more":"Xavfsiz usul: <code>WHERE lower(toifa) = 'ichimliklar'</code>."},
+   {"t":"Butun sonlarni bo‘lish","task":"<pre class=\"code\">SELECT 7 / 2, 7 / 2.0;</pre>","predict":{"q":"Ikki ustunda nima chiqadi?","o":["3.5 va 3.5","3 va 3.5","3 va 3","Xato"],"a":1},"result":"<code>3 | 3.5</code>","why":"SQLite’da ikki butun sonni bo‘lish butun natija beradi (kasr qismi tashlanadi). Bittasi kasr bo‘lsa — natija ham kasr.","more":"Foiz va o‘rtacha hisoblashda buni unutmang: <code>summa * 100.0 / jami</code>."},
+   {"t":"COUNT(*) va COUNT(ustun)","task":"<pre class=\"code\">SELECT COUNT(*), COUNT(t.id)\nFROM Buyurtmalar b\nLEFT JOIN Tolovlar t ON t.buyurtma_id = b.id;</pre>","predict":{"q":"Natija qanday?","o":["12 va 12","12 va 11","11 va 11","11 va 12"],"a":1},"result":"<code>12 | 11</code>","why":"12-buyurtma hali to‘lanmagan: LEFT JOIN uni saqlab qoladi, lekin <code>t.id</code> NULL bo‘ladi. <code>COUNT(*)</code> barcha qatorlarni, <code>COUNT(ustun)</code> esa faqat NULL bo‘lmaganlarini sanaydi.","more":"To‘lanmagan buyurtmalarni topish: <code>WHERE t.id IS NULL</code>."},
+   {"t":"NULL bilan taqqoslash","task":"<pre class=\"code\">SELECT b.id FROM Buyurtmalar b\nLEFT JOIN Tolovlar t ON t.buyurtma_id = b.id\nWHERE t.summa = NULL;</pre>","predict":{"q":"Nechta qator chiqadi?","o":["1 ta (12-buyurtma)","0 ta","12 ta","Xato"],"a":1},"result":"<i>0 ta qator</i>","why":"NULL — «noma’lum» qiymat; u bilan <code>=</code> taqqoslash hech qachon rost bo‘lmaydi. NULL ni faqat <code>IS NULL</code> / <code>IS NOT NULL</code> bilan tekshirish mumkin.","more":"To‘g‘risi: <code>WHERE t.summa IS NULL</code> → 12."}]
+  </script></div>
+  <div class="w-sql" data-title="Laboratoriya: «Baraka Market» bazasi" data-desc="Sinov ishlaridagi so‘rovlarni shu yerda bajaring. «📋 Jadvallar» tugmasi barcha jadval va ustunlarni ko‘rsatadi." data-rows="5">
+  <script type="text/plain" class="baza">
+CREATE TABLE Mijozlar (id INTEGER PRIMARY KEY, ism TEXT NOT NULL, shahar TEXT);
+INSERT INTO Mijozlar VALUES
+ (1,'Aziz Karimov','Andijon'),(2,'Malika Yusupova','Asaka'),(3,'Jasur Tursunov','Andijon'),
+ (4,'Dilnoza Ergasheva','Xonobod'),(5,'Bobur Aliyev','Andijon'),(6,'Sevara Qodirova','Shahrixon'),
+ (7,'Otabek Rahimov','Asaka'),(8,'Nilufar Saidova','Andijon'),(9,'Ulug‘bek Sobirov','Xonobod');
+CREATE TABLE Mahsulotlar (id INTEGER PRIMARY KEY, nomi TEXT NOT NULL, toifa TEXT, narx INTEGER, tannarx INTEGER, qoldiq INTEGER);
+INSERT INTO Mahsulotlar VALUES
+ (1,'Choy (ko‘k), 100 g','Ichimliklar',18000,13000,120),(2,'Qahva, 250 g','Ichimliklar',65000,48000,40),
+ (3,'Mineral suv, 1 l','Ichimliklar',5000,3200,300),(4,'Guruch, 1 kg','Oziq-ovqat',22000,17000,200),
+ (5,'Un, 2 kg','Oziq-ovqat',19000,15000,150),(6,'Paxta yog‘i, 1 l','Oziq-ovqat',24000,19500,90),
+ (7,'Shokolad','Shirinliklar',15000,10000,80),(8,'Pishiriq to‘plami','Shirinliklar',42000,30000,25),
+ (9,'Kir yuvish kukuni','Maishiy kimyo',56000,41000,35),(10,'Idish yuvish vositasi','Maishiy kimyo',17000,11500,60);
+CREATE TABLE Xodimlar (id INTEGER PRIMARY KEY, ism TEXT NOT NULL, lavozim TEXT);
+INSERT INTO Xodimlar VALUES (1,'Rustam Hasanov','Kassir'),(2,'Gulnoza Mirzayeva','Sotuvchi'),(3,'Sardor Usmonov','Sotuvchi'),(4,'Kamola Nazarova','Menejer');
+CREATE TABLE Buyurtmalar (id INTEGER PRIMARY KEY, mijoz_id INTEGER REFERENCES Mijozlar(id), xodim_id INTEGER REFERENCES Xodimlar(id), sana TEXT);
+INSERT INTO Buyurtmalar VALUES
+ (1,1,2,'2026-09-02'),(2,3,2,'2026-09-05'),(3,2,3,'2026-09-11'),(4,5,1,'2026-09-18'),
+ (5,1,3,'2026-09-25'),(6,4,2,'2026-10-03'),(7,8,1,'2026-10-09'),(8,3,3,'2026-10-14'),
+ (9,6,2,'2026-10-21'),(10,1,1,'2026-10-28'),(11,7,3,'2026-11-04'),(12,5,2,'2026-11-12');
+CREATE TABLE BuyurtmaTarkibi (buyurtma_id INTEGER REFERENCES Buyurtmalar(id), mahsulot_id INTEGER REFERENCES Mahsulotlar(id), miqdor INTEGER, PRIMARY KEY (buyurtma_id, mahsulot_id));
+INSERT INTO BuyurtmaTarkibi VALUES
+ (1,1,2),(1,4,5),(1,7,3),(2,2,1),(2,3,6),(3,9,1),(3,10,2),(4,4,10),(4,5,4),(4,6,2),
+ (5,8,1),(5,2,2),(6,1,3),(6,7,4),(7,3,12),(7,5,2),(8,9,2),(8,6,3),(8,1,1),(9,8,2),
+ (10,4,3),(10,10,1),(10,2,1),(11,7,6),(11,3,4),(12,5,5),(12,6,4),(12,9,1);
+CREATE TABLE Tolovlar (id INTEGER PRIMARY KEY, buyurtma_id INTEGER REFERENCES Buyurtmalar(id), summa INTEGER, usul TEXT);
+INSERT INTO Tolovlar VALUES
+ (1,1,191000,'Karta'),(2,2,95000,'Naqd'),(3,3,90000,'Onlayn'),(4,4,344000,'Karta'),
+ (5,5,172000,'Onlayn'),(6,6,114000,'Naqd'),(7,7,98000,'Karta'),(8,8,202000,'Onlayn'),
+ (9,9,84000,'Naqd'),(10,10,148000,'Karta'),(11,11,110000,'Onlayn');
+  </script>
+  <script type="text/plain" class="kod">
+SELECT COUNT(*) FROM Mahsulotlar
+WHERE toifa = 'ichimliklar';
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Oson → qiyin tartibida 9 ta topshiriq. So‘rovni yozing, <b>▶ Bajarish</b> bilan natijani ko‘ring, so‘ng <b>🧪 Tekshirish</b> ni bosing: natijangiz kutilgan jadval bilan solishtiriladi. ORDER BY talab qilingan joyda tartib ham tekshiriladi.</p>
+
+  <div class="w-sql" data-title="1. Qimmat tovarlar" data-desc="Narxi 20 000 so‘mdan yuqori mahsulotlarning nomi va narxini narx kamayish tartibida chiqaring." data-rows="4">
+  <script type="text/plain" class="baza">
+CREATE TABLE Mahsulotlar (id INTEGER PRIMARY KEY, nomi TEXT NOT NULL, toifa TEXT, narx INTEGER, tannarx INTEGER, qoldiq INTEGER);
+INSERT INTO Mahsulotlar VALUES
+ (1,'Choy (ko‘k), 100 g','Ichimliklar',18000,13000,120),(2,'Qahva, 250 g','Ichimliklar',65000,48000,40),
+ (3,'Mineral suv, 1 l','Ichimliklar',5000,3200,300),(4,'Guruch, 1 kg','Oziq-ovqat',22000,17000,200),
+ (5,'Un, 2 kg','Oziq-ovqat',19000,15000,150),(6,'Paxta yog‘i, 1 l','Oziq-ovqat',24000,19500,90),
+ (7,'Shokolad','Shirinliklar',15000,10000,80),(8,'Pishiriq to‘plami','Shirinliklar',42000,30000,25),
+ (9,'Kir yuvish kukuni','Maishiy kimyo',56000,41000,35),(10,'Idish yuvish vositasi','Maishiy kimyo',17000,11500,60);
+  </script>
+  <script type="text/plain" class="kod">
+SELECT nomi, narx
+FROM Mahsulotlar
+  </script>
+  <script type="text/plain" class="yechim">
+SELECT nomi, narx FROM Mahsulotlar WHERE narx > 20000 ORDER BY narx DESC;
+  </script></div>
+
+  <div class="w-sql" data-title="2. Kam qolgan tovarlar" data-desc="Omborda 50 tadan kam qolgan tovarlarning nomi va qoldig‘ini, eng kam qolganidan boshlab chiqaring — omborchi ular uchun buyurtma beradi." data-rows="4">
+  <script type="text/plain" class="baza">
+CREATE TABLE Mahsulotlar (id INTEGER PRIMARY KEY, nomi TEXT NOT NULL, toifa TEXT, narx INTEGER, tannarx INTEGER, qoldiq INTEGER);
+INSERT INTO Mahsulotlar VALUES
+ (1,'Choy (ko‘k), 100 g','Ichimliklar',18000,13000,120),(2,'Qahva, 250 g','Ichimliklar',65000,48000,40),
+ (3,'Mineral suv, 1 l','Ichimliklar',5000,3200,300),(4,'Guruch, 1 kg','Oziq-ovqat',22000,17000,200),
+ (5,'Un, 2 kg','Oziq-ovqat',19000,15000,150),(6,'Paxta yog‘i, 1 l','Oziq-ovqat',24000,19500,90),
+ (7,'Shokolad','Shirinliklar',15000,10000,80),(8,'Pishiriq to‘plami','Shirinliklar',42000,30000,25),
+ (9,'Kir yuvish kukuni','Maishiy kimyo',56000,41000,35),(10,'Idish yuvish vositasi','Maishiy kimyo',17000,11500,60);
+  </script>
+  <script type="text/plain" class="kod">
+SELECT
+  </script>
+  <script type="text/plain" class="yechim">
+SELECT nomi, qoldiq FROM Mahsulotlar WHERE qoldiq < 50 ORDER BY qoldiq;
+  </script></div>
+
+  <div class="w-sql" data-title="3. Andijonlik mijozlar" data-desc="Andijon shahridagi mijozlarning ismlarini alifbo tartibida chiqaring (SMS-aksiya ro‘yxati)." data-rows="4">
+  <script type="text/plain" class="baza">
+CREATE TABLE Mijozlar (id INTEGER PRIMARY KEY, ism TEXT NOT NULL, shahar TEXT);
+INSERT INTO Mijozlar VALUES
+ (1,'Aziz Karimov','Andijon'),(2,'Malika Yusupova','Asaka'),(3,'Jasur Tursunov','Andijon'),
+ (4,'Dilnoza Ergasheva','Xonobod'),(5,'Bobur Aliyev','Andijon'),(6,'Sevara Qodirova','Shahrixon'),
+ (7,'Otabek Rahimov','Asaka'),(8,'Nilufar Saidova','Andijon'),(9,'Ulug‘bek Sobirov','Xonobod');
+CREATE TABLE Mahsulotlar (id INTEGER PRIMARY KEY, nomi TEXT NOT NULL, toifa TEXT, narx INTEGER, tannarx INTEGER, qoldiq INTEGER);
+INSERT INTO Mahsulotlar VALUES
+ (1,'Choy (ko‘k), 100 g','Ichimliklar',18000,13000,120),(2,'Qahva, 250 g','Ichimliklar',65000,48000,40),
+ (3,'Mineral suv, 1 l','Ichimliklar',5000,3200,300),(4,'Guruch, 1 kg','Oziq-ovqat',22000,17000,200),
+ (5,'Un, 2 kg','Oziq-ovqat',19000,15000,150),(6,'Paxta yog‘i, 1 l','Oziq-ovqat',24000,19500,90),
+ (7,'Shokolad','Shirinliklar',15000,10000,80),(8,'Pishiriq to‘plami','Shirinliklar',42000,30000,25),
+ (9,'Kir yuvish kukuni','Maishiy kimyo',56000,41000,35),(10,'Idish yuvish vositasi','Maishiy kimyo',17000,11500,60);
+CREATE TABLE Xodimlar (id INTEGER PRIMARY KEY, ism TEXT NOT NULL, lavozim TEXT);
+INSERT INTO Xodimlar VALUES (1,'Rustam Hasanov','Kassir'),(2,'Gulnoza Mirzayeva','Sotuvchi'),(3,'Sardor Usmonov','Sotuvchi'),(4,'Kamola Nazarova','Menejer');
+CREATE TABLE Buyurtmalar (id INTEGER PRIMARY KEY, mijoz_id INTEGER REFERENCES Mijozlar(id), xodim_id INTEGER REFERENCES Xodimlar(id), sana TEXT);
+INSERT INTO Buyurtmalar VALUES
+ (1,1,2,'2026-09-02'),(2,3,2,'2026-09-05'),(3,2,3,'2026-09-11'),(4,5,1,'2026-09-18'),
+ (5,1,3,'2026-09-25'),(6,4,2,'2026-10-03'),(7,8,1,'2026-10-09'),(8,3,3,'2026-10-14'),
+ (9,6,2,'2026-10-21'),(10,1,1,'2026-10-28'),(11,7,3,'2026-11-04'),(12,5,2,'2026-11-12');
+CREATE TABLE BuyurtmaTarkibi (buyurtma_id INTEGER REFERENCES Buyurtmalar(id), mahsulot_id INTEGER REFERENCES Mahsulotlar(id), miqdor INTEGER, PRIMARY KEY (buyurtma_id, mahsulot_id));
+INSERT INTO BuyurtmaTarkibi VALUES
+ (1,1,2),(1,4,5),(1,7,3),(2,2,1),(2,3,6),(3,9,1),(3,10,2),(4,4,10),(4,5,4),(4,6,2),
+ (5,8,1),(5,2,2),(6,1,3),(6,7,4),(7,3,12),(7,5,2),(8,9,2),(8,6,3),(8,1,1),(9,8,2),
+ (10,4,3),(10,10,1),(10,2,1),(11,7,6),(11,3,4),(12,5,5),(12,6,4),(12,9,1);
+CREATE TABLE Tolovlar (id INTEGER PRIMARY KEY, buyurtma_id INTEGER REFERENCES Buyurtmalar(id), summa INTEGER, usul TEXT);
+INSERT INTO Tolovlar VALUES
+ (1,1,191000,'Karta'),(2,2,95000,'Naqd'),(3,3,90000,'Onlayn'),(4,4,344000,'Karta'),
+ (5,5,172000,'Onlayn'),(6,6,114000,'Naqd'),(7,7,98000,'Karta'),(8,8,202000,'Onlayn'),
+ (9,9,84000,'Naqd'),(10,10,148000,'Karta'),(11,11,110000,'Onlayn');
+  </script>
+  <script type="text/plain" class="kod">
+SELECT ism FROM Mijozlar
+  </script>
+  <script type="text/plain" class="yechim">
+SELECT ism FROM Mijozlar WHERE shahar = 'Andijon' ORDER BY ism;
+  </script></div>
+
+  <div class="w-sql" data-title="4. Toifalar bo‘yicha katalog hisoboti" data-desc="Har bir toifa uchun: toifa nomi, mahsulotlar soni (COUNT) va o‘rtacha narx — ROUND(AVG(narx)). Natija toifa nomi bo‘yicha alifbo tartibida bo‘lsin." data-rows="5">
+  <script type="text/plain" class="baza">
+CREATE TABLE Mahsulotlar (id INTEGER PRIMARY KEY, nomi TEXT NOT NULL, toifa TEXT, narx INTEGER, tannarx INTEGER, qoldiq INTEGER);
+INSERT INTO Mahsulotlar VALUES
+ (1,'Choy (ko‘k), 100 g','Ichimliklar',18000,13000,120),(2,'Qahva, 250 g','Ichimliklar',65000,48000,40),
+ (3,'Mineral suv, 1 l','Ichimliklar',5000,3200,300),(4,'Guruch, 1 kg','Oziq-ovqat',22000,17000,200),
+ (5,'Un, 2 kg','Oziq-ovqat',19000,15000,150),(6,'Paxta yog‘i, 1 l','Oziq-ovqat',24000,19500,90),
+ (7,'Shokolad','Shirinliklar',15000,10000,80),(8,'Pishiriq to‘plami','Shirinliklar',42000,30000,25),
+ (9,'Kir yuvish kukuni','Maishiy kimyo',56000,41000,35),(10,'Idish yuvish vositasi','Maishiy kimyo',17000,11500,60);
+  </script>
+  <script type="text/plain" class="kod">
+SELECT toifa, COUNT(*) AS soni
+FROM Mahsulotlar
+  </script>
+  <script type="text/plain" class="yechim">
+SELECT toifa, COUNT(*) AS soni, ROUND(AVG(narx)) AS ortacha_narx FROM Mahsulotlar GROUP BY toifa ORDER BY toifa;
+  </script></div>
+
+  <div class="w-sql" data-title="5. To‘lov usullari bo‘yicha tushum" data-desc="Tolovlar jadvalidan har bir to‘lov usuli (Naqd, Karta, Onlayn) bo‘yicha jami tushumni hisoblang; eng ko‘p tushum keltirgan usul birinchi bo‘lsin." data-rows="4">
+  <script type="text/plain" class="baza">
+CREATE TABLE Mijozlar (id INTEGER PRIMARY KEY, ism TEXT NOT NULL, shahar TEXT);
+INSERT INTO Mijozlar VALUES
+ (1,'Aziz Karimov','Andijon'),(2,'Malika Yusupova','Asaka'),(3,'Jasur Tursunov','Andijon'),
+ (4,'Dilnoza Ergasheva','Xonobod'),(5,'Bobur Aliyev','Andijon'),(6,'Sevara Qodirova','Shahrixon'),
+ (7,'Otabek Rahimov','Asaka'),(8,'Nilufar Saidova','Andijon'),(9,'Ulug‘bek Sobirov','Xonobod');
+CREATE TABLE Mahsulotlar (id INTEGER PRIMARY KEY, nomi TEXT NOT NULL, toifa TEXT, narx INTEGER, tannarx INTEGER, qoldiq INTEGER);
+INSERT INTO Mahsulotlar VALUES
+ (1,'Choy (ko‘k), 100 g','Ichimliklar',18000,13000,120),(2,'Qahva, 250 g','Ichimliklar',65000,48000,40),
+ (3,'Mineral suv, 1 l','Ichimliklar',5000,3200,300),(4,'Guruch, 1 kg','Oziq-ovqat',22000,17000,200),
+ (5,'Un, 2 kg','Oziq-ovqat',19000,15000,150),(6,'Paxta yog‘i, 1 l','Oziq-ovqat',24000,19500,90),
+ (7,'Shokolad','Shirinliklar',15000,10000,80),(8,'Pishiriq to‘plami','Shirinliklar',42000,30000,25),
+ (9,'Kir yuvish kukuni','Maishiy kimyo',56000,41000,35),(10,'Idish yuvish vositasi','Maishiy kimyo',17000,11500,60);
+CREATE TABLE Xodimlar (id INTEGER PRIMARY KEY, ism TEXT NOT NULL, lavozim TEXT);
+INSERT INTO Xodimlar VALUES (1,'Rustam Hasanov','Kassir'),(2,'Gulnoza Mirzayeva','Sotuvchi'),(3,'Sardor Usmonov','Sotuvchi'),(4,'Kamola Nazarova','Menejer');
+CREATE TABLE Buyurtmalar (id INTEGER PRIMARY KEY, mijoz_id INTEGER REFERENCES Mijozlar(id), xodim_id INTEGER REFERENCES Xodimlar(id), sana TEXT);
+INSERT INTO Buyurtmalar VALUES
+ (1,1,2,'2026-09-02'),(2,3,2,'2026-09-05'),(3,2,3,'2026-09-11'),(4,5,1,'2026-09-18'),
+ (5,1,3,'2026-09-25'),(6,4,2,'2026-10-03'),(7,8,1,'2026-10-09'),(8,3,3,'2026-10-14'),
+ (9,6,2,'2026-10-21'),(10,1,1,'2026-10-28'),(11,7,3,'2026-11-04'),(12,5,2,'2026-11-12');
+CREATE TABLE BuyurtmaTarkibi (buyurtma_id INTEGER REFERENCES Buyurtmalar(id), mahsulot_id INTEGER REFERENCES Mahsulotlar(id), miqdor INTEGER, PRIMARY KEY (buyurtma_id, mahsulot_id));
+INSERT INTO BuyurtmaTarkibi VALUES
+ (1,1,2),(1,4,5),(1,7,3),(2,2,1),(2,3,6),(3,9,1),(3,10,2),(4,4,10),(4,5,4),(4,6,2),
+ (5,8,1),(5,2,2),(6,1,3),(6,7,4),(7,3,12),(7,5,2),(8,9,2),(8,6,3),(8,1,1),(9,8,2),
+ (10,4,3),(10,10,1),(10,2,1),(11,7,6),(11,3,4),(12,5,5),(12,6,4),(12,9,1);
+CREATE TABLE Tolovlar (id INTEGER PRIMARY KEY, buyurtma_id INTEGER REFERENCES Buyurtmalar(id), summa INTEGER, usul TEXT);
+INSERT INTO Tolovlar VALUES
+ (1,1,191000,'Karta'),(2,2,95000,'Naqd'),(3,3,90000,'Onlayn'),(4,4,344000,'Karta'),
+ (5,5,172000,'Onlayn'),(6,6,114000,'Naqd'),(7,7,98000,'Karta'),(8,8,202000,'Onlayn'),
+ (9,9,84000,'Naqd'),(10,10,148000,'Karta'),(11,11,110000,'Onlayn');
+  </script>
+  <script type="text/plain" class="kod">
+SELECT usul, SUM(summa) AS jami
+FROM Tolovlar
+  </script>
+  <script type="text/plain" class="yechim">
+SELECT usul, SUM(summa) AS jami FROM Tolovlar GROUP BY usul ORDER BY jami DESC;
+  </script></div>
+
+  <div class="w-sql" data-title="6. Oktyabrdan boshlab buyurtmalar (JOIN)" data-desc="2026-10-01 va undan keyingi buyurtmalar uchun: buyurtma raqami (b.id), mijoz ismi va sana. Sana bo‘yicha o‘sish tartibida. Maslahat: Buyurtmalar va Mijozlar jadvallarini b.mijoz_id = m.id orqali bog‘lang." data-rows="5">
+  <script type="text/plain" class="baza">
+CREATE TABLE Mijozlar (id INTEGER PRIMARY KEY, ism TEXT NOT NULL, shahar TEXT);
+INSERT INTO Mijozlar VALUES
+ (1,'Aziz Karimov','Andijon'),(2,'Malika Yusupova','Asaka'),(3,'Jasur Tursunov','Andijon'),
+ (4,'Dilnoza Ergasheva','Xonobod'),(5,'Bobur Aliyev','Andijon'),(6,'Sevara Qodirova','Shahrixon'),
+ (7,'Otabek Rahimov','Asaka'),(8,'Nilufar Saidova','Andijon'),(9,'Ulug‘bek Sobirov','Xonobod');
+CREATE TABLE Mahsulotlar (id INTEGER PRIMARY KEY, nomi TEXT NOT NULL, toifa TEXT, narx INTEGER, tannarx INTEGER, qoldiq INTEGER);
+INSERT INTO Mahsulotlar VALUES
+ (1,'Choy (ko‘k), 100 g','Ichimliklar',18000,13000,120),(2,'Qahva, 250 g','Ichimliklar',65000,48000,40),
+ (3,'Mineral suv, 1 l','Ichimliklar',5000,3200,300),(4,'Guruch, 1 kg','Oziq-ovqat',22000,17000,200),
+ (5,'Un, 2 kg','Oziq-ovqat',19000,15000,150),(6,'Paxta yog‘i, 1 l','Oziq-ovqat',24000,19500,90),
+ (7,'Shokolad','Shirinliklar',15000,10000,80),(8,'Pishiriq to‘plami','Shirinliklar',42000,30000,25),
+ (9,'Kir yuvish kukuni','Maishiy kimyo',56000,41000,35),(10,'Idish yuvish vositasi','Maishiy kimyo',17000,11500,60);
+CREATE TABLE Xodimlar (id INTEGER PRIMARY KEY, ism TEXT NOT NULL, lavozim TEXT);
+INSERT INTO Xodimlar VALUES (1,'Rustam Hasanov','Kassir'),(2,'Gulnoza Mirzayeva','Sotuvchi'),(3,'Sardor Usmonov','Sotuvchi'),(4,'Kamola Nazarova','Menejer');
+CREATE TABLE Buyurtmalar (id INTEGER PRIMARY KEY, mijoz_id INTEGER REFERENCES Mijozlar(id), xodim_id INTEGER REFERENCES Xodimlar(id), sana TEXT);
+INSERT INTO Buyurtmalar VALUES
+ (1,1,2,'2026-09-02'),(2,3,2,'2026-09-05'),(3,2,3,'2026-09-11'),(4,5,1,'2026-09-18'),
+ (5,1,3,'2026-09-25'),(6,4,2,'2026-10-03'),(7,8,1,'2026-10-09'),(8,3,3,'2026-10-14'),
+ (9,6,2,'2026-10-21'),(10,1,1,'2026-10-28'),(11,7,3,'2026-11-04'),(12,5,2,'2026-11-12');
+CREATE TABLE BuyurtmaTarkibi (buyurtma_id INTEGER REFERENCES Buyurtmalar(id), mahsulot_id INTEGER REFERENCES Mahsulotlar(id), miqdor INTEGER, PRIMARY KEY (buyurtma_id, mahsulot_id));
+INSERT INTO BuyurtmaTarkibi VALUES
+ (1,1,2),(1,4,5),(1,7,3),(2,2,1),(2,3,6),(3,9,1),(3,10,2),(4,4,10),(4,5,4),(4,6,2),
+ (5,8,1),(5,2,2),(6,1,3),(6,7,4),(7,3,12),(7,5,2),(8,9,2),(8,6,3),(8,1,1),(9,8,2),
+ (10,4,3),(10,10,1),(10,2,1),(11,7,6),(11,3,4),(12,5,5),(12,6,4),(12,9,1);
+CREATE TABLE Tolovlar (id INTEGER PRIMARY KEY, buyurtma_id INTEGER REFERENCES Buyurtmalar(id), summa INTEGER, usul TEXT);
+INSERT INTO Tolovlar VALUES
+ (1,1,191000,'Karta'),(2,2,95000,'Naqd'),(3,3,90000,'Onlayn'),(4,4,344000,'Karta'),
+ (5,5,172000,'Onlayn'),(6,6,114000,'Naqd'),(7,7,98000,'Karta'),(8,8,202000,'Onlayn'),
+ (9,9,84000,'Naqd'),(10,10,148000,'Karta'),(11,11,110000,'Onlayn');
+  </script>
+  <script type="text/plain" class="kod">
+SELECT b.id, m.ism, b.sana
+FROM Buyurtmalar b
+JOIN Mijozlar m ON
+  </script>
+  <script type="text/plain" class="yechim">
+SELECT b.id, m.ism, b.sana FROM Buyurtmalar b JOIN Mijozlar m ON b.mijoz_id = m.id WHERE b.sana >= '2026-10-01' ORDER BY b.sana;
+  </script></div>
+
+  <div class="w-sql" data-title="7. Yangi mahsulot (INSERT)" data-desc="Katalogga yangi mahsulot qo‘shing: id = 11, nomi «Asal, 500 g», toifa «Shirinliklar», narx 48000, tannarx 36000, qoldiq 30. Tekshiruv butun jadval holatini solishtiradi." data-rows="4" data-tekshir="SELECT * FROM Mahsulotlar ORDER BY id">
+  <script type="text/plain" class="baza">
+CREATE TABLE Mahsulotlar (id INTEGER PRIMARY KEY, nomi TEXT NOT NULL, toifa TEXT, narx INTEGER, tannarx INTEGER, qoldiq INTEGER);
+INSERT INTO Mahsulotlar VALUES
+ (1,'Choy (ko‘k), 100 g','Ichimliklar',18000,13000,120),(2,'Qahva, 250 g','Ichimliklar',65000,48000,40),
+ (3,'Mineral suv, 1 l','Ichimliklar',5000,3200,300),(4,'Guruch, 1 kg','Oziq-ovqat',22000,17000,200),
+ (5,'Un, 2 kg','Oziq-ovqat',19000,15000,150),(6,'Paxta yog‘i, 1 l','Oziq-ovqat',24000,19500,90),
+ (7,'Shokolad','Shirinliklar',15000,10000,80),(8,'Pishiriq to‘plami','Shirinliklar',42000,30000,25),
+ (9,'Kir yuvish kukuni','Maishiy kimyo',56000,41000,35),(10,'Idish yuvish vositasi','Maishiy kimyo',17000,11500,60);
+  </script>
+  <script type="text/plain" class="kod">
+INSERT INTO Mahsulotlar (id, nomi, toifa, narx, tannarx, qoldiq)
+VALUES ();
+SELECT * FROM Mahsulotlar;
+  </script>
+  <script type="text/plain" class="yechim">
+INSERT INTO Mahsulotlar (id, nomi, toifa, narx, tannarx, qoldiq) VALUES (11, 'Asal, 500 g', 'Shirinliklar', 48000, 36000, 30);
+  </script></div>
+
+  <div class="w-sql" data-title="8. Narxlarni indeksatsiya qilish (UPDATE)" data-desc="Ta’minotchi ichimliklar narxini oshirdi. Faqat «Ichimliklar» toifasidagi mahsulotlar narxini 10% ga oshiring. Butun son qolishi uchun narx * 110 / 100 ko‘rinishida yozing. Diqqat: WHERE’siz UPDATE barcha tovarlarni o‘zgartiradi!" data-rows="4" data-tekshir="SELECT id, narx FROM Mahsulotlar ORDER BY id">
+  <script type="text/plain" class="baza">
+CREATE TABLE Mahsulotlar (id INTEGER PRIMARY KEY, nomi TEXT NOT NULL, toifa TEXT, narx INTEGER, tannarx INTEGER, qoldiq INTEGER);
+INSERT INTO Mahsulotlar VALUES
+ (1,'Choy (ko‘k), 100 g','Ichimliklar',18000,13000,120),(2,'Qahva, 250 g','Ichimliklar',65000,48000,40),
+ (3,'Mineral suv, 1 l','Ichimliklar',5000,3200,300),(4,'Guruch, 1 kg','Oziq-ovqat',22000,17000,200),
+ (5,'Un, 2 kg','Oziq-ovqat',19000,15000,150),(6,'Paxta yog‘i, 1 l','Oziq-ovqat',24000,19500,90),
+ (7,'Shokolad','Shirinliklar',15000,10000,80),(8,'Pishiriq to‘plami','Shirinliklar',42000,30000,25),
+ (9,'Kir yuvish kukuni','Maishiy kimyo',56000,41000,35),(10,'Idish yuvish vositasi','Maishiy kimyo',17000,11500,60);
+  </script>
+  <script type="text/plain" class="kod">
+UPDATE Mahsulotlar
+SET narx = narx * 110 / 100;
+SELECT * FROM Mahsulotlar;
+  </script>
+  <script type="text/plain" class="yechim">
+UPDATE Mahsulotlar SET narx = narx * 110 / 100 WHERE toifa = 'Ichimliklar';
+  </script></div>
+
+  <div class="w-sql" data-title="9. Hali xarid qilmagan mijozlar (LEFT JOIN)" data-desc="Ro‘yxatdan o‘tgan, lekin birorta ham buyurtma bermagan mijozlarning ismini chiqaring — marketolog ularga birinchi xarid uchun chegirma yuboradi." data-rows="5">
+  <script type="text/plain" class="baza">
+CREATE TABLE Mijozlar (id INTEGER PRIMARY KEY, ism TEXT NOT NULL, shahar TEXT);
+INSERT INTO Mijozlar VALUES
+ (1,'Aziz Karimov','Andijon'),(2,'Malika Yusupova','Asaka'),(3,'Jasur Tursunov','Andijon'),
+ (4,'Dilnoza Ergasheva','Xonobod'),(5,'Bobur Aliyev','Andijon'),(6,'Sevara Qodirova','Shahrixon'),
+ (7,'Otabek Rahimov','Asaka'),(8,'Nilufar Saidova','Andijon'),(9,'Ulug‘bek Sobirov','Xonobod');
+CREATE TABLE Mahsulotlar (id INTEGER PRIMARY KEY, nomi TEXT NOT NULL, toifa TEXT, narx INTEGER, tannarx INTEGER, qoldiq INTEGER);
+INSERT INTO Mahsulotlar VALUES
+ (1,'Choy (ko‘k), 100 g','Ichimliklar',18000,13000,120),(2,'Qahva, 250 g','Ichimliklar',65000,48000,40),
+ (3,'Mineral suv, 1 l','Ichimliklar',5000,3200,300),(4,'Guruch, 1 kg','Oziq-ovqat',22000,17000,200),
+ (5,'Un, 2 kg','Oziq-ovqat',19000,15000,150),(6,'Paxta yog‘i, 1 l','Oziq-ovqat',24000,19500,90),
+ (7,'Shokolad','Shirinliklar',15000,10000,80),(8,'Pishiriq to‘plami','Shirinliklar',42000,30000,25),
+ (9,'Kir yuvish kukuni','Maishiy kimyo',56000,41000,35),(10,'Idish yuvish vositasi','Maishiy kimyo',17000,11500,60);
+CREATE TABLE Xodimlar (id INTEGER PRIMARY KEY, ism TEXT NOT NULL, lavozim TEXT);
+INSERT INTO Xodimlar VALUES (1,'Rustam Hasanov','Kassir'),(2,'Gulnoza Mirzayeva','Sotuvchi'),(3,'Sardor Usmonov','Sotuvchi'),(4,'Kamola Nazarova','Menejer');
+CREATE TABLE Buyurtmalar (id INTEGER PRIMARY KEY, mijoz_id INTEGER REFERENCES Mijozlar(id), xodim_id INTEGER REFERENCES Xodimlar(id), sana TEXT);
+INSERT INTO Buyurtmalar VALUES
+ (1,1,2,'2026-09-02'),(2,3,2,'2026-09-05'),(3,2,3,'2026-09-11'),(4,5,1,'2026-09-18'),
+ (5,1,3,'2026-09-25'),(6,4,2,'2026-10-03'),(7,8,1,'2026-10-09'),(8,3,3,'2026-10-14'),
+ (9,6,2,'2026-10-21'),(10,1,1,'2026-10-28'),(11,7,3,'2026-11-04'),(12,5,2,'2026-11-12');
+CREATE TABLE BuyurtmaTarkibi (buyurtma_id INTEGER REFERENCES Buyurtmalar(id), mahsulot_id INTEGER REFERENCES Mahsulotlar(id), miqdor INTEGER, PRIMARY KEY (buyurtma_id, mahsulot_id));
+INSERT INTO BuyurtmaTarkibi VALUES
+ (1,1,2),(1,4,5),(1,7,3),(2,2,1),(2,3,6),(3,9,1),(3,10,2),(4,4,10),(4,5,4),(4,6,2),
+ (5,8,1),(5,2,2),(6,1,3),(6,7,4),(7,3,12),(7,5,2),(8,9,2),(8,6,3),(8,1,1),(9,8,2),
+ (10,4,3),(10,10,1),(10,2,1),(11,7,6),(11,3,4),(12,5,5),(12,6,4),(12,9,1);
+CREATE TABLE Tolovlar (id INTEGER PRIMARY KEY, buyurtma_id INTEGER REFERENCES Buyurtmalar(id), summa INTEGER, usul TEXT);
+INSERT INTO Tolovlar VALUES
+ (1,1,191000,'Karta'),(2,2,95000,'Naqd'),(3,3,90000,'Onlayn'),(4,4,344000,'Karta'),
+ (5,5,172000,'Onlayn'),(6,6,114000,'Naqd'),(7,7,98000,'Karta'),(8,8,202000,'Onlayn'),
+ (9,9,84000,'Naqd'),(10,10,148000,'Karta'),(11,11,110000,'Onlayn');
+  </script>
+  <script type="text/plain" class="kod">
+SELECT m.ism
+FROM Mijozlar m
+LEFT JOIN Buyurtmalar b ON b.mijoz_id = m.id
+  </script>
+  <script type="text/plain" class="yechim">
+SELECT m.ism FROM Mijozlar m LEFT JOIN Buyurtmalar b ON b.mijoz_id = m.id WHERE b.id IS NULL;
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td><code>WHERE shahar = Andijon</code></td><td>«no such column: Andijon» — qo‘shtirnoqsiz matn ustun nomi deb tushuniladi</td><td><code>WHERE shahar = 'Andijon'</code></td></tr>
+    <tr><td><code>UPDATE Mahsulotlar SET narx = 0;</code></td><td>WHERE yo‘q — <b>barcha</b> narxlar nolga aylandi</td><td>Avval <code>SELECT … WHERE</code> bilan tekshiring, keyin xuddi shu WHERE bilan UPDATE</td></tr>
+    <tr><td><code>JOIN Mijozlar m</code> (ON yo‘q)</td><td>Har bir buyurtma har bir mijoz bilan juftlanadi (12 × 9 = 108 qator)</td><td><code>JOIN Mijozlar m ON b.mijoz_id = m.id</code></td></tr>
+    <tr><td><code>WHERE SUM(summa) &gt; 100000</code></td><td>Xato: agregat WHERE’da ishlatilmaydi</td><td><code>GROUP BY … HAVING SUM(summa) &gt; 100000</code></td></tr>
+    <tr><td><code>SELECT toifa, nomi, COUNT(*) … GROUP BY toifa</code></td><td>«nomi» guruhda bir nechta — natija ma’nosiz (SQLite tasodifiy birini oladi)</td><td>SELECT’da faqat GROUP BY ustunlari va agregatlar</td></tr>
+    <tr><td><code>WHERE summa = NULL</code></td><td>Hech narsa topilmaydi</td><td><code>WHERE summa IS NULL</code></td></tr>
+    <tr><td>Bir buyurtmani <code>COUNT(*)</code> bilan JOIN’dan keyin sanash</td><td>Buyurtma tarkibidagi mahsulotlar soni sanaladi</td><td><code>COUNT(DISTINCT b.id)</code></td></tr>
+  </tbody></table></div>
+  <div class="w-sql" data-bug data-title="Bug hunt 🐞: 3 ta xatoni toping" data-desc="So‘rov Andijon shahridagi mijozlar ismini alifbo tartibida chiqarishi kerak edi. Unda 3 ta xato bor. Bajarib, xato xabarini o‘qing va tuzating." data-rows="4">
+  <script type="text/plain" class="baza">
+CREATE TABLE Mijozlar (id INTEGER PRIMARY KEY, ism TEXT NOT NULL, shahar TEXT);
+INSERT INTO Mijozlar VALUES
+ (1,'Aziz Karimov','Andijon'),(2,'Malika Yusupova','Asaka'),(3,'Jasur Tursunov','Andijon'),
+ (4,'Dilnoza Ergasheva','Xonobod'),(5,'Bobur Aliyev','Andijon'),(6,'Sevara Qodirova','Shahrixon'),
+ (7,'Otabek Rahimov','Asaka'),(8,'Nilufar Saidova','Andijon'),(9,'Ulug‘bek Sobirov','Xonobod');
+CREATE TABLE Mahsulotlar (id INTEGER PRIMARY KEY, nomi TEXT NOT NULL, toifa TEXT, narx INTEGER, tannarx INTEGER, qoldiq INTEGER);
+INSERT INTO Mahsulotlar VALUES
+ (1,'Choy (ko‘k), 100 g','Ichimliklar',18000,13000,120),(2,'Qahva, 250 g','Ichimliklar',65000,48000,40),
+ (3,'Mineral suv, 1 l','Ichimliklar',5000,3200,300),(4,'Guruch, 1 kg','Oziq-ovqat',22000,17000,200),
+ (5,'Un, 2 kg','Oziq-ovqat',19000,15000,150),(6,'Paxta yog‘i, 1 l','Oziq-ovqat',24000,19500,90),
+ (7,'Shokolad','Shirinliklar',15000,10000,80),(8,'Pishiriq to‘plami','Shirinliklar',42000,30000,25),
+ (9,'Kir yuvish kukuni','Maishiy kimyo',56000,41000,35),(10,'Idish yuvish vositasi','Maishiy kimyo',17000,11500,60);
+CREATE TABLE Xodimlar (id INTEGER PRIMARY KEY, ism TEXT NOT NULL, lavozim TEXT);
+INSERT INTO Xodimlar VALUES (1,'Rustam Hasanov','Kassir'),(2,'Gulnoza Mirzayeva','Sotuvchi'),(3,'Sardor Usmonov','Sotuvchi'),(4,'Kamola Nazarova','Menejer');
+CREATE TABLE Buyurtmalar (id INTEGER PRIMARY KEY, mijoz_id INTEGER REFERENCES Mijozlar(id), xodim_id INTEGER REFERENCES Xodimlar(id), sana TEXT);
+INSERT INTO Buyurtmalar VALUES
+ (1,1,2,'2026-09-02'),(2,3,2,'2026-09-05'),(3,2,3,'2026-09-11'),(4,5,1,'2026-09-18'),
+ (5,1,3,'2026-09-25'),(6,4,2,'2026-10-03'),(7,8,1,'2026-10-09'),(8,3,3,'2026-10-14'),
+ (9,6,2,'2026-10-21'),(10,1,1,'2026-10-28'),(11,7,3,'2026-11-04'),(12,5,2,'2026-11-12');
+CREATE TABLE BuyurtmaTarkibi (buyurtma_id INTEGER REFERENCES Buyurtmalar(id), mahsulot_id INTEGER REFERENCES Mahsulotlar(id), miqdor INTEGER, PRIMARY KEY (buyurtma_id, mahsulot_id));
+INSERT INTO BuyurtmaTarkibi VALUES
+ (1,1,2),(1,4,5),(1,7,3),(2,2,1),(2,3,6),(3,9,1),(3,10,2),(4,4,10),(4,5,4),(4,6,2),
+ (5,8,1),(5,2,2),(6,1,3),(6,7,4),(7,3,12),(7,5,2),(8,9,2),(8,6,3),(8,1,1),(9,8,2),
+ (10,4,3),(10,10,1),(10,2,1),(11,7,6),(11,3,4),(12,5,5),(12,6,4),(12,9,1);
+CREATE TABLE Tolovlar (id INTEGER PRIMARY KEY, buyurtma_id INTEGER REFERENCES Buyurtmalar(id), summa INTEGER, usul TEXT);
+INSERT INTO Tolovlar VALUES
+ (1,1,191000,'Karta'),(2,2,95000,'Naqd'),(3,3,90000,'Onlayn'),(4,4,344000,'Karta'),
+ (5,5,172000,'Onlayn'),(6,6,114000,'Naqd'),(7,7,98000,'Karta'),(8,8,202000,'Onlayn'),
+ (9,9,84000,'Naqd'),(10,10,148000,'Karta'),(11,11,110000,'Onlayn');
+  </script>
+  <script type="text/plain" class="kod">
+SELECT ism FORM Mijozlar
+WHERE shahar = Andijon
+ORDER ism;
+  </script>
+  <script type="text/plain" class="yechim">
+SELECT ism FROM Mijozlar WHERE shahar = 'Andijon' ORDER BY ism;
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: eng foydali TOP-3 mahsulot</h3>
+    <p>Direktor savdo hajmi emas, <b>foyda</b> qiziqtiradi. Har bir mahsulot uchun: <code>nomi</code>, jami sotilgan miqdor (<code>sotildi</code>) va jami yalpi foyda (<code>foyda</code> = miqdor × (narx − tannarx)) ni hisoblang. Foyda bo‘yicha kamayish tartibida <b>faqat birinchi 3 tasini</b> chiqaring. <span class="xp">+50 XP</span></p>
+    <p><b>Maslahat:</b> BuyurtmaTarkibi va Mahsulotlar jadvallarini JOIN qiling, <code>GROUP BY p.id</code>, keyin <code>ORDER BY foyda DESC LIMIT 3</code>. Bajarganingizdan keyin TOP-3 ni eng ko‘p <b>dona</b> sotilgan mahsulot bilan solishtiring — qanday xulosa chiqarasiz?</p>
+    <div class="w-sql" data-title="TOP-3 foydali mahsulot" data-rows="8">
+    <script type="text/plain" class="baza">
+CREATE TABLE Mijozlar (id INTEGER PRIMARY KEY, ism TEXT NOT NULL, shahar TEXT);
+INSERT INTO Mijozlar VALUES
+ (1,'Aziz Karimov','Andijon'),(2,'Malika Yusupova','Asaka'),(3,'Jasur Tursunov','Andijon'),
+ (4,'Dilnoza Ergasheva','Xonobod'),(5,'Bobur Aliyev','Andijon'),(6,'Sevara Qodirova','Shahrixon'),
+ (7,'Otabek Rahimov','Asaka'),(8,'Nilufar Saidova','Andijon'),(9,'Ulug‘bek Sobirov','Xonobod');
+CREATE TABLE Mahsulotlar (id INTEGER PRIMARY KEY, nomi TEXT NOT NULL, toifa TEXT, narx INTEGER, tannarx INTEGER, qoldiq INTEGER);
+INSERT INTO Mahsulotlar VALUES
+ (1,'Choy (ko‘k), 100 g','Ichimliklar',18000,13000,120),(2,'Qahva, 250 g','Ichimliklar',65000,48000,40),
+ (3,'Mineral suv, 1 l','Ichimliklar',5000,3200,300),(4,'Guruch, 1 kg','Oziq-ovqat',22000,17000,200),
+ (5,'Un, 2 kg','Oziq-ovqat',19000,15000,150),(6,'Paxta yog‘i, 1 l','Oziq-ovqat',24000,19500,90),
+ (7,'Shokolad','Shirinliklar',15000,10000,80),(8,'Pishiriq to‘plami','Shirinliklar',42000,30000,25),
+ (9,'Kir yuvish kukuni','Maishiy kimyo',56000,41000,35),(10,'Idish yuvish vositasi','Maishiy kimyo',17000,11500,60);
+CREATE TABLE Xodimlar (id INTEGER PRIMARY KEY, ism TEXT NOT NULL, lavozim TEXT);
+INSERT INTO Xodimlar VALUES (1,'Rustam Hasanov','Kassir'),(2,'Gulnoza Mirzayeva','Sotuvchi'),(3,'Sardor Usmonov','Sotuvchi'),(4,'Kamola Nazarova','Menejer');
+CREATE TABLE Buyurtmalar (id INTEGER PRIMARY KEY, mijoz_id INTEGER REFERENCES Mijozlar(id), xodim_id INTEGER REFERENCES Xodimlar(id), sana TEXT);
+INSERT INTO Buyurtmalar VALUES
+ (1,1,2,'2026-09-02'),(2,3,2,'2026-09-05'),(3,2,3,'2026-09-11'),(4,5,1,'2026-09-18'),
+ (5,1,3,'2026-09-25'),(6,4,2,'2026-10-03'),(7,8,1,'2026-10-09'),(8,3,3,'2026-10-14'),
+ (9,6,2,'2026-10-21'),(10,1,1,'2026-10-28'),(11,7,3,'2026-11-04'),(12,5,2,'2026-11-12');
+CREATE TABLE BuyurtmaTarkibi (buyurtma_id INTEGER REFERENCES Buyurtmalar(id), mahsulot_id INTEGER REFERENCES Mahsulotlar(id), miqdor INTEGER, PRIMARY KEY (buyurtma_id, mahsulot_id));
+INSERT INTO BuyurtmaTarkibi VALUES
+ (1,1,2),(1,4,5),(1,7,3),(2,2,1),(2,3,6),(3,9,1),(3,10,2),(4,4,10),(4,5,4),(4,6,2),
+ (5,8,1),(5,2,2),(6,1,3),(6,7,4),(7,3,12),(7,5,2),(8,9,2),(8,6,3),(8,1,1),(9,8,2),
+ (10,4,3),(10,10,1),(10,2,1),(11,7,6),(11,3,4),(12,5,5),(12,6,4),(12,9,1);
+CREATE TABLE Tolovlar (id INTEGER PRIMARY KEY, buyurtma_id INTEGER REFERENCES Buyurtmalar(id), summa INTEGER, usul TEXT);
+INSERT INTO Tolovlar VALUES
+ (1,1,191000,'Karta'),(2,2,95000,'Naqd'),(3,3,90000,'Onlayn'),(4,4,344000,'Karta'),
+ (5,5,172000,'Onlayn'),(6,6,114000,'Naqd'),(7,7,98000,'Karta'),(8,8,202000,'Onlayn'),
+ (9,9,84000,'Naqd'),(10,10,148000,'Karta'),(11,11,110000,'Onlayn');
+    </script>
+    <script type="text/plain" class="kod">
+SELECT p.nomi,
+       SUM(t.miqdor) AS sotildi
+FROM BuyurtmaTarkibi t
+JOIN Mahsulotlar p ON p.id = t.mahsulot_id
+-- davom ettiring
+    </script>
+    <script type="text/plain" class="yechim">
+SELECT p.nomi, SUM(t.miqdor) AS sotildi, SUM(t.miqdor * (p.narx - p.tannarx)) AS foyda
+FROM BuyurtmaTarkibi t JOIN Mahsulotlar p ON p.id = t.mahsulot_id
+GROUP BY p.id ORDER BY foyda DESC LIMIT 3;
+    </script></div>
+    <details class="qa"><summary>Iqtisodiy xulosa (yechgandan keyin oching)</summary><p>Eng ko‘p dona sotilgan tovar — mineral suv, lekin uning bir donasidagi ustama kichik, shuning uchun u foyda bo‘yicha TOP-3 ga kirmaydi. Foydani asosan guruch, qahva va shokolad keltirmoqda. Xulosa: <b>«ko‘p sotiladi» ≠ «ko‘p foyda keltiradi»</b>. Assortiment va reklama qarorlarini foyda (marja) hisobotiga tayanib qabul qilish kerak — buni ma’lumotlar bazasisiz aniqlash qiyin.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"«Har bir shahar bo‘yicha mijozlar soni» qaysi so‘rov bilan topiladi?","o":["<code>SELECT shahar, COUNT(*) FROM Mijozlar GROUP BY shahar;</code>","<code>SELECT COUNT(shahar) FROM Mijozlar;</code>","<code>SELECT shahar FROM Mijozlar ORDER BY shahar;</code>","<code>SELECT * FROM Mijozlar WHERE COUNT(*) &gt; 0;</code>"],"a":0,"e":"Guruhlash ustuni + agregat funksiya."},
+   {"q":"Buyurtmalar jadvalidagi <code>mijoz_id</code> ustuni qanday kalit?","o":["Tashqi kalit (FK)","Birlamchi kalit (PK)","Kompozit kalit","Kalit emas"],"a":0,"e":"U Mijozlar jadvalining PK siga havola qiladi."},
+   {"q":"<code>UPDATE Mahsulotlar SET qoldiq = 0;</code> bajarilsa nima bo‘ladi?","o":["Barcha mahsulotlar qoldig‘i 0 ga teng bo‘ladi","Faqat birinchi mahsulot o‘zgaradi","Xato chiqadi","Hech narsa o‘zgarmaydi"],"a":0,"e":"WHERE yo‘q — barcha qatorlarga ta’sir qiladi."},
+   {"q":"Agregat natijasi bo‘yicha guruhlarni filtrlash uchun qaysi kalit so‘z?","o":["HAVING","WHERE","ORDER BY","LIMIT"],"a":0,"e":"WHERE — guruhlashdan oldin qatorlarni, HAVING — guruhlashdan keyin guruhlarni filtrlaydi."},
+   {"q":"Buyurtmasi yo‘q mijozlarni ham ro‘yxatda saqlab qolish uchun qaysi birlashtirish kerak?","o":["<code>Mijozlar LEFT JOIN Buyurtmalar</code>","<code>Mijozlar JOIN Buyurtmalar</code>","<code>Buyurtmalar JOIN Mijozlar</code>","GROUP BY"],"a":0,"e":"LEFT JOIN chap jadvalning barcha qatorlarini saqlaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Savdo korxonasi bazasida qanday jadvallar bo‘lishi kerak va nega bog‘lovchi jadval qo‘shildi?</summary><p>Mijozlar, Mahsulotlar, Xodimlar, Buyurtmalar, To‘lovlar. Bitta buyurtmada ko‘p mahsulot va bitta mahsulot ko‘p buyurtmada bo‘lgani uchun (M:N) BuyurtmaTarkibi bog‘lovchi jadvali kerak.</p></details>
+    <details class="qa"><summary>Kompozit birlamchi kalit nima? Misol keltiring.</summary><p>Bir nechta ustundan tashkil topgan PK. BuyurtmaTarkibi’da (buyurtma_id, mahsulot_id) juftligi takrorlanmaydi, lekin har biri alohida takrorlanishi mumkin.</p></details>
+    <details class="qa"><summary>SQL so‘rov qismlarining yozilish tartibini ayting.</summary><p>SELECT → FROM → JOIN → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT.</p></details>
+    <details class="qa"><summary>WHERE va HAVING farqi nimada?</summary><p>WHERE guruhlashdan oldin alohida qatorlarni filtrlaydi va agregatlarni ishlatolmaydi; HAVING guruhlashdan keyin guruhlarni agregat natijasi bo‘yicha filtrlaydi.</p></details>
+    <details class="qa"><summary>JOIN va LEFT JOIN natijalari qanday farq qiladi?</summary><p>JOIN faqat ikkala jadvalda mos juftligi bor qatorlarni qaytaradi; LEFT JOIN chap jadvalning barcha qatorlarini saqlaydi, moslik bo‘lmasa o‘ng tomondagi ustunlar NULL bo‘ladi.</p></details>
+    <details class="qa"><summary>SQL agregat funksiyalari va ularning Excel’dagi o‘xshashlari qaysilar?</summary><p>COUNT — COUNT/COUNTA, SUM — SUM, AVG — AVERAGE, MIN — MIN, MAX — MAX. GROUP BY esa Pivot Table’ga o‘xshaydi.</p></details>
+    <details class="qa"><summary>UPDATE va DELETE ni xavfsiz bajarish uchun qanday qoida bor?</summary><p>Avval xuddi shu WHERE sharti bilan SELECT qilib, qaysi qatorlar o‘zgarishini ko‘rish; muhim bazalarda — tranzaksiya ichida bajarish va zaxira nusxaga ega bo‘lish.</p></details>
+    <details class="qa"><summary>Nega «eng ko‘p sotilgan» va «eng foydali» mahsulot har xil bo‘lishi mumkin?</summary><p>Foyda = miqdor × (narx − tannarx). Arzon, kichik ustamali tovar ko‘p sotilsa ham kam foyda beradi; qimmatroq, ustamasi katta tovar kam sotilsa ham ko‘proq foyda keltirishi mumkin.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim topshirig‘i (6 soat): <b>«“Savdo korxonasi” uchun ma’lumotlar bazasi modelini ishlab chiqing, kamida quyidagi jadvallarni yarating: Mijozlar; Mahsulotlar; Xodimlar; Buyurtmalar; To‘lovlar. 1. Har bir jadvalning maydonlarini aniqlang. 2. Primary Key va Foreign Keylarni belgilang. 3. Jadvallar o‘rtasidagi bog‘lanishlarni aniqlang. 4. ER-diagramma yarating. 5. Kamida 10 ta namunaviy yozuv kiriting. 6. 5 ta ma’lumot qidirish so‘rovini ishlab chiqing.»</b></p>
+  <p>Ma’ruzada loyihalagan modelingizni amalda quring:</p>
+  <ol class="num-list">
+    <li>Bepul <b>DB Browser for SQLite</b> dasturida (yoki shu sahifadagi istalgan SQL oynasida) yangi baza yarating va barcha jadvallarni <code>CREATE TABLE</code> bilan, PK, FK, NOT NULL va CHECK cheklovlari bilan yozing.</li>
+    <li>Har bir jadvalga kamida 10 ta namunaviy yozuv kiriting (shartli ismlar va narxlar; real shaxslarning ma’lumotlarini ishlatmang).</li>
+    <li>Variantingizdagi 5 ta biznes-savolga javob beruvchi SELECT so‘rovlarini yozing: kamida bittasida WHERE + ORDER BY, bittasida GROUP BY, bittasida JOIN bo‘lsin.</li>
+    <li>Har bir so‘rov natijasining ekran rasmini oling va ostiga 1–2 gaplik iqtisodiy xulosa yozing.</li>
+    <li>ER-diagramma, SQL skript (.sql fayl) va hisobotni bitta papkada topshiring.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: 5 ta biznes-savol"><script type="application/json">
+  ["Oziq-ovqat do‘koni: TOP-5 sotilgan mahsulot; har bir kassir tushumi; to‘lanmagan buyurtmalar; Asaka mijozlari; oylik tushum.","Dorixona: retseptli dorilar ro‘yxati; muddati 3 oy ichida tugaydigan dorilar; har bir farmatsevt savdosi; eng faol mijoz; toifalar bo‘yicha o‘rtacha narx.","Kitob do‘koni: har bir janr bo‘yicha sotuv; omborda 5 tadan kam qolgan kitoblar; eng ko‘p kitob olgan mijoz; mualliflar bo‘yicha tushum; oktyabr buyurtmalari.","Maishiy texnika do‘koni: kafolati tugagan mahsulotlar; brendlar bo‘yicha tushum; nasiya (bo‘lib to‘lash) buyurtmalari; sotuvchi reytingi; eng qimmat 3 mahsulot.","Kiyim butigi: o‘lchamlar bo‘yicha qoldiq; mavsumiy chegirmadagi tovarlar; qaytarilgan buyurtmalar; har bir oy tushumi; hali xarid qilmagan mijozlar.","Qurilish mollari do‘koni: yetkazib berilmagan buyurtmalar; tonna/qop bo‘yicha eng ko‘p sotilgan material; ulgurji mijozlar tushumi; ta’minotchilar ro‘yxati; to‘lov usullari ulushi.","Mebel sexi: buyurtma bo‘yicha tayyorlanayotgan mahsulotlar; material sarfi; har bir usta ishlab chiqargan mahsulot; avans to‘langan buyurtmalar; eng foydali mahsulot.","Avtoehtiyot qismlar do‘koni: model bo‘yicha mos qismlar; kam qolgan qismlar; eng ko‘p qaytadigan mijozlar; tushum bo‘yicha TOP-3 toifa; har bir hafta savdosi.","Telefon do‘koni: IMEI bo‘yicha sotilgan qurilma tarixi; brendlar bo‘yicha sotuv; aksessuarlar ulushi; nasiya to‘lovlari qarzdorligi; sotuvchilar reytingi.","Gul do‘koni: bayram kunlari savdosi; kuryerlar bo‘yicha yetkazishlar soni; buyurtma o‘rtacha summasi; eng mashhur guldasta; bekor qilingan buyurtmalar.","Kanselyariya do‘koni: maktablarga ulgurji sotuv; sentyabr oyidagi TOP-10 tovar; har bir mijoz qarzi; chegirmali tovarlar; toifalar bo‘yicha marja.","Telegram-do‘kon (hunarmandchilik): har bir usta tushumi; viloyatlar bo‘yicha buyurtmalar; onlayn to‘lov ulushi; hali to‘lanmagan buyurtmalar; eng ko‘p sotilgan buyum."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Jadvallar CREATE TABLE bilan to‘g‘ri yaratilgan, PK/FK va cheklovlar bor</td><td>1,5</td></tr>
+    <tr><td>Har bir jadvalda kamida 10 ta mantiqan to‘g‘ri yozuv</td><td>1</td></tr>
+    <tr><td>5 ta so‘rov xatosiz ishlaydi va savolga aniq javob beradi (WHERE, GROUP BY, JOIN qo‘llangan)</td><td>1,5</td></tr>
+    <tr><td>ER-diagramma va har bir natija bo‘yicha iqtisodiy xulosa</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Loyiha birinchi</b>Jadvallar, PK, FK va M:N uchun bog‘lovchi jadval — so‘rovlardan oldin.</div>
+    <div><b>CREATE + cheklovlar</b>NOT NULL, CHECK, REFERENCES noto‘g‘ri ma’lumotni bazaga kiritmaydi.</div>
+    <div><b>SELECT anatomiyasi</b>SELECT → FROM → JOIN → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT.</div>
+    <div><b>Hisobotlar</b>COUNT, SUM, AVG + GROUP BY — SQL’dagi «Pivot Table».</div>
+    <div><b>JOIN</b>FK = PK sharti bilan; LEFT JOIN «yo‘q narsalarni» (NULL) topishga yordam beradi.</div>
+    <div><b>Ehtiyot bo‘ling</b>UPDATE/DELETE’dan oldin SELECT; NULL — faqat IS NULL bilan.</div>
+    <div><b>Iqtisodiy xulosa</b>Ko‘p sotilgan ≠ ko‘p foyda: qarorlar marja hisobotiga tayansin.</div>
+  </div>
+</section>

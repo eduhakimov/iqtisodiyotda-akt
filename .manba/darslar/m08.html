@@ -1,0 +1,396 @@
+<!--meta
+{
+  "lead": "Bank ilovasi sizga kredit limitini bir soniyada hisoblaydi, Uzum «sizga yoqishi mumkin» deb mahsulot tavsiya qiladi, chat-bot hisobot yozib beradi. Bularning barchasini «sun’iy intellekt» deyishadi. Lekin aslida intellekt nima? Mashina «o‘ylaydimi» yoki faqat o‘ylayotgandek ko‘rinadimi? Bu darsda sun’iy intellektning asosiy ta’riflari va ular atrofidagi ilmiy bahslar, <b>zaif va kuchli</b> SI farqi, SI’ning haqiqiy imkoniyatlari va chegaralarini o‘rganasiz.",
+  "goals": [
+    "sun’iy intellektning turli ta’riflarini (Makkarti, Tyuring, Rassel–Norvig, xalqaro tashkilotlar) taqqoslay olasiz",
+    "Tyuring testi va «Xitoy xonasi» fikriy tajribasining mohiyatini va ular nimani isbotlamoqchi ekanini tushuntira olasiz",
+    "zaif (tor) SI, kuchli SI va umumiy SI (AGI) tushunchalarini farqlab, real tizimlarni tasniflay olasiz",
+    "mashinali o‘qitish, chuqur o‘qitish va generativ SI o‘rtasidagi munosabatni sxema bilan ko‘rsata olasiz",
+    "SI’ning iqtisodiyotdagi imkoniyatlarini va cheklovlarini (ma’lumotga bog‘liqlik, gallyutsinatsiya, tarafkashlik, tushuntirib bo‘lmaslik) misollar bilan asoslay olasiz"
+  ],
+  "z": "O‘ylaydimi yoki o‘xshatadimi?",
+  "pyto": "Bugungi darsda ko‘p bahs bo‘ladi va bu normal: olimlar ham «intellekt»ning yagona ta’rifiga kelishmagan. Muhimi — har bir fikrning <b>dalilini</b> so‘rashni o‘rganing."
+}
+-->
+<div class="hook"><b class="q">Kalkulyator — intellektmi?</b><p>Kalkulyator 7 xonali sonlarni siz hech qachon ulgurmaydigan tezlikda ko‘paytiradi. Lekin hech kim uni «aqlli» demaydi. Spam-filtr esa xatlarni o‘zi o‘rgangan namunalar asosida ajratadi — uni ko‘pincha SI deyishadi. Chat-bot esa siz bilan suhbatlashadi, she’r yozadi, biznes-reja tuzadi — lekin o‘zi yozganini «tushunadimi»? Chegarani qayerdan o‘tkazamiz? Bu savol 70 yildan ortiq vaqtdan beri olimlarni bahslashtirib keladi.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Sun’iy intellekt (artificial intelligence, AI)","d":"Odatda inson intellekti talab qiladigan vazifalarni (o‘rganish, idrok etish, xulosa chiqarish, qaror qabul qilish) bajaruvchi kompyuter tizimlarini yaratish fani va texnologiyasi."},
+   {"t":"Tyuring testi","d":"A. Tyuring 1950-yilda taklif qilgan «taqlid o‘yini»: agar suhbatdosh matn orqali mashinani insondan ajrata olmasa, mashina «o‘ylay oladi» deb hisoblash mumkinmi?"},
+   {"t":"Xitoy xonasi","d":"J. Serl 1980-yilda taklif qilgan fikriy tajriba: qoidalar kitobi bo‘yicha xitoycha javob beruvchi odam xitoy tilini tushunmaydi — demak, belgilarni qayta ishlash tushunish emas."},
+   {"t":"Zaif (tor) SI (weak / narrow AI)","d":"Bitta yoki tor doiradagi vazifani bajaruvchi tizim: tarjima, yuzni tanish, kredit skoringi. Bugungi barcha real SI tizimlari shu turga kiradi."},
+   {"t":"Kuchli SI (strong AI)","d":"Serl talqinida: to‘g‘ri dasturlangan kompyuter haqiqatan aqlga, tushunishga, ongga ega bo‘ladi degan falsafiy qarash."},
+   {"t":"Umumiy SI (AGI)","d":"Istalgan intellektual vazifani inson darajasida o‘rganib bajara oladigan gipotetik tizim. Hozircha mavjud emas; qachon va umuman yaratilishi bahsli."},
+   {"t":"Mashinali o‘qitish (machine learning)","d":"SI yo‘nalishi: tizim qoidalarni dasturchidan emas, ma’lumotlardagi qonuniyatlardan o‘rganadi."},
+   {"t":"Chuqur o‘qitish (deep learning)","d":"Ko‘p qatlamli sun’iy neyron tarmoqlarga asoslangan mashinali o‘qitish: rasm, nutq, matn bilan ishlashda katta yutuqlar bergan."},
+   {"t":"Generativ SI (generative AI)","d":"Yangi kontent — matn, rasm, ovoz, kod — yaratuvchi modellar. Masalan, katta til modellari asosidagi chat-botlar."},
+   {"t":"Gallyutsinatsiya","d":"Generativ model ishonchli ohangda, lekin noto‘g‘ri yoki to‘qima ma’lumot berishi (mavjud bo‘lmagan manba, noto‘g‘ri raqam)."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ta’riflar va bahslar" data-sub="8.1-mavzu">
+  <h2>Sun’iy intellektning asosiy ta’rifi va ilmiy bahslar</h2>
+  <p class="lead-p">«Sun’iy intellekt» atamasi 1955-yilda Jon Makkarti va hamkasblarining (M. Minski, N. Rochester, K. Shennon) Dartmut kollejidagi yozgi ilmiy seminar uchun yozgan taklifnomasida paydo bo‘ldi; seminar 1956-yilda o‘tdi va bu yil SI’ning fan sifatida «tug‘ilgan yili» deb hisoblanadi. O‘shandan beri yagona ta’rif yo‘q — chunki «intellekt»ning o‘zi ham turlicha tushuniladi.</p>
+
+  <div class="callout def"><span class="ct">Ishchi ta’rif</span><p><strong>Sun’iy intellekt</strong> — odatda inson aqlini talab qiladigan vazifalarni (o‘rganish, idrok etish, tilni tushunish, mulohaza yuritish, qaror qabul qilish) bajara oladigan kompyuter tizimlari va ularni yaratish bilan shug‘ullanuvchi fan sohasi.</p></div>
+
+  <h3>Turli yondashuvlardagi ta’riflar</h3>
+  <div class="table-wrap"><div class="cap">8.1-jadval. SI ta’riflarining asosiy yondashuvlari</div>
+  <table><thead><tr><th>Yondashuv</th><th>Mazmuni</th><th>Nimaga urg‘u beradi?</th></tr></thead><tbody>
+    <tr><td><b>Muhandislik</b> (J. Makkarti)</td><td>SI — aqlli mashinalar, ayniqsa aqlli kompyuter dasturlarini yaratish fani va muhandisligi.</td><td>Natija beradigan tizim qurish</td></tr>
+    <tr><td><b>Xulq-atvor</b> (A. Tyuring, 1950)</td><td>«Mashina o‘ylay oladimi?» degan savol o‘rniga: u suhbatda o‘zini insondan farqlab bo‘lmaydigan darajada tuta oladimi?</td><td>Tashqi xatti-harakat</td></tr>
+    <tr><td><b>To‘rt yondashuv</b> (S. Rassel, P. Norvig darsligi)</td><td>SI ta’riflarini ikki o‘q bo‘yicha guruhlaydi: «fikrlash» yoki «harakat»; «insondek» yoki «ratsional» (optimal).</td><td>Maqsad: insonga o‘xshash yoki to‘g‘ri qaror</td></tr>
+    <tr><td><b>Agent</b> yondashuvi</td><td>SI — muhitni idrok etib, maqsadiga erishish uchun eng yaxshi harakatni tanlaydigan agent.</td><td>Idrok → qaror → harakat sikli</td></tr>
+    <tr><td><b>Siyosat va huquq</b> (xalqaro tashkilotlar, qonunlar)</td><td>SI tizimi — berilgan maqsadlar uchun kirish ma’lumotlaridan prognoz, tavsiya, kontent yoki qaror kabi natijalarni chiqaradigan, turli darajada avtonom ishlaydigan mashina tizimi.</td><td>Tartibga solish uchun aniq chegaralar</td></tr>
+  </tbody></table></div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 640 250" role="img" aria-label="Rassel–Norvig to‘rt yondashuvi">
+      <g font-family="Inter, sans-serif" text-anchor="middle" font-size="13">
+        <text x="250" y="22" fill="#6F8C80" font-size="12">insondek</text><text x="480" y="22" fill="#6F8C80" font-size="12">ratsional (optimal)</text>
+        <text x="70" y="90" fill="#6F8C80" font-size="12">fikrlash</text><text x="70" y="195" fill="#6F8C80" font-size="12">harakat</text>
+        <rect x="140" y="35" width="220" height="100" rx="14" fill="#10B981" fill-opacity=".1" stroke="#10B981"/>
+        <text x="250" y="70" fill="#10B981" font-weight="700">Insondek fikrlash</text><text x="250" y="92" fill="#6F8C80" font-size="11">kognitiv modellash:</text><text x="250" y="108" fill="#6F8C80" font-size="11">inson miyasi qanday ishlaydi?</text>
+        <rect x="370" y="35" width="220" height="100" rx="14" fill="#F59E0B" fill-opacity=".1" stroke="#F59E0B"/>
+        <text x="480" y="70" fill="#F59E0B" font-weight="700">Ratsional fikrlash</text><text x="480" y="92" fill="#6F8C80" font-size="11">mantiq qonunlari:</text><text x="480" y="108" fill="#6F8C80" font-size="11">to‘g‘ri xulosa chiqarish</text>
+        <rect x="140" y="145" width="220" height="100" rx="14" fill="#60A5FA" fill-opacity=".1" stroke="#60A5FA"/>
+        <text x="250" y="180" fill="#60A5FA" font-weight="700">Insondek harakat</text><text x="250" y="202" fill="#6F8C80" font-size="11">Tyuring testi:</text><text x="250" y="218" fill="#6F8C80" font-size="11">insondan farqlab bo‘lmaydimi?</text>
+        <rect x="370" y="145" width="220" height="100" rx="14" fill="#A78BFA" fill-opacity=".12" stroke="#A78BFA"/>
+        <text x="480" y="180" fill="#A78BFA" font-weight="700">Ratsional harakat</text><text x="480" y="202" fill="#6F8C80" font-size="11">ratsional agent:</text><text x="480" y="218" fill="#6F8C80" font-size="11">maqsadga eng yaxshi yo‘l</text>
+      </g>
+    </svg>
+    <figcaption><b>8.1-rasm.</b> SI ta’riflarining to‘rt guruhi. Zamonaviy muhandislik asosan pastki o‘ng — «ratsional agent» g‘oyasiga tayanadi.</figcaption>
+  </figure>
+
+  <h3>Asosiy ilmiy bahslar</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">🤔 1. Mashina o‘ylay oladimi?</h4><p style="margin:0">Tyuring bu savolni noaniq deb hisoblab, uni o‘lchanadigan sinov — <b>taqlid o‘yini</b> bilan almashtirishni taklif qildi. Tanqidchilar: insonni aldash — bu tushunish emas, ayyorlik bo‘lishi mumkin.</p></div>
+    <div class="card"><h4 style="margin-top:0">🧩 2. Simvolik yoki neyron?</h4><p style="margin:0"><b>Simvolik SI</b> bilimni qoida va mantiq ko‘rinishida yozadi («agar… bo‘lsa, unda…»). <b>Konneksionizm</b> esa miya neyronlaridan ilhomlangan tarmoqlar ma’lumotdan o‘zi o‘rganadi, deydi. Bugungi yutuqlar asosan ikkinchisiga tegishli, lekin bahs tugamagan.</p></div>
+    <div class="card"><h4 style="margin-top:0">🎨 3. Ijodkorlik bormi?</h4><p style="margin:0">XIX asrda Ada Lavleys hisoblash mashinasi «hech narsani yarata olmaydi, faqat biz buyurgan narsani bajaradi» degan fikrni yozgan. Tyuring bunga «Lavleys e’tirozi» deb javob qaytargan. Generativ SI bilan bu bahs yangi kuch oldi.</p></div>
+    <div class="card"><h4 style="margin-top:0">🪄 4. «SI effekti»</h4><p style="margin:0">Mashina biror vazifani o‘zlashtirgach, odamlar uni «bu shunchaki hisob-kitob» deb SI hisoblamay qo‘yadi: shaxmat, matnni tanish, marshrut qidirish. Natijada «intellekt» chegarasi doim surilib turadi.</p></div>
+  </div>
+
+  <div class="callout info"><span class="ct">O‘zbekistonda</span><p>SI davlat siyosati darajasida ham ko‘tarilgan: 2021-yil fevralida Prezidentning sun’iy intellekt texnologiyalarini jadal joriy etish uchun shart-sharoitlar yaratish to‘g‘risidagi qarori qabul qilingan, keyinchalik bu yo‘nalishda yangi hujjatlar ham chiqdi. Amaldagi matnlarni <b>lex.uz</b> da «sun’iy intellekt» deb qidirib toping — mustaqil ishingizda manba sifatida keltiring.</p></div>
+
+  <div class="w-match" data-title="Ta’rif va yondashuv"><script type="application/json">
+  [["«Agar suhbatda insondan farqlab bo‘lmasa…»","Xulq-atvor (Tyuring testi)"],["«Aqlli mashinalarni yaratish fani va muhandisligi»","Muhandislik (Makkarti)"],["«Maqsadga erishish uchun eng yaxshi harakatni tanlaydi»","Ratsional agent"],["«Bilim — qoidalar va mantiqiy belgilar»","Simvolik SI"],["«Neyronlarga o‘xshash tarmoq ma’lumotdan o‘rganadi»","Konneksionizm"],["«Prognoz, tavsiya yoki qaror chiqaradigan mashina tizimi»","Siyosat va huquqiy ta’rif"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Zaif va kuchli SI" data-sub="8.2-mavzu">
+  <h2>Kuchli sun’iy intellekt va zaif sun’iy intellekt o‘rtasidagi nazariy farq</h2>
+  <p class="lead-p">«Kuchli» va «zaif» SI atamalarini 1980-yilda faylasuf <b>Jon Serl</b> «Ong, miya va dasturlar» maqolasida aniq farqladi. Bu farq SI qanchalik «kuchli ishlashi» haqida emas — u <b>falsafiy</b> savol: mashina aqlni faqat <b>modellashtiradimi</b> yoki unga haqiqatan <b>egami</b>?</p>
+
+  <div class="table-wrap"><div class="cap">8.2-jadval. Zaif SI, kuchli SI va umumiy SI</div>
+  <table><thead><tr><th>Mezon</th><th>Zaif (tor) SI</th><th>Kuchli SI (Serl ma’nosida)</th><th>Umumiy SI (AGI)</th></tr></thead><tbody>
+    <tr><td>Asosiy da’vo</td><td>Kompyuter — aqlni o‘rganish va modellashtirish uchun foydali vosita</td><td>To‘g‘ri dastur haqiqiy tushunish va ongga ega bo‘ladi</td><td>Istalgan intellektual vazifani inson darajasida o‘rganib bajaradi</td></tr>
+    <tr><td>Savol turi</td><td>Muhandislik</td><td>Falsafa (ong, tushunish)</td><td>Imkoniyatlar ko‘lami (umumiylik)</td></tr>
+    <tr><td>Hozir mavjudmi?</td><td>Ha — barcha real tizimlar</td><td>Isbotlanmagan, bahsli</td><td>Yo‘q; muddatlari bo‘yicha mutaxassislar bir fikrda emas</td></tr>
+    <tr><td>Misollar</td><td>Kredit skoringi, yuzni tanish, tarjimon, shaxmat dasturi, chat-botlar</td><td>— (fikriy tajribalar mavzusi)</td><td>— (ilmiy-fantastika va tadqiqot maqsadi)</td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">Diqqat: ikki xil ma’no</span><p>Kundalik nutqda «kuchli SI» ko‘pincha «umumiy SI (AGI)» ma’nosida ishlatiladi. Ilmiy matnlarda farqlang: <b>Serl</b>ning kuchli SI’si — ong va tushunish haqidagi da’vo; <b>AGI</b> — imkoniyatlar kengligi haqida. Tizim juda ko‘p ishni qila olsa ham, uning «tushunishi» baribir bahsli bo‘lib qolishi mumkin.</p></div>
+
+  <h3>Fikriy tajriba: «Xitoy xonasi»</h3>
+  <p>Serl shunday tasavvur qiladi: xitoy tilini bilmaydigan odam yopiq xonada o‘tiribdi. Eshik tirqishidan xitoycha savol yozilgan qog‘oz kiradi. Xonada qalin <b>qoidalar kitobi</b> bor: «agar qog‘ozda mana bu belgilar bo‘lsa — mana bu belgilarni yozib qaytar». Odam qoidalarni aniq bajaradi va tashqaridagi xitoyliklar «xona xitoy tilini mukammal biladi!» deb o‘ylaydi. Lekin ichkaridagi odam bitta so‘zni ham tushunmaydi. Serlning xulosasi: <b>belgilarni qoida bo‘yicha qayta ishlash (sintaksis) — ma’noni tushunish (semantika) emas</b>. Quyida o‘zingiz xonaga kiring.</p>
+  <div class="card" id="m08-room">
+    <style>
+      #m08-room .m08-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:14px}
+      @media (max-width:720px){#m08-room .m08-g{grid-template-columns:1fr}}
+      #m08-room .m08-slip{font-size:1.6rem;padding:14px;border-radius:14px;background:var(--surface-2);border:1px dashed var(--line-2);text-align:center;letter-spacing:.06em}
+      #m08-room .m08-book button{display:flex;justify-content:space-between;gap:10px;width:100%;margin:5px 0;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font-size:1.05rem;text-align:left}
+      #m08-room .m08-book button:hover{border-color:var(--accent)}
+      #m08-room .m08-book button span:last-child{color:var(--accent)}
+      #m08-room .m08-log{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--code-bg);color:#E9F5EF;font:500 .88rem var(--f-mono);min-height:4.5em;white-space:pre-wrap}
+      #m08-room .m08-rev{margin-top:10px;display:none}
+      #m08-room .m08-rev.on{display:block}
+    </style>
+    <h4 style="margin-top:0">🚪 Xitoy xonasi simulyatori</h4>
+    <div class="m08-g">
+      <div><small style="color:var(--text-2)">Tirqishdan kirgan qog‘oz:</small><div class="m08-slip">—</div><p style="font-size:.85rem;color:var(--text-2)">Kitobdan aynan shu belgilar bilan boshlanadigan qoidani topib bosing — javob tashqariga chiqadi.</p><div class="row"><button class="btn sm primary m08-next" type="button">📨 Yangi savol</button><button class="btn sm m08-show" type="button">👁 Tarjimani ko‘rsatish</button></div></div>
+      <div><small style="color:var(--text-2)">📕 Qoidalar kitobi (agar → javob yoz):</small><div class="m08-book"></div></div>
+    </div>
+    <div class="m08-log">Tashqaridagi kuzatuvchi kutmoqda…</div>
+    <div class="m08-rev callout note"><span class="ct">Tarjima</span><div class="m08-tr"></div></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m08-room'); if(!w) return;
+    var Q=[["你好吗？","我很好，谢谢。","Qalaysiz?","Yaxshi, rahmat."],["你叫什么名字？","我叫小明。","Ismingiz nima?","Mening ismim Syao Min."],["今天天气怎么样？","今天天气很好。","Bugun havo qanday?","Bugun havo juda yaxshi."],["你会说中文吗？","会，我会说中文。","Xitoycha gapira olasizmi?","Ha, xitoycha gapira olaman."],["你喜欢茶吗？","我很喜欢茶。","Choyni yaxshi ko‘rasizmi?","Choyni juda yaxshi ko‘raman."]];
+    var book=w.querySelector('.m08-book'), slip=w.querySelector('.m08-slip'), log=w.querySelector('.m08-log'), rev=w.querySelector('.m08-rev'), cur=-1, n=0, ok=0;
+    var ord=Q.map(function(q,i){return i;}).sort(function(){return Math.random()-.5;});
+    ord.forEach(function(i){ var b=document.createElement('button'); b.type='button'; b.innerHTML='<span>'+Q[i][0]+'</span><span>→ '+Q[i][1]+'</span>'; b.dataset.i=i;
+      b.addEventListener('click',function(){ if(cur<0){ log.textContent='Avval «Yangi savol»ni bosing.'; return; } var right=+this.dataset.i===cur; n++; if(right) ok++;
+        log.textContent='Siz chiqargan javob: '+Q[+this.dataset.i][1]+'\nTashqaridagi kuzatuvchi: '+(right?'«Ajoyib! Xona xitoy tilini mukammal biladi!» 🤩':'«Hmm, javob savolga mos emas…» 🤨')+'\nNatija: '+ok+' / '+n+' to‘g‘ri javob';
+        if(n>=3&&ok>=3) log.textContent+='\n\nSavol: siz hozir xitoy tilini tushundingizmi? Yoki faqat qoidani bajardingizmi?'; cur=-1; }); book.appendChild(b); });
+    w.querySelector('.m08-next').addEventListener('click',function(){ cur=Math.floor(Math.random()*Q.length); slip.textContent=Q[cur][0]; rev.classList.remove('on'); });
+    w.querySelector('.m08-show').addEventListener('click',function(){ w.querySelector('.m08-tr').innerHTML=Q.map(function(q){return '<div>'+q[0]+' — <b>'+q[2]+'</b> → '+q[1]+' — <b>'+q[3]+'</b></div>';}).join('')+'<p style="margin:.6em 0 0">Siz tarjimani bilmasdan ham «to‘g‘ri» javob berdingiz. Serl aynan shuni aytadi: tashqaridan qaraganda tushunishga o‘xshagan xatti-harakat ichkarida tushunish borligini isbotlamaydi.</p>'; rev.classList.add('on'); });
+  })();
+  </script>
+
+  <h3>Serlga e’tirozlar</h3>
+  <div class="table-wrap"><div class="cap">8.3-jadval. Bahsning ikki tomoni</div>
+  <table><thead><tr><th>Serl tarafdorlari</th><th>Tanqidchilar (masalan, «tizim javobi»)</th></tr></thead><tbody>
+    <tr><td>Kompyuter faqat belgilarni qoida bo‘yicha almashtiradi, ma’no unga «tashqaridan» — odamlar tomonidan beriladi.</td><td>Xonadagi odam tushunmaydi, lekin <b>butun tizim</b> (odam + kitob + qog‘ozlar) tushunadi deyish mumkin.</td></tr>
+    <tr><td>Ong biologik jarayon; uni dastur bilan nusxalash — ob-havo modelidan yomg‘ir yog‘ishini kutish kabi.</td><td>Miya neyronlari ham alohida olganda «tushunmaydi» — tushunish ko‘plab oddiy jarayonlarning birgalikdagi natijasi bo‘lishi mumkin.</td></tr>
+    <tr><td>Tyuring testidan o‘tish tushunishning isboti emas.</td><td>Boshqa odamning «tushunishi»ni ham biz faqat xatti-harakatidan bilamiz.</td></tr>
+  </tbody></table></div>
+  <p>Bahs bugun ham ochiq. Iqtisodchi uchun amaliy xulosa: SI tizimi «tushunadimi» yoki yo‘qmi — u <b>xato qilishi mumkin va javobgarlikni o‘z zimmasiga olmaydi</b>. Shuning uchun muhim qarorlarda yakuniy so‘z insonda qolishi kerak (bu mavzu 11-ma’ruzada — SI boshqaruvida chuqurroq ko‘riladi).</p>
+
+  <h3>Laboratoriya: tizimni tasniflang</h3>
+  <div class="card" id="m08-sort">
+    <style>
+      #m08-sort .m08-it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+      @media (max-width:640px){#m08-sort .m08-it{grid-template-columns:1fr}}
+      #m08-sort .m08-ch{display:flex;gap:4px;flex-wrap:wrap}
+      #m08-sort .m08-ch button{font-size:.78rem;padding:5px 9px}
+      #m08-sort .m08-e{grid-column:1/-1;font-size:.85rem;color:var(--text-2);display:none}
+      #m08-sort .m08-it.done .m08-e{display:block}
+      #m08-sort .m08-it.ok b{color:var(--ok)}#m08-sort .m08-it.no b{color:var(--bad)}
+    </style>
+    <h4 style="margin-top:0">🗂 SI emas · Zaif SI · AGI?</h4>
+    <div class="m08-list"></div>
+    <div class="m08-res" style="margin-top:10px;font-weight:600"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m08-sort'); if(!w) return;
+    var C=['SI emas','Zaif (tor) SI','Umumiy SI (AGI)'];
+    var D=[["Excel’dagi SUM formulasi jami summani hisoblaydi",0,"Aniq, qat’iy algoritm; o‘rganish, idrok yoki moslashish yo‘q."],["Bank ilovasi mijoz tarixidan kredit limitini baholaydi (skoring modeli)",1,"Ma’lumotdan o‘rgangan model, lekin faqat bitta vazifa — tor SI."],["Pochta spam-filtri yangi spam turlarini o‘rganib boradi",1,"Mashinali o‘qitish asosida tasniflash — tor SI."],["Shaxmat dasturi jahon chempionini yutadi",1,"Shaxmatda insondan kuchli, lekin boshqa hech narsani qila olmaydi — tor SI."],["Chat-bot hisobot yozadi, tarjima qiladi, kod tuzadi",1,"Ko‘p vazifani bajaradi, lekin mutaxassislarning aksariyati uni hali AGI deb hisoblamaydi: ishonchsiz mulohaza, gallyutsinatsiya, mustaqil o‘rganish yo‘q. Shu darsda — zaif SI."],["Lift tugma bosilganda kerakli qavatga boradi",0,"Oddiy avtomatika (qat’iy qoidalar)."],["Har qanday yangi kasbni o‘zi o‘rganib, inson darajasida bajaradigan tizim",2,"Bu — AGI ta’rifi; hozircha mavjud emas."],["Kamera rasmidan avtomobil raqamini tanib, jarima yozadi",1,"Kompyuter ko‘rishi (computer vision) — tor SI."]];
+    var list=w.querySelector('.m08-list'), res=w.querySelector('.m08-res'), got=0, done=0;
+    D.forEach(function(d,i){ var it=document.createElement('div'); it.className='m08-it'; it.innerHTML='<b>'+(i+1)+'. '+d[0]+'</b><div class="m08-ch"></div><div class="m08-e"></div>';
+      C.forEach(function(c,j){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.textContent=c; b.addEventListener('click',function(){ if(it.classList.contains('done')) return; var ok=j===d[1]; it.classList.add('done',ok?'ok':'no'); b.classList.add('primary'); done++; if(ok) got++;
+        it.querySelector('.m08-e').innerHTML=(ok?'✅ ':'❌ To‘g‘ri javob: <b>'+C[d[1]]+'</b>. ')+d[2]; res.textContent='Natija: '+got+' / '+done+(done===D.length?(got>=7?' — a’lo!':' — izohlarni qayta o‘qing.'):''); }); it.querySelector('.m08-ch').appendChild(b); });
+      list.appendChild(it); });
+  })();
+  </script>
+</section>
+
+<section class="sec" data-toc="Imkoniyat va chegaralar" data-sub="8.3-mavzu">
+  <h2>Sun’iy intellektning asosiy xususiyatlari va imkoniyat chegaralari</h2>
+  <p class="lead-p">Zamonaviy SI tizimlari qanday xususiyatlarga ega, ular iqtisodiyotda nima qila oladi va — eng muhimi — <b>nimani qila olmaydi</b>? Iqtisodchi SI’ni «sehrli quti» emas, imkoniyati va xatosi bor vosita sifatida baholay olishi kerak.</p>
+
+  <h3>ML, DL va generativ SI: kim kimning ichida?</h3>
+  <figure class="fig">
+    <svg viewBox="0 0 640 260" role="img" aria-label="SI, ML, DL, GenAI munosabati">
+      <g font-family="Inter, sans-serif" text-anchor="middle">
+        <ellipse cx="320" cy="132" rx="300" ry="122" fill="#10B981" fill-opacity=".08" stroke="#10B981"/>
+        <text x="320" y="32" font-size="14" fill="#10B981" font-weight="700">Sun’iy intellekt</text><text x="320" y="48" font-size="11" fill="#6F8C80">qoidaga asoslangan tizimlar, ekspert tizimlari, qidiruv, rejalash…</text>
+        <ellipse cx="320" cy="150" rx="225" ry="92" fill="#F59E0B" fill-opacity=".09" stroke="#F59E0B"/>
+        <text x="320" y="78" font-size="14" fill="#F59E0B" font-weight="700">Mashinali o‘qitish</text><text x="320" y="94" font-size="11" fill="#6F8C80">ma’lumotdan o‘rganish: regressiya, qaror daraxtlari…</text>
+        <ellipse cx="320" cy="168" rx="150" ry="62" fill="#60A5FA" fill-opacity=".1" stroke="#60A5FA"/>
+        <text x="320" y="128" font-size="14" fill="#60A5FA" font-weight="700">Chuqur o‘qitish</text><text x="320" y="143" font-size="11" fill="#6F8C80">ko‘p qatlamli neyron tarmoqlar</text>
+        <ellipse cx="320" cy="186" rx="85" ry="30" fill="#A78BFA" fill-opacity=".18" stroke="#A78BFA"/>
+        <text x="320" y="185" font-size="13" fill="#A78BFA" font-weight="700">Generativ SI</text><text x="320" y="200" font-size="10" fill="#6F8C80">matn, rasm, kod yaratish</text>
+      </g>
+    </svg>
+    <figcaption><b>8.2-rasm.</b> Ichma-ich munosabat: har bir generativ model — chuqur o‘qitish, har bir chuqur o‘qitish — mashinali o‘qitish, lekin aksincha emas.</figcaption>
+  </figure>
+  <div class="table-wrap"><div class="cap">8.4-jadval. Farqlar — bank misolida</div>
+  <table><thead><tr><th></th><th>Klassik dastur</th><th>Mashinali o‘qitish</th><th>Chuqur o‘qitish</th><th>Generativ SI</th></tr></thead><tbody>
+    <tr><td>Qoida qayerdan?</td><td>Dasturchi yozadi</td><td>Ma’lumotdan o‘rganiladi</td><td>Ko‘p qatlamli tarmoq o‘zi belgilarni topadi</td><td>Juda katta matn/rasm korpusidan o‘rganadi</td></tr>
+    <tr><td>Bankdagi misol</td><td>«Daromad &lt; X bo‘lsa — rad»</td><td>Kredit qaytarilish ehtimolini baholash</td><td>Pasport rasmini tanish, nutqni matnga o‘girish</td><td>Mijozga javob xati yoki hisobot qoralamasini yozish</td></tr>
+    <tr><td>Natija</td><td>Aniq, oldindan ma’lum</td><td>Ehtimollik, prognoz</td><td>Tasnif, tanish</td><td>Yangi kontent</td></tr>
+  </tbody></table></div>
+
+  <h3>Asosiy xususiyatlar</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">📚</div><h4>O‘rganish</h4><p>Tajribadan (ma’lumotdan) sifatini oshiradi: ko‘proq sotuv tarixi — aniqroq prognoz.</p></div>
+    <div class="feature"><div class="ic">👁</div><h4>Idrok</h4><p>Rasm, ovoz, matnni «ko‘radi» va tasniflaydi: chekni skanerlash, ovozli yordamchi.</p></div>
+    <div class="feature"><div class="ic">🧮</div><h4>Xulosa va prognoz</h4><p>Ma’lumotdan qonuniyat topib, ehtimollik beradi: talab, xavf, narx.</p></div>
+    <div class="feature"><div class="ic">💬</div><h4>Til bilan ishlash</h4><p>Matnni tushunish (aniqrog‘i, statistik qayta ishlash), tarjima, xulosa, javob yozish.</p></div>
+    <div class="feature"><div class="ic">⚙️</div><h4>Avtonomlik</h4><p>Inson aralashuvisiz qaror: firibgarlik shubhasi bo‘lgan to‘lovni avtomatik to‘xtatish.</p></div>
+    <div class="feature"><div class="ic">⚡</div><h4>Ko‘lam va tezlik</h4><p>Millionlab operatsiyani bir zumda tekshiradi — buni odamlar jamoasi ham qila olmaydi.</p></div>
+  </div>
+
+  <h3>Iqtisodiyotdagi imkoniyatlar</h3>
+  <div class="table-wrap"><div class="cap">8.5-jadval. SI qo‘llanish yo‘nalishlari (umumiy misollar)</div>
+  <table><thead><tr><th>Soha</th><th>SI vazifasi</th><th>Iqtisodiy samara</th></tr></thead><tbody>
+    <tr><td>Bank va moliya</td><td>Kredit skoringi, firibgarlik monitoringi, chat-bot</td><td>Tez qaror, kamroq yo‘qotish, 24/7 xizmat</td></tr>
+    <tr><td>Savdo va e-tijorat</td><td>Tavsiya tizimlari, talab prognozi, dinamik narx</td><td>Ko‘proq sotuv, kamroq ombor qoldig‘i</td></tr>
+    <tr><td>Soliq va davlat xizmatlari</td><td>Xavfli tranzaksiyalarni saralash, hujjatlarni avtomatik o‘qish</td><td>Nazorat samaradorligi, navbatlarsiz xizmat</td></tr>
+    <tr><td>Logistika</td><td>Marshrut optimallashtirish, yetkazish vaqti prognozi</td><td>Yoqilg‘i va vaqt tejash</td></tr>
+    <tr><td>Qishloq xo‘jaligi</td><td>Sun’iy yo‘ldosh va dron tasvirlaridan hosil va kasallik tahlili</td><td>Resurslarni aniq taqsimlash</td></tr>
+    <tr><td>Ofis ishi</td><td>Xat, hisobot, taqdimot qoralamasi; jadval tahlili</td><td>Rutina vaqti qisqaradi</td></tr>
+  </tbody></table></div>
+
+  <h3>Chegaralar: SI nimani qila olmaydi?</h3>
+  <div class="table-wrap"><div class="cap">8.6-jadval. SI’ning asosiy cheklovlari</div>
+  <table><thead><tr><th>Cheklov</th><th>Mohiyati</th><th>Iqtisodiy misol</th></tr></thead><tbody>
+    <tr><td>Ma’lumotga bog‘liqlik</td><td>«Axlat kirsa — axlat chiqadi» (garbage in, garbage out); model o‘rgangan ma’lumotdan yaxshiroq bo‘lmaydi</td><td>Faqat shahar mijozlarida o‘qitilgan skoring qishloq mijozlarini noto‘g‘ri baholaydi</td></tr>
+    <tr><td>Sharoit o‘zgarishi</td><td>Dunyo o‘zgarsa (inqiroz, pandemiya), eski ma’lumotdagi qonuniyatlar ishlamay qoladi</td><td>Talab prognozi keskin o‘zgarishlarda xato qiladi</td></tr>
+    <tr><td>Sog‘lom fikr yo‘qligi</td><td>Odam uchun o‘z-o‘zidan tushunarli narsalarni bilmaydi</td><td>Model «sotuv minus 5 dona» kabi mantiqsiz prognozni xotirjam beradi</td></tr>
+    <tr><td>Gallyutsinatsiya</td><td>Generativ model ishonchli ohangda to‘qima ma’lumot beradi</td><td>Hisobotda mavjud bo‘lmagan qonun moddasi yoki statistika</td></tr>
+    <tr><td>Tarafkashlik (bias)</td><td>Ma’lumotdagi adolatsizlik modelga ko‘chadi</td><td>Ishga qabul qilish modeli bir guruhni muntazam past baholaydi</td></tr>
+    <tr><td>«Qora quti»</td><td>Murakkab modellar qarorini tushuntirish qiyin</td><td>Mijozga «nega kredit rad etildi?» deb aniq javob berib bo‘lmaydi</td></tr>
+    <tr><td>Javobgarlik yo‘qligi</td><td>Xato uchun model emas, uni qo‘llagan tashkilot javob beradi</td><td>Noto‘g‘ri avtomatik qaror — bankning yuridik va obro‘ xavfi</td></tr>
+  </tbody></table></div>
+
+  <h3>Laboratoriya: mashina qanday o‘rganadi — va qayerda «sinadi»?</h3>
+  <p>Eng sodda sun’iy neyron — <b>perseptron</b> (F. Rozenblatt, 1950-yillar oxiri). U tekislikka bitta <b>to‘g‘ri chiziq</b> chizib, ikki sinfni ajratishga o‘rganadi. Bizning misolda: gorizontal o‘q — mijozning daromadi, vertikal — qarz yuki; 🟢 — kreditni qaytargan, 🔴 — qaytarmagan (sun’iy, o‘quv ma’lumotlari). «1 epoxa» tugmasi modelni barcha nuqtalar bo‘yicha bir marta o‘qitadi. Keyin «XOR» ma’lumotiga o‘ting: u yerda sinflarni bitta chiziq bilan ajratib bo‘lmaydi — oddiy model qancha o‘qitsangiz ham 100% ga yetmaydi. Bu — <b>model tuzilishining chegarasi</b>.</p>
+  <div class="card" id="m08-pc">
+    <style>
+      #m08-pc .m08-pg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
+      @media (max-width:680px){#m08-pc .m08-pg{grid-template-columns:1fr}}
+      #m08-pc canvas{width:100%;max-width:340px;aspect-ratio:1;border-radius:14px;border:1px solid var(--line-2);background:var(--surface-2);cursor:crosshair;display:block}
+      #m08-pc .m08-st{font:600 .9rem var(--f-mono);padding:10px 12px;border-radius:12px;background:var(--surface-2);margin-top:8px;white-space:pre-wrap}
+      #m08-pc select{padding:6px 10px;border-radius:10px;background:var(--surface-2);color:var(--text);border:1px solid var(--line-2)}
+    </style>
+    <h4 style="margin-top:0">🧠 Perseptron: kredit skoringining eng sodda modeli</h4>
+    <div class="m08-pg">
+      <canvas width="340" height="340" aria-label="perseptron maydoni"></canvas>
+      <div>
+        <div class="row"><label>Ma’lumot: <select class="m08-ds"><option value="lin">Chiziqli ajraladigan</option><option value="xor">XOR (chiziqli ajralmaydi)</option></select></label></div>
+        <div class="row" style="margin-top:8px"><button class="btn sm primary m08-ep" type="button">▶ 1 epoxa</button><button class="btn sm m08-auto" type="button">⏩ 20 epoxa</button><button class="btn sm m08-rs" type="button">↻ Nolga qaytarish</button></div>
+        <div class="row" style="margin-top:8px"><span style="font-size:.85rem;color:var(--text-2)">Maydonni bosib nuqta qo‘shing:</span><button class="btn sm m08-cl" type="button" data-c="1">🟢 qaytargan</button></div>
+        <div class="m08-st"></div>
+        <p style="font-size:.85rem;color:var(--text-2);margin:.5em 0 0">Fon rangi — modelning «fikri»: yashil zonadagi yangi mijozga kredit beriladi. Chiziq — qaror chegarasi.</p>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m08-pc'); if(!w) return;
+    var cv=w.querySelector('canvas'), ctx=cv.getContext('2d'), st=w.querySelector('.m08-st'), ds=w.querySelector('.m08-ds'), clb=w.querySelector('.m08-cl');
+    var P=[], W=[0,0,0], ep=0, addC=1, seed=7;
+    function rnd(){ seed=(seed*9301+49297)%233280; return seed/233280; }
+    function gen(){ P=[]; seed=7; ep=0; W=[0,0,0];
+      if(ds.value==='lin'){ for(var i=0;i<34;i++){ var x=.08+rnd()*.84, y=.08+rnd()*.84, m=x-y+(rnd()-.5)*.08; if(Math.abs(x-y)<.07) continue; P.push([x,y,m>0?1:-1]); } }
+      else { var c=[[.25,.25,-1],[.75,.75,-1],[.25,.75,1],[.75,.25,1]]; c.forEach(function(q){ for(var k=0;k<7;k++) P.push([q[0]+(rnd()-.5)*.26,q[1]+(rnd()-.5)*.26,q[2]]); }); }
+      draw(); }
+    function pred(x,y){ return W[0]+W[1]*x+W[2]*y>=0?1:-1; }
+    function acc(){ var g=0; P.forEach(function(p){ if(pred(p[0],p[1])===p[2]) g++; }); return P.length?g/P.length:0; }
+    function epoch(){ var lr=.1; P.forEach(function(p){ var e=p[2]-pred(p[0],p[1]); if(e){ W[0]+=lr*e; W[1]+=lr*e*p[0]; W[2]+=lr*e*p[1]; } }); ep++; draw(); }
+    function draw(){ var S=cv.width; ctx.clearRect(0,0,S,S);
+      for(var gx=0;gx<S;gx+=10) for(var gy=0;gy<S;gy+=10){ var x=gx/S, y=1-gy/S; ctx.fillStyle=(W[0]===0&&W[1]===0&&W[2]===0)?'rgba(128,128,128,.06)':(pred(x,y)>0?'rgba(16,185,129,.16)':'rgba(251,113,133,.14)'); ctx.fillRect(gx,gy,10,10); }
+      if(W[2]!==0||W[1]!==0){ ctx.strokeStyle='#F59E0B'; ctx.lineWidth=2.5; ctx.beginPath();
+        if(Math.abs(W[2])>1e-9){ var y0=-(W[0])/W[2], y1=-(W[0]+W[1])/W[2]; ctx.moveTo(0,(1-y0)*S); ctx.lineTo(S,(1-y1)*S); } else { var xx=-W[0]/W[1]; ctx.moveTo(xx*S,0); ctx.lineTo(xx*S,S); } ctx.stroke(); }
+      P.forEach(function(p){ ctx.beginPath(); ctx.arc(p[0]*S,(1-p[1])*S,6,0,7); ctx.fillStyle=p[2]>0?'#10B981':'#FB7185'; ctx.fill(); ctx.lineWidth=1.5; ctx.strokeStyle=pred(p[0],p[1])===p[2]?'#ffffff':'#111827'; ctx.stroke(); });
+      ctx.fillStyle='#6F8C80'; ctx.font='11px sans-serif'; ctx.fillText('daromad →',S-70,S-6); ctx.save(); ctx.translate(12,70); ctx.rotate(-Math.PI/2); ctx.fillText('qarz yuki →',0,0); ctx.restore();
+      var a=Math.round(acc()*100);
+      st.textContent='Epoxa: '+ep+'   Aniqlik: '+a+'%\nVaznlar: w0='+W[0].toFixed(2)+'  w1='+W[1].toFixed(2)+'  w2='+W[2].toFixed(2)+(ds.value==='xor'&&ep>=10?'\n⚠ XOR: bitta chiziq bilan barcha nuqtalarni ajratib bo‘lmaydi. Murakkabroq model (ko‘p qatlamli tarmoq) kerak.':a===100&&ep>0?'\n✅ Model o‘quv ma’lumotlarini to‘liq ajratdi.':'');
+    }
+    w.querySelector('.m08-ep').addEventListener('click',epoch);
+    w.querySelector('.m08-auto').addEventListener('click',function(){ for(var i=0;i<20;i++) epoch(); });
+    w.querySelector('.m08-rs').addEventListener('click',function(){ W=[0,0,0]; ep=0; draw(); });
+    ds.addEventListener('change',gen);
+    clb.addEventListener('click',function(){ addC=-addC; clb.textContent=addC>0?'🟢 qaytargan':'🔴 qaytarmagan'; });
+    cv.addEventListener('click',function(e){ var r=cv.getBoundingClientRect(); P.push([(e.clientX-r.left)/r.width,1-(e.clientY-r.top)/r.height,addC]); draw(); });
+    gen();
+  })();
+  </script>
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>Perseptronning XOR’ni o‘rgana olmasligini M. Minski va S. Papert 1969-yilda «Perseptronlar» kitobida qat’iy ko‘rsatib berishgan. Bu natija neyron tarmoqlarga qiziqishning yillar davomida pasayishiga sabab bo‘lgan omillardan biri bo‘ldi. Ko‘p qatlamli tarmoqlar va ularni o‘qitish usullari bu muammoni hal qildi — bu tarix keyingi, 9-ma’ruzada.</p></div>
+
+  <div class="w-quiz" data-title="Tez tekshiruv: 8.3-mavzu"><script type="application/json">
+  [{"q":"Qaysi munosabat to‘g‘ri?","o":["Generativ SI ⊂ chuqur o‘qitish ⊂ mashinali o‘qitish ⊂ SI","SI ⊂ mashinali o‘qitish ⊂ chuqur o‘qitish","Mashinali o‘qitish va SI — bir xil narsa","Chuqur o‘qitish SI’ga kirmaydi"],"a":0,"e":"Ichma-ich munosabat: har bir generativ model chuqur o‘qitishga, u esa mashinali o‘qitishga tegishli."},
+   {"q":"Bank modeli faqat 2019–2021-yil ma’lumotlarida o‘qitilgan va yangi iqtisodiy sharoitda xato qila boshladi. Bu qaysi cheklov?","o":["Sharoit o‘zgarishi (ma’lumot taqsimoti siljishi)","Gallyutsinatsiya","Qora quti","Javobgarlik"],"a":0,"e":"Model eski qonuniyatlarni o‘rgangan; dunyo o‘zgargan."},
+   {"q":"Chat-bot hisobotda mavjud bo‘lmagan manbaga havola berdi. Bu…","o":["gallyutsinatsiya","tarafkashlik","sharoit o‘zgarishi","ortiqcha o‘qitish emas, normal holat"],"a":0,"e":"Generativ model ishonchli ohangda to‘qima ma’lumot yaratgan."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar va afsonalar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Afsona</th><th>Haqiqat</th></tr></thead><tbody>
+    <tr><td>«SI hamma narsani biladi»</td><td>SI o‘qitilgan ma’lumot doirasida ishlaydi; undan tashqarida xato qiladi va buni har doim sezmaydi.</td></tr>
+    <tr><td>«Chat-bot gapira oladi — demak u kuchli SI yoki AGI»</td><td>Ravon nutq — tushunish yoki umumiy intellekt isboti emas («Xitoy xonasi», gallyutsinatsiyalar).</td></tr>
+    <tr><td>«SI — bu faqat robotlar»</td><td>Ko‘pchilik SI — ko‘rinmas dasturlar: skoring, tavsiya, filtr, prognoz.</td></tr>
+    <tr><td>«Kompyuter xato qilmaydi, demak SI qarori xolis»</td><td>Model ma’lumotdagi tarafkashlikni takrorlaydi va kuchaytirishi mumkin.</td></tr>
+    <tr><td>«Kuchli SI = kuchliroq ishlaydigan SI»</td><td>Serl ma’nosida «kuchli SI» — ong va tushunish haqidagi falsafiy da’vo, unumdorlik darajasi emas.</td></tr>
+    <tr><td>«Mashinali o‘qitish va SI sinonim»</td><td>ML — SI’ning bir yo‘nalishi; qoidaga asoslangan ekspert tizimlari ham SI hisoblanadi.</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>«SI» atamasi — 1955-yil taklifnomasi, 1956-yil Dartmut seminari; yagona ta’rif yo‘q.</li>
+    <li>Ta’riflar: muhandislik, Tyuring (xulq-atvor), Rassel–Norvig (insondek/ratsional × fikrlash/harakat), agent, huquqiy.</li>
+    <li>Serl (1980): zaif SI — modellashtirish vositasi; kuchli SI — haqiqiy tushunish da’vosi. «Xitoy xonasi»: sintaksis ≠ semantika.</li>
+    <li>Barcha real tizimlar — tor (zaif) SI; AGI — gipotetik.</li>
+    <li>Generativ SI ⊂ chuqur o‘qitish ⊂ mashinali o‘qitish ⊂ SI. Cheklovlar: ma’lumot, sharoit, sog‘lom fikr, gallyutsinatsiya, tarafkashlik, qora quti, javobgarlik.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">🏦</span><b>Bank</b>Skoring modeli — tor SI. U kreditni «tushunmaydi», lekin minglab arizani izchil baholaydi.</div>
+    <div><span class="e">🛒</span><b>Uzum, Instagram</b>Tavsiya tizimi xaridlaringizdan o‘rganadi — mashinali o‘qitishning kundalik ko‘rinishi.</div>
+    <div><span class="e">💬</span><b>Chat-bot</b>Generativ SI: tez qoralama yozadi, lekin raqam va manbalarni albatta tekshirish kerak.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Tyuring testi mashina o‘ylay olishini qat’iy isbotlaydi.","a":false,"e":"U faqat xatti-harakat mezonini taklif qiladi; Serl kabi tanqidchilar taqlid tushunish emasligini ta’kidlaydi."},
+   {"s":"Shaxmatda chempionni yutgan dastur — umumiy SI.","a":false,"e":"U faqat shaxmatni o‘ynaydi — tor SI."},
+   {"s":"«Xitoy xonasi» belgilarni qoida bo‘yicha qayta ishlash ma’noni tushunish emasligini ko‘rsatishga qaratilgan.","a":true,"e":"Sintaksis ≠ semantika — Serlning asosiy dalili."},
+   {"s":"Chuqur o‘qitish — mashinali o‘qitishning bir turi.","a":true,"e":"Ko‘p qatlamli neyron tarmoqlarga asoslangan ML."},
+   {"s":"SI modeli ma’lumotdagi tarafkashlikdan avtomatik ravishda xoli bo‘ladi.","a":false,"e":"Aksincha, u tarafkashlikni o‘rganib, takrorlashi mumkin."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="8-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"«Sun’iy intellekt» atamasi qaysi tadbir bilan bog‘liq holda paydo bo‘lgan?","o":["Dartmut seminari taklifnomasi (1955) va seminar (1956)","Birinchi kompyuter ENIAC taqdimoti","Internet paydo bo‘lishi","Tyuringning 1936-yilgi maqolasi"],"a":0,"e":"J. Makkarti va hamkasblari 1955-yilgi taklifnomada atamani qo‘llagan, seminar 1956-yilda bo‘lgan."},
+   {"q":"Tyuring 1950-yilda «Mashina o‘ylay oladimi?» savolini nima bilan almashtirishni taklif qilgan?","o":["Taqlid o‘yini (Tyuring testi)","IQ testi","Shaxmat o‘yini","Mantiqiy isbot"],"a":0,"e":"Suhbatda mashinani insondan farqlab bo‘ladimi — degan sinov."},
+   {"q":"Rassel–Norvig yondashuvida SI ta’riflari qaysi ikki o‘q bo‘yicha guruhlanadi?","o":["Fikrlash/harakat va insondek/ratsional","Tez/sekin va arzon/qimmat","Apparat/dastur","Simvolik/statistik va ochiq/yopiq"],"a":0,"e":"To‘rt guruh: insondek fikrlash, ratsional fikrlash, insondek harakat, ratsional harakat."},
+   {"q":"«Kuchli» va «zaif» SI farqini 1980-yilda kim aniq ta’riflagan?","o":["Jon Serl","Alan Tyuring","Jon Makkarti","Ada Lavleys"],"a":0,"e":"«Ong, miya va dasturlar» maqolasi."},
+   {"q":"«Xitoy xonasi» fikriy tajribasining asosiy xulosasi?","o":["Belgilarni qoida bo‘yicha qayta ishlash ma’noni tushunish emas","Kompyuterlar xitoy tilini o‘rgana olmaydi","Tarjima dasturlari keraksiz","Tyuring testi har doim to‘g‘ri"],"a":0,"e":"Sintaksis semantikani ta’minlamaydi."},
+   {"q":"Hozirgi barcha real SI tizimlari qaysi turga kiradi?","o":["Zaif (tor) SI","Kuchli SI","Umumiy SI (AGI)","Super-intellekt"],"a":0,"e":"Har biri muayyan vazifalar doirasida ishlaydi."},
+   {"q":"AGI deganda nima tushuniladi?","o":["Istalgan intellektual vazifani inson darajasida o‘rganib bajara oladigan gipotetik tizim","Har qanday chat-bot","Faqat robotlar","Qoidaga asoslangan ekspert tizimi"],"a":0,"e":"Umumiy sun’iy intellekt — hali yaratilmagan."},
+   {"q":"Qoidalarni dasturchi emas, tizimning o‘zi ma’lumotlardan topadigan yo‘nalish?","o":["Mashinali o‘qitish","Klassik dasturlash","Elektron jadval","Ma’lumotlar bazasi"],"a":0,"e":"ML ta’rifi."},
+   {"q":"Faqat shahar mijozlari ma’lumotida o‘qitilgan skoring qishloq mijozlarini noto‘g‘ri baholamoqda. Asosiy sabab?","o":["O‘quv ma’lumotlari vakillik qilmaydi (ma’lumotga bog‘liqlik, tarafkashlik)","Kompyuter sekin","Model juda kichik ekrani bor","Gallyutsinatsiya"],"a":0,"e":"Model ko‘rmagan guruh bo‘yicha qonuniyatni bilmaydi."},
+   {"q":"Bitta to‘g‘ri chiziq bilan sinflarni ajratadigan perseptron qaysi masalani yecha olmaydi?","o":["XOR","Chiziqli ajraladigan ikki sinf","Daromad bo‘yicha ikki guruh","Yuqori va past narxni ajratish"],"a":0,"e":"XOR’da sinflar chiziqli ajralmaydi (Minski va Papert, 1969)."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Sun’iy intellektga ishchi ta’rif bering.</summary><p>Odatda inson aqlini talab qiladigan vazifalarni — o‘rganish, idrok, tilni qayta ishlash, mulohaza, qaror qabul qilishni bajaruvchi kompyuter tizimlari va ularni yaratish fani.</p></details>
+    <details class="qa"><summary>Nima uchun SI’ning yagona ta’rifi yo‘q?</summary><p>«Intellekt»ning o‘zi turlicha tushuniladi; yondashuvlar turli maqsadlarga (muhandislik, falsafa, huquq) xizmat qiladi; «SI effekti» tufayli chegara doim suriladi.</p></details>
+    <details class="qa"><summary>Tyuring testining mohiyati va tanqidi qanday?</summary><p>Mashina suhbatda insondan farqlab bo‘lmasa, uni «o‘ylaydi» deb hisoblash taklifi. Tanqid: insonni aldash yoki taqlid qilish haqiqiy tushunishni isbotlamaydi.</p></details>
+    <details class="qa"><summary>Rassel–Norvigning to‘rt yondashuvini sanang.</summary><p>Insondek fikrlash, ratsional fikrlash, insondek harakat qilish, ratsional harakat qilish (ratsional agent).</p></details>
+    <details class="qa"><summary>Serl bo‘yicha zaif va kuchli SI farqi nimada?</summary><p>Zaif SI: kompyuter aqlni o‘rganish va modellashtirish uchun vosita. Kuchli SI: to‘g‘ri dasturlangan kompyuter haqiqatan tushunish va ongga ega bo‘ladi degan da’vo.</p></details>
+    <details class="qa"><summary>«Xitoy xonasi» va unga «tizim javobi» e’tirozini tushuntiring.</summary><p>Qoida kitobi bo‘yicha xitoycha javob beruvchi odam tilni tushunmaydi → belgilarni qayta ishlash tushunish emas. E’tiroz: odam tushunmasa ham, butun tizim tushunadi deyish mumkin.</p></details>
+    <details class="qa"><summary>Kuchli SI va AGI tushunchalarining farqi nimada?</summary><p>Kuchli SI — ong va tushunish haqidagi falsafiy da’vo; AGI — istalgan intellektual vazifani inson darajasida bajarish imkoniyati (umumiylik).</p></details>
+    <details class="qa"><summary>ML, DL va generativ SI qanday bog‘langan?</summary><p>Ichma-ich: generativ SI chuqur o‘qitishga, chuqur o‘qitish mashinali o‘qitishga, u esa SI’ga kiradi.</p></details>
+    <details class="qa"><summary>SI’ning iqtisodiyotdagi uchta imkoniyatini misol bilan ayting.</summary><p>Kredit skoringi va firibgarlik monitoringi (bank), talab prognozi va tavsiyalar (savdo), hujjatlarni avtomatik qayta ishlash (soliq, davlat xizmatlari).</p></details>
+    <details class="qa"><summary>SI’ning kamida beshta cheklovini sanang.</summary><p>Ma’lumotga bog‘liqlik, sharoit o‘zgarishiga sezgirlik, sog‘lom fikr yo‘qligi, gallyutsinatsiya, tarafkashlik, «qora quti», javobgarlikning yo‘qligi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim topshirig‘i: <b>«Topshiriq: Sun’iy intellektga turli ilmiy yondashuvlardagi ta’riflarni tahlil qiling. Zaif AI va kuchli AI tushunchalarini taqqoslang. Machine Learning, Deep Learning va Generative AI o‘rtasidagi farqlarni ko‘rsating. AI imkoniyatlarini iqtisodiy sohalar misolida tahlil qiling. AI texnologiyalarining cheklovlarini aniqlang. Tahliliy topshiriq “AI iqtisodiyotdagi inson mehnatini to‘liq almashtira oladimi?” mavzusida ikki tomonlama argumentlar jadvalini tuzing. Yakuniy mahsulot 5–7 betlik analitik esse + 10 slaydli taqdimot.»</b> (6 soat).</p>
+  <ol class="num-list">
+    <li>Kamida 4 ta ta’rifni (turli yondashuvlardan) jadvalda taqqoslang: muallif/manba, mazmun, urg‘u, kamchiligi.</li>
+    <li>Zaif/kuchli SI va AGI farqini 8.2-jadval uslubida, o‘z misollaringiz bilan ko‘rsating.</li>
+    <li>Variantingizdagi soha uchun ML, DL va generativ SI qo‘llanishiga bittadan misol hamda kamida 3 ta cheklovni yozing.</li>
+    <li>«AI iqtisodiyotdagi inson mehnatini to‘liq almashtira oladimi?» — kamida 5 ta «ha» va 5 ta «yo‘q» argumenti, har biri dalil bilan; esse oxirida o‘z pozitsiyangiz.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: tahlil sohasi"><script type="application/json">
+  ["Tijorat banki (chakana kreditlash)","Soliq ma’muriyati","Onlayn savdo platformasi (marketpleys)","Sug‘urta kompaniyasi","Logistika va yuk tashish","Qishloq xo‘jaligi (paxta va g‘allachilik)","Turizm va mehmonxona biznesi","Buxgalteriya va audit xizmatlari","Mehnat bozori va kadrlar agentligi","Davlat xizmatlari markazi","Chakana savdo tarmog‘i (supermarket)","Ishlab chiqarish korxonasi (to‘qimachilik)"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Ta’riflar tahlili to‘g‘ri, manbalar ko‘rsatilgan</td><td>1</td></tr>
+    <tr><td>Zaif/kuchli SI, AGI hamda ML/DL/GenAI farqlari aniq va misolli</td><td>1</td></tr>
+    <tr><td>Soha bo‘yicha imkoniyat va cheklovlar asosli (uydirma statistikasiz)</td><td>1</td></tr>
+    <tr><td>Ikki tomonlama argumentlar jadvali va esse mantiqi</td><td>1.5</td></tr>
+    <tr><td>Taqdimot (10 slayd): tuzilma, ko‘rgazmalilik</td><td>0.5</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Yagona ta’rif yo‘q</b>Muhandislik, xulq-atvor, ratsional agent va huquqiy ta’riflar turli savollarga javob beradi.</div>
+    <div><b>Tyuring testi</b>Xulq-atvor mezoni: farqlab bo‘lmasa — «o‘ylaydi»mi? Bahsli.</div>
+    <div><b>Xitoy xonasi</b>Qoida bo‘yicha javob berish ≠ tushunish (sintaksis ≠ semantika).</div>
+    <div><b>Zaif va kuchli SI</b>Barcha real tizimlar — tor SI; kuchli SI va AGI — bahs va tadqiqot mavzusi.</div>
+    <div><b>Ichma-ich</b>GenAI ⊂ DL ⊂ ML ⊂ SI.</div>
+    <div><b>Imkoniyat</b>O‘rganish, idrok, prognoz, til, avtonomlik, ko‘lam — bank, savdo, soliq, logistikada.</div>
+    <div><b>Chegara</b>Ma’lumot, sharoit, sog‘lom fikr, gallyutsinatsiya, tarafkashlik, qora quti.</div>
+    <div><b>Iqtisodchi qoidasi</b>SI — vosita; yakuniy qaror va javobgarlik — insonda.</div>
+  </div>
+</section>

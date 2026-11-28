@@ -1,0 +1,405 @@
+<!--meta
+{
+  "lead": "To‘lov ilovasida «To‘lash» tugmasini bosasiz — bir-ikki soniyada pul bankdan yechiladi, sotuvchiga xabar boradi, sizga esa SMS keladi. Bu soniyalar ichida so‘rovingiz o‘nlab qurilma va bir nechta tarmoqdan o‘tadi. Bu darsda kompyuter tarmoqlari qanday tuzilganini, ular iqtisodiyot sohalarida qanday ishlatilishini va Internet xizmatlaridan xavfsiz va samarali foydalanishni o‘rganasiz.",
+  "goals": [
+    "kompyuter tarmog‘i, tugun, protokol, IP-manzil, DNS, marshrutizator va kommutator tushunchalarini izohlay olasiz",
+    "tarmoqlarni ko‘lami (PAN, LAN, MAN, WAN), topologiyasi, arxitekturasi va uzatish muhiti bo‘yicha tasniflay olasiz",
+    "topologiyalarni narx (kabel soni) va ishonchlilik nuqtai nazaridan taqqoslay olasiz",
+    "bank, savdo, soliq, davlat xizmatlari va boshqa sohalarda tarmoq texnologiyalarining qo‘llanilishiga misollar keltira olasiz",
+    "asosiy Internet xizmatlari va ular ishlatadigan protokollarni (HTTP/HTTPS, SMTP, IMAP, DNS) ayta olasiz",
+    "URL manzilni tahlil qilib, shubhali havolalarni ajrata olasiz va qidiruv operatorlaridan foydalana olasiz"
+  ],
+  "z": "Har bir to‘lov — tarmoq bo‘ylab sayohat",
+  "pyto": "Tarmoqni yo‘llar va pochta tizimiga o‘xshatib tasavvur qiling: <b>IP-manzil</b> — uy manzili, <b>marshrutizator</b> — chorrahadagi yo‘l ko‘rsatkich, <b>protokol</b> — xat yozish qoidasi, <b>DNS</b> — telefon kitobchasi. Bu o‘xshatishlar bilan hamma narsa oson tushuniladi."
+}
+-->
+<div class="hook"><b class="q">Agar bir kunga Internet o‘chib qolsa, qaysi biznes to‘xtaydi?</b><p>Kassalar karta qabul qilmaydi, marketpleys buyurtma ololmaydi, bank filiali markaziy serverga ulanolmaydi, taksi chaqirib bo‘lmaydi, buxgalter soliq hisobotini yubora olmaydi. Zamonaviy iqtisodiyotda tarmoq — elektr energiyasi kabi infratuzilma: u ishlaganda sezilmaydi, to‘xtasa — hamma narsa to‘xtaydi.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Kompyuter tarmog‘i","d":"Ma’lumot almashish va resurslardan birgalikda foydalanish uchun aloqa kanallari orqali bog‘langan kompyuterlar va qurilmalar majmui."},
+   {"t":"Tugun (node)","d":"Tarmoqqa ulangan har qanday qurilma: kompyuter, server, printer, POS-terminal, smartfon, marshrutizator."},
+   {"t":"Protokol","d":"Qurilmalar ma’lumot almashishi uchun kelishilgan qoidalar to‘plami: TCP/IP, HTTP, SMTP, DNS."},
+   {"t":"IP-manzil","d":"Tarmoqdagi qurilmaning raqamli manzili. IPv4 ko‘rinishi: <code>192.168.1.15</code> (4 ta son, har biri 0–255)."},
+   {"t":"DNS","d":"Domain Name System — domen nomini (bank.uz) IP-manzilga aylantiruvchi xizmat, Internetning «telefon kitobchasi»."},
+   {"t":"Kommutator (switch)","d":"Lokal tarmoq ichida qurilmalarni bog‘lab, ma’lumotni kerakli qurilmaga yo‘naltiruvchi qurilma."},
+   {"t":"Marshrutizator (router)","d":"Turli tarmoqlarni bog‘lovchi va paketlar uchun eng mos yo‘lni tanlovchi qurilma (masalan, ofis tarmog‘i ↔ Internet)."},
+   {"t":"Topologiya","d":"Tarmoq tugunlari va aloqa liniyalarining joylashish sxemasi: shina, yulduz, halqa, to‘liq bog‘langan (mesh)."},
+   {"t":"Provayder (ISP)","d":"Internet Service Provider — tashkilot va aholini Internetga ulovchi kompaniya."},
+   {"t":"O‘tkazuvchanlik (bandwidth)","d":"Kanal orqali vaqt birligida uzatiladigan ma’lumot hajmi: Mbit/s, Gbit/s. 1 bayt = 8 bit!"}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Tarmoq turlari" data-sub="3.1-mavzu">
+  <h2>Kompyuter tarmoqlarining tushunchasi va turlari</h2>
+  <p class="lead-p">Bitta kompyuter — bu kalkulyator. Tarmoqqa ulangan kompyuter — bu bank, do‘kon, ofis va butun dunyoga ochilgan eshik. Tarmoq uch narsani beradi: <b>ma’lumot almashish</b>, <b>resurslardan birgalikda foydalanish</b> (printer, server, ma’lumotlar bazasi) va <b>muloqot</b>.</p>
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Kompyuter tarmog‘i</strong> — axborot almashish va umumiy resurslardan foydalanish maqsadida aloqa kanallari orqali birlashtirilgan kompyuterlar, qurilmalar va dasturiy ta’minot majmui. Tarmoqning ishlashi <b>protokollar</b> — umumiy kelishilgan qoidalar bilan ta’minlanadi.</p></div>
+
+  <h3>Tarmoqning tarkibiy qismlari</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">🖥 Oxirgi qurilmalar</h4><p style="margin:0">Kompyuter, noutbuk, smartfon, server, printer, POS-terminal, bankomat, IP-kamera.</p></div>
+    <div class="card"><h4 style="margin-top:0">🔀 Tarmoq qurilmalari</h4><p style="margin:0">Kommutator (switch), marshrutizator (router), Wi‑Fi kirish nuqtasi, modem, tarmoqlararo ekran (firewall).</p></div>
+    <div class="card"><h4 style="margin-top:0">🧵 Uzatish muhiti</h4><p style="margin:0">O‘ralgan juftlik kabeli (Ethernet), optik tola, radio to‘lqinlar (Wi‑Fi, 4G/5G), sun’iy yo‘ldosh aloqasi.</p></div>
+    <div class="card"><h4 style="margin-top:0">📜 Protokollar va dasturlar</h4><p style="margin:0">TCP/IP protokollar to‘plami, operatsion tizimning tarmoq qismi, brauzer, pochta mijozi.</p></div>
+  </div>
+
+  <h3>Ko‘lami bo‘yicha turlari</h3>
+  <div class="table-wrap"><div class="cap">3.1-jadval. Tarmoqlarning ko‘lam bo‘yicha tasnifi</div>
+  <table><thead><tr><th>Turi</th><th>Qamrovi</th><th>Iqtisodiy misol</th></tr></thead><tbody>
+    <tr><td><b>PAN</b> (Personal Area Network)</td><td>bir necha metr</td><td>Smartfon + Bluetooth quloqchin + aqlli soat; telefon orqali kontaktsiz to‘lov</td></tr>
+    <tr><td><b>LAN</b> (Local Area Network)</td><td>bino, ofis, kampus</td><td>Bank filiali ichidagi kompyuterlar, do‘kon kassalari va ombor serveri</td></tr>
+    <tr><td><b>MAN</b> (Metropolitan Area Network)</td><td>shahar</td><td>Shahar bo‘ylab tarqalgan filiallar va bankomatlarni bog‘lovchi optik tarmoq</td></tr>
+    <tr><td><b>WAN</b> (Wide Area Network)</td><td>mamlakat, qit’a</td><td>Bankning barcha viloyat filiallarini bosh ofis bilan bog‘lovchi korporativ tarmoq</td></tr>
+    <tr><td><b>Internet</b></td><td>butun dunyo</td><td>Tarmoqlar tarmog‘i: marketpleys, onlayn-banking, elektron hukumat</td></tr>
+  </tbody></table></div>
+
+  <h3>Boshqa tasnif mezonlari</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">🏛</div><h4>Arxitektura</h4><p><b>Mijoz–server</b>: markaziy server xizmat ko‘rsatadi (bank, 1C). <b>Teng huquqli (P2P)</b>: kompyuterlar o‘zaro teng (kichik ofisda fayl almashish).</p></div>
+    <div class="feature"><div class="ic">📶</div><h4>Uzatish muhiti</h4><p><b>Simli</b>: Ethernet, optik tola — barqaror va tez. <b>Simsiz</b>: Wi‑Fi, 4G/5G — qulay va mobil.</p></div>
+    <div class="feature"><div class="ic">🔐</div><h4>Kirish huquqi</h4><p><b>Internet</b> — hamma uchun; <b>Intranet</b> — faqat xodimlar uchun ichki tarmoq; <b>Extranet</b> — hamkorlar (yetkazib beruvchi, diler) uchun qisman ochiq.</p></div>
+  </div>
+
+  <h3>Topologiyalar: narx va ishonchlilik o‘rtasidagi tanlov</h3>
+  <p>Topologiya tanlash — sof iqtisodiy qaror: <b>kabel va uskuna ko‘p bo‘lsa</b>, tarmoq qimmat, lekin ishonchli; <b>kam bo‘lsa</b> — arzon, ammo bitta nosozlik hammani to‘xtatishi mumkin. Simulyatorda topologiyani tanlang, tugunlar sonini o‘zgartiring, keyin istalgan <b>kabel yoki qurilmani bosib «buzing»</b> va qancha kompyuter aloqada qolganini kuzating.</p>
+  <div class="card" id="m03-topo">
+    <style>
+      #m03-topo .m03-c{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:8px;font-size:.9rem}
+      #m03-topo select{padding:6px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--bg);color:var(--text);font:inherit}
+      #m03-topo input[type=range]{accent-color:var(--accent)}
+      #m03-topo svg{width:100%;height:auto;max-height:340px;display:block}
+      #m03-topo .m03-k{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+      #m03-topo .m03-k div{padding:8px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);font-size:.86rem}
+      #m03-topo .m03-k b{display:block;font:700 1.15rem var(--f-mono);color:var(--accent)}
+      #m03-topo .m03-e{cursor:pointer}
+      #m03-topo .m03-n{cursor:pointer}
+    </style>
+    <h4 style="margin-top:0">🕸 Topologiya simulyatori</h4>
+    <div class="m03-c">
+      <label>Topologiya: <select class="m03-t"><option value="star">Yulduz (switch markazda)</option><option value="bus">Shina (umumiy magistral)</option><option value="ring">Halqa</option><option value="mesh">To‘liq bog‘langan (mesh)</option></select></label>
+      <label>Kompyuterlar: <b class="m03-nv">6</b> <input type="range" class="m03-ns" min="3" max="9" value="6"></label>
+      <button type="button" class="btn sm m03-fix">🛠 Hammasini tuzatish</button>
+    </div>
+    <svg viewBox="0 0 560 300" role="img" aria-label="Tarmoq topologiyasi"></svg>
+    <div class="m03-k"><div>Kabellar soni<b class="m03-kc">—</b></div><div>Aloqadagi juftliklar<b class="m03-kp">—</b></div><div style="flex:1;min-width:220px">Xulosa<span class="m03-kx" style="display:block;margin-top:4px"></span></div></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m03-topo'); if(!w) return;
+    var svg=w.querySelector('svg'), T=w.querySelector('.m03-t'), NS=w.querySelector('.m03-ns'), bE={}, bN={};
+    function build(){
+      var n=+NS.value, t=T.value, P=[], E=[], i, j, S=null;
+      if(t==='bus'){ for(i=0;i<n;i++) P.push({x:50+i*(460/(n-1)),y:110}); for(i=0;i<n-1;i++) E.push([i,i+1]); }
+      else { for(i=0;i<n;i++){ var a=-Math.PI/2+2*Math.PI*i/n; P.push({x:280+125*Math.cos(a),y:150+115*Math.sin(a)}); } }
+      if(t==='star'){ S=n; P.push({x:280,y:150,sw:1}); for(i=0;i<n;i++) E.push([i,S]); }
+      if(t==='ring'){ for(i=0;i<n;i++) E.push([i,(i+1)%n]); }
+      if(t==='mesh'){ for(i=0;i<n;i++) for(j=i+1;j<n;j++) E.push([i,j]); }
+      return {n:n,t:t,P:P,E:E,S:S};
+    }
+    function draw(){
+      var g=build(), h='', i;
+      if(g.t==='bus') h+='<text x="280" y="160" text-anchor="middle" font-size="12" style="fill:var(--text-2)">Magistral kabel segmentlarini bosib uzing</text>';
+      g.E.forEach(function(e,k){ var a=g.P[e[0]], b=g.P[e[1]], br=bE[g.t+k]; h+='<line class="m03-e" data-k="'+k+'" x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'" stroke-width="'+(g.t==='bus'?7:4)+'" stroke-linecap="round" style="stroke:'+(br?'var(--bad)':'var(--accent)')+';opacity:'+(br?.9:.75)+'" '+(br?'stroke-dasharray="6 6"':'')+'><title>Kabel: bosib uzish/ulash</title></line>'; });
+      g.P.forEach(function(p,k){ var dn=bN[g.t+k]; if(p.sw) h+='<g class="m03-n" data-n="'+k+'"><rect x="'+(p.x-34)+'" y="'+(p.y-18)+'" width="68" height="36" rx="8" style="fill:'+(dn?'rgba(251,113,133,.35)':'var(--surface-2)')+';stroke:'+(dn?'var(--bad)':'var(--accent-2)')+'" stroke-width="2"/><text x="'+p.x+'" y="'+(p.y+5)+'" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--text)">'+(dn?'✕ switch':'switch')+'</text><title>Kommutator: bosib o‘chirish/yoqish</title></g>';
+        else h+='<g class="m03-n" data-n="'+k+'"><circle cx="'+p.x+'" cy="'+p.y+'" r="20" style="fill:'+(dn?'rgba(251,113,133,.35)':'var(--surface)')+';stroke:'+(dn?'var(--bad)':'var(--accent)')+'" stroke-width="2"/><text x="'+p.x+'" y="'+(p.y+5)+'" text-anchor="middle" font-size="14">'+(dn?'✕':'🖥')+'</text><text x="'+p.x+'" y="'+(p.y+36)+'" text-anchor="middle" font-size="11" style="fill:var(--text-2)">PC'+(k+1)+'</text><title>Kompyuter: bosib o‘chirish/yoqish</title></g>'; });
+      svg.innerHTML=h;
+      var adj={}; for(i=0;i<g.P.length;i++) adj[i]=[];
+      g.E.forEach(function(e,k){ if(bE[g.t+k]||bN[g.t+e[0]]||bN[g.t+e[1]]) return; adj[e[0]].push(e[1]); adj[e[1]].push(e[0]); });
+      var alive=[]; for(i=0;i<g.n;i++) if(!bN[g.t+i]) alive.push(i);
+      var tot=g.n*(g.n-1)/2, ok=0;
+      alive.forEach(function(s){ var seen={}, q=[s]; seen[s]=1; while(q.length){ var u=q.shift(); adj[u].forEach(function(v){ if(!seen[v]){ seen[v]=1; q.push(v); } }); } alive.forEach(function(d){ if(d>s&&seen[d]) ok++; }); });
+      var kc=g.t==='mesh'?g.n*(g.n-1)/2:(g.t==='bus'?g.n-1:g.n);
+      w.querySelector('.m03-kc').textContent=kc+(g.t==='bus'?' segment':'')+(g.t==='mesh'?' = n(n−1)/2':'');
+      w.querySelector('.m03-kp').textContent=ok+' / '+tot;
+      var brk=Object.keys(bE).filter(function(k){ return bE[k]&&k.indexOf(g.t)===0; }).length+Object.keys(bN).filter(function(k){ return bN[k]&&k.indexOf(g.t)===0; }).length;
+      var X={star:'Arzon va oson kengaytiriladi; bitta kabel uzilsa faqat bitta kompyuter uziladi. Lekin switch ishdan chiqsa — butun tarmoq to‘xtaydi (yagona nosozlik nuqtasi). Ofislarda eng ko‘p ishlatiladi.',
+             bus:'Eng kam kabel, lekin magistralning bitta segmenti uzilsa tarmoq ikkiga bo‘linadi. Bugun asosan tarixiy topologiya.',
+             ring:'Har bir kompyuterda ikki yo‘l bor: bitta uzilish tarmoqni to‘xtatmaydi, ikkinchisi esa bo‘ladi.',
+             mesh:'Eng ishonchli: ko‘p uzilishga chidaydi. Lekin kabel soni n(n−1)/2 — tez o‘sadi. Bank va provayderlarning magistral tarmoqlarida qisman qo‘llanadi.'};
+      w.querySelector('.m03-kx').textContent=(brk?(ok===tot?'✅ Nosozlikka qaramay hamma aloqada. ':'⚠ '+(tot-ok)+' ta juftlik aloqasiz qoldi. ')+'':'Kabel yoki qurilmani bosing. ')+X[g.t];
+    }
+    svg.addEventListener('click',function(e){ var t=T.value, l=e.target.closest('.m03-e'), n=e.target.closest('.m03-n'); if(l){ var k=t+l.getAttribute('data-k'); bE[k]=!bE[k]; } else if(n){ var m=t+n.getAttribute('data-n'); bN[m]=!bN[m]; } else return; draw(); });
+    T.addEventListener('change',draw);
+    NS.addEventListener('input',function(){ w.querySelector('.m03-nv').textContent=NS.value; bE={}; bN={}; draw(); });
+    w.querySelector('.m03-fix').addEventListener('click',function(){ bE={}; bN={}; draw(); });
+    draw();
+  })();
+  </script>
+  <div class="w-trials" data-title="Simulyatorda tajriba: bashorat qiling"><script type="application/json">
+  [{"t":"Yulduzning yuragi","task":"<p>«Yulduz» topologiyasida markazdagi <b>switch</b>ni bosing.</p>","predict":{"q":"Nechta juftlik aloqada qoladi (6 kompyuter)?","o":["15 / 15","10 / 15","0 / 15","5 / 15"],"a":2},"result":"<b>0 / 15</b> — butun tarmoq to‘xtadi.","why":"Barcha yo‘llar switch orqali o‘tadi. Shuning uchun muhim ofislarda zaxira switch yoki ikkinchi ulanish yo‘li qo‘yiladi."},
+   {"t":"Halqada bitta uzilish","task":"<p>«Halqa»ni tanlang va <b>bitta</b> kabelni bosing.</p>","predict":{"q":"Natija?","o":["Hamma aloqada qoladi","Tarmoq ikkiga bo‘linadi","Hamma uziladi","Faqat 1 kompyuter uziladi"],"a":0},"result":"15 / 15 — hamma aloqada.","why":"Halqada har bir kompyuterga ikki tomondan yo‘l bor. Endi ikkinchi kabelni ham uzing — tarmoq ikkiga bo‘linadi."},
+   {"t":"Mesh qanchaga tushadi?","task":"<p>«To‘liq bog‘langan» ni tanlang va kompyuterlar sonini 9 ga oshiring.</p>","predict":{"q":"Kabellar soni?","o":["9","18","36","81"],"a":2},"result":"<b>36</b> = 9·8/2","why":"Har bir juftlik alohida kabel: n(n−1)/2. 100 ta kompyuter uchun 4950 ta kabel — shuning uchun to‘liq mesh faqat bir necha muhim tugun orasida quriladi."}]
+  </script></div>
+
+  <h3>TCP/IP: tarmoqning «tili»</h3>
+  <p>Internetdagi barcha qurilmalar <b>TCP/IP</b> protokollar to‘plamida «gaplashadi» (u 1983-yilda ARPANET tarmog‘ining asosiy standartiga aylangan). Ma’lumot kichik <b>paket</b>larga bo‘linadi, har bir paketda jo‘natuvchi va qabul qiluvchining IP-manzili bo‘ladi; yo‘lda paketlar turli marshrutlar bilan borib, manzilda qayta yig‘iladi.</p>
+  <div class="table-wrap"><div class="cap">3.2-jadval. TCP/IP modeli qatlamlari (soddalashtirilgan)</div>
+  <table><thead><tr><th>Qatlam</th><th>Vazifasi</th><th>Misollar</th></tr></thead><tbody>
+    <tr><td>Amaliy (application)</td><td>Foydalanuvchi xizmatlari</td><td>HTTP/HTTPS, SMTP, IMAP, DNS, FTP</td></tr>
+    <tr><td>Transport</td><td>Ma’lumotni yo‘qotmasdan, tartib bilan yetkazish</td><td>TCP (ishonchli), UDP (tezkor: video qo‘ng‘iroq)</td></tr>
+    <tr><td>Tarmoq (internet)</td><td>Manzillash va marshrut tanlash</td><td>IP (IPv4, IPv6), marshrutizatorlar</td></tr>
+    <tr><td>Kanal / fizik</td><td>Signalni kabel yoki radio orqali uzatish</td><td>Ethernet (IEEE 802.3), Wi‑Fi (IEEE 802.11), optik tola</td></tr>
+  </tbody></table></div>
+  <div class="callout warn"><span class="ct">Bit va bayt</span><p>Provayder tezlikni <b>megabit</b>da (Mbit/s) yozadi, fayl hajmi esa <b>megabayt</b>da (MB) o‘lchanadi. 1 bayt = 8 bit. Demak, 100 Mbit/s tarif ideal holatda soniyasiga ≈ 12,5 MB yuklaydi, 800 MB hisobot fayli esa ≈ 64 soniyada tushadi.</p></div>
+</section>
+
+<section class="sec" data-toc="Tarmoqlar iqtisodiyotda" data-sub="3.2-mavzu">
+  <h2>Tarmoqli texnologiyalarni milliy iqtisodiyotning tarmoq va sohalarida foydalanish</h2>
+  <p class="lead-p">Iqtisodiyotda tarmoq texnologiyalari ikki ishni qiladi: <b>ichki jarayonlarni birlashtiradi</b> (filial ↔ bosh ofis, kassa ↔ ombor) va <b>tashqi dunyo bilan bog‘laydi</b> (mijoz, bank, davlat organi, hamkor). Quyida asosiy sohalar bo‘yicha tanish misollar.</p>
+
+  <div class="table-wrap"><div class="cap">3.3-jadval. Sohalar kesimida tarmoq texnologiyalari</div>
+  <table><thead><tr><th>Soha</th><th>Tarmoq yechimi</th><th>Iqtisodiy samara</th></tr></thead><tbody>
+    <tr><td>Bank tizimi</td><td>Filiallarni birlashtiruvchi korporativ WAN, VPN, bankomat va POS-terminal tarmoqlari, banklararo elektron to‘lov tizimi, mobil va internet-banking</td><td>Operatsiyalar real vaqtda, filialga bormasdan xizmat</td></tr>
+    <tr><td>To‘lov tizimlari</td><td>Karta protsessing markazlari (Uzcard, Humo), to‘lov ilovalari (Click, Payme), QR-to‘lov</td><td>Naqd pulsiz savdo, tezkor hisob-kitob</td></tr>
+    <tr><td>Savdo</td><td>Do‘kon LAN (kassa + ombor serveri), onlayn-kassalar, marketpleyslar, elektron hujjat aylanishi</td><td>Qoldiqni real vaqtda bilish, bozorni kengaytirish</td></tr>
+    <tr><td>Soliq tizimi</td><td>Onlayn nazorat-kassa mashinalaridan cheklar ma’lumotining uzatilishi, elektron soliq hisobotlari, elektron hisob-faktura</td><td>Shaffoflik, hisobot topshirish vaqtining qisqarishi</td></tr>
+    <tr><td>Davlat xizmatlari</td><td>Yagona interaktiv davlat xizmatlari portali (my.gov.uz), idoralararo ma’lumot almashish</td><td>Fuqaro uchun navbat va qog‘ozsiz xizmat</td></tr>
+    <tr><td>Logistika va transport</td><td>GPS-monitoring, mobil aloqa orqali yuk kuzatuvi, elektron chiptalar</td><td>Yoqilg‘i va vaqt tejaladi, yo‘qotishlar kamayadi</td></tr>
+    <tr><td>Qishloq xo‘jaligi</td><td>Narsalar Interneti (IoT): tuproq namligi sensorlari, aqlli sug‘orish, dronlar</td><td>Suv va o‘g‘it tejaladi, hosil prognozi</td></tr>
+    <tr><td>Energetika va kommunal</td><td>Masofadan o‘qiladigan «aqlli» hisoblagichlar, abonent kabineti</td><td>Hisobning aniqligi, isrofni kamaytirish</td></tr>
+    <tr><td>Ta’lim va sog‘liqni saqlash</td><td>Universitet axborot tizimlari, masofaviy ta’lim, elektron navbat va tibbiy axborot tizimlari</td><td>Xizmatdan foydalanish imkoniyati kengayadi</td></tr>
+  </tbody></table></div>
+
+  <h3>Simulyator: to‘lov so‘rovining sayohati</h3>
+  <p>Do‘konda QR-kod orqali to‘lov qilganingizda nimalar sodir bo‘ladi? Qadamlarni birma-bir bosib kuzating (sxema soddalashtirilgan, real tizimlarda qo‘shimcha himoya va tekshiruv bosqichlari bo‘ladi).</p>
+  <div class="card" id="m03-pay">
+    <style>
+      #m03-pay svg{width:100%;height:auto;display:block}
+      #m03-pay .m03-st{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:var(--surface-2);border-left:4px solid var(--accent);min-height:72px}
+      #m03-pay .m03-st b{color:var(--accent)}
+      #m03-pay .m03-nd rect{transition:.3s}
+      #m03-pay .m03-nd.on rect{stroke:var(--accent-2);stroke-width:3;fill:rgba(245,158,11,.18)}
+      #m03-pay .m03-ar{transition:.3s;opacity:.25}
+      #m03-pay .m03-ar.on{opacity:1}
+    </style>
+    <h4 style="margin-top:0">💳 To‘lov so‘rovining sayohati</h4>
+    <svg viewBox="0 0 700 170" role="img" aria-label="To‘lov so‘rovi yo‘li"></svg>
+    <div class="m03-st"></div>
+    <div class="row" style="margin-top:10px"><button type="button" class="btn sm m03-pv">◀ Oldingi</button><button type="button" class="btn sm primary m03-nx">Keyingi ▶</button><button type="button" class="btn sm m03-au">▶▶ Avtomatik</button><span class="m03-c" style="font:600 .85rem var(--f-mono);color:var(--text-2)"></span></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m03-pay'); if(!w) return;
+    var N=[['📱','Ilova',20],['📶','Wi‑Fi / 4G',115],['🌐','Provayder',210],['📖','DNS',305],['🔀','Internet',400],['🖧','To‘lov servisi',495],['🏦','Protsessing + bank',600]];
+    var S=[
+      [0,'<b>1. Ilova.</b> Siz QR-kodni skanerlaysiz va «To‘lash» ni bosasiz. Ilova so‘rov tayyorlaydi: summa, sotuvchi identifikatori va kartangizning <b>tokeni</b> (karta raqamining o‘zi emas).'],
+      [3,'<b>2. DNS.</b> Ilova to‘lov serverining domen nomini bilaydi, lekin IP-manzilini emas. DNS-server nomni IP-manzilga aylantiradi — xuddi telefon kitobchasidan raqam topish kabi.'],
+      [1,'<b>3. Kirish tarmog‘i.</b> So‘rov paketlarga bo‘linib, Wi‑Fi routeri yoki mobil operatorning tayanch stansiyasi orqali yuboriladi. Bu yerda radio to‘lqinlar va kabel ishlaydi (kanal/fizik qatlam).'],
+      [2,'<b>4. Provayder.</b> Internet provayderi (ISP) paketlarni o‘z tarmog‘i orqali tashqi Internetga chiqaradi.'],
+      [4,'<b>5. Internet.</b> Marshrutizatorlar har bir paketni IP-manzil bo‘yicha keyingi tugunga uzatadi. Paketlar turli yo‘llardan borishi mumkin — manzilda TCP ularni tartib bilan yig‘adi.'],
+      [5,'<b>6. To‘lov servisi.</b> So‘rov <b>HTTPS</b> (TLS shifrlash) bilan keladi: yo‘lda uni ushlab olgan odam o‘qiy olmaydi. Server so‘rovni tekshiradi va karta tizimiga uzatadi.'],
+      [6,'<b>7. Protsessing va bank.</b> Karta protsessing markazi so‘rovni kartangizni chiqargan bankka yuboradi. Bank balansni va limitlarni tekshirib, operatsiyani <b>avtorizatsiya</b> qiladi (ruxsat beradi yoki rad etadi).'],
+      [0,'<b>8. Javob.</b> «Muvaffaqiyatli» javobi teskari yo‘l bilan qaytadi: ilovada chek, sotuvchida tasdiq, sizga SMS yoki push-xabar. Hammasi odatda bir-ikki soniyada. ✅']
+    ];
+    var h='';
+    for(var i=0;i<N.length-1;i++) h+='<line class="m03-ar" data-a="'+i+'" x1="'+(N[i][2]+84)+'" y1="85" x2="'+(N[i+1][2]+4)+'" y2="85" stroke-width="3" style="stroke:var(--accent)" marker-end="url(#m03-ah)"/>';
+    N.forEach(function(n,i){ h+='<g class="m03-nd" data-i="'+i+'"><rect x="'+n[2]+'" y="50" width="84" height="70" rx="12" style="fill:var(--surface);stroke:var(--line-2)" stroke-width="1.5"/><text x="'+(n[2]+42)+'" y="82" text-anchor="middle" font-size="22">'+n[0]+'</text><text x="'+(n[2]+42)+'" y="106" text-anchor="middle" font-size="11" style="fill:var(--text)">'+n[1]+'</text></g>'; });
+    w.querySelector('svg').innerHTML='<defs><marker id="m03-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--accent)"/></marker></defs>'+h+'<text x="350" y="150" text-anchor="middle" font-size="12" style="fill:var(--text-2)">so‘rov →  · ·  ← javob</text>';
+    var k=0, tm=null;
+    function show(){ var s=S[k]; w.querySelector('.m03-st').innerHTML=s[1]; w.querySelector('.m03-c').textContent=(k+1)+' / '+S.length;
+      Array.prototype.forEach.call(w.querySelectorAll('.m03-nd'),function(g){ g.classList.toggle('on',+g.getAttribute('data-i')===s[0]); });
+      var reach=[0,0,1,2,3,4,5,6][k]; Array.prototype.forEach.call(w.querySelectorAll('.m03-ar'),function(a){ a.classList.toggle('on',k>=2&&k<7&&+a.getAttribute('data-a')<reach||k===7); }); }
+    w.querySelector('.m03-nx').addEventListener('click',function(){ if(k<S.length-1){ k++; show(); } });
+    w.querySelector('.m03-pv').addEventListener('click',function(){ if(k>0){ k--; show(); } });
+    w.querySelector('.m03-au').addEventListener('click',function(){ if(tm){ clearInterval(tm); tm=null; this.textContent='▶▶ Avtomatik'; return; } var b=this; b.textContent='⏸ To‘xtatish'; k=0; show(); tm=setInterval(function(){ if(k>=S.length-1){ clearInterval(tm); tm=null; b.textContent='▶▶ Avtomatik'; return; } k++; show(); },2600); });
+    show();
+  })();
+  </script>
+
+  <h3>Korporativ tarmoq texnologiyalari</h3>
+  <ul>
+    <li><b>VPN</b> (Virtual Private Network) — filial yoki uyda ishlayotgan xodimni Internet orqali, lekin shifrlangan «tunnel» bilan korxona tarmog‘iga ulaydi.</li>
+    <li><b>Intranet</b> — ichki portal: buyruqlar, HR-hujjatlar, ichki 1C bazasi faqat xodimlarga ochiq.</li>
+    <li><b>Extranet</b> — yetkazib beruvchi va dilerlarga buyurtma holatini ko‘rish uchun qisman ochilgan tarmoq qismi.</li>
+    <li><b>EDI va elektron hujjat aylanishi</b> — shartnoma, hisob-faktura va dalolatnomalar elektron raqamli imzo bilan tarmoq orqali almashiladi.</li>
+    <li><b>Narsalar Interneti (IoT)</b> — sensorlar va qurilmalar o‘zaro va server bilan avtomatik ma’lumot almashadi: ombordagi harorat, sug‘orish, hisoblagichlar.</li>
+  </ul>
+  <div class="w-match" data-title="Vaziyat va texnologiya"><script type="application/json">
+  [["Buxgalter uydan turib korxona serveridagi 1C bazasiga xavfsiz ulanishi kerak","VPN"],["Ombordagi sovutgich harorati avtomatik serverga yuborilishi kerak","Narsalar Interneti (IoT)"],["Dilerlar o‘z buyurtmalarining holatini ko‘rishi kerak","Extranet"],["Bitta ofisdagi 12 ta kompyuter va printer bog‘lanishi kerak","LAN (yulduz topologiyasi)"],["Viloyatlardagi 14 ta filialni bosh ofis bilan bog‘lash kerak","Korporativ WAN"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Internet xizmatlari" data-sub="3.3-mavzu">
+  <h2>Internet xizmatlari bilan ishlash</h2>
+  <p class="lead-p">Internet — tarmoqlar tarmog‘i, uning ustida esa o‘nlab <b>xizmatlar</b> ishlaydi. Har bir xizmat o‘z protokoliga ega. 1989–1991-yillarda CERN’da Tim Berners-Li yaratgan <b>World Wide Web</b> — ulardan faqat bittasi, garchi ko‘pchilik uni «Internetning o‘zi» deb o‘ylasa ham.</p>
+
+  <div class="table-wrap"><div class="cap">3.4-jadval. Asosiy Internet xizmatlari</div>
+  <table><thead><tr><th>Xizmat</th><th>Protokol / texnologiya</th><th>Iqtisodiy qo‘llanilishi</th></tr></thead><tbody>
+    <tr><td>World Wide Web</td><td>HTTP, HTTPS (port 80 / 443), brauzer</td><td>Korxona sayti, onlayn do‘kon, davlat portallari</td></tr>
+    <tr><td>Elektron pochta</td><td>SMTP (yuborish), IMAP / POP3 (qabul qilish)</td><td>Rasmiy yozishmalar, hisob-fakturalar, tijorat takliflari</td></tr>
+    <tr><td>Domen nomlari tizimi</td><td>DNS</td><td>bank.uz kabi nomlarni IP-manzilga aylantirish</td></tr>
+    <tr><td>Messenjerlar</td><td>Ilovalar (Telegram va b.)</td><td>Mijozlar bilan aloqa, buyurtma botlari, korporativ chatlar</td></tr>
+    <tr><td>Video konferensiya</td><td>Zoom, Google Meet, Microsoft Teams</td><td>Masofaviy uchrashuv, onlayn muzokaralar, vebinarlar</td></tr>
+    <tr><td>Bulutli saqlash va hamkorlik</td><td>Google Drive, OneDrive va b.</td><td>Hujjatlar ustida birgalikda ishlash, zaxira nusxa</td></tr>
+    <tr><td>Fayl uzatish</td><td>FTP / SFTP</td><td>Katta hajmdagi fayllarni server bilan almashish</td></tr>
+    <tr><td>IP-telefoniya</td><td>VoIP</td><td>Call-markazlar, arzon xalqaro aloqa</td></tr>
+    <tr><td>Qidiruv tizimlari</td><td>Google, Yandex, Bing</td><td>Bozor tahlili, raqobatchilar, normativ hujjatlarni topish</td></tr>
+    <tr><td>Elektron tijorat va banking</td><td>HTTPS, to‘lov shlyuzlari</td><td>Onlayn savdo, internet-banking, elektron to‘lovlar</td></tr>
+  </tbody></table></div>
+
+  <h3>URL: havolani «o‘qish» ko‘nikmasi</h3>
+  <p>Fishing (aldov) xabarlarining ko‘pchiligi tanish bank yoki do‘kon saytiga <b>o‘xshash</b> havoladan foydalanadi. Havolani bosishdan oldin uni o‘qishni o‘rganing. Quyidagi tahlilchiga istalgan URL yozing yoki tayyor misollardan birini tanlang.</p>
+  <div class="card" id="m03-url">
+    <style>
+      #m03-url input{width:100%;padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg);color:var(--text);font:600 .9rem var(--f-mono)}
+      #m03-url .m03-ex{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+      #m03-url .m03-p{display:grid;grid-template-columns:150px 1fr;gap:4px 12px;margin-top:10px;font-size:.9rem}
+      #m03-url .m03-p span:nth-child(odd){color:var(--text-2)}
+      #m03-url .m03-p code{word-break:break-all}
+      #m03-url .m03-w{margin:10px 0 0;padding:0;list-style:none}
+      #m03-url .m03-w li{padding:6px 10px;margin-bottom:5px;border-radius:10px;background:var(--surface-2);font-size:.88rem}
+      #m03-url .m03-w li.b{border-left:3px solid var(--bad)} #m03-url .m03-w li.g{border-left:3px solid var(--ok)}
+    </style>
+    <h4 style="margin-top:0">🔎 URL tahlilchisi</h4>
+    <input type="text" class="m03-in" spellcheck="false" aria-label="URL manzil" value="https://www.example.uz:443/katalog/telefonlar?narx=max&amp;sahifa=2#izohlar">
+    <div class="m03-ex">
+      <button type="button" class="btn sm" data-u="https://my.gov.uz/oz">Davlat portali</button>
+      <button type="button" class="btn sm" data-u="http://example-bank.uz.karta-tasdiq.example/login">Shubhali «bank»</button>
+      <button type="button" class="btn sm" data-u="https://example.uz@203.0.113.7/pay">@ belgili tuzoq</button>
+      <button type="button" class="btn sm" data-u="https://shop.example.com/savat?mahsulot=42&amp;soni=3">Onlayn do‘kon</button>
+    </div>
+    <div class="m03-p"></div>
+    <ul class="m03-w"></ul>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m03-url'); if(!w) return;
+    var I=w.querySelector('.m03-in');
+    function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+    function go(){
+      var s=I.value.trim(), p=w.querySelector('.m03-p'), m=w.querySelector('.m03-w'), u, W=[];
+      try{ u=new URL(s); }catch(e){ p.innerHTML='<span>Xato</span><span>Bu to‘liq URL emas. U protokol bilan boshlanishi kerak: <code>https://</code></span>'; m.innerHTML=''; return; }
+      var host=u.hostname, isIP=/^[0-9.]+$/.test(host), parts=isIP?[host]:host.split('.'), tld=parts.length>1?parts[parts.length-1]:'', reg=parts.length>1?parts.slice(-2).join('.'):host;
+      var q=[]; u.searchParams.forEach(function(v,k){ q.push(esc(k)+' = '+esc(v)); });
+      var rows=[['Protokol',u.protocol.replace(':','')],['Foydalanuvchi qismi',u.username?u.username+'@':'—'],['Xost (to‘liq domen)',host],['Asosiy domen',reg],['Yuqori daraja (TLD)',tld?'.'+tld:'—'],['Port',u.port||(u.protocol==='https:'?'443 (standart)':u.protocol==='http:'?'80 (standart)':'—')],['Yo‘l (path)',u.pathname],['So‘rov parametrlari',q.length?q.join('<br>'):'—'],['Fragment (#)',u.hash||'—']];
+      p.innerHTML=rows.map(function(r){ return '<span>'+r[0]+'</span><span><code>'+(r[0]==='So‘rov parametrlari'?r[1]:esc(r[1]))+'</code></span>'; }).join('');
+      if(u.protocol==='http:') W.push(['b','HTTP — shifrlanmagan aloqa. Parol yoki karta ma’lumotini bunday sahifaga hech qachon kiritmang.']);
+      if(u.protocol==='https:') W.push(['g','HTTPS — aloqa shifrlangan. Lekin bu saytning «halol»ligini kafolatlamaydi: firibgarlar ham HTTPS ishlatadi!']);
+      if(u.username) W.push(['b','«@» belgisidan oldingi qism ('+esc(u.username)+') — shunchaki «foydalanuvchi nomi». Brauzer aslida «@» dan keyingi manzilga ('+esc(host)+') boradi. Klassik aldov usuli!']);
+      if(isIP) W.push(['b','Domen o‘rnida IP-manzil — rasmiy bank yoki do‘kon saytlari bunday ko‘rinmaydi.']);
+      if(parts.length>=4) W.push(['b','Domen juda ko‘p qismli. Asosiy domen — oxirgi ikki qism: «'+esc(reg)+'». «'+esc(parts.slice(0,-2).join('.'))+'» faqat subdomen, uni istalgan odam qo‘ya oladi.']);
+      if(host.indexOf('xn--')>=0) W.push(['b','Punycode (xn--) — lotin harflariga o‘xshash boshqa alifbo harflari bo‘lishi mumkin.']);
+      if(/login|verify|tasdiq|karta|parol/i.test(u.pathname+host)&&parts.length>=3&&tld!=='uz') W.push(['b','Manzilda «login/tasdiq/karta» so‘zlari va begona domen zonasi — fishingga xos belgi.']);
+      if(W.length===1&&u.protocol==='https:') W.push(['g','Jiddiy shubhali belgi topilmadi. Baribir: domen nomini harfma-harf tekshiring va havolani xabardan emas, o‘zingiz yozib oching.']);
+      m.innerHTML=W.map(function(x){ return '<li class="'+x[0]+'">'+x[1]+'</li>'; }).join('');
+    }
+    I.addEventListener('input',go);
+    w.querySelector('.m03-ex').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; I.value=b.getAttribute('data-u'); go(); });
+    go();
+  })();
+  </script>
+
+  <h3>Qidiruv tizimidan professional foydalanish</h3>
+  <p>Iqtisodchi ko‘p vaqtini ma’lumot qidirishga sarflaydi: qonun hujjati, statistika, raqobatchi narxlari. Qidiruv operatorlari natijalarni bir necha barobar aniqroq qiladi:</p>
+  <div class="table-wrap"><div class="cap">3.5-jadval. Foydali qidiruv operatorlari (Google va boshqa tizimlarda)</div>
+  <table><thead><tr><th>Operator</th><th>Misol</th><th>Natija</th></tr></thead><tbody>
+    <tr><td><code>"…"</code></td><td><code>"raqamli iqtisodiyot"</code></td><td>Aynan shu ibora</td></tr>
+    <tr><td><code>site:</code></td><td><code>soliq hisobot site:lex.uz</code></td><td>Faqat ko‘rsatilgan saytdan</td></tr>
+    <tr><td><code>filetype:</code></td><td><code>byudjet shablon filetype:xlsx</code></td><td>Faqat Excel fayllar</td></tr>
+    <tr><td><code>-</code></td><td><code>kredit kalkulyator -avtokredit</code></td><td>So‘zni chiqarib tashlash</td></tr>
+    <tr><td><code>OR</code></td><td><code>inflyatsiya OR narxlar indeksi</code></td><td>Ikkisidan biri</td></tr>
+  </tbody></table></div>
+  <div class="callout tip"><span class="ct">Ma’lumot gigiyenasi</span><p>Statistika va normativ hujjatlarni birlamchi manbadan oling: qonunlar — <b>lex.uz</b>, hukumat qarorlari — <b>gov.uz</b>, rasmiy statistika — davlat statistika organi sayti. Ijtimoiy tarmoqdagi «skrinshot»ni manba deb hisoblamang.</p></div>
+  <div class="w-quiz" data-title="Internet xizmatlari: tez test"><script type="application/json">
+  [{"q":"Elektron xatni <b>yuborish</b> uchun qaysi protokol ishlatiladi?","o":["SMTP","IMAP","HTTP","DNS"],"a":0,"e":"SMTP — Simple Mail Transfer Protocol; IMAP/POP3 — qabul qilish uchun."},
+   {"q":"Faqat lex.uz saytidan «elektron tijorat» haqida qidirish uchun so‘rov qaysi?","o":["<code>elektron tijorat site:lex.uz</code>","<code>elektron tijorat filetype:lex.uz</code>","<code>\"lex.uz\" -elektron</code>","<code>elektron OR lex.uz</code>"],"a":0,"e":"site: operatori qidiruvni bitta sayt bilan cheklaydi."},
+   {"q":"<code>https://example.uz@203.0.113.7/pay</code> havolasi aslida qayerga olib boradi?","o":["203.0.113.7 manzilidagi serverga","example.uz saytiga","Hech qayerga — xato","Bank ilovasiga"],"a":0,"e":"«@» dan oldingi qism foydalanuvchi nomi sifatida qaraladi; haqiqiy xost — «@» dan keyingi qism."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Noto‘g‘ri tasavvur</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>«Internet va WWW — bir narsa»</td><td>WWW — Internet ustidagi xizmatlardan biri; pochta, DNS, VoIP ham Internet xizmatlari</td></tr>
+    <tr><td>«100 Mbit/s = soniyasiga 100 MB»</td><td>100 Mbit/s ≈ 12,5 MB/s (1 bayt = 8 bit)</td></tr>
+    <tr><td>«HTTPS bor — demak sayt xavfsiz va halol»</td><td>HTTPS faqat aloqani shifrlaydi; domen nomini doim tekshiring</td></tr>
+    <tr><td>«Switch va router — bir xil qurilma»</td><td>Switch LAN ichida ulaydi; router turli tarmoqlarni (masalan, LAN va Internet) bog‘laydi</td></tr>
+    <tr><td>«Mesh doim eng yaxshi topologiya»</td><td>Eng ishonchli, lekin eng qimmat; tanlov ishonchlilik talabiga va byudjetga bog‘liq</td></tr>
+    <tr><td>«Wi‑Fi simli tarmoqdan har doim qulayroq»</td><td>Kassalar va serverlar uchun barqarorlik muhim — ko‘pincha simli ulanish afzal</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Tarmoq = qurilmalar + tarmoq qurilmalari + uzatish muhiti + protokollar.</li>
+    <li>Ko‘lam: PAN → LAN → MAN → WAN → Internet. Kirish: Internet / Intranet / Extranet.</li>
+    <li>Topologiya: yulduz (switch — yagona nosozlik nuqtasi), shina, halqa, mesh (n(n−1)/2 kabel).</li>
+    <li>TCP/IP: amaliy (HTTP, SMTP, DNS) → transport (TCP/UDP) → tarmoq (IP) → kanal/fizik.</li>
+    <li>Iqtisodiyotda: bank WAN, protsessing, onlayn-kassa, my.gov.uz, IoT, VPN, elektron hujjat aylanishi.</li>
+    <li>URL’ni o‘qing: asosiy domen — oxirgi ikki qism; «@», IP-manzil, HTTP — xavf belgilari.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">🏧</span><b>Bankomat</b>Bankning WAN tarmog‘idagi tugun: har bir yechish — markaziy serverga so‘rov.</div>
+    <div><span class="e">🧾</span><b>Onlayn-kassa</b>Chek ma’lumoti tarmoq orqali uzatiladi — soliq shaffofligi.</div>
+    <div><span class="e">🎓</span><b>Universitet Wi‑Fi</b>Kampus LAN: siz, kutubxona serveri va elektron jurnal bir tarmoqda.</div>
+  </div>
+  <div class="w-match" data-title="Tushuncha va ta’rif"><script type="application/json">
+  [["LAN","Bino yoki ofis ichidagi lokal tarmoq"],["WAN","Shahar va mamlakatlar bo‘ylab keng hududiy tarmoq"],["DNS","Domen nomini IP-manzilga aylantiradi"],["Router","Turli tarmoqlarni bog‘lab, paket yo‘lini tanlaydi"],["Intranet","Faqat korxona xodimlari uchun ichki tarmoq"],["HTTPS","Brauzer va sayt o‘rtasidagi shifrlangan aloqa"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="3-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Bank filiali binosidagi kompyuterlar tarmog‘i qaysi turga kiradi?","o":["LAN","WAN","PAN","MAN"],"a":0,"e":"Bitta bino ichidagi tarmoq — lokal tarmoq."},
+   {"q":"Bankning 14 ta viloyat filialini bosh ofis bilan bog‘lovchi tarmoq…","o":["WAN","LAN","PAN","Intranet emas"],"a":0,"e":"Keng hududni qamrab olgan tarmoq — WAN."},
+   {"q":"Qaysi topologiyada markaziy qurilma ishdan chiqsa butun tarmoq to‘xtaydi?","o":["Yulduz","Halqa","To‘liq bog‘langan","Hech birida"],"a":0,"e":"Yulduzda barcha aloqa markaziy switch orqali."},
+   {"q":"8 ta kompyuterni to‘liq bog‘langan (mesh) topologiyada ulash uchun nechta kabel kerak?","o":["28","8","16","64"],"a":0,"e":"n(n−1)/2 = 8·7/2 = 28."},
+   {"q":"Domen nomini IP-manzilga aylantiruvchi xizmat?","o":["DNS","SMTP","FTP","VPN"],"a":0,"e":"Domain Name System."},
+   {"q":"Xodim uydan korxona tarmog‘iga xavfsiz ulanishi uchun nima ishlatiladi?","o":["VPN","FTP","Bluetooth","POP3"],"a":0,"e":"VPN shifrlangan tunnel yaratadi."},
+   {"q":"Yetkazib beruvchilarga qisman ochilgan korporativ tarmoq qismi…","o":["Extranet","Intranet","Internet","PAN"],"a":0,"e":"Extranet — tashqi hamkorlar uchun nazoratli kirish."},
+   {"q":"100 Mbit/s tezlikda 50 MB fayl ideal holatda taxminan necha soniyada yuklanadi?","o":["4 s","0,5 s","50 s","8 s"],"a":0,"e":"50 MB × 8 = 400 Mbit; 400 / 100 = 4 s."},
+   {"q":"TCP/IP modelida IP protokoli qaysi qatlamda?","o":["Tarmoq (internet) qatlami","Amaliy qatlam","Transport qatlami","Fizik qatlam"],"a":0,"e":"IP manzillash va marshrutlash uchun javob beradi."},
+   {"q":"<code>http://bank.uz.karta-tasdiq.example/login</code> havolasining asosiy domeni qaysi?","o":["karta-tasdiq.example","bank.uz","bank.uz.karta-tasdiq","login"],"a":0,"e":"Asosiy domen — oxirgi ikki qism. «bank.uz» bu yerda shunchaki subdomen."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Kompyuter tarmog‘i deb nimaga aytiladi va u qanday imkoniyatlar beradi?</summary><p>Axborot almashish va umumiy resurslardan foydalanish uchun aloqa kanallari bilan bog‘langan qurilmalar majmui. Imkoniyatlar: ma’lumot almashish, resurslarni birgalikda ishlatish, muloqot, markazlashgan boshqaruv.</p></details>
+    <details class="qa"><summary>Tarmoqning tarkibiy qismlarini sanab bering.</summary><p>Oxirgi qurilmalar, tarmoq qurilmalari (switch, router, kirish nuqtasi, firewall), uzatish muhiti (kabel, optik tola, radio), protokollar va dasturiy ta’minot.</p></details>
+    <details class="qa"><summary>PAN, LAN, MAN va WAN ni taqqoslang.</summary><p>Qamrov bo‘yicha: shaxsiy (metrlar), lokal (bino), shahar, keng hudud (mamlakat va undan katta). Internet — tarmoqlar tarmog‘i.</p></details>
+    <details class="qa"><summary>Yulduz, shina, halqa va mesh topologiyalarining afzallik va kamchiliklari qanday?</summary><p>Yulduz — oson boshqariladi, lekin markaz yagona nosozlik nuqtasi; shina — arzon, lekin magistral uzilsa bo‘linadi; halqa — bitta uzilishga chidaydi; mesh — eng ishonchli, ammo eng qimmat (n(n−1)/2 kabel).</p></details>
+    <details class="qa"><summary>Mijoz–server va P2P arxitekturasining farqi nimada?</summary><p>Mijoz–serverda markaziy server xizmat ko‘rsatadi (bank, 1C); P2P da barcha kompyuterlar teng huquqli va bir-biriga bevosita xizmat ko‘rsatadi.</p></details>
+    <details class="qa"><summary>Intranet va Extranet nima?</summary><p>Intranet — faqat xodimlar uchun ichki tarmoq; Extranet — hamkorlarga nazoratli kirish berilgan qismi.</p></details>
+    <details class="qa"><summary>Bank va savdo sohasida tarmoq texnologiyalariga misollar keltiring.</summary><p>Korporativ WAN, VPN, bankomat va POS-terminal tarmoqlari, karta protsessingi, mobil banking; do‘kon LAN, onlayn-kassalar, marketpleyslar, elektron hujjat aylanishi.</p></details>
+    <details class="qa"><summary>DNS qanday vazifani bajaradi?</summary><p>Inson uchun qulay domen nomini (bank.uz) kompyuter tushunadigan IP-manzilga aylantiradi.</p></details>
+    <details class="qa"><summary>Elektron pochtada qanday protokollar ishlatiladi?</summary><p>SMTP — xat yuborish; IMAP yoki POP3 — pochta qutisidan xatlarni olish.</p></details>
+    <details class="qa"><summary>Havolaning xavfli ekanini qanday belgilar orqali bilish mumkin?</summary><p>HTTP (shifrlanmagan), «@» belgisi, domen o‘rnida IP-manzil, begona asosiy domen va uzun subdomenlar, harflari almashtirilgan nomlar, «login/tasdiq» so‘zlari.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim topshirig‘i (6 soat): <b>«Kompyuter tarmoqlarining iqtisodiyotdagi qo‘llanilishini o‘rganish. Topshiriq: 1. LAN, MAN, WAN va Internet tushunchalarini taqqoslang. 2. Kompyuter tarmoqlarining asosiy komponentlarini sxema shaklida ko‘rsating. 3. Internet xizmatlarining kamida 10 turini aniqlang. 4. Ularning iqtisodiyotdagi qo‘llanilishini jadvalga joylashtiring. 5. Tanlangan korxona uchun “Internet infratuzilmasi” modelini ishlab chiqing. 6. Tarmoq xavfsizligiga oid kamida 5 ta xavfni aniqlang va ularning oldini olish choralarini yozing.»</b></p>
+  <p>5-band uchun korxonangizni variant bo‘yicha oling. Modelda: binolar va filiallar, LAN topologiyasi, Internetga ulanish usuli, Wi‑Fi (xodimlar va mehmonlar uchun alohida), serverlar yoki bulut xizmatlari, VPN, zaxira aloqa kanali, xavfsizlik vositalari ko‘rsatilsin.</p>
+  <div class="w-variant" data-title="Individual topshiriq: korxona"><script type="application/json">
+  ["Tijorat bankining shahar filiali (15 ish o‘rni, 2 ta bankomat).","Supermarketlar tarmog‘i (3 ta do‘kon, markaziy ombor).","Xususiy klinika (registratura, 10 ta shifokor xonasi, laboratoriya).","Logistika kompaniyasi (ofis, ombor, 25 ta yuk mashinasi).","Mehmonxona (40 xona, restoran, qabulxona).","Kollej (5 ta kompyuter sinfi, kutubxona, ma’muriyat).","Tikuv fabrikasi (ishlab chiqarish sexi, ombor, savdo bo‘limi).","IT-autsorsing startapi (20 xodim, gibrid ish rejimi).","Sug‘urta kompaniyasi (bosh ofis va 4 ta viloyat vakolatxonasi).","Fermer xo‘jaligi (issiqxonalar, sovutgichli ombor, ofis).","Avtosalon va servis markazi (ko‘rgazma zali, ustaxona, ombor).","Onlayn do‘kon (ofis, call-markaz, yetkazib berish xizmati)."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>LAN/MAN/WAN/Internet taqqoslash jadvali va komponentlar sxemasi</td><td>1</td></tr>
+    <tr><td>≥ 10 Internet xizmati va ularning iqtisodiy qo‘llanilishi jadvali</td><td>1</td></tr>
+    <tr><td>«Internet infratuzilmasi» modeli: sxema + izoh, variant korxonasiga mos</td><td>2</td></tr>
+    <tr><td>≥ 5 ta tarmoq xavfi va aniq himoya choralari</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Tarmoq</b>Qurilmalar + tarmoq uskunalari + uzatish muhiti + protokollar.</div>
+    <div><b>Ko‘lam</b>PAN, LAN, MAN, WAN, Internet; kirish bo‘yicha Internet, Intranet, Extranet.</div>
+    <div><b>Topologiya</b>Narx va ishonchlilik o‘rtasidagi iqtisodiy tanlov.</div>
+    <div><b>TCP/IP</b>Paketlar, IP-manzillar, marshrutizatorlar, TCP/UDP va amaliy protokollar.</div>
+    <div><b>Iqtisodiyotda</b>Bank WAN, protsessing, onlayn-kassa, elektron hukumat, IoT, VPN.</div>
+    <div><b>Xizmatlar</b>WWW, pochta, DNS, messenjer, video aloqa, bulut, VoIP, qidiruv, e-tijorat.</div>
+    <div><b>Raqamli gigiyena</b>URL’ni o‘qing, HTTPS’ni tekshiring, ma’lumotni birlamchi manbadan oling.</div>
+  </div>
+</section>

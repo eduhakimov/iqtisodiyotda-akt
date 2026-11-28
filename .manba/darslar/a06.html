@@ -1,0 +1,429 @@
+<!--meta
+{
+  "lead": "Bugun siz — startap asoschisisiz. Ma’ruzada elektron biznes qanday ishlashini o‘rgandingiz, endi uni <b>raqamlar bilan</b> quramiz: biznes-modelni tanlaymiz, voronka va birlik iqtisodiyotini (CAC, LTV, zararsizlik nuqtasi) hisoblaymiz, to‘lov usullarini tanlaymiz, firibgarlik hujumlarini qaytaramiz va oxirida o‘z «Elektron biznes loyihasi»ingizni investor oldida himoya qilasiz.",
+  "goals": [
+    "elektron biznes g‘oyasi uchun mos modelni (B2B, B2C, C2C, C2B) va daromad modelini asoslab tanlay olasiz",
+    "savdo voronkasi ko‘rsatkichlarini (CTR, CR, buyurtmalar soni) hisoblay olasiz",
+    "birlik iqtisodiyotini — o‘rtacha chek, marja, CAC, LTV, LTV/CAC va zararsizlik nuqtasini hisoblab, biznesning hayotiyligini baholay olasiz",
+    "biznes uchun elektron va mobil to‘lov usullarini tanlab, ularning xavflarini aniqlay olasiz",
+    "to‘lov firibgarligining belgilarini taniy olasiz",
+    "«Elektron biznes loyihasi» kanvasini to‘ldirib, mantiqiy izchilligini tekshira olasiz"
+  ],
+  "z": "G‘oya → raqam → loyiha",
+  "pyto": "Amaliyot qoidasi: har qanday biznes g‘oyani «Bitta mijoz bizga qancha pul keltiradi va uni topish qanchaga tushadi?» degan savol bilan tekshiring. LTV CAC’dan kichik bo‘lsa — bu biznes emas, xayriya 🪙"
+}
+-->
+<div class="hook"><b class="q">Nega ko‘p onlayn do‘konlar birinchi yili yopiladi?</b><p>Chiroyli logo, Instagram sahifa, 5 000 obunachi… lekin har oy zarar. Sabab ko‘pincha bitta: asoschilar <b>bitta mijozni jalb qilish narxi</b> (CAC) shu mijoz keltiradigan foydadan (LTV) qimmatligini hisoblab ko‘rmagan. Investorlar ham birinchi navbatda aynan shu raqamlarni so‘raydi. Bugun siz ularni o‘zingiz hisoblashni o‘rganasiz — Excel’siz, shu sahifaning o‘zida.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Birlik iqtisodiyoti (unit economics)","d":"Biznesning bitta birlik (bitta buyurtma yoki bitta mijoz) bo‘yicha daromad va xarajatlarini hisoblash usuli. «Bitta sotuvda foyda bormi?» savoliga javob beradi."},
+   {"t":"Savdo voronkasi (sales funnel)","d":"Potensial mijozning bosqichma-bosqich harakati: ko‘rdi → bosdi → saytga kirdi → savatchaga qo‘shdi → to‘ladi. Har bosqichda qism mijozlar «tushib qoladi»."},
+   {"t":"O‘rtacha chek (AOV)","d":"Bitta buyurtmaning o‘rtacha summasi: tushum ÷ buyurtmalar soni."},
+   {"t":"Marja","d":"Tushumdan tovar tannarxi va o‘zgaruvchan xarajatlar ayirilgandan keyin qoladigan ulush (foizda). Bitta buyurtmadan yalpi foyda = chek × marja."},
+   {"t":"CAC","d":"Customer Acquisition Cost — bitta yangi mijozni jalb qilish narxi: marketing xarajati ÷ yangi mijozlar."},
+   {"t":"LTV","d":"Lifetime Value — mijoz biznes bilan munosabati davomida keltiradigan jami yalpi foyda: o‘rtacha chek × marja × xaridlar soni."},
+   {"t":"Zararsizlik nuqtasi (break-even)","d":"Daromad xarajatlarni aynan qoplaydigan sotuv hajmi: foyda = 0. Undan ko‘p sotilsa — foyda, kam bo‘lsa — zarar."},
+   {"t":"MVP","d":"Minimum Viable Product — g‘oyani bozorda sinash uchun eng sodda ishlaydigan versiya (masalan, sayt o‘rniga Telegram-bot)."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="table-wrap"><div class="cap">6.1-jadval. Bugun ishlatiladigan formulalar</div>
+  <table><thead><tr><th>Ko‘rsatkich</th><th>Formula</th><th>Misol (shartli)</th></tr></thead><tbody>
+    <tr><td>CTR</td><td>bosishlar ÷ ko‘rsatishlar × 100%</td><td>600 ÷ 40 000 = 1,5%</td></tr>
+    <tr><td>Konversiya (CR)</td><td>buyurtmalar ÷ tashriflar × 100%</td><td>90 ÷ 3 000 = 3%</td></tr>
+    <tr><td>Buyurtmalar soni</td><td>tashriflar × CR</td><td>5 000 × 2% = 100</td></tr>
+    <tr><td>Yalpi foyda (1 buyurtma)</td><td>o‘rtacha chek × marja</td><td>120 000 × 35% = 42 000</td></tr>
+    <tr><td>CAC</td><td>marketing xarajati ÷ yangi mijozlar</td><td>3 000 000 ÷ 100 = 30 000</td></tr>
+    <tr><td>LTV</td><td>o‘rtacha chek × marja × xaridlar soni</td><td>42 000 × 3 = 126 000</td></tr>
+    <tr><td>LTV / CAC</td><td>LTV ÷ CAC</td><td>126 000 ÷ 30 000 = 4,2</td></tr>
+    <tr><td>ROMI</td><td>(yalpi foyda − marketing) ÷ marketing × 100%</td><td>(4,2 mln − 3 mln) ÷ 3 mln = 40%</td></tr>
+    <tr><td>Zararsizlik nuqtasi</td><td>doimiy xarajatlar ÷ bitta buyurtmadan yalpi foyda</td><td>4 200 000 ÷ 42 000 = 100 buyurtma</td></tr>
+  </tbody></table></div>
+  <div class="callout note"><span class="ct">Amaliyotchilar qoidasi</span><p>Startap amaliyotida ko‘pincha <b>LTV/CAC ≥ 3</b> sog‘lom nisbat sifatida tilga olinadi: mijoz uni jalb qilish xarajatidan kamida uch baravar ko‘p foyda keltirishi kerak. Bu qonun emas, mo‘ljal (orientir) — soha va bosqichga qarab farq qiladi. Bugungi topshiriqlarda shu mo‘ljaldan foydalanamiz.</p></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Tushum ko‘p bo‘lsa, biznes albatta foydali.","a":false,"e":"Tushumdan tannarx, marketing va doimiy xarajatlar ayiriladi. Katta tushum bilan ham zarar ko‘rish mumkin."},
+   {"s":"LTV = 90 000 so‘m, CAC = 120 000 so‘m bo‘lsa, har bir yangi mijoz zarar keltiradi.","a":true,"e":"Mijozni topish u keltiradigan foydadan qimmat."},
+   {"s":"Konversiya 2% dan 4% ga oshsa, shu trafikda buyurtmalar ikki barobar ko‘payadi.","a":true,"e":"Buyurtmalar = tashriflar × CR; CR ikki barobar → buyurtmalar ikki barobar."},
+   {"s":"Zararsizlik nuqtasi — bu tushum nolga teng bo‘ladigan nuqta.","a":false,"e":"Foyda nolga teng bo‘ladigan nuqta: daromad xarajatlarni aynan qoplaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Elektron biznes amaliyoti" data-sub="6-amaliy">
+  <h2>Elektron biznes va Mobil-tijorat</h2>
+  <p class="lead-p">Uchta namunaviy topshiriqni birgalikda yechamiz: (1) g‘oyadan biznes-modelga, (2) birlik iqtisodiyoti hisobi, (3) to‘lov va mobil kanalni tanlash. Har bir qadamdan keyin «Bajardim» tugmasini bosing.</p>
+
+  <h3>Namunaviy topshiriq 1. «Hunarmand.uz»: g‘oyadan modelga</h3>
+  <p><b>Shart:</b> Andijonlik talabalar viloyat hunarmandlari (atlas, kulolchilik, yog‘och o‘ymakorligi) mahsulotlarini butun mamlakat bo‘ylab sotuvchi platforma yaratmoqchi. Platformaning o‘zi tovar sotib olmaydi — hunarmandlar o‘zlari joylaydi.</p>
+  <ol class="steps">
+    <li><div class="st-title">Ishtirokchilarni aniqlang</div><p>Sotuvchilar — hunarmandlar (ko‘pchiligi yakka tartibdagi tadbirkorlar yoki jismoniy shaxslar), xaridorlar — iste’molchilar. Platforma — <b>vositachi elektron bozor</b> (marketpleys).</p></li>
+    <li><div class="st-title">Modelni nomlang</div><p>Hunarmand ro‘yxatdan o‘tgan tadbirkor bo‘lsa — B2C, oddiy shaxs bo‘lsa — C2C. Platforma ikkalasiga ham xizmat ko‘rsatadi; asosiy model — <b>marketpleys (B2C/C2C)</b>.</p></li>
+    <li><div class="st-title">Daromad modelini tanlang</div><p>Platforma tovar sotib olmaydi → «chakana ustama» mos emas. Mos variantlar: <b>har bir sotuvdan komissiya</b> + ixtiyoriy pullik xizmatlar (mahsulotni «TOP»ga chiqarish, professional fotosurat).</p></li>
+    <li><div class="st-title">MVP’ni rejalashtiring</div><p>Darhol katta ilova yozish o‘rniga: Telegram-kanal + buyurtma boti + to‘lov havolasi. 2–3 oy talabni sinab, keyin sayt va mobil ilova.</p></li>
+  </ol>
+
+  <h3>Namunaviy topshiriq 2. Birlik iqtisodiyotini hisoblash</h3>
+  <p><b>Shartli ma’lumotlar (oylik):</b> saytga 10 000 tashrif, konversiya 2%, o‘rtacha chek 120 000 so‘m, platformaga qoladigan marja (komissiya va to‘lov xarajatlaridan keyin) 35%, reklama budjeti 5 000 000 so‘m, doimiy xarajatlar (server, jamoa, ofis) 3 000 000 so‘m, mijoz o‘rtacha 3 marta xarid qiladi.</p>
+  <ol class="steps">
+    <li><div class="st-title">Buyurtmalar</div><p>10 000 × 2% = <b>200 buyurtma</b> (soddalik uchun hammasi yangi mijozlar deb olamiz).</p></li>
+    <li><div class="st-title">Bitta buyurtmadan yalpi foyda</div><p>120 000 × 35% = <b>42 000 so‘m</b>. Oylik yalpi foyda: 200 × 42 000 = 8 400 000 so‘m.</p></li>
+    <li><div class="st-title">CAC va LTV</div><p>CAC = 5 000 000 ÷ 200 = <b>25 000 so‘m</b>. LTV = 42 000 × 3 = <b>126 000 so‘m</b>. LTV/CAC = <b>5,04</b> — mo‘ljaldan (3) yuqori ✅.</p></li>
+    <li><div class="st-title">Oylik natija</div><p>8 400 000 − 5 000 000 − 3 000 000 = <b>+400 000 so‘m</b>. Oy foydada, lekin juda «yupqa» — reklama narxi biroz oshsa, zararga o‘tadi.</p></li>
+    <li><div class="st-title">Zararsizlik nuqtasi</div><p>Reklama ham har oy to‘lanadi, shuning uchun (5 000 000 + 3 000 000) ÷ 42 000 ≈ <b>191 buyurtma</b>. Bizda 200 — chegaraga juda yaqin.</p></li>
+  </ol>
+
+  <h3>Laboratoriya: startap birlik iqtisodiyoti simulyatori</h3>
+  <p>Slayderlarni surib, biznesni «tirik» qiling. Uchta <b>missiya</b>ni bajaring — har biri avtomatik tekshiriladi. Boshlang‘ich holatda kompaniya zarar ko‘rmoqda. Barcha raqamlar shartli.</p>
+  <div class="card" id="a06-ue">
+    <style>
+      #a06-ue .a06-g{display:grid;grid-template-columns:1fr 1.1fr;gap:20px}
+      @media (max-width:760px){#a06-ue .a06-g{grid-template-columns:1fr}}
+      #a06-ue label{display:block;font-size:.86rem;color:var(--text-2);margin-top:7px}
+      #a06-ue label b{float:right;color:var(--text);font-family:var(--f-mono)}
+      #a06-ue input[type=range]{width:100%;accent-color:var(--accent)}
+      #a06-ue .a06-kpi{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+      #a06-ue .a06-kpi div{padding:10px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);font-size:.8rem;color:var(--text-2)}
+      #a06-ue .a06-kpi b{display:block;font:700 1.05rem var(--f-mono);color:var(--text)}
+      #a06-ue .a06-pl{margin-top:10px;padding:14px;border-radius:14px;text-align:center;font:700 1.35rem var(--f-display);border:2px solid var(--line)}
+      #a06-ue .a06-ms{margin-top:14px;display:grid;gap:6px}
+      #a06-ue .a06-ms div{padding:8px 12px;border-radius:10px;border:1px dashed var(--line-2);font-size:.9rem}
+      #a06-ue .a06-ms div.ok{border-style:solid;border-color:var(--ok);background:rgba(5,150,105,.08)}
+      #a06-ue canvas{width:100%;height:150px;margin-top:10px;border-radius:12px;background:var(--surface-2)}
+    </style>
+    <h4 style="margin-top:0">🚀 Startap paneli — oylik ko‘rsatkichlar</h4>
+    <div class="a06-g">
+      <div>
+        <label>Saytga tashriflar / oy <b class="v-vis"></b><input type="range" class="i-vis" min="1000" max="40000" step="500" value="8000"></label>
+        <label>Konversiya (CR), % <b class="v-cr"></b><input type="range" class="i-cr" min="0.5" max="8" step="0.1" value="1.5"></label>
+        <label>O‘rtacha chek, so‘m <b class="v-chk"></b><input type="range" class="i-chk" min="20000" max="400000" step="5000" value="150000"></label>
+        <label>Marja, % <b class="v-mr"></b><input type="range" class="i-mr" min="10" max="70" step="1" value="30"></label>
+        <label>Reklama budjeti / oy <b class="v-mk"></b><input type="range" class="i-mk" min="0" max="15000000" step="250000" value="6000000"></label>
+        <label>Doimiy xarajatlar / oy <b class="v-fx"></b><input type="range" class="i-fx" min="0" max="12000000" step="250000" value="4000000"></label>
+        <label>Bir mijozning xaridlari soni (umr davomida) <b class="v-rp"></b><input type="range" class="i-rp" min="1" max="10" step="1" value="2"></label>
+        <button class="btn sm a06-rs" type="button" style="margin-top:10px">↺ Boshlang‘ich holat</button>
+      </div>
+      <div>
+        <div class="a06-kpi">
+          <div>Buyurtmalar<b class="o-ord"></b></div><div>Tushum<b class="o-rev"></b></div>
+          <div>Yalpi foyda<b class="o-gp"></b></div><div>CAC<b class="o-cac"></b></div>
+          <div>LTV<b class="o-ltv"></b></div><div>LTV / CAC<b class="o-rat"></b></div>
+          <div>ROMI<b class="o-romi"></b></div><div>Zararsizlik nuqtasi<b class="o-be"></b></div>
+        </div>
+        <div class="a06-pl"></div>
+        <canvas width="520" height="150"></canvas>
+      </div>
+    </div>
+    <div class="a06-ms">
+      <div data-m="1">🎯 <b>Missiya 1.</b> Oylik foydani musbatga chiqaring — reklama budjeti ≤ 6 000 000 va o‘rtacha chek ≤ 200 000 so‘m bo‘lsin (narxni haddan tashqari oshirish taqiqlanadi).</div>
+      <div data-m="2">🎯 <b>Missiya 2.</b> LTV/CAC ≥ 3 ga erishing va bunda oyiga kamida 150 buyurtma bo‘lsin.</div>
+      <div data-m="3">🎯 <b>Missiya 3.</b> Zararsizlik nuqtasi ≤ 150 buyurtma va oylik foyda ≥ 2 000 000 so‘m bo‘lsin (doimiy xarajatlar ≥ 3 000 000 qoladi — jamoaga maosh kerak!).</div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a06-ue'); if(!w) return;
+    var D={vis:8000,cr:1.5,chk:150000,mr:30,mk:6000000,fx:4000000,rp:2}, done={};
+    try{ done=JSON.parse(localStorage.getItem('ia26:a06-ue')||'{}'); }catch(e){}
+    function g(c){ return +w.querySelector('.i-'+c).value; }
+    function n(x){ return Math.round(x).toLocaleString('ru-RU').replace(/ /g,' '); }
+    function upd(){
+      var vis=g('vis'),cr=g('cr'),chk=g('chk'),mr=g('mr'),mk=g('mk'),fx=g('fx'),rp=g('rp');
+      w.querySelector('.v-vis').textContent=n(vis); w.querySelector('.v-cr').textContent=cr.toFixed(1)+'%'; w.querySelector('.v-chk').textContent=n(chk); w.querySelector('.v-mr').textContent=mr+'%'; w.querySelector('.v-mk').textContent=n(mk); w.querySelector('.v-fx').textContent=n(fx); w.querySelector('.v-rp').textContent=rp;
+      var ord=Math.round(vis*cr/100), gpo=chk*mr/100, rev=ord*chk, gp=ord*gpo, cac=ord?mk/ord:0, ltv=gpo*rp, rat=cac?ltv/cac:Infinity, romi=mk?(gp-mk)/mk*100:0, pr=gp-mk-fx, be=gpo?(mk+fx)/gpo:Infinity;
+      w.querySelector('.o-ord').textContent=n(ord); w.querySelector('.o-rev').textContent=n(rev); w.querySelector('.o-gp').textContent=n(gp); w.querySelector('.o-cac').textContent=n(cac); w.querySelector('.o-ltv').textContent=n(ltv);
+      w.querySelector('.o-rat').textContent=isFinite(rat)?rat.toFixed(2):'∞'; w.querySelector('.o-rat').style.color=rat>=3?'var(--ok)':'var(--bad)';
+      w.querySelector('.o-romi').textContent=mk?romi.toFixed(0)+'%':'—'; w.querySelector('.o-be').textContent=isFinite(be)?Math.ceil(be)+' buyurtma':'—';
+      var pl=w.querySelector('.a06-pl'); pl.textContent=(pr>=0?'📈 Oylik foyda: +':'📉 Oylik zarar: ')+n(pr)+' so‘m'; pl.style.borderColor=pr>=0?'var(--ok)':'var(--bad)'; pl.style.color=pr>=0?'var(--ok)':'var(--bad)';
+      var cv=w.querySelector('canvas'), c=cv.getContext('2d'), W=cv.width, H=cv.height; c.clearRect(0,0,W,H);
+      var maxO=Math.max(ord*2,Math.ceil(isFinite(be)?be*1.3:10),10), maxY=Math.max(maxO*gpo,mk+fx)*1.05||1;
+      function X(o){ return 30+o/maxO*(W-40); } function Y(v){ return H-18-v/maxY*(H-30); }
+      var css=getComputedStyle(w); c.font='11px sans-serif';
+      c.strokeStyle=css.getPropertyValue('--bad')||'#c00'; c.lineWidth=2; c.beginPath(); c.moveTo(X(0),Y(mk+fx)); c.lineTo(X(maxO),Y(mk+fx)); c.stroke();
+      c.strokeStyle=css.getPropertyValue('--ok')||'#090'; c.beginPath(); c.moveTo(X(0),Y(0)); c.lineTo(X(maxO),Y(maxO*gpo)); c.stroke();
+      c.fillStyle=css.getPropertyValue('--text')||'#000'; c.fillText('yalpi foyda',X(maxO)-70,Y(maxO*gpo)+14); c.fillText('xarajatlar (reklama + doimiy)',X(0)+4,Y(mk+fx)-5);
+      c.fillStyle=css.getPropertyValue('--accent')||'#080'; c.beginPath(); c.arc(X(ord),Y(gp),5,0,7); c.fill(); c.fillText('siz: '+ord,X(ord)+6,Y(gp)-6);
+      var m={1:pr>0&&mk<=6000000&&chk<=200000, 2:rat>=3&&ord>=150, 3:be<=150&&pr>=2000000&&fx>=3000000};
+      [1,2,3].forEach(function(k){ if(m[k]&&!done[k]){ done[k]=1; if(window.KG) window.KG.toast('✅ Missiya '+k+' bajarildi!'); } w.querySelector('[data-m="'+k+'"]').classList.toggle('ok',!!done[k]); });
+      try{ localStorage.setItem('ia26:a06-ue',JSON.stringify(done)); }catch(e){}
+      if(window.KG) window.KG.setScore('a06-ue',Object.keys(done).length,3,'Startap simulyatori: missiyalar');
+    }
+    w.querySelectorAll('input').forEach(function(i){ i.addEventListener('input',upd); });
+    w.querySelector('.a06-rs').addEventListener('click',function(){ Object.keys(D).forEach(function(k){ w.querySelector('.i-'+k).value=D[k]; }); upd(); });
+    upd();
+  })();
+  </script>
+  <div class="callout tip"><span class="ct">Maslahat</span><p>Missiyalarni bajarishning bir nechta yo‘li bor: konversiyani oshirish (yaxshi rasm, sharhlar, qulay to‘lov), takroriy xaridlarni ko‘paytirish (sodiqlik dasturi, push-xabar), marjani yaxshilash (ta’minotchi bilan kelishuv). Reklamani shunchaki nolga tushirish — trafik ham yo‘qolishini unutmang: hayotda tashriflar reklamaga bog‘liq. Simulyator buni soddalashtirgan.</p></div>
+
+  <h3>Namunaviy topshiriq 3. To‘lov va mobil kanalni tanlash</h3>
+  <p><b>Shart:</b> «Hunarmand.uz» uchun to‘lov usullari va mobil strategiyani tanlang.</p>
+  <ol class="steps">
+    <li><div class="st-title">Mijozlar qanday to‘lashni xohlaydi?</div><p>Mahalliy kartalar (Uzcard, Humo) va to‘lov ilovalari (Payme, Click kabi) — eng keng tarqalgan; ba’zi xaridorlar yetkazilganda to‘lashni afzal ko‘radi. Ko‘p usul = yuqori konversiya.</p></li>
+    <li><div class="st-title">Integratsiya usuli</div><p>Karta ma’lumotlarini o‘z saytingizda saqlamang! To‘lov tashkiloti yoki bankning to‘lov shlyuzini (payment gateway) ulang — xavfsizlik talablari unda bajariladi.</p></li>
+    <li><div class="st-title">Naqd to‘lov xavfini baholang</div><p>«Yetkazilganda to‘lash»da xaridor rad etsa, yetkazish xarajati sotuvchiga qoladi. Shuning uchun ko‘p do‘konlar oldindan onlayn to‘lovga chegirma beradi.</p></li>
+    <li><div class="st-title">Mobil kanal</div><p>MVP bosqichida — Telegram-bot (ilova o‘rnatish shart emas). Mijozlar ko‘paygach — mobil ilova: push-xabarlar, saqlangan karta, sodiqlik ballari, takroriy xaridni oshiradi (LTV ↑).</p></li>
+  </ol>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Natijani oldindan ayting"><script type="application/json">
+  [{"t":"Konversiya ikki barobar","task":"<p>Simulyatorda boshlang‘ich holatni tiklang va konversiyani 1,5% dan 3,0% ga oshiring.</p>","predict":{"q":"CAC qanday o‘zgaradi?","o":["Ikki barobar kamayadi","Ikki barobar oshadi","O‘zgarmaydi","Nolga tushadi"],"a":0},"result":"CAC 50 000 → 25 000 so‘m","why":"Budjet o‘sha, mijozlar ikki barobar ko‘p — har biriga xarajat yarmiga tushadi.","more":"Shuning uchun sayt/ilova qulayligi (UX) — marketingning arzon «dvigateli»."},
+   {"t":"Takroriy xaridlar","task":"<p>Boshlang‘ich holatda xaridlar sonini 2 dan 4 ga oshiring.</p>","predict":{"q":"Nima o‘zgaradi?","o":["LTV va LTV/CAC oshadi, oylik foyda (simulyatorda) o‘zgarmaydi","Oylik foyda ikki barobar oshadi","CAC kamayadi","Hech narsa"],"a":0},"result":"LTV 90 000 → 180 000; LTV/CAC 1,8 → 3,6; oylik foyda o‘zgarmadi","why":"Takroriy xaridlar kelajakdagi foydani oshiradi — bu oyning P&L hisobida hali ko‘rinmaydi, lekin mijozni jalb qilish investitsiyasi o‘zini oqlaydi.","more":"Investorlar shu sababli oylik foydadan tashqari LTV/CAC ni ham so‘raydi."},
+   {"t":"Marja va zararsizlik","task":"<p>Boshlang‘ich holatda marjani 30% dan 40% ga ko‘taring.</p>","predict":{"q":"Zararsizlik nuqtasi qanday o‘zgaradi?","o":["Kamayadi (taxminan 223 → 167)","Oshadi","O‘zgarmaydi","Ikki barobar oshadi"],"a":0},"result":"≈ 223 → 167 buyurtma","why":"Har bir buyurtma ko‘proq yalpi foyda bersa, xarajatlarni qoplash uchun kamroq buyurtma kerak: 10 mln ÷ 45 000 va 10 mln ÷ 60 000.","more":"Marjani 1 punktga oshirish ko‘pincha reklamani ikki barobar oshirishdan arzonroq."},
+   {"t":"QR ssenariysi","task":"<p>Kichik do‘kon QR-to‘lovni joriy qildi, natijada xaridorlar navbatda kamroq turadi.</p>","predict":{"q":"Qaysi ko‘rsatkichga birinchi navbatda ta’sir qiladi?","o":["Konversiya (xaridni tashlab ketmaslik)","Doimiy xarajatlar","Tovar tannarxi","Ijara"],"a":0},"result":"Konversiya oshadi","why":"To‘lov qanchalik oson bo‘lsa, «savatchani tashlab ketish» shunchalik kam.","more":"Onlayn do‘konlarda ham to‘lov bosqichidagi har bir ortiqcha maydon konversiyani kamaytiradi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Oson → qiyin tartibida 8 ta topshiriq. Hammasi avtomatik tekshiriladi. Hisob-kitob topshiriqlarida javobni raqam bilan, bo‘sh joysiz kiriting (kasrda nuqta yoki vergul bo‘lishi mumkin).</p>
+
+  <h3>1. Keys → model</h3>
+  <div class="w-match" data-title="1. Biznes-keysni modeli bilan moslang"><script type="application/json">
+  [["Fermerlar kooperativi restoranlarga sabzavotni onlayn portal orqali ulgurji sotadi","B2B"],["Kitob do‘koni internet-do‘konida o‘quvchilarga kitob sotadi","B2C"],["Talaba eski noutbukini e’lonlar saytida boshqa talabaga sotdi","C2C"],["Fotograf o‘z suratlarini kompaniyalarga reklama uchun sotadi","C2B"],["IT-kompaniya vazirlik uchun dasturiy ta’minot tenderida g‘olib bo‘ldi","B2G"],["Fuqaro davlat portali orqali ma’lumotnoma oldi","G2C"]]
+  </script></div>
+
+  <h3>2–6. Hisob-kitob topshiriqlari</h3>
+  <div class="card" id="a06-calc">
+    <style>
+      #a06-calc .a06-t{padding:14px 0;border-bottom:1px dashed var(--line)}
+      #a06-calc .a06-t:last-child{border-bottom:0}
+      #a06-calc .a06-t p{margin:.2em 0 .6em}
+      #a06-calc input{width:170px;padding:8px 10px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:600 .95rem var(--f-mono)}
+      #a06-calc .a06-r{margin-left:8px;font-size:.92rem}
+      #a06-calc .a06-t.ok input{border-color:var(--ok)}#a06-calc .a06-t.no input{border-color:var(--bad)}
+    </style>
+    <div class="a06-t" data-ans="2.5" data-tol="0.01" data-u="%"><p><b>2. CTR.</b> Telegram-kanaldagi reklama posti 48 000 marta ko‘rildi, havolani 1 200 kishi bosdi. CTR necha foiz?</p><input inputmode="decimal" placeholder="masalan, 1.8"> <button class="btn sm primary" type="button">Tekshirish</button><span class="a06-r"></span></div>
+    <div class="a06-t" data-ans="72" data-tol="0" data-u="ta"><p><b>3. Buyurtmalar.</b> Saytga oyiga 4 800 tashrif bo‘ladi, konversiya 1,5%. Oyiga nechta buyurtma kutiladi?</p><input inputmode="decimal" placeholder="buyurtmalar soni"> <button class="btn sm primary" type="button">Tekshirish</button><span class="a06-r"></span></div>
+    <div class="a06-t" data-ans="37500" data-tol="1" data-u="so‘m"><p><b>4. CAC.</b> Bir oyda reklamaga 4 500 000 so‘m sarflandi va 120 ta yangi mijoz keldi. CAC necha so‘m?</p><input inputmode="decimal" placeholder="so‘m"> <button class="btn sm primary" type="button">Tekshirish</button><span class="a06-r"></span></div>
+    <div class="a06-t" data-ans="162000" data-tol="1" data-u="so‘m"><p><b>5. LTV.</b> O‘rtacha chek 90 000 so‘m, marja 40%, mijoz o‘rtacha 4,5 marta xarid qiladi. LTV necha so‘m?</p><input inputmode="decimal" placeholder="so‘m"> <button class="btn sm primary" type="button">Tekshirish</button><span class="a06-r"></span></div>
+    <div class="a06-t" data-ans="125" data-tol="0" data-u="buyurtma"><p><b>6. Zararsizlik nuqtasi.</b> Onlayn kofe-do‘konning oylik doimiy xarajatlari (ijara, server, maosh) 6 000 000 so‘m, reklama 1 500 000 so‘m. Bitta buyurtmadan yalpi foyda 60 000 so‘m. Oyiga kamida nechta buyurtma kerak?</p><input inputmode="decimal" placeholder="buyurtmalar soni"> <button class="btn sm primary" type="button">Tekshirish</button><span class="a06-r"></span></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a06-calc'); if(!w) return;
+    var ts=w.querySelectorAll('.a06-t'), st={};
+    try{ st=JSON.parse(localStorage.getItem('ia26:a06-calc')||'{}'); }catch(e){}
+    function sc(){ var k=Object.keys(st).filter(function(x){return st[x];}).length; if(window.KG) window.KG.setScore('a06-calc',k,ts.length,'Hisob-kitob topshiriqlari'); try{ localStorage.setItem('ia26:a06-calc',JSON.stringify(st)); }catch(e){} }
+    ts.forEach(function(t,i){
+      var inp=t.querySelector('input'), r=t.querySelector('.a06-r');
+      if(st[i]){ t.classList.add('ok'); r.innerHTML='✅ Bajarilgan'; }
+      function chk(){
+        var v=parseFloat(inp.value.replace(/\s/g,'').replace(',','.')), a=+t.dataset.ans, tol=+t.dataset.tol;
+        if(isNaN(v)){ r.textContent='Raqam kiriting'; return; }
+        var ok=Math.abs(v-a)<=tol+1e-9; st[i]=ok;
+        t.classList.toggle('ok',ok); t.classList.toggle('no',!ok);
+        r.innerHTML=ok?'✅ To‘g‘ri! +10 XP':'❌ Hali emas. Formulani 6.1-jadvaldan tekshiring'+(i===4?' (reklama ham har oy to‘lanadi; javobni butun songa yaxlitlang)':'')+'.';
+        sc();
+      }
+      t.querySelector('button').addEventListener('click',chk); inp.addEventListener('keydown',function(e){ if(e.key==='Enter') chk(); });
+    });
+    sc();
+  })();
+  </script>
+
+  <h3>7. Elektron biznesni ishga tushirish tartibi</h3>
+  <div class="w-order" data-title="7. Loyiha bosqichlarini tartiblang" data-desc="Elektron biznes g‘oyasidan to‘lov qabul qilishgacha bo‘lgan bosqichlarni mantiqiy tartibga keltiring."><script type="application/json">
+  ["Muammo va maqsadli mijozlarni aniqlash","Biznes-model va daromad modelini tanlash","Birlik iqtisodiyotini hisoblash (CAC, LTV)","MVP yaratish (masalan, Telegram-bot)","To‘lov shlyuzini ulash va sinov to‘lovi","Reklama kampaniyasini ishga tushirish","Metrikalarni o‘lchab, mahsulotni yaxshilash"]
+  </script></div>
+
+  <h3>8. Firibgarlik detektori: to‘lov xavfsizligi</h3>
+  <p>Elektron biznes egasi ham, xaridor ham firibgarlarning nishoni. Har bir xabarni o‘qing va qaror qiling.</p>
+  <div class="card" id="a06-fish">
+    <style>
+      #a06-fish .a06-msg{padding:14px 16px;border-radius:16px 16px 16px 4px;background:var(--surface-2);border:1px solid var(--line);max-width:560px;font-size:.98rem}
+      #a06-fish .a06-from{font:600 .8rem var(--f-mono);color:var(--text-2);margin-bottom:6px}
+      #a06-fish .a06-b{display:flex;gap:10px;margin:12px 0}
+      #a06-fish .a06-e{min-height:40px;font-size:.93rem;color:var(--text-2)}
+    </style>
+    <div class="row" style="justify-content:space-between"><b>🕵 Firibgarlik detektori</b><span class="a06-c" style="font-family:var(--f-mono)"></span></div>
+    <div style="margin-top:10px" class="a06-from"></div>
+    <div class="a06-msg"></div>
+    <div class="a06-b"><button class="btn sm" type="button" data-v="0">✅ Xavfsiz</button><button class="btn sm" type="button" data-v="1">🚩 Firibgarlik</button></div>
+    <div class="a06-e"></div>
+    <button class="btn sm a06-n" type="button" disabled>Keyingi xabar →</button>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a06-fish'); if(!w) return;
+    var M=[
+      ['SMS · noma’lum raqam','Hurmatli mijoz! Kartangiz xavfsizlik maqsadida bloklandi. Blokdan chiqarish uchun havolaga kiring va karta ma’lumotlarini kiriting: bank-uz-secure.top',1,'Bank kartani tiklash uchun begona havolaga karta ma’lumotlarini kiritishni so‘ramaydi. Domen ham bankniki emas — fishing.'],
+      ['Bank ilovasi · push','Kartangizdan 46 000 so‘m yechildi. Qabul qiluvchi: «Bahor» kafesi. Qoldiq: 312 400 so‘m.',0,'Siz hozirgina kafeda to‘laganingizni tasdiqlovchi oddiy xabarnoma. Havola yo‘q, hech narsa so‘ralmayapti.'],
+      ['Telegram · «OLX xaridori»','Tovaringizni olaman! Pulni darhol o‘tkazaman. Karta raqamingiz, amal qilish muddati va hozir keladigan SMS-kodni yuboring.',1,'Pul OLISH uchun faqat karta raqami yetarli. Muddat va SMS-kod so‘ralishi — kartangizdan pul YECHISH urinishi.'],
+      ['Qo‘ng‘iroq · «Bank xavfsizlik xizmati»','Kartangizdan shubhali operatsiya bo‘lyapti. Bekor qilish uchun telefoningizga kelgan kodni ayting.',1,'Bank xodimi hech qachon kod so‘ramaydi. Shubha bo‘lsa — qo‘ng‘iroqni tugating va bankning rasmiy raqamiga o‘zingiz qo‘ng‘iroq qiling.'],
+      ['SMS · bank qisqa raqami','Tasdiqlash kodi: 482913. Internet-do‘konda 185 000 so‘mlik to‘lov. Kodni hech kimga aytmang!',0,'Agar siz aynan shu summani hozir o‘zingiz to‘layotgan bo‘lsangiz — bu odatiy 3-D Secure kodi. Kodni faqat to‘lov sahifasiga kiriting.'],
+      ['Instagram · direct','Tabriklaymiz! Siz konkursda iPhone yutdingiz 🎉 Yetkazib berish uchun 99 000 so‘m to‘lang, aks holda sovg‘a boshqa ishtirokchiga o‘tadi.',1,'«Yutuq»ni olish uchun to‘lov va shoshiltirish — klassik firibgarlik sxemasi.'],
+      ['Marketpleysning rasmiy ilovasi','Buyurtmangiz №58213 topshirish punktiga yetib keldi. Saqlash muddati: 5 kun.',0,'O‘zingiz bergan buyurtma, rasmiy ilova ichidagi xabar, hech narsa so‘ralmayapti.'],
+      ['Telegram-kanal · «Crypto Treyding PRO»','Bizning robot kuniga 5% kafolatlangan daromad beradi! Minimal depozit — 1 000 000 so‘m. Karta raqamimizga o‘tkazing.',1,'Kafolatlangan yuqori daromad va shaxsiy kartaga pul o‘tkazish — firibgarlik belgisi. Haqiqiy treyding litsenziyali broker orqali, daromad kafolatlanmaydi.']
+    ];
+    var i=0, ok=0, from=w.querySelector('.a06-from'), msg=w.querySelector('.a06-msg'), ex=w.querySelector('.a06-e'), nx=w.querySelector('.a06-n'), bs=w.querySelectorAll('.a06-b button');
+    function show(){ from.textContent=M[i][0]; msg.textContent=M[i][1]; ex.textContent=''; nx.disabled=true; bs.forEach(function(b){ b.disabled=false; b.classList.remove('primary'); }); w.querySelector('.a06-c').textContent=(i+1)+' / '+M.length+' · to‘g‘ri: '+ok; }
+    bs.forEach(function(b){ b.addEventListener('click',function(){
+      var r=+b.dataset.v===M[i][2]; if(r) ok++; bs.forEach(function(x){ x.disabled=true; }); b.classList.add('primary');
+      ex.innerHTML=(r?'✅ <b>To‘g‘ri.</b> ':'❌ <b>Noto‘g‘ri.</b> ')+M[i][3]; nx.disabled=false;
+      w.querySelector('.a06-c').textContent=(i+1)+' / '+M.length+' · to‘g‘ri: '+ok;
+      if(i===M.length-1){ nx.textContent='↻ Qaytadan'; if(window.KG) window.KG.setScore('a06-fish',ok,M.length,'Firibgarlik detektori'); }
+    }); });
+    nx.addEventListener('click',function(){ if(i===M.length-1){ i=0; ok=0; nx.textContent='Keyingi xabar →'; } else i++; show(); });
+    show();
+  })();
+  </script>
+
+  <div class="w-quiz" data-title="Qo‘shimcha: Internet-xizmatlar keyslari"><script type="application/json">
+  [{"q":"Korxona buxgalteri 40 nafar xodimning ish haqini bankka bormasdan kartalarga o‘tkazdi. Qaysi xizmat?","o":["Internet-banking (yuridik shaxslar uchun)","Internet-treyding","Internet-sug‘urta","Mobil o‘yin"],"a":0,"e":"Ish haqi loyihasi — yuridik shaxslar Internet-bankingining tipik funksiyasi."},
+   {"q":"Do‘kon reklamaga 3 mln so‘m sarflab, undan 2,4 mln so‘m yalpi foyda oldi. ROMI?","o":["−20%","20%","80%","−80%"],"a":0,"e":"(2,4 − 3) ÷ 3 × 100% = −20%: reklama o‘zini oqlamadi."},
+   {"q":"Startap uchun eng arzon MVP mobil kanal qaysi?","o":["Telegram-bot","O‘z operatsion tizimi","Alohida protsessing markazi","Televizion reklama"],"a":0,"e":"Bot ilova o‘rnatishni talab qilmaydi va tez ishga tushadi."},
+   {"q":"Onlayn do‘kon karta ma’lumotlarini qanday qabul qilishi to‘g‘ri?","o":["To‘lov shlyuzi (bank/to‘lov tashkiloti) sahifasi orqali","O‘z bazasida karta raqami va kodni saqlab","Telegram orqali karta rasmini so‘rab","Excel faylga yozib"],"a":0,"e":"Karta ma’lumotlari to‘lov xizmatining himoyalangan sahifasida kiritiladi; do‘kon ularni saqlamaydi."}]
+  </script></div>
+
+  <h3>Mobil ilova konsepsiyasi: tekshiruv ro‘yxati</h3>
+  <p>O‘z loyihangizning mobil versiyasini rejalashtirayotganda quyidagilarni belgilang (ballar baholashda hisobga olinadi):</p>
+  <ul class="checklist">
+    <li data-pts="1">Asosiy foydalanuvchi ssenariysi 3 ekrandan oshmaydi (katalog → savatcha → to‘lov)</li>
+    <li data-pts="1">Kamida 2 xil to‘lov usuli (karta/to‘lov ilovasi, QR yoki yetkazilganda to‘lash)</li>
+    <li data-pts="1">Kirish: telefon raqami + SMS yoki biometrik tasdiqlash</li>
+    <li data-pts="1">Push-xabarlar: buyurtma holati va shaxsiy takliflar (spam emas)</li>
+    <li data-pts="1">Geolokatsiya: yaqin topshirish punkti yoki yetkazish vaqti</li>
+    <li data-pts="1">Sodiqlik dasturi (keshbek/ball) — takroriy xaridni oshirish uchun</li>
+    <li data-pts="1">Sharh va reyting tizimi — ishonch uchun</li>
+    <li data-pts="1">Maxfiylik siyosati va shaxsiy ma’lumotlarni himoya qilish</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>CR ni foizda emas, ulushda ishlatish (2% o‘rniga 2)</td><td>Buyurtmalar 100 barobar ko‘p chiqadi</td><td>2% = 0,02; 5 000 × 0,02 = 100</td></tr>
+    <tr><td>LTV ni tushum bo‘yicha hisoblash (marjasiz)</td><td>LTV sun’iy katta, CAC bilan solishtirish noto‘g‘ri</td><td>LTV = chek × <b>marja</b> × xaridlar</td></tr>
+    <tr><td>Zararsizlik nuqtasida reklama xarajatini unutish</td><td>Biznes foydada ko‘rinadi, hisobda esa zarar</td><td>Har oy takrorlanuvchi barcha xarajatlarni qo‘shing</td></tr>
+    <tr><td>Marketpleys modelida «chakana ustama»ni daromad deb yozish</td><td>Model va daromad mantiqan mos emas</td><td>Vositachi platforma — komissiya, pullik e’lon, obuna</td></tr>
+    <tr><td>Karta ma’lumotlarini o‘z saytida yoki chatda yig‘ish</td><td>Huquqiy va xavfsizlik riski, mijoz ishonchi yo‘qoladi</td><td>Faqat to‘lov shlyuzi orqali</td></tr>
+    <tr><td>Hech qanday hisobsiz, «ko‘z bilan» statistika yozish</td><td>Uydirma raqamlar — loyiha ishonchsiz</td><td>Taxminni «shartli» deb belgilang, manbani ko‘rsating</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: investor oldida «Elektron biznes loyihasi»</h3>
+    <p>Siz investorga 3 daqiqalik pitch tayyorlayapsiz. Kanvasni to‘ldiring: <b>biznes modeli, maqsadli mijozlar, elektron to‘lov, marketing, mobil ilova/web-platforma konsepsiyasi, daromad modeli</b> va asosiy raqamlar (shartli). «Investor tekshiruvi» tugmasi loyihaning to‘liqligi va mantiqiy izchilligini 8 mezon bo‘yicha baholaydi. <span class="xp">+60 XP</span></p>
+    <div class="card" id="a06-cv">
+      <style>
+        #a06-cv .a06-cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+        #a06-cv .a06-cell{padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2)}
+        #a06-cv .a06-cell b{display:block;margin-bottom:6px;font-size:.9rem}
+        #a06-cv select,#a06-cv input[type=text],#a06-cv input[type=number],#a06-cv textarea{width:100%;padding:7px 9px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit;font-size:.9rem;box-sizing:border-box}
+        #a06-cv label.ck{display:block;font-size:.88rem}
+        #a06-cv .a06-res div{padding:6px 10px;border-radius:9px;margin:4px 0;font-size:.9rem}
+        #a06-cv .a06-res .ok{background:rgba(5,150,105,.10);color:var(--ok)}#a06-cv .a06-res .no{background:rgba(220,38,38,.08);color:var(--bad)}
+      </style>
+      <div class="a06-cg">
+        <div class="a06-cell"><b>1. Loyiha nomi va qiymat taklifi</b><input type="text" class="c-name" placeholder="Nomi"><textarea class="c-val" rows="3" style="margin-top:6px" placeholder="Qaysi muammoni hal qilasiz va nega mijoz aynan sizni tanlaydi? (kamida 40 belgi)"></textarea></div>
+        <div class="a06-cell"><b>2. Biznes modeli</b><select class="c-mod"><option value="">— tanlang —</option><option>B2C</option><option>B2B</option><option>C2C</option><option>C2B</option><option>Marketpleys (B2C/C2C)</option></select></div>
+        <div class="a06-cell"><b>3. Maqsadli mijozlar</b><select class="c-seg"><option value="">— tanlang —</option><option>Talabalar va yoshlar</option><option>Ishlovchi oilalar</option><option>Kichik biznes egalari</option><option>Korxonalar (yuridik shaxslar)</option><option>Hunarmand va fermerlar</option></select></div>
+        <div class="a06-cell"><b>4. Elektron to‘lov</b><label class="ck"><input type="checkbox" value="karta"> Bank kartasi / to‘lov shlyuzi</label><label class="ck"><input type="checkbox" value="ilova"> To‘lov ilovalari</label><label class="ck"><input type="checkbox" value="qr"> QR-to‘lov</label><label class="ck"><input type="checkbox" value="otkazma"> Bank o‘tkazmasi (hisobvaraq)</label><label class="ck"><input type="checkbox" value="naqd"> Yetkazilganda to‘lash</label></div>
+        <div class="a06-cell"><b>5. Marketing kanallari</b><label class="ck"><input type="checkbox" class="mk" value="smm"> SMM (Telegram, Instagram)</label><label class="ck"><input type="checkbox" class="mk" value="seo"> SEO</label><label class="ck"><input type="checkbox" class="mk" value="target"> Target / kontekstli reklama</label><label class="ck"><input type="checkbox" class="mk" value="bloger"> Blogerlar</label><label class="ck"><input type="checkbox" class="mk" value="crm"> Bot/e-mail orqali takroriy xabarlar</label></div>
+        <div class="a06-cell"><b>6. Platforma konsepsiyasi</b><select class="c-pl"><option value="">— tanlang —</option><option>Telegram-bot (MVP)</option><option>Veb-sayt</option><option>Mobil ilova</option><option>Veb-sayt + mobil ilova</option></select></div>
+        <div class="a06-cell"><b>7. Daromad modeli</b><select class="c-rev"><option value="">— tanlang —</option><option>Chakana ustama</option><option>Komissiya</option><option>Obuna</option><option>Reklama</option><option>Freemium</option></select></div>
+        <div class="a06-cell"><b>8. Asosiy raqamlar (shartli)</b>
+          <label class="ck">O‘rtacha chek, so‘m <input type="number" class="c-chk" min="0" placeholder="120000"></label>
+          <label class="ck">Marja, % <input type="number" class="c-mr" min="0" max="100" placeholder="35"></label>
+          <label class="ck">Xaridlar soni (bir mijoz) <input type="number" class="c-rp" min="1" placeholder="3"></label>
+          <label class="ck">CAC, so‘m <input type="number" class="c-cac" min="0" placeholder="30000"></label></div>
+      </div>
+      <div class="row" style="margin-top:12px"><button class="btn sm primary a06-chk" type="button">🧐 Investor tekshiruvi</button><span class="a06-sum" style="font-weight:700"></span></div>
+      <div class="a06-res"></div>
+    </div>
+    <script>
+    (function(){
+      var w=document.getElementById('a06-cv'); if(!w) return;
+      function v(c){ return w.querySelector('.'+c).value.trim(); }
+      function ch(sel){ return Array.prototype.slice.call(w.querySelectorAll(sel)).filter(function(x){return x.checked;}).map(function(x){return x.value;}); }
+      w.querySelector('.a06-chk').addEventListener('click',function(){
+        var mod=v('c-mod'), seg=v('c-seg'), pl=v('c-pl'), rev=v('c-rev'), pay=ch('.a06-cell:nth-child(4) input'), mk=ch('input.mk');
+        var chk=+v('c-chk'), mr=+v('c-mr'), rp=+v('c-rp'), cac=+v('c-cac'), ltv=chk*mr/100*rp;
+        var R=[
+          [v('c-name').length>=2 && v('c-val').length>=40, 'Nomi va qiymat taklifi aniq yozilgan (kamida 40 belgi)', 'Qiymat taklifini kengroq yozing: muammo + yechim + nega siz.'],
+          [!!mod && !!seg && !!pl && !!rev, 'Model, mijozlar, platforma va daromad modeli tanlangan', 'Barcha tanlov maydonlarini to‘ldiring.'],
+          [pay.length>=2, 'Kamida 2 xil to‘lov usuli bor', 'Bitta to‘lov usuli konversiyani pasaytiradi — kamida 2 ta tanlang.'],
+          [mk.length>=2, 'Kamida 2 ta marketing kanali', 'Bitta kanalga bog‘lanib qolish xavfli — kamida 2 ta tanlang.'],
+          [!((mod==='C2C'||mod.indexOf('Marketpleys')===0) && rev==='Chakana ustama'), 'Daromad modeli biznes modeliga mos', 'Vositachi platforma tovarni o‘zi sotmaydi: komissiya, obuna yoki reklama mosroq.'],
+          [!((mod==='B2B'||seg.indexOf('Korxonalar')===0) && pay.indexOf('otkazma')<0), 'B2B mijozlar uchun bank o‘tkazmasi hisobga olingan', 'Korxonalar odatda hisobvaraq asosida bank o‘tkazmasi bilan to‘laydi — uni qo‘shing.'],
+          [chk>0 && mr>0 && mr<=100 && rp>=1 && cac>0, 'Asosiy raqamlar to‘ldirilgan va mantiqiy', 'Chek, marja (0–100%), xaridlar soni va CAC ni kiriting.'],
+          [cac>0 && ltv/cac>=3, 'LTV/CAC = '+(cac>0?(ltv/cac).toFixed(2):'—')+' (mo‘ljal ≥ 3)', 'LTV/CAC = '+(cac>0?(ltv/cac).toFixed(2):'—')+'. Takroriy xarid, marja yoki konversiyani oshirib, CAC ni kamaytiring.']
+        ];
+        var ok=R.filter(function(r){return r[0];}).length;
+        w.querySelector('.a06-res').innerHTML=R.map(function(r){ return '<div class="'+(r[0]?'ok':'no')+'">'+(r[0]?'✓ '+r[1]:'✕ '+r[2])+'</div>'; }).join('');
+        w.querySelector('.a06-sum').textContent='Investor bahosi: '+ok+' / 8'+(ok===8?' — investitsiya olindi! 💰':'');
+        if(window.KG){ window.KG.setScore('a06-cv',ok,8,'Boss: elektron biznes loyihasi'); if(ok===8) window.KG.toast('💰 Boss level yengildi!'); }
+      });
+    })();
+    </script>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"6 000 tashrif, konversiya 2,5%. Nechta buyurtma?","o":["150","240","15","2 400"],"a":0,"e":"6 000 × 0,025 = 150."},
+   {"q":"O‘rtacha chek 80 000, marja 25%, mijoz 5 marta xarid qiladi. LTV?","o":["100 000 so‘m","400 000 so‘m","20 000 so‘m","80 000 so‘m"],"a":0,"e":"80 000 × 0,25 × 5 = 100 000."},
+   {"q":"LTV = 100 000, CAC = 50 000. Amaliyotdagi mo‘ljal bo‘yicha xulosa?","o":["Nisbat 2 — mo‘ljal (3) dan past, CAC ni kamaytirish yoki LTV ni oshirish kerak","Juda yaxshi, hech narsa qilmaslik kerak","Biznes albatta yopiladi","CAC ni oshirish kerak"],"a":0,"e":"Har mijozdan foyda bor, lekin zaxira kichik."},
+   {"q":"Marketpleys platformasi uchun eng mos daromad modeli qaysi?","o":["Har bir sotuvdan komissiya","Chakana ustama","Faqat xayriya","Davlat subsidiyasi"],"a":0,"e":"Vositachi platforma tovarni o‘zi sotib olmaydi."},
+   {"q":"Xaridor: «Pul o‘tkazish uchun kartangiz muddati va SMS-kodni yuboring». Bu…","o":["Firibgarlik — pul olish uchun faqat karta raqami kifoya","Oddiy talab","Bank xavfsizlik qoidasi","3-D Secure tekshiruvi"],"a":0,"e":"Kod va muddat — kartadan pul yechish uchun kerak."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Birlik iqtisodiyoti nima va u nima uchun kerak?</summary><p>Bitta buyurtma yoki bitta mijoz bo‘yicha daromad va xarajat hisobi. Biznes «har bir sotuvda» foyda keltiradimi yoki o‘sgan sari zarari ham o‘sadimi — shuni ko‘rsatadi.</p></details>
+    <details class="qa"><summary>Savdo voronkasining bosqichlarini sanang.</summary><p>Ko‘rsatish → bosish (CTR) → saytga tashrif → savatcha → to‘lov (CR). Har bosqichda qism mijozlar tushib qoladi.</p></details>
+    <details class="qa"><summary>CAC va LTV qanday hisoblanadi va ular qanday solishtiriladi?</summary><p>CAC = marketing ÷ yangi mijozlar; LTV = chek × marja × xaridlar soni. Amaliyotda LTV/CAC ≥ 3 sog‘lom mo‘ljal sifatida qabul qilinadi.</p></details>
+    <details class="qa"><summary>Zararsizlik nuqtasi qanday topiladi?</summary><p>Davriy xarajatlar (doimiy + reklama) ÷ bitta buyurtmadan yalpi foyda. Natija — foyda nolga teng bo‘ladigan buyurtmalar soni.</p></details>
+    <details class="qa"><summary>Biznes modeli va daromad modeli qanday mos bo‘lishi kerak?</summary><p>Daromad modeli biznes ishtirokchilariga mos bo‘lishi kerak: vositachi marketpleys — komissiya; o‘z do‘koni — chakana ustama; xizmat platformasi — obuna yoki freemium.</p></details>
+    <details class="qa"><summary>Onlayn do‘kon to‘lovlarni qabul qilishda qanday xavfsizlik qoidalariga amal qiladi?</summary><p>Karta ma’lumotlarini o‘zida saqlamaydi, to‘lov shlyuzi orqali ishlaydi, 3-D Secure, HTTPS, mijozlarga kodni hech kimga aytmaslikni eslatadi.</p></details>
+    <details class="qa"><summary>Nega MVP uchun Telegram-bot ko‘pincha yaxshi tanlov?</summary><p>Tez va arzon ishga tushadi, foydalanuvchi ilova o‘rnatmaydi, talabni sinash mumkin; muvaffaqiyatli bo‘lsa — keyin ilova yoziladi.</p></details>
+    <details class="qa"><summary>Mobil ilova LTV ga qanday ta’sir qiladi?</summary><p>Push-xabarlar, saqlangan karta, sodiqlik dasturi takroriy xaridlarni oshiradi — mijoz bir necha marta qaytadi, LTV o‘sadi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim topshirig‘i (6 soat): <b>«Elektron biznes va elektron tijorat tushunchalarini taqqoslang. B2B, B2C, C2C va C2B modellarini tushuntiring. Elektron to‘lov tizimlarining ishlash mexanizmini o‘rganing. Internet-banking, Internet-marketing, Internet-sug‘urta va Internet-treyding xizmatlarini tahlil qiling. Mobil tijoratning afzallik va cheklovlarini aniqlang. Shartli elektron biznes loyihasini ishlab chiqing. Yakuniy mahsulot: “Elektron biznes loyihasi”: • biznes modeli; • maqsadli mijozlar; • elektron to‘lov; • marketing; • mobil ilova/web-platforma konsepsiyasi; • daromad modeli.»</b></p>
+  <p>Amaliy mashg‘ulotdan keyin — <b>yakuniy mahsulot</b>. Variantingizdagi g‘oya bo‘yicha «Elektron biznes loyihasi»ni (6–8 bet yoki 10–12 slayd) tayyorlang:</p>
+  <ol class="num-list">
+    <li><b>Biznes modeli</b>: B2B/B2C/C2C/C2B — tanlovni asoslang; qiymat taklifi.</li>
+    <li><b>Maqsadli mijozlar</b>: kim, qayerda, qanday muammosi bor (1–2 ta «mijoz portreti»).</li>
+    <li><b>Elektron to‘lov</b>: kamida 2 usul, to‘lov yo‘li sxemasi, xavfsizlik choralari.</li>
+    <li><b>Marketing</b>: kanallar, oylik budjet, voronka (CTR, CR) — raqamlar <b>shartli</b> ekanini belgilang.</li>
+    <li><b>Mobil ilova/web-platforma konsepsiyasi</b>: 3–5 asosiy ekran eskizi (qog‘ozda yoki Figma/Canva’da), MVP rejasi.</li>
+    <li><b>Daromad modeli</b> va birlik iqtisodiyoti: chek, marja, CAC, LTV, LTV/CAC, zararsizlik nuqtasi (Excel jadvalida).</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq (loyiha g‘oyasi)"><script type="application/json">
+  ["Viloyat atlas va adras mahsulotlari onlayn do‘koni (B2C)","Talabalar uchun ishlatilgan darsliklar va jihozlar platformasi (C2C)","Fermerlardan restoran va kafelarga sabzavot ulgurji yetkazish portali (B2B)","Repetitorlar va o‘quvchilarni bog‘lovchi mobil ilova (komissiya modeli)","Avtoservislarga onlayn navbat va to‘lov xizmati","Uy oshpazlari tayyorlagan taomlarni yetkazish platformasi","Sport zallari uchun yagona obuna-abonement ilovasi","Qurilish va ta’mirlash ustalarini topish xizmati (C2B/B2C)","Kitob almashish va sotish Telegram-boti","Mehmon uylari va mahalliy turizmni bron qilish platformasi","Gul va sovg‘alarni shahar bo‘ylab tezkor yetkazish xizmati","Kichik do‘konlar uchun QR-to‘lov va sodiqlik dasturi xizmati (B2B, obuna)"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Loyihaning 6 ta majburiy bo‘limi to‘liq va mantiqan izchil (model ↔ daromad ↔ to‘lov)</td><td>2</td></tr>
+    <tr><td>Birlik iqtisodiyoti hisoblari to‘g‘ri, formulalar Excel’da ko‘rsatilgan</td><td>1</td></tr>
+    <tr><td>To‘lov sxemasi va xavfsizlik choralari aniq</td><td>1</td></tr>
+    <tr><td>Taqdimot sifati: platforma eskizlari, shartli raqamlar belgilangan, uydirma statistika yo‘q</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>G‘oya → model</b>Ishtirokchilarni aniqlang, keyin B2B/B2C/C2C/C2B va mos daromad modelini tanlang.</div>
+    <div><b>Voronka</b>Buyurtmalar = tashriflar × CR; har bosqich alohida yaxshilanadi.</div>
+    <div><b>Birlik iqtisodiyoti</b>Bitta buyurtmadan yalpi foyda = chek × marja.</div>
+    <div><b>CAC va LTV</b>LTV/CAC ≥ 3 — amaliyotdagi sog‘lom mo‘ljal.</div>
+    <div><b>Zararsizlik</b>(doimiy + reklama) ÷ bitta buyurtma foydasi.</div>
+    <div><b>To‘lov</b>Kamida 2 usul, faqat to‘lov shlyuzi orqali; B2B uchun bank o‘tkazmasi.</div>
+    <div><b>Mobil kanal</b>MVP — bot; o‘sishda — ilova, push va sodiqlik dasturi (LTV ↑).</div>
+    <div><b>Xavfsizlik</b>SMS-kod va karta muddati hech kimga aytilmaydi; «kafolatli daromad» — firibgarlik.</div>
+  </div>
+</section>

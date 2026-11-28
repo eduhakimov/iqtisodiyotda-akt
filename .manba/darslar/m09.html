@@ -1,0 +1,424 @@
+<!--meta
+{
+  "lead": "«Algoritm» so‘zi Xorazmdan chiqqan olim — Muhammad ibn Muso al-Xorazmiy nomidan kelib chiqqan. Undan ming yildan ko‘proq vaqt o‘tib, algoritmlar bank kreditini baholaydigan, matn yozadigan va rasm chizadigan tizimlarga aylandi. Bu darsda SI’ning uzoq yo‘lini uch qatlamda ko‘rasiz: <b>falsafa va matematika</b> (fikrlashni qoidaga solish), <b>hisoblash nazariyasi va apparat</b> (Tyuring mashinasidan videokartagacha) va <b>rivojlanishning bosqichli qonuniyati</b> — nega SI tarixida «bahor» va «qish» davrlari almashib turgan.",
+  "goals": [
+    "Aristotel, al-Xorazmiy, Leybnits, Bul g‘oyalari SI uchun qanday poydevor bo‘lganini tushuntira olasiz",
+    "mantiqiy amallarni (VA, YOKI, EMAS) qaror qoidalarida qo‘llay olasiz",
+    "Tyuring mashinasi va fon Neyman arxitekturasining mohiyatini sodda misolda ko‘rsata olasiz",
+    "apparat rivojlanishi (tranzistor, mikroprotsessor, Mur qonuni, GPU) SI imkoniyatlarini qanday kengaytirganini izohlay olasiz",
+    "SI tarixidagi asosiy bosqichlar, «SI qishlari» va ularning sabablarini xronologik tartibda ayta olasiz",
+    "«algoritm + ma’lumot + hisoblash quvvati» uchligi orqali texnologik to‘lqinlar qonuniyatini tahlil qila olasiz"
+  ],
+  "z": "Xorazmiydan chat-botgacha",
+  "pyto": "Tarixda sanalarni yodlash emas, <b>sabab–oqibat zanjirini</b> tushunish muhim: har bir yangi to‘lqin oldingisining chegarasini yengib o‘tganda boshlanadi. Xronologiya vidjetida filtrlardan foydalaning."
+}
+-->
+<div class="hook"><b class="q">Nega SI 1956-yilda «tug‘ilib», faqat 2010-yillarda hammaning cho‘ntagiga kirdi?</b><p>1960-yillarda SI asoschilaridan biri Gerbert Saymon «20 yil ichida mashinalar inson qila oladigan har qanday ishni bajara oladi» deb bashorat qilgan. Bu amalga oshmadi — moliyalashtirish qisqardi, «SI qishi» boshlandi. Keyin yana bahor, yana qish… 2012-yildan keyin esa keskin sakrash yuz berdi. Sababi bitta daho emas, balki uchta omilning nihoyat bir vaqtda «pishib yetilishi» edi: <b>algoritmlar, ma’lumotlar va hisoblash quvvati</b>. Bu darsda shu zanjirni boshidan — Aristoteldan boshlab kuzatamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Algoritm","d":"Masalani yechish uchun aniq, chekli qadamlar ketma-ketligi. So‘z al-Xorazmiy nomining lotincha shaklidan (Algoritmi) kelib chiqqan."},
+   {"t":"Sillogizm","d":"Aristotel mantiqidagi xulosa shakli: «Barcha odamlar o‘ladi. Suqrot — odam. Demak, Suqrot o‘ladi»."},
+   {"t":"Bul algebrasi","d":"Faqat ikki qiymat (rost/yolg‘on, 1/0) va VA, YOKI, EMAS amallari bilan ishlovchi algebra (J. Bul, 1854). Barcha raqamli sxemalarning asosi."},
+   {"t":"Tyuring mashinasi","d":"A. Tyuring 1936-yilda taklif qilgan hisoblashning abstrakt modeli: lenta, o‘qish-yozish kallagi va holatlar jadvali. Har qanday algoritmni shu bilan ifodalash mumkin deb hisoblanadi."},
+   {"t":"Fon Neyman arxitekturasi","d":"Dastur va ma’lumotlar bitta xotirada saqlanadigan kompyuter tuzilishi (1945). Bugungi kompyuterlarning aksariyati shu tamoyilda."},
+   {"t":"Tranzistor","d":"Elektr signalini kuchaytiruvchi va kalit vazifasini bajaruvchi yarimo‘tkazgich asbob (1947). Protsessorlar milliardlab tranzistordan iborat."},
+   {"t":"Mur qonuni","d":"G. Murning kuzatuvi: mikrosxemadagi tranzistorlar soni taxminan har ikki yilda ikki baravar oshadi. Bu — fizika qonuni emas, sanoat tendensiyasi."},
+   {"t":"SI qishi (AI winter)","d":"Haddan tashqari kutilmalar oqlanmagach, SI tadqiqotlariga moliyalashtirish va qiziqish keskin kamaygan davr."},
+   {"t":"Ekspert tizimi","d":"Muayyan soha mutaxassisining bilimini «agar… bo‘lsa, unda…» qoidalari ko‘rinishida saqlab, maslahat beruvchi dastur (1970–80-yillar)."},
+   {"t":"Xayp sikli (hype cycle)","d":"Yangi texnologiyaga kutilmalarning o‘zgarish modeli: shov-shuv cho‘qqisi → hafsala pir bo‘lishi → asta-sekin unumdorlik platosi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Falsafa va matematika" data-sub="9.1-mavzu">
+  <h2>Intellektual g‘oyalarning falsafiy asoslari va matematik tayyorgarlik</h2>
+  <p class="lead-p">SI’ning eng qadimgi g‘oyasi oddiy: <b>agar fikrlashni aniq qoidalar ko‘rinishida yozish mumkin bo‘lsa, uni mashina ham bajara oladi</b>. Bu g‘oyani amalga oshirish uchun ikki narsa kerak edi: falsafa — «fikrlash nima?» degan savolga javob, matematika — qoidalarni yozish tili.</p>
+
+  <h3>Falsafiy ildizlar</h3>
+  <div class="table-wrap"><div class="cap">9.1-jadval. Fikrlashni qoidaga solish g‘oyasining rivoji</div>
+  <table><thead><tr><th>Davr</th><th>Mutafakkir</th><th>G‘oya</th><th>SI uchun ahamiyati</th></tr></thead><tbody>
+    <tr><td>Mil. av. IV asr</td><td>Aristotel</td><td>Sillogizmlar — to‘g‘ri xulosa chiqarishning rasmiy shakllari</td><td>Mantiqiy xulosani «mexanik» qoidaga aylantirish mumkinligi</td></tr>
+    <tr><td>IX asr</td><td>Muhammad al-Xorazmiy</td><td>Hisoblash va tenglamalar yechishning tizimli qoidalari; «al-jabr» kitobi</td><td>«Algoritm» va «algebra» so‘zlari uning nomi va asari bilan bog‘liq</td></tr>
+    <tr><td>X–XI asrlar</td><td>Abu Nasr Forobiy, Ibn Sino</td><td>Aristotel mantiqini sharhlash va rivojlantirish</td><td>Mantiq ilmining Sharq va G‘arbda saqlanib, uzatilishi</td></tr>
+    <tr><td>XIII asr</td><td>Raymund Lulliy</td><td>Tushunchalarni aylanuvchi disklar yordamida kombinatsiyalab, yangi xulosalar olish</td><td>Bilimni mexanik qurilma bilan «hosil qilish» orzusi</td></tr>
+    <tr><td>XVII asr</td><td>Tomas Hobbs</td><td>«Aql — bu hisoblash (qo‘shish va ayirish)»</td><td>Fikrlash = belgilar ustida hisob</td></tr>
+    <tr><td>XVII asr</td><td>Rene Dekart</td><td>Ong va jism (tana) alohida degan qarash; hayvonlarni «mashina» deb hisoblash</td><td>«Mashina o‘ylay oladimi?» degan savolning falsafiy zamini</td></tr>
+    <tr><td>XVII–XVIII asrlar</td><td>Gotfrid Leybnits</td><td>Universal belgilar tili va «hisoblab ko‘raylik!» g‘oyasi; ikkilik sanoq tizimi</td><td>Bahslarni hisob-kitob bilan hal qilish orzusi; 0 va 1</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>Al-Xorazmiyning arifmetikaga oid asari Yevropada lotin tilidagi tarjimada «Algoritmi de numero Indorum» («Algoritmi hind hisobi haqida») nomi bilan tarqalgan. «Algoritmi» — Xorazmiy nomining lotinchalashgan shakli; vaqt o‘tib «algoritm» so‘zi hisoblash qoidasining umumiy nomiga aylandi. Bugun dunyodagi har bir dasturchi va har bir SI modeli shu so‘z bilan bog‘liq ishni qiladi.</p></div>
+
+  <h3>Matematik tayyorgarlik: mantiqdan algebraga</h3>
+  <p>XIX asrda ingliz matematigi <b>Jorj Bul</b> 1854-yilda «Fikrlash qonunlari» asarini nashr qildi. U mantiqni algebraga aylantirdi: mulohaza faqat ikki qiymat oladi — <b>rost (1)</b> yoki <b>yolg‘on (0)</b>, ular ustida <b>VA, YOKI, EMAS</b> amallari bajariladi. 1879-yilda Gotlob Frege predikatlar mantiqini yaratdi — matematik isbotlarni to‘liq rasmiy yozish imkoni paydo bo‘ldi. Keyinchalik, 1937-yilda Klod Shennon rele sxemalarini Bul algebrasi bilan tavsiflash mumkinligini ko‘rsatdi: <b>mantiq elektr sxemaga aylandi</b>.</p>
+  <div class="table-wrap"><div class="cap">9.2-jadval. Asosiy mantiqiy amallar (rostlik jadvali)</div>
+  <table><thead><tr><th>A</th><th>B</th><th>A VA B (AND)</th><th>A YOKI B (OR)</th><th>EMAS A (NOT)</th><th>A XOR B</th></tr></thead><tbody>
+    <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+    <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+    <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td></tr>
+    <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+  </tbody></table></div>
+
+  <h3>Laboratoriya: Bul algebrasi bankda</h3>
+  <p>Ilk SI tizimlari va bugungi biznes-qoidalar aynan shunday mantiqiy ifodalardan quriladi. Bank qoidasi: <code>KREDIT = DAROMAD_YETARLI VA (KAFIL YOKI GAROV) VA EMAS(MUDDATI_O‘TGAN_QARZ)</code>. Kalitlarni bosib, mijoz holatini o‘zgartiring va sxema qanday «o‘ylashini» kuzating.</p>
+  <div class="card" id="m09-bool">
+    <style>
+      #m09-bool .m09-sw{display:flex;flex-wrap:wrap;gap:8px}
+      #m09-bool .m09-sw button{min-width:150px;justify-content:space-between}
+      #m09-bool .m09-sw button b{font-family:var(--f-mono);padding:0 8px;border-radius:6px;background:var(--surface)}
+      #m09-bool .m09-sw button.on b{background:var(--ok);color:#06140F}
+      #m09-bool svg{width:100%;max-width:640px;display:block;margin:12px auto 0}
+      #m09-bool .m09-out{margin-top:8px;font:700 1.05rem var(--f-mono);padding:10px 14px;border-radius:12px;background:var(--surface-2)}
+    </style>
+    <h4 style="margin-top:0">🔌 Mantiqiy sxema: kredit qarori</h4>
+    <div class="m09-sw"><button class="btn sm on" type="button" data-k="d">Daromad yetarli <b>1</b></button><button class="btn sm" type="button" data-k="k">Kafil bor <b>0</b></button><button class="btn sm on" type="button" data-k="g">Garov bor <b>1</b></button><button class="btn sm" type="button" data-k="q">Muddati o‘tgan qarz <b>0</b></button></div>
+    <svg viewBox="0 0 640 200" role="img" aria-label="mantiqiy sxema">
+      <g font-family="Roboto Mono, monospace" font-size="12" text-anchor="middle">
+        <text x="40" y="34" class="m09-t" data-k="d">D</text><text x="40" y="94" class="m09-t" data-k="k">K</text><text x="40" y="124" class="m09-t" data-k="g">G</text><text x="40" y="184" class="m09-t" data-k="q">Q</text>
+        <path class="m09-w" data-w="k" d="M55 90 H170 V100 H190" fill="none" stroke-width="3"/><path class="m09-w" data-w="g" d="M55 120 H170 V110 H190" fill="none" stroke-width="3"/>
+        <rect x="190" y="85" width="70" height="40" rx="10" fill="none" stroke="#60A5FA" stroke-width="2"/><text x="225" y="110" fill="#60A5FA">YOKI</text>
+        <path class="m09-w" data-w="q" d="M55 180 H190" fill="none" stroke-width="3"/>
+        <rect x="190" y="160" width="70" height="40" rx="10" fill="none" stroke="#FB7185" stroke-width="2"/><text x="225" y="185" fill="#FB7185">EMAS</text>
+        <path class="m09-w" data-w="d" d="M55 30 H360 V90 H380" fill="none" stroke-width="3"/>
+        <path class="m09-w" data-w="or" d="M260 105 H380" fill="none" stroke-width="3"/>
+        <path class="m09-w" data-w="not" d="M260 180 H360 V120 H380" fill="none" stroke-width="3"/>
+        <rect x="380" y="75" width="80" height="60" rx="12" fill="none" stroke="#10B981" stroke-width="2"/><text x="420" y="110" fill="#10B981">VA</text>
+        <path class="m09-w" data-w="out" d="M460 105 H520" fill="none" stroke-width="3"/>
+        <circle class="m09-lamp" cx="560" cy="105" r="28" stroke-width="3"/><text x="560" y="150" fill="#6F8C80">KREDIT</text>
+      </g>
+    </svg>
+    <div class="m09-out"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m09-bool'); if(!w) return;
+    var S={d:1,k:0,g:1,q:0}, bs=w.querySelectorAll('.m09-sw button');
+    function col(v){ return v?'#34D399':'#6F8C80'; }
+    function upd(){ var or=S.k||S.g?1:0, nt=S.q?0:1, out=(S.d&&or&&nt)?1:0, V={d:S.d,k:S.k,g:S.g,q:S.q,or:or,not:nt,out:out};
+      w.querySelectorAll('.m09-w').forEach(function(p){ p.setAttribute('stroke',col(V[p.dataset.w])); });
+      w.querySelectorAll('.m09-t').forEach(function(t){ t.setAttribute('fill',col(S[t.dataset.k])); });
+      var l=w.querySelector('.m09-lamp'); l.setAttribute('fill',out?'rgba(52,211,153,.35)':'rgba(111,140,128,.15)'); l.setAttribute('stroke',col(out));
+      w.querySelector('.m09-out').innerHTML='YOKI('+S.k+','+S.g+') = '+or+' · EMAS('+S.q+') = '+nt+' · VA('+S.d+','+or+','+nt+') = <span style="color:'+(out?'var(--ok)':'var(--bad)')+'">'+out+' → '+(out?'Kredit tasdiqlanadi ✅':'Rad etiladi ❌')+'</span>'; }
+    bs.forEach(function(b){ b.addEventListener('click',function(){ var k=b.dataset.k; S[k]=1-S[k]; b.classList.toggle('on',!!S[k]); b.querySelector('b').textContent=S[k]; upd(); }); });
+    upd();
+  })();
+  </script>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 9.1-mavzu"><script type="application/json">
+  [{"s":"«Algoritm» so‘zi al-Xorazmiy nomining lotincha shakli bilan bog‘liq.","a":true,"e":"Lotin tarjimalarida «Algoritmi» deb yozilgan."},
+   {"s":"Bul algebrasida mulohaza uch xil qiymat oladi: rost, yolg‘on, noma’lum.","a":false,"e":"Klassik Bul algebrasida faqat ikki qiymat: 1 (rost) va 0 (yolg‘on)."},
+   {"s":"Leybnits ikkilik sanoq tizimini tadqiq qilgan.","a":true,"e":"U 0 va 1 dan iborat tizim haqida yozgan; bugun barcha kompyuterlar shu tizimda ishlaydi."},
+   {"s":"Shennon Bul algebrasini elektr (rele) sxemalariga qo‘llash mumkinligini ko‘rsatgan.","a":true,"e":"1937-yilgi ishida — mantiq va elektronikani bog‘lagan qadam."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Hisoblash va apparat" data-sub="9.2-mavzu">
+  <h2>Hisoblash nazariyasi va apparat tizimlarining rivojlanishi</h2>
+  <p class="lead-p">G‘oya bor, mantiq tili bor — endi savol: <b>qanday masalalarni umuman hisoblab bo‘ladi</b> va buni qanday <b>mashina</b> bajaradi? XX asrning birinchi yarmida bu savollarga nazariy javob, ikkinchi yarmida esa apparat javobi topildi.</p>
+
+  <h3>Mexanik hisoblagichlardan dasturlanadigan mashinagacha</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">⚙️</div><h4>1642 · Paskal</h4><p>Blez Paskal qo‘shish va ayirishni bajaruvchi mexanik hisoblagich yasadi — otasining soliq hisob-kitoblariga yordam berish uchun.</p></div>
+    <div class="feature"><div class="ic">🧮</div><h4>XVII asr · Leybnits</h4><p>Ko‘paytirish va bo‘lishni ham bajaruvchi pog‘onali hisoblagich loyihasi.</p></div>
+    <div class="feature"><div class="ic">🏭</div><h4>1830–40-yillar · Bebbij va Lavleys</h4><p>Charlz Bebbij Analitik mashina loyihasini ishlab chiqdi (to‘liq qurilmagan). Ada Lavleys 1843-yilda unga mo‘ljallangan algoritmni yozdi — u ko‘pincha birinchi dasturchi deb ataladi.</p></div>
+  </div>
+
+  <h3>Hisoblash nazariyasi: «hisoblab bo‘ladimi?»</h3>
+  <p>1928-yilda Devid Gilbert «yechilish muammosi»ni qo‘ydi: har qanday matematik mulohazaning rost yoki yolg‘onligini mexanik usulda aniqlab bo‘ladimi? 1931-yilda Kurt Gyodel to‘liqsizlik teoremalari bilan har qanday yetarlicha kuchli rasmiy tizimda isbotlab bo‘lmaydigan rost mulohazalar borligini ko‘rsatdi. 1936-yilda Alonzo Chyorch va Alan Tyuring bir-biridan mustaqil ravishda Gilbert savoliga salbiy javob berdi. Tyuring buning uchun sodda, lekin qudratli model — <b>Tyuring mashinasini</b> o‘ylab topdi.</p>
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Tyuring mashinasi</strong> — cheksiz lenta (kataklarda belgilar), lentani o‘qib-yozuvchi kallak va holatlar jadvalidan iborat abstrakt mashina. Har qadamda u: joriy belgini o‘qiydi → jadvalga qarab yangi belgi yozadi → chapga yoki o‘ngga suriladi → yangi holatga o‘tadi. <b>Chyorch–Tyuring tezisi</b>ga ko‘ra, algoritm bilan hisoblab bo‘ladigan har qanday narsani Tyuring mashinasi ham hisoblay oladi.</p></div>
+
+  <h3>Laboratoriya: Tyuring mashinasi ikkilik songa 1 qo‘shadi</h3>
+  <p>Bu mashina lentadagi ikkilik songa 1 qo‘shadi (masalan, 1011 → 1100). Atigi uchta holat va oltita qoida! «Qadam» tugmasini bosib, kallak qanday ishlashini kuzating. Excel’dagi formula, bank tizimidagi hisob, chat-botning javobi — barchasi oxir-oqibat shunday elementar qadamlarga bo‘linadi.</p>
+  <div class="card" id="m09-tm">
+    <style>
+      #m09-tm .m09-tape{display:flex;gap:4px;overflow-x:auto;padding:30px 4px 8px;position:relative}
+      #m09-tm .m09-c{min-width:38px;height:42px;border-radius:8px;border:1px solid var(--line-2);display:grid;place-items:center;font:700 1.15rem var(--f-mono);background:var(--surface-2);position:relative}
+      #m09-tm .m09-c.h{border:2px solid var(--accent-2);background:rgba(245,158,11,.15)}
+      #m09-tm .m09-c.h::before{content:"▼";position:absolute;top:-24px;color:var(--accent-2);font-size:.9rem}
+      #m09-tm table{width:100%;border-collapse:collapse;font:500 .82rem var(--f-mono);margin-top:10px}
+      #m09-tm td,#m09-tm th{border:1px solid var(--line);padding:4px 6px;text-align:center}
+      #m09-tm tr.on td{background:rgba(var(--accent-rgb),.2)}
+      #m09-tm .m09-st{font:600 .9rem var(--f-mono);margin-top:8px}
+      #m09-tm input{padding:6px 10px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 1rem var(--f-mono);width:120px}
+    </style>
+    <h4 style="margin-top:0">📼 Tyuring mashinasi: «+1» dasturi</h4>
+    <div class="row"><label>Son (ikkilik): <input type="text" class="m09-in" value="1011" maxlength="10"></label><button class="btn sm m09-ld" type="button">⏏ Yuklash</button><button class="btn sm primary m09-stp" type="button">▶ Qadam</button><button class="btn sm m09-run" type="button">⏩ Oxirigacha</button></div>
+    <div class="m09-tape"></div>
+    <div class="m09-st"></div>
+    <table><thead><tr><th>Holat</th><th>O‘qildi</th><th>Yozish</th><th>Surilish</th><th>Yangi holat</th><th>Ma’nosi</th></tr></thead><tbody class="m09-rules"></tbody></table>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m09-tm'); if(!w) return;
+    var RU=[['q0','0','0','→','q0','sonning oxirini qidiramiz'],['q0','1','1','→','q0','sonning oxirini qidiramiz'],['q0','_','_','←','q1','oxiriga yetdik, orqaga'],['q1','1','0','←','q1','1+1=10: 0 yozib, eslab qolamiz'],['q1','0','1','·','STOP','0+1=1: tamom'],['q1','_','1','·','STOP','yangi xona: 1']];
+    var rb=w.querySelector('.m09-rules'); RU.forEach(function(r){ var tr=document.createElement('tr'); tr.innerHTML='<td>'+r.join('</td><td>')+'</td>'; rb.appendChild(tr); });
+    var T, H, Q, n, tape=w.querySelector('.m09-tape'), st=w.querySelector('.m09-st');
+    function load(){ var v=w.querySelector('.m09-in').value.replace(/[^01]/g,'')||'0'; T=['_','_'].concat(v.split('')).concat(['_','_']); H=2; Q='q0'; n=0; draw(-1); }
+    function draw(ri){ tape.innerHTML=''; T.forEach(function(c,i){ var d=document.createElement('div'); d.className='m09-c'+(i===H?' h':''); d.textContent=c; tape.appendChild(d); });
+      [].forEach.call(rb.children,function(tr,i){ tr.className=i===ri?'on':''; });
+      st.textContent='Holat: '+Q+'   Qadamlar: '+n+(Q==='STOP'?'   ✅ Natija: '+T.join('').replace(/_/g,''):''); }
+    function step(){ if(Q==='STOP') return false; var c=T[H]; for(var i=0;i<RU.length;i++){ var r=RU[i]; if(r[0]===Q&&r[1]===c){ T[H]=r[2]; if(r[3]==='→') H++; else if(r[3]==='←') H--; Q=r[4]; n++;
+          if(H<0){ T.unshift('_'); H=0; } if(H>=T.length) T.push('_'); draw(i); return true; } } return false; }
+    w.querySelector('.m09-ld').addEventListener('click',load);
+    w.querySelector('.m09-stp').addEventListener('click',step);
+    w.querySelector('.m09-run').addEventListener('click',function(){ var g=0; while(step()&&g++<200){} });
+    load();
+  })();
+  </script>
+
+  <h3>Elektron kompyuterlar va SI’ning «xomashyosi»</h3>
+  <div class="table-wrap"><div class="cap">9.3-jadval. Apparat tizimlarining asosiy bosqichlari</div>
+  <table><thead><tr><th>Yil</th><th>Voqea</th><th>Nimani o‘zgartirdi?</th></tr></thead><tbody>
+    <tr><td>1943</td><td>U. Makkalok va U. Pitts sun’iy neyronning matematik modelini taklif qildi</td><td>Miya hujayrasini mantiqiy element sifatida ifodalash — neyron tarmoqlar g‘oyasining boshi</td></tr>
+    <tr><td>1945</td><td>ENIAC elektron kompyuteri ishga tushdi; J. fon Neyman EDVAC loyihasi bo‘yicha hisobot yozdi</td><td>Elektron tezlik; dastur va ma’lumotni bitta xotirada saqlash (fon Neyman arxitekturasi)</td></tr>
+    <tr><td>1947</td><td>Bell Labs’da tranzistor ixtiro qilindi</td><td>Katta, issiq va tez buziladigan elektron lampalar o‘rnini kichik va ishonchli element egalladi</td></tr>
+    <tr><td>1958–1959</td><td>Integral mikrosxema (J. Kilbi, R. Noys)</td><td>Ko‘plab tranzistorlarni bitta kristallga joylash</td></tr>
+    <tr><td>1965</td><td>G. Mur kuzatuvi (keyinchalik «Mur qonuni»)</td><td>Hisoblash quvvati o‘sishining uzoq muddatli prognozi</td></tr>
+    <tr><td>1971</td><td>Intel 4004 — birinchi tijorat mikroprotsessori (taxminan 2300 tranzistor)</td><td>Butun protsessor — bitta mikrosxemada; shaxsiy kompyuterlarga yo‘l</td></tr>
+    <tr><td>2000–2010-yillar</td><td>Grafik protsessorlar (GPU) umumiy hisob-kitoblar uchun dasturlanadigan bo‘ldi</td><td>Minglab parallel yadro — neyron tarmoqlarni o‘qitish o‘nlab baravar tezlashdi</td></tr>
+    <tr><td>2010–2020-yillar</td><td>Bulutli hisoblash markazlari va SI uchun maxsus tezlatkichlar</td><td>Ulkan modellarni o‘qitish va millionlab foydalanuvchiga xizmat ko‘rsatish</td></tr>
+  </tbody></table></div>
+
+  <h3>Mur qonuni: eksponenta qanchalik tez o‘sadi?</h3>
+  <p>Agar tranzistorlar soni har 2 yilda ikki baravar oshsa, 50 yilda u 2<sup>25</sup> ≈ 33,5 million baravar ko‘payadi. Slayderni surib, <b>model</b> (nazariy hisob) qiymatini ko‘ring. Real protsessorlar modeldan farq qiladi va so‘nggi yillarda o‘sish sekinlashgani haqida ko‘p muhokamalar bor — shuning uchun bu hisobni prognoz emas, eksponentani his qilish mashqi deb qabul qiling.</p>
+  <div class="card" id="m09-moore">
+    <style>
+      #m09-moore input[type=range]{width:100%;accent-color:var(--accent)}
+      #m09-moore .m09-big{font:700 1.6rem var(--f-mono);color:var(--accent)}
+      #m09-moore .m09-bar{height:14px;border-radius:8px;background:var(--line);overflow:hidden;margin:8px 0}
+      #m09-moore .m09-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+      #m09-moore .m09-cmp{font-size:.9rem;color:var(--text-2)}
+    </style>
+    <div class="row" style="justify-content:space-between"><span>Yil: <b class="m09-y">1991</b></span><span style="font-size:.82rem;color:var(--text-2)">boshlanish: 1971, ~2300 tranzistor</span></div>
+    <input type="range" min="1971" max="2021" step="2" value="1991" aria-label="yil">
+    <div class="m09-big">≈ 0</div>
+    <div class="m09-bar"><i></i></div>
+    <div class="m09-cmp"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m09-moore'); if(!w) return; var sl=w.querySelector('input');
+    function fmt(x){ if(x>=1e9) return (x/1e9).toFixed(1)+' mlrd'; if(x>=1e6) return (x/1e6).toFixed(1)+' mln'; if(x>=1e3) return (x/1e3).toFixed(1)+' ming'; return Math.round(x)+''; }
+    function upd(){ var y=+sl.value, k=(y-1971)/2, v=2300*Math.pow(2,k); w.querySelector('.m09-y').textContent=y; w.querySelector('.m09-big').textContent='≈ '+fmt(v)+' tranzistor (model)';
+      w.querySelector('.m09-bar i').style.width=(Math.log(v/2300)/Math.log(Math.pow(2,25))*100)+'%';
+      w.querySelector('.m09-cmp').innerHTML='Ikki baravar oshishlar soni: <b>'+k+'</b> → 1971-yilga nisbatan <b>'+fmt(Math.pow(2,k))+'</b> marta. Shkala logarifmik: chiziqning har bir teng bo‘lagi — yana bir necha «ikki baravar».'; }
+    sl.addEventListener('input',upd); upd();
+  })();
+  </script>
+  <div class="callout tip"><span class="ct">Iqtisodchi uchun</span><p>Eksponensial o‘sish — kundalik intuitsiyamizga zid. Hisoblash arzonlashgani sababli, bir paytlar faqat davlat laboratoriyalari qila oladigan hisob-kitoblarni bugun startap bulutda soatbay ijaraga olib bajaradi. Bu — SI biznes modellari paydo bo‘lishining iqtisodiy shartidir.</p></div>
+
+  <div class="w-match" data-title="Shaxs va hissa"><script type="application/json">
+  [["Alan Tyuring","Hisoblashning abstrakt modeli (1936) va «taqlid o‘yini» (1950)"],["Jon fon Neyman","Dastur va ma’lumot bitta xotirada (1945)"],["Ada Lavleys","Analitik mashina uchun algoritm (1843)"],["Jorj Bul","Mantiq algebrasi (1854)"],["Klod Shennon","Bul algebrasini rele sxemalariga qo‘llash (1937)"],["Kurt Gyodel","To‘liqsizlik teoremalari (1931)"],["Gordon Mur","Tranzistorlar soni o‘sishi haqidagi kuzatuv (1965)"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Bosqichli qonuniyat" data-sub="9.3-mavzu">
+  <h2>Texnologik rivojlanishning bosqichli qonuniyati</h2>
+  <p class="lead-p">SI tarixi to‘g‘ri chiziq bo‘lib o‘smagan. U <b>to‘lqinlar</b>dan iborat: yangi g‘oya → katta kutilmalar va sarmoya → cheklovlarga urilish → hafsala pir bo‘lishi va «qish» → cheklovni yengadigan yangi yondashuv → yangi to‘lqin. Bu qonuniyatni tushunish iqtisodchiga texnologik shov-shuvni real imkoniyatdan ajratishga yordam beradi.</p>
+
+  <h3>SI’ning «fasllari»</h3>
+  <figure class="fig">
+    <svg viewBox="0 0 680 250" role="img" aria-label="SI bahor va qishlari sxemasi">
+      <g font-family="Inter, sans-serif" font-size="11" text-anchor="middle">
+        <line x1="40" y1="210" x2="660" y2="210" stroke="#6F8C80"/><line x1="40" y1="210" x2="40" y2="20" stroke="#6F8C80"/>
+        <text x="22" y="30" fill="#6F8C80" transform="rotate(-90 22 30)" text-anchor="end">qiziqish va sarmoya</text>
+        <rect x="128" y="20" width="96" height="190" fill="#60A5FA" fill-opacity=".1"/><text x="176" y="36" fill="#60A5FA">1-qish</text>
+        <rect x="380" y="20" width="85" height="190" fill="#60A5FA" fill-opacity=".1"/><text x="422" y="36" fill="#60A5FA">2-qish</text>
+        <path d="M40 200 C70 190 90 90 128 80 C160 75 180 180 224 175 C260 170 300 70 340 65 C360 62 370 150 400 170 C430 185 450 170 470 160 C520 140 560 120 590 80 C620 40 640 25 660 20" fill="none" stroke="#10B981" stroke-width="3"/>
+        <text x="110" y="70" fill="#10B981">«oltin davr»</text><text x="320" y="55" fill="#10B981">ekspert tizimlari</text><text x="520" y="125" fill="#10B981">mashinali o‘qitish</text><text x="615" y="60" fill="#10B981">chuqur o‘qitish</text><text x="630" y="40" fill="#10B981">+ generativ SI</text>
+        <g fill="#6F8C80"><text x="40" y="228">1956</text><text x="128" y="228">1974</text><text x="224" y="228">1980</text><text x="380" y="228">1987</text><text x="465" y="228">1993</text><text x="560" y="228">2012</text><text x="650" y="228">2020-y.</text></g>
+      </g>
+    </svg>
+    <figcaption><b>9.1-rasm.</b> SI tarixidagi qiziqish to‘lqinlari — <b>sifatiy sxema</b> (aniq o‘lchov emas). Qish davrlarining chegaralari manbalarda bir-ikki yilga farq qiladi.</figcaption>
+  </figure>
+
+  <div class="table-wrap"><div class="cap">9.4-jadval. SI rivojlanish bosqichlari: g‘oya, chegara va sabab</div>
+  <table><thead><tr><th>Bosqich</th><th>Asosiy g‘oya va natijalar</th><th>Nimaga urildi?</th></tr></thead><tbody>
+    <tr><td><b>Dastlabki SI</b> (1956 – 1970-yillar boshi)</td><td>Ramzlar va qidiruv: «Mantiqiy nazariyotchi» (1955–56) teoremalar isbotladi; perseptron (1957–58); ELIZA chat-boti (1960-yillar o‘rtasi); LISP tili (1958)</td><td>Hisoblash quvvati va xotira juda kam; real dunyo masalalari «kombinatorik portlash»ga olib keldi; 1969-yilda perseptron chegaralari ko‘rsatildi</td></tr>
+    <tr><td><b>1-qish</b> (taxminan 1974–1980)</td><td>Buyuk Britaniyada Laythill hisoboti (1973) SI natijalarini tanqid qildi; AQSh va Britaniyada moliyalashtirish qisqardi</td><td>Va’dalar va natijalar orasidagi katta farq</td></tr>
+    <tr><td><b>Ekspert tizimlari</b> (1980-yillar)</td><td>Mutaxassis bilimi qoidalar ko‘rinishida: tibbiyotda MYCIN (1970-yillar), DEC kompaniyasida XCON kompyuter konfiguratsiyasini tuzdi (1980-yildan); korporatsiyalar keng sarmoya kiritdi</td><td>Qoidalarni yozish va yangilash qimmat; tizimlar «mo‘rt» — qoidadan tashqaridagi vaziyatda ojiz</td></tr>
+    <tr><td><b>2-qish</b> (taxminan 1987–1993)</td><td>Maxsus LISP-kompyuterlar bozori qulab tushdi; ekspert tizimlarini qo‘llab-quvvatlash qimmatga tushdi</td><td>Iqtisodiy samaradorlik kutilganidek bo‘lmadi</td></tr>
+    <tr><td><b>Mashinali o‘qitish</b> (1990–2000-yillar)</td><td>Statistik usullar, ma’lumotdan o‘rganish; teskari tarqalish usuli (1986-yilda ommalashgan) bilan neyron tarmoqlar; 1997-yilda Deep Blue G. Kasparovni yutdi; internet — ma’lumot manbai</td><td>Murakkab ma’lumotlarda (rasm, nutq) sifat yetarli emas edi</td></tr>
+    <tr><td><b>Chuqur o‘qitish</b> (2010-yillar)</td><td>2009-yilda ImageNet katta rasmlar to‘plami; 2012-yilda GPU’da o‘qitilgan chuqur tarmoq (AlexNet) rasmlarni tanish tanlovida keskin ustunlik qildi; 2016-yilda AlphaGo go o‘yinida Li Sedolni yutdi</td><td>Juda ko‘p belgilangan ma’lumot va hisoblash talab qiladi; «qora quti»</td></tr>
+    <tr><td><b>Generativ SI va katta modellar</b> (2017 – hozir)</td><td>2017-yilda Transformer arxitekturasi; katta til modellari; 2022-yil noyabrida ChatGPT ommaga taqdim etildi va tez tarqaldi</td><td>Gallyutsinatsiya, xarajat, energiya, huquqiy-etik masalalar (10–14-ma’ruzalarda)</td></tr>
+  </tbody></table></div>
+
+  <h3>Qonuniyat: uchta dvigatel</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">🧠</div><h4>Algoritmlar</h4><p>Qoidalar → statistik o‘rganish → ko‘p qatlamli tarmoqlar → Transformer. Har bir yangi algoritm oldingisining chegarasini yengdi.</p></div>
+    <div class="feature"><div class="ic">🗄</div><h4>Ma’lumotlar</h4><p>Qo‘lda yozilgan qoidalar → elektron bazalar → internet, smartfon, ijtimoiy tarmoqlar → ulkan matn va rasm to‘plamlari.</p></div>
+    <div class="feature"><div class="ic">⚡</div><h4>Hisoblash quvvati</h4><p>Lampalar → tranzistorlar → mikroprotsessorlar → GPU va bulut. Arzon hisob — katta model.</p></div>
+  </div>
+  <p>Uchala dvigatel bir vaqtda yetarli darajaga chiqqanda «bahor» boshlanadi; bittasi orqada qolsa — yutuqlar sekinlashadi. 1960-yillarda g‘oyalar bor edi, lekin hisoblash va ma’lumot yo‘q edi. 2010-yillarda neyron tarmoq g‘oyalari (o‘nlab yillik) internet ma’lumotlari va GPU bilan nihoyat uchrashdi.</p>
+
+  <h3>S-egri chiziq va xayp sikli</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">📈 S-egri chiziq</h4><p style="margin:0">Har bir texnologiyaning samaradorligi avval sekin o‘sadi (izlanish), keyin tez (ommalashish), so‘ng to‘yinadi (chegara). To‘yinish yaqinlashganda yangi texnologiyaning S-egrisi boshlanadi — masalan, ekspert tizimlari o‘rnini mashinali o‘qitish egalladi.</p></div>
+    <div class="card"><h4 style="margin-top:0">🎢 Xayp sikli</h4><p style="margin:0">Gartner konsalting kompaniyasining modeli: «texnologik turtki» → «oshirib yuborilgan kutilmalar cho‘qqisi» → «hafsala pir bo‘lish chuquri» → «ma’rifat qiyaligi» → «unumdorlik platosi». SI qishlari — aynan «chuqur» bosqichining tarixiy misollari. Model ilmiy qonun emas, lekin bozor xulq-atvorini yaxshi tasvirlaydi.</p></div>
+  </div>
+
+  <h3>Laboratoriya: interaktiv SI xronologiyasi</h3>
+  <p>Toifani tanlang va voqeani bosib, tafsilotini o‘qing. Bu vidjet — mustaqil ishingiz uchun namunaviy «AI rivojlanish xronologiyasi».</p>
+  <div class="card" id="m09-tl">
+    <style>
+      #m09-tl .m09-f{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+      #m09-tl .m09-line{position:relative;max-height:420px;overflow-y:auto;padding-left:18px;border-left:3px solid var(--line-2)}
+      #m09-tl .m09-ev{position:relative;margin:0 0 8px;padding:8px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);cursor:pointer;transition:.15s}
+      #m09-tl .m09-ev:hover{border-color:var(--accent)}
+      #m09-tl .m09-ev::before{content:"";position:absolute;left:-27px;top:13px;width:13px;height:13px;border-radius:50%;background:var(--c,#10B981);border:2px solid var(--bg)}
+      #m09-tl .m09-ev b{font-family:var(--f-mono);color:var(--c,#10B981);margin-right:6px}
+      #m09-tl .m09-ev small{display:inline-block;padding:0 7px;border-radius:7px;background:var(--surface);color:var(--text-2);font-size:.72rem;margin-left:6px}
+      #m09-tl .m09-ev p{display:none;margin:.4em 0 0;color:var(--text-2);font-size:.9rem}
+      #m09-tl .m09-ev.on p{display:block}
+    </style>
+    <div class="m09-f"></div>
+    <div class="m09-line"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m09-tl'); if(!w) return;
+    var K={f:['Falsafa','#A78BFA'],m:['Matematika','#F59E0B'],h:['Apparat','#60A5FA'],s:['SI','#10B981'],q:['SI qishi','#FB7185']};
+    var E=[["Mil. av. IV asr","f","Aristotel sillogizmlari","To‘g‘ri xulosa chiqarishning rasmiy shakllari — «fikrlashni qoidaga solish» g‘oyasining boshlanishi."],
+      ["IX asr","m","Al-Xorazmiy","Hisoblash va tenglama yechish qoidalarini tizimlashtirdi. «Algoritm» so‘zi uning nomidan, «algebra» — «al-jabr» asaridan."],
+      ["X–XI asrlar","f","Forobiy va Ibn Sino","Aristotel mantiqini sharhlab rivojlantirishdi; mantiq ilmining saqlanib, Yevropaga uzatilishiga hissa qo‘shishdi."],
+      ["1642","h","Paskal hisoblagichi","Qo‘shish-ayirishni bajaruvchi mexanik qurilma."],
+      ["XVII asr","f","Hobbs va Leybnits","Hobbs: aql — hisoblash. Leybnits: universal belgilar tili, «hisoblab ko‘raylik» g‘oyasi, ikkilik sanoq tizimi."],
+      ["1843","m","Ada Lavleys","Bebbijning Analitik mashinasi uchun algoritm; mashinaning imkoniyatlari va chegaralari haqida mulohazalar."],
+      ["1854","m","Bul algebrasi","«Fikrlash qonunlari»: mantiq — 0 va 1 algebrasi."],
+      ["1936","m","Tyuring mashinasi","Hisoblashning abstrakt modeli; algoritm tushunchasiga qat’iy ta’rif."],
+      ["1943","s","Sun’iy neyron modeli","Makkalok va Pitts neyronni mantiqiy element sifatida ifodalashdi."],
+      ["1945","h","ENIAC va fon Neyman arxitekturasi","Elektron hisoblash; dastur xotirada saqlanadi."],
+      ["1947","h","Tranzistor","Bell Labs’da ixtiro; keyingi barcha elektronikaning asosi."],
+      ["1950","s","«Hisoblash mashinalari va intellekt»","Tyuring maqolasi: taqlid o‘yini (Tyuring testi)."],
+      ["1956","s","Dartmut seminari","SI fan sifatida shakllandi; atama 1955-yilgi taklifnomada."],
+      ["1957–1958","s","Perseptron","F. Rozenblattning o‘rganuvchi sun’iy neyroni."],
+      ["1965","h","Mur kuzatuvi","Mikrosxemadagi elementlar sonining muntazam o‘sishi."],
+      ["1960-yillar o‘rtasi","s","ELIZA","J. Veysenbaumning dastlabki suhbat dasturi — shablonlar asosida javob berardi."],
+      ["1969","s","«Perseptronlar» kitobi","Minski va Papert bir qatlamli perseptron chegaralarini ko‘rsatishdi (XOR)."],
+      ["1971","h","Intel 4004","Birinchi tijorat mikroprotsessori."],
+      ["1973–1974","q","Birinchi SI qishi","Laythill hisoboti va moliyalashtirishning qisqarishi."],
+      ["1980","s","XCON ekspert tizimi","DEC kompaniyasida buyurtmalar bo‘yicha kompyuter konfiguratsiyasini tuzishda ishlatildi — ekspert tizimlarining tijorat muvaffaqiyati ramzi."],
+      ["1986","s","Teskari tarqalish (backpropagation)","Rumelxart, Xinton va Uilyams ishidan keyin ko‘p qatlamli tarmoqlarni o‘qitish usuli keng tarqaldi."],
+      ["1987","q","Ikkinchi SI qishi","LISP-kompyuterlar bozori qulashi; ekspert tizimlarining qimmatligi."],
+      ["1997","s","Deep Blue — Kasparov","IBM shaxmat kompyuteri jahon chempionini o‘yinlar seriyasida yutdi."],
+      ["2009","s","ImageNet","Millionlab belgilangan rasmdan iborat ma’lumotlar to‘plami — chuqur o‘qitish uchun «yoqilg‘i»."],
+      ["2012","s","AlexNet","GPU’da o‘qitilgan chuqur tarmoq rasmlarni tanish tanlovida keskin ustunlik qildi — chuqur o‘qitish to‘lqini."],
+      ["2016","s","AlphaGo — Li Sedol","Go o‘yinida jahonning eng kuchli o‘yinchilaridan biri 4:1 hisobida yutildi."],
+      ["2017","s","Transformer","«Attention Is All You Need» maqolasi — katta til modellarining arxitekturasi."],
+      ["2022","s","ChatGPT","Noyabr oyida ommaga taqdim etildi; generativ SI kundalik vositaga aylandi."]];
+    var f=w.querySelector('.m09-f'), L=w.querySelector('.m09-line'), cur='all';
+    function bt(k,t){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'+(k===cur?' primary':''); b.textContent=t; b.addEventListener('click',function(){ cur=k; [].forEach.call(f.children,function(x){x.classList.remove('primary');}); b.classList.add('primary'); draw(); }); f.appendChild(b); }
+    bt('all','Hammasi'); Object.keys(K).forEach(function(k){ bt(k,K[k][0]); });
+    function draw(){ L.innerHTML=''; E.forEach(function(e){ if(cur!=='all'&&e[1]!==cur) return; var d=document.createElement('div'); d.className='m09-ev'; d.style.setProperty('--c',K[e[1]][1]);
+      d.innerHTML='<b>'+e[0]+'</b>'+e[2]+'<small>'+K[e[1]][0]+'</small><p>'+e[3]+'</p>'; d.addEventListener('click',function(){ d.classList.toggle('on'); }); L.appendChild(d); }); }
+    draw();
+  })();
+  </script>
+
+  <div class="w-order" data-title="Voqealarni xronologik tartibga keltiring"><script type="application/json">
+  ["Aristotel sillogizmlari","Al-Xorazmiyning hisoblash qoidalari","Bul «Fikrlash qonunlari»","Tyuring mashinasi","Dartmut seminari","Birinchi SI qishi","XCON ekspert tizimi","Deep Blue Kasparovni yutdi","AlexNet va chuqur o‘qitish to‘lqini","ChatGPT ommaga taqdim etildi"]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar va afsonalar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Afsona</th><th>Haqiqat</th></tr></thead><tbody>
+    <tr><td>«SI — 2022-yilda ChatGPT bilan paydo bo‘ldi»</td><td>SI fan sifatida 1956-yildan, g‘oyalari esa ming yillardan beri rivojlanadi. 2022-yil — ommalashish nuqtasi.</td></tr>
+    <tr><td>«Neyron tarmoqlar — yangi ixtiro»</td><td>Sun’iy neyron modeli 1943-yilda, perseptron 1950-yillar oxirida paydo bo‘lgan; yangi — ularni o‘qitish uchun yetarli ma’lumot va hisoblash quvvati.</td></tr>
+    <tr><td>«Mur qonuni — fizika qonuni»</td><td>Bu sanoat tendensiyasi haqidagi kuzatuv; uning sur’ati vaqt o‘tishi bilan o‘zgargan.</td></tr>
+    <tr><td>«SI qishi — SI butunlay to‘xtagan davr»</td><td>Tadqiqotlar davom etgan, lekin moliyalashtirish va qiziqish keskin kamaygan.</td></tr>
+    <tr><td>«Tarixda bir daho hammasini ixtiro qilgan»</td><td>Har bir yutuq ko‘plab olimlar, kompaniyalar va texnologiyalarning yig‘indisi.</td></tr>
+    <tr><td>«Al-Xorazmiy kompyuter ixtiro qilgan»</td><td>U hisoblash qoidalarini tizimlashtirgan; «algoritm» so‘zi uning nomidan — bu yetarlicha katta hissa, mubolag‘a shart emas.</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Falsafa: Aristotel (mantiq), al-Xorazmiy (algoritm), Hobbs (aql = hisob), Leybnits (belgilar tili, 0/1).</li>
+    <li>Matematika: Bul (1854), Frege (1879), Gyodel (1931), Tyuring (1936), Shennon (1937).</li>
+    <li>Apparat: ENIAC va fon Neyman (1945), tranzistor (1947), mikrosxema (1958–59), Intel 4004 (1971), GPU (2010-yillar).</li>
+    <li>Bosqichlar: dastlabki SI → 1-qish → ekspert tizimlari → 2-qish → ML → chuqur o‘qitish → generativ SI.</li>
+    <li>Qonuniyat: algoritm + ma’lumot + hisoblash; S-egri chiziq; xayp sikli.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">🧾</span><b>Excel formulasi</b>Bul mantiqi va algoritm: <code>=AGAR(VA(…);…)</code> — XIX asr g‘oyasi bugungi buxgalteriyada.</div>
+    <div><span class="e">📱</span><b>Smartfon</b>Milliardlab tranzistor va fon Neyman arxitekturasi — cho‘ntagingizdagi 70 yillik tarix.</div>
+    <div><span class="e">📉</span><b>Investitsiya</b>Xayp sikli: shov-shuv cho‘qqisida sarmoya kiritgan kompaniyalar «chuqur»da yutqazishi mumkin.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Tyuring mashinasi — 1936-yilda qurilgan birinchi elektron kompyuter.","a":false,"e":"Bu abstrakt matematik model; birinchi elektron kompyuterlar 1940-yillarda paydo bo‘lgan."},
+   {"s":"Fon Neyman arxitekturasida dastur va ma’lumotlar bitta xotirada saqlanadi.","a":true,"e":"«Saqlanadigan dastur» tamoyili."},
+   {"s":"Ekspert tizimlari ma’lumotlardan o‘zi o‘rganadi.","a":false,"e":"Ular mutaxassislar qo‘lda yozgan qoidalarga asoslanadi."},
+   {"s":"2012-yildagi chuqur o‘qitish yutug‘ida GPU muhim rol o‘ynagan.","a":true,"e":"AlexNet grafik protsessorlarda o‘qitilgan."},
+   {"s":"SI qishlarining asosiy sababi — oqlanmagan haddan tashqari kutilmalar.","a":true,"e":"Va’da va natija orasidagi farq moliyalashtirishning qisqarishiga olib kelgan."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="9-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"«Algoritm» so‘zi kimning nomi bilan bog‘liq?","o":["Muhammad al-Xorazmiy","Aristotel","Ibn Sino","Leybnits"],"a":0,"e":"Lotincha «Algoritmi» shakli orqali."},
+   {"q":"Mantiqni 0 va 1 algebrasiga aylantirgan olim?","o":["Jorj Bul","Alan Tyuring","Blez Paskal","Gordon Mur"],"a":0,"e":"«Fikrlash qonunlari», 1854."},
+   {"q":"«Aql — bu hisoblash» degan fikr kimga tegishli?","o":["Tomas Hobbs","Rene Dekart","Ada Lavleys","Jon Makkarti"],"a":0,"e":"XVII asr ingliz faylasufi."},
+   {"q":"Tyuring mashinasi nima?","o":["Hisoblashning abstrakt modeli: lenta, kallak, holatlar jadvali","Ikkinchi jahon urushidagi shifrlash qurilmasi","Birinchi shaxsiy kompyuter","Neyron tarmoq turi"],"a":0,"e":"1936-yilgi nazariy model."},
+   {"q":"Fon Neyman arxitekturasining asosiy g‘oyasi?","o":["Dastur va ma’lumotlar bitta xotirada saqlanadi","Har bir dastur uchun alohida kompyuter","Faqat analog hisoblash","Kompyuter dasturlanmaydi"],"a":0,"e":"«Saqlanadigan dastur» tamoyili."},
+   {"q":"Birinchi tijorat mikroprotsessori qaysi?","o":["Intel 4004 (1971)","ENIAC (1945)","Deep Blue (1997)","AlexNet (2012)"],"a":0,"e":"Taxminan 2300 tranzistor."},
+   {"q":"Birinchi «SI qishi»ga sabab bo‘lgan omillardan biri?","o":["Laythill hisoboti va moliyalashtirishning qisqarishi","ChatGPT paydo bo‘lishi","GPU arzonlashuvi","Internet paydo bo‘lishi"],"a":0,"e":"1973-yilgi hisobot va natijalarning kutilmalardan ortda qolishi."},
+   {"q":"Ekspert tizimlarining asosiy zaif tomoni?","o":["Qoidalarni qo‘lda yozish va yangilash qimmat, tizim «mo‘rt»","Ular juda ko‘p ma’lumot talab qiladi","Ular faqat rasm bilan ishlaydi","Ular internetsiz ishlamaydi"],"a":0,"e":"Bilimni qo‘lda kiritish — «bilim olish to‘sig‘i»."},
+   {"q":"2010-yillardagi chuqur o‘qitish to‘lqinini qaysi uchlik ta’minladi?","o":["Algoritmlar + katta ma’lumotlar + GPU hisoblash quvvati","Faqat yangi dasturlash tili","Faqat davlat moliyalashtirishi","Faqat yangi kompyuter sichqonchasi"],"a":0,"e":"Uchta dvigatel bir vaqtda yetarli darajaga chiqdi."},
+   {"q":"Xayp siklidagi «hafsala pir bo‘lish chuquri»ga SI tarixidan mos misol?","o":["SI qishlari","Dartmut seminari","Transformer maqolasi","ImageNet yaratilishi"],"a":0,"e":"Kutilmalar oqlanmagach qiziqish va sarmoyaning tushishi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>SI g‘oyasining falsafiy ildizlari qaysi mutafakkirlar bilan bog‘liq?</summary><p>Aristotel (sillogizmlar), Forobiy va Ibn Sino (mantiqni rivojlantirish), Lulliy (mexanik kombinatsiya), Hobbs (aql — hisob), Dekart (ong va mashina), Leybnits (universal belgilar tili).</p></details>
+    <details class="qa"><summary>Al-Xorazmiyning SI tarixidagi o‘rni qanday?</summary><p>Hisoblash qoidalarini tizimlashtirdi; «algoritm» so‘zi uning nomidan, «algebra» — «al-jabr» asaridan kelib chiqqan. Algoritm — har qanday dastur va SI modelining asosi.</p></details>
+    <details class="qa"><summary>Bul algebrasi nima va u bugun qayerda ishlatiladi?</summary><p>0/1 qiymatli mantiq algebrasi (VA, YOKI, EMAS). Barcha raqamli sxemalar, dasturlardagi shartlar, Excel’dagi mantiqiy funksiyalar shunga asoslanadi.</p></details>
+    <details class="qa"><summary>Tyuring mashinasi qanday ishlaydi va nima uchun muhim?</summary><p>Lentadagi belgini o‘qiydi, jadval bo‘yicha yozadi, suriladi, holatini o‘zgartiradi. Algoritm tushunchasiga qat’iy ta’rif berdi va hisoblash chegaralarini o‘rganish imkonini yaratdi.</p></details>
+    <details class="qa"><summary>Fon Neyman arxitekturasining mohiyati nimada?</summary><p>Dastur va ma’lumotlar bitta xotirada saqlanadi, protsessor buyruqlarni ketma-ket o‘qib bajaradi.</p></details>
+    <details class="qa"><summary>Tranzistor, mikrosxema va mikroprotsessor SI rivojiga qanday ta’sir qildi?</summary><p>Hisoblash kichik, arzon, tez va ishonchli bo‘ldi; quvvat eksponensial o‘sdi — murakkab modellarni ishlatish iqtisodiy jihatdan mumkin bo‘ldi.</p></details>
+    <details class="qa"><summary>Mur qonuni nima? U qonunmi yoki kuzatuv?</summary><p>Mikrosxemadagi tranzistorlar soni taxminan har ikki yilda ikki baravar oshishi haqidagi kuzatuv; fizika qonuni emas, sanoat tendensiyasi.</p></details>
+    <details class="qa"><summary>SI qishlari qachon va nima sababdan yuz bergan?</summary><p>Taxminan 1974–1980 (Laythill hisoboti, moliyalashtirish qisqarishi) va 1987–1993 (LISP-kompyuterlar bozori qulashi, ekspert tizimlarining qimmatligi). Umumiy sabab — oqlanmagan kutilmalar.</p></details>
+    <details class="qa"><summary>Texnologik rivojlanishning bosqichli qonuniyatini «uch dvigatel» orqali tushuntiring.</summary><p>Algoritm, ma’lumot va hisoblash quvvati bir vaqtda yetarli darajaga chiqqanda yangi to‘lqin boshlanadi; birortasi chegaraga yetsa, rivojlanish sekinlashadi.</p></details>
+    <details class="qa"><summary>S-egri chiziq va xayp sikli o‘rtasida qanday farq bor?</summary><p>S-egri — texnologiya samaradorligining real o‘sishi (sekin → tez → to‘yinish); xayp sikli — jamiyat kutilmalarining o‘zgarishi (cho‘qqi → chuqur → plato).</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim topshirig‘i: <b>«AI rivojlanishining tarixiy xronologiyasini tuzing: falsafiy g‘oyalar → matematik asoslar → hisoblash mashinalari → dastlabki AI → ekspert tizimlari → Machine Learning → Deep Learning → Generative AI → zamonaviy AI. Har bir bosqich uchun: • davr; • asosiy g‘oya; • muhim texnologiya; • ilmiy natija; • iqtisodiyotga ta’sirini ko‘rsating. Yakuniy mahsulot Interaktiv yoki grafik “AI rivojlanish xronologiyasi” + 5 betlik izohli hisobot.»</b> (6 soat).</p>
+  <ol class="num-list">
+    <li>9 bosqichning har biri uchun jadval tuzing: davr, asosiy g‘oya, muhim texnologiya, ilmiy natija, iqtisodiyotga ta’sir.</li>
+    <li>Xronologiyani grafik (Canva, PowerPoint, Excel diagramma) yoki interaktiv (masalan, onlayn timeline vositasi) ko‘rinishda tayyorlang — kamida 20 ta voqea.</li>
+    <li>Variantingizdagi «ob’ektiv» bo‘yicha 5 betlik izohli hisobot yozing. Har bir sana va faktni ishonchli manba bilan tekshiring; bilmagan raqamni uydirmang.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: hisobot ob’ektivi"><script type="application/json">
+  ["Bank va moliya sohasiga ta’sir nuqtai nazaridan","Apparat (hisoblash quvvati) rivoji nuqtai nazaridan","Sharq olimlari (al-Xorazmiy, Forobiy, Ibn Sino) merosi va zamonaviy SI","SI qishlari: sabablar va iqtisodiy saboqlar","Ekspert tizimlaridan mashinali o‘qitishga o‘tish","Ma’lumotlar rolining o‘sishi (bazalardan internetgacha)","Neyron tarmoqlar tarixi: 1943-yildan bugungacha","Savdo va marketingga ta’sir nuqtai nazaridan","Davlat boshqaruvi va soliq tizimiga ta’sir","Mehnat bozoriga ta’sir: qaysi kasblar qanday o‘zgardi","O‘yinlar (shaxmat, go) SI rivojida qanday rol o‘ynagan","Xayp sikli nuqtai nazaridan: shov-shuv va real natija"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>9 bosqich to‘liq, 5 ustun bo‘yicha to‘ldirilgan</td><td>1.5</td></tr>
+    <tr><td>Faktlar va sanalar aniq, manbalar ko‘rsatilgan</td><td>1</td></tr>
+    <tr><td>Xronologiya vizual sifati (kamida 20 voqea, tushunarli)</td><td>1</td></tr>
+    <tr><td>Hisobotda variant ob’ektivi bo‘yicha sabab–oqibat tahlili</td><td>1.5</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Qadimiy g‘oya</b>Fikrlashni qoidaga solish orzusi Aristoteldan boshlangan.</div>
+    <div><b>Xorazmiy merosi</b>«Algoritm» — butun raqamli dunyoning kalit so‘zi.</div>
+    <div><b>Mantiq → sxema</b>Bul algebrasi Shennon orqali elektronikaga aylandi.</div>
+    <div><b>Hisoblash nazariyasi</b>Tyuring mashinasi «nima hisoblanadi?» savoliga javob berdi.</div>
+    <div><b>Apparat</b>Tranzistor → mikroprotsessor → GPU: hisob eksponensial arzonlashdi.</div>
+    <div><b>To‘lqinlar</b>Bahor va qishlar navbatlashadi; sabab — kutilma va imkoniyat farqi.</div>
+    <div><b>Uch dvigatel</b>Algoritm + ma’lumot + hisoblash quvvati birga o‘sganda sakrash bo‘ladi.</div>
+    <div><b>Iqtisodchi uchun</b>Xayp siklini bilish — shov-shuvga emas, real samaraga sarmoya kiritish.</div>
+  </div>
+</section>

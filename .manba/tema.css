@@ -1,0 +1,25 @@
+/* «Fintex dashboard — startap ofisi» mavzusi */
+:root{--accent:#10B981;--accent-2:#F59E0B;--accent-rgb:16,185,129;--bg:#06140F;--bg-2:#0B1F18;--text:#E9F5EF;--text-2:#A9C4B8;--muted:#6F8C80;--code-bg:#0B1020;--code-line:#1B2440;--surface:rgba(255,255,255,.05);--surface-2:rgba(255,255,255,.085);--line:rgba(255,255,255,.12);--line-2:rgba(255,255,255,.22);
+  --ok:#34D399;--bad:#FB7185;--warn:#FBBF24;--info:#60A5FA;
+  --f-display:"Space Grotesk","Segoe UI",system-ui,sans-serif;--f-body:"Inter","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;--f-mono:"Roboto Mono",Consolas,Menlo,monospace}
+[data-theme="light"]{--accent:#047857;--accent-2:#D97706;--accent-rgb:4,120,87;--bg:#F4F7F5;--bg-2:#E8EFEB;--text:#0F1F19;--text-2:#3B5249;--muted:#6B8079;--code-bg:#0F172A;--code-line:#1B2440;--surface:#FFFFFF;--surface-2:rgba(0,0,0,.035);--line:rgba(20,30,60,.12);--line-2:rgba(20,30,60,.22);
+  --ok:#059669;--bad:#DC2626;--warn:#B45309;--info:#2563EB}
+body{background-image:radial-gradient(900px 420px at 95% -10%,rgba(16,185,129,.14),transparent 60%),radial-gradient(700px 360px at -10% 30%,rgba(245,158,11,.10),transparent 60%);background-attachment:fixed}
+.brand .logo{background:linear-gradient(135deg,var(--accent),var(--accent-2))!important;color:var(--bg)!important;font-weight:800}
+.hero h1{font-size:clamp(1.6rem,3.4vw,2.6rem)!important;line-height:1.15}
+.hero h1.uzun{font-size:clamp(1.35rem,2.6vw,2.05rem)!important}
+code{color:var(--accent)}
+.pyto:before{content:"🪙"}
+.pe-bar .btn.primary{color:#fff}
+[data-theme="dark"] .pe-bar .btn.primary{color:var(--bg)}
+
+
+/* QA: mobil toshishdan himoya (375px) */
+.sec-head>div{min-width:0}.sec h2,.sec h3{overflow-wrap:anywhere}
+.sec select,.sec input,.sec textarea{max-width:100%}
+.checklist li>*{min-width:0;overflow-wrap:anywhere}
+.sec li,.sec p{overflow-wrap:anywhere}
+.sec .card div,.sec .card label{min-width:0}.sec .card select,.sec .card input,.sec .card textarea{min-width:0;max-width:100%}
+.sec .card table{display:block;overflow-x:auto;max-width:100%}.sec div>b{overflow-wrap:anywhere}
+.m06-bar,.m07-row{flex-wrap:wrap}
+.hook,.hook .q{overflow-wrap:anywhere}.sec .card [class$="-fn"]{overflow-wrap:anywhere}

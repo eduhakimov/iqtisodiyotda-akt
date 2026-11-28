@@ -1,0 +1,332 @@
+<!--meta
+{
+  "lead": "Bugun siz ofisning «tarmoq tibbiyotchisi»siz: terminal buyruqlari (ipconfig, ping, nslookup, tracert) bilan tarmoqni tekshirasiz, topologiya tanlab kabel sonini hisoblaysiz, fayl yuklash vaqtini aniqlaysiz, URL va IP-manzillarni tahlil qiluvchi dasturlar yozasiz va boss levelda filiallar tarmog‘ining smetasini tuzasiz.",
+  "goals": [
+    "ipconfig, ping, nslookup, tracert buyruqlari natijasini o‘qib, tarmoq muammosini aniqlay olasiz",
+    "tarmoq turi va topologiyasini vaziyatga qarab tanlay olasiz va kabel sonini hisoblay olasiz",
+    "bit va bayt farqini hisobga olib, ma’lumot uzatish vaqtini hisoblay olasiz",
+    "URL va IPv4 manzilni qismlarga ajratib tekshiruvchi kichik dasturlar yoza olasiz",
+    "Internet xizmatlari va protokollarini moslashtira olasiz",
+    "kichik korxona tarmog‘i uchun uskunalar smetasini tuza olasiz"
+  ],
+  "z": "Tarmoqni tekshir, keyin hisobla",
+  "pyto": "Tarmoq ishlamasa, vahima qilmang — <b>pastdan yuqoriga</b> tekshiring: kabel/Wi‑Fi ulanganmi → IP-manzil bormi (ipconfig) → shlyuz javob beryaptimi (ping) → domen IP-ga aylanayaptimi (nslookup) → yo‘lning qayerida uzilish bor (tracert)."
+}
+-->
+<div class="hook"><b class="q">«Internet ishlamayapti!» — lekin aslida nima ishlamayapti?</b><p>Ofisda buxgalter shikoyat qildi: soliq hisobotini yubora olmayapti. Sabab Wi‑Fi’dami, routerdami, provayderdami, DNS’dami yoki saytning o‘zidami? Tajribali mutaxassis 2 daqiqada bir nechta buyruq bilan javob topadi. Bugun aynan shu ko‘nikmani va tarmoq bilan bog‘liq iqtisodiy hisoblarni o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"ipconfig","d":"Windows buyrug‘i: kompyuterning IP-manzili, tarmoq niqobi va asosiy shlyuzini ko‘rsatadi (Linux/macOS’da — <code>ip addr</code> / <code>ifconfig</code>)."},
+   {"t":"ping","d":"Tugunga kichik so‘rov yuborib, javob kelishini va qancha vaqt (ms) ketishini tekshiradi."},
+   {"t":"nslookup","d":"DNS’dan domen nomining IP-manzilini so‘raydi."},
+   {"t":"tracert","d":"Paket manzilga qaysi marshrutizatorlar orqali borishini ko‘rsatadi (Linux’da <code>traceroute</code>)."},
+   {"t":"Asosiy shlyuz (default gateway)","d":"Lokal tarmoqdan tashqariga chiqish eshigi — odatda ofis routerining manzili."},
+   {"t":"Xususiy IP-manzil","d":"Faqat lokal tarmoqda ishlatiladigan diapazonlar: 10.x.x.x, 172.16–31.x.x, 192.168.x.x."},
+   {"t":"Kechikish (latency)","d":"Paketning borib-kelish vaqti, millisekundda (ms). Video qo‘ng‘iroq va onlayn to‘lov uchun muhim."},
+   {"t":"Port (kommutator porti)","d":"Kabel ulanadigan uya. Ko‘p tarqalgan ofis kommutatorlari 8, 16, 24 yoki 48 portli bo‘ladi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="table-wrap"><div class="cap">3.1-jadval. Amaliyot uchun kerakli formulalar va faktlar</div>
+  <table><thead><tr><th>Nima?</th><th>Qoida</th><th>Misol</th></tr></thead><tbody>
+    <tr><td>Uzatish vaqti</td><td><code>t = hajm(MB) × 8 / tezlik(Mbit/s)</code></td><td>800 MB, 100 Mbit/s → 64 s</td></tr>
+    <tr><td>Kabellar soni</td><td>yulduz: n; shina: n − 1 segment; halqa: n; mesh: n(n−1)/2</td><td>mesh, 6 tugun → 15</td></tr>
+    <tr><td>IPv4 manzil</td><td>4 ta son, har biri 0–255, nuqta bilan</td><td><code>192.168.1.37</code></td></tr>
+    <tr><td>Xususiy diapazonlar</td><td>10.0.0.0–10.255.255.255; 172.16.0.0–172.31.255.255; 192.168.0.0–192.168.255.255</td><td>ofis ichidagi kompyuterlar</td></tr>
+    <tr><td>URL tuzilishi</td><td><code>protokol://domen/yo‘l?parametrlar#fragment</code></td><td><code>https://www.example.uz/katalog?narx=max</code></td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>IPv4 manzil 32 bitdan iborat, ya’ni nazariy jihatdan 2<sup>32</sup> ≈ 4,3 milliard manzil bor. Internetga ulangan qurilmalar soni bundan ancha oshib ketgani uchun ikki yechim qo‘llanadi: ofis ichida <b>xususiy manzillar</b> va router orqali bitta ommaviy manzilga «yashirish» (NAT), hamda 128 bitli <b>IPv6</b> manzillar (masalan, <code>2001:db8::1</code>). Shuning uchun siz ipconfig’da ko‘radigan <code>192.168.1.37</code> Internetdagi «tashqi» manzilingiz emas.</p></div>
+  <div class="callout tip"><span class="ct">Iqtisodchi uchun</span><p>Tarmoq — korxona uchun <b>infratuzilma xarajati</b>. Uni rejalashda uskuna narxidan tashqari: o‘rnatish va sozlash ishi, oylik Internet to‘lovi, zaxira aloqa kanali, xizmat ko‘rsatish va xavfsizlik vositalarini ham smetaga kiriting. Bugungi boss level aynan shunday smetaning soddalashtirilgan modeli.</p></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"<code>192.168.5.20</code> — xususiy (lokal) IP-manzil.","a":true,"e":"192.168.x.x diapazoni xususiy tarmoqlar uchun ajratilgan."},
+   {"s":"<code>300.10.1.1</code> — to‘g‘ri IPv4 manzil.","a":false,"e":"Har bir son 0–255 oralig‘ida bo‘lishi kerak, 300 mumkin emas."},
+   {"s":"Shlyuzga ping ketmasa, muammo ko‘pincha lokal tarmoqda (kabel, Wi‑Fi, router).","a":true,"e":"Shlyuz — sizga eng yaqin router. Unga ham yetib bo‘lmasa, Internetgacha hali yetib bormagansiz."},
+   {"s":"10 ta kompyuterni yulduz topologiyada ulash uchun 45 ta kabel kerak.","a":false,"e":"Yulduzda har bir kompyuter kommutatorga bitta kabel bilan ulanadi: 10 ta. 45 — mesh uchun."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Tarmoq amaliyoti" data-sub="3-amaliy">
+  <h2>Tarmoqli texnologiyalari va Internet xizmatlari</h2>
+  <p class="lead-p">Namunaviy topshiriqda shartli ofis tarmog‘ini terminal buyruqlari bilan «tashxis» qilamiz. Keyin 8 ta mustaqil topshiriq va boss level.</p>
+
+  <h3>Namunaviy topshiriq. «Ofis tarmog‘i ishlamayapti» — tashxis</h3>
+  <p><b>Vaziyat (shartli):</b> savdo firmasi ofisida kompyuter Wi‑Fi’ga ulangan. Firma sayti <code>example.uz</code> ochilyapti, lekin ombordagi <code>ombor.lan</code> serveridagi jadvalga ulanib bo‘lmayapti. Quyidagi <b>terminal trenajori</b>da missiyalarni bajaring (buyruqni yozib Enter bosing; <code>help</code> — buyruqlar ro‘yxati).</p>
+  <ol class="steps">
+    <li><div class="st-title">O‘z manzilingizni bilib oling</div><p><code>ipconfig</code> — IPv4 manzil, niqob va <b>Default Gateway</b> (shlyuz) qatoriga e’tibor bering.</p></li>
+    <li><div class="st-title">Shlyuzni tekshiring</div><p><code>ping 192.168.1.1</code> — javob kelsa, kompyuter va router o‘rtasidagi aloqa joyida.</p></li>
+    <li><div class="st-title">DNS ishlayaptimi?</div><p><code>nslookup example.uz</code> — domen IP-manzilga aylanayaptimi?</p></li>
+    <li><div class="st-title">Tashqi saytga ping</div><p><code>ping example.uz</code> va <code>tracert example.uz</code> — yo‘l necha «sakrash»dan (hop) iborat?</p></li>
+    <li><div class="st-title">Muammoli serverni tekshiring</div><p><code>ping ombor.lan</code> — «Request timed out» chiqsa, server o‘chiq yoki tarmoqdan uzilgan. Xulosa: Internet emas, aynan ombor serveri muammoli — omborchiga qo‘ng‘iroq qilib, server va kabelni tekshirtirish kerak.</p></li>
+  </ol>
+  <div class="card" id="a03-term">
+    <style>
+      #a03-term .a03-sc{height:300px;overflow:auto;padding:12px 14px;border-radius:12px;background:#0B1020;color:#D6E2FF;font:13px/1.5 var(--f-mono);white-space:pre-wrap;word-break:break-word}
+      #a03-term .a03-sc .p{color:#39FF88}
+      #a03-term .a03-sc .c{color:#FDE68A}
+      #a03-term .a03-sc .e{color:#FB7185}
+      #a03-term .a03-in{display:flex;gap:8px;margin-top:8px;align-items:center}
+      #a03-term .a03-in input{flex:1;min-width:0;padding:8px 10px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg);color:var(--text);font:600 .9rem var(--f-mono)}
+      #a03-term .a03-m{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+      #a03-term .a03-m li{padding:7px 10px;border-radius:10px;background:var(--surface-2);font-size:.88rem;border-left:3px solid var(--line-2)}
+      #a03-term .a03-m li.ok{border-left-color:var(--ok)}
+      #a03-term .a03-m li.ok:before{content:"✓ ";color:var(--ok);font-weight:700}
+    </style>
+    <h4 style="margin-top:0">🖥 Terminal trenajori (Windows buyruqlari, soddalashtirilgan)</h4>
+    <div class="a03-sc" aria-live="polite"></div>
+    <div class="a03-in"><span style="font:600 .85rem var(--f-mono);color:var(--text-2)">C:\&gt;</span><input type="text" spellcheck="false" autocomplete="off" aria-label="Buyruq" placeholder="masalan: ipconfig"><button type="button" class="btn sm primary">Enter</button></div>
+    <ul class="a03-m"></ul>
+    <p class="a03-r" style="margin:8px 0 0;font-weight:600"></p>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a03-term'); if(!w) return;
+    var sc=w.querySelector('.a03-sc'), inp=w.querySelector('input'), KEY='ia26:a03-term';
+    var H={'192.168.1.1':{ip:'192.168.1.1',ms:2,hops:[]},'example.uz':{ip:'203.0.113.25',ms:18,hops:['192.168.1.1','10.20.0.1','198.51.100.1','203.0.113.1','203.0.113.25']},'www.example.uz':{ip:'203.0.113.25',ms:18,hops:['192.168.1.1','10.20.0.1','198.51.100.1','203.0.113.1','203.0.113.25']},'bank.example':{ip:'198.51.100.10',ms:24,hops:['192.168.1.1','10.20.0.1','198.51.100.1','198.51.100.10']},'ombor.lan':{ip:'192.168.1.50',down:true,hops:[]},'192.168.1.50':{ip:'192.168.1.50',down:true,hops:[]},'203.0.113.25':{ip:'203.0.113.25',ms:18,hops:['192.168.1.1','10.20.0.1','198.51.100.1','203.0.113.1','203.0.113.25']}};
+    var M=[['ipconfig','Kompyuterning IP-manzili va shlyuzini aniqlang (ipconfig)'],['pinggw','Asosiy shlyuzga ping yuboring'],['ns','example.uz domenining IP-manzilini DNS’dan so‘rang'],['pingex','example.uz saytiga ping yuboring'],['tr','example.uz gacha marshrutni kuzating (tracert)'],['pingom','ombor.lan serverini tekshiring']];
+    var done={}; try{ done=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){}
+    function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+    function out(t,c){ sc.insertAdjacentHTML('beforeend','<span class="'+(c||'')+'">'+esc(t)+'</span>\n'); sc.scrollTop=sc.scrollHeight; }
+    function mark(k){ if(done[k]) return; done[k]=1; try{ localStorage.setItem(KEY,JSON.stringify(done)); }catch(e){} renderM(); }
+    function renderM(){ var n=0; w.querySelector('.a03-m').innerHTML=M.map(function(m,i){ if(done[m[0]]) n++; return '<li class="'+(done[m[0]]?'ok':'')+'">'+(i+1)+'. '+m[1]+'</li>'; }).join(''); w.querySelector('.a03-r').innerHTML=n===M.length?'🏆 Barcha missiyalar bajarildi! Tashxis: Internet va DNS ishlayapti, muammo — ombor.lan serverida. <span class="xp">+30 XP</span>':'Missiyalar: '+n+' / '+M.length; }
+    function run(cmd){
+      var c=cmd.trim(); if(!c) return; out('C:\\> '+c,'p');
+      var a=c.split(/\s+/), k=a[0].toLowerCase(), t=(a[1]||'').toLowerCase(), h=H[t];
+      if(k==='help'){ out('Mavjud buyruqlar: ipconfig, ipconfig /all, ping <manzil>, nslookup <domen>, tracert <manzil>, cls\nTanish manzillar: 192.168.1.1, example.uz, bank.example, ombor.lan','c'); return; }
+      if(k==='cls'){ sc.innerHTML=''; return; }
+      if(k==='ipconfig'){ out('Windows IP Configuration\n\nWireless LAN adapter Wi-Fi:\n'+(t==='/all'?'   Physical Address. . . . . . . . . : 3C-52-82-1A-7F-09\n   DHCP Enabled. . . . . . . . . . . : Yes\n   DNS Servers . . . . . . . . . . . : 192.168.1.1\n':'')+'   IPv4 Address. . . . . . . . . . . : 192.168.1.37\n   Subnet Mask . . . . . . . . . . . : 255.255.255.0\n   Default Gateway . . . . . . . . . : 192.168.1.1'); out('// IPv4 — sizning lokal (xususiy) manzilingiz; Default Gateway — ofis routeri.','c'); mark('ipconfig'); return; }
+      if(k==='ping'){
+        if(!t){ out('Foydalanish: ping <manzil>','e'); return; }
+        if(!h){ out('Ping request could not find host '+a[1]+'. Please check the name and try again.','e'); out('// Bunday nom DNS’da topilmadi: nom xato yozilgan bo‘lishi mumkin.','c'); return; }
+        out('Pinging '+a[1]+(h.ip!==t?' ['+h.ip+']':'')+' with 32 bytes of data:');
+        if(h.down){ out('Request timed out.\nRequest timed out.\nRequest timed out.\nRequest timed out.\n\nPing statistics for '+h.ip+':\n    Packets: Sent = 4, Received = 0, Lost = 4 (100% loss),','e'); out('// Javob yo‘q: qurilma o‘chiq, kabel uzilgan yoki u ping’ni bloklaydi.','c'); if(t==='ombor.lan'||t==='192.168.1.50') mark('pingom'); return; }
+        var s=''; for(var i=0;i<4;i++) s+='Reply from '+h.ip+': bytes=32 time='+(h.ms+[0,1,0,2][i])+'ms TTL='+(h.hops.length?64-h.hops.length+1:64)+'\n';
+        out(s+'\nPing statistics for '+h.ip+':\n    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),\nApproximate round trip times in milli-seconds:\n    Minimum = '+h.ms+'ms, Maximum = '+(h.ms+2)+'ms, Average = '+(h.ms+1)+'ms');
+        out('// 4 ta so‘rov — 4 ta javob: aloqa bor. time — kechikish.','c');
+        if(t==='192.168.1.1') mark('pinggw'); if(t==='example.uz'||t==='www.example.uz') mark('pingex'); return; }
+      if(k==='nslookup'){ if(!t){ out('Foydalanish: nslookup <domen>','e'); return; } out('Server:  router.lan\nAddress:  192.168.1.1\n');
+        if(!h||/^\d/.test(t)){ out('*** router.lan can\'t find '+a[1]+': Non-existent domain','e'); return; }
+        out('Name:    '+a[1]+'\nAddress:  '+h.ip); out('// DNS domen nomini IP-manzilga aylantirdi.','c'); if(t==='example.uz'||t==='www.example.uz') mark('ns'); return; }
+      if(k==='tracert'){ if(!h){ out('Unable to resolve target system name '+(a[1]||'')+'.','e'); return; } out('Tracing route to '+a[1]+' ['+h.ip+']\nover a maximum of 30 hops:\n');
+        if(h.down){ out('  1     *        *        *     Request timed out.\n  2     *        *        *     Request timed out.\n  3     *        *        *     Request timed out.','e'); out('// 192.168.1.50 siz bilan bir lokal tarmoqda (192.168.1.x), router kerak emas — lekin u umuman javob bermayapti: server o‘chiq yoki uning kabeli uzilgan.','c'); return; }
+        var r=''; h.hops.forEach(function(x,i){ var m=1+i*4; r+='  '+(i+1)+'    '+m+' ms    '+(m+1)+' ms    '+m+' ms  '+x+'\n'; }); out(r+'\nTrace complete.'); out('// Har bir qator — bitta marshrutizator («hop»). Birinchisi — ofis routeri.','c'); if(t==='example.uz'||t==='www.example.uz') mark('tr'); return; }
+      out('\''+a[0]+'\' is not recognized as an internal or external command.','e'); out('// help — buyruqlar ro‘yxati.','c');
+    }
+    function go(){ run(inp.value); inp.value=''; inp.focus(); }
+    inp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); go(); } });
+    w.querySelector('.a03-in button').addEventListener('click',go);
+    out('Terminal trenajori. help — buyruqlar ro‘yxati.','c'); renderM();
+  })();
+  </script>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Natijani oldindan ayting"><script type="application/json">
+  [{"t":"Noto‘g‘ri yozilgan nom","task":"<p>Terminalda yozing: <code>ping exmaple.uz</code> (harflar almashgan).</p>","predict":{"q":"Nima chiqadi?","o":["4 ta javob","Request timed out","could not find host","Sayt ochiladi"],"a":2},"result":"<code>Ping request could not find host…</code>","why":"Bunday domen DNS’da yo‘q — nom IP-manzilga aylanmadi. Fishing saytlari ham aynan shunday «o‘xshash» nomlardan foydalanadi."},
+   {"t":"O‘chiq server","task":"<p><code>tracert ombor.lan</code></p>","predict":{"q":"Qaysi tugun javob beradi?","o":["Hech biri","Faqat 192.168.1.1 (router)","Hammasi","Faqat server"],"a":0},"result":"Hech biri — barcha qatorlarda «Request timed out».","why":"ombor.lan (192.168.1.50) kompyuteringiz bilan bitta lokal tarmoqda, paket unga router orqali emas, to‘g‘ridan-to‘g‘ri boradi. Shlyuzga ping ishlagani lokal tarmoq sog‘ligini ko‘rsatadi, demak muammo aynan serverda yoki uning kabelida."},
+   {"t":"Bit va bayt","task":"<p>Tarif 50 Mbit/s. 100 MB hajmli hisobot faylini yuklaymiz.</p>","predict":{"q":"Ideal holatda necha soniya?","o":["2 s","16 s","0,5 s","50 s"],"a":1},"result":"16 s","why":"100 MB × 8 = 800 Mbit; 800 / 50 = 16 s. Real hayotda biroz ko‘proq — protokol «xarajatlari» va tarmoq yuklamasi tufayli."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">8 ta topshiriq: tasniflash, tartiblash va 4 ta Python dasturi (<b>🧪 Tekshirish</b> testlar bilan). <code>input()</code> ni taklif matnisiz yozing.</p>
+
+  <div class="w-match" data-title="1. Tarmoq turi va misol"><script type="application/json">
+  [["PAN","Smartfon va Bluetooth orqali ulangan aqlli soat"],["LAN","Bitta ofisdagi 20 ta kompyuter va printer"],["MAN","Shahar bo‘ylab bankomatlarni bog‘lovchi optik tarmoq"],["WAN","Viloyat filiallarini bosh ofis bilan bog‘lovchi tarmoq"],["Intranet","Faqat xodimlar kiradigan ichki HR-portal"],["Extranet","Dilerlar buyurtma holatini ko‘radigan portal"]]
+  </script></div>
+
+  <div class="w-quiz" data-title="2. Topologiyani tanlang"><script type="application/json">
+  [{"q":"Kichik ofis: 12 ta kompyuter, arzon va oson kengaytiriladigan yechim kerak.","o":["Yulduz (kommutator)","To‘liq mesh","Halqa","Har biriga alohida Internet"],"a":0,"e":"Eng keng tarqalgan ofis topologiyasi; kabel soni = kompyuterlar soni."},
+   {"q":"To‘lov protsessing markazining 4 ta asosiy serveri: bitta aloqa uzilishi ham xizmatni to‘xtatmasligi kerak.","o":["To‘liq bog‘langan (mesh)","Shina","Yulduz, bitta kommutator","Daisy-chain"],"a":0,"e":"Kam sonli muhim tugunlar uchun mesh ishonchlilikni oshiradi (4 tugun — 6 ta aloqa)."},
+   {"q":"Yulduz topologiyasining asosiy xavfi nima?","o":["Markaziy kommutator — yagona nosozlik nuqtasi","Kabel juda ko‘p","Kompyuter qo‘shib bo‘lmaydi","Tezlik juda past"],"a":0,"e":"Shuning uchun muhim ofislarda zaxira kommutator yoki ikkinchi aloqa yo‘li qo‘yiladi."},
+   {"q":"6 ta tugunli halqada ikkita kabel ikki xil joydan uzildi. Natija?","o":["Tarmoq ikki qismga bo‘linishi mumkin","Hech narsa o‘zgarmaydi","Faqat bitta kompyuter uziladi","Tezlik oshadi"],"a":0,"e":"Halqa bitta uzilishga chidaydi, ikkitasiga — yo‘q."}]
+  </script></div>
+
+  <div class="w-py" data-title="3. Fayl uzatish vaqti" data-desc="Fayl hajmi (MB) va kanal tezligi (Mbit/s) kiritiladi (kasr bo‘lishi mumkin). «Vaqt: X s» chiqaring (1 xona aniqlik). Formula: hajm × 8 / tezlik." data-stdin="800\n100">
+  <script type="text/plain" class="kod">
+hajm = float(input())
+tezlik = float(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"800\n100","out":"Vaqt: 64.0 s"},{"in":"50\n100","out":"Vaqt: 4.0 s"},{"in":"1.5\n12","out":"Vaqt: 1.0 s"},{"in":"700\n25","out":"Vaqt: 224.0 s"},{"in":"3\n7","out":"Vaqt: 3.4 s","nom":"kasr natija"}]</script>
+  <script type="text/plain" class="yechim">
+hajm = float(input())
+tezlik = float(input())
+print(f"Vaqt: {hajm * 8 / tezlik:.1f} s")
+  </script></div>
+
+  <div class="w-py" data-title="4. Kabel kalkulyatori" data-desc="Topologiya nomi (yulduz, shina, halqa yoki mesh) va tugunlar soni n kiritiladi. «Kabellar: K» chiqaring: yulduz — n, shina — n−1, halqa — n, mesh — n(n−1)/2. Boshqa nom bo‘lsa — «Noma’lum topologiya»." data-stdin="mesh\n6">
+  <script type="text/plain" class="kod">
+tur = input().strip().lower()
+n = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"mesh\n6","out":"Kabellar: 15"},{"in":"yulduz\n12","out":"Kabellar: 12"},{"in":"shina\n5","out":"Kabellar: 4"},{"in":"Halqa\n8","out":"Kabellar: 8","nom":"katta harf bilan"},{"in":"mesh\n100","out":"Kabellar: 4950"},{"in":"daraxt\n7","out":"Noma’lum topologiya"}]</script>
+  <script type="text/plain" class="yechim">
+tur = input().strip().lower()
+n = int(input())
+if tur == "yulduz" or tur == "halqa":
+    print("Kabellar:", n)
+elif tur == "shina":
+    print("Kabellar:", n - 1)
+elif tur == "mesh":
+    print("Kabellar:", n * (n - 1) // 2)
+else:
+    print("Noma’lum topologiya")
+  </script></div>
+
+  <div class="w-order" data-title="5. Sayt ochilish bosqichlari" data-desc="Brauzerda https://www.example.uz yozib Enter bosilgandan keyingi bosqichlarni to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Brauzer DNS’dan www.example.uz ning IP-manzilini so‘raydi","Server bilan TCP ulanish o‘rnatiladi","TLS orqali shifrlangan aloqa kelishiladi (HTTPS)","Brauzer HTTP so‘rov yuboradi: GET /","Server HTML sahifa va fayllarni javob sifatida qaytaradi","Brauzer sahifani chizadi (render)"]
+  </script></div>
+
+  <div class="w-py" data-title="6. URL bo‘laklari" data-desc="To‘liq URL kiritiladi. Uch qator chiqaring: «Protokol: …», «Domen: …», «Yo‘l: …». Yo‘l — domendan keyingi qism, ? va # dan oldin; yo‘l bo‘lmasa — «/»." data-stdin="https://www.example.uz/katalog/telefonlar?narx=max">
+  <script type="text/plain" class="kod">
+url = input().strip()
+# maslahat: split("://", 1), split("?")[0], split("/", 1)
+  </script>
+  <script type="application/json" class="testlar">[{"in":"https://www.example.uz/katalog/telefonlar?narx=max","out":"Protokol: https\nDomen: www.example.uz\nYo‘l: /katalog/telefonlar"},{"in":"http://example.com","out":"Protokol: http\nDomen: example.com\nYo‘l: /","nom":"yo‘lsiz"},{"in":"https://my.gov.uz/oz#xizmatlar","out":"Protokol: https\nDomen: my.gov.uz\nYo‘l: /oz","nom":"fragment bilan"},{"in":"ftp://files.example.org/hisobot/2026/yanvar.xlsx","out":"Protokol: ftp\nDomen: files.example.org\nYo‘l: /hisobot/2026/yanvar.xlsx"}]</script>
+  <script type="text/plain" class="yechim">
+url = input().strip()
+protokol, qolgan = url.split("://", 1)
+qolgan = qolgan.split("?")[0].split("#")[0]
+if "/" in qolgan:
+    domen, yol = qolgan.split("/", 1)
+    yol = "/" + yol
+else:
+    domen, yol = qolgan, "/"
+print("Protokol:", protokol)
+print("Domen:", domen)
+print("Yo‘l:", yol)
+  </script></div>
+
+  <div class="w-py" data-title="7. IPv4 tekshiruvchi" data-desc="Satr kiritiladi. Agar u to‘g‘ri IPv4 bo‘lsa (nuqta bilan ajratilgan 4 ta butun son, har biri 0–255), «To‘g‘ri» va ikkinchi qatorda «Xususiy manzil» (10.x.x.x, 172.16–31.x.x, 192.168.x.x) yoki «Ommaviy manzil». Aks holda faqat «Noto‘g‘ri»." data-stdin="192.168.1.15">
+  <script type="text/plain" class="kod">
+s = input().strip()
+qismlar = s.split(".")
+  </script>
+  <script type="application/json" class="testlar">[{"in":"192.168.1.15","out":"To‘g‘ri\nXususiy manzil"},{"in":"203.0.113.25","out":"To‘g‘ri\nOmmaviy manzil"},{"in":"10.0.0.1","out":"To‘g‘ri\nXususiy manzil"},{"in":"172.20.5.4","out":"To‘g‘ri\nXususiy manzil","nom":"172.16–31 oralig‘i"},{"in":"172.32.0.1","out":"To‘g‘ri\nOmmaviy manzil","nom":"172.32 — xususiy emas"},{"in":"256.1.1.1","out":"Noto‘g‘ri"},{"in":"10.0.0","out":"Noto‘g‘ri","nom":"3 qism"},{"in":"1.2.3.a","out":"Noto‘g‘ri"},{"in":"1..2.3","out":"Noto‘g‘ri","nom":"bo‘sh qism"}]</script>
+  <script type="text/plain" class="yechim">
+s = input().strip()
+qismlar = s.split(".")
+togri = len(qismlar) == 4 and all(q.isdigit() and 0 <= int(q) <= 255 for q in qismlar)
+if not togri:
+    print("Noto‘g‘ri")
+else:
+    a, b = int(qismlar[0]), int(qismlar[1])
+    print("To‘g‘ri")
+    if a == 10 or (a == 172 and 16 <= b <= 31) or (a == 192 and b == 168):
+        print("Xususiy manzil")
+    else:
+        print("Ommaviy manzil")
+  </script></div>
+
+  <div class="w-match" data-title="8. Internet xizmati va protokol"><script type="application/json">
+  [["Veb-sahifani shifrlangan holda ochish","HTTPS"],["Elektron xat yuborish","SMTP"],["Pochta qutisidagi xatlarni serverda sinxron o‘qish","IMAP"],["Domen nomini IP-manzilga aylantirish","DNS"],["Serverga katta fayllarni yuklash","FTP / SFTP"],["Internet orqali telefon qo‘ng‘irog‘i","VoIP"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Megabitni megabayt deb hisoblash</td><td>Yuklash vaqti 8 marta kam chiqadi</td><td><code>MB × 8 / Mbit/s</code></td></tr>
+    <tr><td>Mesh kabellarini n × n deb hisoblash</td><td>Har bir aloqa ikki marta sanaladi (va o‘ziga ulanish)</td><td><code>n(n−1)/2</code></td></tr>
+    <tr><td>«Internet yo‘q» deb darhol provayderga qo‘ng‘iroq</td><td>Muammo ko‘pincha lokal: kabel, Wi‑Fi, router</td><td>Pastdan yuqoriga: ipconfig → ping shlyuz → nslookup → tracert</td></tr>
+    <tr><td>IPv4’da faqat nuqtalar sonini tekshirish</td><td><code>999.1.1.1</code> «to‘g‘ri» bo‘lib qoladi</td><td>Har bir qism raqammi va 0–255 oralig‘idami — tekshiring</td></tr>
+    <tr><td>URL’da yo‘lni ? dan keyin ham olish</td><td>Parametrlar yo‘lga «yopishib» qoladi</td><td>Avval <code>?</code> va <code>#</code> bo‘yicha kesing</td></tr>
+    <tr><td>Smetada kommutator portlarini sanamaslik</td><td>25-kompyuter uchun joy qolmaydi</td><td><code>ceil(kompyuterlar / portlar)</code></td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: filiallar tarmog‘i smetasi</h3>
+    <p>Savdo firmasi <b>F</b> ta filialda bir xil tarmoq quradi, har bir filialda <b>K</b> ta kompyuter. Narxlar <b>shartli</b> (o‘quv maqsadida). Qoidalar: <span class="xp">+60 XP</span></p>
+    <ul>
+      <li>har bir filialga 1 ta router — 1 200 000 so‘m;</li>
+      <li>har bir filialga <code>ceil(K / 24)</code> ta 24 portli kommutator — har biri 900 000 so‘m;</li>
+      <li>har bir kompyuterga 1 ta kabel — 30 000 so‘m;</li>
+      <li>filiallar soni 2 va undan ko‘p bo‘lsa, har bir filial uchun VPN litsenziyasi — 500 000 so‘m (bitta filialga VPN kerak emas).</li>
+    </ul>
+    <p>Chiqish (4 qator): <code>Routerlar: …</code>, <code>Kommutatorlar: …</code>, <code>Kabellar: …</code>, <code>Jami: … so‘m</code>.</p>
+    <div class="w-py" data-title="Tarmoq smetasi" data-stdin="3\n30" data-rows="14">
+    <script type="text/plain" class="kod">
+import math
+F = int(input())   # filiallar soni
+K = int(input())   # har bir filialdagi kompyuterlar
+# smetani hisoblang
+    </script>
+    <script type="application/json" class="testlar">[{"in":"3\n30","out":"Routerlar: 3\nKommutatorlar: 6\nKabellar: 90\nJami: 13200000 so‘m","nom":"3 filial × 30"},{"in":"1\n24","out":"Routerlar: 1\nKommutatorlar: 1\nKabellar: 24\nJami: 2820000 so‘m","nom":"1 filial, VPN yo‘q"},{"in":"1\n25","out":"Routerlar: 1\nKommutatorlar: 2\nKabellar: 25\nJami: 3750000 so‘m","nom":"25 kompyuter → 2 kommutator"},{"in":"2\n50","out":"Routerlar: 2\nKommutatorlar: 6\nKabellar: 100\nJami: 11800000 so‘m","nom":"2 filial × 50"}]</script>
+    <script type="text/plain" class="yechim">
+import math
+F = int(input())
+K = int(input())
+routerlar = F
+kommutatorlar = F * math.ceil(K / 24)
+kabellar = F * K
+vpn = F * 500000 if F >= 2 else 0
+jami = routerlar * 1200000 + kommutatorlar * 900000 + kabellar * 30000 + vpn
+print("Routerlar:", routerlar)
+print("Kommutatorlar:", kommutatorlar)
+print("Kabellar:", kabellar)
+print(f"Jami: {jami} so‘m")
+    </script></div>
+    <p><b>Muhokama:</b> bitta filialda 24 va 25 ta kompyuter smetasi qanchaga farq qildi? Nima uchun 25-kompyuter «qimmat» tushdi? Iqtisodiyotda buni <b>pog‘onali (zinapoyasimon) xarajat</b> deyiladi.</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Kompyuterning IP-manzili va shlyuzini qaysi buyruq ko‘rsatadi (Windows)?","o":["ipconfig","ping","tracert","nslookup"],"a":0,"e":"ipconfig — tarmoq sozlamalari."},
+   {"q":"<code>ping ombor.lan</code>: «Lost = 4 (100% loss)». Eng to‘g‘ri xulosa?","o":["Server javob bermayapti — o‘chiq yoki uzilgan","DNS ishlamayapti","Internet tezligi past","Hammasi joyida"],"a":0,"e":"Nom IP-ga aylangan (manzil ko‘rsatilgan), lekin qurilma javob bermadi."},
+   {"q":"200 MB faylni 40 Mbit/s kanalda ideal holatda necha soniyada yuklaysiz?","o":["40 s","5 s","8 s","25 s"],"a":0,"e":"200 × 8 / 40 = 40 s."},
+   {"q":"Qaysi manzil xususiy (lokal)?","o":["172.18.0.9","172.40.0.9","203.0.113.9","8.8.4.4"],"a":0,"e":"172.16.0.0–172.31.255.255 xususiy diapazon."},
+   {"q":"7 tugunli mesh topologiyada nechta aloqa liniyasi bor?","o":["21","49","42","7"],"a":0,"e":"7·6/2 = 21."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>ipconfig natijasidagi IPv4 Address, Subnet Mask va Default Gateway nimani bildiradi?</summary><p>Kompyuterning tarmoqdagi manzili; manzilning qaysi qismi tarmoqni, qaysi qismi qurilmani bildirishini belgilovchi niqob; tashqi tarmoqqa chiqish eshigi (router manzili).</p></details>
+    <details class="qa"><summary>ping va tracert buyruqlarining farqi nimada?</summary><p>ping — tugun javob beryaptimi va kechikish qancha; tracert — paket qaysi marshrutizatorlar orqali borishi va qayerda to‘xtashi.</p></details>
+    <details class="qa"><summary>nslookup qachon foydali?</summary><p>Sayt ochilmaganda domen nomi IP-manzilga to‘g‘ri aylanayotganini (DNS ishlashini) tekshirish uchun.</p></details>
+    <details class="qa"><summary>Tarmoq muammosini «pastdan yuqoriga» tekshirish tartibini ayting.</summary><p>Fizik ulanish (kabel/Wi‑Fi) → IP-manzil (ipconfig) → shlyuz (ping) → DNS (nslookup) → tashqi tugun va marshrut (ping, tracert).</p></details>
+    <details class="qa"><summary>Ma’lumot uzatish vaqtini qanday hisoblaysiz?</summary><p>t = hajm (MB) × 8 / tezlik (Mbit/s); real vaqt protokol xarajatlari va yuklama sababli biroz ko‘proq bo‘ladi.</p></details>
+    <details class="qa"><summary>Xususiy IP-manzil diapazonlarini ayting.</summary><p>10.0.0.0–10.255.255.255; 172.16.0.0–172.31.255.255; 192.168.0.0–192.168.255.255.</p></details>
+    <details class="qa"><summary>URL qanday qismlardan iborat?</summary><p>Protokol, domen (xost), port (ixtiyoriy), yo‘l, so‘rov parametrlari (? dan keyin), fragment (# dan keyin).</p></details>
+    <details class="qa"><summary>Tarmoq smetasidagi «pog‘onali xarajat» nima?</summary><p>Resurs butun birliklarda olinadi (24 portli kommutator), shuning uchun chegaradan bitta kompyuter oshsa ham butun yangi uskuna kerak bo‘ladi va xarajat sakrab oshadi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim topshirig‘i (6 soat): <b>«Kompyuter tarmoqlarining iqtisodiyotdagi qo‘llanilishini o‘rganish. Topshiriq: 1. LAN, MAN, WAN va Internet tushunchalarini taqqoslang. 2. Kompyuter tarmoqlarining asosiy komponentlarini sxema shaklida ko‘rsating. 3. Internet xizmatlarining kamida 10 turini aniqlang. 4. Ularning iqtisodiyotdagi qo‘llanilishini jadvalga joylashtiring. 5. Tanlangan korxona uchun “Internet infratuzilmasi” modelini ishlab chiqing. 6. Tarmoq xavfsizligiga oid kamida 5 ta xavfni aniqlang va ularning oldini olish choralarini yozing.»</b></p>
+  <p>Amaliy mashg‘ulot varianti: 5-bandga qo‘shimcha ravishda bugungi boss level qoidalari asosida korxonangiz tarmog‘i uchun <b>shartli smeta</b> tuzing (Excel’da, formulalar bilan) va o‘z kompyuteringizda <code>ipconfig</code>, <code>ping</code>, <code>tracert</code> natijalarining ekran rasmlarini izohlab bering.</p>
+  <div class="w-variant" data-title="Individual topshiriq: korxona"><script type="application/json">
+  ["Dorixonalar tarmog‘i (4 ta dorixona, markaziy ombor).","Restoran (zal, oshxona, yetkazib berish bo‘limi).","Avtovokzal (kassa zali, dispetcherlik, ma’muriyat).","Fitnes-klub (qabulxona, 3 ta zal, mobil ilova orqali yozilish).","Nashriyot (tahririyat, dizayn bo‘limi, bosmaxona).","Qurilish kompaniyasi (ofis va 3 ta qurilish maydonchasi).","Kafe-pekarnya tarmog‘i (5 ta nuqta).","Xususiy maktab (12 sinf, kompyuter xonasi, ma’muriyat).","Non zavodi (sex, laboratoriya, savdo bo‘limi).","Yuk tashish kompaniyasi (ofis, garaj, 15 ta mashina).","Call-markaz (40 operator, smenali ish).","Ko‘chmas mulk agentligi (2 ta ofis, mobil agentlar)."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Taqqoslash jadvali, komponentlar sxemasi, ≥ 10 Internet xizmati</td><td>1,5</td></tr>
+    <tr><td>«Internet infratuzilmasi» modeli va shartli smeta (formulalar bilan)</td><td>2</td></tr>
+    <tr><td>≥ 5 ta tarmoq xavfi va himoya choralari</td><td>1</td></tr>
+    <tr><td>Terminal buyruqlari natijalari izohlangan</td><td>0,5</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Tashxis tartibi</b>ipconfig → ping shlyuz → nslookup → ping/tracert — pastdan yuqoriga.</div>
+    <div><b>Bit ≠ bayt</b>Uzatish vaqti = MB × 8 / Mbit/s.</div>
+    <div><b>Topologiya</b>Yulduz — n, shina — n−1, halqa — n, mesh — n(n−1)/2 kabel.</div>
+    <div><b>Manzillar</b>IPv4: 4 ta son 0–255; xususiy diapazonlar — ofis ichida.</div>
+    <div><b>URL</b>protokol://domen/yo‘l?parametrlar#fragment — havolani bosishdan oldin o‘qing.</div>
+    <div><b>Smeta</b>Uskunalar butun birlikda — pog‘onali xarajatni hisobga oling.</div>
+  </div>
+</section>

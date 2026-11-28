@@ -1,0 +1,418 @@
+<!--meta
+{
+  "lead": "Katta til modellari matn yozadi, kod tuzadi, hisobotni tahlil qiladi — va ba’zan butunlay to‘qima faktni ishonch bilan aytadi. Ularni yanada kattalashtirish cheksiz davom eta oladimi? Ma’lumot, energiya va pul qachon tugaydi? «Umumiy sun’iy intellekt» (AGI) — yaqin kelajakmi yoki uzoq orzu? Bu darsda kelajak texnologiyalarida SI’ning o‘rnini iqtisodchi ko‘zi bilan baholaysiz: imkoniyatlar, chegaralar, to‘siqlar va ssenariylar.",
+  "goals": [
+    "katta modellarning imkoniyat chegaralarini (gallyutsinatsiya, bilim kesimi, kontekst, mantiqiy xatolar, interpretatsiya) misollar bilan tushuntira olasiz",
+    "masshtablash qonunlari va kamayib boruvchi samaradorlik tamoyilini iqtisodiy tushunchalar bilan bog‘lay olasiz",
+    "rivojlanishdagi resurs to‘siqlarini (hisoblash, energiya, ma’lumot devori, chiplar, iste’dod, tartibga solish) tasniflay olasiz",
+    "umumiy sun’iy intellekt (AGI) tushunchasi va uning asosiy nazariy yo‘nalishlarini farqlay olasiz",
+    "AGI yo‘lidagi amaliy to‘siqlarni va ilmiy bahslarni (Tyuring testi, «Xitoy xonasi», Moravek paradoksi) izohlay olasiz",
+    "SI rivojlanishining 2035-yilgacha bo‘lgan ehtimoliy ssenariylarini tuzib, biznes g‘oyani realizm nuqtai nazaridan baholay olasiz"
+  ],
+  "z": "Kelajakni hisob-kitob bilan ko‘r",
+  "pyto": "Iqtisodchining oltin qoidasi bu darsda ham ishlaydi: <b>har qanday o‘sishning narxi va chegarasi bor</b>. Kimdir «SI hammasini qiladi» desa, so‘rang: qancha hisoblash, qancha energiya, qancha ma’lumot va kim javob beradi?"
+}
+-->
+<div class="hook"><b class="q">Advokat sudga mavjud bo‘lmagan sud ishlarini nega taqdim etdi?</b><p>2023-yilda Nyu-Yorkdagi bir advokat sudga hujjat topshirdi. Unda bir nechta avvalgi sud qarorlariga havola bor edi — nomlari, raqamlari, hatto iqtiboslari bilan. Muammo shundaki, bu ishlarning birortasi ham <b>hech qachon mavjud bo‘lmagan</b>: ularni ChatGPT to‘qib chiqargan, advokat esa tekshirmagan. Sud advokatlarni jarimaga tortdi. Bu voqea katta modellarning eng muhim chegarasini ko‘rsatadi: ular <b>«to‘g‘ri eshitiladigan»</b> matnni yaratishda ustasi, lekin <b>«to‘g‘ri»</b> ekanini kafolatlamaydi.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Katta til modeli (LLM — large language model)","d":"Juda katta matn korpusida o‘qitilgan, milliardlab parametrli neyron tarmoq. Matndagi keyingi «token»ni bashorat qilish orqali ishlaydi."},
+   {"t":"Gallyutsinatsiya (hallucination)","d":"Modelning ishonchli ohangda, lekin haqiqatga mos kelmaydigan ma’lumot (to‘qima fakt, manba, raqam) yaratishi."},
+   {"t":"Bilim kesimi (knowledge cutoff)","d":"Model o‘qitilgan ma’lumotlarning oxirgi sanasi. Undan keyingi voqealarni model qo‘shimcha vositalarsiz bilmaydi."},
+   {"t":"Kontekst oynasi (context window)","d":"Model bir vaqtning o‘zida «ko‘ra oladigan» matn hajmi (tokenlarda). Undan tashqaridagisi hisobga olinmaydi."},
+   {"t":"Masshtablash qonunlari (scaling laws)","d":"Model xatosi parametrlar, ma’lumot va hisoblash hajmi oshgani sari darajali (power-law) qonuniyat bilan, kamayib boruvchi sur’atda pasayishini ko‘rsatuvchi tajribaviy bog‘liqliklar."},
+   {"t":"Hisoblash (compute, FLOP)","d":"Modelni o‘qitish uchun sarflangan amallar soni. FLOP — suzuvchi nuqtali bitta amal. Katta modellarni o‘qitish 10²³–10²⁵ FLOP darajasida o‘lchanadi."},
+   {"t":"«Ma’lumot devori» (data wall)","d":"Internetdagi sifatli, inson yozgan ochiq matn zaxirasining cheklanganligi sababli modellarni faqat ko‘proq ma’lumot bilan kattalashtirish imkoniyati tugashi."},
+   {"t":"Interpretatsiya (interpretability)","d":"Model nima uchun aynan shunday javob berganini tushunish imkoniyati. Katta modellar ko‘pincha «qora quti»."},
+   {"t":"Umumiy sun’iy intellekt (AGI — artificial general intelligence)","d":"Inson kabi keng doiradagi intellektual vazifalarni o‘rganib, bajara oladigan faraziy SI. Yagona qabul qilingan ta’rifi yo‘q."},
+   {"t":"Moravek paradoksi","d":"Inson uchun qiyin bo‘lgan (shaxmat, hisob) narsalar mashina uchun oson, inson uchun oson bo‘lgan (yurish, narsani ushlash) narsalar esa mashina uchun juda qiyin ekanligi haqidagi kuzatuv."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Chegaralar va to‘siqlar" data-sub="14.1-mavzu">
+  <h2>Katta modellar texnologiyasining imkoniyat chegaralari va rivojlanishdagi to‘siqlar</h2>
+  <p class="lead-p">10-ma’ruzada katta modellarning yutuqlarini ko‘rdik. Endi ikkinchi tomonga qaraymiz. Har qanday texnologiyani to‘g‘ri baholash uchun iqtisodchi ikki savol beradi: <b>u nimani qila olmaydi?</b> va <b>uning o‘sishini nima cheklaydi?</b></p>
+
+  <h3>1. Texnik imkoniyat chegaralari</h3>
+  <p>Katta til modeli mohiyatan <b>statistik bashoratchi</b>: u matndagi keyingi bo‘lakning (tokenning) eng ehtimolli davomini tanlaydi. Bu juda kuchli mexanizm — u grammatika, uslub, ko‘plab faktlar va mulohaza namunalarini o‘zlashtiradi. Ammo undan bir qator tizimli cheklovlar kelib chiqadi.</p>
+  <div class="table-wrap"><div class="cap">14.1-jadval. Katta modellarning asosiy texnik chegaralari</div>
+  <table><thead><tr><th>Chegara</th><th>Mohiyati</th><th>Iqtisodiy misol</th></tr></thead><tbody>
+    <tr><td><b>Gallyutsinatsiya</b></td><td>Ehtimolli, lekin noto‘g‘ri matn: to‘qima manba, raqam, sana</td><td>Hisobotga mavjud bo‘lmagan statistika «kiritiladi»</td></tr>
+    <tr><td><b>Bilim kesimi</b></td><td>O‘qitishdan keyingi voqealarni bilmaydi</td><td>Yangi soliq stavkasi yoki valyuta kursi eskicha aytiladi</td></tr>
+    <tr><td><b>Kontekst cheklovi</b></td><td>Juda uzun hujjatlarda boshidagi tafsilotlar «yo‘qoladi»</td><td>Yillik hisobotning ilovasidagi muhim izoh e’tibordan chetda qoladi</td></tr>
+    <tr><td><b>Ko‘p bosqichli mantiq va aniq hisob</b></td><td>Uzun zanjirli hisob-kitobda xato to‘planishi mumkin</td><td>Kredit jadvalidagi foizlar noto‘g‘ri hisoblanadi</td></tr>
+    <tr><td><b>Sababiyatni tushunmaslik</b></td><td>Bog‘liqlikni (korrelyatsiya) sabab bilan adashtirishi mumkin</td><td>«Reklama ko‘paydi — savdo oshdi» degan xulosa mavsumiylikni hisobga olmaydi</td></tr>
+    <tr><td><b>Beqarorlik</b></td><td>Savolni sal boshqacha bersangiz, boshqa javob</td><td>Bir xil ma’lumotga ikki xil tavsiya</td></tr>
+    <tr><td><b>Interpretatsiya («qora quti»)</b></td><td>Nima uchun shunday javob berganini tushuntirish qiyin</td><td>Bank mijozga rad javobining sababini asoslab bera olmaydi</td></tr>
+  </tbody></table></div>
+  <div class="callout tip"><span class="ct">Amaliy qoida</span><p>Muhandislar bu chegaralarni qisman yumshatish usullarini topgan: <b>qidiruv bilan boyitish</b> (RAG — model javobni ishonchli hujjatlar bazasidan olib beradi), <b>tashqi vositalar</b> (hisob-kitobni kalkulyator yoki dastur bajaradi), <b>manba ko‘rsatish</b> talabi. Lekin ular xatoni nolga tushirmaydi — muhim qarorda inson tekshiruvi baribir zarur.</p></div>
+
+  <div class="w-trials" data-title="Chegarani bashorat qiling"><script type="application/json">
+  [{"t":"Yangi qonun","task":"<p>Bilim kesimi 2024-yil boshi bo‘lgan modeldan internetga ulanmagan holda 2025-yilda kuchga kirgan soliq o‘zgarishlari haqida so‘raldi.</p>","predict":{"q":"Eng ehtimolli natija qaysi?","o":["Aniq va yangi ma’lumot beradi","Eski ma’lumotni aytadi yoki taxmin qilib to‘qiydi","Javob berishdan bosh tortadi — har doim","Avtomatik ravishda lex.uz’dan oladi"],"a":1},"result":"Eskirgan yoki to‘qima javob","why":"Model o‘qitish ma’lumotlarida bo‘lmagan voqeani bilmaydi. Ba’zan buni tan oladi, ba’zan esa ehtimolli ko‘ringan javobni to‘qiydi.","more":"Yechim: qidiruv vositasi ulangan tizim yoki rasmiy manbani (lex.uz, soliq.uz) o‘zingiz tekshirish."},
+   {"t":"Manba so‘rash","task":"<p>Talaba modeldan «O‘zbekistonda kichik biznes ulushi haqida 3 ta ilmiy maqola, mualliflari va jurnal nomi bilan» so‘radi.</p>","predict":{"q":"Nimaga e’tibor berish kerak?","o":["Hamma havolalar albatta haqiqiy","Ayrim maqolalar yoki mualliflar to‘qima bo‘lishi mumkin — tekshirish shart","Model maqolalarni bilmaydi va hech narsa yozmaydi","Faqat jurnal nomi xato bo‘lishi mumkin"],"a":1},"result":"Havolalarni tekshirish shart","why":"Bibliografik havolalar — gallyutsinatsiyaning eng ko‘p uchraydigan joyi. Har birini Google Scholar yoki jurnal saytida tekshiring."},
+   {"t":"Uzun hisob","task":"<p>Modeldan 36 oylik annuitet kredit jadvalini, har oy uchun asosiy qarz va foizni alohida hisoblab berish so‘raldi (hisoblash vositasisiz).</p>","predict":{"q":"Qaysi xavf eng katta?","o":["Jadval chiroyli bo‘lmaydi","Oraliq hisoblarda xato to‘planib, yakuniy summa noto‘g‘ri chiqishi mumkin","Model kredit nimaligini bilmaydi","Hech qanday xavf yo‘q"],"a":1},"result":"Xato to‘planishi","why":"Ko‘p bosqichli aniq hisob — til modelining zaif joyi. Bunday ishni Excel yoki dastur bilan bajarish, modeldan esa formulani tushuntirishni so‘rash to‘g‘ri."}]
+  </script></div>
+
+  <h3>2. Masshtablash qonunlari: «kattaroq — yaxshiroq», lekin qanchalik?</h3>
+  <p>2020-yilda OpenAI tadqiqotchilari (J. Kaplan va hammualliflar), 2022-yilda esa DeepMind jamoasi (J. Hoffmann va hammualliflar, «Chinchilla» tadqiqoti) muhim qonuniyatni ko‘rsatdi: modelning xatosi (loss) parametrlar soni <b>N</b> va o‘qitish ma’lumotlari hajmi <b>D</b> (tokenlarda) oshgani sari <b>darajali qonun</b> bo‘yicha kamayadi. Chinchilla tadqiqotidagi tajribaviy formula:</p>
+  <div class="callout def"><span class="ct">Formula (Hoffmann va boshq., 2022)</span><p><code>L(N, D) ≈ 1,69 + 406,4 / N<sup>0,34</sup> + 410,7 / D<sup>0,28</sup></code>, o‘qitish uchun hisoblash hajmi esa taxminan <code>C ≈ 6 · N · D</code> FLOP. Bu yerda 1,69 — kamaytirib bo‘lmaydigan qism: tilning o‘zidagi tasodifiylik. Tadqiqot berilgan hisoblash byudjetida optimal nisbat taxminan <b>har bir parametrga ~20 token</b> ekanini ko‘rsatdi.</p></div>
+  <p>Iqtisodchi uchun bu tanish manzara: <b>kamayib boruvchi chegaraviy samaradorlik qonuni</b>. Har bir qo‘shimcha «birlik» resurs (parametr, ma’lumot, hisoblash) avvalgisidan kamroq yaxshilanish beradi. Ya’ni sifatni yana bir pog‘ona oshirish uchun resursni bir necha barobar ko‘paytirish kerak.</p>
+
+  <style>
+  .m14-sc{margin:18px 0;padding:18px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+  .m14-sc .m14-pre{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .m14-sc button{font:600 .8rem var(--f-body);padding:6px 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);cursor:pointer}
+  .m14-sl{display:grid;grid-template-columns:150px 1fr 120px;gap:10px;align-items:center;margin:8px 0;font-size:.9rem}
+  .m14-sl input{accent-color:var(--accent);width:100%}
+  .m14-sl b{font:600 .9rem var(--f-mono);text-align:right}
+  .m14-kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+  .m14-kp div{padding:10px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}
+  .m14-kp small{color:var(--muted);font-size:.78rem;display:block}
+  .m14-kp b{font:700 1.25rem var(--f-mono)}
+  .m14-ch{width:100%;height:auto;display:block;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}
+  .m14-fl{margin:10px 0 0;padding-left:1.2em;font-size:.9rem}.m14-fl li{margin:4px 0}
+  @media (max-width:560px){.m14-sl{grid-template-columns:1fr}.m14-sl b{text-align:left}}
+  </style>
+  <div class="m14-sc" id="m14-sc">
+    <div class="m14-pre">
+      <button type="button" data-n="11.243" data-d="11.477">GPT-3 (2020): 175 mlrd parametr, ~300 mlrd token</button>
+      <button type="button" data-n="10.845" data-d="12.146">Chinchilla (2022): 70 mlrd, 1,4 trln token</button>
+      <button type="button" data-n="10.845" data-d="12.301">Llama 2 70B (2023): 2 trln token</button>
+      <button type="button" data-n="9.903" data-d="13.176">Llama 3 8B (2024): ~15 trln token</button>
+    </div>
+    <div class="m14-sl"><span>Parametrlar soni N</span><input type="range" id="m14-n" min="8" max="12.7" step="0.001" value="10.845"><b id="m14-nv"></b></div>
+    <div class="m14-sl"><span>Ma’lumot hajmi D (token)</span><input type="range" id="m14-d" min="9" max="15" step="0.001" value="12.146"><b id="m14-dv"></b></div>
+    <div class="m14-kp">
+      <div><small>Taxminiy xato L(N, D)</small><b id="m14-l"></b></div>
+      <div><small>Hisoblash C ≈ 6ND</small><b id="m14-c"></b></div>
+      <div><small>Token / parametr</small><b id="m14-r"></b></div>
+      <div><small>Kamaytirib bo‘lmaydigan qism</small><b>1,69</b></div>
+    </div>
+    <svg class="m14-ch" id="m14-ch" viewBox="0 0 600 200" role="img" aria-label="Hisoblash hajmiga qarab xatoning kamayishi grafigi"></svg>
+    <ul class="m14-fl" id="m14-fl"></ul>
+    <p style="font-size:.8rem;color:var(--muted);margin:8px 0 0">Formula Chinchilla tadqiqotida tajriba asosida moslangan; boshqa ma’lumotlar va arxitekturalar uchun konstantalar farq qiladi. Natija — tushunish uchun taxminiy ko‘rsatkich, model sifatining aniq bahosi emas.</p>
+  </div>
+  <script>
+  (function(){
+    var root=document.getElementById("m14-sc"); if(!root) return;
+    var n=document.getElementById("m14-n"), d=document.getElementById("m14-d"), ch=document.getElementById("m14-ch");
+    function L(N,D){ return 1.69+406.4/Math.pow(N,0.34)+410.7/Math.pow(D,0.28); }
+    function big(x){ var u=[[1e12,"trln"],[1e9,"mlrd"],[1e6,"mln"]]; for(var i=0;i<u.length;i++) if(x>=u[i][0]) return (x/u[i][0]).toFixed(x/u[i][0]<10?1:0).replace(".",",")+" "+u[i][1]; return Math.round(x)+""; }
+    function sci(x){ var e=Math.floor(Math.log10(x)); return (x/Math.pow(10,e)).toFixed(1).replace(".",",")+"·10^"+e; }
+    function draw(){
+      var N=Math.pow(10,+n.value), D=Math.pow(10,+d.value), l=L(N,D), C=6*N*D, r=D/N;
+      document.getElementById("m14-nv").textContent=big(N);
+      document.getElementById("m14-dv").textContent=big(D);
+      document.getElementById("m14-l").textContent=l.toFixed(3).replace(".",",");
+      document.getElementById("m14-c").textContent=sci(C)+" FLOP";
+      document.getElementById("m14-r").textContent=(r<10?r.toFixed(1):Math.round(r)+"").replace(".",",");
+      var s='<line x1="50" y1="170" x2="590" y2="170" stroke="currentColor" opacity=".3"/><line x1="50" y1="10" x2="50" y2="170" stroke="currentColor" opacity=".3"/>';
+      s+='<text x="320" y="195" font-size="11" text-anchor="middle" fill="#6F8C80">hisoblash C (FLOP, log shkala: 10^18 … 10^27), N:D = 1:20 optimal yo‘l</text>';
+      s+='<text x="12" y="90" font-size="11" fill="#6F8C80" transform="rotate(-90 12 90)" text-anchor="middle">xato L</text>';
+      var pts=[]; for(var e=18;e<=27;e+=0.25){ var c=Math.pow(10,e), Nn=Math.sqrt(c/120), Dd=20*Nn, y=L(Nn,Dd); pts.push([50+(e-18)/9*540, 170-(y-1.69)/(3.6-1.69)*160]); }
+      s+='<polyline fill="none" stroke="#10B981" stroke-width="2.5" points="'+pts.map(function(p){return p[0].toFixed(1)+","+Math.max(10,p[1]).toFixed(1);}).join(" ")+'"/>';
+      s+='<line x1="50" y1="170" x2="590" y2="170" stroke="#F59E0B" stroke-dasharray="5 4"/><text x="585" y="164" font-size="10.5" text-anchor="end" fill="#D97706">1,69 — pastki chegara</text>';
+      var ex=Math.log10(C); if(ex>=18&&ex<=27){ var cx=50+(ex-18)/9*540, cy=170-(l-1.69)/(3.6-1.69)*160; cy=Math.max(10,Math.min(170,cy)); s+='<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="6" fill="#EF4444"/><text x="'+(cx+9).toFixed(1)+'" y="'+(cy-8).toFixed(1)+'" font-size="11" fill="#EF4444">sizning model</text>'; }
+      ch.innerHTML=s;
+      var f=[];
+      if(r<10) f.push("⚠ Model «kam o‘qitilgan»: parametrlarga nisbatan ma’lumot oz. Shu hisoblash byudjetida kichikroq modelni ko‘proq ma’lumotda o‘qitish samaraliroq (Chinchilla xulosasi).");
+      else if(r<=40) f.push("✅ Token/parametr nisbati optimal oraliqqa yaqin (~20).");
+      else f.push("ℹ Model optimal nisbatdan ko‘proq ma’lumotda o‘qitilgan. Bu o‘qitishni qimmatlashtiradi, lekin kichik modelni ishlatish (inference) arzon — amaliyotda ko‘p qo‘llaniladigan strategiya.");
+      if(D>3e14) f.push("🧱 «Ma’lumot devori»: Epoch AI tadqiqotchilari sifatli ochiq inson matni zaxirasini taxminan 300 trillion token atrofida baholaydi. Bundan ko‘p ma’lumot uchun sintetik ma’lumot, boshqa tillar va modalliklar kerak bo‘ladi.");
+      if(C>1e25) f.push("⚡ Hisoblash 10^25 FLOP dan oshdi: bu eng yirik zamonaviy modellar darajasi — o‘nlab ming tezlatgich, katta energiya va yuzlab million dollar darajasidagi xarajat talab etadi.");
+      var u=document.getElementById("m14-fl"); u.innerHTML=""; f.forEach(function(t){ var li=document.createElement("li"); li.textContent=t; u.appendChild(li); });
+    }
+    root.querySelectorAll(".m14-pre button").forEach(function(b){ b.onclick=function(){ n.value=b.getAttribute("data-n"); d.value=b.getAttribute("data-d"); draw(); }; });
+    n.oninput=draw; d.oninput=draw; draw();
+  })();
+  </script>
+  <p>Simulyatorda GPT-3 va Chinchilla’ni solishtiring: Chinchilla 2,5 barobar kichik bo‘lsa-da, ancha ko‘p ma’lumotda o‘qitilgani uchun xatosi pastroq. Bu tadqiqot sohadagi strategiyani o‘zgartirdi: «faqat modelni kattalashtirish» o‘rniga «resurslarni muvozanatli taqsimlash».</p>
+
+  <h3>3. Rivojlanishdagi resurs to‘siqlari</h3>
+  <p>Masshtablash qonunlari ishlayversa ham, har bir keyingi qadam uchun resurs keskin ko‘payadi. Bu yerda texnologiya to‘g‘ridan-to‘g‘ri iqtisodiyot bilan to‘qnashadi.</p>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">⚡</div><h4>Energiya</h4><p>Ma’lumot markazlari elektr energiyasini katta hajmda iste’mol qiladi. Xalqaro energetika agentligi (IEA) ularning elektr iste’moli 2030-yilgacha taxminan ikki barobardan ko‘proq oshishini prognoz qilmoqda — asosiy sabablardan biri SI.</p></div>
+    <div class="feature"><div class="ic">🧮</div><h4>Hisoblash va chiplar</h4><p>Ilg‘or SI chiplarini ishlab chiqaruvchilar soni juda oz, ta’minot zanjiri murakkab, eksportga cheklovlar mavjud. Chiplarga kirish imkoniyati mamlakatlar raqobatining omiliga aylandi.</p></div>
+    <div class="feature"><div class="ic">📚</div><h4>Ma’lumot devori</h4><p>Sifatli ochiq inson matni cheklangan. Epoch AI baholashicha, hozirgi sur’atda bu zaxira 2026–2032-yillar oralig‘ida to‘liq ishlatilishi mumkin. Sintetik ma’lumot yordam beradi, lekin sifat xavfi bor.</p></div>
+    <div class="feature"><div class="ic">💰</div><h4>Xarajat va daromad</h4><p>O‘qitish va ishlatish xarajatlari ulkan. Investorlar savoli: bu xarajatlar real daromad va mehnat unumdorligi o‘sishi bilan qoplanadimi?</p></div>
+    <div class="feature"><div class="ic">👩‍💻</div><h4>Iste’dod</h4><p>Yuqori malakali SI tadqiqotchilari va muhandislari tanqis; ular bir necha yirik kompaniya va markazlarda to‘plangan.</p></div>
+    <div class="feature"><div class="ic">⚖</div><h4>Tartibga solish va ishonch</h4><p>Masalan, Yevropa Ittifoqining SI to‘g‘risidagi qonuni (AI Act, 2024) yuqori xavfli tizimlarga qat’iy talablar qo‘yadi. Mualliflik huquqi va maxfiylik bo‘yicha sud nizolari ham davom etmoqda.</p></div>
+  </div>
+
+  <div class="table-wrap"><div class="cap">14.2-jadval. To‘siqlar tasnifi</div>
+  <table><thead><tr><th>Turi</th><th>To‘siqlar</th><th>Ehtimoliy yechim yo‘nalishi</th></tr></thead><tbody>
+    <tr><td>Texnik</td><td>Gallyutsinatsiya, mantiqiy xatolar, interpretatsiya, xavfsizlik zaifliklari</td><td>RAG, vositalardan foydalanish, yangi arxitekturalar, interpretatsiya tadqiqotlari</td></tr>
+    <tr><td>Resurs</td><td>Energiya, chiplar, ma’lumot devori</td><td>Energiya samarador chiplar, kichik ixtisoslashgan modellar, sintetik va multimodal ma’lumot</td></tr>
+    <tr><td>Iqtisodiy</td><td>Xarajat, daromad noaniqligi, iste’dod tanqisligi</td><td>Tor sohaga moslashtirilgan yechimlar, ochiq modellar, ta’limga investitsiya</td></tr>
+    <tr><td>Ijtimoiy-huquqiy</td><td>Tartibga solish, mualliflik huquqi, maxfiylik, jamoatchilik ishonchi</td><td>Mas’uliyatli SI tamoyillari, shaffoflik, inson nazorati</td></tr>
+  </tbody></table></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 14.1-mavzu"><script type="application/json">
+  [{"s":"Masshtablash qonunlariga ko‘ra model xatosi resurs oshgani sari to‘g‘ri chiziq bo‘yicha, bir xil sur’atda kamayadi.","a":false,"e":"Darajali qonun: kamayish sur’ati sekinlashadi — kamayib boruvchi samaradorlik."},
+   {"s":"Chinchilla tadqiqoti ko‘plab yirik modellar parametrlariga nisbatan kam ma’lumotda o‘qitilganini ko‘rsatdi.","a":true,"e":"Optimal nisbat taxminan har bir parametrga ~20 token."},
+   {"s":"Gallyutsinatsiyani qidiruv bilan boyitish (RAG) butunlay yo‘qotadi.","a":false,"e":"RAG xatoni kamaytiradi, lekin nolga tushirmaydi — inson tekshiruvi kerak."},
+   {"s":"Energiya va chiplar SI rivojlanishidagi muhim iqtisodiy to‘siqlardir.","a":true,"e":"Hisoblash hajmi o‘sishi energiya va uskunaga talabni keskin oshiradi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="AGI: yo‘nalish va to‘siqlar" data-sub="14.2-mavzu">
+  <h2>Umumiy sun’iy intellektning nazariy yo‘nalishlari va amaliy to‘siqlari</h2>
+  <p class="lead-p">Bugungi SI tizimlarining aksariyati <b>tor (zaif) SI</b>: ular aniq vazifada kuchli, lekin bilimini mutlaqo boshqa sohaga erkin ko‘chira olmaydi. <b>Umumiy SI (AGI)</b> — inson kabi yangi vazifalarni mustaqil o‘rganib, keng doirada bajara oladigan tizim g‘oyasi. U yaqinmi? Olimlar bu savolga turlicha javob beradi.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Umumiy sun’iy intellekt (AGI)</strong> — turli sohalardagi yangi, oldindan ko‘rilmagan intellektual vazifalarni inson darajasida (yoki undan yuqori) o‘rganib, hal qila oladigan faraziy SI tizimi. Yagona, hamma tan olgan ta’rif yo‘q: ayrimlar uni iqtisodiy qimmatli ishlarning ko‘pchiligini bajarish qobiliyati bilan, boshqalar umumlashtirish va o‘rganish samaradorligi bilan o‘lchaydi. Masalan, Google DeepMind tadqiqotchilari 2023-yilda AGI’ni bosqichma-bosqich o‘lchash uchun «AGI darajalari» tasnifini taklif qilgan.</p></div>
+
+  <div class="grid c3">
+    <div class="feature"><div class="ic">ANI</div><h4>Tor SI</h4><p>Bitta vazifa: shaxmat, yuzni tanish, kredit skoringi, tarjima. Bugungi tizimlarning aksariyati.</p></div>
+    <div class="feature"><div class="ic">AGI</div><h4>Umumiy SI</h4><p>Keng doiradagi vazifalar, yangi sohalarga moslashish, inson darajasida o‘rganish. Hozircha faraz.</p></div>
+    <div class="feature"><div class="ic">ASI</div><h4>Super-intellekt</h4><p>Deyarli barcha sohalarda insondan ancha ustun bo‘lgan faraziy tizim. Asosan falsafiy va xavfsizlik muhokamalari mavzusi.</p></div>
+  </div>
+
+  <h3>1. Nazariy yo‘nalishlar: AGI’ga qaysi yo‘l olib boradi?</h3>
+  <div class="table-wrap"><div class="cap">14.3-jadval. AGI’ga erishishning asosiy nazariy yo‘nalishlari</div>
+  <table><thead><tr><th>Yo‘nalish</th><th>Asosiy g‘oya</th><th>Kuchli tomoni</th><th>Tanqid</th></tr></thead><tbody>
+    <tr><td><b>Masshtablash gipotezasi</b></td><td>Mavjud neyron tarmoqlarni ko‘proq ma’lumot va hisoblash bilan kattalashtirish yetarli</td><td>So‘nggi yillardagi tez yutuqlar shu yo‘l bilan erishildi</td><td>Kamayib boruvchi samaradorlik, ma’lumot devori, mantiqiy zaifliklar saqlanib qolmoqda</td></tr>
+    <tr><td><b>Neyro-simvolik SI</b></td><td>Neyron tarmoqlarning o‘rganish qobiliyatini simvolik mantiq va qoidalar bilan birlashtirish</td><td>Aniqroq mantiq, tushuntirib berish imkoniyati</td><td>Ikki yondashuvni samarali birlashtirish hali hal qilinmagan</td></tr>
+    <tr><td><b>Tanaga ega (embodied) SI va dunyo modellari</b></td><td>Haqiqiy intellekt jismoniy dunyo bilan o‘zaro ta’sirdan (robotlar, sensorlar) shakllanadi</td><td>Sababiyat va fizik dunyoni tushunishga yaqinroq</td><td>Robot ma’lumotlarini yig‘ish qimmat va sekin (Moravek paradoksi)</td></tr>
+    <tr><td><b>Kuchaytirib o‘qitish (RL) agentlari</b></td><td>Agent muhitda sinov-xato orqali mukofotni maksimallashtirishni o‘rganadi</td><td>Go o‘yinida AlphaGo (2016) kabi yutuqlar</td><td>Real dunyoda mukofotni to‘g‘ri belgilash qiyin, ko‘p sinov talab qiladi</td></tr>
+    <tr><td><b>Kognitiv arxitekturalar</b></td><td>Inson tafakkuri modellari asosida (xotira, diqqat, rejalashtirish) tizim qurish, masalan SOAR, ACT-R</td><td>Psixologiya bilan bog‘liq, tushunarli tuzilma</td><td>Katta hajmdagi bilimni o‘rganishda neyron tarmoqlardan ortda</td></tr>
+    <tr><td><b>Miyani emulyatsiya qilish</b></td><td>Inson miyasining tuzilishini batafsil raqamli modellashtirish</td><td>Tabiat «isbotlagan» yagona umumiy intellekt namunasi</td><td>Miya hali to‘liq o‘rganilmagan; hisoblash talabi ulkan</td></tr>
+  </tbody></table></div>
+
+  <h3>2. Ilmiy bahslar</h3>
+  <div class="grid c3">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Tyuring testi (1950)</h4><p style="margin:0">Alan Tyuring taklifi: agar suhbatdosh mashinani insondan ajrata olmasa, uni «fikrlaydi» deb hisoblash mumkin. Tanqid: test faqat <b>xulq-atvorni</b> o‘lchaydi; bugungi modellar suhbatda inson kabi ko‘rinishi mumkin, lekin bu umumiy intellekt isboti emas.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">«Xitoy xonasi» (1980)</h4><p style="margin:0">Faylasuf Jon Serl tajribasi: xitoy tilini bilmaydigan odam qoidalar kitobi yordamida xitoycha savollarga to‘g‘ri javob qaytaradi. U tilni «tushunadimi»? Serl fikricha — yo‘q: belgilar bilan ishlash (sintaksis) ma’noni tushunish (semantika) emas.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Moravek paradoksi</h4><p style="margin:0">1980-yillarda robototexniklar (H. Moravek va boshq.) e’tibor bergan: mashinaga shaxmat o‘rgatish oson, lekin bir yashar bolaning yurishi, narsani ushlashi va idrokini takrorlash juda qiyin. Shuning uchun «aqlli matn» va «aqlli robot» orasida katta masofa bor.</p></div>
+  </div>
+  <div class="w-match" data-title="Yo‘nalish va uning g‘oyasi"><script type="application/json">
+  [["Masshtablash gipotezasi","Ko‘proq ma’lumot va hisoblash — umumiy qobiliyatga olib boradi"],["Neyro-simvolik SI","Neyron tarmoq + mantiqiy qoidalar"],["Tanaga ega SI","Intellekt jismoniy dunyo bilan o‘zaro ta’sirdan shakllanadi"],["Kuchaytirib o‘qitish","Agent sinov-xato orqali mukofotni maksimallashtiradi"],["«Xitoy xonasi»","Belgilar bilan ishlash hali ma’noni tushunish emas"],["Moravek paradoksi","Inson uchun oson ishlar mashina uchun qiyin"]]
+  </script></div>
+
+  <h3>3. Amaliy to‘siqlar</h3>
+  <ol class="num-list">
+    <li><b>Umumlashtirish.</b> Inson bir necha misoldan yangi qoidani o‘rganadi; modellar esa juda ko‘p ma’lumot talab qiladi va o‘qitilgan taqsimotdan tashqarida tez-tez xato qiladi.</li>
+    <li><b>Uzoq muddatli rejalashtirish va xotira.</b> Ko‘p kunlik murakkab loyihani mustaqil, xatosiz yuritish hali ishonchli emas.</li>
+    <li><b>Sababiyat va dunyo modeli.</b> «Nima uchun» va «agar … bo‘lsa, nima bo‘ladi» savollarini barqaror hal qilish.</li>
+    <li><b>Baholash muammosi.</b> AGI’ning umumiy qabul qilingan o‘lchovi yo‘q; testlar tez «to‘yinadi» — modellar ularni yodlab olishi mumkin.</li>
+    <li><b>Moslashtirish (alignment) va xavfsizlik.</b> Kuchli tizim maqsadlari inson qadriyatlariga mos bo‘lishini kafolatlash hali hal qilinmagan ilmiy muammo.</li>
+    <li><b>Resurslar.</b> Energiya, chiplar, ma’lumot va xarajatlar (14.1-mavzu).</li>
+    <li><b>Jamiyat va huquq.</b> Javobgarlik, mehnat bozoriga ta’sir, xalqaro raqobat va tartibga solish.</li>
+  </ol>
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>Tor SI ba’zi sohalarda allaqachon inqilob qildi. DeepMind’ning AlphaFold tizimi oqsillarning uch o‘lchamli tuzilishini yuqori aniqlikda bashorat qiladi; uning mualliflari Demis Xassabis va Jon Jamper 2024-yilda kimyo bo‘yicha Nobel mukofotiga (Devid Beyker bilan birga) sazovor bo‘ldi. Bu AGI emas, lekin tor SI ham iqtisodiyot va fanni keskin o‘zgartira olishini ko‘rsatadi.</p></div>
+
+  <h3>4. Ssenariylar: 2035-yil iqtisodiyotida SI</h3>
+  <p>Kelajakni aniq bashorat qilib bo‘lmaydi, lekin <b>ssenariy tahlili</b> — strategik rejalashtirishning klassik usuli — noaniqlikni tartibga solishga yordam beradi. Ikki asosiy noaniqlikni tanlaymiz: <b>SI texnologiyasi rivojlanish sur’ati</b> va <b>institutlarning tayyorligi</b> (ta’lim, qonunchilik, infratuzilma).</p>
+  <figure class="fig">
+    <svg viewBox="0 0 640 360" role="img" aria-label="2035-yil uchun to‘rt ssenariy matritsasi">
+      <g font-family="Inter, sans-serif" font-size="12.5">
+        <line x1="320" y1="20" x2="320" y2="330" stroke="#6F8C80" stroke-width="1.5"/>
+        <line x1="40" y1="175" x2="600" y2="175" stroke="#6F8C80" stroke-width="1.5"/>
+        <rect x="330" y="28" width="262" height="138" rx="14" fill="rgba(16,185,129,.12)" stroke="#10B981"/>
+        <text x="345" y="54" fill="#059669" font-weight="700" font-size="14">A. Boshqariladigan sakrash</text>
+        <text x="345" y="78" fill="#6F8C80">SI tez, institutlar tayyor:</text><text x="345" y="98" fill="#6F8C80">unumdorlik o‘sadi, kadrlar qayta</text><text x="345" y="118" fill="#6F8C80">tayyorlanadi, xavflar nazoratda</text>
+        <rect x="48" y="28" width="262" height="138" rx="14" fill="rgba(96,165,250,.12)" stroke="#60A5FA"/>
+        <text x="63" y="54" fill="#2563EB" font-weight="700" font-size="14">B. Bosqichma-bosqich moslashuv</text>
+        <text x="63" y="78" fill="#6F8C80">SI sekin, institutlar tayyor:</text><text x="63" y="98" fill="#6F8C80">tor SI yechimlari keng joriy</text><text x="63" y="118" fill="#6F8C80">qilinadi, barqaror o‘sish</text>
+        <rect x="330" y="184" width="262" height="138" rx="14" fill="rgba(239,68,68,.10)" stroke="#EF4444"/>
+        <text x="345" y="210" fill="#DC2626" font-weight="700" font-size="14">C. Tartibsiz sakrash</text>
+        <text x="345" y="234" fill="#6F8C80">SI tez, institutlar tayyor emas:</text><text x="345" y="254" fill="#6F8C80">ish o‘rinlari keskin o‘zgaradi,</text><text x="345" y="274" fill="#6F8C80">tengsizlik va ishonch inqirozi</text>
+        <rect x="48" y="184" width="262" height="138" rx="14" fill="rgba(245,158,11,.12)" stroke="#F59E0B"/>
+        <text x="63" y="210" fill="#D97706" font-weight="700" font-size="14">D. Turg‘unlik va ortda qolish</text>
+        <text x="63" y="234" fill="#6F8C80">SI sekin, institutlar tayyor emas:</text><text x="63" y="254" fill="#6F8C80">imkoniyatlar boy beriladi,</text><text x="63" y="274" fill="#6F8C80">texnologik qaramlik oshadi</text>
+        <text x="600" y="168" fill="#6F8C80" text-anchor="end" font-size="11.5">SI rivojlanishi tez →</text>
+        <text x="44" y="168" fill="#6F8C80" font-size="11.5">← sekin</text>
+        <text x="326" y="16" fill="#6F8C80" font-size="11.5">↑ institutlar tayyor</text>
+        <text x="326" y="348" fill="#6F8C80" font-size="11.5">↓ tayyor emas</text>
+      </g>
+    </svg>
+    <figcaption><b>14.1-rasm.</b> «2035-yil iqtisodiyotida SI»: ikki noaniqlik asosidagi to‘rt ssenariy</figcaption>
+  </figure>
+  <p>E’tibor bering: mamlakat SI texnologiyasining tezligini o‘zi boshqara olmaydi (u global omil), lekin <b>institutlar tayyorligini</b> — ta’lim, qonunchilik, raqamli infratuzilma, malakali kadrlarni — o‘zi shakllantiradi. Demak, oqilona siyosat matritsaning yuqori qatoriga (A yoki B) chiqishga qaratiladi. O‘zbekistonda bu yo‘nalishda 2021-yilda SI texnologiyalarini jadal joriy etish bo‘yicha Prezident qarori, 2024-yilda esa SI texnologiyalarini rivojlantirish strategiyasi qabul qilingan.</p>
+
+  <h3>Simulyator: kelajak texnologiyasi startapi — pitch konstruktori</h3>
+  <p>Siz 2026-yilda startap asoschisisiz va investorlarga SI asosidagi g‘oyani taqdim etmoqchisiz. Parametrlarni tanlang — konstruktor pitch matnini tuzadi va «investor tekshiruvi» ko‘rsatkichlarini chiqaradi. Maqsad: realistik, foydali va mas’uliyatli g‘oya.</p>
+  <style>
+  .m14-pt{margin:18px 0;padding:18px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+  .m14-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+  .m14-f label{font-size:.82rem;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+  .m14-f select{font:500 .9rem var(--f-body);padding:8px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text)}
+  .m14-out{margin:14px 0;padding:14px 16px;border-radius:14px;border:1px dashed rgba(var(--accent-rgb),.5);background:rgba(var(--accent-rgb),.05);font-size:.93rem}
+  .m14-out p{margin:4px 0}
+  .m14-gauges{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .m14-gauges div{padding:10px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}
+  .m14-gauges small{display:block;color:var(--muted);font-size:.78rem}
+  .m14-gauges b{font:700 1.2rem var(--f-mono)}
+  .m14-gb{height:7px;border-radius:5px;background:var(--line);margin-top:6px;overflow:hidden}.m14-gb i{display:block;height:100%;transition:width .3s}
+  .m14-vd{margin:12px 0 0;padding:10px 14px;border-radius:12px;font-weight:600}
+  .m14-q{margin:8px 0 0;padding-left:1.2em;font-size:.9rem}.m14-q li{margin:3px 0}
+  </style>
+  <div class="m14-pt" id="m14-pt">
+    <div class="m14-f">
+      <label>Soha<select id="m14-xs"><option value="agro">🌾 Qishloq xo‘jaligi</option><option value="bank">🏦 Bank va mikromoliya</option><option value="savdo">🛒 Chakana savdo</option><option value="log">🚚 Logistika</option><option value="talim">🎓 Ta’lim</option><option value="sog">🏥 Sog‘liqni saqlash</option></select></label>
+      <label>SI texnologiyasi<select id="m14-xt"><option value="llm">Katta til modeli asosidagi yordamchi</option><option value="cv">Kompyuter ko‘rishi (tasvir tahlili)</option><option value="fc">Prognoz modeli (talab, xavf)</option><option value="agent">SI-agent: jarayonlarni avtomatlashtirish</option><option value="agi">«2028-yilda AGI chiqadi» farazi asosidagi mahsulot</option></select></label>
+      <label>Ma’lumot manbai<select id="m14-xm"><option value="own">O‘z mijozlari ma’lumoti (rozilik bilan)</option><option value="open">Ochiq davlat ma’lumotlari</option><option value="iot">Datchiklar / IoT</option><option value="bought">Manbasi noaniq sotib olingan baza</option></select></label>
+      <label>Daromad modeli<select id="m14-xr"><option value="saas">SaaS obuna</option><option value="tx">Tranzaksiyadan foiz</option><option value="b2g">Davlat buyurtmasi (B2G)</option><option value="free">Freemium</option></select></label>
+      <label>Inson nazorati<select id="m14-xh"><option value="crit">Har bir muhim qarorni inson tasdiqlaydi</option><option value="sample">Tanlab tekshiruv</option><option value="none">Nazorat yo‘q — to‘liq avtomat</option></select></label>
+    </div>
+    <div class="m14-out" id="m14-out"></div>
+    <div class="m14-gauges">
+      <div><small>Bozorga mosligi</small><b id="m14-g0"></b><div class="m14-gb"><i id="m14-i0" style="background:#10B981"></i></div></div>
+      <div><small>Texnologik realizm</small><b id="m14-g1"></b><div class="m14-gb"><i id="m14-i1" style="background:#60A5FA"></i></div></div>
+      <div><small>Huquqiy-axloqiy xavfsizlik</small><b id="m14-g2"></b><div class="m14-gb"><i id="m14-i2" style="background:#F59E0B"></i></div></div>
+      <div><small>Umumiy investor bahosi</small><b id="m14-g3"></b><div class="m14-gb"><i id="m14-i3" style="background:#8B5CF6"></i></div></div>
+    </div>
+    <div class="m14-vd" id="m14-vd"></div>
+    <ul class="m14-q" id="m14-q"></ul>
+    <p style="font-size:.8rem;color:var(--muted);margin:8px 0 0">Baholar — o‘quv maqsadidagi soddalashtirilgan ekspert qoidalari, real investitsiya tahlili emas.</p>
+  </div>
+  <script>
+  (function(){
+    var root=document.getElementById("m14-pt"); if(!root) return;
+    var $=function(id){return document.getElementById(id);};
+    var S={agro:["fermerlar hosildorlikni oldindan bilmaydi, kasallik va suv tanqisligi zararni oshiradi",{llm:1,cv:3,fc:3,agent:1,agi:0},{saas:2,tx:1,b2g:3,free:2},1],
+           bank:["kichik tadbirkorlarga kredit berishda xavfni baholash sekin va qimmat",{llm:2,cv:2,fc:3,agent:2,agi:0},{saas:3,tx:3,b2g:1,free:1},3],
+           savdo:["do‘konlarda ortiqcha zaxira va tovar yetishmasligi bir vaqtda kuzatiladi",{llm:2,cv:2,fc:3,agent:2,agi:0},{saas:3,tx:2,b2g:0,free:2},1],
+           log:["yuk tashishda bo‘sh qatnovlar va kechikishlar xarajatni oshiradi",{llm:1,cv:2,fc:3,agent:3,agi:0},{saas:3,tx:3,b2g:1,free:1},1],
+           talim:["talabalar individual yordam ololmaydi, o‘qituvchilar vaqti yetmaydi",{llm:3,cv:1,fc:2,agent:2,agi:0},{saas:2,tx:0,b2g:3,free:3},2],
+           sog:["poliklinikalarda tasvirlarni tahlil qilish uchun mutaxassislar yetishmaydi",{llm:2,cv:3,fc:2,agent:1,agi:0},{saas:2,tx:0,b2g:3,free:0},3]};
+    var T={llm:"katta til modeli asosidagi yordamchi so‘rovlarga javob beradi va hujjatlarni tahlil qiladi",cv:"kompyuter ko‘rishi tasvirlar (rasm, video, skan) bo‘yicha holatni aniqlaydi",fc:"prognoz modeli tarixiy ma’lumotlardan kelajakdagi talab yoki xavfni bashorat qiladi",agent:"SI-agent takrorlanuvchi jarayonlarni (buyurtma, rejalashtirish, hujjat aylanishi) avtomatlashtiradi",agi:"mahsulot yaqin yillarda «umumiy SI» paydo bo‘lishiga tayanadi"};
+    var M={own:["o‘z mijozlarining roziligi bilan yig‘ilgan ma’lumot",90,8],open:["ochiq davlat ma’lumotlari",70,10],iot:["datchiklar va IoT qurilmalari",80,9],bought:["manbasi noaniq sotib olingan baza",40,-45]};
+    var R={saas:"oylik obuna (SaaS)",tx:"har bir tranzaksiyadan foiz",b2g:"davlat buyurtmasi (B2G)",free:"bepul asosiy versiya + pullik qo‘shimchalar (freemium)"};
+    var H={crit:["har bir muhim qarorni inson tasdiqlaydi",20],sample:["natijalarni tanlab tekshirish",8],none:["inson nazoratisiz to‘liq avtomat",-25]};
+    function draw(){
+      var s=$("m14-xs").value,t=$("m14-xt").value,m=$("m14-xm").value,r=$("m14-xr").value,h=$("m14-xh").value, sec=S[s];
+      var fit=sec[1][t], rf=sec[2][r], stake=sec[3];
+      var bozor=Math.round(20+fit*17+rf*10);
+      var real=t==="agi"?12:Math.round(45+fit*10+(M[m][1]-40)*0.3);
+      var huq=Math.max(0,Math.min(100,60+M[m][2]+H[h][1]-(h==="none"?stake*10:0)+(stake>=3&&h==="crit"?5:0)));
+      bozor=Math.min(100,bozor); real=Math.min(100,real);
+      var tot=Math.round(bozor*0.3+real*0.35+huq*0.35);
+      [bozor,real,huq,tot].forEach(function(v,i){ $("m14-g"+i).textContent=v+"/100"; $("m14-i"+i).style.width=v+"%"; });
+      var nm=$("m14-xs").options[$("m14-xs").selectedIndex].text.replace(/^\S+\s/,"");
+      $("m14-out").innerHTML="";
+      [["Muammo",nm+" sohasida "+sec[0]+"."],["Yechim","Bizning yechimda "+T[t]+"."],["Ma’lumot","Model "+M[m][0]+" asosida ishlaydi."],["Daromad",R[r]+"."],["Mas’uliyat",H[h][0]+"."]].forEach(function(p){ var e=document.createElement("p"); var b=document.createElement("b"); b.textContent=p[0]+": "; e.appendChild(b); e.appendChild(document.createTextNode(p[1])); $("m14-out").appendChild(e); });
+      var vd=$("m14-vd"), q=[];
+      if(t==="agi") q.push("Investor: «AGI qachon paydo bo‘lishini hech kim bilmaydi. Bugun ishlaydigan texnologiyaga asoslangan reja qani?»");
+      if(fit<=1&&t!=="agi") q.push("Investor: «Nega aynan shu texnologiya? Bu sohada boshqa SI turi samaraliroq emasmi?»");
+      if(m==="bought") q.push("Yurist: «Ma’lumot qonuniy yig‘ilganmi? Shaxsga doir ma’lumotlar to‘g‘risidagi qonun talablariga rioya qilinganmi?»");
+      if(h==="none"&&stake>=2) q.push("Regulyator: «Odamlarga ta’sir qiluvchi qarorni xato bo‘lsa kim tuzatadi? Inson nazorati qayerda?»");
+      if(rf===0) q.push("Investor: «Bu daromad modeli ushbu sohaga mos emas — mijoz qanday to‘laydi?»");
+      if(!q.length) q.push("Investor: «Raqobatchilardan farqingiz nima va birinchi 100 mijozni qanday topasiz?» — yaxshi pitch uchun odatiy savol.");
+      vd.textContent=tot>=75?"✅ Investorlar qiziqdi: g‘oya realistik va mas’uliyatli.":tot>=55?"🟡 Qayta ishlang: g‘oyada kuchli tomonlar bor, lekin savollar ko‘p.":"🔴 Rad etildi: risklar yoki realizm muammosi jiddiy.";
+      vd.style.background=tot>=75?"rgba(16,185,129,.14)":tot>=55?"rgba(245,158,11,.14)":"rgba(239,68,68,.12)";
+      var u=$("m14-q"); u.innerHTML=""; q.forEach(function(x){ var li=document.createElement("li"); li.textContent=x; u.appendChild(li); });
+    }
+    root.querySelectorAll("select").forEach(function(e){ e.onchange=draw; });
+    draw();
+  })();
+  </script>
+
+  <div class="w-trials" data-title="Investor bo‘lib ko‘ring"><script type="application/json">
+  [{"t":"«AGI-buxgalter»","task":"<p>Startap: «2028-yilgacha AGI paydo bo‘ladi, shuning uchun biz hozirdan barcha buxgalterlarni almashtiruvchi to‘liq avtonom tizimga investitsiya so‘raymiz».</p>","predict":{"q":"Asosiy zaif joyi nimada?","o":["Biznes reja noaniq farazga tayangan","Buxgalteriya kerak emas","Narx juda past","Hech qanday zaif joyi yo‘q"],"a":0},"result":"Noaniq farazga tayanish","why":"AGI muddatlari bo‘yicha ilmiy konsensus yo‘q. Oqilona reja bugun ishlaydigan tor SI (hujjatlarni tanish, xatolarni aniqlash) bilan qiymat yaratadi va texnologiya rivojlangan sari kengayadi."},
+   {"t":"Agro-prognoz","task":"<p>Startap: «Sun’iy yo‘ldosh tasvirlari va ob-havo ma’lumotlari asosida paxta hosildorligini prognoz qiluvchi xizmat; fermerlarga obuna, hokimliklarga tahliliy hisobot».</p>","predict":{"q":"Texnologik realizm qanday?","o":["Yuqori: tor SI vazifasi, ma’lumot mavjud","Past: AGI kerak","Nol: qishloq xo‘jaligida SI ishlamaydi","Faqat LLM bilan bajariladi"],"a":0},"result":"Realizm yuqori","why":"Kompyuter ko‘rishi va prognoz modellari bunday vazifalarda dunyoda keng qo‘llaniladi. Asosiy savollar — ma’lumot sifati, mahalliy sharoitga moslash va fermerlar to‘lov qobiliyati."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Noto‘g‘ri tasavvur</th><th>Nima uchun xato</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>«Model ishonch bilan aytdi — demak to‘g‘ri»</td><td>Ishonchli ohang aniqlik belgisi emas: gallyutsinatsiya aynan shunday ko‘rinadi</td><td>Faktlar, raqamlar va manbalarni mustaqil tekshirish</td></tr>
+    <tr><td>«Modelni kattalashtirsak, cheksiz yaxshilanadi»</td><td>Kamayib boruvchi samaradorlik va resurs chegaralari</td><td>Har bir yaxshilanish keskin ko‘proq resurs talab qiladi</td></tr>
+    <tr><td>«Suhbatda inson kabi — demak AGI»</td><td>Tyuring testi faqat xulq-atvorni o‘lchaydi</td><td>AGI — keng doirada o‘rganish va umumlashtirish qobiliyati</td></tr>
+    <tr><td>«AGI aniq 2–3 yilda keladi» yoki «hech qachon kelmaydi»</td><td>Ikkala da’vo ham ilmiy konsensusga ega emas</td><td>Ssenariylar bilan ishlash, noaniqlikni tan olish</td></tr>
+    <tr><td>«SI chegaralari = SI foydasiz»</td><td>Tor SI allaqachon katta iqtisodiy qiymat yaratmoqda</td><td>Chegarani bilib, kuchli tomondan foydalanish</td></tr>
+    <tr><td>«Kelajak faqat texnologiyaga bog‘liq»</td><td>Institutlar, ta’lim va siyosat natijani belgilaydi</td><td>Texnologiya + institutlar tayyorligi = natija</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Katta model — statistik bashoratchi: kuchli, lekin gallyutsinatsiya, bilim kesimi, kontekst va mantiqiy cheklovlarga ega.</li>
+    <li>Masshtablash qonunlari: xato resurs oshgani sari kamayadi, lekin <b>kamayib boruvchi sur’atda</b>; Chinchilla — ~20 token/parametr.</li>
+    <li>To‘siqlar: texnik, resurs (energiya, chiplar, ma’lumot devori), iqtisodiy, ijtimoiy-huquqiy.</li>
+    <li>AGI — faraziy umumiy SI; yo‘nalishlar: masshtablash, neyro-simvolik, embodied, RL, kognitiv arxitekturalar, miya emulyatsiyasi.</li>
+    <li>Bahslar: Tyuring testi, «Xitoy xonasi», Moravek paradoksi.</li>
+    <li>2035 ssenariylari: SI tezligi × institutlar tayyorligi; mamlakat ikkinchisini o‘zi shakllantiradi.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">📊</span><b>Tahlilchi sifatida</b>SI tayyorlagan hisobotdagi har bir raqamni rasmiy manba (stat.uz, cbu.uz) bilan solishtiring.</div>
+    <div><span class="e">💼</span><b>Investor sifatida</b>«SI» so‘zi bor har bir startapdan so‘rang: qaysi ma’lumot, qaysi aniq vazifa, xatoni kim tuzatadi?</div>
+    <div><span class="e">🏛</span><b>Davlat xizmatchisi sifatida</b>Kadrlar tayyorlash va raqamli infratuzilma — 2035 ssenariylarining yuqori qatoriga chiqish kaliti.</div>
+  </div>
+  <div class="w-order" data-title="Ssenariy tahlili bosqichlari" data-desc="Ssenariy-tadqiqot loyihasini tayyorlash bosqichlarini tartibga keltiring."><script type="application/json">
+  ["Tadqiqot savoli va vaqt ufqini belgilash (masalan, 2035-yil)","Asosiy harakatlantiruvchi omillarni yig‘ish","Eng muhim va eng noaniq ikki omilni tanlash","2×2 matritsada to‘rt ssenariyni qurish","Har bir ssenariy uchun oqibat va ko‘rsatkichlarni yozish","Har qanday ssenariyda foydali bo‘ladigan choralarni tavsiya qilish"]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="14-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Gallyutsinatsiya nima?","o":["Modelning ishonchli ohangda noto‘g‘ri ma’lumot yaratishi","Modelning sekin ishlashi","Kontekst oynasining to‘lishi","Modelning internetga ulanishi"],"a":0,"e":"To‘qima faktlar, manbalar va raqamlar — eng xavfli chegara."},
+   {"q":"«Bilim kesimi» nimani bildiradi?","o":["Model o‘qitilgan ma’lumotlarning oxirgi sanasi","Model parametrlar soni","Kontekst oynasi hajmi","Modelning xatolik darajasi"],"a":0,"e":"Undan keyingi voqealarni model qo‘shimcha vositasiz bilmaydi."},
+   {"q":"Masshtablash qonunlarining iqtisodiy ma’nosi qaysi tamoyilga yaqin?","o":["Kamayib boruvchi chegaraviy samaradorlik","Talab qonuni","Pulning miqdoriy nazariyasi","Mutlaq ustunlik"],"a":0,"e":"Har bir qo‘shimcha resurs avvalgisidan kamroq yaxshilanish beradi."},
+   {"q":"Chinchilla tadqiqoti (2022) qanday xulosaga keldi?","o":["Berilgan hisoblashda parametr va ma’lumotni muvozanatlash kerak (~20 token/parametr)","Faqat parametrlarni ko‘paytirish yetarli","Ma’lumot hajmi ahamiyatsiz","Kichik modellar har doim yomon"],"a":0,"e":"Ko‘plab yirik modellar kam ma’lumotda o‘qitilgan bo‘lib chiqdi."},
+   {"q":"«Ma’lumot devori» nima?","o":["Sifatli ochiq inson matni zaxirasining cheklanganligi","Ma’lumotlar bazasidagi xavfsizlik devori","Kontekst oynasining chegarasi","Ma’lumot markazining jismoniy devori"],"a":0,"e":"Faqat ko‘proq ma’lumot bilan kattalashtirish imkoniyati cheklanadi."},
+   {"q":"Quyidagilardan qaysi biri resurs to‘sig‘i?","o":["Ma’lumot markazlarining energiya iste’moli","Gallyutsinatsiya","Tyuring testi","Neyro-simvolik yondashuv"],"a":0,"e":"Energiya, chiplar va ma’lumot — resurs to‘siqlari."},
+   {"q":"AGI’ning tor SI’dan asosiy farqi nimada?","o":["Keng doiradagi yangi vazifalarni o‘rganib bajara olishi","Faqat shaxmat o‘ynay olishi","Tezroq hisoblashi","Internetga ulanganligi"],"a":0,"e":"Umumlashtirish va yangi sohalarga moslashish — asosiy mezon."},
+   {"q":"Jon Serlning «Xitoy xonasi» tajribasi nimani ko‘rsatishga qaratilgan?","o":["Belgilar bilan ishlash ma’noni tushunish emasligini","Mashina xitoy tilini o‘rgana olmasligini","Tyuring testi mukammal ekanini","SI tarjimada xato qilishini"],"a":0,"e":"Sintaksis semantikaga teng emas — degan falsafiy dalil."},
+   {"q":"Moravek paradoksi nimani anglatadi?","o":["Inson uchun oson sensor-motor ishlar mashina uchun qiyin","Mashina har doim insondan aqlli","Robotlar arzonlashmoqda","Shaxmat mashina uchun qiyin"],"a":0,"e":"Yurish, ushlash, idrok — mashina uchun eng qiyin vazifalar qatorida."},
+   {"q":"2×2 ssenariy matritsasida mamlakat qaysi o‘qni o‘zi ko‘proq shakllantira oladi?","o":["Institutlar tayyorligi (ta’lim, qonun, infratuzilma)","Global SI texnologiyasi rivojlanish sur’ati","Ikkalasini ham to‘liq","Hech birini"],"a":0,"e":"Texnologiya global omil; institutlar — milliy siyosat sohasi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Katta til modelining ishlash mexanizmidan qaysi cheklovlar kelib chiqadi?</summary><p>Model keyingi tokenni bashorat qiluvchi statistik tizim. Shundan gallyutsinatsiya, bilim kesimi, kontekst cheklovi, uzun hisob-kitobdagi xatolar, sababiyatni tushunmaslik va beqarorlik kelib chiqadi.</p></details>
+    <details class="qa"><summary>Gallyutsinatsiyani kamaytirishning qanday usullari bor va ular nega yetarli emas?</summary><p>Qidiruv bilan boyitish (RAG), tashqi vositalar (kalkulyator, dastur), manba ko‘rsatish talabi. Ular xatoni kamaytiradi, lekin nolga tushirmaydi — muhim qarorda inson tekshiruvi zarur.</p></details>
+    <details class="qa"><summary>Masshtablash qonunlari nima va ular kamayib boruvchi samaradorlik bilan qanday bog‘liq?</summary><p>Xato parametrlar, ma’lumot va hisoblash oshgani sari darajali qonun bo‘yicha kamayadi. Har bir keyingi yaxshilanish uchun resursni bir necha barobar oshirish kerak — bu kamayib boruvchi chegaraviy samaradorlik.</p></details>
+    <details class="qa"><summary>Chinchilla tadqiqotining amaliy ahamiyati nimada?</summary><p>U berilgan hisoblash byudjetida optimal nisbat taxminan 20 token/parametr ekanini ko‘rsatdi va «faqat modelni kattalashtirish» strategiyasini «resursni muvozanatlash»ga o‘zgartirdi.</p></details>
+    <details class="qa"><summary>SI rivojlanishidagi resurs to‘siqlarini sanab bering.</summary><p>Energiya iste’moli, ilg‘or chiplar va ularning ta’minot zanjiri, sifatli ma’lumot zaxirasining cheklanganligi (ma’lumot devori), yuqori xarajatlar va malakali kadrlar tanqisligi.</p></details>
+    <details class="qa"><summary>AGI tushunchasini izohlang. Nima uchun uning yagona ta’rifi yo‘q?</summary><p>AGI — keng doiradagi yangi vazifalarni inson darajasida o‘rganib bajara oladigan faraziy SI. Intellektning o‘zi turlicha ta’riflanadi, o‘lchash mezonlari (iqtisodiy vazifalar, umumlashtirish, o‘rganish samaradorligi) bo‘yicha kelishuv yo‘q.</p></details>
+    <details class="qa"><summary>AGI’ga erishishning qaysi nazariy yo‘nalishlarini bilasiz?</summary><p>Masshtablash gipotezasi, neyro-simvolik SI, tanaga ega SI va dunyo modellari, kuchaytirib o‘qitish agentlari, kognitiv arxitekturalar, miyani emulyatsiya qilish.</p></details>
+    <details class="qa"><summary>Tyuring testi va «Xitoy xonasi» o‘rtasidagi bahs mohiyati nima?</summary><p>Tyuring testi xulq-atvor bo‘yicha baholaydi: inson kabi javob bersa — fikrlaydi. Serl esa belgilarni qoidalar bo‘yicha qayta ishlash ma’noni tushunish emasligini ta’kidlaydi.</p></details>
+    <details class="qa"><summary>AGI yo‘lidagi amaliy to‘siqlarga misollar keltiring.</summary><p>Kam misoldan umumlashtirish, uzoq muddatli rejalashtirish va xotira, sababiyat, baholash mezonlari yo‘qligi, moslashtirish va xavfsizlik, resurslar, huquqiy-ijtimoiy masalalar.</p></details>
+    <details class="qa"><summary>Ssenariy tahlili nima va «2035-yil iqtisodiyotida SI» uchun qanday quriladi?</summary><p>Noaniq kelajakni bir nechta muqobil manzara orqali o‘rganish usuli. Eng muhim va noaniq ikki omil (masalan, SI tezligi va institutlar tayyorligi) tanlanib, 2×2 matritsada to‘rt ssenariy quriladi, har biri uchun oqibat va choralar yoziladi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim topshirig‘i (6 soat): <b>«Topshiriq: Katta modellarning mavjud imkoniyatlarini tahlil qiling. Ularning texnologik chegaralarini aniqlang. AI rivojlanishiga to‘sqinlik qiluvchi texnik muammolarni ko‘rsating. Umumiy sun’iy intellekt (AGI) tushunchasini izohlang. AGIga erishish bilan bog‘liq nazariy masalalarni tahlil qiling. AGI rivojlanishidagi amaliy muammolarni aniqlang. AI rivojlanishining kelajakdagi ehtimoliy yo‘nalishlarini ssenariylar shaklida ishlab chiqing. Yakuniy loyiha “2035-yil iqtisodiyotida sun’iy intellekt” mavzusida ssenariy-tadqiqot loyihasini tayyorlang.»</b></p>
+  <ol class="num-list">
+    <li>Katta modellarning imkoniyat va chegaralari jadvalini tuzing (kamida 6 tadan), har biriga iqtisodiy misol keltiring.</li>
+    <li>Rivojlanish to‘siqlarini to‘rt guruhga (texnik, resurs, iqtisodiy, ijtimoiy-huquqiy) ajrating.</li>
+    <li>AGI bo‘yicha 3 ta nazariy yo‘nalish va 3 ta amaliy to‘siqni tahlil qiling.</li>
+    <li>Variantingizdagi soha uchun «2035-yil iqtisodiyotida sun’iy intellekt» ssenariy-tadqiqot loyihasini tayyorlang: 2×2 matritsa, har bir ssenariyning oqibatlari, kuzatuv ko‘rsatkichlari va 3 ta «har qanday ssenariyda foydali» tavsiya. Darsdagi pitch konstruktorida sohangiz uchun bitta startap g‘oyasini sinab, natijasini ilova qiling.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: ssenariy-tadqiqot uchun soha"><script type="application/json">
+  ["Bank tizimi va mikromoliya","Qishloq xo‘jaligi (paxta va g‘allachilik)","Bog‘dorchilik va meva-sabzavot eksporti","Chakana savdo va marketpleyslar","Logistika va yuk tashish","To‘qimachilik sanoati","Turizm va mehmonxona biznesi","Soliq ma’muriyati","Oliy ta’lim","Sog‘liqni saqlash xizmatlari","Davlat xizmatlari (my.gov.uz kabi platformalar)","Energetika va kommunal xizmatlar"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Imkoniyat va chegaralar jadvali to‘liq, misollar sohaga mos</td><td>1</td></tr>
+    <tr><td>To‘siqlar to‘g‘ri tasniflangan, AGI yo‘nalishlari va to‘siqlari asosli tahlil qilingan</td><td>1</td></tr>
+    <tr><td>Ssenariy matritsasi mantiqan to‘g‘ri, to‘rt ssenariy ham tavsiflangan</td><td>2</td></tr>
+    <tr><td>Faktlar manbalar bilan tasdiqlangan, uydirma raqamlar yo‘q; tavsiyalar amaliy</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Statistik bashoratchi</b>Katta model «to‘g‘ri eshitiladigan» matn yaratadi, to‘g‘rilikni kafolatlamaydi.</div>
+    <div><b>Texnik chegaralar</b>Gallyutsinatsiya, bilim kesimi, kontekst, uzun hisob, sababiyat, «qora quti».</div>
+    <div><b>Masshtablash</b>Xato kamayadi, lekin kamayib boruvchi sur’atda — har qadam qimmatlashadi.</div>
+    <div><b>Resurslar</b>Energiya, chiplar, ma’lumot devori, xarajat va iste’dod — o‘sishning iqtisodiy chegarasi.</div>
+    <div><b>AGI</b>Faraziy umumiy SI; ta’rif va muddat bo‘yicha konsensus yo‘q.</div>
+    <div><b>Yo‘nalishlar</b>Masshtablash, neyro-simvolik, embodied, RL, kognitiv arxitekturalar, miya emulyatsiyasi.</div>
+    <div><b>Bahslar</b>Tyuring testi, «Xitoy xonasi», Moravek paradoksi — «aqlli ko‘rinish» va «aqlli bo‘lish» farqi.</div>
+    <div><b>Ssenariylar</b>Kelajakni bashorat emas, tayyorgarlik yengadi: institutlarni kuchaytirish — har qanday ssenariyda foydali.</div>
+  </div>
+</section>

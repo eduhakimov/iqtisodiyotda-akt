@@ -1,0 +1,565 @@
+<!--meta
+{
+  "lead": "Uzum’dagi buyurtmangiz, bank kartangizdagi qoldiq, kutubxonadagi kitob, soliq idorasidagi deklaratsiya — bularning hammasi qayerdadir <b>ma’lumotlar bazasida</b> yotadi. Bu darsda Excel jadvali nega bir kun «sinib qolishini», ma’lumotlar qanday modellarda tashkil etilishini va ma’lumotlar bazasini boshqarish tizimi (MBBT) aynan qanday ishlarni bajarishini biznes-keyslar va simulyatorlar orqali o‘rganasiz.",
+  "goals": [
+    "ma’lumotlar bazasi, MBBT, jadval, yozuv, maydon, kalit tushunchalarini iqtisodiy misollar bilan tushuntira olasiz",
+    "oddiy fayl/jadval va ma’lumotlar bazasining farqini, ma’lumotlar anomaliyalarini ko‘rsata olasiz",
+    "ierarxik, tarmoq, relyatsion va NoSQL modellarini taqqoslab, biznes vazifasiga mosini tanlay olasiz",
+    "ma’lumotlar bazasini loyihalash bosqichlarini (konseptual, mantiqiy, fizik) va bog‘lanish turlarini (1:1, 1:N, M:N) farqlay olasiz",
+    "MBBTning asosiy vazifalari (DDL, DML, so‘rovlar, yaxlitlik, xavfsizlik, tranzaksiya, zaxira) va ACID xususiyatlarini izohlay olasiz",
+    "brauzerdagi SQLite’da birinchi SQL so‘rovlaringizni bajara olasiz"
+  ],
+  "z": "Ma’lumot — yangi neft",
+  "pyto": "Salom! Men Tanga 🪙 — startap ofisidagi maslahatchingizman. Bugun «ombor mudiri» rolini o‘ynaymiz: ma’lumotlarni tartib bilan joylasangiz, istalgan savolga bir soniyada javob topasiz. SQL oynalaridagi so‘rovlarni bemalol o‘zgartiring — <b>↺ Asl so‘rov</b> tugmasi hammasini joyiga qaytaradi."
+}
+-->
+<div class="hook"><b class="q">Nega do‘kon egasi «Excel’da hammasi bor» deb turib, savolga javob topa olmaydi?</b><p>Andijondagi kichik oziq-ovqat do‘koni savdoni Excel faylida yuritadi: har bir xarid — alohida qator, mijoz ismi va telefoni har safar qaytadan yoziladi. Bir yildan so‘ng faylda minglab qator bor, bitta mijozning telefoni uch xil yozilgan, ikki kassir bir vaqtda faylni ochib, birining o‘zgarishi o‘chib ketgan. Egasi oddiy savol beradi: <i>«Qaysi mijozlar oxirgi 3 oyda xarid qilmadi?»</i> — javob topish uchun butun kun ketadi. Banklar, soliq idorasi va marketpleyslar bunday muammoga duch kelmaydi, chunki ular <b>ma’lumotlar bazasi</b> va uni boshqaruvchi tizimdan foydalanadi. Bugun aynan shu «sirli» texnologiyani ochamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Ma’lumotlar bazasi (database, БД)","d":"Muayyan soha bo‘yicha o‘zaro bog‘langan, tartiblangan va kompyuterda saqlanadigan ma’lumotlar to‘plami. Masalan: do‘konning mijozlar, mahsulotlar va buyurtmalar bazasi."},
+   {"t":"MBBT (DBMS, СУБД)","d":"Ma’lumotlar bazasini boshqarish tizimi — bazani yaratish, to‘ldirish, so‘rov berish, himoyalash va tiklash uchun dasturiy ta’minot: PostgreSQL, MySQL, SQLite, MS SQL Server, Oracle, MS Access."},
+   {"t":"Jadval (table, relation)","d":"Relyatsion bazada bir turdagi obyektlar haqidagi ma’lumot: qatorlar va ustunlardan iborat. Masalan, «Mahsulotlar» jadvali."},
+   {"t":"Yozuv (record, row)","d":"Jadvaldagi bitta qator — bitta obyekt haqidagi to‘liq ma’lumot: bitta mahsulot, bitta mijoz, bitta buyurtma."},
+   {"t":"Maydon (field, column)","d":"Jadvaldagi ustun — obyektning bitta xususiyati: «narx», «shahar», «sana». Har bir maydonning turi bor: son, matn, sana."},
+   {"t":"Birlamchi kalit (Primary Key, PK)","d":"Har bir yozuvni yagona tarzda aniqlovchi maydon. Takrorlanmaydi va bo‘sh bo‘lmaydi: mijoz_id, STIR, pasport raqami."},
+   {"t":"Tashqi kalit (Foreign Key, FK)","d":"Boshqa jadvalning birlamchi kalitiga ishora qiluvchi maydon. U jadvallarni bog‘laydi: Buyurtmalar.mijoz_id → Mijozlar.id."},
+   {"t":"SQL","d":"Structured Query Language — relyatsion bazalar bilan ishlashning standart tili: SELECT, INSERT, UPDATE, DELETE, CREATE …"},
+   {"t":"Tranzaksiya (transaction)","d":"«Yo hammasi, yo hech narsa» tamoyili bilan bajariladigan amallar guruhi. Masalan, pul o‘tkazmasi: bir hisobdan yechish va boshqasiga qo‘shish."},
+   {"t":"Ma’lumotlar modeli","d":"Ma’lumotlarni tashkil etish va ular orasidagi bog‘lanishlarni ifodalash usuli: ierarxik, tarmoq, relyatsion, obyektga yo‘naltirilgan, NoSQL."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="MB va modellar" data-sub="4.1-mavzu">
+  <h2>Ma’lumotlar bazalari va ularni yaratish modellari</h2>
+  <p class="lead-p">Iqtisodiyotda har bir qaror ma’lumotga tayanadi: qancha tovar sotildi, qaysi mijoz qarzdor, qaysi filial zarar ko‘rmoqda. Ma’lumot qanchalik tartibli saqlansa, javob shunchalik tez va ishonchli bo‘ladi.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Ma’lumotlar bazasi (MB)</strong> — muayyan predmet sohasiga oid, ma’lum qoidalar asosida tashkil etilgan, o‘zaro bog‘langan va kompyuter xotirasida saqlanadigan ma’lumotlar majmui. <strong>Predmet soha</strong> — baza aks ettiradigan real dunyo qismi: do‘kon savdosi, bank hisoblari, talabalar kontingenti, soliq to‘lovchilar.</p></div>
+
+  <h3>Hayotda ma’lumotlar bazasi qayerda?</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">🏦</div><h4>Bank</h4><p>Mijozlar, hisob raqamlari, kartalar, har bir o‘tkazma — barchasi bazada. Mobil ilovadagi qoldiq — bazaga yuborilgan so‘rov natijasi.</p></div>
+    <div class="feature"><div class="ic">🛒</div><h4>Marketpleys</h4><p>Uzum yoki boshqa onlayn do‘konda mahsulotlar katalogi, narxlar, ombor qoldig‘i, buyurtma holati — bazadagi jadvallar.</p></div>
+    <div class="feature"><div class="ic">🧾</div><h4>Davlat xizmatlari</h4><p>Soliq to‘lovchilar reestri, my.gov.uz’dagi arizalar, elektron hisob-fakturalar — yirik davlat bazalari.</p></div>
+    <div class="feature"><div class="ic">🎓</div><h4>Universitet</h4><p>Talabalar, guruhlar, fanlar, baholar, kontrakt to‘lovlari — HEMIS kabi axborot tizimlari bazasida.</p></div>
+    <div class="feature"><div class="ic">📱</div><h4>Telefoningiz</h4><p>Kontaktlar, xabarlar tarixi va ko‘plab ilovalar ma’lumotni telefon ichidagi kichik bazada (ko‘pincha SQLite) saqlaydi.</p></div>
+    <div class="feature"><div class="ic">🏭</div><h4>Korxona</h4><p>Ombor, xodimlar, ish haqi, buxgalteriya (masalan, 1C kabi tizimlar) — hammasi baza ustiga qurilgan.</p></div>
+  </div>
+
+  <h3>Ma’lumot, axborot va bilim</h3>
+  <p>Iqtisodchi uchun muhim farq: <b>ma’lumot</b> (data) — xom faktlar («12.09, Aziz, guruch, 5 kg, 110 000»), <b>axborot</b> (information) — qayta ishlangan, ma’noga ega ma’lumot («sentyabrda guruch savdosi 20% oshdi»), <b>bilim</b> esa axborotdan chiqarilgan xulosa va qaror («oktyabrga guruch buyurtmasini ko‘paytirish kerak»). Ma’lumotlar bazasi — bu zanjirning birinchi, poydevor bo‘g‘ini.</p>
+
+  <h3>Nega oddiy jadval yetmaydi? Ma’lumotlar anomaliyalari</h3>
+  <p>Excel — ajoyib hisob-kitob vositasi, lekin u <b>ma’lumotlarni uzoq muddat, ko‘p foydalanuvchi bilan saqlash</b> uchun yaratilmagan. Hamma narsa bitta katta jadvalga yozilsa, ma’lumot takrorlanadi (<b>ortiqchalik</b>, redundancy) va uch xil «anomaliya» paydo bo‘ladi. Quyidagi simulyatorda o‘zingiz sinab ko‘ring.</p>
+
+  <div class="card" id="m04-anom">
+    <style>
+      #m04-anom .m04a-g{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+      @media (max-width:760px){#m04-anom .m04a-g{grid-template-columns:1fr}}
+      #m04-anom table{width:100%;border-collapse:collapse;font-size:.84rem}
+      #m04-anom th,#m04-anom td{border:1px solid var(--line);padding:5px 7px;text-align:left}
+      #m04-anom th{background:var(--surface-2);font-family:var(--f-mono);font-size:.76rem}
+      #m04-anom td.hl{background:rgba(var(--accent-rgb),.16)}
+      #m04-anom td.bad{background:rgba(220,38,38,.16);color:var(--bad);font-weight:600}
+      #m04-anom td.em{color:var(--muted);font-style:italic}
+      #m04-anom .m04a-t{font:700 .8rem var(--f-mono);color:var(--accent);margin:0 0 6px;letter-spacing:.04em}
+      #m04-anom .m04a-msg{margin-top:12px;padding:10px 14px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);font-size:.92rem}
+      #m04-anom .m04a-msg.bad{border-color:var(--bad)}
+      #m04-anom .m04a-msg.ok{border-color:var(--ok)}
+      #m04-anom .m04a-sub{font-size:.78rem;color:var(--text-2);margin:8px 0 4px}
+    </style>
+    <h4 style="margin-top:0">🧪 Anomaliyalar laboratoriyasi: «bitta katta jadval» va «bog‘langan jadvallar»</h4>
+    <div class="row" style="margin-bottom:12px">
+      <button class="btn sm m04a-b" data-a="upd" type="button">✏ Aziz telefonini o‘zgartirish</button>
+      <button class="btn sm m04a-b" data-a="del" type="button">🗑 Jasurning yagona xaridini o‘chirish</button>
+      <button class="btn sm m04a-b" data-a="ins" type="button">➕ Yangi mijoz (hali xarid qilmagan)</button>
+      <button class="btn sm m04a-r" type="button">↺ Boshlang‘ich holat</button>
+    </div>
+    <div class="m04a-g">
+      <div><p class="m04a-t">A) EXCEL USLUBI — BITTA JADVAL</p><div class="m04a-A"></div></div>
+      <div><p class="m04a-t">B) RELYATSION BAZA — 2 TA BOG‘LANGAN JADVAL</p><div class="m04a-B"></div></div>
+    </div>
+    <div class="m04a-msg">Tugmalardan birini bosing va ikki usulda nima sodir bo‘lishini solishtiring.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m04-anom'); if(!w) return;
+    var st, tried={};
+    function init(){ st={
+      mij:[{id:1,ism:'Aziz',tel:'90 111-22-33'},{id:2,ism:'Malika',tel:'93 444-55-66'},{id:3,ism:'Jasur',tel:'97 777-88-99'}],
+      xar:[{m:1,mah:'Guruch',sum:'110 000'},{m:2,mah:'Choy',sum:'36 000'},{m:1,mah:'Shokolad',sum:'45 000'},{m:3,mah:'Qahva',sum:'65 000'},{m:1,mah:'Un',sum:'19 000'}],
+      flat:null, mode:'', newA:false, newB:false };
+      st.flat=st.xar.map(function(x){ var c=st.mij.filter(function(m){return m.id===x.m;})[0]; return {ism:c.ism,tel:c.tel,mah:x.mah,sum:x.sum}; });
+    }
+    function rA(){
+      var h='<table><thead><tr><th>Mijoz</th><th>Telefon</th><th>Mahsulot</th><th>Summa</th></tr></thead><tbody>';
+      st.flat.forEach(function(r){ h+='<tr><td>'+r.ism+'</td><td class="'+(r.cls||'')+'">'+r.tel+'</td><td class="'+(r.mcls||'')+'">'+r.mah+'</td><td class="'+(r.mcls||'')+'">'+r.sum+'</td></tr>'; });
+      if(st.newA) h+='<tr><td class="hl">Sevara</td><td class="hl">99 000-11-22</td><td class="bad">???</td><td class="bad">???</td></tr>';
+      return h+'</tbody></table>';
+    }
+    function rB(){
+      var h='<div class="m04a-sub">Mijozlar (PK: id)</div><table><thead><tr><th>id</th><th>ism</th><th>telefon</th></tr></thead><tbody>';
+      st.mij.forEach(function(m){ h+='<tr><td>'+m.id+'</td><td>'+m.ism+'</td><td class="'+(m.cls||'')+'">'+m.tel+'</td></tr>'; });
+      if(st.newB) h+='<tr><td class="hl">4</td><td class="hl">Sevara</td><td class="hl">99 000-11-22</td></tr>';
+      h+='</tbody></table><div class="m04a-sub">Xaridlar (FK: mijoz_id → Mijozlar.id)</div><table><thead><tr><th>mijoz_id</th><th>mahsulot</th><th>summa</th></tr></thead><tbody>';
+      st.xar.forEach(function(x){ if(!x.gone) h+='<tr><td>'+x.m+'</td><td>'+x.mah+'</td><td>'+x.sum+'</td></tr>'; });
+      return h+'</tbody></table>';
+    }
+    function draw(msg,cls){ w.querySelector('.m04a-A').innerHTML=rA(); w.querySelector('.m04a-B').innerHTML=rB(); if(msg){ var d=w.querySelector('.m04a-msg'); d.className='m04a-msg '+(cls||''); d.innerHTML=msg; } }
+    function act(a){
+      init();
+      if(a==='upd'){
+        st.flat[0].tel='90 999-00-00'; st.flat[0].cls='hl'; st.flat[2].cls='bad'; st.flat[4].cls='bad';
+        st.mij[0].tel='90 999-00-00'; st.mij[0].cls='hl';
+        draw('<b>Yangilash anomaliyasi.</b> A jadvalda Aziz 3 ta qatorda uchraydi: kassir telefonni faqat bittasida o‘zgartirdi — endi bazada Azizning <b>ikki xil telefoni</b> bor, qaysi biri to‘g‘ri? B bazada telefon <b>faqat bir joyda</b> (Mijozlar jadvalida) saqlanadi, uni bir marta o‘zgartirish kifoya, barcha xaridlar avtomatik yangi ma’lumotga «ishora qiladi».','bad');
+      } else if(a==='del'){
+        st.flat.splice(3,1); st.xar[3].gone=true;
+        draw('<b>O‘chirish anomaliyasi.</b> A jadvalda Jasurning yagona xaridi o‘chirildi — u bilan birga <b>Jasurning o‘zi va telefoni ham yo‘qoldi</b>, endi unga aksiya haqida SMS yubora olmaysiz. B bazada faqat xarid yozuvi o‘chdi, mijoz «Mijozlar» jadvalida saqlanib qoldi.','bad');
+      } else if(a==='ins'){
+        st.newA=true; st.newB=true;
+        draw('<b>Qo‘shish anomaliyasi.</b> Sevara ro‘yxatdan o‘tdi, lekin hali hech narsa sotib olmadi. A jadvalda uni yozish uchun «Mahsulot» va «Summa» katakchalarini bo‘sh yoki soxta qiymat bilan to‘ldirishga majbursiz — hisobotlar buziladi. B bazada mijoz alohida jadvalga bemalol qo‘shiladi.','bad');
+      }
+      tried[a]=1; var n=Object.keys(tried).length;
+      if(n===3 && window.KG){ window.KG.setScore('m04-anom',3,3,'Anomaliyalar laboratoriyasi'); window.KG.toast('🎉 Uchala anomaliyani ham ko‘rdingiz!'); }
+    }
+    w.querySelectorAll('.m04a-b').forEach(function(b){ b.addEventListener('click',function(){ act(b.dataset.a); }); });
+    w.querySelector('.m04a-r').addEventListener('click',function(){ init(); draw('Boshlang‘ich holat. A jadvalda Aziz 3 marta takrorlangan — bu <b>ortiqchalik</b> (redundancy) belgisi.',''); });
+    init(); draw();
+  })();
+  </script>
+
+  <div class="table-wrap"><div class="cap">4.1-jadval. Fayl/elektron jadval va ma’lumotlar bazasi</div>
+  <table><thead><tr><th>Mezon</th><th>Elektron jadval (Excel fayli)</th><th>Ma’lumotlar bazasi + MBBT</th></tr></thead><tbody>
+    <tr><td>Takrorlanish</td><td>Bir xil ma’lumot ko‘p joyda yoziladi</td><td>Har fakt bir joyda, jadvallar kalitlar orqali bog‘lanadi</td></tr>
+    <tr><td>Bir vaqtda ishlash</td><td>Odatda bitta foydalanuvchi; nusxalar chalkashadi</td><td>Yuzlab foydalanuvchi bir vaqtda, to‘qnashuvlarsiz</td></tr>
+    <tr><td>Hajm</td><td>Varaqda qatorlar soni cheklangan (Excel’da 1 048 576 qator), katta faylda sekinlashadi</td><td>Millionlab va milliardlab yozuvlar, indekslar bilan tez qidiruv</td></tr>
+    <tr><td>Yaxlitlik</td><td>Narx katagiga matn yozib qo‘yish mumkin</td><td>Tur, cheklov va kalitlar noto‘g‘ri ma’lumotni rad etadi</td></tr>
+    <tr><td>Xavfsizlik</td><td>Fayl yoki varaq paroli</td><td>Har bir foydalanuvchi va jadval uchun alohida huquqlar</td></tr>
+    <tr><td>Tiklash</td><td>Fayl buzilsa — oxirgi nusxagacha hammasi yo‘qoladi</td><td>Jurnal (log), zaxira nusxa va tranzaksiyalar orqali tiklash</td></tr>
+    <tr><td>Qayerda qulay</td><td>Tezkor hisob-kitob, tahlil, diagramma</td><td>Uzoq muddatli, ko‘p foydalanuvchili hisob tizimi</td></tr>
+  </tbody></table></div>
+  <div class="callout tip"><span class="ct">Iqtisodchi uchun xulosa</span><p>Excel va baza raqib emas, <b>jamoadosh</b>. Amalda ma’lumot bazada saqlanadi, tahlil uchun esa kerakli qismi Excel’ga yoki BI-dashboardga eksport qilinadi. 2-ma’ruzadagi jadval ko‘nikmalaringiz shu yerda ham asqotadi.</p></div>
+
+  <h3>Ma’lumotlar modellari</h3>
+  <p><b>Ma’lumotlar modeli</b> — ma’lumotlar qanday tuzilma ko‘rinishida saqlanishi va ular orasidagi bog‘lanishlar qanday ifodalanishini belgilovchi qoidalar to‘plami. Tarixan bir necha model paydo bo‘lgan; har biri o‘z davrining texnik imkoniyatlari va biznes ehtiyojlariga javob bergan.</p>
+
+  <div class="tabs">
+    <div class="tab" data-label="Ierarxik">
+      <p><b>Ierarxik model</b> — ma’lumotlar <b>daraxt</b> ko‘rinishida: har bir element faqat <b>bitta</b> «ota»ga ega. 1960-yillarda paydo bo‘lgan (masalan, IBM’ning IMS tizimi). Tashkiliy tuzilma, fayllar papkasi, hisoblar rejasi bunga yaxshi mos keladi.</p>
+      <figure class="fig"><svg viewBox="0 0 560 190" role="img" aria-label="Ierarxik model sxemasi">
+        <g font-family="Inter, sans-serif" font-size="13" text-anchor="middle">
+          <rect x="215" y="12" width="130" height="34" rx="9" fill="rgba(16,185,129,.15)" stroke="#10B981"/><text x="280" y="34" fill="currentColor">Korxona</text>
+          <line x1="280" y1="46" x2="130" y2="80" stroke="#10B981"/><line x1="280" y1="46" x2="430" y2="80" stroke="#10B981"/>
+          <rect x="65" y="80" width="130" height="34" rx="9" fill="rgba(245,158,11,.15)" stroke="#F59E0B"/><text x="130" y="102" fill="currentColor">Savdo bo‘limi</text>
+          <rect x="365" y="80" width="130" height="34" rx="9" fill="rgba(245,158,11,.15)" stroke="#F59E0B"/><text x="430" y="102" fill="currentColor">Ombor</text>
+          <line x1="130" y1="114" x2="70" y2="146" stroke="#F59E0B"/><line x1="130" y1="114" x2="190" y2="146" stroke="#F59E0B"/><line x1="430" y1="114" x2="430" y2="146" stroke="#F59E0B"/>
+          <rect x="20" y="146" width="100" height="30" rx="8" fill="none" stroke="currentColor" opacity=".6"/><text x="70" y="166" fill="currentColor">Sotuvchi 1</text>
+          <rect x="140" y="146" width="100" height="30" rx="8" fill="none" stroke="currentColor" opacity=".6"/><text x="190" y="166" fill="currentColor">Sotuvchi 2</text>
+          <rect x="380" y="146" width="100" height="30" rx="8" fill="none" stroke="currentColor" opacity=".6"/><text x="430" y="166" fill="currentColor">Omborchi</text>
+        </g></svg><figcaption><b>4.1-rasm.</b> Ierarxik model: har bir tugunning bitta otasi bor</figcaption></figure>
+      <p><b>Afzalligi:</b> «yuqoridan pastga» qidiruv juda tez. <b>Kamchiligi:</b> «bir xodim ikki bo‘limda ishlaydi» kabi holatni ifodalash qiyin — ma’lumotni takrorlashga to‘g‘ri keladi.</p>
+    </div>
+    <div class="tab" data-label="Tarmoq">
+      <p><b>Tarmoq modeli</b> — ierarxiyaning kengaytmasi: element <b>bir nechta</b> «ota»ga ega bo‘lishi mumkin, ya’ni ixtiyoriy graf. 1960–70-yillarda CODASYL standarti asosida rivojlangan. «Ko‘pga-ko‘p» bog‘lanishlarni ifodalay oladi.</p>
+      <figure class="fig"><svg viewBox="0 0 560 170" role="img" aria-label="Tarmoq model sxemasi">
+        <g font-family="Inter, sans-serif" font-size="13" text-anchor="middle">
+          <rect x="40" y="20" width="130" height="34" rx="9" fill="rgba(16,185,129,.15)" stroke="#10B981"/><text x="105" y="42" fill="currentColor">Ta’minotchi A</text>
+          <rect x="390" y="20" width="130" height="34" rx="9" fill="rgba(16,185,129,.15)" stroke="#10B981"/><text x="455" y="42" fill="currentColor">Ta’minotchi B</text>
+          <rect x="40" y="116" width="130" height="34" rx="9" fill="rgba(245,158,11,.15)" stroke="#F59E0B"/><text x="105" y="138" fill="currentColor">Guruch</text>
+          <rect x="215" y="116" width="130" height="34" rx="9" fill="rgba(245,158,11,.15)" stroke="#F59E0B"/><text x="280" y="138" fill="currentColor">Un</text>
+          <rect x="390" y="116" width="130" height="34" rx="9" fill="rgba(245,158,11,.15)" stroke="#F59E0B"/><text x="455" y="138" fill="currentColor">Yog‘</text>
+          <g stroke="currentColor" opacity=".55"><line x1="105" y1="54" x2="105" y2="116"/><line x1="105" y1="54" x2="280" y2="116"/><line x1="455" y1="54" x2="280" y2="116"/><line x1="455" y1="54" x2="455" y2="116"/></g>
+        </g></svg><figcaption><b>4.2-rasm.</b> Tarmoq modeli: «Un» ikkala ta’minotchidan ham keladi</figcaption></figure>
+      <p><b>Afzalligi:</b> murakkab bog‘lanishlar takrorsiz. <b>Kamchiligi:</b> tuzilma murakkab, dasturchi ko‘rsatkichlar («yo‘llar») bo‘ylab qo‘lda harakatlanishi kerak; tuzilmani o‘zgartirish qiyin.</p>
+    </div>
+    <div class="tab" data-label="Relyatsion">
+      <p><b>Relyatsion model</b> — ma’lumotlar <b>jadvallar</b> (munosabatlar, relations) ko‘rinishida, jadvallar esa <b>kalitlar</b> orqali bog‘lanadi. 1970-yilda IBM xodimi Edgar Kodd (E. F. Codd) taklif qilgan. Bugungi kunda bank, savdo, buxgalteriya va davlat tizimlarining asosiy modeli. Tili — SQL.</p>
+      <figure class="fig"><svg viewBox="0 0 600 190" role="img" aria-label="Relyatsion model sxemasi">
+        <g font-family="Roboto Mono, monospace" font-size="12">
+          <rect x="15" y="20" width="170" height="130" rx="10" fill="rgba(16,185,129,.08)" stroke="#10B981"/>
+          <text x="100" y="40" text-anchor="middle" fill="#10B981" font-weight="700">Mijozlar</text>
+          <text x="28" y="66" fill="currentColor">🔑 id</text><text x="28" y="88" fill="currentColor">ism</text><text x="28" y="110" fill="currentColor">shahar</text><text x="28" y="132" fill="currentColor">telefon</text>
+          <rect x="215" y="20" width="170" height="130" rx="10" fill="rgba(245,158,11,.08)" stroke="#F59E0B"/>
+          <text x="300" y="40" text-anchor="middle" fill="#F59E0B" font-weight="700">Buyurtmalar</text>
+          <text x="228" y="66" fill="currentColor">🔑 id</text><text x="228" y="88" fill="currentColor">🔗 mijoz_id</text><text x="228" y="110" fill="currentColor">sana</text><text x="228" y="132" fill="currentColor">summa</text>
+          <rect x="415" y="20" width="170" height="130" rx="10" fill="rgba(96,165,250,.08)" stroke="#60A5FA"/>
+          <text x="500" y="40" text-anchor="middle" fill="#60A5FA" font-weight="700">To‘lovlar</text>
+          <text x="428" y="66" fill="currentColor">🔑 id</text><text x="428" y="88" fill="currentColor">🔗 buyurtma_id</text><text x="428" y="110" fill="currentColor">usul</text><text x="428" y="132" fill="currentColor">summa</text>
+          <path d="M215 84 C 200 84, 200 62, 185 62" fill="none" stroke="currentColor" opacity=".6"/>
+          <path d="M415 84 C 400 84, 400 62, 385 62" fill="none" stroke="currentColor" opacity=".6"/>
+          <text x="200" y="175" text-anchor="middle" fill="currentColor" font-size="11">1 : N</text><text x="400" y="175" text-anchor="middle" fill="currentColor" font-size="11">1 : N</text>
+        </g></svg><figcaption><b>4.3-rasm.</b> Relyatsion model: jadvallar tashqi kalitlar (🔗) orqali bog‘lanadi</figcaption></figure>
+      <p><b>Afzalligi:</b> sodda va tushunarli (jadval hammaga tanish), qat’iy matematik asos (to‘plamlar nazariyasi), kuchli so‘rov tili, yaxlitlik nazorati. <b>Kamchiligi:</b> juda katta, tuzilmasi tez o‘zgaradigan yoki «jadvalga sig‘maydigan» ma’lumotlarda (videolar, ijtimoiy tarmoq grafi) samaradorlik pasayishi mumkin.</p>
+    </div>
+    <div class="tab" data-label="Obyektga yo‘naltirilgan">
+      <p><b>Obyektga yo‘naltirilgan model</b> — ma’lumotlar dasturlashdagi kabi <b>obyektlar</b> ko‘rinishida saqlanadi: obyektning xususiyatlari (atributlar) va xatti-harakatlari (metodlar), vorislik. Murakkab tuzilmali ma’lumotlar (muhandislik loyihalari, multimedia) uchun qulay. Amalda ko‘p tizimlar <b>obyekt-relyatsion</b> yondashuvni qo‘llaydi (masalan, PostgreSQL relyatsion bazaga obyektlarga xos imkoniyatlarni qo‘shadi).</p>
+    </div>
+    <div class="tab" data-label="NoSQL">
+      <p><b>NoSQL</b> («Not only SQL») — 2000-yillarda internet kompaniyalarining ulkan va tez o‘zgaruvchan ma’lumotlari uchun keng tarqalgan modellar oilasi:</p>
+      <ul>
+        <li><b>Hujjatga yo‘naltirilgan</b> (MongoDB) — har bir yozuv JSON-hujjat: mahsulot kartasi turli xususiyatlarga ega bo‘lishi mumkin.</li>
+        <li><b>Kalit–qiymat</b> (Redis) — juda tez kesh: savatcha, sessiya, valyuta kursi.</li>
+        <li><b>Ustunli</b> (Cassandra, ClickHouse) — ulkan hajmdagi tahliliy ma’lumotlar, loglar.</li>
+        <li><b>Graf</b> (Neo4j) — bog‘lanishlar asosiy: ijtimoiy tarmoq, firibgarlik sxemalarini aniqlash.</li>
+      </ul>
+      <p>NoSQL relyatsion bazani «o‘ldirmadi»: banklar va buxgalteriya uchun qat’iy yaxlitlik muhim, shuning uchun ular asosan relyatsion MBBTdan foydalanadi. Katta loyihalarda ikkalasi birga ishlaydi.</p>
+    </div>
+  </div>
+
+  <div class="w-match" data-title="Vazifa va mos model"><script type="application/json">
+  [["Bank hisoblari va pul o‘tkazmalari (qat’iy yaxlitlik)","Relyatsion model"],["Korxonaning tashkiliy tuzilmasi daraxti","Ierarxik model"],["«Kim kimga pul o‘tkazgan» zanjiridan firibgarlik sxemasini topish","Graf (NoSQL) model"],["Har xil xususiyatli mahsulot kartochkalari katalogi","Hujjatga yo‘naltirilgan (NoSQL) model"],["Bir mahsulotni bir nechta ta’minotchi yetkazadi (1960–70-yillar tizimi)","Tarmoq modeli"]]
+  </script></div>
+
+  <h3>Relyatsion bazaning «anatomiyasi»</h3>
+  <div class="table-wrap"><div class="cap">4.2-jadval. «Mahsulotlar» jadvali namunasi (narxlar shartli)</div>
+  <table><thead><tr><th>id 🔑</th><th>nomi</th><th>toifa</th><th>narx</th><th>qoldiq</th></tr></thead><tbody>
+    <tr><td>1</td><td>Choy (ko‘k), 100 g</td><td>Ichimliklar</td><td>18 000</td><td>120</td></tr>
+    <tr><td>2</td><td>Qahva, 250 g</td><td>Ichimliklar</td><td>65 000</td><td>40</td></tr>
+    <tr><td>4</td><td>Guruch, 1 kg</td><td>Oziq-ovqat</td><td>22 000</td><td>200</td></tr>
+  </tbody></table></div>
+  <ul>
+    <li><b>Jadval</b> (relation) — «Mahsulotlar»; <b>qator</b> (yozuv, kortej, tuple) — bitta mahsulot; <b>ustun</b> (maydon, atribut) — «narx».</li>
+    <li><b>Domen</b> — maydon qabul qilishi mumkin bo‘lgan qiymatlar to‘plami: «narx» — musbat son, «toifa» — ruxsat etilgan ro‘yxatdan biri.</li>
+    <li><b>Birlamchi kalit</b> — «id»: ikki mahsulotning nomi bir xil bo‘lishi mumkin, lekin id hech qachon takrorlanmaydi. Tabiiy kalitlarga misol: STIR (soliq to‘lovchining identifikatsiya raqami), JSHSHIR, avtomobil davlat raqami.</li>
+    <li><b>Tashqi kalit</b> — boshqa jadvaldagi PK ga «havola». MBBT mavjud bo‘lmagan mijozga buyurtma yozishga yo‘l qo‘ymaydi — bu <b>havola yaxlitligi</b> (referential integrity).</li>
+  </ul>
+
+  <h3>Bog‘lanish turlari</h3>
+  <div class="grid c3">
+    <div class="card"><h4 style="margin-top:0">1 : 1</h4><p style="margin:0">Bir yozuvga ikkinchi jadvalda <b>faqat bitta</b> yozuv mos. Masalan: <i>Xodim — Mehnat shartnomasi</i>, <i>Korxona — STIR</i>.</p></div>
+    <div class="card"><h4 style="margin-top:0">1 : N</h4><p style="margin:0">Eng keng tarqalgani. Bitta mijoz — <b>ko‘p</b> buyurtma; bitta buyurtma — faqat bitta mijozniki. FK «ko‘p» tomonda turadi.</p></div>
+    <div class="card"><h4 style="margin-top:0">M : N</h4><p style="margin:0">Bitta buyurtmada ko‘p mahsulot, bitta mahsulot ko‘p buyurtmada. Uchinchi — <b>bog‘lovchi jadval</b> kerak: <i>BuyurtmaTarkibi(buyurtma_id, mahsulot_id, miqdor)</i>.</p></div>
+  </div>
+
+  <h3>Ma’lumotlar bazasini yaratish (loyihalash) bosqichlari</h3>
+  <p>Bino qurishdan oldin chizma chiziladi. Baza ham shunday: avval «nimani saqlaymiz?», keyin «qanday jadvallarda?», oxirida «qaysi MBBTda, qanday turlar va indekslar bilan?» degan savollarga javob beriladi.</p>
+  <ol class="steps">
+    <li><div class="st-title">Predmet sohani o‘rganish va talablarni yig‘ish</div><p>Buxgalter, sotuvchi, rahbar bilan suhbat: qanday hisobotlar kerak, qanday hujjatlar aylanadi, kim nimaga ruxsatga ega bo‘lishi kerak.</p></li>
+    <li><div class="st-title">Konseptual model (ER-diagramma)</div><p>Mohiyatlar (entity: Mijoz, Mahsulot, Buyurtma), ularning atributlari va bog‘lanishlari chiziladi. Bu bosqich MBBTga bog‘liq emas — «qog‘ozdagi xarita».</p></li>
+    <li><div class="st-title">Mantiqiy model</div><p>ER-diagramma jadvallarga aylantiriladi: PK va FK belgilanadi, M:N bog‘lanishlar bog‘lovchi jadvalga ajratiladi, <b>normallashtirish</b> orqali takrorlanishlar yo‘qotiladi.</p></li>
+    <li><div class="st-title">Fizik model</div><p>Aniq MBBT tanlanadi, maydon turlari (INTEGER, TEXT, DATE), indekslar, cheklovlar va xotirada joylashish belgilanadi; jadvallar SQL bilan yaratiladi.</p></li>
+    <li><div class="st-title">To‘ldirish, sinash va kuzatish</div><p>Namuna ma’lumotlar kiritiladi, so‘rovlar va hisobotlar sinab ko‘riladi, foydalanuvchi huquqlari va zaxira nusxa sozlanadi.</p></li>
+  </ol>
+
+  <div class="callout info"><span class="ct">Normallashtirish — qisqacha</span><p><b>Normallashtirish</b> — jadvallarni takrorlanish va anomaliyalardan xalos qilish jarayoni. <b>1NF:</b> har bir katakda bitta qiymat («Choy, Qahva» emas). <b>2NF:</b> har bir maydon butun kalitga bog‘liq. <b>3NF:</b> maydonlar bir-biriga emas, faqat kalitga bog‘liq (masalan, «mijoz shahri» buyurtmalar jadvalida emas, mijozlar jadvalida). Yuqoridagi simulyatorning B varianti — aynan normallashtirilgan baza.</p></div>
+
+  <div class="w-order" data-title="Loyihalash bosqichlarini tartiblang" data-desc="Kichik mebel sexi uchun baza yaratilmoqda. Bosqichlarni to‘g‘ri ketma-ketlikka keltiring."><script type="application/json">
+  ["Sex rahbari va buxgalter bilan suhbat: qanday hisobotlar kerak","ER-diagramma: Buyurtmachi, Mahsulot, Material, Buyurtma mohiyatlari","Jadvallar, PK/FK va normallashtirish","MBBT tanlash, maydon turlari va indekslarni belgilash","Namuna ma’lumotlar kiritib, so‘rovlarni sinash"]
+  </script></div>
+
+  <h3>Birinchi SQL so‘rovingiz</h3>
+  <p>Gap-so‘zdan amaliyotga! Pastdagi oynada brauzerning o‘zida haqiqiy SQLite bazasi ishlaydi. <code>SELECT</code> — «tanla», <code>FROM</code> — «qaysi jadvaldan», <code>WHERE</code> — «qaysi shart bilan». Avval so‘rovni bajaring, keyin topshiriqni yeching.</p>
+  <div class="w-sql" data-title="Mahsulotlar katalogi" data-desc="Topshiriq: faqat «Ichimliklar» toifasidagi mahsulotlarning nomi va narxini chiqaring. Maslahat: WHERE toifa = 'Ichimliklar'" data-rows="4">
+  <script type="text/plain" class="baza">
+CREATE TABLE Mahsulotlar (id INTEGER PRIMARY KEY, nomi TEXT NOT NULL, toifa TEXT, narx INTEGER CHECK (narx > 0), qoldiq INTEGER);
+INSERT INTO Mahsulotlar VALUES
+ (1,'Choy (ko‘k), 100 g','Ichimliklar',18000,120),
+ (2,'Qahva, 250 g','Ichimliklar',65000,40),
+ (3,'Mineral suv, 1 l','Ichimliklar',5000,300),
+ (4,'Guruch, 1 kg','Oziq-ovqat',22000,200),
+ (5,'Un, 2 kg','Oziq-ovqat',19000,150),
+ (6,'Paxta yog‘i, 1 l','Oziq-ovqat',24000,90),
+ (7,'Shokolad','Shirinliklar',15000,80),
+ (8,'Kir yuvish kukuni','Maishiy kimyo',56000,35);
+  </script>
+  <script type="text/plain" class="kod">
+SELECT * FROM Mahsulotlar;
+  </script>
+  <script type="text/plain" class="yechim">
+SELECT nomi, narx FROM Mahsulotlar WHERE toifa = 'Ichimliklar';
+  </script></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 4.1-mavzu"><script type="application/json">
+  [{"s":"Birlamchi kalit qiymati jadvalda takrorlanishi mumkin, agar ismlar har xil bo‘lsa.","a":false,"e":"PK hech qachon takrorlanmaydi va bo‘sh (NULL) bo‘lmaydi — u yozuvning «pasporti»."},
+   {"s":"Tashqi kalit 1:N bog‘lanishda «ko‘p» tomondagi jadvalda joylashadi.","a":true,"e":"Masalan, Buyurtmalar.mijoz_id — bitta mijozning ko‘p buyurtmasi bor."},
+   {"s":"M:N bog‘lanishni to‘g‘ridan-to‘g‘ri ikki jadval bilan ifodalash mumkin, uchinchi jadval kerak emas.","a":false,"e":"Relyatsion modelda M:N bog‘lovchi (oraliq) jadval orqali ikki dona 1:N ga ajratiladi."},
+   {"s":"Relyatsion modelni 1970-yilda Edgar Kodd taklif qilgan.","a":true,"e":"Kodd IBM’da ishlagan va relyatsion model nazariyasini maqolasida bayon qilgan."},
+   {"s":"Konseptual model aniq MBBTga (masalan, MySQL) bog‘liq bo‘ladi.","a":false,"e":"Konseptual (ER) model MBBTdan mustaqil. MBBT fizik loyihalashda tanlanadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="MBBT vazifalari" data-sub="4.2-mavzu">
+  <h2>Ma’lumotlar bazasini boshqarish tizimlarining asosiy vazifalari va xususiyatlari</h2>
+  <p class="lead-p">Baza — bu ombor, MBBT esa omborning <b>aqlli mudiri</b>: kim qaysi javonga kira olishini, tovar qanday kirib-chiqishini nazorat qiladi, hisob yuritadi va yong‘in bo‘lsa ham hujjatlarni qutqaradi.</p>
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Ma’lumotlar bazasini boshqarish tizimi (MBBT; DBMS, СУБД)</strong> — ma’lumotlar bazasini yaratish, yuritish, unga ko‘p foydalanuvchining birgalikda kirishini ta’minlash, ma’lumotlarni himoyalash va tiklash uchun mo‘ljallangan dasturiy va til vositalari majmui. Foydalanuvchi va dasturlar bazadagi fayllar bilan bevosita emas, <b>MBBT orqali</b> ishlaydi.</p></div>
+
+  <figure class="fig"><svg viewBox="0 0 640 170" role="img" aria-label="MBBT arxitekturasi">
+    <g font-family="Inter, sans-serif" font-size="13" text-anchor="middle">
+      <rect x="10" y="20" width="140" height="36" rx="9" fill="rgba(96,165,250,.12)" stroke="#60A5FA"/><text x="80" y="43" fill="currentColor">📱 Mobil ilova</text>
+      <rect x="10" y="66" width="140" height="36" rx="9" fill="rgba(96,165,250,.12)" stroke="#60A5FA"/><text x="80" y="89" fill="currentColor">🧾 Buxgalteriya</text>
+      <rect x="10" y="112" width="140" height="36" rx="9" fill="rgba(96,165,250,.12)" stroke="#60A5FA"/><text x="80" y="135" fill="currentColor">📊 Analitik (Excel/BI)</text>
+      <g stroke="currentColor" opacity=".5"><line x1="150" y1="38" x2="230" y2="84"/><line x1="150" y1="84" x2="230" y2="84"/><line x1="150" y1="130" x2="230" y2="84"/></g>
+      <text x="190" y="70" fill="currentColor" font-size="11" font-family="Roboto Mono, monospace">SQL</text>
+      <rect x="230" y="30" width="200" height="108" rx="14" fill="rgba(16,185,129,.14)" stroke="#10B981" stroke-width="2"/>
+      <text x="330" y="56" fill="#10B981" font-weight="700">MBBT</text>
+      <text x="330" y="80" fill="currentColor" font-size="11">so‘rovlarni tahlil · optimallash</text>
+      <text x="330" y="98" fill="currentColor" font-size="11">huquqlar · tranzaksiyalar</text>
+      <text x="330" y="116" fill="currentColor" font-size="11">jurnal · zaxira · tiklash</text>
+      <line x1="430" y1="84" x2="490" y2="84" stroke="currentColor" opacity=".5"/>
+      <path d="M490 50 q60 -16 120 0 v70 q-60 16 -120 0z" fill="rgba(245,158,11,.14)" stroke="#F59E0B"/>
+      <ellipse cx="550" cy="50" rx="60" ry="10" fill="rgba(245,158,11,.22)" stroke="#F59E0B"/>
+      <text x="550" y="92" fill="currentColor">💾 Baza fayllari</text>
+    </g></svg><figcaption><b>4.4-rasm.</b> Ilovalar bazaga to‘g‘ridan-to‘g‘ri emas, MBBT orqali murojaat qiladi</figcaption></figure>
+
+  <h3>MBBTning asosiy vazifalari</h3>
+  <div class="table-wrap"><div class="cap">4.3-jadval. MBBT vazifalari va biznesdagi ma’nosi</div>
+  <table><thead><tr><th>Vazifa</th><th>Nima qiladi</th><th>Biznesdan misol</th></tr></thead><tbody>
+    <tr><td><b>Ma’lumotlarni aniqlash</b> (DDL)</td><td>Jadvallar, maydonlar, turlar, kalitlar, cheklovlarni yaratadi va o‘zgartiradi</td><td>Yangi «Bonus kartalar» jadvalini qo‘shish</td></tr>
+    <tr><td><b>Ma’lumotlarni boshqarish</b> (DML)</td><td>Yozuv qo‘shish, o‘zgartirish, o‘chirish</td><td>Yangi buyurtma, narxni yangilash</td></tr>
+    <tr><td><b>So‘rovlarga javob berish</b></td><td>Kerakli ma’lumotni tez topadi, saralaydi, guruhlaydi, hisoblaydi</td><td>«Oktyabrdagi eng ko‘p sotilgan 5 mahsulot»</td></tr>
+    <tr><td><b>Yaxlitlikni ta’minlash</b></td><td>Turlar, NOT NULL, CHECK, UNIQUE, PK/FK orqali noto‘g‘ri ma’lumotni rad etadi</td><td>Manfiy narx yoki mavjud bo‘lmagan mijozga buyurtma kiritilmaydi</td></tr>
+    <tr><td><b>Xavfsizlik va kirish huquqlari</b> (DCL)</td><td>Foydalanuvchilarni autentifikatsiya qiladi, huquq beradi va cheklaydi</td><td>Kassir faqat sotuv kiritadi, ish haqi jadvalini ko‘ra olmaydi</td></tr>
+    <tr><td><b>Tranzaksiyalarni boshqarish</b> (TCL)</td><td>Amallar guruhini «yo hammasi, yo hech narsa» tarzida bajaradi</td><td>Pul o‘tkazmasi: yechish va qo‘shish birga</td></tr>
+    <tr><td><b>Parallel kirishni boshqarish</b></td><td>Ko‘p foydalanuvchi bir vaqtda ishlaganda to‘qnashuvlarni bloklash orqali hal qiladi</td><td>Ikki xaridor oxirgi bitta telefonni bir vaqtda sotib ololmaydi</td></tr>
+    <tr><td><b>Zaxira nusxa va tiklash</b></td><td>Jurnal (log) yuritadi, nusxa oladi, nosozlikdan keyin bazani tiklaydi</td><td>Server elektr o‘chgandan keyin ham to‘lovlar yo‘qolmaydi</td></tr>
+    <tr><td><b>Ma’lumotlar lug‘ati</b> (metama’lumot)</td><td>Baza tuzilmasi haqidagi ma’lumotni saqlaydi</td><td>Qaysi jadvalda qanday ustunlar borligini ko‘rish</td></tr>
+  </tbody></table></div>
+
+  <h3>SQL buyruqlari guruhlari</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">DDL — aniqlash</h4><p style="margin:0"><code>CREATE</code>, <code>ALTER</code>, <code>DROP</code> — tuzilma bilan ishlash.</p></div>
+    <div class="card"><h4 style="margin-top:0">DML — boshqarish</h4><p style="margin:0"><code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code> — ma’lumot bilan ishlash.</p></div>
+    <div class="card"><h4 style="margin-top:0">DCL — huquqlar</h4><p style="margin:0"><code>GRANT</code>, <code>REVOKE</code> — kimga nima ruxsat.</p></div>
+    <div class="card"><h4 style="margin-top:0">TCL — tranzaksiyalar</h4><p style="margin:0"><code>BEGIN</code>, <code>COMMIT</code>, <code>ROLLBACK</code> — tasdiqlash yoki bekor qilish.</p></div>
+  </div>
+  <p>Quyidagi oynada DDL va DML birga ishlaydi: jadval yaratiladi, yozuvlar qo‘shiladi, keyin so‘rov beriladi. Oxirgi qatordagi <code>INSERT</code> manfiy narx bilan — MBBT uni qanday qabul qilishini kuzating (<code>CHECK</code> cheklovi!).</p>
+  <div class="w-sql" data-bug data-title="DDL + DML: kichik baza yaratamiz" data-desc="▶ Bajarish tugmasini bosing. Keyin oxirgi INSERT dagi -5000 ni 5000 ga almashtirib, qayta bajaring." data-rows="12">
+  <script type="text/plain" class="kod">
+CREATE TABLE Xodimlar (
+  id INTEGER PRIMARY KEY,
+  ism TEXT NOT NULL,
+  lavozim TEXT,
+  oylik INTEGER CHECK (oylik > 0)
+);
+INSERT INTO Xodimlar VALUES (1, 'Rustam', 'Kassir', 4500000);
+INSERT INTO Xodimlar VALUES (2, 'Gulnoza', 'Sotuvchi', 4200000);
+INSERT INTO Xodimlar VALUES (3, 'Kamola', 'Menejer', 6000000);
+SELECT * FROM Xodimlar ORDER BY oylik DESC;
+INSERT INTO Xodimlar VALUES (4, 'Sardor', 'Sotuvchi', -5000);
+  </script></div>
+  <div class="callout note"><span class="ct">E’tibor bering</span><p>Xato chiqqanda ham oldingi qatorlar bajarilib bo‘lgan. MBBT faqat qoidaga zid yozuvni rad etdi — bu <b>yaxlitlik</b> vazifasi amalda. Oyliklar bu yerda shartli raqamlar.</p></div>
+
+  <h3>ACID: ishonchli MBBTning to‘rt xususiyati</h3>
+  <p>Bank, birja yoki soliq tizimi uchun «deyarli to‘g‘ri» degan tushuncha yo‘q. Tranzaksiyalar bilan ishlovchi MBBT quyidagi to‘rt xususiyatni kafolatlaydi:</p>
+  <div class="grid c2">
+    <div class="feature"><div class="ic">A</div><h4>Atomicity — bo‘linmaslik</h4><p>Tranzaksiya yo to‘liq bajariladi, yo umuman bajarilmaydi. Yarim o‘tkazma bo‘lmaydi.</p></div>
+    <div class="feature"><div class="ic">C</div><h4>Consistency — muvofiqlik</h4><p>Tranzaksiya bazani bir to‘g‘ri holatdan boshqa to‘g‘ri holatga o‘tkazadi; barcha qoida va cheklovlar saqlanadi.</p></div>
+    <div class="feature"><div class="ic">I</div><h4>Isolation — izolyatsiya</h4><p>Parallel tranzaksiyalar bir-birining «yarim tayyor» natijasini ko‘rmaydi.</p></div>
+    <div class="feature"><div class="ic">D</div><h4>Durability — barqarorlik</h4><p>COMMIT qilingan natija elektr o‘chsa ham, server qayta yonganda saqlanib qoladi.</p></div>
+  </div>
+
+  <p>Endi atomarlikni o‘z ko‘zingiz bilan ko‘ring. Do‘kon ta’minotchiga 2 000 000 so‘m o‘tkazmoqda (summalar shartli). O‘tkazma ikki qadamdan iborat: <b>do‘kon hisobidan yechish</b> va <b>ta’minotchi hisobiga qo‘shish</b>. Ular orasida server o‘chib qolsa nima bo‘ladi?</p>
+
+  <div class="card" id="m04-acid">
+    <style>
+      #m04-acid .m04t-acc{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:12px 0}
+      @media (max-width:640px){#m04-acid .m04t-acc{grid-template-columns:1fr}}
+      #m04-acid .m04t-box{padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);transition:.3s}
+      #m04-acid .m04t-box small{display:block;color:var(--text-2);font-size:.78rem}
+      #m04-acid .m04t-box b{font:700 1.25rem var(--f-mono)}
+      #m04-acid .m04t-box.flash{border-color:var(--accent);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.2)}
+      #m04-acid .m04t-box.ok b{color:var(--ok)} #m04-acid .m04t-box.bad b{color:var(--bad)}
+      #m04-acid .m04t-log{font:13px/1.6 var(--f-mono);background:var(--code-bg);color:#CFFFE3;border-radius:12px;padding:10px 14px;min-height:84px;white-space:pre-wrap}
+      #m04-acid .m04t-msg{margin-top:10px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);font-size:.92rem}
+      #m04-acid .m04t-msg.bad{border-color:var(--bad)} #m04-acid .m04t-msg.ok{border-color:var(--ok)}
+      #m04-acid label{display:inline-flex;gap:6px;align-items:center;font-size:.9rem;margin-right:12px;cursor:pointer}
+    </style>
+    <h4 style="margin-top:0">⚡ Tranzaksiya simulyatori: «Elektr o‘chdi!»</h4>
+    <div class="row">
+      <span style="font-size:.9rem;color:var(--text-2)">Rejim:</span>
+      <label><input type="radio" name="m04t-mode" value="no" checked> Tranzaksiyasiz</label>
+      <label><input type="radio" name="m04t-mode" value="tx"> BEGIN … COMMIT bilan</label>
+    </div>
+    <div class="m04t-acc">
+      <div class="m04t-box m04t-a"><small>🏪 Do‘kon hisobi</small><b>5 000 000</b></div>
+      <div class="m04t-box m04t-b"><small>🚚 Ta’minotchi hisobi</small><b>1 000 000</b></div>
+      <div class="m04t-box m04t-s"><small>Σ Jami pul (o‘zgarmasligi kerak!)</small><b>6 000 000</b></div>
+    </div>
+    <div class="row">
+      <button class="btn sm primary m04t-1" type="button">1️⃣ Do‘kondan 2 mln yechish</button>
+      <button class="btn sm m04t-2" type="button" disabled>2️⃣ Ta’minotchiga 2 mln qo‘shish</button>
+      <button class="btn sm m04t-x" type="button" disabled>⚡ Elektr o‘chdi!</button>
+      <button class="btn sm m04t-r" type="button">↺ Qaytadan</button>
+    </div>
+    <div class="m04t-log" style="margin-top:12px">-- jurnal (log) shu yerda chiqadi</div>
+    <div class="m04t-msg">Avval «Tranzaksiyasiz» rejimda 1-qadamni bosing, so‘ng «Elektr o‘chdi!» ni bosing. Keyin xuddi shuni tranzaksiya rejimida takrorlang.</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m04-acid'); if(!w) return;
+    var A,B,step,log,seen={};
+    function q(s){return w.querySelector(s);}
+    function f(n){return n.toLocaleString('ru-RU').replace(/ /g,' ');}
+    function mode(){return w.querySelector('input[name=m04t-mode]:checked').value;}
+    function draw(){
+      q('.m04t-a b').textContent=f(A); q('.m04t-b b').textContent=f(B);
+      var s=A+B, sb=q('.m04t-s'); sb.querySelector('b').textContent=f(s); sb.className='m04t-box m04t-s '+(s===6000000?'ok':'bad');
+      q('.m04t-log').textContent=log.join('\n');
+      q('.m04t-1').disabled=step!==0; q('.m04t-2').disabled=step!==1; q('.m04t-x').disabled=step!==1;
+    }
+    function msg(t,c){ var m=q('.m04t-msg'); m.className='m04t-msg '+(c||''); m.innerHTML=t; }
+    function flash(c){ var b=q(c); b.classList.add('flash'); setTimeout(function(){b.classList.remove('flash');},600); }
+    function reset(){ A=5000000; B=1000000; step=0; log=[mode()==='tx'?'-- Rejim: tranzaksiya bilan':'-- Rejim: tranzaksiyasiz (har bir buyruq darhol yoziladi)']; draw(); msg('1-qadamdan boshlang.',''); }
+    function mark(k){ seen[k]=1; if(seen.noCrash && seen.txCrash && window.KG){ window.KG.setScore('m04-acid',1,1,'Tranzaksiya simulyatori'); } }
+    q('.m04t-1').addEventListener('click',function(){
+      if(mode()==='tx') log.push('BEGIN TRANSACTION;');
+      log.push("UPDATE Hisoblar SET qoldiq = qoldiq - 2000000 WHERE nomi = 'Do‘kon';");
+      A-=2000000; step=1; flash('.m04t-a'); draw();
+      msg(mode()==='tx'?'Pul yechildi, lekin hali <b>tasdiqlanmagan</b> (COMMIT yo‘q). Boshqa foydalanuvchilar bu oraliq holatni ko‘rmaydi (izolyatsiya).':'Pul do‘kon hisobidan <b>darhol va qaytarib bo‘lmas</b> tarzda yechildi. Jami pul hozir 4 mln — tizim «oraliq» holatda.','');
+    });
+    q('.m04t-2').addEventListener('click',function(){
+      log.push("UPDATE Hisoblar SET qoldiq = qoldiq + 2000000 WHERE nomi = 'Ta’minotchi';");
+      B+=2000000; flash('.m04t-b');
+      if(mode()==='tx') log.push('COMMIT;  -- ikkala o‘zgarish birga, abadiy saqlandi ✅');
+      step=2; draw(); msg('✅ O‘tkazma muvaffaqiyatli. Jami pul yana 6 000 000 — baza muvofiq (consistent) holatda.','ok');
+    });
+    q('.m04t-x').addEventListener('click',function(){
+      log.push('⚡⚡⚡ SERVER O‘CHDI ⚡⚡⚡');
+      if(mode()==='tx'){
+        log.push('-- qayta ishga tushish: jurnalda COMMIT yo‘q tranzaksiya topildi');
+        log.push('ROLLBACK;  -- yarim bajarilgan o‘zgarish bekor qilindi');
+        A=5000000; step=2; draw(); flash('.m04t-a');
+        msg('🛡 <b>Atomarlik ishladi.</b> MBBT jurnal orqali tugallanmagan tranzaksiyani aniqladi va bekor qildi: pul joyida, jami 6 000 000. Mijoz o‘tkazmani shunchaki qayta yuboradi.','ok'); mark('txCrash');
+      } else {
+        step=2; draw();
+        msg('💸 <b>2 000 000 so‘m «havoga uchdi»!</b> Do‘kondan yechildi, ta’minotchiga kelmadi, jami pul 4 mln. Haqiqiy bankda bu — katta mojaro va sud ishi. Shuning uchun moliyaviy tizimlar faqat tranzaksiyalar bilan ishlaydi.','bad'); mark('noCrash');
+      }
+    });
+    q('.m04t-r').addEventListener('click',reset);
+    w.querySelectorAll('input[name=m04t-mode]').forEach(function(r){ r.addEventListener('change',reset); });
+    reset();
+  })();
+  </script>
+
+  <h3>MBBT xususiyatlari va turlari</h3>
+  <div class="table-wrap"><div class="cap">4.4-jadval. MBBTlarning tasnifi</div>
+  <table><thead><tr><th>Turi</th><th>Misollar</th><th>Qayerda qo‘llanadi</th></tr></thead><tbody>
+    <tr><td>Ish stoli (desktop), fayl-server</td><td>MS Access, LibreOffice Base</td><td>Kichik ofis, bitta-ikki foydalanuvchi, o‘quv loyihalari</td></tr>
+    <tr><td>Kliyent–server relyatsion</td><td>PostgreSQL, MySQL, MS SQL Server, Oracle Database</td><td>Bank, savdo tarmog‘i, ERP, davlat axborot tizimlari</td></tr>
+    <tr><td>Ichki o‘rnatilgan (embedded)</td><td>SQLite</td><td>Mobil ilovalar, brauzerlar, qurilmalar; shu darsdagi SQL oynalari ham SQLite’da ishlaydi</td></tr>
+    <tr><td>NoSQL</td><td>MongoDB, Redis, Cassandra, Neo4j</td><td>Katta veb-servislar, kesh, loglar, tavsiya tizimlari</td></tr>
+    <tr><td>Bulutli (DBaaS)</td><td>Bulut provayderlari taqdim etuvchi boshqariladigan bazalar</td><td>Startaplar, o‘zgaruvchan yuklama — keyingi, 5-ma’ruza mavzusi</td></tr>
+  </tbody></table></div>
+  <p>MBBT tanlashda iqtisodchi quyidagilarga qaraydi: <b>litsenziya narxi</b> (ochiq kodli — PostgreSQL, MySQL, SQLite — bepul; tijoriy tizimlar pullik), <b>masshtablanish</b> (foydalanuvchilar va ma’lumot hajmi o‘sganda), <b>ishonchlilik</b> (ACID, zaxira, replikatsiya), <b>xavfsizlik</b>, <b>mutaxassislar mavjudligi</b> va <b>boshqa tizimlar bilan integratsiya</b> (buxgalteriya, sayt, mobil ilova).</p>
+
+  <h3>Ma’lumotlarni tavsiflashning uch darajasi</h3>
+  <p>ANSI/SPARC arxitekturasi bo‘yicha baza uch darajada ko‘riladi: <b>tashqi</b> (har bir foydalanuvchi o‘ziga kerakli «ko‘rinish»ni ko‘radi: kassir — narxlarni, direktor — hisobotni), <b>konseptual</b> (butun bazaning yagona mantiqiy tuzilmasi) va <b>ichki</b> (diskda fizik saqlanishi). Bu ajratish tufayli diskdagi saqlash usulini o‘zgartirsangiz ham, ilovalar va hisobotlar o‘zgarmasdan ishlayveradi — bu <b>ma’lumotlarning mustaqilligi</b>.</p>
+
+  <div class="w-quiz" data-title="Vazifani taniy olasizmi?"><script type="application/json">
+  [{"q":"Kassir ish haqi jadvalini ocha olmaydi. Bu MBBTning qaysi vazifasi?","o":["Xavfsizlik va kirish huquqlarini boshqarish","Zaxira nusxa olish","Ma’lumotlarni aniqlash (DDL)","Normallashtirish"],"a":0,"e":"Huquqlar DCL buyruqlari (GRANT/REVOKE) bilan boshqariladi."},
+   {"q":"Ikki xaridor omborda qolgan oxirgi bitta mahsulotni bir soniyada buyurtma qildi; faqat biriga sotildi. Qaysi vazifa?","o":["Parallel kirishni boshqarish (izolyatsiya)","Ma’lumotlar lug‘ati","Eksport","DDL"],"a":0,"e":"MBBT bloklash mexanizmi orqali tranzaksiyalarni navbatga qo‘yadi."},
+   {"q":"<code>ALTER TABLE Mijozlar ADD email TEXT;</code> qaysi guruhga kiradi?","o":["DDL","DML","DCL","TCL"],"a":0,"e":"Tuzilmani o‘zgartirish — ma’lumotlarni aniqlash tili."},
+   {"q":"Server qayta yonganidan keyin tasdiqlangan to‘lovlar joyida. Bu ACID ning qaysi harfi?","o":["D — Durability","A — Atomicity","I — Isolation","C — Consistency"],"a":0,"e":"Barqarorlik: COMMIT qilingan natija nosozlikdan keyin ham saqlanadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato tasavvur yoki amal</th><th>Nima uchun noto‘g‘ri</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>«Excel fayli ham ma’lumotlar bazasi, MBBT kerak emas»</td><td>Ko‘p foydalanuvchi, yaxlitlik, huquqlar, tiklash yo‘q</td><td>Hisob tizimi — bazada, tahlil — Excel’da</td></tr>
+    <tr><td>Mijoz ismini birlamchi kalit qilish</td><td>Ismlar takrorlanadi va o‘zgaradi</td><td>Sun’iy kalit <code>id</code> yoki noyob tabiiy kalit (STIR)</td></tr>
+    <tr><td>Bitta katakka bir nechta qiymat: «Choy, Qahva, Un»</td><td>1NF buziladi, qidiruv va hisob imkonsiz</td><td>Har bir mahsulot — alohida qator (bog‘lovchi jadval)</td></tr>
+    <tr><td>Mijoz shahri va telefonini har bir buyurtmada qayta yozish</td><td>Ortiqchalik, yangilash anomaliyasi</td><td>Mijoz ma’lumoti — faqat Mijozlar jadvalida, buyurtmada — <code>mijoz_id</code></td></tr>
+    <tr><td>Summani matn sifatida saqlash: «110 000 so‘m»</td><td>SUM, saralash, taqqoslash ishlamaydi</td><td>Raqamli tur (INTEGER/NUMERIC), birlik — ustun nomida yoki hujjatda</td></tr>
+    <tr><td>«MBBT» va «ma’lumotlar bazasi»ni bir narsa deb hisoblash</td><td>Baza — ma’lumotlar, MBBT — ularni boshqaruvchi dastur</td><td>«PostgreSQL — MBBT; do‘kon bazasi — PostgreSQL ichida yaratilgan baza»</td></tr>
+    <tr><td>Zaxira nusxani o‘sha serverda saqlash</td><td>Disk yoki server ishdan chiqsa, nusxa ham yo‘qoladi</td><td>Nusxani boshqa joyda (boshqa disk, bulut) saqlash</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>MB — tartiblangan, bog‘langan ma’lumotlar; MBBT — ularni boshqaruvchi dastur (PostgreSQL, MySQL, SQLite…).</li>
+    <li>Bitta katta jadval → ortiqchalik → yangilash, o‘chirish, qo‘shish anomaliyalari.</li>
+    <li>Modellar: ierarxik (daraxt), tarmoq (graf), relyatsion (jadvallar + kalitlar), obyektga yo‘naltirilgan, NoSQL.</li>
+    <li>PK — yozuvning «pasporti»; FK — boshqa jadvalga havola; bog‘lanishlar 1:1, 1:N, M:N.</li>
+    <li>Loyihalash: talablar → konseptual (ER) → mantiqiy (jadvallar) → fizik (MBBT).</li>
+    <li>MBBT vazifalari: DDL, DML, so‘rov, yaxlitlik, huquqlar, tranzaksiya, parallel kirish, zaxira/tiklash. ACID.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">💳</span><b>Karta orqali to‘lov</b>Har bir to‘lov — bankning MBBTidagi tranzaksiya. Atomarlik tufayli pul «yarim yo‘lda» qolmaydi.</div>
+    <div><span class="e">📦</span><b>Marketpleys buyurtmasi</b>Mijoz, mahsulot va buyurtma — alohida jadvallar; «Buyurtmalarim» sahifasi — JOIN so‘rovi natijasi.</div>
+    <div><span class="e">🧾</span><b>Soliq hisoboti</b>Korxona STIR — tabiiy birlamchi kalit; u orqali deklaratsiyalar, hisob-fakturalar va to‘lovlar bog‘lanadi.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"SQLite — bu ma’lumotlar bazasini boshqarish tizimi.","a":true,"e":"SQLite — ichki o‘rnatiladigan (embedded) relyatsion MBBT."},
+   {"s":"Tashqi kalit havola qilayotgan yozuv mavjud bo‘lmasa ham, MBBT buni doim qabul qiladi.","a":false,"e":"FK cheklovi yoqilgan bo‘lsa, havola yaxlitligi buzilishiga yo‘l qo‘yilmaydi."},
+   {"s":"Normallashtirish ma’lumotlar takrorlanishini kamaytiradi.","a":true,"e":"Har bir fakt bir joyda saqlanadi — anomaliyalar yo‘qoladi."},
+   {"s":"ROLLBACK buyrug‘i tranzaksiyadagi o‘zgarishlarni tasdiqlaydi.","a":false,"e":"Tasdiqlash — COMMIT; ROLLBACK esa bekor qiladi."},
+   {"s":"Ierarxik modelda har bir tugun faqat bitta «ota»ga ega.","a":true,"e":"Bir nechta ota kerak bo‘lsa, tarmoq modeli ishlatilgan."},
+   {"s":"Graf bazalar o‘zaro bog‘lanishlar ko‘p bo‘lgan ma’lumotlar (pul o‘tkazmalari zanjiri) uchun qulay.","a":true,"e":"Firibgarlikni aniqlash, ijtimoiy tarmoqlar — graf modelning klassik sohalari."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="4-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Ma’lumotlar bazasini boshqarish tizimi (MBBT) — bu …","o":["bazani yaratish, yuritish, himoyalash va tiklash uchun dasturiy ta’minot","bazadagi barcha jadvallar to‘plami","faqat Excel fayllarini ochuvchi dastur","kompyuterning qattiq diski"],"a":0,"e":"Baza — ma’lumotlar; MBBT — ular ustidan boshqaruv."},
+   {"q":"Bitta katta jadvalda mijoz telefoni 3 joyda yozilgan va faqat bittasi o‘zgartirildi. Bu qanday anomaliya?","o":["Yangilash anomaliyasi","O‘chirish anomaliyasi","Qo‘shish anomaliyasi","Izolyatsiya"],"a":0,"e":"Bir fakt bir necha joyda bo‘lsa, ularni sinxron yangilash muammosi paydo bo‘ladi."},
+   {"q":"Relyatsion modelda ma’lumotlar qanday ko‘rinishda saqlanadi?","o":["O‘zaro kalitlar bilan bog‘langan jadvallar","Faqat daraxt","JSON-hujjatlar","Kalit–qiymat juftlari"],"a":0,"e":"Relyatsiya — jadval; bog‘lanish — PK/FK."},
+   {"q":"Quyidagilardan qaysi biri birlamchi kalit uchun eng yaroqli?","o":["Korxona STIR raqami","Mijoz ismi","Mahsulot narxi","Buyurtma sanasi"],"a":0,"e":"STIR noyob va o‘zgarmas; ism, narx, sana takrorlanadi."},
+   {"q":"«Bitta buyurtmada ko‘p mahsulot, bitta mahsulot ko‘p buyurtmada». Bog‘lanish turi va yechim?","o":["M:N — bog‘lovchi jadval orqali","1:1 — bitta jadval","1:N — FK mahsulotda","Bog‘lab bo‘lmaydi"],"a":0,"e":"M:N uchinchi jadval (BuyurtmaTarkibi) bilan ikki dona 1:N ga ajratiladi."},
+   {"q":"ER-diagramma loyihalashning qaysi bosqichiga xos?","o":["Konseptual","Fizik","Ekspluatatsiya","Zaxiralash"],"a":0,"e":"Konseptual model mohiyatlar va bog‘lanishlarni MBBTdan mustaqil ifodalaydi."},
+   {"q":"<code>GRANT SELECT ON Narxlar TO kassir;</code> buyrug‘i qaysi guruhga kiradi?","o":["DCL","DDL","DML","TCL"],"a":0,"e":"Huquq berish/olish — Data Control Language."},
+   {"q":"Pul o‘tkazmasining yarmi bajarilib server o‘chdi; qayta yonganda o‘zgarish bekor qilindi. Bu ACID ning qaysi xususiyati?","o":["Atomicity (bo‘linmaslik)","Durability","Isolation","Normallashtirish"],"a":0,"e":"Yo hammasi, yo hech narsa."},
+   {"q":"Mobil ilovalar ichida ko‘p qo‘llanadigan, alohida server talab qilmaydigan MBBT qaysi?","o":["SQLite","Oracle Database","MS SQL Server","Neo4j"],"a":0,"e":"SQLite — embedded MBBT, bitta fayl ko‘rinishida ishlaydi."},
+   {"q":"Bank hisoblari uchun odatda qaysi model tanlanadi va nega?","o":["Relyatsion — qat’iy yaxlitlik va ACID tranzaksiyalar uchun","Graf — chunki u eng yangi","Ierarxik — chunki daraxt tez","Kalit–qiymat — chunki u sodda"],"a":0,"e":"Moliyada muvofiqlik va tranzaksiyalar birinchi o‘rinda."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Ma’lumotlar bazasi va predmet soha nima? Iqtisodiyotdan misol keltiring.</summary><p>MB — muayyan sohaga oid tartiblangan, bog‘langan ma’lumotlar majmui. Predmet soha — baza aks ettiruvchi real dunyo qismi: masalan, savdo korxonasining mijozlar, mahsulotlar, buyurtmalar va to‘lovlari.</p></details>
+    <details class="qa"><summary>Ma’lumot, axborot va bilim qanday farqlanadi?</summary><p>Ma’lumot — xom faktlar; axborot — qayta ishlangan, ma’noli ma’lumot; bilim — axborotdan chiqarilgan xulosa va qaror qabul qilish asosi.</p></details>
+    <details class="qa"><summary>Elektron jadval bilan ishlashda qanday anomaliyalar yuzaga keladi?</summary><p>Yangilash (bir fakt bir necha joyda, sinxron o‘zgarmaydi), o‘chirish (yozuv bilan birga kerakli ma’lumot yo‘qoladi), qo‘shish (to‘liq bo‘lmagan ma’lumotni kiritib bo‘lmaydi) anomaliyalari.</p></details>
+    <details class="qa"><summary>Ierarxik, tarmoq va relyatsion modellarni taqqoslang.</summary><p>Ierarxik — daraxt, bitta ota; tarmoq — graf, bir nechta ota, murakkab navigatsiya; relyatsion — jadvallar va kalitlar, SQL tili, qat’iy matematik asos, bugungi asosiy model.</p></details>
+    <details class="qa"><summary>NoSQL bazalarning qanday turlari bor va ular qayerda qo‘llanadi?</summary><p>Hujjatga yo‘naltirilgan (katalog), kalit–qiymat (kesh, sessiya), ustunli (ulkan tahliliy ma’lumotlar), graf (bog‘lanishlar, firibgarlik tahlili).</p></details>
+    <details class="qa"><summary>Birlamchi va tashqi kalit nima? Havola yaxlitligi deganda nima tushuniladi?</summary><p>PK — yozuvni noyob aniqlovchi maydon; FK — boshqa jadvalning PK siga havola. Havola yaxlitligi — FK doim mavjud yozuvga ishora qilishi kerakligi.</p></details>
+    <details class="qa"><summary>1:1, 1:N va M:N bog‘lanishlarga misollar keltiring.</summary><p>1:1 — korxona va uning STIR guvohnomasi; 1:N — mijoz va uning buyurtmalari; M:N — buyurtmalar va mahsulotlar (bog‘lovchi jadval orqali).</p></details>
+    <details class="qa"><summary>Ma’lumotlar bazasini loyihalash bosqichlarini sanab bering.</summary><p>Talablarni yig‘ish → konseptual model (ER) → mantiqiy model (jadvallar, kalitlar, normallashtirish) → fizik model (MBBT, turlar, indekslar) → to‘ldirish va sinash.</p></details>
+    <details class="qa"><summary>MBBTning asosiy vazifalarini ayting.</summary><p>Ma’lumotlarni aniqlash (DDL), boshqarish (DML), so‘rovlarni bajarish, yaxlitlik, xavfsizlik va huquqlar (DCL), tranzaksiyalar (TCL), parallel kirish, zaxira va tiklash, ma’lumotlar lug‘ati.</p></details>
+    <details class="qa"><summary>ACID xususiyatlarini pul o‘tkazmasi misolida tushuntiring.</summary><p>A — yechish va qo‘shish birga yoki hech biri; C — jami pul o‘zgarmaydi, qoidalar saqlanadi; I — boshqalar oraliq holatni ko‘rmaydi; D — tasdiqlangan o‘tkazma nosozlikdan keyin ham saqlanadi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim topshirig‘i (6 soat): <b>«“Savdo korxonasi” uchun ma’lumotlar bazasi modelini ishlab chiqing, kamida quyidagi jadvallarni yarating: Mijozlar; Mahsulotlar; Xodimlar; Buyurtmalar; To‘lovlar. 1. Har bir jadvalning maydonlarini aniqlang. 2. Primary Key va Foreign Keylarni belgilang. 3. Jadvallar o‘rtasidagi bog‘lanishlarni aniqlang. 4. ER-diagramma yarating. 5. Kamida 10 ta namunaviy yozuv kiriting. 6. 5 ta ma’lumot qidirish so‘rovini ishlab chiqing.»</b></p>
+  <p>Ma’ruzadan so‘ng ishning <b>konseptual va mantiqiy qismini</b> bajaring (jadvallar va SQL-so‘rovlar 4-amaliy mashg‘ulotda yoziladi):</p>
+  <ol class="num-list">
+    <li>Variantingizdagi korxona uchun predmet sohani 5–7 gapda tavsiflang: kim xarid qiladi, nima sotiladi, kim sotadi, qanday to‘lanadi.</li>
+    <li>Talab qilingan 5 ta jadval (Mijozlar, Mahsulotlar, Xodimlar, Buyurtmalar, To‘lovlar) va variantingizga xos kamida 1 ta qo‘shimcha jadval uchun maydonlar ro‘yxatini tuzing: nomi, turi, cheklovi.</li>
+    <li>Har bir jadvalda PK ni, bog‘lovchi maydonlarda FK ni belgilang; M:N bog‘lanish bo‘lsa, bog‘lovchi jadval qo‘shing.</li>
+    <li>ER-diagrammani chizing (draw.io, Excalidraw yoki qog‘ozda) va bog‘lanish turlarini (1:1, 1:N, M:N) yozib qo‘ying.</li>
+    <li>Variantingiz uchun bitta «anomaliyali» Excel jadvali misolini va uning normallashtirilgan ko‘rinishini taqqoslab ko‘rsating.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: korxona turi"><script type="application/json">
+  ["Oziq-ovqat do‘koni (mahalla supermarketi) — qo‘shimcha jadval: Ta’minotchilar.","Dorixona — qo‘shimcha jadval: Retseptlar (dori — retsept M:N).","Kitob do‘koni — qo‘shimcha jadval: Mualliflar (kitob — muallif M:N).","Maishiy texnika do‘koni — qo‘shimcha jadval: Kafolat talonlari (1:1).","Kiyim-kechak butigi — qo‘shimcha jadval: O‘lchamlar va ranglar.","Qurilish mollari do‘koni — qo‘shimcha jadval: Yetkazib berish.","Mebel sexi do‘koni — qo‘shimcha jadval: Materiallar (mahsulot — material M:N).","Avtoehtiyot qismlari do‘koni — qo‘shimcha jadval: Avtomobil modellari (mos kelish M:N).","Telefon va aksessuarlar do‘koni — qo‘shimcha jadval: IMEI-seriya raqamlari.","Gul va sovg‘alar do‘koni — qo‘shimcha jadval: Kuryerlar.","Kanselyariya va o‘quv qurollari do‘koni — qo‘shimcha jadval: Ulgurji mijozlar (maktablar).","Onlayn hunarmandchilik do‘koni (Telegram-do‘kon) — qo‘shimcha jadval: Ustalar (sotuvchilar)."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Predmet soha tavsifi va jadvallar maydonlari to‘liq, turlari to‘g‘ri</td><td>1</td></tr>
+    <tr><td>PK va FK to‘g‘ri belgilangan, M:N bog‘lovchi jadval orqali hal qilingan</td><td>1,5</td></tr>
+    <tr><td>ER-diagramma aniq, bog‘lanish turlari ko‘rsatilgan</td><td>1,5</td></tr>
+    <tr><td>Anomaliya va normallashtirish misoli asosli tushuntirilgan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>MB va MBBT</b>Baza — tartiblangan ma’lumotlar; MBBT — ularni yaratuvchi, himoyalovchi va tiklovchi dastur.</div>
+    <div><b>Excel ≠ baza</b>Bitta katta jadval ortiqchalik va uch xil anomaliyaga olib keladi.</div>
+    <div><b>Modellar</b>Ierarxik, tarmoq, relyatsion, obyektga yo‘naltirilgan, NoSQL — har biri o‘z vazifasiga mos.</div>
+    <div><b>Kalitlar</b>PK — yozuvning «pasporti», FK — jadvallar orasidagi «ko‘prik».</div>
+    <div><b>Bog‘lanishlar</b>1:1, 1:N, M:N; M:N — bog‘lovchi jadval orqali.</div>
+    <div><b>Loyihalash</b>Talablar → ER → jadvallar va normallashtirish → MBBT va fizik tuzilma.</div>
+    <div><b>MBBT vazifalari</b>DDL, DML, so‘rov, yaxlitlik, huquqlar, tranzaksiya, parallel kirish, zaxira.</div>
+    <div><b>ACID</b>Atomarlik, muvofiqlik, izolyatsiya, barqarorlik — moliyaviy ishonch kafolati.</div>
+  </div>
+</section>

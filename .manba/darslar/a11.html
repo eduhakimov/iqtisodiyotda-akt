@@ -1,0 +1,369 @@
+<!--meta
+{
+  "lead": "Ota-onangiz kommunal to‘lov uchun navbatda turgan, siz esa uni telefonda 20 soniyada to‘laysiz. Bu shunchaki «qulayroq» emas — bu <b>paradigma almashinuvi</b>: iqtisodiyotning butun bir qismi yangi texnologik mantiqqa o‘tdi. Bugungi amaliyotda texnologik paradigmalar qanday almashishini tahlil qilasiz, yangi xizmat bozorga qanday tarqalishini <b>Bass modeli</b> simulyatorida prognoz qilasiz va SI qanday yangi paradigmani boshlab berayotganini muhokama qilasiz.",
+  "goals": [
+    "paradigma, texnologik paradigma va texnik-iqtisodiy paradigma tushunchalarini farqlay olasiz",
+    "Karlota Peresning beshta texnologik inqilobini va ularning asosiy texnologiyalarini xronologik tartibda ayta olasiz",
+    "innovatsiyalar diffuziyasi (S-egri chiziq, Rojers toifalari) va buzuvchi innovatsiya g‘oyalarini real misollarga qo‘llay olasiz",
+    "Bass diffuziya modeli bilan yangi raqamli xizmatga talabni davrlar bo‘yicha hisoblay olasiz",
+    "SI rivojidagi paradigmalar almashinuvini (qoidalar → mashinali o‘qitish → chuqur o‘qitish → poydevor modellar) tahlil qila olasiz"
+  ],
+  "z": "Eski xarita yangi hududni ko‘rsatmaydi",
+  "pyto": "Bugungi qoida: har bir texnologiyani <b>uch savol</b> bilan tahlil qiling — 1) U qaysi eski cheklovni yo‘q qiladi? 2) Unga qanday infratuzilma va qoidalar kerak? 3) Kim yutadi, kim yutqazadi? 🪙"
+}
+-->
+<div class="hook"><b class="q">Nega ba’zi kompaniyalar eng yaxshi mahsulotga ega bo‘lsa ham yo‘qolib ketadi?</b><p>Bir vaqtlar fotoplyonka va fotoapparat bozorida ulkan kompaniyalar hukmron edi. Ular sifatli plyonka ishlab chiqarishni juda yaxshi bilardi. Lekin raqamli kamera, keyin esa smartfon kamerasi paydo bo‘lgach, o‘yin qoidalari o‘zgardi: endi plyonka emas, sensor va dasturiy ta’minot muhim edi. Eski paradigmada «eng yaxshi» bo‘lish yangi paradigmada omon qolishni kafolatlamaydi. Bugun SI ham ko‘plab sohalarda xuddi shunday «qoidalar almashinuvi»ni boshlamoqda.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Paradigma","d":"Ma’lum davrda hukmron bo‘lgan fikrlash namunasi, muammolarni qo‘yish va hal qilish usullari tizimi. Atamani fan falsafasida T. Kun («Ilmiy inqiloblar tuzilishi», 1962) ommalashtirgan."},
+   {"t":"Texnologik paradigma","d":"Muayyan texnologik muammolarni hal qilishning andozasi: qaysi tamoyillar, materiallar va yondashuvlar ishlatiladi (G. Dosi, 1982)."},
+   {"t":"Texnik-iqtisodiy paradigma","d":"Yangi asosiy texnologiyalar butun iqtisodiyotni, tashkiliy shakllarni va boshqaruv usullarini qayta tuzadigan «umumiy aql» (K. Peres)."},
+   {"t":"Kondratyev to‘lqinlari","d":"N. Kondratyev 1920-yillarda ilgari surgan, taxminan 40–60 yillik uzun iqtisodiy sikllar g‘oyasi. Ilmiy jihatdan bahsli, lekin texnologik davrlarni tahlil qilishda ishlatiladi."},
+   {"t":"S-egri chiziq","d":"Yangilik avval sekin tarqaladi, keyin tezlashadi, oxirida to‘yinadi — jami foydalanuvchilar grafigi S harfiga o‘xshaydi."},
+   {"t":"Innovatsiyalar diffuziyasi","d":"E. Rojers nazariyasi: yangilikni qabul qiluvchilar 5 toifaga bo‘linadi — innovatorlar, ilk qabul qiluvchilar, ilk ko‘pchilik, kech ko‘pchilik, ortda qoluvchilar."},
+   {"t":"Bass modeli","d":"F. Bass (1969) taklif qilgan yangi mahsulot tarqalishi modeli: p — innovatsiya (reklama) koeffitsiyenti, q — taqlid («og‘izdan-og‘izga») koeffitsiyenti, M — bozor salohiyati."},
+   {"t":"Buzuvchi innovatsiya","d":"Boshida sodda va arzon bo‘lgan, bozorning chetidan kirib, vaqt o‘tib yetakchilarni siqib chiqaradigan yangilik (K. Kristensen, 1997)."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <p>Iqtisodchi Karlota Peres (Carlota Perez) 2002-yilda chop etilgan kitobida XVIII asr oxiridan buyon beshta <b>texnologik inqilob</b>ni ajratgan. Har biri yangi arzon «asosiy resurs», yangi infratuzilma va yangi tashkiliy model bilan keladi — ya’ni yangi <b>texnik-iqtisodiy paradigma</b>ni shakllantiradi. Sanalar — har bir inqilobning ramziy «boshlanish nuqtasi».</p>
+  <div class="table-wrap"><div class="cap">11.1-jadval. K. Peres bo‘yicha beshta texnologik inqilob</div>
+  <table><thead><tr><th>№</th><th>Boshlanish</th><th>Inqilob</th><th>Asosiy texnologiya va infratuzilma</th><th>Yangi tashkiliy mantiq</th></tr></thead><tbody>
+    <tr><td>1</td><td>1771</td><td>Sanoat inqilobi (Angliya)</td><td>Mexanizatsiyalashgan to‘qimachilik fabrikasi, kanallar</td><td>Fabrika tizimi</td></tr>
+    <tr><td>2</td><td>1829</td><td>Bug‘ va temir yo‘llar davri</td><td>Bug‘ mashinasi, temir yo‘l, telegraf</td><td>Milliy bozorlar, aksiyadorlik jamiyatlari</td></tr>
+    <tr><td>3</td><td>1875</td><td>Po‘lat, elektr va og‘ir sanoat davri</td><td>Arzon po‘lat, elektr tarmoqlari, telefon</td><td>Yirik korporatsiyalar, ilmiy laboratoriyalar</td></tr>
+    <tr><td>4</td><td>1908</td><td>Neft, avtomobil va ommaviy ishlab chiqarish davri</td><td>Ichki yonuv dvigateli, avtomobil, yo‘llar, neft</td><td>Konveyer, ommaviy iste’mol</td></tr>
+    <tr><td>5</td><td>1971</td><td>Axborot va telekommunikatsiyalar davri</td><td>Mikroprotsessor, kompyuter, internet, mobil aloqa</td><td>Tarmoqlar, platformalar, raqamli xizmatlar</td></tr>
+  </tbody></table></div>
+  <p>Ko‘plab tadqiqotchilar SI va katta modellarni beshinchi inqilobning yangi bosqichi yoki <b>yangi paradigma boshlanishi</b> deb muhokama qilmoqda — bu savolga hali yakuniy javob yo‘q. Yangi texnologiya tarqalishi esa odatda <b>S-egri chiziq</b> bo‘yicha boradi va foydalanuvchilar Rojers toifalariga bo‘linadi:</p>
+  <div class="table-wrap"><div class="cap">11.2-jadval. Rojers bo‘yicha yangilikni qabul qiluvchilar toifalari</div>
+  <table><thead><tr><th>Toifa</th><th>Ulushi</th><th>Xususiyati</th><th>Mobil to‘lov misolida</th></tr></thead><tbody>
+    <tr><td>Innovatorlar</td><td>2,5%</td><td>Xavfga tayyor, texnologiya ishqibozlari</td><td>Ilovani birinchi kuni o‘rnatgan IT-talabalar</td></tr>
+    <tr><td>Ilk qabul qiluvchilar</td><td>13,5%</td><td>Fikr yetakchilari, foydani tez ko‘radi</td><td>Yosh tadbirkorlar, blogerlar</td></tr>
+    <tr><td>Ilk ko‘pchilik</td><td>34%</td><td>Amaliy, boshqalar sinab ko‘rgach qo‘shiladi</td><td>Do‘stlari tavsiya qilgan talabalar va xodimlar</td></tr>
+    <tr><td>Kech ko‘pchilik</td><td>34%</td><td>Shubhali, zarurat yoki bosim bilan qo‘shiladi</td><td>Kommunal to‘lovlar faqat ilovada qulay bo‘lgach</td></tr>
+    <tr><td>Ortda qoluvchilar</td><td>16%</td><td>An’anaviy usulni afzal ko‘radi</td><td>Naqd pulni afzal ko‘ruvchi keksa avlod vakillari</td></tr>
+  </tbody></table></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Peres bo‘yicha beshinchi texnologik inqilob mikroprotsessor bilan bog‘liq.","a":true,"e":"1971-yil — birinchi tijoriy mikroprotsessor; axborot va telekommunikatsiyalar davri."},
+   {"s":"Rojers nazariyasida ilk ko‘pchilik va kech ko‘pchilik birgalikda taxminan 68% ni tashkil etadi.","a":true,"e":"34% + 34% = 68%."},
+   {"s":"S-egri chiziqda yangi foydalanuvchilar soni doimo bir xil tezlikda o‘sadi.","a":false,"e":"Avval sekin, o‘rtada tez, oxirida yana sekin — shuning uchun S shakli."},
+   {"s":"Buzuvchi innovatsiya ko‘pincha boshida yetakchilar uchun «jiddiy bo‘lmagan» ko‘rinadi.","a":true,"e":"U bozorning chetidagi, kam talabchan mijozlardan boshlanadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Paradigmalar o‘zgarishi" data-sub="11-amaliy">
+  <h2>Texnologik paradigmalar o‘zgarishi</h2>
+  <p class="lead-p">Uchta namunaviy topshiriq: paradigma almashinuvini tahlil qilish ramkasi, yangi xizmat diffuziyasini Bass modeli bilan prognozlash va SIning o‘zidagi paradigmalar almashinuvi.</p>
+
+  <h3>Namunaviy topshiriq 1. Paradigma almashinuvini tahlil qilish: chakana to‘lovlar</h3>
+  <p><b>Shart:</b> O‘zbekistonda kundalik to‘lovlarning naqd puldan bank kartalari va mobil ilovalarga (QR-to‘lov, onlayn o‘tkazmalar) o‘tishini texnologik paradigma almashinuvi sifatida tahlil qiling.</p>
+  <ol class="steps">
+    <li><div class="st-title">Eski paradigma va uning mantiqi</div><p>Naqd pul: to‘lov — jismoniy uchrashuv, navbat, kassir, inkassatsiya. Ma’lumot qoldirmaydi, nazorat qiyin.</p></li>
+    <li><div class="st-title">Cheklovlar («anomaliyalar»)</div><p>Masofadan savdo qilib bo‘lmaydi, xarajat va vaqt ko‘p, soya iqtisodiyoti, kichik biznes uchun hisob-kitob qiyin.</p></li>
+    <li><div class="st-title">Yangi asosiy texnologiya</div><p>Smartfon + mobil internet + bank kartalari tizimi + QR kod. Asosiy arzonlashgan resurs — <b>ma’lumot uzatish va hisoblash</b>.</p></li>
+    <li><div class="st-title">Infratuzilma va institutlar</div><p>To‘lov tizimlari, mobil aloqa qamrovi, elektron to‘lov va onlayn kassa qoidalari, raqamli identifikatsiya.</p></li>
+    <li><div class="st-title">Yangi tashkiliy mantiq</div><p>Platformalar: bitta ilovada yuzlab xizmat (kommunal, taksi, xarid, soliq). Keshbek, ma’lumotlarga asoslangan takliflar, SI-skoring.</p></li>
+    <li><div class="st-title">Yutganlar va yutqazganlar</div><p>Yutadi: raqamli tezkor tadbirkorlar, iste’molchilar vaqti. Moslashishi kerak: an’anaviy kassa xizmatlari, raqamli savodxonligi past aholi — ular uchun inklyuziya choralari zarur.</p></li>
+  </ol>
+
+  <h3>Namunaviy topshiriq 2. Yangi xizmat qanday tarqaladi? Bass modeli</h3>
+  <p><b>Shart:</b> shartli «Vodiy Pay» mobil hamyoni viloyatda ishga tushirildi. Bozor salohiyati — <b>M</b> potensial foydalanuvchi. Har chorakda yangi foydalanuvchilar soni ikki sababdan keladi: reklama va o‘z tashabbusi bilan (<b>p</b> — innovatsiya koeffitsiyenti) hamda tanishlar tavsiyasi bilan (<b>q</b> — taqlid koeffitsiyenti). Bass formulasi (diskret ko‘rinishi):</p>
+  <pre class="code"><span class="code-cap">Bass modeli</span>yangi(t) = ( p + q · N(t−1) / M ) · ( M − N(t−1) )
+N(t)    = N(t−1) + yangi(t)        <span class="tc"># N — jami foydalanuvchilar, N(0) = 0</span></pre>
+  <p>Ko‘p mahsulotlar bo‘yicha o‘tkazilgan tadqiqotlarda o‘rtacha qiymatlar taxminan <b>p ≈ 0,03</b> va <b>q ≈ 0,38</b> (yillik davrlar uchun) atrofida chiqqani qayd etilgan; real loyihada ular o‘xshash mahsulotlar ma’lumoti asosida baholanadi. Slayderlarni suring va grafik qanday o‘zgarishini kuzating.</p>
+
+  <div class="card" id="a11-bs">
+    <style>
+      #a11-bs .a11-c{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+      @media (max-width:640px){#a11-bs .a11-c{grid-template-columns:1fr}}
+      #a11-bs .a11-c label{display:block;font-size:.88rem;color:var(--text-2)}
+      #a11-bs .a11-c input{width:100%;accent-color:var(--accent)}
+      #a11-bs .a11-c b{font-family:var(--f-mono);color:var(--text)}
+      #a11-bs canvas{width:100%;height:auto;display:block;margin-top:10px;border-radius:12px;background:var(--surface-2)}
+      #a11-bs .a11-k{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+      @media (max-width:640px){#a11-bs .a11-k{grid-template-columns:1fr 1fr}}
+      #a11-bs .a11-k div{padding:10px;border-radius:12px;background:var(--surface-2);font-size:.82rem;color:var(--text-2)}
+      #a11-bs .a11-k b{display:block;font:700 1.15rem var(--f-mono);color:var(--accent)}
+      #a11-bs .a11-pre{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+      #a11-bs .a11-ins{margin-top:8px;padding:10px 14px;border-radius:12px;border:1px dashed var(--accent);font-size:.92rem}
+    </style>
+    <h4 style="margin-top:0">📈 «Vodiy Pay» diffuziya simulyatori (Bass modeli)</h4>
+    <div class="a11-c">
+      <label>p (innovatsiya): <b class="a11-pv"></b><input type="range" class="a11-p" min="0.001" max="0.1" step="0.001" value="0.03" aria-label="p"></label>
+      <label>q (taqlid): <b class="a11-qv"></b><input type="range" class="a11-q" min="0" max="0.8" step="0.01" value="0.38" aria-label="q"></label>
+      <label>M (bozor salohiyati): <b class="a11-mv"></b><input type="range" class="a11-m" min="50000" max="1000000" step="50000" value="400000" aria-label="M"></label>
+    </div>
+    <div class="a11-pre">
+      <button class="btn sm a11-ps" data-p="0.03" data-q="0.38" type="button">O‘rtacha mahsulot</button>
+      <button class="btn sm a11-ps" data-p="0.08" data-q="0.05" type="button">Kuchli reklama, sust tavsiya</button>
+      <button class="btn sm a11-ps" data-p="0.005" data-q="0.6" type="button">«Virus» kabi tarqalish</button>
+    </div>
+    <canvas width="680" height="240" aria-label="Bass modeli grafigi"></canvas>
+    <div class="a11-k"><div>Cho‘qqi davri<b class="a11-pk"></b></div><div>Cho‘qqidagi yangi foydalanuvchilar<b class="a11-pn"></b></div><div>8-davrdagi jami<b class="a11-n8"></b></div><div>50% ga yetish<b class="a11-h"></b></div></div>
+    <div class="a11-ins"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a11-bs'); if(!w) return;
+    var P=w.querySelector('.a11-p'),Q=w.querySelector('.a11-q'),Mm=w.querySelector('.a11-m'),cv=w.querySelector('canvas'),cx=cv.getContext('2d');
+    var T=20;
+    function fmt(n){return Math.round(n).toLocaleString('ru-RU').replace(/,/g,' ');}
+    function sim(p,q,M){var N=0,a=[],c=[];for(var t=1;t<=T;t++){var n=(p+q*N/M)*(M-N);N+=n;a.push(n);c.push(N);}return [a,c];}
+    function upd(){
+      var p=+P.value,q=+Q.value,M=+Mm.value;w.querySelector('.a11-pv').textContent=p.toFixed(3);w.querySelector('.a11-qv').textContent=q.toFixed(2);w.querySelector('.a11-mv').textContent=fmt(M);
+      var r=sim(p,q,M),a=r[0],c=r[1],pk=0;a.forEach(function(v,i){if(v>a[pk])pk=i;});
+      var half=-1;for(var i=0;i<T;i++){if(c[i]>=M/2){half=i+1;break;}}
+      w.querySelector('.a11-pk').textContent=(pk+1)+'-davr';w.querySelector('.a11-pn').textContent=fmt(a[pk]);w.querySelector('.a11-n8').textContent=fmt(c[7]);w.querySelector('.a11-h').textContent=half>0?half+'-davr':'20 davrda yo‘q';
+      var W=cv.width,H=cv.height,css=getComputedStyle(w),acc=css.getPropertyValue('--accent').trim()||'#10B981',ac2=css.getPropertyValue('--accent-2').trim()||'#F59E0B',mut=css.getPropertyValue('--muted').trim()||'#888';
+      cx.clearRect(0,0,W,H);var L=44,B=H-28,R=W-12,Tp=14;
+      var bw=(R-L)/T, amax=Math.max.apply(null,a)||1;
+      cx.strokeStyle=mut;cx.lineWidth=1;cx.beginPath();cx.moveTo(L,Tp);cx.lineTo(L,B);cx.lineTo(R,B);cx.stroke();
+      for(i=0;i<T;i++){var h=a[i]/amax*(B-Tp)*0.9;cx.fillStyle=i===pk?ac2:acc;cx.globalAlpha=i===pk?0.95:0.45;cx.fillRect(L+i*bw+3,B-h,bw-6,h);}
+      cx.globalAlpha=1;cx.strokeStyle=ac2;cx.lineWidth=2.5;cx.beginPath();for(i=0;i<T;i++){var x=L+i*bw+bw/2,y=B-c[i]/M*(B-Tp);if(i)cx.lineTo(x,y);else cx.moveTo(x,y);}cx.stroke();
+      cx.fillStyle=mut;cx.font='11px sans-serif';for(i=0;i<T;i+=2)cx.fillText(String(i+1),L+i*bw+bw/2-4,B+14);cx.fillText('davr (chorak) →',R-90,H-4);
+      cx.fillText('100%',6,Tp+8);cx.fillText('50%',10,B-(B-Tp)/2+4);
+      cx.fillStyle=acc;cx.fillText('■ yangi foydalanuvchilar',L+8,Tp+10);cx.fillStyle=ac2;cx.fillText('— jami (S-egri, % M)',L+170,Tp+10);
+      var msg=q>p*3?'Taqlid (q) ustun: boshida sekin, so‘ng «og‘izdan-og‘izga» tez tarqaladi — klassik S-egri chiziq. Marketingda tavsiya (referal) dasturlari samarali.':'Innovatsiya (p) ustun: boshidan tez o‘sish, keyin sekinlashuv — cho‘qqi erta keladi, S shakli kuchsiz. Reklama to‘xtasa, o‘sish ham pasayadi.';
+      w.querySelector('.a11-ins').innerHTML='💡 '+msg+'<br><span style="color:var(--text-2)">Cho‘qqidan keyin yangi foydalanuvchilar kamayadi — bu bozor to‘yinayotgani belgisi. Biznes shu payt yangi xizmat (paradigma ichidagi navbatdagi qadam) haqida o‘ylashi kerak.</span>';
+    }
+    [P,Q,Mm].forEach(function(e){e.addEventListener('input',upd);});
+    w.querySelectorAll('.a11-ps').forEach(function(b){b.addEventListener('click',function(){P.value=b.dataset.p;Q.value=b.dataset.q;upd();});});
+    upd();
+  })();
+  </script>
+
+  <p>Endi xuddi shu hisobni Python’da qadamma-qadam bajaramiz — bu boss topshirig‘i uchun asos:</p>
+  <div class="w-py" data-title="Bass modeli: 6 davrlik hisob" data-desc="▶ bilan ishga tushiring. p, q va M ni o‘zgartirib, jadval qanday o‘zgarishini kuzating.">
+  <script type="text/plain" class="kod">
+M = 400000      # bozor salohiyati
+p = 0.03        # innovatsiya koeffitsiyenti
+q = 0.38        # taqlid koeffitsiyenti
+N = 0           # jami foydalanuvchilar
+for t in range(1, 7):
+    yangi = (p + q * N / M) * (M - N)
+    N = N + yangi
+    print(f"{t}-davr: yangi = {round(yangi)}, jami = {round(N)} ({N / M:.0%})")
+  </script></div>
+
+  <h3>Namunaviy topshiriq 3. SIning o‘zidagi paradigmalar almashinuvi</h3>
+  <p><b>Shart:</b> «Vodiy Savdo» mijozlar xatlarini toifalash tizimini 20 yil davomida uch marta qayta qurgan deb tasavvur qiling. Har bir bosqichni texnologik paradigma sifatida tavsiflang.</p>
+  <div class="table-wrap"><div class="cap">11.3-jadval. Bitta vazifa — to‘rt paradigma</div>
+  <table><thead><tr><th>Paradigma</th><th>Qanday ishlaydi</th><th>Kim yaratadi</th><th>Kuchli tomoni</th><th>Cheklovi</th></tr></thead><tbody>
+    <tr><td>Qoidalarga asoslangan (ekspert tizimlari)</td><td>«Agar xatda “qaytarish” so‘zi bo‘lsa → Qaytarishlar bo‘limi»</td><td>Dasturchi + soha eksperti</td><td>Shaffof, tushunarli</td><td>Qoidalar ko‘payib ketadi, yangi iboralarni bilmaydi</td></tr>
+    <tr><td>Klassik mashinali o‘qitish</td><td>Belgilangan 10 000 ta xat asosida statistik model</td><td>Ma’lumot tahlilchisi</td><td>Qoidalarni qo‘lda yozish shart emas</td><td>Ko‘p belgilangan ma’lumot va belgilarni qo‘lda tanlash kerak</td></tr>
+    <tr><td>Chuqur o‘qitish</td><td>Neyron tarmoq matndan belgilarni o‘zi o‘rganadi</td><td>ML muhandisi</td><td>Aniqlik yuqori</td><td>Katta ma’lumot va hisoblash, «qora quti»</td></tr>
+    <tr><td>Poydevor modellar (LLM)</td><td>Tayyor katta modelga prompt: «Xatni 5 toifadan biriga ajrat»</td><td>Biznes-foydalanuvchi + prompt</td><td>Tez joriy etiladi, kam ma’lumot kerak</td><td>Gallyutsinatsiya, provayderga qaramlik, maxfiylik</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">«Software 2.0» g‘oyasi</span><p>SI mutaxassisi A. Karpati 2017-yilgi maqolasida an’anaviy dasturlashni «Software 1.0» (dasturchi qoidani yozadi), neyron tarmoqlarni esa «Software 2.0» (dastur ma’lumotdan o‘rganiladi) deb atagan. Poydevor modellar bilan bu mantiq yana bir qadam oldinga ketdi: endi ko‘p vazifalarda «dastur» — oddiy tildagi ko‘rsatma.</p></div>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Natijani oldindan ayting"><script type="application/json">
+  [{"t":"q nolga teng bo‘lsa","task":"<p>Bass modelida <code>q = 0</code>, <code>p = 0,05</code>. Ya’ni hech kim tanishi tavsiyasi bilan qo‘shilmaydi.</p>","predict":{"q":"Yangi foydalanuvchilar grafigi qanday bo‘ladi?","o":["Klassik qo‘ng‘iroq shakli, cho‘qqi o‘rtada","1-davrda eng ko‘p, keyin har davr kamayib boradi","Har davr bir xil","Har davr ikki baravar oshadi"],"a":1},"result":"Monoton kamayish.","why":"q = 0 da yangi(t) = p · (M − N): qolgan bozor kichraygani sari yangi foydalanuvchilar ham kamayadi. Taqlid effekti bo‘lmasa, S-egri chiziq hosil bo‘lmaydi.","more":"Slayderda q ni 0 ga tushirib tekshiring."},
+   {"t":"Birinchi davr","task":"<p>M = 400 000, p = 0,03, q = 0,38, N(0) = 0.</p>","predict":{"q":"1-davrdagi yangi foydalanuvchilar soni?","o":["12 000","152 000","164 000","0"],"a":0},"result":"12 000.","why":"N(0) = 0 bo‘lgani uchun taqlid qismi nolga teng: yangi(1) = 0,03 · 400 000 = 12 000. Boshida faqat «innovatorlar» qo‘shiladi.","more":"2-davrda: (0,03 + 0,38 · 12 000 / 400 000) · 388 000 = (0,03 + 0,0114) · 388 000 ≈ 16 063."},
+   {"t":"Buzuvchi innovatsiyami?","task":"<p>Yirik bank «bizning mijozlarimiz murakkab moliyaviy xizmatlarni xohlaydi» deb, oddiy va bepul mobil o‘tkazmalar ilovasini jiddiy qabul qilmadi. Ilova avval talabalar orasida tarqaldi.</p>","predict":{"q":"Bu qaysi hodisaga o‘xshaydi?","o":["Buzuvchi innovatsiya","Kondratyev to‘lqinining tugashi","Ma’lumotlar sifati muammosi","Paradigma o‘zgarmaganligi"],"a":0},"result":"Buzuvchi innovatsiya belgilari.","why":"Sodda, arzon yechim bozor chetidagi (talabchanligi kam) segmentdan boshlanadi; yetakchi uni «jiddiy emas» deb e’tiborsiz qoldiradi.","more":"Kristensen ta’kidlaganidek, yetakchilar ko‘pincha aynan eng yaxshi mijozlariga quloq solgani uchun buzuvchi yangilikni o‘tkazib yuboradi."},
+   {"t":"Paradigma ichida yoki almashinuv?","task":"<p>Kompaniya kassa dasturining yangi versiyasini chiqardi: tezroq ishlaydi va dizayni chiroyli.</p>","predict":{"q":"Bu nima?","o":["Paradigma almashinuvi","Mavjud paradigma ichidagi takomillashtirish (inkremental innovatsiya)","Texnologik inqilob","Buzuvchi innovatsiya"],"a":1},"result":"Inkremental innovatsiya.","why":"Ishlash mantiqi, infratuzilma va biznes model o‘zgarmadi — faqat mavjud yechim yaxshilandi.","more":"Paradigma almashinuvi esa «qanday qilib» degan savolning o‘ziga yangi javob beradi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Oson → qiyin tartibida 7 ta topshiriq. Har biri avtomatik tekshiriladi. Python topshiriqlarida <code>input()</code> ni taklif matnisiz yozing.</p>
+
+  <div class="w-order" data-title="1. Peres inqiloblari tartibi" data-desc="Texnologik inqiloblarni boshlanish tartibida joylashtiring."><script type="application/json">
+  ["Mexanizatsiyalashgan fabrika (1771)","Bug‘ mashinasi va temir yo‘llar (1829)","Arzon po‘lat va elektr (1875)","Avtomobil, neft va konveyer (1908)","Mikroprotsessor va axborot texnologiyalari (1971)"]
+  </script></div>
+
+  <div class="w-match" data-title="2. Texnologiya va uning davri" data-desc="Har bir texnologiyani u asosiy rol o‘ynagan inqilob bilan juftlang."><script type="application/json">
+  [["Telegraf","Bug‘ va temir yo‘llar davri"],["Telefon va elektr stansiyalari","Po‘lat, elektr va og‘ir sanoat davri"],["Konveyer liniyasi","Neft, avtomobil va ommaviy ishlab chiqarish davri"],["Internet va mobil aloqa","Axborot va telekommunikatsiyalar davri"],["Mexanik yigiruv fabrikasi","Sanoat inqilobi"]]
+  </script></div>
+
+  <div class="w-quiz" data-title="3. Diffuziya va paradigma tushunchalari"><script type="application/json">
+  [{"q":"Yangilikni boshqalar sinab ko‘rgach, amaliy foydasiga ishonch hosil qilib qabul qiladigan eng katta guruhlardan biri?","o":["Ilk ko‘pchilik","Innovatorlar","Ortda qoluvchilar","Hech qaysi"],"a":0,"e":"Ilk ko‘pchilik — 34%, amaliy va ehtiyotkor."},
+   {"q":"Bass modelida «og‘izdan-og‘izga» tarqalish qaysi parametr bilan ifodalanadi?","o":["q","p","M","t"],"a":0,"e":"q — taqlid koeffitsiyenti."},
+   {"q":"«Paradigma» atamasini fan falsafasida ommalashtirgan olim?","o":["Tomas Kun","Adam Smit","Alan Tyuring","Jon Keyns"],"a":0,"e":"«Ilmiy inqiloblar tuzilishi», 1962."},
+   {"q":"Texnik-iqtisodiy paradigma tushunchasi bilan bog‘liq tadqiqotchi?","o":["Karlota Peres","Everett Rojers","Frenk Bass","Klayton Kristensen"],"a":0,"e":"Peres — texnologik inqiloblar va moliyaviy kapital nazariyasi."},
+   {"q":"Bozorning chetidan arzon va sodda yechim bilan kirib, yetakchilarni siqib chiqaradigan yangilik?","o":["Buzuvchi innovatsiya","Inkremental innovatsiya","Kondratyev to‘lqini","Ma’lumotlar ko‘li"],"a":0,"e":"Kristensen, «Innovator dilemmasi», 1997."}]
+  </script></div>
+
+  <div class="w-tf" data-title="4. To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Paradigma almashinuvida eski yetakchilar har doim o‘z o‘rnini saqlab qoladi.","a":false,"e":"Ko‘pincha yangi paradigmada yangi o‘yinchilar yetakchiga aylanadi."},
+   {"s":"Yangi texnologiya tarqalishi uchun infratuzilma va qonunchilik (institutlar) ham kerak.","a":true,"e":"Masalan, mobil to‘lovlarga aloqa qamrovi va elektron to‘lov qoidalari zarur."},
+   {"s":"Poydevor modellar davrida ko‘p vazifalar uchun «dastur» oddiy tildagi ko‘rsatma bo‘lishi mumkin.","a":true,"e":"Prompt orqali vazifa beriladi."},
+   {"s":"Bass modelida N(t) bozor salohiyati M dan oshib ketishi mumkin.","a":false,"e":"(M − N) ko‘paytuvchisi tufayli N asta-sekin M ga yaqinlashadi, lekin oshmaydi."}]
+  </script></div>
+
+  <div class="w-py" data-title="5. Bir davrlik Bass hisobi" data-desc="Kiritiladi: M, p, q va oldingi davrdagi jami foydalanuvchilar N (har biri alohida qatorda; M va N — butun, p va q — kasr). Shu davrdagi yangi foydalanuvchilar sonini round() bilan butunlab chiqaring." data-stdin="400000\n0.03\n0.38\n12000">
+  <script type="text/plain" class="kod">
+M = int(input())
+p = float(input())
+q = float(input())
+N = int(input())
+# yangi = ?
+  </script>
+  <script type="application/json" class="testlar">[{"in":"400000\n0.03\n0.38\n12000","out":"16063","nom":"2-davr"},{"in":"400000\n0.03\n0.38\n0","out":"12000","nom":"1-davr"},{"in":"100000\n0.01\n0.5\n50000","out":"13000","nom":"bozorning yarmi"},{"in":"5000\n0.02\n0.4\n5000","out":"0","nom":"bozor to‘yingan"}]</script>
+  <script type="text/plain" class="yechim">
+M = int(input())
+p = float(input())
+q = float(input())
+N = int(input())
+yangi = (p + q * N / M) * (M - N)
+print(round(yangi))
+  </script></div>
+
+  <div class="w-py" data-title="6. Rojers toifasi" data-desc="Foydalanuvchi yangilikni qabul qilgan paytdagi bozor qamrovi (jami qabul qilganlar foizi, 0–100, kasr bo‘lishi mumkin) kiritiladi. Uning toifasini chiqaring: 2.5 gacha (2.5 ham) — Innovator, 16 gacha — Ilk qabul qiluvchi, 50 gacha — Ilk ko‘pchilik, 84 gacha — Kech ko‘pchilik, qolgani — Ortda qoluvchi." data-stdin="12">
+  <script type="text/plain" class="kod">
+x = float(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"1","out":"Innovator"},{"in":"2.5","out":"Innovator","nom":"chegara 2.5"},{"in":"12","out":"Ilk qabul qiluvchi"},{"in":"16","out":"Ilk qabul qiluvchi","nom":"chegara 16"},{"in":"40","out":"Ilk ko‘pchilik"},{"in":"84","out":"Kech ko‘pchilik","nom":"chegara 84"},{"in":"97","out":"Ortda qoluvchi"}]</script>
+  <script type="text/plain" class="yechim">
+x = float(input())
+if x <= 2.5:
+    print("Innovator")
+elif x <= 16:
+    print("Ilk qabul qiluvchi")
+elif x <= 50:
+    print("Ilk ko‘pchilik")
+elif x <= 84:
+    print("Kech ko‘pchilik")
+else:
+    print("Ortda qoluvchi")
+  </script></div>
+
+  <div class="w-py" data-title="7. Necha davrda yarmiga yetadi?" data-desc="M, p, q kiritiladi. N(0) = 0 dan boshlab Bass modelini davrma-davr hisoblang va jami foydalanuvchilar birinchi marta M ning kamida yarmiga yetgan davr raqamini chiqaring. 100 davrda yetmasa — «Yetmadi»." data-stdin="400000\n0.03\n0.38">
+  <script type="text/plain" class="kod">
+M = int(input())
+p = float(input())
+q = float(input())
+N = 0
+t = 0
+# while yoki for bilan davom ettiring
+  </script>
+  <script type="application/json" class="testlar">[{"in":"400000\n0.03\n0.38","out":"8","nom":"o‘rtacha mahsulot"},{"in":"100000\n0.1\n0.0","out":"7","nom":"faqat reklama"},{"in":"100000\n0.005\n0.6","out":"10","nom":"virusli tarqalish"},{"in":"100000\n0.0\n0.5","out":"Yetmadi","nom":"p = 0: hech kim boshlamaydi"}]</script>
+  <script type="text/plain" class="yechim">
+M = int(input())
+p = float(input())
+q = float(input())
+N = 0
+javob = "Yetmadi"
+for t in range(1, 101):
+    N = N + (p + q * N / M) * (M - N)
+    if N >= M / 2:
+        javob = t
+        break
+print(javob)
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Har qanday yangilanishni «paradigma almashinuvi» deb atash</td><td>Strategik xulosalar bo‘rttiriladi</td><td>Ishlash mantiqi, infratuzilma va biznes model o‘zgardimi — tekshiring</td></tr>
+    <tr><td>Bass formulasida N/M o‘rniga N ishlatish</td><td>Taqlid qismi ulkan bo‘lib, natija M dan oshib ketadi</td><td>Ulush: <code>q · N / M</code></td></tr>
+    <tr><td>N ni yangilashni unutish</td><td>Har davr bir xil natija chiqadi</td><td><code>N = N + yangi</code> sikl ichida</td></tr>
+    <tr><td>Bass parametrlarini «ko‘zdan» olish</td><td>Prognoz asossiz</td><td>O‘xshash mahsulotlar tarixidan baholash, ssenariylar bilan ishlash</td></tr>
+    <tr><td>Ortda qoluvchilarni «e’tiborga arzimaydi» deb hisoblash</td><td>Raqamli tengsizlik, ijtimoiy norozilik</td><td>Inklyuziya: sodda interfeys, o‘qitish, muqobil kanal</td></tr>
+    <tr><td>Texnologiya bo‘lsa yetarli deb o‘ylash</td><td>Infratuzilma va qoidalar yo‘qligidan joriy etish to‘xtaydi</td><td>Texnologiya + infratuzilma + institutlar + ko‘nikmalar</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: «Vodiy Pay» uchun diffuziya prognozi hisoboti</h3>
+    <p>Kiritiladi (har biri alohida qatorda): <code>M</code> (butun), <code>p</code>, <code>q</code> (kasr) va davrlar soni <code>T</code> (butun). N(0) = 0. Dastur har bir davr uchun qator chiqarsin: <code>t: yangi=Y jami=J</code> (Y va J — <code>round()</code> bilan butunlangan). Oxirida yangi foydalanuvchilar eng ko‘p bo‘lgan davr: <code>Cho‘qqi: k</code> (teng bo‘lsa — birinchisi). <span class="xp">+50 XP</span></p>
+    <p><b>Maslahat:</b> hisobni kasrlarda olib boring, faqat chiqarishda <code>round()</code> qiling; cho‘qqini ham kasr qiymatlar bo‘yicha toping.</p>
+    <div class="w-py" data-title="Boss: Bass prognozi" data-stdin="400000\n0.03\n0.38\n4" data-rows="14">
+    <script type="text/plain" class="kod">
+M = int(input())
+p = float(input())
+q = float(input())
+T = int(input())
+N = 0
+# har davr uchun hisoblang va chiqaring
+    </script>
+    <script type="application/json" class="testlar">[{"in":"400000\n0.03\n0.38\n4","out":"1: yangi=12000 jami=12000\n2: yangi=16063 jami=28063\n3: yangi=21074 jami=49137\n4: yangi=26904 jami=76041\nCho‘qqi: 4","nom":"4 davr"},{"in":"100000\n0.1\n0\n3","out":"1: yangi=10000 jami=10000\n2: yangi=9000 jami=19000\n3: yangi=8100 jami=27100\nCho‘qqi: 1","nom":"faqat reklama (q = 0)"},{"in":"1000\n0.03\n0.38\n12","bor":["Cho‘qqi: 8","1: yangi=30 jami=30","12: yangi=52 jami=906"],"nom":"12 davr — cho‘qqi o‘rtada"}]</script>
+    <script type="text/plain" class="yechim">
+M = int(input())
+p = float(input())
+q = float(input())
+T = int(input())
+N = 0
+eng = -1
+choqqi = 0
+for t in range(1, T + 1):
+    yangi = (p + q * N / M) * (M - N)
+    N = N + yangi
+    print(f"{t}: yangi={round(yangi)} jami={round(N)}")
+    if yangi > eng:
+        eng = yangi
+        choqqi = t
+print("Cho‘qqi:", choqqi)
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Paradigma almashinuvini oddiy takomillashtirishdan nima ajratadi?","o":["Muammoni hal qilish mantiqi, infratuzilma va biznes model o‘zgaradi","Mahsulot rangi o‘zgaradi","Narx biroz pasayadi","Dastur versiya raqami oshadi"],"a":0,"e":"Paradigma — «qanday qilamiz» savoliga yangi javob."},
+   {"q":"M = 200 000, p = 0,02, N(0) = 0. 1-davrdagi yangi foydalanuvchilar?","o":["4 000","400","20 000","0"],"a":0,"e":"0,02 · 200 000 = 4 000 (taqlid qismi hali nol)."},
+   {"q":"S-egri chiziqning o‘rtasida nima sodir bo‘ladi?","o":["Tarqalish eng tez bo‘ladi (ilk va kech ko‘pchilik qo‘shiladi)","Tarqalish to‘xtaydi","Faqat innovatorlar qo‘shiladi","Bozor yo‘qoladi"],"a":0,"e":"Cho‘qqi odatda ko‘pchilik qo‘shilayotgan paytga to‘g‘ri keladi."},
+   {"q":"Mobil to‘lovlarga o‘tishda «institutlar» deganda nima tushuniladi?","o":["Elektron to‘lov qoidalari, onlayn kassa talablari, raqamli identifikatsiya","Faqat smartfon modellari","Universitet binolari","Faqat bank filiallari"],"a":0,"e":"Qonun va qoidalar — paradigmaning muhim qismi."},
+   {"q":"LLM asosida xatlarni toifalash qaysi paradigmaga mos?","o":["Poydevor modellar paradigmasi","Qoidalarga asoslangan ekspert tizimi","Qo‘lda tartiblash","Sanoat inqilobi"],"a":0,"e":"Tayyor katta model + prompt."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Paradigma, texnologik paradigma va texnik-iqtisodiy paradigma qanday farqlanadi?</summary><p>Paradigma — umumiy fikrlash andozasi (Kun); texnologik paradigma — muayyan texnologik muammolarni hal qilish andozasi (Dosi); texnik-iqtisodiy paradigma — butun iqtisodiyotni qayta tuzuvchi texnologiyalar va tashkiliy mantiq majmui (Peres).</p></details>
+    <details class="qa"><summary>Peresning beshta texnologik inqilobini sanang.</summary><p>Sanoat inqilobi (1771), bug‘ va temir yo‘llar (1829), po‘lat, elektr va og‘ir sanoat (1875), neft, avtomobil va ommaviy ishlab chiqarish (1908), axborot va telekommunikatsiyalar (1971).</p></details>
+    <details class="qa"><summary>Rojersning besh toifasini ulushlari bilan ayting.</summary><p>Innovatorlar 2,5%, ilk qabul qiluvchilar 13,5%, ilk ko‘pchilik 34%, kech ko‘pchilik 34%, ortda qoluvchilar 16%.</p></details>
+    <details class="qa"><summary>Bass modelidagi p, q va M nimani bildiradi?</summary><p>p — tashqi ta’sir (reklama, o‘z tashabbusi) bilan qo‘shilish ehtimoli; q — mavjud foydalanuvchilar ta’sirida qo‘shilish (taqlid); M — bozor salohiyati.</p></details>
+    <details class="qa"><summary>Nega q katta bo‘lsa, grafik S shaklida bo‘ladi?</summary><p>Boshida foydalanuvchilar kam — taqlid kuchsiz; ular ko‘paygani sari tavsiyalar tarqalishni tezlashtiradi; bozor to‘yingach, (M − N) kichrayib, o‘sish sekinlashadi.</p></details>
+    <details class="qa"><summary>Buzuvchi innovatsiya nima? Misol keltiring.</summary><p>Boshida sodda va arzon, bozor chetidan kiruvchi va vaqt o‘tib yetakchilarni siqib chiqaruvchi yangilik. Masalan, smartfon kamerasining alohida kameralar bozoriga ta’siri.</p></details>
+    <details class="qa"><summary>SI rivojidagi to‘rt paradigmani bitta vazifa misolida tushuntiring.</summary><p>Qoidalar (agar–u holda) → klassik ML (belgilangan ma’lumotdan model) → chuqur o‘qitish (neyron tarmoq belgilarni o‘zi o‘rganadi) → poydevor model (tayyor LLM + prompt).</p></details>
+    <details class="qa"><summary>Paradigma almashinuvida davlat va biznes nimaga e’tibor berishi kerak?</summary><p>Infratuzilma, qonunchilik, kadrlar ko‘nikmasi, raqamli inklyuziya (ortda qolayotganlar), yangi xavflar va eski biznes modellarning moslashuvi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim topshirig‘i (6 soat, 11-hafta): <b>«Topshiriq: AI boshqaruvi tushunchasini izohlang. AI bilan bog‘liq asosiy xavflarni tasniflang. Algoritmik tarafkashlik tushunchasini tushuntiring. Maxfiylik va ma’lumotlarni himoyalash masalalarini tahlil qiling. AI tizimlarida inson nazoratining ahamiyatini tushuntiring. Mas’uliyatli AI uchun asosiy tamoyillarni ishlab chiqing. Amaliy topshiriq. Shartli korxona uchun: “Mas’uliyatli AI foydalanish siyosati” hujjatini ishlab chiqing.»</b></p>
+  <p>Ushbu amaliy mashg‘ulot nuqtayi nazaridan: variantingizdagi korxona <b>yangi texnologik paradigmaga</b> (SIga asoslangan ish usuliga) o‘tmoqda. Paradigma almashinuvi qanday yangi xavflar tug‘dirishini tahlil qiling va ularni siyosat hujjatida hisobga oling.</p>
+  <ol class="num-list">
+    <li>Korxonadagi paradigma almashinuvini 6 qadamli ramka bo‘yicha tahlil qiling (Namunaviy topshiriq 1).</li>
+    <li>SI vositasining xodimlar orasida tarqalishini Bass modeli bilan prognozlang (o‘z p, q, M qiymatlaringizni asoslang) va Rojers toifalari bo‘yicha o‘qitish rejasini taklif qiling.</li>
+    <li>11-ma’ruzadagi siyosat konstruktori asosida kamida 8 bandli «Mas’uliyatli AI foydalanish siyosati»ni yozing.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: paradigmaga o‘tayotgan korxona"><script type="application/json">
+  ["Bank: qo‘ng‘iroq markazidan SI-chatbotga o‘tish.","Buxgalteriya firmasi: qo‘lda kiritishdan SI asosida hujjatlarni avtomatik o‘qishga o‘tish.","Supermarket: tajribaga asoslangan buyurtmadan SI prognoziga o‘tish.","Sug‘urta kompaniyasi: agentlar orqali sotuvdan onlayn SI-maslahatchiga o‘tish.","Kadrlar agentligi: qo‘lda saralashdan SI-skriningga o‘tish.","Xususiy maktab: an’anaviy uy vazifasidan SI-tutor bilan individual mashqlarga o‘tish.","Logistika: dispetcherlik qarorlaridan SI-marshrutlashga o‘tish.","Mehmonxona: qat’iy narxlardan SI asosida dinamik narxlashga o‘tish.","Reklama agentligi: dizayner chizgan bannerlardan SI generatsiyasiga o‘tish.","Klinika: qog‘oz kartalardan SI-yordamchi bilan elektron tibbiy kartaga o‘tish.","Fermer xo‘jaligi: an’anaviy sug‘orishdan sensor va SI asosidagi aniq dehqonchilikka o‘tish.","Davlat xizmatlari markazi: navbatli qabuldan proaktiv elektron xizmatlarga o‘tish."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Paradigma almashinuvi 6 qadam bo‘yicha asoslangan tahlil qilingan</td><td>1</td></tr>
+    <tr><td>Bass prognozi hisoblangan, parametrlar asoslangan, Rojers toifalari bo‘yicha reja bor</td><td>1</td></tr>
+    <tr><td>Siyosat hujjati: xavflar tasnifi, tarafkashlik, maxfiylik, inson nazorati, tamoyillar</td><td>2</td></tr>
+    <tr><td>Rasmiylashtirish va xulosalar</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Paradigma</b>Muammoni hal qilishning hukmron andozasi; almashinuvda «o‘yin qoidalari» o‘zgaradi.</div>
+    <div><b>Besh inqilob</b>1771, 1829, 1875, 1908, 1971 — har biri yangi resurs, infratuzilma va tashkiliy mantiq.</div>
+    <div><b>S-egri chiziq</b>Sekin boshlanish → tez o‘sish → to‘yinish.</div>
+    <div><b>Rojers</b>2,5 / 13,5 / 34 / 34 / 16 foiz — har toifaga o‘z yondashuvi.</div>
+    <div><b>Bass modeli</b>yangi = (p + q·N/M)·(M − N): reklama va tavsiya kuchi.</div>
+    <div><b>Buzuvchi innovatsiya</b>Chetdan kiradi, yetakchilarni ogohlantirmasdan siqib chiqaradi.</div>
+    <div><b>SI paradigmalari</b>Qoidalar → ML → chuqur o‘qitish → poydevor modellar.</div>
+  </div>
+</section>

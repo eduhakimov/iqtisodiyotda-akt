@@ -1,0 +1,481 @@
+<!--meta
+{
+  "lead": "Chat-botdan foydalanishni hamma biladi — lekin uni <b>savodli</b> ishlatish boshqa narsa. Bugun SI savodxonligining to‘rtta yo‘nalishini mashq qilasiz: SI qanday ishlashini <b>tushunish</b> (kichik «keyingi so‘z» modelini o‘zingiz ishlatasiz), uni to‘g‘ri <b>qo‘llash</b> (prompt-trenajor), natijasini tanqidiy <b>baholash</b> (gallyutsinatsiya ovchisi) va <b>etik</b> foydalanish (tarafkashlik auditi, maxfiylik, akademik halollik).",
+  "goals": [
+    "SI savodxonligining to‘rt yo‘nalishini (bilish va tushunish, qo‘llash, baholash va yaratish, etika) misollar bilan ayta olasiz",
+    "generativ model matnni statistik «davom ettirishini» sodda model orqali tushuntira olasiz",
+    "rol, vazifa, kontekst, format, cheklov va namunadan iborat sifatli prompt tuza olasiz",
+    "SI javobidagi hisob xatolari, tekshirilmagan manbalar va asossiz da’volarni aniqlay olasiz",
+    "qarorlar natijasida guruhlar o‘rtasidagi farqni o‘lchab, tarafkashlik xavfini baholay olasiz",
+    "maxfiylik va akademik halollik qoidalariga mos shaxsiy SI foydalanish qoidalarini tuza olasiz"
+  ],
+  "z": "Ishlat, tekshir, javob ber",
+  "pyto": "Eslab qoling: SI — juda tez va gapga usta, lekin ba’zan adashadigan <b>stajyor</b>. Unga vazifani aniq bering, natijasini esa doim tekshiring. Imzoni siz qo‘yasiz."
+}
+-->
+<div class="hook"><b class="q">Chat-bot sizga «ishonchli manba» keltirdi. U mavjudmi?</b><p>Talaba kurs ishi uchun chat-botdan «O‘zbekistonda elektron tijorat» haqida statistika so‘radi. Javob chiroyli: aniq foizlar, hisobot nomi va hatto bet raqami. Ilmiy rahbar manbani qidirdi — bunday hisobot yo‘q. Model xato qilganini tan olmadi, chunki u «bilmayman» deyish o‘rniga ehtimolga ko‘ra eng «o‘xshash» matnni yaratgan edi. Bugun bunday holatlardan qochishni o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"SI savodxonligi (AI literacy)","d":"SI qanday ishlashini tushunish, undan maqsadli foydalanish, natijalarini tanqidiy baholash va etik qo‘llash ko‘nikmalari majmui."},
+   {"t":"Prompt (so‘rov)","d":"SI modeliga beriladigan ko‘rsatma matni. Natija sifati ko‘p jihatdan promptning aniqligiga bog‘liq."},
+   {"t":"Rol berish","d":"Promptda modelga nuqtai nazar belgilash: «moliyaviy tahlilchi sifatida…», «marketolog rolida…»."},
+   {"t":"Namunali prompt (few-shot)","d":"Promptga 1–3 ta kerakli javob namunasini qo‘shish — model formatni va uslubni aniqroq takrorlaydi."},
+   {"t":"Gallyutsinatsiya","d":"Model ishonchli ohangda noto‘g‘ri yoki to‘qima ma’lumot (raqam, manba, iqtibos) berishi."},
+   {"t":"Faktni tekshirish","d":"Da’voni mustaqil, ishonchli manbalar (rasmiy saytlar, lex.uz, stat.uz, ilmiy maqolalar) bilan solishtirish."},
+   {"t":"Algoritmik tarafkashlik","d":"Tizim ayrim guruhlarga muntazam ravishda adolatsiz natija berishi — ko‘pincha o‘quv ma’lumotidagi notekislik sababli."},
+   {"t":"Akademik halollik","d":"O‘qishda halol ishlash: SI yordamini yashirmaslik, o‘zganing ishini o‘ziniki qilib ko‘rsatmaslik, manbalarni to‘g‘ri keltirish."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <p>SI savodxonligi haqidagi ilmiy adabiyotda keng tarqalgan yondashuvlardan biri (D. Ng va hamkasblarining 2021-yilgi sharhi) uni to‘rt yo‘nalishga ajratadi. YuNESKO kabi xalqaro tashkilotlar ham talabalar va o‘qituvchilar uchun SI kompetensiyalari doiralarini ishlab chiqqan; ularning barchasida tushunish, qo‘llash, tanqidiy baholash va etika asosiy o‘rinda turadi.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 640 250" role="img" aria-label="SI savodxonligining to‘rt yo‘nalishi">
+      <g font-family="Inter, sans-serif" text-anchor="middle">
+        <rect x="20" y="15" width="295" height="105" rx="16" fill="#10B981" fill-opacity=".1" stroke="#10B981"/>
+        <text x="167" y="45" font-size="15" fill="#10B981" font-weight="700">1. Bilish va tushunish</text><text x="167" y="70" font-size="12" fill="#6F8C80">SI nima, qanday o‘rganadi,</text><text x="167" y="88" font-size="12" fill="#6F8C80">nimani qila oladi va qila olmaydi</text>
+        <rect x="325" y="15" width="295" height="105" rx="16" fill="#F59E0B" fill-opacity=".1" stroke="#F59E0B"/>
+        <text x="472" y="45" font-size="15" fill="#F59E0B" font-weight="700">2. Foydalanish va qo‘llash</text><text x="472" y="70" font-size="12" fill="#6F8C80">to‘g‘ri vosita tanlash, prompt yozish,</text><text x="472" y="88" font-size="12" fill="#6F8C80">ish jarayoniga qo‘shish</text>
+        <rect x="20" y="130" width="295" height="105" rx="16" fill="#60A5FA" fill-opacity=".1" stroke="#60A5FA"/>
+        <text x="167" y="160" font-size="15" fill="#60A5FA" font-weight="700">3. Baholash va yaratish</text><text x="167" y="185" font-size="12" fill="#6F8C80">natijani tekshirish, sifatni baholash,</text><text x="167" y="203" font-size="12" fill="#6F8C80">SI asosida oddiy yechim yaratish</text>
+        <rect x="325" y="130" width="295" height="105" rx="16" fill="#A78BFA" fill-opacity=".12" stroke="#A78BFA"/>
+        <text x="472" y="160" font-size="15" fill="#A78BFA" font-weight="700">4. SI etikasi</text><text x="472" y="185" font-size="12" fill="#6F8C80">maxfiylik, adolat, shaffoflik,</text><text x="472" y="203" font-size="12" fill="#6F8C80">javobgarlik, akademik halollik</text>
+        <circle cx="320" cy="125" r="34" fill="#06140F" stroke="#10B981" stroke-width="2"/><text x="320" y="122" font-size="20">🧭</text><text x="320" y="140" font-size="10" fill="#10B981">savodxonlik</text>
+      </g>
+    </svg>
+    <figcaption><b>9.1-rasm.</b> SI savodxonligining to‘rt yo‘nalishi. Bittasi yetishmasa ham, SI xavfli yoki foydasiz vositaga aylanadi.</figcaption>
+  </figure>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Chat-bot javobida manba ko‘rsatilgan bo‘lsa, u albatta mavjud.","a":false,"e":"Generativ model mavjud bo‘lmagan manbani ham «yaratishi» mumkin — har doim tekshiring."},
+   {"s":"Promptda format (jadval, ro‘yxat) ko‘rsatish natijani foydaliroq qiladi.","a":true,"e":"Model aniq ko‘rsatmaga yaxshiroq amal qiladi."},
+   {"s":"Mijozlarning pasport ma’lumotlarini ommaviy chat-botga yuklash — tez ishlashning yaxshi usuli.","a":false,"e":"Shaxsga doir ma’lumotlarni ruxsatsiz uchinchi tomon xizmatiga berish — maxfiylik va qonun buzilishi."},
+   {"s":"SI savodxonligi faqat dasturchilarga kerak.","a":false,"e":"Iqtisodchi, buxgalter, menejer — hamma SI natijalari bilan ishlaydi va ular uchun javob beradi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="To‘rt yo‘nalish" data-sub="9-amaliy">
+  <h2>Sun’iy intellekt savodxonligining to‘rtta asosiy yo‘nalishi</h2>
+  <p class="lead-p">Amaliyot to‘rt bekatdan iborat — har bir yo‘nalish uchun bittadan. Har bekatda namunaviy topshiriq va interaktiv mashq bor.</p>
+
+  <h3>1-bekat. Bilish va tushunish: model qanday «yozadi»?</h3>
+  <p>Generativ til modellari juda soddalashtirib aytganda — matnning <b>keyingi bo‘lagini ehtimolga ko‘ra tanlaydi</b>. Haqiqiy modellar milliardlab parametrli neyron tarmoqlar va ulkan matnlarda o‘qitiladi (bu 10-ma’ruzada). Pastdagi «o‘yinchoq» model esa atigi 11 ta gapdan o‘rgangan: u har bir so‘zdan keyin qaysi so‘z necha marta kelganini sanaydi. Boshlang‘ich so‘zni tanlang va «Keyingi so‘z»ni bosing.</p>
+  <ol class="steps">
+    <li><div class="st-title">O‘quv matnini ko‘ring</div><p>Model faqat shu matndagi so‘z juftlarini biladi. Unda «soliq» so‘zi yo‘q — demak, model uni hech qachon yozmaydi.</p></li>
+    <li><div class="st-title">Ehtimollarni kuzating</div><p>«mijoz» so‘zidan keyin bir nechta variant bor — model ulardan birini ehtimolga ko‘ra tanlaydi. Shuning uchun bir xil so‘rovga har safar biroz boshqacha javob chiqadi.</p></li>
+    <li><div class="st-title">Xulosa qiling</div><p>Gap grammatik jihatdan to‘g‘ri ko‘rinishi mumkin, lekin model uning <b>rost-yolg‘onligini</b> tekshirmaydi — gallyutsinatsiyaning ildizi shunda.</p></li>
+  </ol>
+  <div class="card" id="a09-ng">
+    <style>
+      #a09-ng .a09-corp{font:500 .82rem var(--f-mono);color:var(--text-2);padding:8px 12px;border-radius:12px;background:var(--surface-2);max-height:96px;overflow:auto}
+      #a09-ng .a09-st{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+      #a09-ng .a09-out{font:600 1.1rem var(--f-mono);padding:12px 14px;border-radius:12px;background:var(--code-bg);color:#E9F5EF;min-height:2.4em}
+      #a09-ng .a09-out span{color:#FBBF24}
+      #a09-ng .a09-pr{margin-top:10px}
+      #a09-ng .a09-pr div{display:grid;grid-template-columns:110px 1fr 46px;gap:8px;align-items:center;font:500 .85rem var(--f-mono);margin:3px 0}
+      #a09-ng .a09-pr i{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+    </style>
+    <h4 style="margin-top:0">🔮 «Keyingi so‘z» o‘yinchoq modeli</h4>
+    <div class="a09-corp"></div>
+    <div class="a09-st"></div>
+    <div class="a09-out">—</div>
+    <div class="row" style="margin-top:8px"><button class="btn sm primary a09-nx" type="button">➕ Keyingi so‘z</button><button class="btn sm a09-full" type="button">⏩ Gapni tugatish</button></div>
+    <div class="a09-pr"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a09-ng'); if(!w) return;
+    var C=['mijoz buyurtma berdi .','mijoz to‘lov qildi .','mijoz sharh yozdi .','do‘kon buyurtma qabul qildi .','do‘kon chegirma e’lon qildi .','bank kredit berdi .','bank to‘lov qabul qildi .','kuryer buyurtma yetkazdi .','kuryer buyurtma olib ketdi .','mijoz chegirma so‘radi .','mijoz buyurtma bekor qildi .'];
+    var N={}; C.forEach(function(s){ var t=s.split(' '); for(var i=0;i<t.length-1;i++){ N[t[i]]=N[t[i]]||{}; N[t[i]][t[i+1]]=(N[t[i]][t[i+1]]||0)+1; } });
+    w.querySelector('.a09-corp').innerHTML='<b>O‘quv matni:</b> '+C.join(' ');
+    var seq=[], out=w.querySelector('.a09-out'), pr=w.querySelector('.a09-pr');
+    function dist(word){ var d=N[word]||{}, tot=0, k; for(k in d) tot+=d[k]; return Object.keys(d).map(function(x){return [x,d[x]/tot];}).sort(function(a,b){return b[1]-a[1];}); }
+    function show(){ var last=seq[seq.length-1]; out.innerHTML=seq.map(function(x,i){ return i===seq.length-1&&seq.length>1?'<span>'+x+'</span>':x; }).join(' ');
+      if(last==='.'){ pr.innerHTML='<small style="color:var(--text-2)">Gap tugadi. Yangi boshlang‘ich so‘z tanlang.</small>'; return; }
+      var d=dist(last); pr.innerHTML='<small style="color:var(--text-2)">«'+last+'» dan keyin ehtimollar:</small>'+d.map(function(p){ return '<div><span>'+p[0]+'</span><i style="width:'+Math.round(p[1]*100)+'%"></i><span>'+Math.round(p[1]*100)+'%</span></div>'; }).join(''); }
+    function next(){ var last=seq[seq.length-1]; if(!last||last==='.') return false; var d=dist(last), r=Math.random(), a=0; for(var i=0;i<d.length;i++){ a+=d[i][1]; if(r<=a){ seq.push(d[i][0]); show(); return true; } } return false; }
+    ['mijoz','do‘kon','bank','kuryer'].forEach(function(s){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.textContent=s; b.addEventListener('click',function(){ seq=[s]; show(); }); w.querySelector('.a09-st').appendChild(b); });
+    w.querySelector('.a09-nx').addEventListener('click',next);
+    w.querySelector('.a09-full').addEventListener('click',function(){ var g=0; while(next()&&g++<20){} });
+    seq=['mijoz']; show();
+  })();
+  </script>
+
+  <h3>2-bekat. Foydalanish va qo‘llash: prompt formulasi</h3>
+  <p>Sifatli prompt oltita «g‘isht»dan quriladi. Hammasi har doim shart emas, lekin qancha ko‘p bo‘lsa, natija shuncha aniq bo‘ladi.</p>
+  <div class="table-wrap"><div class="cap">9.1-jadval. Prompt formulasi: R-V-K-F-C-N</div>
+  <table><thead><tr><th>G‘isht</th><th>Savol</th><th>Misol (do‘kon uchun)</th></tr></thead><tbody>
+    <tr><td><b>R</b>ol</td><td>Kim sifatida javob bersin?</td><td>«Tajribali marketolog sifatida…»</td></tr>
+    <tr><td><b>V</b>azifa</td><td>Aniq nima qilsin?</td><td>«…Telegram-kanal uchun e’lon yozing»</td></tr>
+    <tr><td><b>K</b>ontekst</td><td>Kim uchun, qanday sharoitda?</td><td>«Andijondagi kichik kiyim do‘koni, mijozlar — 18–25 yoshli talabalar, yangi qishki kurtkalar keldi»</td></tr>
+    <tr><td><b>F</b>ormat</td><td>Qanday ko‘rinishda?</td><td>«3 ta qisqa abzas va oxirida ro‘yxat»</td></tr>
+    <tr><td><b>C</b>heklov</td><td>Nimalar bo‘lmasin / chegara?</td><td>«Ko‘pi bilan 80 so‘z, emojilar 3 tadan oshmasin, narxni o‘ylab topmang»</td></tr>
+    <tr><td><b>N</b>amuna</td><td>Qanday javob kutilmoqda?</td><td>«Masalan, o‘tgan haftadagi postimiz: …»</td></tr>
+  </tbody></table></div>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--bad)">✕ Zaif prompt</h4><p style="margin:0;font-family:var(--f-mono);font-size:.9rem">Kurtka haqida reklama yoz.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--ok)">✓ Kuchli prompt</h4><p style="margin:0;font-family:var(--f-mono);font-size:.9rem">Tajribali marketolog sifatida Andijondagi kichik kiyim do‘koni uchun Telegram-kanalga e’lon yozing. Mijozlar — 18–25 yoshli talabalar, yangi qishki kurtkalar keldi. Format: 3 qisqa abzas va oxirida 3 bandli ro‘yxat. Ko‘pi bilan 80 so‘z, narxlarni o‘ylab topmang. Masalan, ohang: do‘stona, «siz»lab.</p></div>
+  </div>
+  <div class="callout warn"><span class="ct">Maxfiylik qoidasi</span><p>Ommaviy SI xizmatlariga <b>hech qachon</b> kiritmang: karta raqami, pasport ma’lumotlari, parollar, mijozlarning shaxsiy ma’lumotlari, korxonaning maxfiy hisobotlari. Kerak bo‘lsa — ma’lumotni anonimlashtiring («Mijoz A», «X so‘m») yoki korxonaning ruxsat etilgan, himoyalangan vositasidan foydalaning.</p></div>
+
+  <h3>Laboratoriya: prompt-trenajor</h3>
+  <p>Missiyani tanlang, prompt yozing va «Tahlil»ni bosing. Trenajor oltita g‘ishtni kalit so‘zlar bo‘yicha qidiradi (bu sodda tekshiruv — haqiqiy sifatni baribir o‘zingiz baholaysiz) va maxfiy ma’lumot kiritilmaganini tekshiradi. Missiya bajarilishi uchun: kamida <b>5/6</b> ball, missiyaga mos mavzu va maxfiylik buzilmasligi kerak.</p>
+  <div class="card" id="a09-pt">
+    <style>
+      #a09-pt .a09-ms{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+      #a09-pt .a09-task{padding:10px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);font-size:.92rem;margin-bottom:8px}
+      #a09-pt textarea{width:100%;box-sizing:border-box;min-height:110px;padding:12px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:500 .95rem var(--f-body);resize:vertical}
+      #a09-pt .a09-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+      #a09-pt .a09-chips span{padding:4px 10px;border-radius:999px;font:600 .8rem var(--f-mono);border:1px solid var(--line-2);color:var(--text-2)}
+      #a09-pt .a09-chips span.on{background:rgba(var(--accent-rgb),.18);border-color:var(--accent);color:var(--text)}
+      #a09-pt .a09-fb{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:.92rem}
+      #a09-pt .a09-fb.ok{border:1px solid var(--ok)}#a09-pt .a09-fb.no{border:1px solid var(--warn)}#a09-pt .a09-fb.bad{border:1px solid var(--bad)}
+      #a09-pt .a09-done{font:600 .85rem var(--f-mono);color:var(--text-2)}
+    </style>
+    <h4 style="margin-top:0">🎯 Prompt-trenajor <span class="a09-done"></span></h4>
+    <div class="a09-ms"></div>
+    <div class="a09-task"></div>
+    <textarea placeholder="Promptingizni shu yerga yozing…"></textarea>
+    <div class="row" style="margin-top:8px"><button class="btn sm primary a09-an" type="button">🔍 Tahlil</button><button class="btn sm a09-ex" type="button">💡 Namuna ko‘rsatish</button></div>
+    <div class="a09-chips"></div>
+    <div class="a09-fb" style="display:none"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a09-pt'); if(!w) return;
+    var G=[["Rol",/(sifatida|rolida|rolini|mutaxassis|tajribali|ekspert)/,"Kim sifatida javob berishini yozing: «moliyaviy tahlilchi sifatida…»."],
+      ["Vazifa",/(yoz|tuz|hisobla|tahlil|taqqosla|tayyorla|tushuntir|ishlab chiq|yarat|tekshir|xulosa)/,"Aniq fe’l bilan vazifa qo‘ying: yozing, tuzing, tahlil qiling…"],
+      ["Kontekst",/(uchun|bizning|mening|korxona|dokon|kompaniya|mijoz|talaba|startap|auditoriya|kafe|bank)/,"Kim uchun va qanday sharoitda — kontekst qo‘shing."],
+      ["Format",/(jadval|royxat|band|punkt|slayd|abzas|ustun|qator|xat korinishida)/,"Natija ko‘rinishini ayting: jadval, ro‘yxat, 3 abzas…"],
+      ["Cheklov",/(kopi bilan|kamida|faqat|oshmasin|ohang|uslub|rasmiy|sodda|qisqa|soz bilan|ortiq emas|oylab topmang)/,"Chegaralarni belgilang: hajm, ohang, nimalar bo‘lmasin."],
+      ["Namuna",/(masalan|namuna|misol|quyidagicha)/,"Kutilgan javobga misol yoki namuna qo‘shing."]];
+    var MS=[["📣 Telegram e’lon","Kichik kafe yangi nonushta menyusini ochdi. Telegram-kanal uchun e’lon yozdiring.",/(elon|post|reklama|kanal)/,"Tajribali SMM-mutaxassis sifatida Andijondagi kichik kafe uchun Telegram-kanalga yangi nonushta menyusi haqida e’lon yozing. Mijozlar — talabalar va yosh oilalar. Format: 2 qisqa abzas va 3 bandli ro‘yxat. Ko‘pi bilan 70 so‘z, narxlarni o‘ylab topmang. Masalan, ohang: samimiy, «siz»lab."],
+      ["📊 Excel yordam","Buxgalter Excel’da oylik foydani hisoblash formulasini tushunmayapti. SI tushuntirib bersin.",/(excel|formula|jadval)/,"Excel o‘qituvchisi sifatida kichik do‘kon buxgalteri uchun tushum, xarajat va foyda ustunlaridan oylik foydani hisoblovchi formulani tushuntiring. Format: qadamma-qadam 4 bandli ro‘yxat va kichik jadval namunasi. Faqat oddiy SUM va ayirish, ko‘pi bilan 120 so‘z. Masalan: =B2-C2."],
+      ["✉️ Uzr xati","Onlayn do‘kon buyurtmani 5 kun kechiktirdi. Mijozga uzr xati tayyorlash kerak.",/(xat|uzr|kechir)/,"Mijozlar bilan ishlash bo‘yicha mutaxassis sifatida onlayn do‘konimiz uchun buyurtmasi 5 kun kechikkan mijozga uzr xati yozing. Format: xat ko‘rinishida, 3 abzas. Rasmiy, lekin samimiy ohang, ko‘pi bilan 100 so‘z, mijozning shaxsiy ma’lumotlarini ishlatmang — «Hurmatli mijoz». Masalan, kompensatsiya sifatida keyingi xaridga chegirma taklif qiling."]];
+    var cur=0, done={}, ta=w.querySelector('textarea'), fb=w.querySelector('.a09-fb'), ch=w.querySelector('.a09-chips');
+    function norm(s){ return s.toLowerCase().replace(/[’'`ʻʼ‘]/g,''); }
+    function renderMs(){ var box=w.querySelector('.a09-ms'); box.innerHTML=''; MS.forEach(function(m,i){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'+(i===cur?' primary':''); b.textContent=(done[i]?'✅ ':'')+m[0]; b.addEventListener('click',function(){ cur=i; ta.value=''; fb.style.display='none'; renderMs(); }); box.appendChild(b); });
+      w.querySelector('.a09-task').innerHTML='<b>Missiya:</b> '+MS[cur][1]; w.querySelector('.a09-done').textContent='· bajarildi: '+Object.keys(done).length+' / '+MS.length;
+      ch.innerHTML=G.map(function(g){return '<span>'+g[0]+'</span>';}).join(''); }
+    w.querySelector('.a09-an').addEventListener('click',function(){ var raw=ta.value, t=norm(raw), sc=0, miss=[], sp=ch.querySelectorAll('span');
+      G.forEach(function(g,i){ var ok=g[1].test(t); if(ok) sc++; else miss.push(g[2]); sp[i].classList.toggle('on',ok); });
+      var red=[]; if(/\d{4}[\s-]?\d{4}[\s-]?\d{4}[\s-]?\d{4}/.test(raw)) red.push('karta raqamiga o‘xshash 16 xonali son'); if(/\b[A-Z]{2}\s?\d{7}\b/.test(raw)) red.push('pasport seriyasi va raqamiga o‘xshash yozuv'); if(/(parol|pin-?kod|cvv)/.test(t)) red.push('parol/PIN/CVV haqida ma’lumot');
+      var topic=MS[cur][2].test(t), short=raw.trim().length<60;
+      fb.style.display='block';
+      if(red.length){ fb.className='a09-fb bad'; fb.innerHTML='⛔ <b>Maxfiylik buzildi:</b> '+red.join(', ')+'. Bunday ma’lumotni ommaviy SI xizmatiga kiritmang — anonimlashtiring.'; return; }
+      var ok=sc>=5&&topic&&!short;
+      if(ok){ done[cur]=1; }
+      fb.className='a09-fb '+(ok?'ok':'no');
+      fb.innerHTML=(ok?'✅ <b>Missiya bajarildi!</b> ':'')+'Ball: <b>'+sc+' / 6</b>.'+(topic?'':' ⚠ Prompt missiya mavzusiga mos emas.')+(short?' ⚠ Prompt juda qisqa — kontekst yetishmaydi.':'')+(miss.length?'<ul style="margin:.4em 0 0;padding-left:1.2em">'+miss.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>':'')+(ok&&sc<6?'<p style="margin:.4em 0 0">Yaxshi! Oltinchi g‘ishtni ham qo‘shib ko‘ring.</p>':'');
+      renderMs(); var sp2=ch.querySelectorAll('span'); G.forEach(function(g,i){ sp2[i].classList.toggle('on',g[1].test(t)); }); });
+    w.querySelector('.a09-ex').addEventListener('click',function(){ ta.value=MS[cur][3]; fb.style.display='none'; });
+    renderMs();
+  })();
+  </script>
+
+  <h3>3-bekat. Baholash: gallyutsinatsiya ovchisi</h3>
+  <p>Kichik do‘kon egasi chat-botdan «narxni 10% oshirsam nima bo‘ladi?» deb so‘radi va quyidagi javobni oldi. Har bir gapni bosib, uni <b>✅ ishonchli</b>, <b>❌ xato</b> yoki <b>🔎 tekshirish kerak</b> (manbasiz aniq raqam yoki manba) deb belgilang. So‘ng «Tekshirish»ni bosing.</p>
+  <ol class="steps">
+    <li><div class="st-title">Hisobni qayta bajaring</div><p>Raqamlar bo‘lsa — kalkulyator yoki Excel bilan o‘zingiz hisoblang. Model hisobda ham adashishi mumkin.</p></li>
+    <li><div class="st-title">Manbani qidiring</div><p>Aniq hisobot nomi, bet raqami, foiz — rasmiy manbada borligini tekshiring. Topilmasa — ishlatmang.</p></li>
+    <li><div class="st-title">Mantiqni tekshiring</div><p>Xulosa berilgan ma’lumotdan kelib chiqadimi? Xarajat haqida hech narsa aytilmagan bo‘lsa, foyda haqida qat’iy gapirib bo‘lmaydi.</p></li>
+  </ol>
+  <div class="card" id="a09-hl">
+    <style>
+      #a09-hl .a09-s{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 10px;border-radius:12px;border:1px solid var(--line);margin:6px 0;background:var(--surface-2)}
+      @media (max-width:640px){#a09-hl .a09-s{grid-template-columns:1fr}}
+      #a09-hl .a09-b{display:flex;gap:4px}
+      #a09-hl .a09-b button{padding:5px 9px;font-size:.85rem}
+      #a09-hl .a09-s.ok{border-color:var(--ok)}#a09-hl .a09-s.no{border-color:var(--bad)}
+      #a09-hl .a09-e{grid-column:1/-1;font-size:.85rem;color:var(--text-2);display:none}
+      #a09-hl .a09-s.ok .a09-e,#a09-hl .a09-s.no .a09-e{display:block}
+      #a09-hl .a09-r{margin-top:10px;font-weight:600}
+    </style>
+    <h4 style="margin-top:0">🕵 SI javobini tekshiring</h4>
+    <div class="a09-list"></div>
+    <div class="row" style="margin-top:8px"><button class="btn sm primary a09-ck" type="button">🧪 Tekshirish</button><button class="btn sm a09-rs" type="button">↻ Qaytadan</button></div>
+    <div class="a09-r"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a09-hl'); if(!w) return;
+    var S=[["Do‘koningiz oyiga o‘rtacha 1 200 dona mahsulot sotadi, bir dona narxi 15 000 so‘m.",0,"Bu — foydalanuvchi o‘zi bergan ma’lumot, model uni to‘g‘ri takrorlagan."],
+      ["Demak, oylik tushum 1 800 000 so‘mni tashkil qiladi.",1,"Hisob xato: 1 200 × 15 000 = 18 000 000 so‘m. Model nolni «yo‘qotgan»."],
+      ["Agar narx 10% oshirilsa va sotuv hajmi o‘zgarmasa, tushum ham 10% oshadi.",0,"To‘g‘ri: tushum = narx × miqdor; miqdor o‘zgarmasa, tushum narx bilan bir xil foizga o‘sadi."],
+      ["«Raqamli savdo tendensiyalari — 2023» hisobotining 47-betiga ko‘ra, bunday do‘konlarning 63% i narxni oshirganda mijoz yo‘qotmaydi.",2,"Aniq nom, bet va foiz — lekin manba ko‘rsatilmagan va uni topib bo‘lmasa, ishlatmang. Bu — gallyutsinatsiyaning tipik ko‘rinishi."],
+      ["Excel’da VLOOKUP (VPR) funksiyasi faqat sonli qiymatlarni qidira oladi.",1,"Xato: VLOOKUP matnli qiymatlarni ham qidiradi (masalan, mahsulot nomi bo‘yicha)."],
+      ["Narxni oshirishdan oldin raqobatchilar narxini va mijozlar fikrini o‘rganish tavsiya etiladi.",0,"Oqilona umumiy tavsiya, tekshirilishi oson."],
+      ["Narx oshgandan keyin oylik foyda albatta tushumning 40% iga teng bo‘ladi.",1,"Asossiz: xarajatlar haqida hech qanday ma’lumot berilmagan, «albatta» va aniq foiz — o‘ylab topilgan."]];
+    var L=['✅','❌','🔎'], A=S.map(function(){return -1;}), list=w.querySelector('.a09-list'), res=w.querySelector('.a09-r');
+    function build(){ list.innerHTML=''; A=S.map(function(){return -1;}); res.textContent='';
+      S.forEach(function(s,i){ var d=document.createElement('div'); d.className='a09-s'; d.innerHTML='<span>'+(i+1)+'. '+s[0]+'</span><div class="a09-b"></div><div class="a09-e"></div>';
+        L.forEach(function(l,j){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.textContent=l; b.title=['ishonchli','xato','tekshirish kerak'][j]; b.addEventListener('click',function(){ A[i]=j; [].forEach.call(d.querySelectorAll('.a09-b button'),function(x,k){ x.classList.toggle('primary',k===j); }); }); d.querySelector('.a09-b').appendChild(b); });
+        list.appendChild(d); }); }
+    w.querySelector('.a09-ck').addEventListener('click',function(){ if(A.indexOf(-1)>=0){ res.textContent='Avval barcha gaplarni belgilang.'; return; } var g=0, its=list.querySelectorAll('.a09-s');
+      S.forEach(function(s,i){ var ok=A[i]===s[1]; if(ok) g++; its[i].classList.remove('ok','no'); its[i].classList.add(ok?'ok':'no'); its[i].querySelector('.a09-e').innerHTML=(ok?'✅ ':'Javob: '+L[s[1]]+' — ')+s[2]; });
+      res.textContent='Natija: '+g+' / '+S.length+(g===S.length?' — haqiqiy faktchek mutaxassisi! 🏅':g>=5?' — yaxshi, izohlarni o‘qing.':' — har bir raqam va manbani tekshirish odatini shakllantiring.'); });
+    w.querySelector('.a09-rs').addEventListener('click',build);
+    build();
+  })();
+  </script>
+
+  <h3>4-bekat. Etika: adolat, maxfiylik, halollik</h3>
+  <p>SI etikasi «yaxshi bo‘ling» degan umumiy chaqiriq emas — u <b>o‘lchanadigan</b> va <b>tekshiriladigan</b> amaliyot. Masalan, tarafkashlikni sodda ko‘rsatkich bilan baholash mumkin: turli guruhlar uchun tasdiqlash ulushlarini solishtirish. Amaliyotda keng qo‘llaniladigan taxminiy qoidaga ko‘ra (AQShdagi ishga qabul amaliyotidan kelib chiqqan «4/5 qoidasi»), eng past ulushning eng yuqori ulushga nisbati <b>0.8 dan kichik</b> bo‘lsa, bu — chuqurroq tekshirish kerakligining signali. Bu qoida — huquqiy hukm emas, ogohlantiruvchi «chiroq».</p>
+  <div class="table-wrap"><div class="cap">9.2-jadval. Shartli misol: SI yordamida ishga nomzodlarni saralash</div>
+  <table><thead><tr><th>Guruh</th><th>Arizalar</th><th>Keyingi bosqichga o‘tganlar</th><th>Ulush</th></tr></thead><tbody>
+    <tr><td>A (shahar universitetlari bitiruvchilari)</td><td>200</td><td>80</td><td>40%</td></tr>
+    <tr><td>B (viloyat universitetlari bitiruvchilari)</td><td>150</td><td>36</td><td>24%</td></tr>
+    <tr><td colspan="3"><b>Nisbat</b> = 24% / 40%</td><td><b>0.60 &lt; 0.8 → tekshirish kerak</b></td></tr>
+  </tbody></table></div>
+  <p>Raqamlar o‘ylab topilgan o‘quv misoli. Farqning sababi model emas, balki boshqa omillar bo‘lishi ham mumkin — shuning uchun signal topilganda <b>tahlil</b> qilinadi: qaysi belgilar (masalan, universitet nomi) qarorga ta’sir qilyapti?</p>
+  <div class="w-py" data-title="Namuna: tarafkashlik auditi" data-stdin="2\nA 200 80\nB 150 36" data-desc="1-qatorda guruhlar soni, keyin har qatorda: guruh, arizalar soni, tasdiqlanganlar soni. Raqamlarni o‘zgartirib, nisbat 0.8 dan oshadigan holatni toping.">
+  <script type="text/plain" class="kod">
+n = int(input())
+ulushlar = {}
+for _ in range(n):
+    guruh, ariza, tasdiq = input().split()
+    ulushlar[guruh] = int(tasdiq) / int(ariza)
+    print(f"{guruh}: {ulushlar[guruh] * 100:.0f}%")
+nisbat = min(ulushlar.values()) / max(ulushlar.values())
+print(f"Nisbat: {nisbat:.2f}")
+print("⚠ Tarafkashlik xavfi — tekshiring" if nisbat < 0.8 else "Sezilarli farq yo‘q")
+  </script></div>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="SI savodxonligi bo‘yicha bashorat"><script type="application/json">
+  [{"t":"Yangi so‘z","task":"<p>«Keyingi so‘z» modelida <code>bank</code> so‘zidan boshlab bir necha gap yarating.</p>","predict":{"q":"Model «soliq» so‘zini yoza oladimi?","o":["Ha, agar ko‘p bossak","Yo‘q, o‘quv matnida bunday so‘z yo‘q","Faqat tunda","Ha, internetdan oladi"],"a":1},"result":"Yo‘q","why":"Model faqat o‘quv ma’lumotidagi naqshlarni qayta birlashtiradi. Katta modellarning ma’lumoti ham cheklangan va ma’lum sanagacha.","more":"Shuning uchun yangi qonunlar yoki so‘nggi kurslar haqida model eskirgan javob berishi mumkin."},
+   {"t":"Bir xil so‘rov","task":"<p>«mijoz» so‘zidan boshlab «Gapni tugatish»ni bir necha marta bosing.</p>","predict":{"q":"Har safar bir xil gap chiqadimi?","o":["Ha, doim bir xil","Yo‘q, turlicha bo‘lishi mumkin","Faqat birinchi so‘z o‘zgaradi"],"a":1},"result":"Turlicha","why":"Keyingi so‘z ehtimolga ko‘ra tanlanadi. Haqiqiy chat-botlar ham bir xil savolga turli javob berishi mumkin.","more":"Muhim hisob-kitoblarda bu — javobni qayta tekshirish uchun yana bir sabab."},
+   {"t":"Tarafkashlik signali","task":"<p>Audit dasturiga kiriting: <code>2</code>, <code>A 100 50</code> va <code>B 100 42</code> (har biri alohida qatorda).</p>","predict":{"q":"Nisbat va xulosa qanday?","o":["0.84 — sezilarli farq yo‘q","0.42 — xavf","1.19 — xavf","0.50 — xavf"],"a":0},"result":"Nisbat: 0.84 — Sezilarli farq yo‘q","why":"42% / 50% = 0.84 ≥ 0.8.","more":"Signal yo‘qligi ham adolatni to‘liq kafolatlamaydi — bu faqat birinchi filtr."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">Yuqoridagi prompt-trenajorning 3 missiyasi va gallyutsinatsiya ovchisi ham mustaqil topshiriq hisoblanadi. Ularga qo‘shimcha — yana 6 ta.</p>
+
+  <div class="w-quiz" data-title="1. Qaysi yo‘nalish?"><script type="application/json">
+  [{"q":"Talaba generativ model nima uchun ba’zan to‘qima manba berishini tushuntira oladi.","o":["Bilish va tushunish","Foydalanish va qo‘llash","Etika","Hech biri"],"a":0,"e":"SI qanday ishlashini tushunish."},
+   {"q":"Menejer hisobot uchun aniq rol, format va cheklovli prompt yozadi.","o":["Foydalanish va qo‘llash","Baholash va yaratish","Etika","Bilish va tushunish"],"a":0,"e":"Vositadan maqsadli foydalanish."},
+   {"q":"Buxgalter SI hisoblagan QQS summasini qo‘lda qayta hisoblab tekshiradi.","o":["Baholash","Etika","Bilish","Qo‘llash"],"a":0,"e":"Natijani tanqidiy baholash."},
+   {"q":"Xodim mijozlar bazasini ommaviy chat-botga yuklashdan bosh tortadi.","o":["Etika (maxfiylik)","Qo‘llash","Bilish","Baholash"],"a":0,"e":"Shaxsga doir ma’lumotlarni himoya qilish."},
+   {"q":"Talaba kurs ishida SI qaysi qismda yordam berganini ochiq yozadi.","o":["Etika (akademik halollik, shaffoflik)","Bilish","Qo‘llash","Baholash"],"a":0,"e":"Shaffoflik va halollik."}]
+  </script></div>
+
+  <div class="w-order" data-title="2. Prompt bilan ishlash sikli" data-desc="SI bilan sifatli natija olish jarayonini tartiblang."><script type="application/json">
+  ["Maqsadni aniqlash: natija nima uchun va kimga kerak?","Maxfiy ma’lumotlarni olib tashlash yoki anonimlashtirish","R-V-K-F-C-N bo‘yicha prompt yozish","Javobni olish","Raqamlar, faktlar va manbalarni tekshirish","Promptni aniqlashtirib, qayta so‘rash (iteratsiya)","Yakuniy matnni o‘zi tahrirlash va SI yordamini qayd etish"]
+  </script></div>
+
+  <div class="w-py" data-title="3. SI hisobini tekshiruvchi" data-desc="Uchta butun son kiritiladi: sotilgan miqdor, bir dona narxi va SI aytgan tushum. Agar SI aytgan tushum miqdor × narxga teng bo‘lsa — «To‘g‘ri», aks holda — «Xato: to‘g‘ri qiymat X»." data-stdin="1200\n15000\n1800000">
+  <script type="text/plain" class="kod">
+soni = int(input())
+narx = int(input())
+si_javobi = int(input())
+# tushumni hisoblang va solishtiring
+  </script>
+  <script type="application/json" class="testlar">[{"in":"1200\n15000\n1800000","out":"Xato: to‘g‘ri qiymat 18000000","nom":"gallyutsinatsiya ovchisidagi misol"},{"in":"40\n25000\n1000000","out":"To‘g‘ri"},{"in":"7\n9999\n69993","out":"To‘g‘ri"},{"in":"350\n12000\n4300000","out":"Xato: to‘g‘ri qiymat 4200000"}]</script>
+  <script type="text/plain" class="yechim">
+soni = int(input())
+narx = int(input())
+si_javobi = int(input())
+tushum = soni * narx
+if tushum == si_javobi:
+    print("To‘g‘ri")
+else:
+    print("Xato: to‘g‘ri qiymat", tushum)
+  </script></div>
+
+  <div class="w-py" data-title="4. Tarafkashlik auditi (4/5 qoidasi)" data-desc="1-qatorda guruhlar soni n, keyingi n qatorda «guruh arizalar tasdiqlangan». Har bir guruh uchun «guruh: X%» (butun foizgacha yaxlitlab), so‘ng «Nisbat: 0.xx» (eng past ulush / eng yuqori ulush, 2 xona) va xulosa: nisbat 0.8 dan kichik bo‘lsa «Tarafkashlik xavfi», aks holda «Sezilarli farq yo‘q»." data-stdin="2\nA 200 80\nB 150 36">
+  <script type="text/plain" class="kod">
+n = int(input())
+ulushlar = []
+for _ in range(n):
+    guruh, ariza, tasdiq = input().split()
+    u = int(tasdiq) / int(ariza)
+    ulushlar.append(u)
+    # guruh foizini chiqaring
+# nisbat va xulosa
+  </script>
+  <script type="application/json" class="testlar">[{"in":"2\nA 200 80\nB 150 36","out":"A: 40%\nB: 24%\nNisbat: 0.60\nTarafkashlik xavfi","nom":"jadvaldagi misol"},{"in":"2\nA 100 50\nB 100 42","out":"A: 50%\nB: 42%\nNisbat: 0.84\nSezilarli farq yo‘q"},{"in":"3\nShahar 120 60\nTuman 80 40\nQishloq 50 20","out":"Shahar: 50%\nTuman: 50%\nQishloq: 40%\nNisbat: 0.80\nSezilarli farq yo‘q","nom":"aynan 0.8 chegarasi"},{"in":"2\nX 10 9\nY 10 7","out":"X: 90%\nY: 70%\nNisbat: 0.78\nTarafkashlik xavfi"}]</script>
+  <script type="text/plain" class="yechim">
+n = int(input())
+ulushlar = []
+for _ in range(n):
+    guruh, ariza, tasdiq = input().split()
+    u = int(tasdiq) / int(ariza)
+    ulushlar.append(u)
+    print(f"{guruh}: {u * 100:.0f}%")
+nisbat = min(ulushlar) / max(ulushlar)
+print(f"Nisbat: {nisbat:.2f}")
+if nisbat < 0.8:
+    print("Tarafkashlik xavfi")
+else:
+    print("Sezilarli farq yo‘q")
+  </script></div>
+
+  <div class="w-quiz" data-title="5. Etik dilemmalar"><script type="application/json">
+  [{"q":"Kurs ishining katta qismini chat-bot yozdi, siz uni biroz tahrirladingiz. To‘g‘ri yo‘l?","o":["O‘qituvchining qoidalariga amal qilish va SI qaysi qismda ishlatilganini ochiq ko‘rsatish","Hech kimga aytmaslik","Boshqa chat-bot bilan «qayta yozdirib» yashirish","Manbalar ro‘yxatini o‘ylab topish"],"a":0,"e":"Akademik halollik: shaffoflik va qoidalarga rioya."},
+   {"q":"Rahbar mijozlar shikoyatlarini (ism va telefonlari bilan) bepul chat-botga tahlil uchun yuklashni so‘radi.","o":["Ma’lumotni anonimlashtirish yoki korxonaning ruxsat etilgan himoyalangan vositasidan foydalanish","Darhol yuklash","Faqat telefon raqamlarini qoldirish","Ma’lumotni do‘stingizga yuborib tahlil qildirish"],"a":0,"e":"Shaxsga doir ma’lumotlarni himoya qilish majburiyati."},
+   {"q":"Reklamada mashhur shaxsning SI bilan yaratilgan soxta videosidan (deepfake) uning roziligisiz foydalanish…","o":["Noetik va huquqiy xavfli — mumkin emas","Agar sifatli bo‘lsa — mumkin","Faqat Instagram’da mumkin","Kichik biznes uchun mumkin"],"a":0,"e":"Shaxs huquqlari, aldash va obro‘ xavfi."},
+   {"q":"SI saralash tizimi bitta guruhni muntazam past baholayotgani aniqlandi. Birinchi qadam?","o":["Avtomatik qarorlarni to‘xtatib, sabablarni tahlil qilish va inson nazoratini kuchaytirish","Hech narsa qilmaslik — algoritm xolis","Guruh nomini o‘zgartirish","Natijalarni o‘chirib tashlash"],"a":0,"e":"Javobgar foydalanish: aniqlash → to‘xtatish → tahlil → tuzatish."}]
+  </script></div>
+
+  <div class="w-tf" data-title="6. Haqiqat yoki afsona?"><script type="application/json">
+  [{"s":"SI javobida imlo xatosi bo‘lmasa, u faktik jihatdan to‘g‘ri.","a":false,"e":"Ravon matn va to‘g‘ri fakt — har xil narsalar."},
+   {"s":"Promptga namuna qo‘shish model javobining formatini aniqroq qiladi.","a":true,"e":"Few-shot usuli."},
+   {"s":"SI yordamida tayyorlangan hisobot uchun javobgarlik uni topshirgan xodimda qoladi.","a":true,"e":"Vosita javob bermaydi — imzo qo‘ygan inson javob beradi."},
+   {"s":"Tarafkashlik signali bo‘lmasa, tizim mutlaqo adolatli.","a":false,"e":"4/5 qoidasi — faqat dastlabki filtr."},
+   {"s":"Model o‘qitilgan sanadan keyingi yangiliklarni, internetga ulanmagan bo‘lsa, bilmasligi mumkin.","a":true,"e":"O‘quv ma’lumoti ma’lum sanagacha yig‘ilgan."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Shaxsiy SI qoidalari" data-sub="Siyosat">
+  <h2>Mening SI foydalanish qoidalarim</h2>
+  <p>Quyidagi qoidalarni o‘qing va o‘zingiz amal qiladiganlarini belgilang. Bu — kelajakda korxona uchun «Mas’uliyatli SI foydalanish siyosati»ni yozishga birinchi qadam (11-ma’ruza).</p>
+  <ul class="checklist">
+    <li data-pts="2">Maxfiy va shaxsiy ma’lumotlarni ommaviy SI xizmatlariga kiritmayman</li>
+    <li data-pts="2">Raqam, sana, qonun moddasi va manbalarni har doim mustaqil tekshiraman</li>
+    <li data-pts="2">O‘qishda SI’dan foydalanish qoidalariga amal qilaman va yordamini ochiq ko‘rsataman</li>
+    <li data-pts="1">Promptni R-V-K-F-C-N formulasi bo‘yicha yozaman</li>
+    <li data-pts="1">Muhim qarorni faqat SI javobiga asoslanib qabul qilmayman</li>
+    <li data-pts="1">SI natijasida tarafkashlik yoki haqoratli mazmun sezsam, uni ishlatmayman va xabar beraman</li>
+    <li data-pts="1">SI yaratgan rasm yoki matnni boshqa odamniki sifatida ko‘rsatmayman</li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Bir so‘zli prompt («referat yoz»)</td><td>Umumiy, foydasiz javob</td><td>R-V-K-F-C-N formulasi</td></tr>
+    <tr><td>Javobni tekshirmasdan nusxalash</td><td>Hisob xatolari va to‘qima manbalar hujjatga tushadi</td><td>Raqam — qayta hisob, manba — qidiruv</td></tr>
+    <tr><td>Shaxsiy ma’lumotni promptga qo‘shish</td><td>Maxfiylik va qonun buzilishi</td><td>Anonimlashtirish, ruxsat etilgan vositalar</td></tr>
+    <tr><td>SI yordamini yashirish</td><td>Akademik halollik buzilishi</td><td>Qoidalarga amal qilish, shaffoflik</td></tr>
+    <tr><td>«Algoritm xolis» deb ishonish</td><td>Adolatsiz qarorlar sezilmay qoladi</td><td>Guruhlar bo‘yicha audit, inson nazorati</td></tr>
+    <tr><td>Birinchi javob bilan cheklanish</td><td>O‘rtacha natija</td><td>Iteratsiya: aniqlashtirib, qayta so‘rash</td></tr>
+  </tbody></table></div>
+  <div class="w-py" data-bug data-title="Bug hunt 🐞: tushum tekshiruvchi" data-desc="Miqdor va narx (butun sonlar) kiritiladi, dastur «Tushum: X so‘m» deb chiqarishi kerak. 3 ta xato bor." data-stdin="1200\n15000">
+  <script type="text/plain" class="kod">
+soni = input()
+narx = int(input())
+tushum = soni + narx
+print("Tushum:", tushum "so‘m")
+  </script>
+  <script type="application/json" class="testlar">[{"in":"1200\n15000","out":"Tushum: 18000000 so‘m"},{"in":"3\n500","out":"Tushum: 1500 so‘m"}]</script>
+  <script type="text/plain" class="yechim">
+soni = int(input())
+narx = int(input())
+tushum = soni * narx
+print("Tushum:", tushum, "so‘m")
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: avtomatik prompt-baholagich</h3>
+    <p>Korxona xodimlari uchun prompt sifatini tekshiruvchi oddiy vosita yozing. Bitta qatorda prompt kiritiladi. Matnni kichik harfga o‘tkazing va apostroflarni bir xil qiling (qolipda tayyor). Har bir g‘isht, agar uning kalit so‘zlaridan <b>birortasi</b> matnda qism-satr sifatida uchrasa, bor hisoblanadi:</p>
+    <div class="table-wrap"><table><thead><tr><th>G‘isht</th><th>Kalit so‘zlar</th></tr></thead><tbody>
+      <tr><td>rol</td><td>sifatida, rolida</td></tr><tr><td>vazifa</td><td>yoz, tuz, hisobla, tahlil</td></tr><tr><td>kontekst</td><td>uchun</td></tr><tr><td>format</td><td>jadval, ro‘yxat, band</td></tr><tr><td>cheklov</td><td>ko‘pi bilan, kamida, faqat</td></tr><tr><td>namuna</td><td>masalan, namuna</td></tr>
+    </tbody></table></div>
+    <p>Chiqish: <code>Ball: k/6</code>, keyin hammasi bo‘lsa <code>Mukammal prompt!</code>, aks holda <code>Yetishmaydi: …</code> (yetishmaganlar jadvaldagi tartibda, <code>, </code> bilan). <span class="xp">+60 XP</span></p>
+    <div class="w-py" data-title="Prompt-baholagich" data-stdin="Referat yoz" data-rows="16">
+    <script type="text/plain" class="kod">
+p = input().lower().replace("'", "‘").replace("’", "‘").replace("`", "‘")
+gishtlar = [
+    ("rol", ["sifatida", "rolida"]),
+    ("vazifa", ["yoz", "tuz", "hisobla", "tahlil"]),
+    ("kontekst", ["uchun"]),
+    ("format", ["jadval", "ro‘yxat", "band"]),
+    ("cheklov", ["ko‘pi bilan", "kamida", "faqat"]),
+    ("namuna", ["masalan", "namuna"]),
+]
+# ballni hisoblang va natijani chiqaring
+    </script>
+    <script type="application/json" class="testlar">[{"in":"Moliyaviy tahlilchi sifatida do‘konimiz uchun oylik savdo hisobotini tahlil qiling, natijani jadval ko‘rinishida bering, ko‘pi bilan 150 so‘z, masalan: oy, tushum, foyda.","out":"Ball: 6/6\nMukammal prompt!","nom":"mukammal"},{"in":"Referat yoz","out":"Ball: 1/6\nYetishmaydi: rol, kontekst, format, cheklov, namuna","nom":"zaif prompt"},{"in":"Talabalar uchun Excel formulalari haqida ro‘yxat tuzing, faqat 5 ta band","out":"Ball: 4/6\nYetishmaydi: rol, namuna"},{"in":"Marketolog rolida yangi kafe uchun Instagram post yozing","out":"Ball: 3/6\nYetishmaydi: format, cheklov, namuna"},{"in":"Ro'yxat tuz","out":"Ball: 2/6\nYetishmaydi: rol, kontekst, cheklov, namuna","nom":"oddiy apostrof (')"}]</script>
+    <script type="text/plain" class="yechim">
+p = input().lower().replace("'", "‘").replace("’", "‘").replace("`", "‘")
+gishtlar = [
+    ("rol", ["sifatida", "rolida"]),
+    ("vazifa", ["yoz", "tuz", "hisobla", "tahlil"]),
+    ("kontekst", ["uchun"]),
+    ("format", ["jadval", "ro‘yxat", "band"]),
+    ("cheklov", ["ko‘pi bilan", "kamida", "faqat"]),
+    ("namuna", ["masalan", "namuna"]),
+]
+ball = 0
+yoq = []
+for nom, sozlar in gishtlar:
+    if any(s in p for s in sozlar):
+        ball += 1
+    else:
+        yoq.append(nom)
+print(f"Ball: {ball}/6")
+if yoq:
+    print("Yetishmaydi:", ", ".join(yoq))
+else:
+    print("Mukammal prompt!")
+    </script></div>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"SI savodxonligining to‘rt yo‘nalishi qaysi?","o":["Bilish va tushunish; qo‘llash; baholash va yaratish; etika","Dasturlash; matematika; fizika; ingliz tili","Word; Excel; PowerPoint; Telegram","Kiritish; ishlov; chiqarish; saqlash"],"a":0,"e":"Ng va hamkasblari (2021) sharhida keltirilgan to‘rt yo‘nalish."},
+   {"q":"Generativ til modeli matnni qanday yaratadi (soddalashtirilgan)?","o":["Keyingi bo‘lakni ehtimolga ko‘ra tanlab, ketma-ket davom ettiradi","Internetdan tayyor matnni nusxalaydi","Har bir faktni bazada tekshiradi","Inson operator yozib beradi"],"a":0,"e":"Ehtimoliy davom ettirish — gallyutsinatsiyaning ham sababi."},
+   {"q":"«Ko‘pi bilan 100 so‘z, narxlarni o‘ylab topmang» — promptning qaysi g‘ishti?","o":["Cheklov","Rol","Namuna","Kontekst"],"a":0,"e":"Chegaralar va taqiqlar."},
+   {"q":"SI javobida «2023-yilgi X hisobotining 47-beti»ga havola bor. Birinchi harakat?","o":["Hisobot mavjudligini va raqamni mustaqil manbadan tekshirish","Darhol ishlatish","Bet raqamini o‘chirib ishlatish","Boshqa chat-botdan tasdiq so‘rash"],"a":0,"e":"Faktni mustaqil manbada tekshirish."},
+   {"q":"Guruhlar ulushlari 30% va 45%. 4/5 qoidasi bo‘yicha xulosa?","o":["Nisbat 0.67 < 0.8 — tekshirish kerak","Nisbat 1.5 — hammasi joyida","Nisbat 0.15 — farq yo‘q","Hisoblab bo‘lmaydi"],"a":0,"e":"30 / 45 ≈ 0.67."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>SI savodxonligi nima va u qaysi to‘rt yo‘nalishdan iborat?</summary><p>SI’ni tushunish, maqsadli qo‘llash, natijalarini tanqidiy baholash va etik foydalanish ko‘nikmalari. Yo‘nalishlar: bilish va tushunish; foydalanish va qo‘llash; baholash va yaratish; etika.</p></details>
+    <details class="qa"><summary>Nega generativ model gallyutsinatsiya qiladi?</summary><p>U matnni ehtimolga ko‘ra davom ettiradi va faktlarni avtomatik tekshirmaydi; «o‘xshash» ko‘rinadigan, lekin noto‘g‘ri ma’lumot yaratishi mumkin.</p></details>
+    <details class="qa"><summary>R-V-K-F-C-N formulasini tushuntiring.</summary><p>Rol, vazifa, kontekst, format, cheklov, namuna — sifatli promptning oltita tarkibiy qismi.</p></details>
+    <details class="qa"><summary>SI javobini qanday tekshirasiz?</summary><p>Raqamlarni qayta hisoblayman, manbalarni rasmiy saytlarda qidiraman, xulosa berilgan ma’lumotdan kelib chiqishini tekshiraman, shubhali joylarni ishlatmayman.</p></details>
+    <details class="qa"><summary>Qaysi ma’lumotlarni ommaviy SI xizmatlariga kiritish mumkin emas?</summary><p>Karta, pasport, parol, mijozlarning shaxsiy ma’lumotlari, korxonaning maxfiy hisobotlari va tijorat siri.</p></details>
+    <details class="qa"><summary>Algoritmik tarafkashlik nima va uni qanday aniqlash mumkin?</summary><p>Tizimning ayrim guruhlarga muntazam adolatsiz natija berishi. Dastlabki signal — guruhlar bo‘yicha natijalar ulushini solishtirish (masalan, 4/5 qoidasi), keyin sabablarni tahlil qilish.</p></details>
+    <details class="qa"><summary>Akademik halollik SI davrida nimani talab qiladi?</summary><p>O‘qituvchi qoidalariga amal qilish, SI yordamini ochiq ko‘rsatish, manbalarni to‘g‘ri keltirish, o‘zganing (shu jumladan SI) ishini o‘ziniki qilib ko‘rsatmaslik.</p></details>
+    <details class="qa"><summary>Nega SI yordamida tayyorlangan hujjat uchun javobgarlik insonda qoladi?</summary><p>SI — vosita; u huquqiy shaxs emas. Hujjatni tasdiqlagan va ishlatgan xodim va tashkilot uning to‘g‘riligi uchun javob beradi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim topshirig‘i: <b>«AI rivojlanishining tarixiy xronologiyasini tuzing: falsafiy g‘oyalar → matematik asoslar → hisoblash mashinalari → dastlabki AI → ekspert tizimlari → Machine Learning → Deep Learning → Generative AI → zamonaviy AI. Har bir bosqich uchun: • davr; • asosiy g‘oya; • muhim texnologiya; • ilmiy natija; • iqtisodiyotga ta’sirini ko‘rsating. Yakuniy mahsulot Interaktiv yoki grafik “AI rivojlanish xronologiyasi” + 5 betlik izohli hisobot.»</b> (6 soat).</p>
+  <p>Amaliy mashg‘ulot bo‘yicha qism — xronologiyani SI savodxonligi nuqtai nazaridan boyiting:</p>
+  <ol class="num-list">
+    <li>Xronologiyaning oxirgi uch bosqichi (Deep Learning → Generative AI → zamonaviy AI) uchun variantingizdagi soha xodimiga qanday <b>yangi savodxonlik ko‘nikmalari</b> kerak bo‘lganini to‘rt yo‘nalish bo‘yicha jadvalda ko‘rsating.</li>
+    <li>Variantingizdagi vazifa uchun R-V-K-F-C-N formulasi bo‘yicha 3 ta prompt (zaif → yaxshi → kuchli) yozing; har biri uchun SI javobini olib, uni tekshirish natijalarini (xatolar, tekshirilgan manbalar) qayd eting.</li>
+    <li>Hisobotga «SI’dan qanday foydalandim» bo‘limini qo‘shing: qaysi vosita, qaysi qism, qanday tekshirdim.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: soha va vazifa"><script type="application/json">
+  ["Bank — kredit mahsuloti haqida mijozlar uchun tushuntirish matni","Soliq maslahatchisi — yakka tadbirkor uchun soliq hisobotini topshirish tartibi bo‘yicha eslatma","Onlayn do‘kon — mahsulot tavsifi va narx bo‘yicha raqobatchi tahlili","Buxgalteriya — oylik xarajatlar jadvali tahlili va xulosa","Marketing agentligi — yangi kafe uchun bir oylik kontent-reja","Logistika — yetkazib berish kechikishlari bo‘yicha mijozlarga xabarnoma","Kadrlar bo‘limi — vakansiya e’loni (tarafkashliksiz til)","Sug‘urta — sug‘urta polisi shartlarini sodda tilda tushuntirish","Turizm — Andijon viloyati bo‘yicha 2 kunlik tur dasturi","Ishlab chiqarish — xom ashyo ta’minotchilarini taqqoslash jadvali","Ta’lim markazi — kurs uchun reklama matni va FAQ","Fermer xo‘jaligi — hosil sotish bo‘yicha xaridorlarga tijorat taklifi"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Xronologiya 9 bosqich bo‘yicha to‘liq va aniq (uydirma sanalarsiz)</td><td>1.5</td></tr>
+    <tr><td>Savodxonlik ko‘nikmalari jadvali to‘rt yo‘nalish bo‘yicha asosli</td><td>1</td></tr>
+    <tr><td>3 bosqichli promptlar va javoblarni tekshirish natijalari</td><td>1.5</td></tr>
+    <tr><td>«SI’dan qanday foydalandim» bo‘limi va maxfiylik qoidalariga rioya</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>To‘rt yo‘nalish</b>Tushunish, qo‘llash, baholash, etika — birortasi yetishmasa, xavf paydo bo‘ladi.</div>
+    <div><b>Ehtimoliy davom ettirish</b>Model rost-yolg‘onni emas, ehtimolli davomni tanlaydi.</div>
+    <div><b>R-V-K-F-C-N</b>Rol, vazifa, kontekst, format, cheklov, namuna.</div>
+    <div><b>Doim tekshir</b>Raqam — qayta hisob, manba — qidiruv, xulosa — mantiq.</div>
+    <div><b>Maxfiylik</b>Shaxsiy va tijorat ma’lumotlari — ommaviy chat-botga emas.</div>
+    <div><b>Adolatni o‘lcha</b>Guruhlar bo‘yicha audit — tarafkashlikning birinchi signali.</div>
+    <div><b>Halollik</b>SI yordamini ochiq ko‘rsating; javobgarlik — sizda.</div>
+  </div>
+</section>

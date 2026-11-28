@@ -1,0 +1,344 @@
+<!--meta
+{
+  "lead": "Bugun siz <b>raqamli maslahatchi</b>siz. Kichik biznesning axborot oqimlarini xaritaga tushirasiz, uning raqamli yetukligini o‘lchaysiz, AKT yechimlarining iqtisodiy samarasini (ulush, ROI, qoplash muddati) hisoblaysiz va cheklangan byudjetda eng foydali raqamlashtirish rejasini tuzasiz.",
+  "goals": [
+    "korxona jarayonlaridagi axborot oqimlarini aniqlab, ularga mos AKT vositasini tanlay olasiz",
+    "axborot tizimining tarkibiy qismlarini real vaziyatda ajrata olasiz",
+    "raqamlashtirish, raqamlashuv va raqamli transformatsiyani misollar bo‘yicha tasniflay olasiz",
+    "raqamli yetuklikni bir nechta yo‘nalish bo‘yicha baholab, zaif nuqtani topa olasiz",
+    "naqdsiz to‘lov ulushi, ROI va qoplash muddatini hisoblab, AKT investitsiyasini asoslay olasiz"
+  ],
+  "z": "Raqamli maslahatchi bo‘lib ko‘ring",
+  "pyto": "Maslahatchining oltin qoidasi: <b>avval jarayon, keyin texnologiya</b>. «Qaysi dasturni olaylik?» deb emas, «qaysi jarayonda vaqt, pul yoki ma’lumot yo‘qolyapti?» deb so‘rang."
+}
+-->
+<div class="hook"><b class="q">Do‘kon egasi sizdan so‘radi: «Menga sun’iy intellekt kerakmi?» Nima deb javob berasiz?</b><p>To‘g‘ri javob — «Avval ko‘raylik». Balki uning asosiy muammosi qoldiqni daftarda yuritish va naqd pulni sanashdir. Unda birinchi qadam — elektron jadval va onlayn-kassa, sun’iy intellekt esa keyinroq. Bugungi amaliyotda biznesni «tashxis» qilishni, raqamli yechimni tanlashni va uning iqtisodiy samarasini raqamlar bilan isbotlashni o‘rganasiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Axborot oqimi","d":"Jarayonda axborotning kimdan kimga, qanday shaklda va qachon o‘tishi: buyurtma → ombor → kassa → buxgalteriya."},
+   {"t":"Biznes-jarayon","d":"Natijaga olib keluvchi ketma-ket harakatlar: xarid, ishlab chiqarish, sotish, hisobot."},
+   {"t":"Raqamli yetuklik","d":"Tashkilotning raqamli texnologiyalardan foydalanish darajasi: hisob, ma’lumot, aloqa, savdo, to‘lov, xavfsizlik bo‘yicha."},
+   {"t":"Naqdsiz to‘lov ulushi","d":"Naqdsiz to‘lovlar summasining jami tushumdagi foizi — to‘lov raqamlashuvining oddiy ko‘rsatkichi."},
+   {"t":"ROI (Return on Investment)","d":"Investitsiya rentabelligi: <code>(foyda − xarajat) / xarajat × 100%</code>."},
+   {"t":"Qoplash muddati (payback)","d":"Investitsiya tejalgan yoki qo‘shimcha topilgan pul hisobiga necha oyda qaytishi."},
+   {"t":"Pilot loyiha","d":"Yangi yechimni avval kichik hajmda (bitta filial, bitta jarayon) sinab ko‘rish."},
+   {"t":"Raqamli tafovut","d":"Aholi yoki xodimlar orasida raqamli vositalardan foydalanish imkoniyati va ko‘nikmasidagi farq."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <div class="table-wrap"><div class="cap">1.1-jadval. Ma’ruzadan asosiy tayanchlar</div>
+  <table><thead><tr><th>Tushuncha</th><th>Mazmuni</th></tr></thead><tbody>
+    <tr><td>Axborot tizimi tarkibi</td><td>Apparat, dastur, ma’lumotlar bazasi, telekommunikatsiya, odamlar, jarayonlar</td></tr>
+    <tr><td>Uch daraja</td><td>Raqamlashtirish (shakl) → raqamlashuv (jarayon) → raqamli transformatsiya (biznes-model)</td></tr>
+    <tr><td>AKT rollari</td><td>Tranzaksiya xarajatini kamaytirish, avtomatlashtirish, ma’lumotga asoslangan qaror, yangi bozorlar, shaffoflik</td></tr>
+    <tr><td>Iqtisodiy baholash</td><td>Ulush (%), ROI = (foyda − xarajat) / xarajat × 100%, qoplash muddati = investitsiya / oylik samara</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">TCO — umumiy egalik qiymati</span><p>AKT yechimining haqiqiy narxi faqat xarid narxi emas. <b>TCO</b> (Total Cost of Ownership) yondashuvi butun foydalanish davridagi barcha xarajatlarni qo‘shadi: litsenziya yoki obuna, uskuna, o‘rnatish va sozlash, ma’lumotlarni ko‘chirish, xodimlarni o‘qitish, texnik xizmat, Internet va xavfsizlik. ROI va qoplash muddatini hisoblaganda investitsiya sifatida aynan shu umumiy summani oling.</p></div>
+  <div class="table-wrap"><div class="cap">1.2-jadval. Iqtisodiy samarani o‘lchash: qaysi ko‘rsatkich nimani aytadi?</div>
+  <table><thead><tr><th>Ko‘rsatkich</th><th>Formula</th><th>Savolga javob</th></tr></thead><tbody>
+    <tr><td>Ulush</td><td>qism / jami × 100%</td><td>«To‘lovlarning qancha qismi raqamli?»</td></tr>
+    <tr><td>ROI</td><td>(foyda − investitsiya) / investitsiya × 100%</td><td>«Har 100 so‘m investitsiya qancha qaytardi?»</td></tr>
+    <tr><td>Qoplash muddati</td><td>investitsiya / oylik samara (yuqoriga yaxlitlab)</td><td>«Pul necha oyda qaytadi?»</td></tr>
+    <tr><td>Samara / narx nisbati</td><td>samara bali / narx</td><td>«Cheklangan byudjetda nimani birinchi olamiz?»</td></tr>
+  </tbody></table></div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Kassir va uning ish qoidalari ham axborot tizimining qismi.","a":true,"e":"Odamlar va jarayonlar — tizimning to‘laqonli tarkibiy qismlari."},
+   {"s":"ROI manfiy bo‘lsa, investitsiya shu davrda o‘zini oqlamagan.","a":true,"e":"Olingan foyda sarflangan mablag‘dan kam."},
+   {"s":"Raqamli transformatsiya — bu faqat qog‘oz hujjatlarni skanerlash.","a":false,"e":"Skanerlash — raqamlashtirish. Transformatsiya biznes-modelni o‘zgartiradi."},
+   {"s":"Raqamlashtirishni xavfsizlik choralarisiz boshlash maqbul, ularni keyin qo‘shish mumkin.","a":false,"e":"Har bir yangi onlayn kanal — yangi xavf. Himoya rejaga boshidan kiritiladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Raqamli tashxis" data-sub="1-amaliy">
+  <h2>“Iqtisodiyotda axborot-kommunikatsion texnologiyalar va tizimlar“ faniga kirish</h2>
+  <p class="lead-p">Amaliy mashg‘ulot uch qismdan iborat: (1) namunaviy biznesning axborot oqimlarini tahlil qilish, (2) raqamli yetuklik auditi, (3) mustaqil topshiriqlar — tasniflash va iqtisodiy hisoblar.</p>
+
+  <h3>Namunaviy topshiriq. «Bahor» novvoyxonasining axborot oqimlari</h3>
+  <p><b>Vaziyat (shartli):</b> mahalla novvoyxonasi har kuni non va somsa yopadi, do‘konda va ikki kafega ulgurji sotadi. Un va boshqa xomashyo yetkazib beruvchidan olinadi. Hisob daftarda, to‘lovlar asosan naqd, buyurtmalar telefon orqali qabul qilinadi.</p>
+  <ol class="steps">
+    <li><div class="st-title">Jarayonlarni sanab chiqing</div><p>Xomashyo xaridi → ishlab chiqarish → do‘konda sotish → kafelarga ulgurji yetkazish → hisob-kitob va soliq hisoboti.</p></li>
+    <li><div class="st-title">Har bir jarayondagi axborotni aniqlang</div><p>Xarid: un qoldig‘i, narx, yetkazib beruvchi. Sotish: nima, qancha, qanday to‘lov bilan. Ulgurji: buyurtma, qarz, yetkazish vaqti.</p></li>
+    <li><div class="st-title">«Og‘riq nuqtalari»ni toping</div><p>Qayerda vaqt, pul yoki ma’lumot yo‘qoladi? Masalan: kechqurun qancha non qolishi oldindan noma’lum (isrof); kafelarning qarzi daftarda chalkashadi; naqd pul sanash har kuni bir soat oladi.</p></li>
+    <li><div class="st-title">Raqamli yechimni moslang</div><p>Qoldiq va sotuv — elektron jadval yoki kassa dasturi; to‘lov — QR-kod va karta; ulgurji buyurtma — Telegram-bot yoki umumiy jadval; hisobot — buxgalteriya dasturi.</p></li>
+    <li><div class="st-title">Samara va xavfni baholang</div><p>Har bir yechim uchun: narxi, tejaydigan vaqt yoki pul, kerakli ko‘nikma, xavf (masalan, onlayn to‘lovda fishing). So‘ng ustuvorlik tartibini tuzing.</p></li>
+  </ol>
+  <div class="table-wrap"><div class="cap">1.3-jadval. Natija: jarayon → muammo → AKT yechimi</div>
+  <table><thead><tr><th>Jarayon</th><th>Hozirgi holat</th><th>AKT yechimi</th><th>Kutilgan samara</th><th>Xavf / shart</th></tr></thead><tbody>
+    <tr><td>Sotish</td><td>Daftar, naqd pul</td><td>Kassa dasturi, QR/karta to‘lov</td><td>Aniq hisob, pul sanash vaqti qisqaradi</td><td>Internet uzilishi; kassirni o‘qitish</td></tr>
+    <tr><td>Ishlab chiqarishni rejalash</td><td>«Ko‘z bilan» taxmin</td><td>Elektron jadvalda kunlik sotuv tarixi</td><td>Isrof kamayadi</td><td>Ma’lumotni har kuni kiritish intizomi</td></tr>
+    <tr><td>Ulgurji buyurtma</td><td>Telefon qo‘ng‘irog‘i</td><td>Telegram-bot yoki umumiy onlayn jadval</td><td>Buyurtma yo‘qolmaydi, qarz ko‘rinadi</td><td>Kafelarning roziligi</td></tr>
+    <tr><td>Hisobot</td><td>Oy oxirida qo‘lda yig‘ish</td><td>Buxgalteriya dasturi, elektron hisobot</td><td>Vaqt tejaladi, xato kamayadi</td><td>Dastur narxi, zaxira nusxa</td></tr>
+  </tbody></table></div>
+
+  <h3>Raqamli yetuklik radari</h3>
+  <p>Endi biznesning raqamli holatini olti yo‘nalish bo‘yicha 0 dan 4 gacha baholang. Tayyor profillardan birini tanlang yoki slayderlarni o‘zingiz suring. Radar diagramma va tavsiya avtomatik yangilanadi. (Baholash shkalasi o‘quv maqsadida soddalashtirilgan.)</p>
+  <div class="card" id="a01-audit">
+    <style>
+      #a01-audit .a01-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
+      @media (max-width:720px){#a01-audit .a01-g{grid-template-columns:1fr}}
+      #a01-audit .a01-s{margin-bottom:10px;font-size:.88rem}
+      #a01-audit .a01-s .a01-h{display:flex;justify-content:space-between;gap:8px}
+      #a01-audit .a01-s small{display:block;color:var(--text-2);min-height:1.2em}
+      #a01-audit input[type=range]{width:100%;accent-color:var(--accent)}
+      #a01-audit svg{width:100%;height:auto;max-height:330px}
+      #a01-audit .a01-lv{font:700 1.4rem var(--f-display);color:var(--accent)}
+      #a01-audit .a01-tip{margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--surface-2);border-left:4px solid var(--accent-2);font-size:.9rem}
+      #a01-audit .a01-pr{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+    </style>
+    <h4 style="margin-top:0">🧭 Raqamli yetuklik auditi</h4>
+    <div class="a01-pr">
+      <button type="button" class="btn sm" data-p="0,1,1,0,1,0">🧺 Bozordagi do‘kon</button>
+      <button type="button" class="btn sm" data-p="2,1,2,1,2,1">🥖 «Bahor» novvoyxonasi</button>
+      <button type="button" class="btn sm" data-p="3,3,3,4,4,2">🛍 Marketpleys sotuvchisi</button>
+      <button type="button" class="btn sm" data-p="4,4,4,3,4,4">🏦 Bank filiali</button>
+    </div>
+    <div class="a01-g"><div class="a01-sl"></div><div><svg viewBox="0 0 320 300" role="img" aria-label="Raqamli yetuklik radar diagrammasi"></svg><div>Umumiy daraja: <span class="a01-lv">—</span></div><div class="a01-tip"></div></div></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('a01-audit'); if(!w) return;
+    var A=[
+      ['Hisob-kitob',['daftar va kalkulyator','oddiy elektron jadval','jadval + formulalar, muntazam','buxgalteriya/kassa dasturi','integratsiyalashgan tizim (ERP)']],
+      ['Ma’lumotlar',['yozuv deyarli yo‘q','tartibsiz fayllar','yagona jadvalda mijoz va tovarlar','ma’lumotlar bazasi / CRM','tahlil va prognoz uchun foydalaniladi']],
+      ['Aloqa va tarmoq',['faqat telefon','mobil Internet','ofisda Wi‑Fi, pochta, messenjer','LAN + bulutli hamkorlik','VPN, zaxira kanal, filiallar tarmog‘i']],
+      ['Savdo kanallari',['faqat oflayn','ijtimoiy tarmoqda e’lon','Telegram-bot yoki sayt orqali buyurtma','marketpleys / onlayn do‘kon','ko‘p kanalli (omnichannel) savdo']],
+      ['To‘lovlar',['faqat naqd','ba’zan karta','karta va QR to‘lov','asosan naqdsiz, onlayn-kassa','to‘liq raqamli, avtomatik hisob']],
+      ['Xavfsizlik',['himoya yo‘q','oddiy parollar','antivirus, alohida akkauntlar','2FA, zaxira nusxa, xodimlar o‘qitilgan','xavfsizlik siyosati va muntazam audit']]
+    ];
+    var TIP=['Hisob-kitobni elektron jadvalga o‘tkazishdan boshlang: SUM, AVERAGE, IF bilan kunlik savdo jadvali (2-mavzu).','Mijozlar va tovarlarni yagona jadval yoki ma’lumotlar bazasida yuriting — keyingi barcha tahlil shunga tayanadi (4-mavzu).','Barqaror Internet va bulutli hujjatlar bilan jamoaviy ishni yo‘lga qo‘ying (3- va 5-mavzular).','Kichik qadamdan boshlang: Telegram-bot yoki marketpleysda pilot sotuv (6-mavzu).','QR va karta to‘lovini joriy qiling — naqd pul bilan ishlash vaqti va xatolar kamayadi (6-mavzu).','Avval himoya: alohida akkauntlar, kuchli parol, ikki bosqichli autentifikatsiya, zaxira nusxa (7-mavzu).'];
+    var L=['Analog','Boshlang‘ich','Rivojlanayotgan','Ilg‘or','Raqamli yetakchi'];
+    var v=[1,1,1,1,1,1], sl=w.querySelector('.a01-sl');
+    A.forEach(function(a,i){ var d=document.createElement('div'); d.className='a01-s'; d.innerHTML='<div class="a01-h"><b>'+a[0]+'</b><span class="a01-n" style="font-family:var(--f-mono)">1</span></div><input type="range" min="0" max="4" step="1" value="1" data-i="'+i+'" aria-label="'+a[0]+'"><small></small>'; sl.appendChild(d); });
+    function draw(){
+      var cx=160, cy=150, R=110, n=6, h='', i, k;
+      function pt(i,r){ var a=-Math.PI/2+2*Math.PI*i/n; return [cx+r*Math.cos(a), cy+r*Math.sin(a)]; }
+      for(k=1;k<=4;k++){ var ring=[]; for(i=0;i<n;i++) ring.push(pt(i,R*k/4).join(',')); h+='<polygon points="'+ring.join(' ')+'" fill="none" style="stroke:var(--line-2)"/>'; }
+      for(i=0;i<n;i++){ var e=pt(i,R), t=pt(i,R+24); h+='<line x1="'+cx+'" y1="'+cy+'" x2="'+e[0]+'" y2="'+e[1]+'" style="stroke:var(--line)"/><text x="'+t[0]+'" y="'+(t[1]+4)+'" text-anchor="middle" font-size="11" style="fill:var(--text)">'+A[i][0]+'</text>'; }
+      var poly=[]; for(i=0;i<n;i++) poly.push(pt(i,R*v[i]/4).join(','));
+      h+='<polygon points="'+poly.join(' ')+'" style="fill:rgba(16,185,129,.25);stroke:var(--accent)" stroke-width="2.5"/>';
+      for(i=0;i<n;i++){ var p=pt(i,R*v[i]/4); h+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4" style="fill:var(--accent-2)"/>'; }
+      w.querySelector('svg').innerHTML=h;
+      var avg=v.reduce(function(s,x){return s+x;},0)/n, lv=Math.min(4,Math.floor(avg+0.25));
+      w.querySelector('.a01-lv').textContent=L[lv]+' ('+avg.toFixed(1).replace('.',',')+' / 4)';
+      var mn=Math.min.apply(null,v), wi=v.indexOf(mn), sec=v[5];
+      var tip=(sec<2&&(v[3]>=2||v[4]>=2))?'⚠ Onlayn savdo yoki to‘lovlar rivojlangan, lekin xavfsizlik past — bu eng katta xavf. '+TIP[5]:'Eng zaif yo‘nalish — <b>'+A[wi][0]+'</b>. '+TIP[wi];
+      if(mn>=3) tip='Barcha yo‘nalishlar yuqori darajada. Keyingi qadam — ma’lumotlarni tahlil qilish va sun’iy intellekt vositalarini mas’uliyat bilan sinash (8–14-mavzular).';
+      w.querySelector('.a01-tip').innerHTML=tip;
+      Array.prototype.forEach.call(sl.children,function(d,i){ d.querySelector('.a01-n').textContent=v[i]; d.querySelector('small').textContent=A[i][1][v[i]]; d.querySelector('input').value=v[i]; });
+    }
+    sl.addEventListener('input',function(e){ var i=e.target.getAttribute('data-i'); if(i===null) return; v[+i]=+e.target.value; draw(); });
+    w.querySelector('.a01-pr').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; v=b.getAttribute('data-p').split(',').map(Number); draw(); });
+    draw();
+  })();
+  </script>
+
+  <h3>Sinov ishlari: avval bashorat, keyin tekshiruv</h3>
+  <div class="w-trials" data-title="Natijani oldindan ayting"><script type="application/json">
+  [{"t":"Xavfli nomutanosiblik","task":"<p>Radarda «Marketpleys sotuvchisi» profilini tanlang, keyin <b>Xavfsizlik</b>ni 1 ga tushiring.</p>","predict":{"q":"Tavsiya nimaga qaratiladi?","o":["Hisob-kitobga","Xavfsizlikka — ogohlantirish bilan","Savdo kanallariga","Tavsiya o‘zgarmaydi"],"a":1},"result":"⚠ belgili xavfsizlik tavsiyasi chiqadi.","why":"Onlayn savdo va to‘lovlar rivojlangan joyda himoya zaif bo‘lsa, akkaunt o‘g‘irlanishi yoki firibgarlik butun biznesni to‘xtatishi mumkin."},
+   {"t":"Naqdsiz ulush","task":"<p>Kunlik tushum: naqd 300 ming, naqdsiz 200 ming so‘m.</p>","predict":{"q":"Naqdsiz ulush necha foiz?","o":["66,7%","40%","20%","50%"],"a":1},"result":"40%","why":"200 / (300 + 200) × 100% = 40%. Maxraj — jami tushum, naqd summa emas!"},
+   {"t":"ROI belgisi","task":"<p>Dasturga 20 mln so‘m sarflandi, bir yilda 18 mln so‘m qo‘shimcha foyda keldi.</p>","predict":{"q":"Bir yillik ROI?","o":["+10%","−10%","90%","−2%"],"a":1},"result":"−10%","why":"(18 − 20) / 20 × 100% = −10%. Bir yilda o‘zini oqlamadi, lekin ikkinchi yilda foyda davom etsa — oqlaydi. Shuning uchun qoplash muddatini ham hisoblaymiz."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mustaqil topshiriqlar" data-sub="Amaliyot">
+  <h2>Mustaqil topshiriqlar</h2>
+  <p class="lead-p">8 ta topshiriq: dastlabki 4 tasi — tasniflash va tahlil, keyingilari — Python’da iqtisodiy hisoblar (<b>🧪 Tekshirish</b> testlar bilan baholaydi). Kodda <code>input()</code> ni taklif matnisiz yozing.</p>
+
+  <div class="w-match" data-title="1. Jarayon va AKT vositasi"><script type="application/json">
+  [["Oylik savdo hisobotini tez tayyorlash","Elektron jadval (Excel / Google Sheets)"],["Mijozlar va buyurtmalar tarixini saqlash","Ma’lumotlar bazasi / CRM"],["Filiallar bitta hujjat ustida birga ishlashi","Bulutli hamkorlik xizmati"],["Xaridordan pulni naqdsiz qabul qilish","QR-to‘lov va POS-terminal"],["Soliq hisobotini idoraga bormasdan topshirish","Elektron soliq xizmatlari"],["Buyurtmalarni kechayu kunduz qabul qilish","Telegram-bot yoki onlayn do‘kon"]]
+  </script></div>
+
+  <div class="w-match" data-title="2. Axborot tizimi qismi va misol"><script type="application/json">
+  [["Apparat ta’minot","POS-terminal va shtrix-kod skaneri"],["Dasturiy ta’minot","Kassa va buxgalteriya dasturi"],["Ma’lumotlar bazasi","Tovarlar va narxlar jadvali"],["Telekommunikatsiya","Do‘kon Wi‑Fi’si va Internet kanali"],["Odamlar","Kassir, omborchi, buxgalter"],["Jarayonlar","«Har kuni 21:00 da kassa yopiladi va hisobot yuboriladi» qoidasi"]]
+  </script></div>
+
+  <div class="w-quiz" data-title="3. Qaysi daraja?"><script type="application/json">
+  [{"q":"Kutubxona qog‘oz kartotekasini Excel jadvaliga ko‘chirdi.","o":["Raqamlashtirish","Raqamlashuv","Raqamli transformatsiya","Hech biri"],"a":0,"e":"Faqat axborot shakli raqamli bo‘ldi."},
+   {"q":"Do‘kon kassasi sotuvni avtomatik qayd etib, qoldiqni kamaytiradi va kun oxirida hisobot yuboradi.","o":["Raqamlashuv","Raqamlashtirish","Raqamli transformatsiya","Hech biri"],"a":0,"e":"Mavjud jarayon avtomatlashtirildi."},
+   {"q":"Kitob do‘koni kitob sotishni to‘xtatib, oylik obunali audiokitob platformasiga aylandi.","o":["Raqamli transformatsiya","Raqamlashuv","Raqamlashtirish","Hech biri"],"a":0,"e":"Biznes-model va daromad manbai o‘zgardi."},
+   {"q":"Shifoxona qog‘oz navbat o‘rniga elektron navbat tizimini joriy qildi, jarayon esa o‘sha-o‘sha.","o":["Raqamlashuv","Raqamli transformatsiya","Raqamlashtirish","Hech biri"],"a":0,"e":"Jarayon saqlandi, lekin raqamli vosita bilan avtomatlashtirildi."},
+   {"q":"Sug‘urta kompaniyasi eski polislarni skanerlab, PDF arxiv yaratdi.","o":["Raqamlashtirish","Raqamlashuv","Raqamli transformatsiya","Hech biri"],"a":0,"e":"Faqat shakl o‘zgardi."}]
+  </script></div>
+
+  <div class="w-order" data-title="4. Raqamlashtirish loyihasi bosqichlari" data-desc="Kichik korxonada raqamlashtirish loyihasini to‘g‘ri tartibda joylashtiring."><script type="application/json">
+  ["Joriy jarayonlar va «og‘riq nuqtalari»ni tahlil qilish","Maqsad va o‘lchanadigan ko‘rsatkichlarni belgilash (vaqt, xato, tushum)","Yechim variantlarini tanlash va narx–samara–xavfni solishtirish","Bitta jarayonda pilot loyiha o‘tkazish","Xodimlarni o‘qitish va to‘liq joriy etish","Natijani ko‘rsatkichlar bo‘yicha baholash va tuzatish"]
+  </script></div>
+
+  <div class="w-py" data-title="5. Naqdsiz to‘lov ulushi" data-desc="Ikki qatorda kunlik naqd va naqdsiz tushum (butun so‘m) kiritiladi. «Naqdsiz ulush: X%» ko‘rinishida chiqaring (1 xona aniqlik). Ikkalasi ham 0 bo‘lsa — «Ma’lumot yo‘q»." data-stdin="300000\n200000">
+  <script type="text/plain" class="kod">
+naqd = int(input())
+naqdsiz = int(input())
+# ulushni hisoblang
+  </script>
+  <script type="application/json" class="testlar">[{"in":"300000\n200000","out":"Naqdsiz ulush: 40.0%"},{"in":"30000\n50000","out":"Naqdsiz ulush: 62.5%"},{"in":"1\n2","out":"Naqdsiz ulush: 66.7%"},{"in":"0\n100","out":"Naqdsiz ulush: 100.0%"},{"in":"0\n0","out":"Ma’lumot yo‘q","nom":"bo‘sh kun"}]</script>
+  <script type="text/plain" class="yechim">
+naqd = int(input())
+naqdsiz = int(input())
+jami = naqd + naqdsiz
+if jami == 0:
+    print("Ma’lumot yo‘q")
+else:
+    print(f"Naqdsiz ulush: {naqdsiz / jami * 100:.1f}%")
+  </script></div>
+
+  <div class="w-py" data-title="6. AKT loyihasining ROI" data-desc="Investitsiya va bir yillik qo‘shimcha foyda (so‘m) kiritiladi. «ROI: X%» (1 xona) va ikkinchi qatorda ROI ≥ 0 bo‘lsa «Loyiha bir yilda o‘zini oqlaydi», aks holda «Bir yilda o‘zini oqlamaydi»." data-stdin="20000000\n26000000">
+  <script type="text/plain" class="kod">
+investitsiya = int(input())
+foyda = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"20000000\n26000000","out":"ROI: 30.0%\nLoyiha bir yilda o‘zini oqlaydi"},{"in":"50000000\n40000000","out":"ROI: -20.0%\nBir yilda o‘zini oqlamaydi"},{"in":"10\n10","out":"ROI: 0.0%\nLoyiha bir yilda o‘zini oqlaydi","nom":"chegara: ROI = 0"},{"in":"3000000\n3500000","out":"ROI: 16.7%\nLoyiha bir yilda o‘zini oqlaydi"}]</script>
+  <script type="text/plain" class="yechim">
+investitsiya = int(input())
+foyda = int(input())
+roi = (foyda - investitsiya) / investitsiya * 100
+print(f"ROI: {roi:.1f}%")
+if roi >= 0:
+    print("Loyiha bir yilda o‘zini oqlaydi")
+else:
+    print("Bir yilda o‘zini oqlamaydi")
+  </script></div>
+
+  <div class="w-py" data-title="7. Qoplash muddati" data-desc="Investitsiya va oylik tejash (so‘m) kiritiladi. Necha <b>to‘liq</b> oyda qoplanishini chiqaring: «Qoplash muddati: N oy» (kasr chiqsa — yuqoriga yaxlitlang). Oylik tejash 0 yoki manfiy bo‘lsa — «Qoplanmaydi»." data-stdin="12000000\n1500000">
+  <script type="text/plain" class="kod">
+import math
+investitsiya = int(input())
+tejash = int(input())
+  </script>
+  <script type="application/json" class="testlar">[{"in":"12000000\n1500000","out":"Qoplash muddati: 8 oy"},{"in":"10000000\n3000000","out":"Qoplash muddati: 4 oy","nom":"3,33 → 4"},{"in":"9\n3","out":"Qoplash muddati: 3 oy"},{"in":"5000000\n0","out":"Qoplanmaydi"},{"in":"5000000\n-200","out":"Qoplanmaydi","nom":"manfiy tejash"}]</script>
+  <script type="text/plain" class="yechim">
+import math
+investitsiya = int(input())
+tejash = int(input())
+if tejash <= 0:
+    print("Qoplanmaydi")
+else:
+    print(f"Qoplash muddati: {math.ceil(investitsiya / tejash)} oy")
+  </script></div>
+
+  <div class="w-tf" data-title="8. Afsona yoki haqiqat?"><script type="application/json">
+  [{"s":"Raqamlashtirish faqat yirik kompaniyalar uchun foydali, kichik biznesga keragi yo‘q.","a":false,"e":"Elektron jadval, QR-to‘lov, Telegram-bot kabi arzon vositalar kichik biznesga ham tez samara beradi."},
+   {"s":"Yangi dastur joriy qilinganda xodimlarni o‘qitish xarajati ham hisobga olinishi kerak.","a":true,"e":"O‘qitilmagan xodim bilan eng yaxshi dastur ham foyda bermaydi."},
+   {"s":"Ma’lumotlar bazasi bo‘lmasa ham SI-prognoz aniq ishlaydi.","a":false,"e":"SI tarixiy ma’lumotga tayanadi; ma’lumot yo‘q yoki iflos bo‘lsa, prognoz ham noto‘g‘ri."},
+   {"s":"Pilot loyiha xavfni kamaytiradi: xato kichik hajmda aniqlanadi.","a":true,"e":"Avval bitta filial yoki jarayonda sinash — keyin kengaytirish."},
+   {"s":"Naqdsiz to‘lov ulushi oshsa, biznes uchun hisob shaffofligi kamayadi.","a":false,"e":"Aksincha, har bir naqdsiz to‘lov raqamli iz qoldiradi — hisob shaffofroq bo‘ladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Texnologiyadan boshlash («bizga SI kerak»)</td><td>Pul sarflanadi, muammo qoladi</td><td>Avval jarayon va «og‘riq nuqtasi», keyin vosita</td></tr>
+    <tr><td>Ulushni noto‘g‘ri maxrajga bo‘lish: naqdsiz / naqd</td><td>200/300 = 66,7% — noto‘g‘ri</td><td>naqdsiz / (naqd + naqdsiz) = 40%</td></tr>
+    <tr><td>ROI’ni faqat bir oy bo‘yicha hisoblash</td><td>Yaxshi loyiha «zararli» ko‘rinadi</td><td>Davrni aniq ko‘rsating; qoplash muddatini ham hisoblang</td></tr>
+    <tr><td>Qoplash muddatini pastga yaxlitlash</td><td>3,3 oy → «3 oy» — 3-oy oxirida pul hali qaytmagan</td><td>Yuqoriga yaxlitlash: <code>math.ceil</code></td></tr>
+    <tr><td>Faqat dastur narxini xarajat deb olish</td><td>Byudjet yetmay qoladi</td><td>O‘qitish, sozlash, xizmat ko‘rsatish, xavfsizlikni qo‘shing</td></tr>
+    <tr><td>Xavfsizlikni «keyinroq» qoldirish</td><td>Birinchi hujumda zarar</td><td>Himoya — rejaning majburiy qismi</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level</h2>
+  <div class="boss">
+    <h3>Boss level: cheklangan byudjetda raqamlashtirish rejasi</h3>
+    <p>Korxona raqamlashtirish uchun <b>B mln so‘m</b> ajratdi. Kodda 7 ta yechim berilgan: nomi, narxi (mln) va ekspertlar bergan <b>samara bali</b>. Qoida (ochko‘z algoritm): yechimlarni <code>samara / narx</code> nisbati bo‘yicha kamayish tartibida ko‘rib chiqing (nisbat teng bo‘lsa — arzonrog‘i oldin). Agar yechim qolgan byudjetga sig‘sa — oling, sig‘masa — o‘tkazib yuboring. <span class="xp">+60 XP</span></p>
+    <p>Chiqish: har bir tanlangan yechim uchun <code>+ Nomi (N mln)</code>; hech narsa tanlanmasa — <code>Hech narsa tanlanmadi</code>; oxirida <code>Jami: X mln, qoldiq: Y mln</code>.</p>
+    <div class="w-py" data-title="Raqamlashtirish byudjeti" data-stdin="15" data-rows="16">
+    <script type="text/plain" class="kod">
+B = int(input())
+yechimlar = [
+    ("Elektron jadval va o‘qitish", 2, 8),
+    ("Onlayn-kassa", 6, 15),
+    ("Bulutli hujjatlar", 3, 9),
+    ("CRM tizimi", 10, 18),
+    ("Telegram-bot buyurtma", 4, 10),
+    ("Xavfsizlik paketi", 5, 14),
+    ("SI-prognoz moduli", 12, 16),
+]
+# 1) saralang  2) byudjetga sig‘ganlarini tanlang  3) natijani chiqaring
+    </script>
+    <script type="application/json" class="testlar">[{"in":"15","out":"+ Elektron jadval va o‘qitish (2 mln)\n+ Bulutli hujjatlar (3 mln)\n+ Xavfsizlik paketi (5 mln)\n+ Telegram-bot buyurtma (4 mln)\nJami: 14 mln, qoldiq: 1 mln","nom":"B = 15"},{"in":"25","out":"+ Elektron jadval va o‘qitish (2 mln)\n+ Bulutli hujjatlar (3 mln)\n+ Xavfsizlik paketi (5 mln)\n+ Telegram-bot buyurtma (4 mln)\n+ Onlayn-kassa (6 mln)\nJami: 20 mln, qoldiq: 5 mln","nom":"B = 25 (teng nisbat)"},{"in":"1","out":"Hech narsa tanlanmadi\nJami: 0 mln, qoldiq: 1 mln","nom":"B = 1"},{"in":"50","out":"+ Elektron jadval va o‘qitish (2 mln)\n+ Bulutli hujjatlar (3 mln)\n+ Xavfsizlik paketi (5 mln)\n+ Telegram-bot buyurtma (4 mln)\n+ Onlayn-kassa (6 mln)\n+ CRM tizimi (10 mln)\n+ SI-prognoz moduli (12 mln)\nJami: 42 mln, qoldiq: 8 mln","nom":"B = 50"}]</script>
+    <script type="text/plain" class="yechim">
+B = int(input())
+yechimlar = [
+    ("Elektron jadval va o‘qitish", 2, 8),
+    ("Onlayn-kassa", 6, 15),
+    ("Bulutli hujjatlar", 3, 9),
+    ("CRM tizimi", 10, 18),
+    ("Telegram-bot buyurtma", 4, 10),
+    ("Xavfsizlik paketi", 5, 14),
+    ("SI-prognoz moduli", 12, 16),
+]
+tartib = sorted(yechimlar, key=lambda y: (-y[2] / y[1], y[1]))
+qoldiq = B
+jami = 0
+for nom, narx, samara in tartib:
+    if narx <= qoldiq:
+        print(f"+ {nom} ({narx} mln)")
+        qoldiq -= narx
+        jami += narx
+if jami == 0:
+    print("Hech narsa tanlanmadi")
+print(f"Jami: {jami} mln, qoldiq: {qoldiq} mln")
+    </script></div>
+    <p><b>Muhokama:</b> ochko‘z algoritm har doim eng yaxshi to‘plamni beradimi? B = 15 da 14 mln sarflandi va 1 mln qoldi. Boshqa kombinatsiya bilan umumiy samara balini oshirish mumkinmi? (Bu — operatsion tadqiqotlardagi «ryukzak masalasi».)</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Raqamlashtirish loyihasini nimadan boshlash kerak?","o":["Jarayonlar va muammolarni tahlil qilishdan","Eng qimmat dasturni sotib olishdan","SI modulini o‘rnatishdan","Saytni dizayn qilishdan"],"a":0,"e":"Avval jarayon, keyin texnologiya."},
+   {"q":"Naqd 600 ming, naqdsiz 400 ming so‘m. Naqdsiz ulush?","o":["40%","66,7%","60%","150%"],"a":0,"e":"400 / 1000 × 100% = 40%."},
+   {"q":"Investitsiya 10 mln, bir yillik qo‘shimcha foyda 12 mln. ROI?","o":["20%","120%","−20%","2%"],"a":0,"e":"(12 − 10) / 10 × 100% = 20%."},
+   {"q":"Investitsiya 7 mln, oylik tejash 2 mln. Qoplash muddati?","o":["4 oy","3 oy","3,5 oy","14 oy"],"a":0,"e":"7 / 2 = 3,5 → yuqoriga yaxlitlab 4 to‘liq oy."},
+   {"q":"«Kassir har kuni 21:00 da kassani yopib, hisobot yuboradi» — bu axborot tizimining qaysi qismi?","o":["Jarayonlar (qoidalar)","Apparat","Ma’lumotlar bazasi","Telekommunikatsiya"],"a":0,"e":"Kim, qachon, nima qilishi kerakligi — jarayon (procedure)."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Axborot oqimi nima? Novvoyxona misolida tushuntiring.</summary><p>Axborotning jarayon ishtirokchilari o‘rtasida harakati: kafe buyurtmasi → novvoy (ishlab chiqarish) → yetkazuvchi → kassir/buxgalter (to‘lov va hisob).</p></details>
+    <details class="qa"><summary>«Og‘riq nuqtasi» qanday aniqlanadi?</summary><p>Qayerda vaqt yo‘qotiladi, xato ko‘p, ma’lumot yo‘qoladi yoki pul isrof bo‘ladi — shu savollar bilan har bir jarayon tekshiriladi.</p></details>
+    <details class="qa"><summary>Raqamli yetuklikni qaysi yo‘nalishlar bo‘yicha baholash mumkin?</summary><p>Hisob-kitob, ma’lumotlar, aloqa va tarmoq, savdo kanallari, to‘lovlar, xavfsizlik (va boshqalar: xodimlar ko‘nikmasi, boshqaruv).</p></details>
+    <details class="qa"><summary>Nima uchun xavfsizlik bo‘yicha past baho, onlayn savdo yuqori bo‘lganda ayniqsa xavfli?</summary><p>Onlayn kanal va to‘lovlar hujumchilar uchun jozibali nishon; himoya zaif bo‘lsa, akkaunt va pul o‘g‘irlanishi mumkin.</p></details>
+    <details class="qa"><summary>ROI qanday hisoblanadi va manfiy ROI nimani bildiradi?</summary><p>(foyda − investitsiya) / investitsiya × 100%. Manfiy — ko‘rilgan davrda investitsiya qoplanmagan.</p></details>
+    <details class="qa"><summary>Qoplash muddati nima uchun yuqoriga yaxlitlanadi?</summary><p>Kasr oy oxirigacha pul to‘liq qaytmaydi; to‘liq qoplanish keyingi butun oyda bo‘ladi.</p></details>
+    <details class="qa"><summary>Pilot loyihaning afzalligi nimada?</summary><p>Xatolar va kutilmagan xarajatlar kichik hajmda aniqlanadi, keng joriy etish xavfi kamayadi.</p></details>
+    <details class="qa"><summary>Ochko‘z (greedy) tanlov usuli qanday ishlaydi va uning cheklovi nima?</summary><p>Har qadamda eng yuqori samara/narx nisbatli variant tanlanadi. Tez va tushunarli, lekin har doim ham eng yaxshi umumiy natijani kafolatlamaydi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim topshirig‘i (6 soat): <b>«AKTning iqtisodiy jarayonlardagi o‘rnini tushuntish va real misollar asosida tahlil qilish: • 5–7 betlik tahliliy hisobot; • “AKT va raqamli iqtisodiyot” mavzusida 1 ta infografika; • 8–10 slaydli taqdimot.»</b></p>
+  <p>Amaliy mashg‘ulot varianti: variantingizdagi raqamli xizmatni «mijoz» va «biznes» ko‘zi bilan tahlil qiling — u qaysi jarayonni o‘zgartirgan, qanday axborot oqimlari bor, foydalanuvchiga va iqtisodiyotga qanday samara beradi, qanday xavflar bor. Bugungi «Raqamli yetuklik radari» va 1.2-jadval shaklidan foydalaning.</p>
+  <div class="w-variant" data-title="Individual topshiriq: raqamli xizmat"><script type="application/json">
+  ["Mobil banking ilovasi.","Marketpleys (onlayn savdo maydoni).","Taksi chaqirish ilovasi.","Yagona interaktiv davlat xizmatlari portali.","Onlayn nazorat-kassa va elektron chek.","Elektron hisob-faktura tizimi.","Oziq-ovqat yetkazib berish servisi.","Onlayn ta’lim platformasi.","Shifoxonada elektron navbat.","Kommunal to‘lovlar ilovasi.","Onlayn sug‘urta polisi xizmati.","Avia va temir yo‘l chiptalarini onlayn sotish."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Hisobot: jarayon → axborot oqimi → AKT yechimi → samara → xavf tahlili</td><td>2</td></tr>
+    <tr><td>Real misollar va ishonchli manbalar (uydirma statistika yo‘q)</td><td>1</td></tr>
+    <tr><td>Infografika «AKT va raqamli iqtisodiyot»</td><td>1</td></tr>
+    <tr><td>8–10 slaydli taqdimot va himoya</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Avval jarayon</b>Raqamlashtirish «og‘riq nuqtasi»dan boshlanadi, texnologiyadan emas.</div>
+    <div><b>Axborot oqimi</b>Kim, qanday axborotni, qachon va qaysi vosita bilan uzatadi.</div>
+    <div><b>Yetuklik</b>Hisob, ma’lumot, aloqa, savdo, to‘lov, xavfsizlik — muvozanatli rivojlanishi kerak.</div>
+    <div><b>Ulush</b>Qism / jami × 100% — maxrajni adashtirmang.</div>
+    <div><b>ROI va qoplash</b>Investitsiya samarasi davr bilan birga baholanadi; muddat yuqoriga yaxlitlanadi.</div>
+    <div><b>Byudjet</b>Cheklangan resursni samara/narx nisbati bo‘yicha taqsimlash — iqtisodchining kundalik ishi.</div>
+  </div>
+</section>

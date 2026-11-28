@@ -1,0 +1,412 @@
+<!--meta
+{
+  "lead": "Bozordagi do‘konchi daftarga yozadi, Uzum’dagi sotuvchi esa buyurtmani telefonida ko‘radi, to‘lovni Click yoki Payme orqali oladi va savdo hisobotini bir tugma bilan chiqaradi. Ikkalasi ham savdogar — farqi <b>axborot-kommunikatsiya texnologiyalari</b>da. Bu darsda fan nima uchun iqtisodchiga kerakligini, u qanday bloklardan tuzilganini va raqamli iqtisodiyotda AKT qanday rol o‘ynashini o‘rganasiz.",
+  "goals": [
+    "axborot, kommunikatsiya, AKT, axborot tizimi va raqamli iqtisodiyot tushunchalarini farqlay olasiz",
+    "fanning maqsadi va vazifalarini iqtisodchi kasbi bilan bog‘lab tushuntira olasiz",
+    "kompyuterlashtirilgan axborot tizimining 6 ta tarkibiy qismini misollar bilan ayta olasiz",
+    "fanning tarkibiy tuzilmasini (ma’ruza, amaliy, mustaqil ta’lim bloklari) tasavvur qila olasiz",
+    "raqamlashtirish, raqamlashuv va raqamli transformatsiyani bir-biridan ajrata olasiz",
+    "raqamli iqtisodiyotda AKTning asosiy rollari va xavflarini O‘zbekiston misollarida tahlil qila olasiz"
+  ],
+  "z": "Daftardan dashboardgacha",
+  "pyto": "Salom! Men Tanga 🪙 — sizning raqamli iqtisodiyot bo‘yicha yo‘ldoshingiz. Bu fanda har bir mavzuni <b>biznes-keys</b> orqali o‘rganamiz: avval muammo, keyin AKT yechimi, so‘ng uning narxi va xavfi. Simulyatorlarda tugmalarni bemalol bosing — hech narsa buzilmaydi."
+}
+-->
+<div class="hook"><b class="q">Nega bir xil mahsulot sotadigan ikki do‘kondan biri o‘sadi, ikkinchisi yopiladi?</b><p>Tasavvur qiling: Andijondagi ikki kichik do‘kon bir xil mahsulot, bir xil narxda sotadi. Birinchisi qoldiqlarni daftarda yuritadi, naqd pul oladi va mijozlarini faqat yuzidan taniydi. Ikkinchisi savdoni elektron jadvalda hisoblaydi, karta va QR-kod orqali to‘lov oladi, Telegram-kanalda yangi mahsulotlarni e’lon qiladi va qaysi mahsulot qachon tugashini oldindan biladi. Bir yildan keyin qaysi biri ko‘proq foyda ko‘radi? Bu savolning javobi — bizning fanimizning mohiyati.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Ma’lumot (data)","d":"Qayta ishlanmagan faktlar, sonlar, belgilar: «125», «Olma», «12.03». O‘z-o‘zidan ma’no bermaydi."},
+   {"t":"Axborot (information)","d":"Qayta ishlangan, kontekstga ega va qaror uchun foydali ma’lumot: «Mart oyida olma savdosi 125 kg ga yetdi»."},
+   {"t":"Kommunikatsiya","d":"Axborotni bir subyektdan ikkinchisiga uzatish jarayoni: xabar, qo‘ng‘iroq, elektron pochta, tarmoq orqali uzatish."},
+   {"t":"AKT (ICT)","d":"Axborot-kommunikatsiya texnologiyalari (Information and Communication Technologies) — axborotni yig‘ish, saqlash, qayta ishlash va uzatish uchun vositalar va usullar majmui."},
+   {"t":"Axborot texnologiyasi","d":"Axborotni qayta ishlash usullari, jarayonlari va dasturiy-texnik vositalari. Masalan, elektron jadvalda hisobot tayyorlash texnologiyasi."},
+   {"t":"Axborot tizimi","d":"Belgilangan maqsad uchun axborotni yig‘ish, saqlash, qayta ishlash va tarqatishni ta’minlovchi odamlar, jarayonlar, apparat, dastur va ma’lumotlarning o‘zaro bog‘liq majmui."},
+   {"t":"Raqamli iqtisodiyot","d":"Raqamli ma’lumotlar va AKT asosiy ishlab chiqarish omiliga aylangan iqtisodiy faoliyat: elektron tijorat, naqdsiz to‘lov, platformalar, onlayn xizmatlar."},
+   {"t":"Raqamlashtirish (digitization)","d":"Analog axborotni raqamli shaklga o‘tkazish: qog‘oz hujjatni skanerlash, daftardagi yozuvni jadvalga kiritish."},
+   {"t":"Raqamli transformatsiya","d":"Tashkilot faoliyati, biznes-modeli va madaniyatini raqamli texnologiyalar asosida tubdan qayta qurish."},
+   {"t":"Platforma","d":"Sotuvchi va xaridor (yoki xizmat ko‘rsatuvchi va mijoz)ni raqamli muhitda uchrashtiruvchi xizmat: marketpleys, taksi ilovasi, to‘lov ilovasi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Fanning ahamiyati" data-sub="1.1-mavzu">
+  <h2>Iqtisodiyotda axborot-kommunikatsion texnologiyalar va tizimlar fanining ahamiyati, maqsadi va vazifalari</h2>
+  <p class="lead-p">Iqtisodchining asosiy ish quroli — <b>axborot</b>: narxlar, xarajatlar, talab, soliqlar, kurslar. Bugun bu axborot deyarli to‘liq raqamli shaklda yashaydi. Shuning uchun AKTni bilmaydigan iqtisodchi xuddi kalkulyatorsiz hisobchi kabi — ishlay oladi, lekin juda sekin va ko‘p xato bilan.</p>
+
+  <h3>Ma’lumotdan qarorgacha: iqtisodchi aslida nima qiladi?</h3>
+  <p>Har qanday iqtisodiy qaror bir xil zinapoyadan o‘tadi. Pastda — xom <b>ma’lumot</b> (kassa cheklari, bank ko‘chirmalari). Uni tartiblasak — <b>axborot</b> (oylik savdo hisoboti). Axborotni tahlil qilib, qonuniyat topsak — <b>bilim</b> («dam olish kunlari savdo ikki baravar oshadi»). Bilim asosida esa <b>qaror</b> qabul qilinadi («shanba kuni qo‘shimcha sotuvchi yollaymiz»). AKT har bir pog‘onada ishni tezlashtiradi.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 680 230" role="img" aria-label="Ma’lumotdan qarorgacha zinapoya">
+      <g font-family="Inter, sans-serif" font-size="13">
+        <rect x="20" y="170" width="150" height="46" rx="10" style="fill:rgba(16,185,129,.12);stroke:var(--accent)"/>
+        <text x="95" y="191" text-anchor="middle" style="fill:var(--text);font-weight:700">Ma’lumot</text><text x="95" y="208" text-anchor="middle" style="fill:var(--text-2)" font-size="11">cheklar, ko‘chirmalar</text>
+        <rect x="185" y="125" width="150" height="46" rx="10" style="fill:rgba(16,185,129,.2);stroke:var(--accent)"/>
+        <text x="260" y="146" text-anchor="middle" style="fill:var(--text);font-weight:700">Axborot</text><text x="260" y="163" text-anchor="middle" style="fill:var(--text-2)" font-size="11">oylik hisobot</text>
+        <rect x="350" y="80" width="150" height="46" rx="10" style="fill:rgba(245,158,11,.2);stroke:var(--accent-2)"/>
+        <text x="425" y="101" text-anchor="middle" style="fill:var(--text);font-weight:700">Bilim</text><text x="425" y="118" text-anchor="middle" style="fill:var(--text-2)" font-size="11">qonuniyat, trend</text>
+        <rect x="515" y="35" width="150" height="46" rx="10" style="fill:rgba(245,158,11,.32);stroke:var(--accent-2)"/>
+        <text x="590" y="56" text-anchor="middle" style="fill:var(--text);font-weight:700">Qaror</text><text x="590" y="73" text-anchor="middle" style="fill:var(--text-2)" font-size="11">harakat rejasi</text>
+        <g style="fill:var(--accent);font-weight:600" font-size="11">
+          <text x="120" y="150">qayta ishlash</text><text x="290" y="105">tahlil</text><text x="455" y="60">baholash</text>
+        </g>
+        <text x="20" y="28" style="fill:var(--text-2)" font-size="12">AKT vositalari: jadval, MB, BI-dashboard, SI →</text>
+      </g>
+    </svg>
+    <figcaption><b>1.1-rasm.</b> Ma’lumot → axborot → bilim → qaror zinapoyasi (DIKW modeli). Har bir pog‘onada AKT vaqt va xatoni kamaytiradi.</figcaption>
+  </figure>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Axborot-kommunikatsiya texnologiyalari (AKT)</strong> — axborotni yig‘ish, saqlash, qayta ishlash, uzatish va taqdim etish uchun qo‘llaniladigan apparat, dasturiy va tarmoq vositalari hamda usullar majmui. <strong>Iqtisodiy axborot tizimi</strong> esa bu vositalarni korxona, bank yoki davlat organining iqtisodiy vazifalarini hal qilish uchun birlashtiradi.</p></div>
+
+  <h3>Axborot tizimi nimalardan iborat?</h3>
+  <p>Ko‘pchilik «axborot tizimi = kompyuter dasturi» deb o‘ylaydi. Aslida dastur — tizimning faqat bir bo‘lagi. Xalqaro darsliklarda (masalan, R. Stair va G. Reynolds «Principles of Information Systems» — adabiyotlar ro‘yxatidagi 8-manba) <b>kompyuterlashtirilgan axborot tizimi</b> oltita qismdan iborat deb qaraladi:</p>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">🖥</div><h4>Apparat ta’minot</h4><p>Kompyuter, server, POS-terminal, skaner, smartfon.</p></div>
+    <div class="feature"><div class="ic">🧩</div><h4>Dasturiy ta’minot</h4><p>Operatsion tizim, Excel, 1C, bank ilovasi, CRM.</p></div>
+    <div class="feature"><div class="ic">🗄</div><h4>Ma’lumotlar bazasi</h4><p>Mijozlar, tovarlar, to‘lovlar haqidagi tartiblangan yozuvlar.</p></div>
+    <div class="feature"><div class="ic">🌐</div><h4>Telekommunikatsiya</h4><p>Lokal tarmoq, Internet, mobil aloqa — qismlarni bog‘laydi.</p></div>
+    <div class="feature"><div class="ic">👥</div><h4>Odamlar</h4><p>Foydalanuvchilar, buxgalter, admin, mijoz — eng muhim qism.</p></div>
+    <div class="feature"><div class="ic">📋</div><h4>Jarayonlar (procedures)</h4><p>Qoidalar: kim, qachon, nimani kiritadi va tekshiradi.</p></div>
+  </div>
+  <div class="callout tip"><span class="ct">Iqtisodchi nigohi</span><p>Tizimga pul tikilganda faqat dasturning narxini hisoblamang. Odamlarni o‘qitish, jarayonlarni qayta yozish, ma’lumotlarni ko‘chirish va xavfsizlik — ko‘pincha umumiy xarajatning katta qismi aynan shular bo‘ladi.</p></div>
+
+  <h3>Fanning maqsadi</h3>
+  <p>Fan dasturida maqsad shunday belgilangan (qisqartirilgan holda): talabalarni iqtisodiyotda zamonaviy axborot-kommunikatsiya texnologiyalarini rivojlantirish, <b>elektron davlat xizmatlari</b>ni ko‘rsatish tizimi, davlat organlarining aholi bilan muloqotining yangi mexanizmlari, ularning dasturiy va texnologik ta’minoti hamda zamonaviy dasturlarda axborotni qayta ishlash, hisob-kitoblarni bajarish va <b>hisoblash jarayonlarini avtomatlashtirish</b> tamoyil va uslublari bilan chuqur va har tomonlama tanishtirish.</p>
+
+  <h3>Fanning vazifalari: bilim → ko‘nikma → malaka</h3>
+  <div class="table-wrap"><div class="cap">1.1-jadval. Fan yakunida nimalarga ega bo‘lasiz?</div>
+  <table><thead><tr><th>Daraja</th><th>Nima?</th><th>Iqtisodchi uchun misol</th></tr></thead><tbody>
+    <tr><td><b>Bilim</b></td><td>AKT, tarmoqlar, ma’lumotlar bazasi, bulut, elektron biznes, axborot xavfsizligi, sun’iy intellekt tushunchalari</td><td>Bank nima uchun bulutli xizmatdan foydalanishini va qanday xavflar borligini tushuntira olish</td></tr>
+    <tr><td><b>Ko‘nikma</b></td><td>Elektron jadvalda formulalar, funksiyalar, diagrammalar; Internet xizmatlari; MB’da yozuv qidirish</td><td>Oylik savdo hisobotini 10 daqiqada tayyorlash, diagramma bilan ko‘rsatish</td></tr>
+    <tr><td><b>Malaka</b></td><td>Raqamli yechimni tanlash, xavfini baholash, SI vositalaridan mas’uliyat bilan foydalanish</td><td>Korxona uchun «qaysi dastur, qancha turadi, qanday xavf bor» degan asosli tavsiya yozish</td></tr>
+  </tbody></table></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 1.1-mavzu"><script type="application/json">
+  [{"s":"«Ma’lumot» va «axborot» — to‘liq sinonim so‘zlar.","a":false,"e":"Ma’lumot — xom faktlar; axborot — qayta ishlangan, kontekstga ega va qaror uchun foydali ma’lumot."},
+   {"s":"Axborot tizimining eng muhim qismlaridan biri — odamlar.","a":true,"e":"Eng yaxshi dastur ham noto‘g‘ri kiritilgan ma’lumot yoki o‘qitilmagan xodim bilan foyda bermaydi."},
+   {"s":"Telekommunikatsiya (tarmoq) axborot tizimining tarkibiy qismi emas.","a":false,"e":"Tarmoq tizim qismlarini (kassa, ombor, buxgalteriya, bank) bir-biri bilan bog‘laydi — u to‘laqonli tarkibiy qism."},
+   {"s":"Fan maqsadiga elektron davlat xizmatlari tizimi bilan tanishish ham kiradi.","a":true,"e":"Fan dasturidagi maqsadda elektron davlat xizmatlarini ko‘rsatishning yaxlit tizimi alohida ta’kidlangan."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Fan tuzilmasi" data-sub="1.2-mavzu">
+  <h2>Fanning tarkibiy tuzilmasi</h2>
+  <p class="lead-p">Fan 1-kursning 1-semestrida o‘qitiladi: <b>5 kredit, 150 soat</b> — 30 soat ma’ruza, 30 soat amaliy mashg‘ulot va 90 soat mustaqil ta’lim. 14 ta ma’ruza va 14 ta amaliy mashg‘ulot mantiqan uchta katta blokka bo‘linadi.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 680 200" role="img" aria-label="Fanning uch bloki">
+      <g font-family="Inter, sans-serif" font-size="13">
+        <rect x="10" y="20" width="120" height="160" rx="14" style="fill:var(--surface-2);stroke:var(--line-2)"/>
+        <text x="70" y="55" text-anchor="middle" style="fill:var(--text);font-weight:700">Kirish</text>
+        <text x="70" y="80" text-anchor="middle" style="fill:var(--text-2)" font-size="12">1-mavzu</text>
+        <text x="70" y="120" text-anchor="middle" font-size="26">🧭</text>
+        <rect x="145" y="20" width="170" height="160" rx="14" style="fill:rgba(16,185,129,.12);stroke:var(--accent)"/>
+        <text x="230" y="55" text-anchor="middle" style="fill:var(--text);font-weight:700">Raqamli vositalar</text>
+        <text x="230" y="80" text-anchor="middle" style="fill:var(--text-2)" font-size="12">2–5-mavzular</text>
+        <text x="230" y="110" text-anchor="middle" style="fill:var(--text-2)" font-size="11">jadval · tarmoq · MB · bulut</text>
+        <text x="230" y="145" text-anchor="middle" font-size="26">📊</text>
+        <rect x="330" y="20" width="160" height="160" rx="14" style="fill:rgba(245,158,11,.14);stroke:var(--accent-2)"/>
+        <text x="410" y="55" text-anchor="middle" style="fill:var(--text);font-weight:700">Raqamli biznes</text>
+        <text x="410" y="80" text-anchor="middle" style="fill:var(--text-2)" font-size="12">6–7-mavzular</text>
+        <text x="410" y="110" text-anchor="middle" style="fill:var(--text-2)" font-size="11">e-biznes · xavfsizlik</text>
+        <text x="410" y="145" text-anchor="middle" font-size="26">💳</text>
+        <rect x="505" y="20" width="165" height="160" rx="14" style="fill:rgba(96,165,250,.14);stroke:var(--info)"/>
+        <text x="587" y="55" text-anchor="middle" style="fill:var(--text);font-weight:700">Sun’iy intellekt</text>
+        <text x="587" y="80" text-anchor="middle" style="fill:var(--text-2)" font-size="12">8–14-mavzular</text>
+        <text x="587" y="110" text-anchor="middle" style="fill:var(--text-2)" font-size="11">tushuncha · tarix · boshqaruv</text>
+        <text x="587" y="145" text-anchor="middle" font-size="26">🤖</text>
+      </g>
+    </svg>
+    <figcaption><b>1.2-rasm.</b> Fanning mantiqiy bloklari: avval raqamli «asboblar», keyin ular asosidagi biznes, so‘ng sun’iy intellekt.</figcaption>
+  </figure>
+
+  <p>Quyidagi interaktiv xaritada istalgan mavzuni bosing: uning reja bandlari va unga juftlangan amaliy mashg‘ulot nomi chiqadi. Barcha nomlar tasdiqlangan fan dasturidan so‘zma-so‘z olingan.</p>
+  <div class="card" id="m01-map">
+    <style>
+      #m01-map .m01-f{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+      #m01-map .m01-f button.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+      #m01-map .m01-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+      #m01-map .m01-t{all:unset;box-sizing:border-box;cursor:pointer;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);font-size:.85rem;line-height:1.3;transition:.15s}
+      #m01-map .m01-t:hover,#m01-map .m01-t:focus-visible{border-color:var(--accent);transform:translateY(-2px)}
+      #m01-map .m01-t b{display:block;font:700 .78rem var(--f-mono);margin-bottom:4px}
+      #m01-map .m01-t.k0 b{color:var(--text-2)} #m01-map .m01-t.k1 b{color:var(--accent)} #m01-map .m01-t.k2 b{color:var(--accent-2)} #m01-map .m01-t.k3 b{color:var(--info)}
+      #m01-map .m01-t.sel{border-color:var(--accent);box-shadow:0 0 0 2px rgba(var(--accent-rgb),.35)}
+      #m01-map .m01-t.dim{opacity:.3}
+      #m01-map .m01-d{margin-top:14px;padding:14px 16px;border-radius:14px;border:1px dashed var(--line-2);min-height:80px}
+      #m01-map .m01-d h4{margin:0 0 6px}
+      #m01-map .m01-d ol{margin:6px 0 8px 18px;padding:0}
+    </style>
+    <h4 style="margin-top:0">🗺 Fan xaritasi</h4>
+    <div class="m01-f" role="group" aria-label="Blok bo‘yicha saralash">
+      <button type="button" class="btn sm on" data-k="-1">Hammasi</button>
+      <button type="button" class="btn sm" data-k="1">📊 Raqamli vositalar</button>
+      <button type="button" class="btn sm" data-k="2">💳 Raqamli biznes</button>
+      <button type="button" class="btn sm" data-k="3">🤖 Sun’iy intellekt</button>
+    </div>
+    <div class="m01-g"></div>
+    <div class="m01-d">Mavzu kartasini bosing…</div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m01-map'); if(!w) return;
+    var D=[{"n": 1, "m": "“Iqtisodiyotda axborot-kommunikatsion texnologiyalar va tizimlar“ faniga kirish", "p": ["Iqtisodiyotda axborot-kommunikatsion texnologiyalar va tizimlar fanining ahamiyati, maqsadi va vazifalari", "Fanning tarkibiy tuzilmasi", "Raqamli iqtisodiyotda axborot-kommunikatsiya texnologiyalarning roli va vazifalari"], "a": "“Iqtisodiyotda axborot-kommunikatsion texnologiyalar va tizimlar“ faniga kirish", "s": 2}, {"n": 2, "m": "Jadval redaktorlardan iqtisodiy masalalarni yechish jarayonida foydalanish", "p": ["Jadvalli redaktorlari asosiy tushunchasi va ishlash prinsiplari", "Ma’lumotlarni ko‘rib chiqish, qayta ishlash va umumlashtirish instrumentlari", "Ma’lumotlarni statistik tahlil qilish va tahrirlash vositalari"], "a": "Jadval redaktorlardan iqtisodiy masalalarni yechish jarayonida foydalanish", "s": 4}, {"n": 3, "m": "Tarmoqli texnologiyalari va Internet xizmatlari", "p": ["Kompyuter tarmoqlarining tushunchasi va turlari", "Tarmoqli texnologiyalarni milliy iqtisodiyotning tarmoq va sohalarida foydalanish", "Internet xizmatlari bilan ishlash"], "a": "Tarmoqli texnologiyalari va Internet xizmatlari", "s": 2}, {"n": 4, "m": "Ma’lumotlar bazalari va ma’lumotlar bilan ishlash texnologiyalari", "p": ["Ma’lumotlar bazalari va ularni yaratish modellari", "Ma’lumotlar bazasini boshqarish tizimlarining asosiy vazifalari va xususiyatlari"], "a": "Ma’lumotlar bazalari va ma’lumotlar bilan ishlash texnologiyalari", "s": 2}, {"n": 5, "m": "Bulutli texnologiyalar va ular bilan ishlash", "p": ["Bulutli texnologiyalarning tushunchasi", "Bulutli texnologiyalarning asosiy turlari", "Soliq, buxgalteriya va bank tizimida bulutli texnologiyalarni tadbiq etish usullari", "Bulutli texnologiyada axborotlar xavfsizligini ta’minlash"], "a": "Bulutli texnologiyalar va ular bilan ishlash", "s": 2}, {"n": 6, "m": "Elektron biznes va Mobil-tijorat", "p": ["Elektron bozor va elektron tovarlar tushunchasi", "Elektron to‘lov tizimi", "Elektron biznes va elektron tijorat modellari", "Internet-banking; Internet-treyding; Internet-sug‘urta, Internet-marketing xizmatlari", "Mobil-tijorat"], "a": "Elektron biznes va Mobil-tijorat", "s": 2}, {"n": 7, "m": "Axborot xavfsizligini ta’minlash usullari", "p": ["Axborot xavfsizligi tushunchasi va zaruriyati", "Raqamli iqtisodiyotda axborot xavfsizligini ta’minlash usullari", "Kriptografik axborot xavfsizligi usullarini qo‘llash"], "a": "Axborot xavfsizligini ta’minlash usullari", "s": 2}, {"n": 8, "m": "Sun’iy intellektning asosiy tushunchalari", "p": ["Sun’iy intellektning asosiy ta’rifi va ilmiy bahslar", "Kuchli sun’iy intellekt va zaif sun’iy intellekt o‘rtasidagi nazariy farq", "Sun’iy intellektning asosiy xususiyatlari va imkoniyat chegaralari"], "a": "Inson va mashina intellekt mohiyatini taqqoslash", "s": 2}, {"n": 9, "m": "Sun’iy intellekt texnologiyalarining bugungi kungacha rivojlanish bosqichlari", "p": ["Intellektual g‘oyalarning falsafiy asoslari va matematik tayyorgarlik", "Hisoblash nazariyasi va apparat tizimlarining rivojlanishi", "Texnologik rivojlanishning bosqichli qonuniyati"], "a": "Sun’iy intellekt savodxonligining to‘rtta asosiy yo‘nalishi", "s": 2}, {"n": 10, "m": "Sun’iy intellekt rivojlanish paradigmasida katta modellarning o‘rni", "p": ["Katta modellarning asosiy xususiyatlari va texnologik rivojlanish yo‘l", "Katta modellarning asosiy texnologik yutuqlari"], "a": "Ma’lumot resurslarini boshqarish va ma’lumotlar muhandisligi", "s": 2}, {"n": 11, "m": "Sun’iy intellektni boshqarish asoslari", "p": ["Sun’iy intellektni boshqarishdagi muammolar va xavf tizimi", "Axloqiy me’yorlar va huquqiy nazoratning uyg‘un tizimi", "Mas’uliyatli sun’iy intellektni rivojlantirish yo‘llari,"], "a": "Texnologik paradigmalar o‘zgarishi", "s": 2}, {"n": 12, "m": "Sun’iy intellektning jamiyat o‘zgarishiga ta’siri", "p": ["Ijtimoiy tizimlarning ishlash mexanizmini qayta shakllantirish", "Ijtimoiy fanlar tadqiqot usullarining raqamli o‘zgarishi", "Tabiiy fanlar tadqiqotlarida sun’iy intellektga asoslangan"], "a": "Shaxsiy xizmatlar tizimining intellektuallashtirilishi", "s": 2}, {"n": 13, "m": "Sun’iy intellekt inqilobining ta’limga ta’siri", "p": ["Ta’limning sun’iy intellekt asosida o‘zgarishining asosiy mantig‘i", "Ta’lim tizimini sun’iy intellekt asosida qayta qurishning amaliy modeli"], "a": "Inson va sun’iy intellekt hamkorligiga asoslangan dars o‘qitish model", "s": 2}, {"n": 14, "m": "Sun’iy intellekt texnologiyalarining kelajak texnologiyalari rivojlanishidagi o‘rni", "p": ["Katta modellar texnologiyasining imkoniyat chegaralari va rivojlanishdagi to‘siqlar", "Umumiy sun’iy intellektning nazariy yo‘nalishlari va amaliy to‘siqlari"], "a": "Mas’uliyatli hamkorlik asosida qaror qabul qilish tizimini shakllantirish", "s": 2}];
+    var KN=['Kirish','Raqamli vositalar','Raqamli biznes va xavfsizlik','Sun’iy intellekt'];
+    function blok(n){ return n===1?0:n<=5?1:n<=7?2:3; }
+    var g=w.querySelector('.m01-g'), d=w.querySelector('.m01-d');
+    D.forEach(function(x){ var b=document.createElement('button'); b.type='button'; b.className='m01-t k'+blok(x.n); b.setAttribute('data-n',x.n); b.innerHTML='<b>'+x.n+'-ma’ruza · '+x.s+' soat</b>'; b.appendChild(document.createTextNode(x.m)); g.appendChild(b); });
+    g.addEventListener('click',function(e){ var b=e.target.closest('.m01-t'); if(!b) return; var x=D[+b.getAttribute('data-n')-1];
+      Array.prototype.forEach.call(g.children,function(c){ c.classList.toggle('sel',c===b); });
+      d.innerHTML='<h4>'+x.n+'-ma’ruza ('+x.s+' soat) · <span style="color:var(--accent)">'+KN[blok(x.n)]+'</span></h4><div><b>'+x.m+'</b></div><ol>'+x.p.map(function(p){ return '<li>'+p+'</li>'; }).join('')+'</ol><div>🛠 Juft amaliy mashg‘ulot: <i>'+x.a+'</i></div>'; });
+    w.querySelector('.m01-f').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; var k=+b.getAttribute('data-k');
+      Array.prototype.forEach.call(w.querySelectorAll('.m01-f button'),function(c){ c.classList.toggle('on',c===b); });
+      Array.prototype.forEach.call(g.children,function(c){ c.classList.toggle('dim',k>=0&&blok(+c.getAttribute('data-n'))!==k); }); });
+  })();
+  </script>
+
+  <h3>Uch xil mashg‘ulot — uch xil vazifa</h3>
+  <div class="table-wrap"><div class="cap">1.2-jadval. O‘quv yuklamasining tuzilishi</div>
+  <table><thead><tr><th>Mashg‘ulot turi</th><th>Hajmi</th><th>Nima qilasiz?</th></tr></thead><tbody>
+    <tr><td>Ma’ruza</td><td>30 soat (14 mavzu)</td><td>Tushunchalar, modellar, misollar; simulyatorlarda sinab ko‘rish; yakuniy test</td></tr>
+    <tr><td>Amaliy mashg‘ulot</td><td>30 soat (14 mashg‘ulot)</td><td>Qo‘lda bajariladigan topshiriqlar: elektron jadval, Internet xizmatlari, biznes-keyslar, SI bilan ishlash</td></tr>
+    <tr><td>Mustaqil ta’lim</td><td>90 soat (15 topshiriq, har biri 6 soat)</td><td>Tahliliy hisobot, infografika, taqdimot, loyiha (masalan, «Elektron biznes loyihasi»)</td></tr>
+  </tbody></table></div>
+  <p>Fan dasturida ta’lim natijalari ikki guruhga bo‘lingan: <b>kasbiy kompetensiyalar</b> (AKT nazariyasi, jadval redaktorlari, tarmoqlar, ma’lumotlar bazalari, bulut, elektron biznes, axborot xavfsizligi, sun’iy intellekt va uni boshqarish) va <b>ko‘nikmalar</b> (Excel’da formulalar va diagrammalar, Internet xizmatlari, MB bilan ishlash, bulutda hamkorlik, elektron to‘lovlar, parollar va himoya vositalari, AI servislaridan amaliy foydalanish, AI xavflarini aniqlash).</p>
+
+  <div class="w-match" data-title="Mavzuni blokka joylang"><script type="application/json">
+  [["Jadval redaktorlardan iqtisodiy masalalarni yechishda foydalanish","Raqamli vositalar"],["Elektron biznes va Mobil-tijorat","Raqamli biznes"],["Sun’iy intellektni boshqarish asoslari","Sun’iy intellekt"],["Bulutli texnologiyalar va ular bilan ishlash","Raqamli vositalar (bulut)"],["Axborot xavfsizligini ta’minlash usullari","Raqamli biznes (xavfsizlik)"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Raqamli iqtisodiyotda AKT" data-sub="1.3-mavzu">
+  <h2>Raqamli iqtisodiyotda axborot-kommunikatsiya texnologiyalarning roli va vazifalari</h2>
+  <p class="lead-p">«Raqamli iqtisodiyot» atamasi 1995-yilda Don Tapskottning «The Digital Economy» kitobidan keyin keng tarqaldi. Bugun u kundalik hayotimiz: taksi ilovada chaqiriladi, kommunal to‘lov telefondan qilinadi, stipendiya kartaga tushadi, kiyim marketpleysdan buyurtma qilinadi.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Raqamli iqtisodiyot</strong> — raqamli shakldagi ma’lumotlar asosiy resursga, AKT esa ishlab chiqarish, ayirboshlash, taqsimlash va iste’molning asosiy vositasiga aylangan iqtisodiy faoliyat. Unda qiymat nafaqat tovar va xizmatdan, balki <b>ma’lumotdan</b> va <b>platformalar</b> orqali tashkil etilgan aloqalardan ham yaratiladi.</p></div>
+
+  <h3>Uch so‘z — uch xil daraja</h3>
+  <p>«Raqamlashtirish», «raqamlashuv» va «raqamli transformatsiya» ko‘pincha aralashtiriladi. Ular aslida zinapoyaning uch pog‘onasi:</p>
+  <div class="table-wrap"><div class="cap">1.3-jadval. Raqamli o‘zgarishning uch darajasi</div>
+  <table><thead><tr><th>Daraja</th><th>Mohiyati</th><th>Novvoyxona misolida</th></tr></thead><tbody>
+    <tr><td><b>Raqamlashtirish</b> (digitization)</td><td>Axborotni raqamli shaklga o‘tkazish</td><td>Daftardagi savdo yozuvlari Excel jadvaliga kiritiladi</td></tr>
+    <tr><td><b>Raqamlashuv</b> (digitalization)</td><td>Mavjud jarayonni raqamli vositalar bilan avtomatlashtirish</td><td>Kassa dasturi har bir sotuvni o‘zi yozadi, qoldiq avtomatik hisoblanadi</td></tr>
+    <tr><td><b>Raqamli transformatsiya</b></td><td>Biznes-model va qiymat yaratish usulini tubdan o‘zgartirish</td><td>Novvoyxona ilova orqali obuna bilan har tong uyga non yetkazadigan servisga aylanadi, talabni ma’lumotlar asosida oldindan biladi</td></tr>
+  </tbody></table></div>
+
+  <h3>AKTning raqamli iqtisodiyotdagi asosiy rollari</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">⚡ Tranzaksiya xarajatlarini kamaytirish</h4><p style="margin:0">Hamkor qidirish, shartnoma tuzish, to‘lov o‘tkazish arzon va tez bo‘ladi: elektron hujjat, elektron imzo, onlayn to‘lov.</p></div>
+    <div class="card"><h4 style="margin-top:0">🤖 Avtomatlashtirish</h4><p style="margin:0">Takroriy ishlar (hisob-kitob, hisobot, eslatma) dasturga topshiriladi, odam tahlil va muloqotga vaqt topadi.</p></div>
+    <div class="card"><h4 style="margin-top:0">📈 Ma’lumotga asoslangan qaror</h4><p style="margin:0">«Menimcha» o‘rniga «raqamlar ko‘rsatyapti»: savdo tahlili, talab prognozi, mijozlar segmentatsiyasi.</p></div>
+    <div class="card"><h4 style="margin-top:0">🌍 Yangi bozorlar va platformalar</h4><p style="margin:0">Kichik ishlab chiqaruvchi marketpleys orqali butun respublikaga, hatto xorijga sota oladi.</p></div>
+    <div class="card"><h4 style="margin-top:0">🏛 Davlat va fuqaro muloqoti</h4><p style="margin:0">Yagona interaktiv davlat xizmatlari portali (my.gov.uz), elektron soliq hisobotlari, onlayn murojaatlar.</p></div>
+    <div class="card"><h4 style="margin-top:0">🔍 Shaffoflik</h4><p style="margin:0">Naqdsiz to‘lov, onlayn-kassa va elektron hisob-faktura yashirin iqtisodiyotni qisqartirishga xizmat qiladi.</p></div>
+  </div>
+
+  <div class="table-wrap"><div class="cap">1.4-jadval. Sohalar kesimida AKT (O‘zbekistondagi tanish misollar)</div>
+  <table><thead><tr><th>Soha</th><th>AKT vositasi</th><th>Iqtisodiy samara</th></tr></thead><tbody>
+    <tr><td>Bank va to‘lovlar</td><td>Mobil banking, Click, Payme, Uzcard va Humo kartalari, QR-to‘lov</td><td>Naqd pul aylanishi kamayadi, to‘lov soniyalarda o‘tadi</td></tr>
+    <tr><td>Savdo</td><td>Marketpleyslar (masalan, Uzum Market), onlayn-kassa, ombor dasturlari</td><td>Bozor kengayadi, qoldiq va savdo aniq hisoblanadi</td></tr>
+    <tr><td>Soliq</td><td>Elektron soliq hisobotlari, elektron hisob-faktura, onlayn nazorat-kassa</td><td>Hisobot topshirish vaqti qisqaradi, nazorat shaffof bo‘ladi</td></tr>
+    <tr><td>Davlat xizmatlari</td><td>my.gov.uz, elektron raqamli imzo</td><td>Navbat va qog‘ozbozlik kamayadi</td></tr>
+    <tr><td>Ta’lim</td><td>Onlayn platformalar, universitetlarda HEMIS axborot tizimi</td><td>Baholar, dars jadvali va hujjatlar raqamli</td></tr>
+    <tr><td>IT xizmatlar eksporti</td><td>IT Park rezidentlari, frilans platformalar</td><td>Xorijga xizmat sotish, yangi ish o‘rinlari</td></tr>
+  </tbody></table></div>
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>O‘zbekistonda 2020-yilda <b>«Raqamli O‘zbekiston — 2030»</b> strategiyasi qabul qilingan. Unda raqamli infratuzilma, elektron hukumat, raqamli iqtisodiyot, raqamli ta’lim va IT sohasini rivojlantirish ustuvor yo‘nalishlar sifatida belgilangan. Hujjat matnini <b>lex.uz</b> (adabiyotlar ro‘yxatidagi 10-manba) da o‘qishingiz mumkin.</p></div>
+
+  <h3>Simulyator: «Raqamli startap ofisi»</h3>
+  <p>Siz <b>«Bahor Savdo»</b> nomli shartli oziq-ovqat do‘konining raqamli maslahatchisisiz. Do‘kon egasi <b>10 shartli birlik</b> byudjet ajratdi. Qaysi AKT yechimlarini joriy qilasiz? Har bir tanlov ko‘rsatkichlarga ta’sir qiladi — ba’zan kutilmagan tarzda. Diqqat: bu <b>o‘quv modeli</b>, koeffitsiyentlar tushuntirish uchun tanlangan va real statistika emas.</p>
+  <div class="card" id="m01-sim">
+    <style>
+      #m01-sim .m01-s{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px}
+      @media (max-width:720px){#m01-sim .m01-s{grid-template-columns:1fr}}
+      #m01-sim label.m01-o{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;margin-bottom:6px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);cursor:pointer;font-size:.9rem;line-height:1.3}
+      #m01-sim label.m01-o.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.10)}
+      #m01-sim label.m01-o input{margin-top:3px;accent-color:var(--accent)}
+      #m01-sim label.m01-o small{display:block;color:var(--text-2)}
+      #m01-sim .m01-c{margin-left:auto;font:700 .8rem var(--f-mono);color:var(--accent-2);white-space:nowrap}
+      #m01-sim .m01-k{margin-bottom:10px}
+      #m01-sim .m01-k .m01-l{display:flex;justify-content:space-between;font-size:.88rem;margin-bottom:3px}
+      #m01-sim .m01-bar{height:12px;border-radius:99px;background:var(--surface-2);overflow:hidden;border:1px solid var(--line)}
+      #m01-sim .m01-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .45s}
+      #m01-sim .m01-big{font:700 2rem var(--f-display);color:var(--accent)}
+      #m01-sim .m01-msg{margin:10px 0 0;padding:0;list-style:none;font-size:.88rem}
+      #m01-sim .m01-msg li{padding:6px 10px;border-radius:10px;margin-bottom:5px;background:var(--surface-2)}
+      #m01-sim .m01-msg li.w{border-left:3px solid var(--warn)} #m01-sim .m01-msg li.g{border-left:3px solid var(--ok)} #m01-sim .m01-msg li.b{border-left:3px solid var(--bad)}
+    </style>
+    <h4 style="margin-top:0">🏪 «Bahor Savdo» raqamli paneli</h4>
+    <div class="m01-s">
+      <div class="m01-opts"></div>
+      <div>
+        <div style="display:flex;gap:18px;align-items:baseline;flex-wrap:wrap"><div><div style="font-size:.8rem;color:var(--text-2)">Raqamli yetuklik indeksi</div><div class="m01-big m01-idx">0</div></div><div><div style="font-size:.8rem;color:var(--text-2)">Sarflangan byudjet</div><div class="m01-big m01-bud" style="color:var(--accent-2)">0 / 10</div></div></div>
+        <div class="m01-kpis"></div>
+        <ul class="m01-msg"></ul>
+      </div>
+    </div>
+    <div class="row" style="margin-top:8px"><button type="button" class="btn sm m01-rs">↺ Boshidan</button></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m01-sim'); if(!w) return;
+    var O=[
+      {id:'j',n:'Elektron jadval (Excel / Google Sheets)',d:'savdo va xarajat hisoblari',c:1},
+      {id:'m',n:'Ma’lumotlar bazasi va CRM',d:'tovarlar, mijozlar, buyurtmalar bir joyda',c:3},
+      {id:'b',n:'Bulutli xizmat',d:'hujjatlar, zaxira nusxa, birgalikda ishlash',c:2},
+      {id:'o',n:'Onlayn do‘kon va elektron to‘lov',d:'QR-to‘lov, karta, Telegram-bot buyurtma',c:3},
+      {id:'x',n:'Axborot xavfsizligi choralari',d:'parol siyosati, 2FA, antivirus, o‘qitish',c:2},
+      {id:'s',n:'SI-yordamchi',d:'talab prognozi, mijozlarga avto-javob',c:3}
+    ];
+    var K=[['t','⚡ Jarayonlar tezligi'],['a','🎯 Hisob aniqligi'],['q','🌍 Mijozlar qamrovi'],['h','🛡 Xavfsizlik darajasi']];
+    var on={};
+    var ob=w.querySelector('.m01-opts');
+    O.forEach(function(o){ var l=document.createElement('label'); l.className='m01-o'; l.innerHTML='<input type="checkbox" data-id="'+o.id+'"><span><b>'+o.n+'</b><small>'+o.d+'</small></span><span class="m01-c">'+o.c+' b.</span>'; ob.appendChild(l); });
+    var kb=w.querySelector('.m01-kpis');
+    K.forEach(function(k){ var d=document.createElement('div'); d.className='m01-k'; d.innerHTML='<div class="m01-l"><span>'+k[1]+'</span><b class="m01-v'+k[0]+'">0</b></div><div class="m01-bar"><i class="m01-b'+k[0]+'"></i></div>'; kb.appendChild(d); });
+    function calc(){
+      var v={t:20,a:30,q:20,h:40}, m=[];
+      if(on.j){ v.t+=15; v.a+=20; }
+      if(on.m){ v.t+=10; v.a+=15; v.q+=5; }
+      if(on.j&&on.m){ v.a+=5; m.push(['g','Jadval + MB: ma’lumot bir marta kiritiladi, hisobotlar avtomatik — aniqlik yanada oshdi.']); }
+      if(on.b){ v.t+=10; v.q+=5; v.h+=5; m.push(['g','Bulut: zaxira nusxa bor — kompyuter buzilsa ham ma’lumot saqlanadi.']); }
+      if(on.o){ v.q+=35; v.t+=10; v.h-=20; }
+      if(on.x){ v.h+=40; }
+      if(on.o&&!on.x) m.push(['b','Onlayn to‘lov bor, lekin himoya yo‘q: fishing va akkaunt o‘g‘irlash xavfi keskin oshdi!']);
+      if(on.o&&on.x) m.push(['g','Onlayn savdo xavfsizlik bilan birga — mijozlar ishonchi saqlanadi.']);
+      if(on.s){ if(on.m){ v.t+=10; v.a+=10; v.q+=10; m.push(['g','SI ma’lumotlar bazasidagi tarixga tayanib, qaysi tovar qachon tugashini oldindan aytyapti.']); } else { v.a-=5; m.push(['w','SI-yordamchi «ochlikdan» qiynalyapti: unga tartibli ma’lumot (MB) kerak. Natija deyarli yo‘q.']); } }
+      if(!on.j&&!on.m&&(on.s||on.o)) m.push(['w','Asosiy hisob-kitob hali qo‘lda. Murakkab yechimdan oldin poydevorni quring.']);
+      var cost=0; O.forEach(function(o){ if(on[o.id]) cost+=o.c; });
+      if(cost>10) m.push(['b','Byudjet '+(cost-10)+' birlikka oshib ketdi! Ustuvorlikni tanlang — iqtisodchi doim cheklangan resurs bilan ishlaydi.']);
+      if(!cost) m.push(['w','Hozircha hamma narsa daftarda. Birinchi yechimni tanlang.']);
+      for(var k in v) v[k]=Math.max(0,Math.min(100,v[k]));
+      var idx=Math.round((v.t+v.a+v.q+v.h)/4);
+      if(cost&&cost<=10&&idx>=60) m.push(['g','Ajoyib muvozanat: byudjet doirasida yuqori yetuklik. Endi xodimlarni o‘qitishni rejalashtiring.']);
+      K.forEach(function(k){ w.querySelector('.m01-v'+k[0]).textContent=v[k[0]]; w.querySelector('.m01-b'+k[0]).style.width=v[k[0]]+'%'; });
+      w.querySelector('.m01-idx').textContent=idx;
+      var bd=w.querySelector('.m01-bud'); bd.textContent=cost+' / 10'; bd.style.color=cost>10?'var(--bad)':'var(--accent-2)';
+      w.querySelector('.m01-msg').innerHTML=m.map(function(x){ return '<li class="'+x[0]+'">'+x[1]+'</li>'; }).join('');
+    }
+    ob.addEventListener('change',function(e){ var c=e.target; if(!c.getAttribute('data-id')) return; on[c.getAttribute('data-id')]=c.checked; c.closest('label').classList.toggle('on',c.checked); calc(); });
+    w.querySelector('.m01-rs').addEventListener('click',function(){ on={}; Array.prototype.forEach.call(ob.querySelectorAll('input'),function(c){ c.checked=false; c.closest('label').classList.remove('on'); }); calc(); });
+    calc();
+  })();
+  </script>
+  <div class="w-trials" data-title="Simulyatorda tajriba: bashorat qiling"><script type="application/json">
+  [{"t":"SI hamma muammoni hal qiladimi?","task":"<p>Simulyatorda faqat <b>SI-yordamchi</b>ni yoqing.</p>","predict":{"q":"Raqamli yetuklik indeksi qanday o‘zgaradi?","o":["Keskin oshadi","Deyarli o‘zgarmaydi yoki biroz pasayadi","100 ga yetadi","Byudjet oshib ketadi"],"a":1},"result":"Indeks deyarli o‘zgarmaydi, aniqlik esa biroz pasayadi.","why":"SI tartibli ma’lumot bilan ishlaydi. Ma’lumotlar bazasi bo‘lmasa, unga «o‘rganish» uchun material yo‘q.","more":"Real hayotda ham avval ma’lumot infratuzilmasi, keyin intellektual tahlil keladi."},
+   {"t":"Onlayn savdo va xavfsizlik","task":"<p>«Boshidan» ni bosing, keyin faqat <b>Onlayn do‘kon va elektron to‘lov</b>ni yoqing.</p>","predict":{"q":"Xavfsizlik ko‘rsatkichi nima bo‘ladi?","o":["Oshadi","Pasayadi","O‘zgarmaydi","100 bo‘ladi"],"a":1},"result":"Xavfsizlik 40 dan 20 ga tushadi, qizil ogohlantirish chiqadi.","why":"Har bir yangi onlayn kanal — hujumchilar uchun yangi «eshik». Raqamlashtirish va himoya birga rejalashtirilishi kerak."},
+   {"t":"Cheklangan byudjet","task":"<p>Barcha 6 ta yechimni yoqing.</p>","predict":{"q":"Nima bo‘ladi?","o":["Hammasi zo‘r, ogohlantirish yo‘q","Byudjet 4 birlikka oshib ketadi","Indeks 0 ga tushadi","Faqat xavfsizlik pasayadi"],"a":1},"result":"Jami narx 14 birlik — byudjet 4 ga oshib ketdi.","why":"Iqtisodiyotning asosiy savoli — cheklangan resurslarni qayerga yo‘naltirish. 10 birlikda eng yuqori indeksni beradigan to‘plamni toping."}]
+  </script></div>
+
+  <h3>Raqamli iqtisodiyotning soyali tomonlari</h3>
+  <p>AKT faqat imkoniyat emas. Iqtisodchi xavflarni ham ko‘ra bilishi kerak:</p>
+  <ul>
+    <li><b>Raqamli tafovut</b> (digital divide) — Internetga yoki qurilmaga ega bo‘lmagan aholi, ayniqsa chekka hududlar, raqamli xizmatlardan chetda qolishi mumkin.</li>
+    <li><b>Kiberxavflar</b> — fishing, karta ma’lumotlarini o‘g‘irlash, tovlamachilik dasturlari (bular 7-mavzuda batafsil).</li>
+    <li><b>Mehnat bozoridagi o‘zgarish</b> — takroriy ishlar avtomatlashadi, yangi kasblar paydo bo‘ladi; qayta o‘qish zarur.</li>
+    <li><b>Platformalarning bozor kuchi</b> va <b>shaxsiy ma’lumotlar</b> masalasi — kim ma’lumotga egalik qiladi va undan qanday foydalanadi?</li>
+  </ul>
+  <div class="w-quiz" data-title="Qaysi daraja?"><script type="application/json">
+  [{"q":"Buxgalteriya eski qog‘oz arxivini skanerlab, PDF holda serverga joyladi. Bu…","o":["raqamlashtirish (digitization)","raqamlashuv (digitalization)","raqamli transformatsiya","raqamli tafovut"],"a":0,"e":"Jarayon o‘zgarmadi — faqat axborot shakli raqamli bo‘ldi."},
+   {"q":"Do‘kon kassasi har bir sotuvni avtomatik yozib, ombordagi qoldiqni o‘zi kamaytiradigan bo‘ldi. Bu…","o":["raqamlashuv (digitalization)","raqamlashtirish (digitization)","raqamli transformatsiya","avtomatik soliq"],"a":0,"e":"Mavjud jarayon (sotish va hisob) raqamli vositalar bilan avtomatlashtirildi."},
+   {"q":"Taksi parki o‘z mashinalarini sotib, faqat haydovchi va yo‘lovchini ilovada uchrashtiradigan platformaga aylandi. Bu…","o":["raqamli transformatsiya","raqamlashtirish","raqamlashuv","kiberxavf"],"a":0,"e":"Biznes-model va qiymat yaratish usuli tubdan o‘zgardi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Noto‘g‘ri tasavvur</th><th>Nega xato?</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>«AKT — bu kompyuter»</td><td>Kompyuter — faqat apparat qismi</td><td>AKT = apparat + dastur + tarmoq + ma’lumot + odamlar + jarayonlar</td></tr>
+    <tr><td>«Hujjatni skanerladik — raqamli transformatsiya qildik»</td><td>Jarayon va model o‘zgarmagan</td><td>Bu faqat raqamlashtirish (birinchi pog‘ona)</td></tr>
+    <tr><td>«Qimmat dastur sotib olsak, muammo hal bo‘ladi»</td><td>Xodimlar o‘qitilmasa, jarayon qayta qurilmasa — foyda yo‘q</td><td>Texnologiya + odamlar + jarayonlarni birga o‘zgartirish</td></tr>
+    <tr><td>«Ma’lumot qancha ko‘p bo‘lsa, shuncha yaxshi»</td><td>Iflos, takroriy, xato ma’lumot noto‘g‘ri qarorga olib keladi</td><td>Ma’lumot sifati (to‘liqlik, aniqlik, dolzarblik) muhim</td></tr>
+    <tr><td>«Raqamlashtirish xavfsizlikni o‘z-o‘zidan oshiradi»</td><td>Har bir onlayn kanal yangi hujum yuzasi</td><td>Raqamlashtirish rejasiga xavfsizlik choralari albatta kiritiladi</td></tr>
+    <tr><td>«AKT faqat IT mutaxassislarining ishi»</td><td>Qaysi ma’lumot kerakligini iqtisodchi biladi</td><td>Iqtisodchi — buyurtmachi, tahlilchi va natijani baholovchi</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Ma’lumot → axborot → bilim → qaror. AKT har bir pog‘onani tezlashtiradi.</li>
+    <li>Axborot tizimi 6 qismdan iborat: apparat, dastur, ma’lumotlar bazasi, telekommunikatsiya, odamlar, jarayonlar.</li>
+    <li>Fan: 5 kredit, 150 soat (30 ma’ruza + 30 amaliy + 90 mustaqil); bloklar — raqamli vositalar, raqamli biznes, sun’iy intellekt.</li>
+    <li>Raqamlashtirish ≠ raqamlashuv ≠ raqamli transformatsiya.</li>
+    <li>AKT rollari: tranzaksiya xarajatini kamaytirish, avtomatlashtirish, ma’lumotga asoslangan qaror, yangi bozorlar, shaffoflik.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">💳</span><b>Stipendiya kartada</b>Naqdsiz to‘lov — raqamli iqtisodiyotning eng ko‘rinadigan qismi.</div>
+    <div><span class="e">🛒</span><b>Marketpleys</b>Kichik ishlab chiqaruvchi uchun butun respublika bozori — platforma iqtisodiyoti.</div>
+    <div><span class="e">🏛</span><b>my.gov.uz</b>Ma’lumotnoma olish uchun navbatda turish shart emas — elektron hukumat.</div>
+  </div>
+  <div class="w-match" data-title="Tushuncha va misol"><script type="application/json">
+  [["Ma’lumot","Kassa chekidagi «3 × 4 500»"],["Axborot","«Bugungi savdo — 1,2 mln so‘m, kechagidan 10% ko‘p»"],["Axborot tizimi","Kassa + MB + tarmoq + kassir + qoidalar majmui"],["Platforma","Sotuvchi va xaridorni uchrashtiruvchi marketpleys"],["Raqamli tafovut","Chekka qishloqda Internet yo‘qligi sababli onlayn xizmatdan foydalana olmaslik"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="1-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"AKT qisqartmasi qanday ochiladi?","o":["Axborot-kommunikatsiya texnologiyalari","Avtomatlashtirilgan kompyuter tizimi","Axborot kodlash texnikasi","Aloqa va kompyuter tarmog‘i"],"a":0,"e":"Inglizchada ICT — Information and Communication Technologies."},
+   {"q":"Quyidagilardan qaysi biri «axborot»ga misol?","o":["«Mart oyida tushum 12% oshdi»","«125»","«Olma»","«12.03»"],"a":0,"e":"Kontekstga ega, qayta ishlangan va qaror uchun foydali bo‘lgani uchun — axborot."},
+   {"q":"Kompyuterlashtirilgan axborot tizimining tarkibiy qismi bo‘lmagan javobni toping.","o":["Valyuta kursi","Odamlar","Jarayonlar","Telekommunikatsiya"],"a":0,"e":"Valyuta kursi — tizimdagi ma’lumot, tizimning tarkibiy qismi emas."},
+   {"q":"Fanning umumiy hajmi qancha?","o":["150 soat, 5 kredit","90 soat, 3 kredit","120 soat, 4 kredit","60 soat, 2 kredit"],"a":0,"e":"30 soat ma’ruza + 30 soat amaliy + 90 soat mustaqil ta’lim."},
+   {"q":"Fan dasturidagi qaysi mavzu «Raqamli vositalar» blokiga kiradi?","o":["Ma’lumotlar bazalari va ma’lumotlar bilan ishlash texnologiyalari","Sun’iy intellektni boshqarish asoslari","Elektron biznes va Mobil-tijorat","Sun’iy intellekt inqilobining ta’limga ta’siri"],"a":0,"e":"2–5-mavzular: jadval redaktorlari, tarmoqlar, ma’lumotlar bazalari, bulut."},
+   {"q":"Qog‘oz hujjatlarni skanerlab, raqamli arxiv yaratish — bu…","o":["raqamlashtirish","raqamli transformatsiya","raqamlashuv","sun’iy intellekt"],"a":0,"e":"Faqat axborot shakli o‘zgaradi."},
+   {"q":"Biznes-model tubdan o‘zgarishi qaysi darajaga xos?","o":["Raqamli transformatsiya","Raqamlashtirish","Raqamlashuv","Elektron pochta"],"a":0,"e":"Transformatsiyada qiymat yaratish usuli qayta quriladi."},
+   {"q":"«The Digital Economy» kitobi (1995) muallifi kim?","o":["Don Tapskott","Bill Geyts","Adam Smit","Alan Tyuring"],"a":0,"e":"Don Tapscott kitobi «raqamli iqtisodiyot» atamasini ommalashtirgan."},
+   {"q":"Naqdsiz to‘lov va onlayn-kassalarning iqtisodiy samaralaridan biri qaysi?","o":["Shaffoflik oshishi, yashirin iqtisodiyotning qisqarishi","Soliqlarning bekor qilinishi","Banklarning yopilishi","Narxlarning avtomatik tushishi"],"a":0,"e":"Har bir operatsiya raqamli iz qoldiradi — hisob va nazorat shaffof bo‘ladi."},
+   {"q":"«Raqamli tafovut» nimani anglatadi?","o":["Aholi guruhlari o‘rtasida raqamli texnologiyalardan foydalanish imkoniyatidagi farq","Ikki fayl hajmi orasidagi farq","Kurslar farqi","Raqamli va analog soat farqi"],"a":0,"e":"Internet, qurilma yoki ko‘nikma yetishmasligi tufayli raqamli imkoniyatlardan chetda qolish."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Ma’lumot va axborotning farqi nimada? Misol keltiring.</summary><p>Ma’lumot — xom faktlar («125 kg»), axborot — qayta ishlangan, kontekstli va qaror uchun foydali ma’lumot («mart oyida olma savdosi 125 kg, fevraldan 20% ko‘p»).</p></details>
+    <details class="qa"><summary>AKT deganda nimani tushunasiz?</summary><p>Axborotni yig‘ish, saqlash, qayta ishlash, uzatish va taqdim etish uchun apparat, dastur va tarmoq vositalari hamda usullar majmui.</p></details>
+    <details class="qa"><summary>Kompyuterlashtirilgan axborot tizimining 6 ta tarkibiy qismini ayting.</summary><p>Apparat ta’minot, dasturiy ta’minot, ma’lumotlar bazasi, telekommunikatsiya (tarmoq), odamlar, jarayonlar (qoidalar).</p></details>
+    <details class="qa"><summary>Fanning maqsadi nima?</summary><p>Iqtisodiyotda zamonaviy AKT, elektron davlat xizmatlari, ularning dasturiy-texnologik ta’minoti, zamonaviy dasturlarda axborotni qayta ishlash, hisob-kitob va hisoblash jarayonlarini avtomatlashtirish tamoyil va uslublari bilan chuqur tanishtirish.</p></details>
+    <details class="qa"><summary>Fan qanday bloklardan tashkil topgan?</summary><p>Kirish; raqamli vositalar (jadval redaktorlari, tarmoqlar, ma’lumotlar bazalari, bulut); raqamli biznes va xavfsizlik (elektron biznes, axborot xavfsizligi); sun’iy intellekt (tushunchalar, tarix, katta modellar, boshqaruv, jamiyat va ta’limga ta’siri, kelajak).</p></details>
+    <details class="qa"><summary>Raqamlashtirish, raqamlashuv va raqamli transformatsiyaning farqini tushuntiring.</summary><p>Raqamlashtirish — axborotni raqamli shaklga o‘tkazish; raqamlashuv — jarayonni raqamli vositalar bilan avtomatlashtirish; transformatsiya — biznes-modelni raqamli texnologiyalar asosida tubdan o‘zgartirish.</p></details>
+    <details class="qa"><summary>Raqamli iqtisodiyotda AKTning qanday rollari bor?</summary><p>Tranzaksiya xarajatlarini kamaytirish, avtomatlashtirish, ma’lumotga asoslangan qarorlar, yangi bozor va platformalar, davlat–fuqaro muloqoti, shaffoflik.</p></details>
+    <details class="qa"><summary>O‘zbekistondagi raqamli xizmatlarga 3 ta misol keltiring.</summary><p>my.gov.uz davlat xizmatlari portali; Click, Payme kabi to‘lov xizmatlari va Uzcard/Humo kartalari; elektron soliq hisobotlari va onlayn-kassalar; marketpleyslar.</p></details>
+    <details class="qa"><summary>Raqamli iqtisodiyotning qanday xavflari bor?</summary><p>Raqamli tafovut, kiberxavflar, mehnat bozoridagi o‘zgarishlar (qayta o‘qish zarurati), platformalar bozor kuchi va shaxsiy ma’lumotlar himoyasi.</p></details>
+    <details class="qa"><summary>Nima uchun iqtisodchi uchun AKT xarajati faqat dastur narxidan iborat emas?</summary><p>Xodimlarni o‘qitish, jarayonlarni qayta qurish, ma’lumotlarni ko‘chirish, texnik xizmat va xavfsizlik xarajatlari ham qo‘shiladi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim topshirig‘i (6 soat): <b>«AKTning iqtisodiy jarayonlardagi o‘rnini tushuntish va real misollar asosida tahlil qilish: • 5–7 betlik tahliliy hisobot; • “AKT va raqamli iqtisodiyot” mavzusida 1 ta infografika; • 8–10 slaydli taqdimot.»</b></p>
+  <ol class="num-list">
+    <li>Variantingizdagi soha bo‘yicha AKT qanday ishlatilishini o‘rganing: kamida 3 ta real raqamli xizmat yoki tizimni nomlang (rasmiy saytlari, yangiliklar asosida).</li>
+    <li>Har bir xizmat uchun: qaysi jarayonni o‘zgartirdi, kimga foyda keltiradi, qanday xavfi bor — jadval tuzing.</li>
+    <li>Raqam va statistikani faqat ishonchli manbadan oling va manbani ko‘rsating (gov.uz, lex.uz, rasmiy hisobotlar). Manbasiz raqam yozmang.</li>
+    <li>Infografikada «ma’lumot → axborot → qaror» zanjirini sohangiz misolida tasvirlang.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: soha tahlili"><script type="application/json">
+  ["Tijorat banki: mobil banking, onlayn kredit arizasi, masofaviy identifikatsiya.","Soliq tizimi: elektron soliq hisobotlari, onlayn-kassa, elektron hisob-faktura.","Chakana savdo: marketpleyslar, onlayn-kassa, sodiqlik dasturlari.","Qishloq xo‘jaligi: dala monitoringi, suv hisobi, mahsulotni onlayn sotish.","Logistika va yetkazib berish: GPS-monitoring, buyurtmani kuzatish, marshrutni optimallashtirish.","Turizm: onlayn bron, elektron viza, mehmonxona boshqaruv tizimlari.","Sog‘liqni saqlash: elektron navbat, elektron retsept, tibbiy axborot tizimlari.","Oliy ta’lim: universitet axborot tizimi, masofaviy ta’lim, elektron kutubxona.","Davlat xizmatlari: yagona interaktiv portal, elektron raqamli imzo, onlayn murojaat.","Sug‘urta: onlayn polis, zararni masofadan baholash, mobil ilovalar.","Ishlab chiqarish: ombor hisobi, ishlab chiqarishni rejalashtirish dasturlari, sensorlar.","Kommunal xizmatlar: aqlli hisoblagichlar, onlayn to‘lov, abonent kabineti."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Tahliliy hisobot (5–7 bet): kamida 3 ta real misol, jarayon–foyda–xavf tahlili</td><td>2</td></tr>
+    <tr><td>Manbalar ishonchli va ko‘rsatilgan, uydirma raqamlar yo‘q</td><td>1</td></tr>
+    <tr><td>Infografika: «AKT va raqamli iqtisodiyot», tushunarli va o‘qilishi oson</td><td>1</td></tr>
+    <tr><td>Taqdimot (8–10 slayd) va himoya: aniq xulosa va tavsiyalar</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Axborot — resurs</b>Iqtisodiy qaror ma’lumot → axborot → bilim → qaror zanjiri orqali tug‘iladi.</div>
+    <div><b>AKT</b>Axborotni yig‘ish, saqlash, qayta ishlash va uzatish vositalari va usullari.</div>
+    <div><b>6 ta qism</b>Apparat, dastur, MB, tarmoq, odamlar, jarayonlar — tizim faqat dastur emas.</div>
+    <div><b>Fan tuzilmasi</b>150 soat: raqamli vositalar → raqamli biznes va xavfsizlik → sun’iy intellekt.</div>
+    <div><b>Uch daraja</b>Raqamlashtirish → raqamlashuv → raqamli transformatsiya.</div>
+    <div><b>Rollar</b>Arzon tranzaksiya, avtomatlashtirish, ma’lumotga asoslangan qaror, yangi bozorlar, shaffoflik.</div>
+    <div><b>Soyalar</b>Raqamli tafovut, kiberxavflar, kasblar o‘zgarishi — rejalashtirishda hisobga olinadi.</div>
+  </div>
+</section>

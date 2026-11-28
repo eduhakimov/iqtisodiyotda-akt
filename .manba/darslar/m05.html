@@ -1,0 +1,461 @@
+<!--meta
+{
+  "lead": "Startapingiz uchun server sotib olasizmi yoki uni oyma-oy ijaraga olasizmi? Bugun Google Docs’da hujjat yozish, bank ilovasida karta ochish, onlayn-kassadan chek yuborish — barchasi «bulut»da ishlaydi. Bu darsda bulutli texnologiyalarning mohiyatini, IaaS, PaaS va SaaS modellarini, soliq, buxgalteriya va bank tizimida bulutdan foydalanish usullarini hamda bulutdagi ma’lumotni qanday himoya qilishni iqtisodchi ko‘zi bilan o‘rganasiz.",
+  "goals": [
+    "bulutli texnologiyalar (cloud computing) tushunchasini va uning 5 ta asosiy xususiyatini tushuntira olasiz",
+    "IaaS, PaaS va SaaS xizmat modellarini hamda ommaviy, xususiy, gibrid va jamoaviy bulutlarni farqlay olasiz",
+    "kapital xarajat (CAPEX) va operatsion xarajat (OPEX) nuqtayi nazaridan bulutga o‘tishning iqtisodiy samarasini hisoblay olasiz",
+    "soliq, buxgalteriya va bank tizimida bulutli xizmatlarni qo‘llash usullarini misollar bilan izohlay olasiz",
+    "bulutdagi asosiy xavflarni va «umumiy mas’uliyat» modelini tushunib, himoya choralarini tanlay olasiz"
+  ],
+  "z": "Server emas — xizmat sotib ol",
+  "pyto": "Men Tanga 🪙 — sizning moliyaviy yo‘ldoshingiz. Bugungi darsda har bir texnologiyani bitta savol bilan tekshiramiz: <b>bu pulni qayerga va qachon sarflashni o‘zgartiradimi?</b> Bulutning siri ham aynan shunda."
+}
+-->
+<div class="hook"><b class="q">Nega yosh startap o‘z serverxonasini qurmaydi?</b><p>Tasavvur qiling: Andijonda do‘stlaringiz bilan onlayn-do‘kon ochdingiz. Klassik yo‘l — server sotib olish, uni sovutish, elektr va internetni ta’minlash, tizim administratorini yollash. Bu pulni <b>birinchi mijoz kelmasidan oldin</b> sarflaysiz. Bulutli yo‘l — kerakli quvvatni bir necha daqiqada ijaraga olasiz, qancha ishlatsangiz, shuncha to‘laysiz, «Qora juma» kuni yuklama oshsa — quvvatni oshirasiz, ertasiga kamaytirasiz. Xuddi elektr energiyasi kabi: hech kim uyida elektr stansiyasi qurmaydi, hisoblagich bo‘yicha to‘laydi.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Bulutli texnologiyalar (cloud computing)","d":"Hisoblash resurslari (serverlar, xotira, tarmoq, dasturlar) internet orqali talab bo‘yicha, foydalanilgan hajmga qarab taqdim etiladigan model."},
+   {"t":"Bulut provayderi (cloud provider)","d":"Ma’lumotlar markazlariga ega bo‘lib, resurslarini mijozlarga xizmat sifatida ijaraga beruvchi kompaniya."},
+   {"t":"Ma’lumotlar markazi (data center)","d":"Minglab serverlar, saqlash tizimlari, zaxira elektr va sovutish tizimlari joylashgan maxsus bino."},
+   {"t":"IaaS (Infrastructure as a Service)","d":"Infratuzilma xizmat sifatida: virtual serverlar, disklar, tarmoq ijaraga olinadi; OT va dasturlarni mijoz o‘zi boshqaradi."},
+   {"t":"PaaS (Platform as a Service)","d":"Platforma xizmat sifatida: dasturchilar uchun tayyor muhit (OT, ma’lumotlar bazasi, ishga tushirish vositalari) — faqat ilova kodi va ma’lumot mijozniki."},
+   {"t":"SaaS (Software as a Service)","d":"Dastur xizmat sifatida: tayyor ilovadan brauzer yoki mobil ilova orqali obuna asosida foydalanish (Google Docs, Microsoft 365, onlayn buxgalteriya)."},
+   {"t":"Virtualizatsiya","d":"Bitta jismoniy serverda bir nechta mustaqil «virtual mashina»larni ishga tushirish texnologiyasi. Bulutning texnik asosi."},
+   {"t":"CAPEX va OPEX","d":"CAPEX — kapital xarajat (uskunani bir martalik sotib olish), OPEX — operatsion xarajat (oylik ijara, obuna). Bulut CAPEX’ni OPEX’ga aylantiradi."},
+   {"t":"Masshtablanuvchanlik (scalability)","d":"Yuklama oshganda resurslarni tez ko‘paytirish va kamayganda qisqartirish imkoniyati."},
+   {"t":"Umumiy mas’uliyat modeli (shared responsibility)","d":"Bulut xavfsizligi provayder va mijoz o‘rtasida taqsimlanadi: provayder — «bulutning» xavfsizligi, mijoz — «bulutdagi» ma’lumot va kirish huquqlari xavfsizligi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Bulut tushunchasi" data-sub="5.1-mavzu">
+  <h2>Bulutli texnologiyalarning tushunchasi</h2>
+  <p class="lead-p">«Bulut» — bu osmondagi narsa emas, balki boshqa birovning ma’lumotlar markazidagi kompyuterlar. Ularga siz internet orqali ulanasiz va ular uchun xizmat sifatida haq to‘laysiz.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Bulutli hisoblash (cloud computing)</strong> — sozlanadigan hisoblash resurslarining (tarmoqlar, serverlar, saqlash tizimlari, ilovalar va xizmatlar) umumiy pulidan tarmoq orqali qulay, talab bo‘yicha foydalanishni ta’minlovchi va provayder bilan minimal muloqot orqali tez taqdim etiladigan model. Bu ta’rif AQSh Standartlar va texnologiyalar milliy instituti (NIST) tomonidan berilgan va xalqaro amaliyotda eng ko‘p iqtibos qilinadi.</p></div>
+
+  <h3>Hayotdan: siz allaqachon bulutdasiz</h3>
+  <div class="hayot">
+    <div><span class="e">📄</span><b>Google Docs / Microsoft 365</b>Hujjat kompyuteringizda emas, provayder serverida saqlanadi; telefon va noutbukdan bir xil ochiladi.</div>
+    <div><span class="e">📸</span><b>Telefon galereyasi zaxirasi</b>Rasmlar avtomatik ravishda bulutli xotiraga yuklanadi — telefon yo‘qolsa ham saqlanib qoladi.</div>
+    <div><span class="e">🏦</span><b>Bank ilovasi</b>Hisob qoldig‘i telefonda emas, bankning serverlarida; ilova faqat «oyna».</div>
+  </div>
+
+  <h3>NIST bo‘yicha bulutning 5 ta asosiy xususiyati</h3>
+  <div class="table-wrap"><div class="cap">5.1-jadval. Bulutli hisoblashning asosiy xususiyatlari</div>
+  <table><thead><tr><th>Xususiyat</th><th>Mazmuni</th><th>Biznesdagi ma’nosi</th></tr></thead><tbody>
+    <tr><td><b>Talab bo‘yicha o‘z-o‘ziga xizmat</b> (on-demand self-service)</td><td>Mijoz resursni provayder xodimisiz, boshqaruv paneli orqali o‘zi oladi</td><td>Yangi server uchun haftalab kutish yo‘q — daqiqalarda tayyor</td></tr>
+    <tr><td><b>Keng tarmoq orqali kirish</b> (broad network access)</td><td>Xizmatga internet orqali turli qurilmalardan kiriladi</td><td>Buxgalter uydan, direktor safardan ishlay oladi</td></tr>
+    <tr><td><b>Resurslar puli</b> (resource pooling)</td><td>Provayder resurslari ko‘plab mijozlar o‘rtasida dinamik taqsimlanadi</td><td>Katta hajm hisobiga har bir mijozga arzonroq tushadi</td></tr>
+    <tr><td><b>Tezkor elastiklik</b> (rapid elasticity)</td><td>Resurslar tez kengayadi va qisqaradi</td><td>Mavsumiy savdo cho‘qqisida «qulab tushmaslik»</td></tr>
+    <tr><td><b>O‘lchanadigan xizmat</b> (measured service)</td><td>Foydalanish hajmi hisoblanadi va shaffof ko‘rsatiladi</td><td>«Qancha ishlatsang, shuncha to‘la» (pay-as-you-go)</td></tr>
+  </tbody></table></div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 680 230" role="img" aria-label="Mijozlar internet orqali bulut provayderining ma’lumotlar markaziga ulanadi">
+      <g font-family="Inter, sans-serif" font-size="13">
+        <rect x="10" y="30" width="150" height="40" rx="10" fill="#10B981" fill-opacity=".14" stroke="#10B981"/><text x="85" y="55" text-anchor="middle" fill="currentColor">💻 Ofis (Andijon)</text>
+        <rect x="10" y="95" width="150" height="40" rx="10" fill="#10B981" fill-opacity=".14" stroke="#10B981"/><text x="85" y="120" text-anchor="middle" fill="currentColor">📱 Mobil ilova</text>
+        <rect x="10" y="160" width="150" height="40" rx="10" fill="#10B981" fill-opacity=".14" stroke="#10B981"/><text x="85" y="185" text-anchor="middle" fill="currentColor">🏠 Uydan ishlash</text>
+        <path d="M160 50 L280 115 M160 115 L280 115 M160 180 L280 115" stroke="#F59E0B" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
+        <ellipse cx="340" cy="115" rx="62" ry="38" fill="#F59E0B" fill-opacity=".14" stroke="#F59E0B"/><text x="340" y="112" text-anchor="middle" fill="currentColor" font-weight="700">Internet</text><text x="340" y="130" text-anchor="middle" fill="currentColor" font-size="11">(xavfsiz kanal)</text>
+        <path d="M402 115 L470 115" stroke="#F59E0B" stroke-width="2" stroke-dasharray="5 4"/>
+        <rect x="470" y="20" width="200" height="190" rx="16" fill="#10B981" fill-opacity=".08" stroke="#10B981" stroke-width="2"/>
+        <text x="570" y="44" text-anchor="middle" fill="currentColor" font-weight="700">☁ Bulut provayderi</text>
+        <rect x="490" y="60" width="160" height="30" rx="7" fill="none" stroke="#10B981"/><text x="570" y="80" text-anchor="middle" fill="currentColor">SaaS: tayyor ilovalar</text>
+        <rect x="490" y="100" width="160" height="30" rx="7" fill="none" stroke="#10B981"/><text x="570" y="120" text-anchor="middle" fill="currentColor">PaaS: platforma, MBBT</text>
+        <rect x="490" y="140" width="160" height="30" rx="7" fill="none" stroke="#10B981"/><text x="570" y="160" text-anchor="middle" fill="currentColor">IaaS: virtual serverlar</text>
+        <text x="570" y="196" text-anchor="middle" fill="currentColor" font-size="11">jismoniy serverlar · disklar · tarmoq</text>
+      </g>
+    </svg>
+    <figcaption><b>5.1-rasm.</b> Bulutli hisoblash: foydalanuvchi qurilmalari internet orqali provayderning qatlamli xizmatlariga ulanadi</figcaption>
+  </figure>
+
+  <h3>Iqtisodchi uchun asosiy g‘oya: CAPEX → OPEX</h3>
+  <p>An’anaviy (on-premise — «o‘z binosida») yondashuvda korxona serverlar, litsenziyalar va serverxona jihozlarini <b>oldindan</b> sotib oladi — bu <b>kapital xarajat (CAPEX)</b>. Bulutda esa xuddi shu imkoniyat oylik to‘lov sifatida olinadi — bu <b>operatsion xarajat (OPEX)</b>. Natijada:</p>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">1</div><h4>Boshlang‘ich to‘siq pasayadi</h4><p>Kichik biznes katta kapitalsiz zamonaviy IT’ga ega bo‘ladi.</p></div>
+    <div class="feature"><div class="ic">2</div><h4>Xarajat daromadga «ergashadi»</h4><p>Mijozlar ko‘paysa — resurs ham, to‘lov ham oshadi; kamaysa — qisqaradi.</p></div>
+    <div class="feature"><div class="ic">3</div><h4>Ortiqcha quvvat yo‘q</h4><p>«Ehtimol kerak bo‘lar» deb sotib olingan va bo‘sh turadigan serverlar bo‘lmaydi.</p></div>
+  </div>
+  <div class="callout warn"><span class="ct">Diqqat</span><p>Bulut <b>har doim</b> arzon degani emas. Yuklamasi doimiy va katta bo‘lgan, uzoq yillar ishlaydigan tizimlarda o‘z serveri arzonroq chiqishi mumkin. Shuning uchun qaror <b>umumiy egalik qiymati</b> (TCO — Total Cost of Ownership) hisob-kitobiga asoslanishi kerak.</p></div>
+
+  <h3>Simulyator: serverxona yoki bulut?</h3>
+  <p>Quyidagi kalkulyatorda <b>shartli</b> narxlar bilan ikki variantning umumiy xarajatini solishtiring. Raqamlar real tarif emas — ular faqat mantiqni ko‘rsatish uchun tanlangan. Slayderlarni suring va qaysi sharoitda qaysi variant foydali ekanini toping.</p>
+  <div class="card" id="m05-tco">
+    <style>
+      #m05-tco .m05-g{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+      @media (max-width:680px){#m05-tco .m05-g{grid-template-columns:1fr}}
+      #m05-tco label{display:block;font-size:.9rem;color:var(--text-2);margin-top:8px}
+      #m05-tco input[type=range]{width:100%;accent-color:var(--accent)}
+      #m05-tco .m05-v{font:700 1rem var(--f-mono);color:var(--accent)}
+      #m05-tco .m05-box{padding:14px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line)}
+      #m05-tco .m05-sum{font:700 1.4rem var(--f-mono)}
+      #m05-tco .m05-bar{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin-top:6px}
+      #m05-tco .m05-bar i{display:block;height:100%;border-radius:7px;transition:width .3s}
+      #m05-tco .m05-ver{margin-top:12px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface)}
+      #m05-tco small{color:var(--text-2)}
+    </style>
+    <h4 style="margin-top:0">📊 TCO-kalkulyator (shartli narxlar, mln so‘m)</h4>
+    <div class="m05-g">
+      <div>
+        <label>Xodimlar (foydalanuvchilar) soni: <span class="m05-v" data-o="u">20</span></label>
+        <input type="range" min="5" max="300" step="5" value="20" data-i="u" aria-label="Xodimlar soni">
+        <label>Hisob davri (oy): <span class="m05-v" data-o="m">36</span></label>
+        <input type="range" min="6" max="84" step="6" value="36" data-i="m" aria-label="Oylar">
+        <label>Mavsumiy cho‘qqi (yuklama necha marta oshadi): <span class="m05-v" data-o="p">2</span>×</label>
+        <input type="range" min="1" max="5" step="1" value="2" data-i="p" aria-label="Cho‘qqi">
+        <p style="margin:10px 0 0"><small>Shartli taxminlar: server o‘z binosida — cho‘qqi yuklamaga mo‘ljallab sotib olinadi (har 25 foydalanuvchiga 1 server × 60 mln), serverxona jihozi 40 mln, administrator va elektr oyiga 9 mln + har server uchun 0,5 mln. Bulut — oyiga 1 foydalanuvchi uchun 0,35 mln, cho‘qqi oylari (yilda 2 oy) uchun qo‘shimcha haq.</small></p>
+      </div>
+      <div>
+        <div class="m05-box"><b>🏢 O‘z serverxonasi (on-premise)</b><div class="m05-sum" data-o="a">0</div><small data-o="a2"></small><div class="m05-bar"><i data-b="a" style="background:var(--warn)"></i></div></div>
+        <div class="m05-box" style="margin-top:10px"><b>☁ Bulut (SaaS/IaaS obuna)</b><div class="m05-sum" data-o="b">0</div><small data-o="b2"></small><div class="m05-bar"><i data-b="b" style="background:var(--accent)"></i></div></div>
+      </div>
+    </div>
+    <div class="m05-ver" data-o="v"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m05-tco'); if(!w) return;
+    function q(s){return w.querySelector(s);}
+    function f(x){return x.toLocaleString('ru-RU',{maximumFractionDigits:1})+' mln so‘m';}
+    function upd(){
+      var u=+q('[data-i=u]').value, m=+q('[data-i=m]').value, p=+q('[data-i=p]').value;
+      q('[data-o=u]').textContent=u; q('[data-o=m]').textContent=m; q('[data-o=p]').textContent=p;
+      var srv=Math.ceil(u*p/25), capex=srv*60+40, opex=(9+srv*0.5)*m, A=capex+opex;
+      var peakMonths=Math.round(m/12*2), B=u*0.35*m+u*0.35*(p-1)*peakMonths;
+      q('[data-o=a]').textContent=f(A); q('[data-o=a2]').textContent='CAPEX '+f(capex)+' (darhol) + OPEX '+f(opex)+' · '+srv+' ta server';
+      q('[data-o=b]').textContent=f(B); q('[data-o=b2]').textContent='CAPEX 0 + OPEX '+f(B)+' · birinchi oy to‘lovi ≈ '+f(u*0.35);
+      var mx=Math.max(A,B); q('[data-b=a]').style.width=(A/mx*100)+'%'; q('[data-b=b]').style.width=(B/mx*100)+'%';
+      var v=q('[data-o=v]');
+      if(B<A) v.innerHTML='✅ <b>Bulut foydaliroq</b>: farq '+f(A-B)+'. Ayniqsa boshlang‘ich '+f(capex)+' kapitalni boshqa ishga (marketing, tovar) yo‘naltirish mumkin. Cho‘qqi '+p+'× bo‘lgani uchun o‘z serverlari yilning ko‘p qismida bo‘sh turadi.';
+      else v.innerHTML='⚖ <b>O‘z serverxonasi arzonroq chiqdi</b>: farq '+f(B-A)+'. Bu katta, barqaror yuklama va uzoq muddatda kuzatiladi. Lekin hisobga oling: boshida '+f(capex)+' to‘lash kerak, uskuna eskiradi, xavfsizlik va zaxira nusxa ham sizning zimmangizda.';
+    }
+    w.querySelectorAll('input').forEach(function(i){i.addEventListener('input',upd);});
+    upd();
+  })();
+  </script>
+  <div class="callout tip"><span class="ct">Tajriba</span><p>Xodimlarni 20 ta, cho‘qqini 3× qiling — bulut ancha foydali. Endi xodimlarni 300 ta, muddatni 84 oy, cho‘qqini 1× qiling — natija qanday o‘zgardi? Xulosa: <b>kichik, o‘zgaruvchan biznes uchun bulut, katta va barqaror yuklama uchun puxta hisob kerak</b>.</p></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 5.1-mavzu"><script type="application/json">
+  [{"s":"Bulutli hisoblashda resurslar internet orqali, talab bo‘yicha taqdim etiladi.","a":true,"e":"Bu NIST ta’rifining asosiy g‘oyasi."},
+   {"s":"Bulutga o‘tish korxonaning kapital xarajatlarini operatsion xarajatlarga aylantiradi.","a":true,"e":"Uskuna sotib olish (CAPEX) o‘rniga oylik obuna yoki ijara (OPEX) to‘lanadi."},
+   {"s":"Bulut har qanday korxona uchun har doim eng arzon variant.","a":false,"e":"Barqaror, katta yuklamada o‘z infratuzilmasi arzonroq bo‘lishi mumkin. Qaror TCO hisobiga asoslanadi."},
+   {"s":"«Tezkor elastiklik» — resurslarni tez ko‘paytirish va kamaytirish imkoniyati.","a":true,"e":"Masalan, bayram oldi savdo cho‘qqisida serverlar soni vaqtincha oshiriladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Bulut turlari" data-sub="5.2-mavzu">
+  <h2>Bulutli texnologiyalarning asosiy turlari</h2>
+  <p class="lead-p">Bulutlarni ikki o‘lchov bo‘yicha turlarga ajratamiz: <b>nima</b> xizmat sifatida beriladi (xizmat modellari: IaaS, PaaS, SaaS) va <b>kimga</b> hamda <b>qayerda</b> joylashtiriladi (joylashtirish modellari: ommaviy, xususiy, gibrid, jamoaviy).</p>
+
+  <h3>Xizmat modellari: «pitsa» o‘xshatishi</h3>
+  <p>Kechki ovqat uchun pitsa kerak deylik. Uni (1) uyda noldan pishirishingiz, (2) tayyor xamir va pechni ijaraga olib o‘zingiz pishirishingiz, (3) tayyor pitsani buyurtma qilishingiz mumkin. IT’da ham xuddi shunday: qancha ko‘p ishni provayderga topshirsangiz, shuncha kam boshqarasiz — lekin shuncha kam erkinlikka ega bo‘lasiz.</p>
+  <div class="table-wrap"><div class="cap">5.2-jadval. Xizmat modellarining taqqoslanishi</div>
+  <table><thead><tr><th>Model</th><th>Mijoz nimani oladi</th><th>Mijoz nimani boshqaradi</th><th>Kim uchun</th><th>Misollar (tur sifatida)</th></tr></thead><tbody>
+    <tr><td><b>IaaS</b></td><td>Virtual server, disk, tarmoq</td><td>OT, MBBT, dasturlar, ma’lumot</td><td>IT-bo‘limi bor korxona, bank</td><td>Amazon EC2, Microsoft Azure Virtual Machines, Google Compute Engine</td></tr>
+    <tr><td><b>PaaS</b></td><td>Tayyor platforma: OT, ma’lumotlar bazasi, ishga tushirish muhiti</td><td>Ilova kodi va ma’lumot</td><td>Dasturchilar, startaplar</td><td>Google App Engine, Heroku, boshqariladigan ma’lumotlar bazalari</td></tr>
+    <tr><td><b>SaaS</b></td><td>Tayyor ishlaydigan dastur</td><td>Faqat o‘z ma’lumoti va foydalanuvchi sozlamalari</td><td>Har qanday biznes va oddiy foydalanuvchi</td><td>Google Workspace, Microsoft 365, onlayn CRM, onlayn buxgalteriya</td></tr>
+  </tbody></table></div>
+
+  <h3>Simulyator: kim nimani boshqaradi?</h3>
+  <p>Modelni tanlang va har bir qatlamni kim boshqarishini ko‘ring. <span style="color:var(--accent)">Yashil</span> — provayder, <span style="color:var(--accent-2)">sariq</span> — mijoz (siz).</p>
+  <div class="card" id="m05-stack">
+    <style>
+      #m05-stack .m05-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+      #m05-stack .m05-tabs button.on{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;border:0}
+      #m05-stack .m05-l{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;margin:5px 0;border-radius:10px;border:1px solid var(--line);font-size:.93rem;transition:.25s}
+      #m05-stack .m05-l.pr{background:rgba(var(--accent-rgb),.14);border-color:var(--accent)}
+      #m05-stack .m05-l.mj{background:rgba(245,158,11,.14);border-color:var(--accent-2)}
+      #m05-stack .m05-l span{font:600 .8rem var(--f-mono)}
+      #m05-stack .m05-izoh{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--surface-2)}
+    </style>
+    <h4 style="margin-top:0">🧱 Mas’uliyat qatlamlari</h4>
+    <div class="m05-tabs"><button class="btn sm" type="button" data-m="0">🏢 On-premise</button><button class="btn sm" type="button" data-m="1">IaaS</button><button class="btn sm" type="button" data-m="2">PaaS</button><button class="btn sm" type="button" data-m="3">SaaS</button></div>
+    <div class="m05-st"></div>
+    <div class="m05-izoh"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m05-stack'); if(!w) return;
+    var L=['Ma’lumotlar va foydalanuvchi huquqlari','Ilova (dastur)','Ishga tushirish muhiti, MBBT','Operatsion tizim','Virtualizatsiya','Serverlar va disklar','Tarmoq, bino, elektr, sovutish'];
+    var chegara=[7,4,2,1];
+    var iz=['Hammasi sizning zimmangizda: uskuna sotib olasiz, xona, elektr, sovutish, xavfsizlik — barchasi sizniki. Maksimal nazorat, maksimal xarajat va mas’uliyat.',
+      'Provayder «temir» va virtualizatsiyani beradi. Siz OT o‘rnatasiz, yangilaysiz, dastur va bazani sozlaysiz. Bank yoki yirik korxonaning IT-bo‘limiga mos.',
+      'Provayder OT va MBBT’ni ham boshqaradi (yangilash, zaxira). Siz faqat ilovangizni yozasiz va ma’lumotingizni boshqarasiz. Startap dasturchilari uchun qulay.',
+      'Siz faqat dasturdan foydalanasiz. Lekin diqqat: ma’lumotlaringiz va kimga qanday huquq berganingiz <b>har doim sizning mas’uliyatingiz</b> — hatto SaaS’da ham!'];
+    var st=w.querySelector('.m05-st');
+    function show(m){
+      w.querySelectorAll('.m05-tabs button').forEach(function(b){b.classList.toggle('on',+b.dataset.m===m);});
+      st.innerHTML=L.map(function(t,i){var mj=i<chegara[m]; return '<div class="m05-l '+(mj?'mj':'pr')+'">'+t+'<span>'+(mj?'👤 Mijoz':'☁ Provayder')+'</span></div>';}).join('');
+      w.querySelector('.m05-izoh').innerHTML=iz[m];
+    }
+    w.querySelectorAll('.m05-tabs button').forEach(function(b){b.addEventListener('click',function(){show(+b.dataset.m);});});
+    show(1);
+  })();
+  </script>
+
+  <div class="callout info"><span class="ct">Bilasizmi?</span><p>Asosiy uchta modeldan tashqari bozorda «… as a Service» shaklidagi ko‘plab nomlar uchraydi: DBaaS (ma’lumotlar bazasi xizmat sifatida), BaaS (zaxira nusxalash xizmat sifatida), hatto FaaS (funksiya xizmat sifatida, «serverless»). Ular asosan uchta klassik modelning ixtisoslashgan ko‘rinishlaridir.</p></div>
+
+  <h3>Joylashtirish modellari</h3>
+  <div class="grid c2">
+    <div class="feature"><div class="ic">🌐</div><h4>Ommaviy bulut (public cloud)</h4><p>Provayder resurslari internet orqali ko‘plab mijozlarga taqdim etiladi. Arzon va tez boshlanadi, lekin infratuzilma boshqalar bilan bo‘lishiladi.</p></div>
+    <div class="feature"><div class="ic">🔒</div><h4>Xususiy bulut (private cloud)</h4><p>Bitta tashkilot uchun ajratilgan bulut — o‘z ma’lumotlar markazida yoki provayderda alohida. Nazorat yuqori, narx ham yuqori. Banklar, davlat idoralari tanlaydi.</p></div>
+    <div class="feature"><div class="ic">🔀</div><h4>Gibrid bulut (hybrid cloud)</h4><p>Xususiy va ommaviy bulut birgalikda: maxfiy ma’lumotlar xususiy qismda, sayt va yuklama cho‘qqilari ommaviy qismda.</p></div>
+    <div class="feature"><div class="ic">🤝</div><h4>Jamoaviy bulut (community cloud)</h4><p>Umumiy talablarga ega bir guruh tashkilotlar uchun (masalan, bir sohadagi muassasalar yoki universitetlar) birgalikda foydalaniladigan bulut.</p></div>
+  </div>
+
+  <div class="w-match" data-title="Biznes-keys va joylashtirish modeli"><script type="application/json">
+  [["Talabalar startapi: tez va arzon sayt kerak","Ommaviy bulut"],["Bank: mijozlar hisob ma’lumotlari qat’iy nazoratda bo‘lishi shart","Xususiy bulut"],["Savdo tarmog‘i: kassa bazasi ichkarida, onlayn-do‘kon cho‘qqi yuklamada kengayadi","Gibrid bulut"],["Bir nechta universitet umumiy elektron kutubxona tizimini birga yuritadi","Jamoaviy bulut"]]
+  </script></div>
+
+  <div class="w-quiz" data-title="Qaysi xizmat modeli?"><script type="application/json">
+  [{"q":"Kichik kafe egasi hisob-kitob uchun brauzerda ishlaydigan tayyor onlayn-buxgalteriyaga obuna bo‘ldi. Bu qaysi model?","o":["SaaS","IaaS","PaaS","On-premise"],"a":0,"e":"Tayyor dastur obuna asosida — SaaS."},
+   {"q":"Bank IT-bo‘limi provayderdan virtual serverlar ijaraga olib, ularga o‘z OT va dasturlarini o‘rnatdi. Bu qaysi model?","o":["IaaS","SaaS","PaaS","Jamoaviy bulut"],"a":0,"e":"Infratuzilma ijaraga olinib, OT va dastur mijoz tomonidan boshqariladi — IaaS."},
+   {"q":"Startap dasturchilari faqat ilova kodini yuklaydi; server, OT va ma’lumotlar bazasini yangilash provayder ishi. Bu qaysi model?","o":["PaaS","IaaS","SaaS","Xususiy bulut"],"a":0,"e":"Tayyor platforma ustida faqat o‘z ilovasini ishga tushirish — PaaS."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Soliq, buxgalteriya, bank" data-sub="5.3-mavzu">
+  <h2>Soliq, buxgalteriya va bank tizimida bulutli texnologiyalarni tadbiq etish usullari</h2>
+  <p class="lead-p">Iqtisodiyotning «qon tomirlari» — soliq, buxgalteriya hisobi va bank to‘lovlari — eng ko‘p raqamlashtirilgan sohalardan. Bu yerda bulut uchta vazifani hal qiladi: ma’lumotni <b>markazlashtirish</b>, unga <b>istalgan joydan</b> kirish va jarayonlarni <b>avtomatlashtirish</b>.</p>
+
+  <h3>1. Soliq tizimi: davlat — eng katta «SaaS-provayder»</h3>
+  <p>Soliq to‘lovchining shaxsiy kabineti (O‘zbekistonda — Davlat soliq qo‘mitasining <code>soliq.uz</code> portalidagi elektron xizmatlar) mohiyatan SaaS tamoyilida ishlaydi: tadbirkor kompyuteriga hech narsa o‘rnatmay, brauzer va elektron raqamli imzo (ERI) orqali hisobot topshiradi, hisob-faktura yuboradi, qarzdorlikni ko‘radi.</p>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">📑 Elektron hisobotlar va hisob-fakturalar</h4><p style="margin:0">Hisobotlar markaziy serverga elektron shaklda tushadi va avtomatik tekshiriladi. Qog‘oz, navbat va pochta xarajati yo‘qoladi; xatolar topshirish bosqichida ko‘rinadi.</p></div>
+    <div class="card"><h4 style="margin-top:0">🧾 Onlayn nazorat-kassa texnikasi</h4><p style="margin:0">Savdo nuqtasidagi har bir chek ma’lumoti fiskal ma’lumotlar operatori orqali markaziy tizimga yuboriladi. Bu shaffoflikni oshiradi, xaridor esa chekni QR-kod orqali tekshira oladi.</p></div>
+  </div>
+  <div class="callout note"><span class="ct">Muhim farq</span><p>Davlat elektron xizmatlarining texnik joylashuvi (qaysi ma’lumotlar markazida turishi) qonunchilik bilan tartibga solinadi. Darsda biz ularning <b>ishlash tamoyili</b>ni — markazlashgan, internet orqali kiriladigan xizmat ekanini ko‘rib chiqyapmiz.</p></div>
+
+  <h3>2. Buxgalteriya: onlayn hisob va masofaviy buxgalter</h3>
+  <p>Ilgari buxgalteriya dasturi (masalan, 1C:Buxgalteriya) ofisdagi bitta kompyuterga o‘rnatilardi va baza shu kompyuterda saqlanardi. Endi uchta yo‘l bor:</p>
+  <div class="table-wrap"><div class="cap">5.3-jadval. Buxgalteriya dasturini joylashtirish variantlari</div>
+  <table><thead><tr><th>Variant</th><th>Tavsif</th><th>Afzallik</th><th>Kamchilik</th></tr></thead><tbody>
+    <tr><td>Lokal (on-premise)</td><td>Dastur va baza ofis kompyuterida</td><td>Internetga bog‘liq emas</td><td>Kompyuter buzilsa yoki o‘g‘irlansa — baza yo‘qolishi mumkin; faqat ofisdan ishlanadi</td></tr>
+    <tr><td>Dastur ijarasi (IaaS/xosting)</td><td>Odatdagi dastur provayderning serverida ishlaydi, masofaviy ish stoli orqali ulaniladi</td><td>Tanish interfeys, istalgan joydan kirish</td><td>Litsenziya va server ijarasi alohida to‘lanadi</td></tr>
+    <tr><td>Onlayn-buxgalteriya (SaaS)</td><td>Brauzerdagi tayyor xizmat, oylik obuna</td><td>O‘rnatish yo‘q, avtomatik yangilanish, bank va soliq xizmatlari bilan integratsiya imkoniyati</td><td>Ma’lumot provayderda; internet va provayder ishonchliligiga bog‘liqlik</td></tr>
+  </tbody></table></div>
+  <p>Bulut <b>autsorsing buxgalteriyasini</b> ham rivojlantirdi: bitta malakali buxgalter Andijondagi uyidan turib Namangan, Farg‘ona va Toshkentdagi bir nechta kichik firmaning hisobini yuritishi mumkin — chunki hamma baza bulutda.</p>
+
+  <h3>3. Bank tizimi: mobil ilovadan «ochiq bank»gacha</h3>
+  <ul>
+    <li><b>Internet-banking va mobil banking.</b> Mijoz qayerda bo‘lmasin, bank tizimiga ulanadi — bu «keng tarmoq orqali kirish» xususiyatining sof namunasi.</li>
+    <li><b>Masshtablanadigan to‘lov xizmatlari.</b> Bayram oldi, oylik maosh kunlari tranzaksiyalar keskin oshadi — elastik infratuzilma tizim «qulamasligini» ta’minlaydi.</li>
+    <li><b>Gibrid arxitektura.</b> Asosiy bank tizimi (core banking) va mijozlar hisob ma’lumotlari ko‘pincha xususiy bulut yoki o‘z ma’lumotlar markazida, mobil ilova orqa qismi, tahlil va test muhitlari esa ommaviy bulutda bo‘lishi mumkin.</li>
+    <li><b>API va ochiq bank (open banking).</b> Bank o‘z xizmatlarini dasturiy interfeys orqali hamkorlarga (to‘lov ilovalari, marketpleyslar) ochadi — to‘lov ilovalari aynan shu orqali kartadan to‘lov qiladi.</li>
+    <li><b>Firibgarlikka qarshi tahlil.</b> Katta hajmdagi tranzaksiyalarni real vaqtda tahlil qilish uchun bulutning katta hisoblash quvvatidan foydalaniladi.</li>
+  </ul>
+  <div class="callout warn"><span class="ct">Regulyator talabi</span><p>Bank va soliq sohasida bulutni tanlashda faqat narx emas, <b>qonunchilik talablari</b> ham hal qiluvchi: shaxsga doir ma’lumotlarni qayerda saqlash, markaziy bank va soliq organlarining talablari. O‘zbekistonda «Shaxsga doir ma’lumotlar to‘g‘risida»gi Qonun fuqarolar haqidagi ma’lumotlarni ishlashni tartibga soladi — loyiha boshidanoq yuristlar bilan maslahatlashing.</p></div>
+
+  <h3>Tadbiq etish usullari: bosqichma-bosqich</h3>
+  <p>Korxona bulutga birdaniga emas, bosqichlab o‘tadi. To‘g‘ri tartibni tiklang:</p>
+  <div class="w-order" data-title="Buxgalteriyani bulutga ko‘chirish bosqichlari" data-desc="Bosqichlarni mantiqiy tartibga keltiring."><script type="application/json">
+  ["Joriy holatni tahlil qilish: qaysi dasturlar, qancha ma’lumot, kim foydalanadi","Talablarni belgilash: qonunchilik, xavfsizlik, byudjet (TCO)","Model va provayderni tanlash (SaaS / IaaS, ommaviy / gibrid), shartnomani o‘rganish","Ma’lumotlarning zaxira nusxasini olish va sinov ko‘chirish (pilot)","Xodimlarni o‘qitish va kirish huquqlarini sozlash","To‘liq ko‘chirish, eski tizimni parallel kuzatish, so‘ng o‘chirish"]
+  </script></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 5.3-mavzu"><script type="application/json">
+  [{"s":"Soliq to‘lovchining shaxsiy kabineti orqali hisobot topshirish SaaS tamoyiliga yaqin: dastur o‘rnatilmaydi, brauzer orqali ishlanadi.","a":true,"e":"Xizmat markaziy serverda, foydalanuvchi faqat brauzer va ERI’dan foydalanadi."},
+   {"s":"Bank bulutdan foydalansa, barcha mijoz ma’lumotlarini istalgan ommaviy bulutga joylashtirishi mumkin, qonun bunga aralashmaydi.","a":false,"e":"Bank sohasi qat’iy tartibga solinadi; shaxsga doir ma’lumotlar uchun qonun talablari bor. Ko‘pincha gibrid yoki xususiy yechim tanlanadi."},
+   {"s":"Bulut bitta buxgalterga bir nechta firmaning hisobini masofadan yuritish imkonini beradi.","a":true,"e":"Ma’lumotlar bulutda bo‘lgani uchun joylashuv ahamiyatsiz — autsorsing buxgalteriyasi shunga asoslanadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Bulut xavfsizligi" data-sub="5.4-mavzu">
+  <h2>Bulutli texnologiyada axborotlar xavfsizligini ta’minlash</h2>
+  <p class="lead-p">«Ma’lumotim boshqa birovning serverida — bu xavfli emasmi?» Bu — har bir direktorning birinchi savoli. Javob: bulut <b>o‘z-o‘zidan</b> xavfli ham, xavfsiz ham emas. Xavfsizlik provayder va mijozning <b>birgalikdagi</b> harakatiga bog‘liq.</p>
+
+  <h3>Umumiy mas’uliyat modeli</h3>
+  <div class="grid c2">
+    <div class="card" style="border-top:3px solid var(--accent)"><h4 style="margin-top:0">☁ Provayder javob beradi: «bulutning xavfsizligi»</h4><ul class="clean"><li>ma’lumotlar markazining jismoniy qo‘riqlanishi</li><li>serverlar, tarmoq, virtualizatsiya</li><li>elektr, sovutish, uskuna zaxirasi</li><li>(PaaS/SaaS’da) OT va platformani yangilash</li></ul></div>
+    <div class="card" style="border-top:3px solid var(--accent-2)"><h4 style="margin-top:0">👤 Mijoz javob beradi: «bulutdagi xavfsizlik»</h4><ul class="clean"><li>parollar va ikki bosqichli autentifikatsiya</li><li>kimga qanday kirish huquqi berilgani</li><li>ma’lumotlarni tasniflash va shifrlash</li><li>xodimlarning xatti-harakati, ishdan ketgan xodim hisobini o‘chirish</li></ul></div>
+  </div>
+  <div class="callout bad"><span class="ct">Haqiqat</span><p>Bulutdagi ma’lumot sizib chiqishlarining katta qismi provayderning «buzilishi» tufayli emas, balki <b>mijoz tomonidagi noto‘g‘ri sozlash</b>, zaif parollar va keragidan ortiq berilgan huquqlar sababli sodir bo‘lishi xalqaro xavfsizlik hisobotlarida qayta-qayta qayd etiladi. Masalan, «havolasi bor har kim ko‘ra oladi» rejimida qoldirilgan maosh jadvali.</p></div>
+
+  <h3>Bulutdagi asosiy xavflar va himoya choralari</h3>
+  <div class="table-wrap"><div class="cap">5.4-jadval. Xavf → himoya</div>
+  <table><thead><tr><th>Xavf</th><th>Misol</th><th>Himoya chorasi</th></tr></thead><tbody>
+    <tr><td>Hisobni egallab olish</td><td>Buxgalter fishing xatidagi «soxta kirish sahifasi»ga parolini kiritdi</td><td>Ikki bosqichli autentifikatsiya (2FA), fishingga qarshi o‘qitish</td></tr>
+    <tr><td>Noto‘g‘ri sozlash</td><td>Mijozlar bazasi ochiq havola bilan ulashilgan</td><td>Eng kam huquq tamoyili, ulashish sozlamalarini muntazam audit qilish</td></tr>
+    <tr><td>Ichki tahdid</td><td>Ishdan ketgan xodim hisobi faol qolgan</td><td>Huquqlarni rol asosida berish, ishdan ketishda darhol bloklash, harakatlar jurnali</td></tr>
+    <tr><td>Ma’lumot yo‘qolishi</td><td>Fayl tasodifan o‘chirildi yoki to‘lov-virus (ransomware) shifrladi</td><td>Zaxira nusxa (3-2-1 qoidasi), versiyalar tarixi</td></tr>
+    <tr><td>Xizmatning to‘xtashi</td><td>Provayderda nosozlik yoki internet uzildi</td><td>SLA (xizmat darajasi kelishuvi) shartlarini o‘rganish, muhim tizimlar uchun zaxira kanal</td></tr>
+    <tr><td>Provayderga bog‘lanib qolish (vendor lock-in)</td><td>Boshqa provayderga ko‘chish juda qimmat bo‘lib chiqdi</td><td>Ma’lumotlarni standart formatlarda eksport qilish imkonini shartnomada belgilash</td></tr>
+    <tr><td>Uzatishda tutib olish</td><td>Ochiq Wi-Fi’da login va parol tutib olindi</td><td>Shifrlangan ulanish (HTTPS/TLS), VPN</td></tr>
+  </tbody></table></div>
+
+  <h3>Uch tayanch: maxfiylik, yaxlitlik, mavjudlik</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">C</div><h4>Maxfiylik</h4><p>Ma’lumotni faqat ruxsati borlar ko‘radi: shifrlash, kirish nazorati.</p></div>
+    <div class="feature"><div class="ic">I</div><h4>Yaxlitlik</h4><p>Ma’lumot ruxsatsiz o‘zgartirilmaydi: versiyalar, jurnallar, ERI.</p></div>
+    <div class="feature"><div class="ic">A</div><h4>Mavjudlik</h4><p>Kerakli paytda ishlaydi: zaxira, SLA, takroriy tizimlar.</p></div>
+  </div>
+  <p>Bu uchlik (inglizcha CIA triad) 7-ma’ruzada batafsil o‘rganiladi; bu yerda biz uni bulut nuqtayi nazaridan qo‘llayapmiz.</p>
+
+  <h3>O‘yin: kim javobgar?</h3>
+  <p>Har bir vaziyatda xavfsizlik uchun <b>kim</b> javobgar ekanini tanlang (model — SaaS, masalan, onlayn-buxgalteriya).</p>
+  <div class="card" id="m05-who">
+    <style>
+      #m05-who .m05-q{font-weight:600;margin:6px 0 10px;min-height:48px}
+      #m05-who .m05-o{display:flex;gap:10px;flex-wrap:wrap}
+      #m05-who .m05-f{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--surface-2);min-height:44px}
+      #m05-who .m05-p{height:8px;border-radius:4px;background:var(--line);margin-top:12px;overflow:hidden}
+      #m05-who .m05-p i{display:block;height:100%;background:var(--accent);transition:width .3s}
+      #m05-who .m05-n{font:600 .85rem var(--f-mono);color:var(--text-2)}
+    </style>
+    <h4 style="margin-top:0">🛡 Provayder yoki mijoz?</h4>
+    <div class="m05-n"></div>
+    <div class="m05-q"></div>
+    <div class="m05-o"><button class="btn sm" type="button" data-a="p">☁ Provayder</button><button class="btn sm" type="button" data-a="m">👤 Mijoz (korxona)</button></div>
+    <div class="m05-f">Javobni tanlang.</div>
+    <div class="m05-p"><i></i></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m05-who'); if(!w) return;
+    var D=[["Ma’lumotlar markazi binosiga begona odam kirmasligi","p","Jismoniy xavfsizlik — doimo provayder ishi."],
+      ["Buxgalterning paroli «12345678» bo‘lib qolgani","m","Parollar va hisoblar — mijoz mas’uliyati."],
+      ["Serverlardagi qattiq disk buzilganda uni almashtirish","p","Uskuna provayder zimmasida."],
+      ["Ishdan ketgan kassirning hisobini bloklash","m","Foydalanuvchilarni boshqarish — mijoz ishi."],
+      ["Onlayn-buxgalteriya dasturining xavfsizlik yangilanishlarini o‘rnatish","p","SaaS’da dasturni provayder yangilaydi."],
+      ["Maosh jadvalini «havolasi bor har kim» rejimida ulashib yuborish","m","Ulashish sozlamalari — mijozning qarori."],
+      ["Ikki bosqichli autentifikatsiyani yoqish","m","Provayder imkoniyat beradi, lekin yoqish — mijozning ishi."],
+      ["Elektr uzilganda zaxira generatorlar ishga tushishi","p","Infratuzilma mavjudligi — provayder mas’uliyati."]];
+    var i=0, ok=0, done=false, lock=false;
+    function show(){ w.querySelector('.m05-n').textContent=(i+1)+' / '+D.length+' · to‘g‘ri: '+ok; w.querySelector('.m05-q').textContent=D[i][0]; w.querySelector('.m05-p i').style.width=(i/D.length*100)+'%'; lock=false; }
+    w.querySelectorAll('[data-a]').forEach(function(b){ b.addEventListener('click',function(){
+      if(done||lock) return; lock=true; var r=b.dataset.a===D[i][1]; if(r) ok++;
+      w.querySelector('.m05-f').innerHTML=(r?'✅ To‘g‘ri. ':'❌ Yo‘q. ')+D[i][2];
+      i++;
+      if(i>=D.length){ done=true; w.querySelector('.m05-p i').style.width='100%'; w.querySelector('.m05-n').textContent='Yakun: '+ok+' / '+D.length;
+        w.querySelector('.m05-q').innerHTML='🎯 Natija: <b>'+ok+' / '+D.length+'</b>. Xulosa: SaaS’da ham <b>parollar, huquqlar va ulashish</b> — korxonaning o‘z mas’uliyati.';
+        if(window.KG&&window.KG.setScore) window.KG.setScore('m05-who',ok,D.length,'Kim javobgar?'); }
+      else setTimeout(show,900);
+    });});
+    show();
+  })();
+  </script>
+
+  <h3>Provayder tanlashda xavfsizlik bo‘yicha savollar</h3>
+  <ol class="num-list">
+    <li>Ma’lumotlar qaysi mamlakatda va qanday ma’lumotlar markazida saqlanadi? Bu qonun talablariga mosmi?</li>
+    <li>Ma’lumotlar saqlashda va uzatishda shifrlanadimi?</li>
+    <li>Ikki bosqichli autentifikatsiya, rollar va harakatlar jurnali bormi?</li>
+    <li>SLA’da xizmatning mavjudlik darajasi va nosozlikda kompensatsiya qanday belgilangan?</li>
+    <li>Zaxira nusxa qanchalik tez-tez olinadi, tiklash qancha vaqt oladi?</li>
+    <li>Shartnoma tugasa, ma’lumotlarimni qanday formatda olib chiqib keta olaman va provayder ularni qachon o‘chiradi?</li>
+  </ol>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Noto‘g‘ri fikr</th><th>Nima uchun xato</th><th>To‘g‘ri yondashuv</th></tr></thead><tbody>
+    <tr><td>«Bulut — bu shunchaki internetdagi fleshka»</td><td>Bulut faqat saqlash emas: hisoblash, platforma, tayyor dasturlar ham</td><td>IaaS, PaaS, SaaS modellarini farqlang</td></tr>
+    <tr><td>«Bulutga o‘tsak, xavfsizlik endi provayderning ishi»</td><td>Umumiy mas’uliyat: parollar, huquqlar, ma’lumot — mijozniki</td><td>2FA, eng kam huquq, ulashish auditi</td></tr>
+    <tr><td>«Bulut har doim arzon»</td><td>Barqaror katta yuklamada o‘z infratuzilmasi arzonroq bo‘lishi mumkin</td><td>TCO’ni bir necha yilga hisoblang</td></tr>
+    <tr><td>«Provayderda nusxa bor, o‘zimiz zaxira olmasak ham bo‘ladi»</td><td>Tasodifiy o‘chirish yoki hisob buzilishi sinxron ravishda bulutga ham tarqaladi</td><td>Mustaqil zaxira nusxa (3-2-1)</td></tr>
+    <tr><td>«Gibrid bulut — ikki provayderdan foydalanish»</td><td>Gibrid — xususiy va ommaviy bulutning integratsiyasi</td><td>Bir necha ommaviy provayder — «multi-cloud» deyiladi</td></tr>
+    <tr><td>«Shartnomani o‘qimasdan obuna bo‘ldik»</td><td>Ma’lumot joylashuvi, SLA va chiqish shartlari noma’lum qoladi</td><td>SLA va ma’lumotni qaytarish shartlarini tekshiring</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Bulut — resurslar internet orqali, talab bo‘yicha, «ishlatganingcha to‘la» tamoyilida.</li>
+    <li>NIST: 5 xususiyat (o‘z-o‘ziga xizmat, tarmoq orqali kirish, resurslar puli, elastiklik, o‘lchanadigan xizmat).</li>
+    <li>3 xizmat modeli: IaaS (infratuzilma), PaaS (platforma), SaaS (tayyor dastur).</li>
+    <li>4 joylashtirish modeli: ommaviy, xususiy, gibrid, jamoaviy.</li>
+    <li>Iqtisodiy mohiyat: CAPEX → OPEX; qaror TCO asosida.</li>
+    <li>Xavfsizlik — umumiy mas’uliyat: provayder — bulutni, mijoz — bulutdagini himoya qiladi.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">🛍</span><b>Onlayn-do‘kon</b>Sayt ommaviy bulutda, «Qora juma»da avtomatik kengayadi.</div>
+    <div><span class="e">🧮</span><b>Buxgalteriya firmasi</b>SaaS-buxgalteriya: bir buxgalter — bir necha mijoz firmasi.</div>
+    <div><span class="e">🏦</span><b>Bank</b>Gibrid: hisob ma’lumotlari xususiy qismda, mobil ilova xizmatlari ommaviy qismda.</div>
+  </div>
+  <div class="w-match" data-title="Atama va ta’rif"><script type="application/json">
+  [["IaaS","Virtual serverlar va disklar ijarasi"],["PaaS","Dasturchilar uchun tayyor platforma"],["SaaS","Brauzerdagi tayyor dasturga obuna"],["TCO","Butun muddat davomidagi umumiy egalik qiymati"],["SLA","Xizmat darajasi bo‘yicha kelishuv"],["Elastiklik","Yuklamaga qarab resursni tez o‘zgartirish"]]
+  </script></div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"SaaS modelida foydalanuvchi huquqlarini boshqarish provayderning mas’uliyati.","a":false,"e":"Kimga qanday huquq berish — doimo mijozning ishi."},
+   {"s":"Xususiy bulut faqat bitta tashkilot uchun ajratiladi.","a":true,"e":"U tashkilotning o‘z binosida yoki provayderda alohida bo‘lishi mumkin."},
+   {"s":"PaaS’da mijoz operatsion tizimni o‘zi yangilashi kerak.","a":false,"e":"PaaS’da OT va platformani provayder boshqaradi; mijoz — ilova va ma’lumot."},
+   {"s":"«Vendor lock-in» — provayderni almashtirish qiyin va qimmat bo‘lib qolishi xavfi.","a":true,"e":"Oldini olish uchun standart formatlarda eksport imkonini talab qiling."},
+   {"s":"O‘lchanadigan xizmat — foydalanish hajmi hisoblanib, shunga qarab to‘lanishi.","a":true,"e":"Bu «pay-as-you-go» tamoyilining asosi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="5-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Bulutli hisoblashning eng to‘g‘ri tavsifi qaysi?","o":["Hisoblash resurslarini internet orqali talab bo‘yicha va foydalanish hajmiga qarab olish modeli","Fayllarni faqat fleshkada saqlash usuli","Korxona ichidagi lokal tarmoq","Faqat elektron pochta xizmati"],"a":0,"e":"NIST ta’rifining mohiyati — tarmoq orqali, talab bo‘yicha, o‘lchanadigan xizmat."},
+   {"q":"Quyidagilardan qaysi biri NIST bo‘yicha bulutning asosiy xususiyatlaridan biri?","o":["Tezkor elastiklik","Majburiy kabel ulanishi","Bir martalik to‘lov","Faqat bitta foydalanuvchi"],"a":0,"e":"5 ta xususiyat: o‘z-o‘ziga xizmat, keng tarmoq orqali kirish, resurslar puli, tezkor elastiklik, o‘lchanadigan xizmat."},
+   {"q":"Bulutga o‘tish korxona xarajatlari tarkibini qanday o‘zgartiradi?","o":["Kapital xarajatlarni (CAPEX) operatsion xarajatlarga (OPEX) aylantiradi","Barcha xarajatlarni nolga tushiradi","OPEX’ni CAPEX’ga aylantiradi","Soliqlarni bekor qiladi"],"a":0,"e":"Uskuna sotib olish o‘rniga oylik obuna yoki ijara to‘lanadi."},
+   {"q":"Mijoz faqat ilova kodi va ma’lumotni boshqaradi, OT va MBBT provayderda. Bu qaysi model?","o":["PaaS","IaaS","SaaS","On-premise"],"a":0,"e":"Platforma xizmat sifatida — PaaS."},
+   {"q":"Microsoft 365 yoki Google Workspace qaysi xizmat modeliga misol?","o":["SaaS","IaaS","PaaS","Xususiy bulut"],"a":0,"e":"Tayyor ofis dasturlari obuna asosida — SaaS."},
+   {"q":"Maxfiy ma’lumot xususiy qismda, yuklama cho‘qqisi ommaviy qismda qayta ishlanadi. Bu qaysi joylashtirish modeli?","o":["Gibrid bulut","Jamoaviy bulut","Ommaviy bulut","Xususiy bulut"],"a":0,"e":"Xususiy va ommaviy bulut integratsiyasi — gibrid."},
+   {"q":"Umumiy mas’uliyat modelida mijoz nimaga javob beradi?","o":["Hisoblar, parollar, kirish huquqlari va o‘z ma’lumotlariga","Ma’lumotlar markazining qo‘riqlanishiga","Serverlardagi disklarni almashtirishga","Zaxira generatorlarga"],"a":0,"e":"Mijoz — «bulutdagi» xavfsizlik; provayder — «bulutning» xavfsizligi."},
+   {"q":"Bulutdagi hisobni egallab olishga qarshi eng samarali birinchi chora qaysi?","o":["Ikki bosqichli autentifikatsiyani yoqish","Monitor yorqinligini kamaytirish","Faylni katta harflar bilan nomlash","Internet tezligini oshirish"],"a":0,"e":"2FA parol o‘g‘irlansa ham hisobni himoya qiladi."},
+   {"q":"Onlayn-buxgalteriyaning (SaaS) lokal dasturga nisbatan asosiy afzalligi?","o":["O‘rnatish shart emas, istalgan joydan kirish va avtomatik yangilanish","Internet umuman kerak emas","Ma’lumotlar faqat bitta kompyuterda turadi","Hech qachon to‘lov talab qilmaydi"],"a":0,"e":"SaaS’ning asosiy qulayliklari — o‘rnatishsiz, masofadan, provayder yangilaydi."},
+   {"q":"SLA hujjati nimani belgilaydi?","o":["Xizmat sifati va mavjudlik darajasi hamda nosozlikdagi majburiyatlarni","Xodimlarning ish vaqtini","Soliq stavkalarini","Kompyuter rangini"],"a":0,"e":"Service Level Agreement — xizmat darajasi bo‘yicha kelishuv."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Bulutli hisoblash nima? NIST ta’rifining mohiyatini ayting.</summary><p>Sozlanadigan hisoblash resurslarining umumiy pulidan tarmoq orqali, talab bo‘yicha, provayder bilan minimal muloqot orqali tez foydalanish modeli.</p></details>
+    <details class="qa"><summary>Bulutning 5 ta asosiy xususiyatini sanab bering.</summary><p>Talab bo‘yicha o‘z-o‘ziga xizmat; keng tarmoq orqali kirish; resurslar puli; tezkor elastiklik; o‘lchanadigan xizmat.</p></details>
+    <details class="qa"><summary>CAPEX va OPEX nima? Bulut ularga qanday ta’sir qiladi?</summary><p>CAPEX — uskuna va litsenziyalarni bir martalik sotib olish; OPEX — joriy oylik xarajatlar. Bulut boshlang‘ich CAPEX’ni kamaytirib, xarajatni OPEX ko‘rinishiga o‘tkazadi.</p></details>
+    <details class="qa"><summary>IaaS, PaaS va SaaS qanday farqlanadi?</summary><p>IaaS — infratuzilma (mijoz OT va dasturlarni boshqaradi); PaaS — platforma (mijoz ilova va ma’lumotni boshqaradi); SaaS — tayyor dastur (mijoz faqat ma’lumot va sozlamalarni boshqaradi).</p></details>
+    <details class="qa"><summary>Ommaviy, xususiy, gibrid va jamoaviy bulutga bittadan misol keltiring.</summary><p>Ommaviy — startap sayti; xususiy — bankning ichki tizimi; gibrid — savdo tarmog‘i (kassa bazasi ichkarida, onlayn-do‘kon bulutda); jamoaviy — bir necha universitetning umumiy kutubxona tizimi.</p></details>
+    <details class="qa"><summary>Soliq tizimida bulut tamoyillari qanday namoyon bo‘ladi?</summary><p>Soliq to‘lovchining shaxsiy kabineti brauzer va ERI orqali ishlaydi; elektron hisobotlar va hisob-fakturalar markaziy tizimga tushadi; onlayn-kassalar chek ma’lumotlarini markazga uzatadi.</p></details>
+    <details class="qa"><summary>Bank nima uchun ko‘pincha gibrid modelni tanlaydi?</summary><p>Mijoz hisob ma’lumotlari va asosiy bank tizimi qat’iy nazorat talab qiladi (xususiy qism), mobil xizmatlar va tahlil esa elastiklik talab qiladi (ommaviy qism).</p></details>
+    <details class="qa"><summary>Umumiy mas’uliyat modelini tushuntiring.</summary><p>Provayder infratuzilma (bino, uskuna, virtualizatsiya, PaaS/SaaS’da platforma) xavfsizligiga, mijoz esa hisoblar, huquqlar, ma’lumot va xodimlar xatti-harakati xavfsizligiga javob beradi.</p></details>
+    <details class="qa"><summary>Bulutdagi 5 ta xavf va ularga qarshi choralarni ayting.</summary><p>Hisob egallanishi — 2FA; noto‘g‘ri sozlash — eng kam huquq va audit; ichki tahdid — rollar va jurnal; ma’lumot yo‘qolishi — zaxira nusxa; xizmat to‘xtashi — SLA va zaxira kanal; vendor lock-in — eksport shartlari.</p></details>
+    <details class="qa"><summary>TCO nima va nima uchun bulut qarorida muhim?</summary><p>Umumiy egalik qiymati — tizimning butun xizmat muddatidagi barcha xarajatlari yig‘indisi. Faqat oylik narxga qarab xulosa chiqarib bo‘lmaydi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim topshirig‘i (6 soat): <b>«Bulutli texnologiyalarning iqtisodiyotdagi amaliy imkoniyatlarini tahlil qilish: Cloud computing tushunchasini izohlang; SaaS, PaaS va IaaS modellarini taqqoslang. Bulutli texnologiyalardan foydalanadigan iqtisodiy tizimlarga misollar keltiring. Soliq, buxgalteriya va bank tizimlarida bulutli xizmatlardan foydalanish imkoniyatlarini tahlil qiling.Bulutli muhitdagi 5 ta xavfni aniqlang.Ma’lumotlarni himoyalash uchun xavfsizlik choralarini taklif qiling. Ijodiy topshiriq: “Korxonani bulutli infratuzilmaga o‘tkazish modeli”ni ishlab chiqing.»</b></p>
+  <ol class="num-list">
+    <li>Cloud computing tushunchasini o‘z so‘zlaringiz bilan izohlang va NIST’ning 5 xususiyatini variantingizdagi korxona misolida ko‘rsating.</li>
+    <li>SaaS, PaaS va IaaS ni jadvalda taqqoslang (nima beriladi, kim nimani boshqaradi, afzallik, kamchilik).</li>
+    <li>Soliq, buxgalteriya va bank tizimlaridan bittadan bulutli xizmat misolini tahlil qiling.</li>
+    <li>Variantingizdagi korxona uchun bulutli muhitdagi 5 ta xavf va har biriga himoya chorasini yozing.</li>
+    <li>Ijodiy qism: «Korxonani bulutli infratuzilmaga o‘tkazish modeli» — joriy holat, tanlangan model (xizmat + joylashtirish), bosqichlar, shartli TCO hisobi (darsdagi kalkulyator mantig‘ida), xavfsizlik rejasi.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq"><script type="application/json">
+  ["Andijondagi 15 xodimli ulgurji savdo firmasi (ombor, 3 ta buxgalter).","Namangandagi tikuvchilik sexi (40 ishchi, buyurtmalar Telegram orqali keladi).","Farg‘onadagi xususiy klinika (bemorlar kartasi, navbat tizimi).","Toshkentdagi IT-startap (8 dasturchi, mobil ilova ishlab chiqaradi).","Andijondagi oilaviy restoran va yetkazib berish xizmati.","Mikromoliya tashkiloti (mijozlar kredit ma’lumotlari bilan ishlaydi).","Autsorsing buxgalteriya firmasi (20 ta mijoz korxona hisobini yuritadi).","Xususiy maktab (o‘quvchilar baholari, ota-onalar bilan aloqa).","Mehmonxona (bron qilish tizimi, mavsumiy yuklama).","Qishloq xo‘jaligi klasteri (paxta va bog‘dorchilik, dala hisobotlari).","Onlayn kiyim do‘koni (marketpleys va o‘z sayti orqali savdo).","Logistika kompaniyasi (20 ta yuk mashinasi, yo‘l hujjatlari)."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (mustaqil ish)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Tushuncha va modellar (IaaS/PaaS/SaaS) to‘g‘ri va aniq taqqoslangan</td><td>1</td></tr>
+    <tr><td>Soliq, buxgalteriya, bank misollari tahlil qilingan</td><td>1</td></tr>
+    <tr><td>5 ta xavf va mos himoya choralari asoslangan</td><td>1</td></tr>
+    <tr><td>Ko‘chirish modeli: bosqichlar, tanlov asoslangan, shartli TCO hisobi bor</td><td>1.5</td></tr>
+    <tr><td>Rasmiylashtirish, manbalar, uydirma statistikasiz ishlash</td><td>0.5</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Bulut = xizmat</b>Resurslar internet orqali, talab bo‘yicha, ishlatilgan hajmga qarab to‘lanadi.</div>
+    <div><b>5 xususiyat</b>O‘z-o‘ziga xizmat, tarmoq orqali kirish, resurslar puli, elastiklik, o‘lchanadigan xizmat.</div>
+    <div><b>IaaS · PaaS · SaaS</b>Qancha yuqori model — shuncha kam boshqaruv va shuncha kam IT-xarajat.</div>
+    <div><b>4 joylashtirish modeli</b>Ommaviy, xususiy, gibrid, jamoaviy — tanlov ma’lumot maxfiyligi va byudjetga bog‘liq.</div>
+    <div><b>CAPEX → OPEX</b>Kichik va o‘zgaruvchan biznes uchun katta afzallik; qaror TCO asosida.</div>
+    <div><b>Soliq, buxgalteriya, bank</b>Shaxsiy kabinetlar, onlayn-kassa, SaaS-buxgalteriya, mobil banking, API.</div>
+    <div><b>Umumiy mas’uliyat</b>Provayder — bulutni, siz — bulutdagi ma’lumot va huquqlarni himoya qilasiz.</div>
+    <div><b>Asosiy choralar</b>2FA, eng kam huquq, shifrlash, 3-2-1 zaxira, SLA va chiqish shartlarini tekshirish.</div>
+  </div>
+</section>

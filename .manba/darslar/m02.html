@@ -1,0 +1,760 @@
+<!--meta
+{
+  "lead": "Oylik savdo hisobotini kalkulyatorda ikki soat hisoblash mumkin — yoki elektron jadvalda ikki daqiqada. Bu darsda jadval redaktori qanday «o‘ylashini» (katak, formula, murojaat), ma’lumotlarni saralash, filtrlash va yig‘ma jadval bilan umumlashtirishni hamda statistik tahlil vositalarini o‘rganasiz. Hammasini shu sahifadagi <b>mini-Excel</b>da sinab ko‘rasiz.",
+  "goals": [
+    "elektron jadvalning tuzilishini (ish kitobi, varaq, katak, manzil, diapazon) va avtomatik qayta hisoblash prinsipini tushuntira olasiz",
+    "formulalarni operatorlar ustuvorligiga rioya qilib yoza olasiz va xato kodlarini (#DIV/0!, #NAME?, #REF!, #VALUE!, #N/A) izohlay olasiz",
+    "nisbiy, absolyut va aralash murojaatlarni farqlab, formulani to‘g‘ri nusxalay olasiz",
+    "SUM, AVERAGE, MIN, MAX, IF, SUMIF, COUNTIF, VLOOKUP funksiyalarini iqtisodiy masalalarda qo‘llay olasiz",
+    "saralash, filtr, shartli formatlash va yig‘ma jadval (Pivot Table) yordamida ma’lumotni umumlashtira olasiz",
+    "o‘rtacha, mediana, standart chetlanish va korrelyatsiya natijalarini iqtisodiy ma’noda talqin qila olasiz",
+    "ma’lumotlarni tozalash va tahrirlash vositalarini (Data Validation, dublikatlarni o‘chirish, TRIM) tanlay olasiz"
+  ],
+  "z": "Kalkulyatordan dashboardgacha",
+  "pyto": "Bu darsdagi jadvallar haqiqiy Excel kabi ishlaydi: katakni bosing, yuqoridagi <b>fx</b> satriga <code>=</code> bilan formula yozing va Enter bosing. Funksiya nomlarini inglizcha yozing (SUM, IF, VLOOKUP) — Excel, Google Sheets va LibreOffice’da ham shunday. Bir nechta argumentni vergul yoki nuqtali vergul bilan ajratish mumkin."
+}
+-->
+<style>
+  .ss{margin:16px 0;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+  .ss .ss-bar{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-family:var(--f-mono)}
+  .ss .ss-name{min-width:46px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);font-weight:600;text-align:center;font-size:.85rem}
+  .ss .ss-fx{color:var(--accent);font-style:italic;font-weight:700}
+  .ss .ss-in{flex:1;min-width:0;padding:7px 10px;border:1px solid var(--line-2);border-radius:8px;background:var(--bg);color:var(--text);font:600 .9rem var(--f-mono)}
+  .ss .ss-in:focus{outline:2px solid var(--accent);outline-offset:0}
+  .ss .ss-in[readonly]{opacity:.7}
+  .ss .ss-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+  .ss table.ss-t{border-collapse:collapse;width:100%;margin:0;font:.84rem var(--f-mono)}
+  .ss .ss-t th{padding:4px 6px;border:1px solid var(--line);background:var(--surface-2);color:var(--text-2);font:600 .75rem var(--f-mono);letter-spacing:0;text-transform:none;text-align:center;user-select:none}
+  .ss .ss-t td{padding:5px 8px;border:1px solid var(--line);min-width:72px;height:30px;cursor:cell;white-space:nowrap;color:var(--text);background:var(--bg);vertical-align:middle}
+  .ss .ss-t tr:hover{background:none}
+  .ss .ss-t th.ss-c0{width:30px;min-width:30px}
+  .ss .ss-t td.ss-num{text-align:right}
+  .ss .ss-t td.ss-f{background:rgba(var(--accent-rgb),.07)}
+  .ss .ss-t td.ss-lock{background:var(--surface-2);color:var(--text-2);font-weight:600}
+  .ss .ss-t td.ss-err{color:var(--bad);font-weight:700}
+  .ss .ss-t td.ss-ref{box-shadow:inset 0 0 0 2px var(--accent-2)}
+  .ss .ss-t td.ss-sel{box-shadow:inset 0 0 0 2px var(--accent)}
+  .ss .ss-tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .ss .ss-msg{margin-top:8px;font-size:.9rem;line-height:1.45}
+  .ss .ss-msg.ok{color:var(--ok)} .ss .ss-msg.bad{color:var(--bad)}
+  .ss .ss-ch{margin-top:10px}
+</style>
+<div class="hook"><b class="q">Nega bank tahlilchisi ham, do‘kon buxgalteri ham, startap asoschisi ham kuniga soatlab Excel ochadi?</b><p>Chunki elektron jadval — iqtisodchining «universal laboratoriyasi»: unda byudjet tuziladi, kredit grafigi hisoblanadi, savdo tahlil qilinadi, prognoz chiziladi. Bitta katakdagi sonni o‘zgartirsangiz, unga bog‘liq yuzlab hisoblar bir zumda yangilanadi. Bugun aynan shu «sehr» qanday ishlashini ichidan ko‘ramiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Elektron jadval (spreadsheet)","d":"Ma’lumotlarni satr va ustunlardan iborat kataklarda saqlab, ular ustida formulalar bilan hisob-kitob qiluvchi dastur: Excel, Google Sheets, LibreOffice Calc."},
+   {"t":"Ish kitobi (workbook)","d":"Elektron jadval fayli (masalan, .xlsx). Bir nechta varaqdan iborat bo‘ladi."},
+   {"t":"Varaq (worksheet)","d":"Ish kitobidagi bitta jadval sahifasi: «Yanvar», «Fevral», «Hisobot»."},
+   {"t":"Katak (cell) va manzil","d":"Ustun va satr kesishmasi. Manzil ustun harfi + satr raqami: <code>B3</code>."},
+   {"t":"Diapazon (range)","d":"Kataklar to‘plami: <code>A2:A10</code> — A2 dan A10 gacha, <code>B2:D5</code> — to‘rtburchak blok."},
+   {"t":"Formula","d":"<code>=</code> belgisi bilan boshlanadigan ifoda: <code>=B2*C2</code>. Natija avtomatik qayta hisoblanadi."},
+   {"t":"Funksiya","d":"Tayyor formula: <code>=SUM(D2:D9)</code>, <code>=IF(E2&gt;0,\"Foyda\",\"Zarar\")</code>."},
+   {"t":"Nisbiy murojaat","d":"<code>B2</code> — formula nusxalanganda manzil ham siljiydi (B3, B4…)."},
+   {"t":"Absolyut murojaat","d":"<code>$B$1</code> — nusxalanganda o‘zgarmaydi. Kurs, stavka, foiz kabi yagona qiymatlar uchun. F4 tugmasi bilan qo‘yiladi."},
+   {"t":"Yig‘ma jadval (Pivot Table)","d":"Katta jadvalni bir necha sichqoncha harakati bilan guruhlab, jamlab, o‘rtachasini olib beruvchi umumlashtirish vositasi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Asosiy tushunchalar" data-sub="2.1-mavzu">
+  <h2>Jadvalli redaktorlari asosiy tushunchasi va ishlash prinsiplari</h2>
+  <p class="lead-p">Jadval redaktori (elektron jadval, tabular processor) — bu «aqlli katakli qog‘oz». Oddiy qog‘ozdan farqi: katakka nafaqat son yoki matn, balki <b>boshqa kataklarga bog‘liq formula</b> yozish mumkin, va har qanday o‘zgarishdan keyin hamma narsa avtomatik qayta hisoblanadi.</p>
+
+  <h3>Qisqa tarix: VisiCalc’dan bulutgacha</h3>
+  <div class="table-wrap"><div class="cap">2.1-jadval. Elektron jadvallar evolyutsiyasi</div>
+  <table><thead><tr><th>Yil</th><th>Dastur</th><th>Nimasi bilan muhim</th></tr></thead><tbody>
+    <tr><td>1979</td><td>VisiCalc (D. Briklin, B. Frankston)</td><td>Birinchi ommaviy elektron jadval; Apple II kompyuterlarini biznes uchun «kerakli» qilgan dastur</td></tr>
+    <tr><td>1983</td><td>Lotus 1-2-3</td><td>IBM PC uchun jadval, diagramma va oddiy ma’lumotlar bazasini birlashtirgan</td></tr>
+    <tr><td>1985</td><td>Microsoft Excel</td><td>Avval Macintosh uchun, 1987-yildan Windows uchun; bugun eng keng tarqalgan jadval redaktori</td></tr>
+    <tr><td>2006</td><td>Google Sheets (avval Google Spreadsheets)</td><td>Brauzerda ishlaydi, bir nechta odam bir vaqtda tahrirlaydi — bulutli hamkorlik</td></tr>
+    <tr><td>Bugun</td><td>Excel, Google Sheets, LibreOffice Calc, WPS Spreadsheets</td><td>Asosiy formulalar va funksiyalar deyarli bir xil — bir marta o‘rganasiz, hammasida ishlaysiz</td></tr>
+  </tbody></table></div>
+
+  <h3>Tuzilishi: kitob → varaq → katak</h3>
+  <p>Excel fayli <b>ish kitobi</b> deyiladi, u bir nechta <b>varaq</b>dan iborat. Har bir varaq — ustunlar (A, B, C … XFD) va satrlar (1, 2, 3 …) to‘ri. Excel 2007 dan boshlab bitta varaqda <b>1 048 576 satr</b> va <b>16 384 ustun</b> bor. Har bir katakning o‘z <b>manzili</b> bor: <code>C5</code> — C ustun, 5-satr.</p>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">Katakka nima yoziladi?</h4><ul style="margin:0">
+      <li><b>Son</b>: 12500, 3.75, 15% (o‘ngga tekislanadi)</li>
+      <li><b>Matn</b>: «Olma», «Andijon filiali» (chapga tekislanadi)</li>
+      <li><b>Sana va vaqt</b>: ichida son sifatida saqlanadi</li>
+      <li><b>Mantiqiy qiymat</b>: TRUE / FALSE</li>
+      <li><b>Formula</b>: <code>=</code> bilan boshlanadi</li>
+    </ul></div>
+    <div class="card"><h4 style="margin-top:0">Asosiy ishlash prinsiplari</h4><ul style="margin:0">
+      <li><b>Bog‘liqlik</b>: formula boshqa kataklarga murojaat qiladi</li>
+      <li><b>Avtomatik qayta hisoblash</b>: manba o‘zgarsa, natija yangilanadi</li>
+      <li><b>Nusxalash</b>: bitta formula yuzlab qatorga tarqatiladi</li>
+      <li><b>Ma’lumot va hisob ajratilgan</b>: boshlang‘ich qiymatlar alohida, formulalar alohida</li>
+    </ul></div>
+  </div>
+
+  <h3>Formula: qoidalar va ustuvorlik</h3>
+  <p>Formula har doim <code>=</code> bilan boshlanadi. Unda sonlar, katak manzillari, funksiyalar va operatorlar bo‘ladi. Amallar matematikadagidek tartibda bajariladi:</p>
+  <div class="table-wrap"><div class="cap">2.2-jadval. Excel operatorlari (ustuvorlik bo‘yicha, yuqoridan pastga)</div>
+  <table><thead><tr><th>Operator</th><th>Ma’nosi</th><th>Misol</th><th>Natija</th></tr></thead><tbody>
+    <tr><td><code>-</code> (unar)</td><td>manfiy ishora</td><td><code>=-5</code></td><td>−5</td></tr>
+    <tr><td><code>%</code></td><td>foiz</td><td><code>=20%</code></td><td>0,2</td></tr>
+    <tr><td><code>^</code></td><td>darajaga ko‘tarish</td><td><code>=1.1^2</code></td><td>1,21</td></tr>
+    <tr><td><code>*</code> <code>/</code></td><td>ko‘paytirish, bo‘lish</td><td><code>=2+3*4</code></td><td>14</td></tr>
+    <tr><td><code>+</code> <code>-</code></td><td>qo‘shish, ayirish</td><td><code>=(2+3)*4</code></td><td>20</td></tr>
+    <tr><td><code>&amp;</code></td><td>matnlarni ulash</td><td><code>="Jami: "&amp;100</code></td><td>Jami: 100</td></tr>
+    <tr><td><code>=  &lt;&gt;  &lt;  &gt;  &lt;=  &gt;=</code></td><td>taqqoslash</td><td><code>=5&gt;3</code></td><td>TRUE</td></tr>
+  </tbody></table></div>
+
+  <h3>Mini-Excel: birinchi formulalar</h3>
+  <p>Quyidagi jadval — brauzerda ishlaydigan kichik elektron jadval. <b>D2</b> katakda allaqachon <code>=B2*C2</code> formulasi bor. Vazifa:</p>
+  <ol class="steps">
+    <li><div class="st-title">D2 ni bosing va formulani ko‘ring</div><p>Formula satrida <code>=B2*C2</code> ko‘rinadi, B2 va C2 kataklari esa sariq ramka bilan belgilanadi — bu formulaning «manbalari».</p></li>
+    <li><div class="st-title">Pastga to‘ldiring</div><p>D2 tanlangan holda <b>⬇ Pastga to‘ldirish</b> ni bosing. Formula D3:D5 ga nusxalanadi va har birida satr raqami o‘zgaradi: <code>=B3*C3</code>, <code>=B4*C4</code>…</p></li>
+    <li><div class="st-title">Jamini hisoblang</div><p>D6 ni bosing, <code>=SUM(D2:D5)</code> yozing va Enter bosing.</p></li>
+    <li><div class="st-title">Bog‘liqlikni sinang</div><p>B2 dagi 120 ni 200 ga o‘zgartiring — D2 va D6 o‘zi qayta hisoblanadi. Bu <b>avtomatik qayta hisoblash</b> prinsipi.</p></li>
+  </ol>
+  <div id="m02-s1"></div>
+  <script>
+  (function(){
+  /* ===== Mini elektron jadval dvigateli (sof JS): formulalar, nisbiy/absolyut murojaat, diagramma, avtomatik tekshiruv ===== */
+  function E(c){ return {err:c}; }
+  function isE(v){ return v!==null && typeof v==='object' && !!v.err; }
+  function isNumStr(s){ return /^\s*-?\d+(\.\d+)?%?\s*$/.test(s); }
+  function toNum(s){ s=String(s).trim(); if(s.slice(-1)==='%') return parseFloat(s)/100; return parseFloat(s); }
+  function escH(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function CL(i){ return String.fromCharCode(65+i); }
+  function RF(c,r){ return CL(c)+(r+1); }
+  function PR(s){ var m=/^\$?([A-Z])\$?(\d+)$/.exec(String(s).toUpperCase()); return m?{c:m[1].charCodeAt(0)-65,r:+m[2]-1}:null; }
+  function upOut(f){ var p=f.split('"'); for(var i=0;i<p.length;i+=2) p[i]=p[i].toUpperCase(); return p.join('"'); }
+  function tokenize(s){
+    var t=[],i=0,m,rest;
+    while(i<s.length){
+      var ch=s.charAt(i); if(/\s/.test(ch)){ i++; continue; } rest=s.slice(i);
+      if((m=/^\d+(\.\d+)?/.exec(rest))){ t.push({k:'n',v:parseFloat(m[0])}); i+=m[0].length; continue; }
+      if(ch==='"'){ var j=s.indexOf('"',i+1); if(j<0) throw E('#ERROR!'); t.push({k:'s',v:s.slice(i+1,j)}); i=j+1; continue; }
+      if((m=/^([A-Za-z][A-Za-z0-9.]*)\s*(?=\()/.exec(rest))){ t.push({k:'f',v:m[1].toUpperCase()}); i+=m[0].length; continue; }
+      if((m=/^(\$?[A-Za-z]\$?\d+)\s*:\s*(\$?[A-Za-z]\$?\d+)/.exec(rest))){ t.push({k:'rng',a:PR(m[1]),b:PR(m[2])}); i+=m[0].length; continue; }
+      if((m=/^\$?[A-Za-z]\$?\d+(?![A-Za-z0-9])/.exec(rest))){ var q=PR(m[0]); t.push({k:'ref',v:RF(q.c,q.r)}); i+=m[0].length; continue; }
+      if((m=/^(TRUE|FALSE)(?![A-Za-z0-9])/i.exec(rest))){ t.push({k:'b',v:m[1].toUpperCase()==='TRUE'}); i+=m[0].length; continue; }
+      if((m=/^[A-Za-z_][A-Za-z0-9_]*/.exec(rest))){ t.push({k:'name',v:m[0]}); i+=m[0].length; continue; }
+      if((m=/^(<=|>=|<>)/.exec(rest))){ t.push({k:'o',v:m[0]}); i+=2; continue; }
+      if('+-*/^&=<>(),;%'.indexOf(ch)>=0){ t.push({k:'o',v:ch}); i++; continue; }
+      throw E('#ERROR!');
+    }
+    return t;
+  }
+  function parse(src){
+    var t=tokenize(src),p=0;
+    function isOp(v){ var k=t[p]; return !!k && k.k==='o' && k.v===v; }
+    function nx(){ return t[p++]; }
+    function cmp(){ var a=cat(); while(t[p]&&t[p].k==='o'&&/^(=|<>|<|>|<=|>=)$/.test(t[p].v)){ var o=nx().v; a={k:'bin',o:o,a:a,b:cat()}; } return a; }
+    function cat(){ var a=add(); while(isOp('&')){ nx(); a={k:'bin',o:'&',a:a,b:add()}; } return a; }
+    function add(){ var a=mul(); while(isOp('+')||isOp('-')){ var o=nx().v; a={k:'bin',o:o,a:a,b:mul()}; } return a; }
+    function mul(){ var a=pw(); while(isOp('*')||isOp('/')){ var o=nx().v; a={k:'bin',o:o,a:a,b:pw()}; } return a; }
+    function pw(){ var a=un(); while(isOp('^')){ nx(); a={k:'bin',o:'^',a:a,b:un()}; } return a; }
+    function un(){ if(isOp('-')){ nx(); return {k:'neg',a:un()}; } if(isOp('+')){ nx(); return un(); } return pc(); }
+    function pc(){ var a=pr(); while(isOp('%')){ nx(); a={k:'bin',o:'/',a:a,b:{k:'lit',v:100}}; } return a; }
+    function pr(){
+      var x=nx(); if(!x) throw E('#ERROR!');
+      if(x.k==='n'||x.k==='s'||x.k==='b') return {k:'lit',v:x.v};
+      if(x.k==='ref') return {k:'ref',v:x.v};
+      if(x.k==='rng') return {k:'rng',a:x.a,b:x.b};
+      if(x.k==='name') return {k:'name',v:x.v};
+      if(x.k==='f'){ nx(); var args=[]; if(!isOp(')')){ args.push(cmp()); while(isOp(',')||isOp(';')){ nx(); args.push(cmp()); } } if(!isOp(')')) throw E('#ERROR!'); nx(); return {k:'fn',n:x.v,args:args}; }
+      if(x.k==='o'&&x.v==='('){ var e=cmp(); if(!isOp(')')) throw E('#ERROR!'); nx(); return e; }
+      throw E('#ERROR!');
+    }
+    var e=cmp(); if(p<t.length) throw E('#ERROR!'); return e;
+  }
+  function Book(raw){
+    var memo={}, busy={};
+    function num(v){ if(isE(v)) return v; if(v===''||v===null||v===undefined) return 0; if(typeof v==='number') return v; if(typeof v==='boolean') return v?1:0; if(v&&v.rng) return E('#VALUE!'); if(isNumStr(v)) return toNum(v); return E('#VALUE!'); }
+    function txt(v){ if(v===''||v===undefined) return ''; if(typeof v==='boolean') return v?'TRUE':'FALSE'; if(typeof v==='number') return String(Math.round(v*1e10)/1e10); if(isE(v)) return v.err; return String(v); }
+    function cmpv(a,b){
+      if(a==='') a=(typeof b==='number')?0:''; if(b==='') b=(typeof a==='number')?0:'';
+      if(typeof a==='number'&&typeof b==='number') return a<b?-1:a>b?1:0;
+      if(typeof a==='boolean'&&typeof b==='boolean') return a===b?0:(a?1:-1);
+      var x=txt(a).toLowerCase(), y=txt(b).toLowerCase(); return x<y?-1:x>y?1:0;
+    }
+    function rng(a,b){ var r0=Math.min(a.r,b.r),r1=Math.max(a.r,b.r),c0=Math.min(a.c,b.c),c1=Math.max(a.c,b.c),v=[]; for(var r=r0;r<=r1;r++){ var row=[]; for(var c=c0;c<=c1;c++) row.push(val(RF(c,r))); v.push(row); } return {rng:true,v:v}; }
+    function cells(v){ var o=[]; if(v&&v.rng) v.v.forEach(function(row){ row.forEach(function(x){ o.push(x); }); }); else o.push(v); return o; }
+    function nums(vals){ var o=[]; vals.forEach(function(v){ if(v&&v.rng){ cells(v).forEach(function(x){ if(isE(x)) throw x; if(typeof x==='number') o.push(x); }); } else { var n=num(v); if(isE(n)) throw n; o.push(n); } }); return o; }
+    function crit(c){
+      if(typeof c==='number') return function(x){ return typeof x==='number' && x===c; };
+      var m=/^(<=|>=|<>|<|>|=)?(.*)$/.exec(txt(c)), op=m[1]||'=', rhs=m[2];
+      if(isNumStr(rhs)){ var n=toNum(rhs); return function(x){ if(typeof x!=='number') return op==='<>'; return op==='='?x===n:op==='<>'?x!==n:op==='<'?x<n:op==='>'?x>n:op==='<='?x<=n:x>=n; }; }
+      var re=new RegExp('^'+rhs.replace(/[.+^${}()|[\]\\]/g,'\\$&').replace(/\*/g,'.*').replace(/\?/g,'.')+'$','i');
+      return function(x){ var ok=re.test(txt(x)); return op==='<>'?!ok:(op==='='?ok:false); };
+    }
+    var F={
+      SUM:function(a){ return nums(a).reduce(function(s,x){return s+x;},0); },
+      AVERAGE:function(a){ var n=nums(a); if(!n.length) return E('#DIV/0!'); return n.reduce(function(s,x){return s+x;},0)/n.length; },
+      MIN:function(a){ var n=nums(a); return n.length?Math.min.apply(null,n):0; },
+      MAX:function(a){ var n=nums(a); return n.length?Math.max.apply(null,n):0; },
+      COUNT:function(a){ var k=0; a.forEach(function(v){ cells(v).forEach(function(x){ if(typeof x==='number') k++; }); }); return k; },
+      COUNTA:function(a){ var k=0; a.forEach(function(v){ cells(v).forEach(function(x){ if(x!=='') k++; }); }); return k; },
+      MEDIAN:function(a){ var n=nums(a).sort(function(x,y){return x-y;}); if(!n.length) return E('#NUM!'); var h=Math.floor(n.length/2); return n.length%2?n[h]:(n[h-1]+n[h])/2; },
+      STDEV:function(a){ var n=nums(a); if(n.length<2) return E('#DIV/0!'); var m=n.reduce(function(s,x){return s+x;},0)/n.length; return Math.sqrt(n.reduce(function(s,x){return s+(x-m)*(x-m);},0)/(n.length-1)); },
+      CORREL:function(a){ if(a.length!==2) return E('#N/A'); var x=cells(a[0]),y=cells(a[1]); if(x.length!==y.length) return E('#N/A'); var X=[],Y=[],i; for(i=0;i<x.length;i++){ if(typeof x[i]==='number'&&typeof y[i]==='number'){ X.push(x[i]); Y.push(y[i]); } } var n=X.length; if(n<2) return E('#DIV/0!'); var mx=X.reduce(function(s,v){return s+v;},0)/n,my=Y.reduce(function(s,v){return s+v;},0)/n,sxy=0,sxx=0,syy=0; for(i=0;i<n;i++){ sxy+=(X[i]-mx)*(Y[i]-my); sxx+=(X[i]-mx)*(X[i]-mx); syy+=(Y[i]-my)*(Y[i]-my); } if(!sxx||!syy) return E('#DIV/0!'); return sxy/Math.sqrt(sxx*syy); },
+      ROUND:function(a){ var x=num(a[0]),d=a.length>1?num(a[1]):0; if(isE(x)) return x; if(isE(d)) return d; var k=Math.pow(10,d); return Math.round(x*k+(x>=0?1e-9:-1e-9))/k; },
+      ABS:function(a){ var x=num(a[0]); return isE(x)?x:Math.abs(x); },
+      INT:function(a){ var x=num(a[0]); return isE(x)?x:Math.floor(x); },
+      IF:function(a){ if(a.length<2) return E('#N/A'); var c=a[0]; if(isE(c)) return c; if(typeof c==='string') return E('#VALUE!'); var b=!!num(c); return b?a[1]:(a.length>2?a[2]:false); },
+      AND:function(a){ var r=true; a.forEach(function(v){ cells(v).forEach(function(x){ if(isE(x)) throw x; if(x!==''&&!num(x)) r=false; }); }); return r; },
+      OR:function(a){ var r=false; a.forEach(function(v){ cells(v).forEach(function(x){ if(isE(x)) throw x; if(x!==''&&num(x)) r=true; }); }); return r; },
+      NOT:function(a){ var x=num(a[0]); return isE(x)?x:!x; },
+      IFERROR:function(a){ return isE(a[0])?(a.length>1?a[1]:''):a[0]; },
+      SUMIF:function(a){ var r=cells(a[0]),f=crit(a[1]),s=a.length>2?cells(a[2]):r,t=0; for(var i=0;i<r.length;i++){ if(f(r[i])&&typeof s[i]==='number') t+=s[i]; } return t; },
+      COUNTIF:function(a){ var r=cells(a[0]),f=crit(a[1]),k=0; r.forEach(function(x){ if(f(x)) k++; }); return k; },
+      AVERAGEIF:function(a){ var r=cells(a[0]),f=crit(a[1]),s=a.length>2?cells(a[2]):r,t=0,k=0; for(var i=0;i<r.length;i++){ if(f(r[i])&&typeof s[i]==='number'){ t+=s[i]; k++; } } return k?t/k:E('#DIV/0!'); },
+      VLOOKUP:function(a){ var v=a[0],tb=a[1],ci=num(a[2]),ap=a.length>3?!!num(a[3]):true; if(isE(v)) return v; if(!tb||!tb.rng) return E('#VALUE!'); if(isE(ci)) return ci; ci=Math.floor(ci); if(ci<1||ci>tb.v[0].length) return E('#REF!'); var hit=-1; for(var i=0;i<tb.v.length;i++){ var c=cmpv(tb.v[i][0],v); if(!ap){ if(c===0){ hit=i; break; } } else { if(c<=0) hit=i; else break; } } return hit<0?E('#N/A'):tb.v[hit][ci-1]; }
+    };
+    function ev(n){
+      switch(n.k){
+        case 'lit': return n.v;
+        case 'ref': return val(n.v);
+        case 'rng': return rng(n.a,n.b);
+        case 'name': return E('#NAME?');
+        case 'neg': var x=num(ev(n.a)); return isE(x)?x:-x;
+        case 'bin':
+          var a=ev(n.a), b=ev(n.b);
+          if((a&&a.rng)||(b&&b.rng)) return E('#VALUE!'); if(isE(a)) return a; if(isE(b)) return b;
+          if(n.o==='&') return txt(a)+txt(b);
+          if(/^(=|<>|<|>|<=|>=)$/.test(n.o)){ var c=cmpv(a,b); return n.o==='='?c===0:n.o==='<>'?c!==0:n.o==='<'?c<0:n.o==='>'?c>0:n.o==='<='?c<=0:c>=0; }
+          var p=num(a), q=num(b); if(isE(p)) return p; if(isE(q)) return q;
+          if(n.o==='+') return p+q; if(n.o==='-') return p-q; if(n.o==='*') return p*q;
+          if(n.o==='/') return q===0?E('#DIV/0!'):p/q; if(n.o==='^') return Math.pow(p,q);
+          return E('#ERROR!');
+        case 'fn':
+          if(!F[n.n]) return E('#NAME?');
+          var args=n.args.map(ev);
+          try{ var r=F[n.n](args); if(r&&r.rng) return E('#VALUE!'); return r===undefined?'':r; }catch(e){ return isE(e)?e:E('#VALUE!'); }
+      }
+      return E('#ERROR!');
+    }
+    function val(r){
+      if(memo.hasOwnProperty(r)) return memo[r];
+      if(busy[r]) return E('#CIRC!');
+      var s=raw[r], v;
+      if(s===undefined||s===null||s==='') v='';
+      else if(String(s).charAt(0)==='='){ busy[r]=1; try{ v=ev(parse(String(s).slice(1))); }catch(e){ v=isE(e)?e:E('#ERROR!'); } busy[r]=0; if(v&&v.rng) v=E('#VALUE!'); }
+      else if(isNumStr(s)) v=toNum(s);
+      else v=String(s);
+      memo[r]=v; return v;
+    }
+    return {val:val, txt:txt};
+  }
+  function fmt(v){
+    if(isE(v)) return v.err; if(v==='') return ''; if(typeof v==='boolean') return v?'TRUE':'FALSE';
+    if(typeof v==='number'){ if(!isFinite(v)) return '#NUM!'; var dg=Math.abs(v)<1?3:2, k=Math.pow(10,dg), r=Math.round(v*k)/k, s=Math.abs(r).toFixed(dg).replace(/\.?0+$/,'').split('.'); s[0]=s[0].replace(/\B(?=(\d{3})+(?!\d))/g,' '); return (r<0?'−':'')+s.join(','); }
+    return String(v);
+  }
+  function shiftF(f,dr,dc){
+    var p=f.split('"');
+    for(var i=0;i<p.length;i+=2){
+      p[i]=p[i].replace(/(\$?)([A-Z])(\$?)(\d+)/g,function(m,a,c,b,d,off,str){
+        if(off>0&&/[A-Z0-9_.]/.test(str.charAt(off-1))) return m;
+        var ci=a?c.charCodeAt(0)-65:c.charCodeAt(0)-65+dc, ri=b?+d:+d+dr;
+        if(ci<0||ci>25||ri<1) return '#REF!';
+        return a+CL(ci)+b+ri;
+      });
+    }
+    return p.join('"');
+  }
+  function refsOf(f){
+    var o={}, p=String(f).split('"');
+    for(var i=0;i<p.length;i+=2){
+      var s=p[i], m, re=/(\$?[A-Z]\$?\d+)(\s*:\s*(\$?[A-Z]\$?\d+))?/g;
+      while((m=re.exec(s))){ if(m.index>0&&/[A-Z0-9_.]/.test(s.charAt(m.index-1))) continue; var a=PR(m[1]),b=m[3]?PR(m[3]):a; if(!a||!b) continue;
+        for(var r=Math.min(a.r,b.r);r<=Math.max(a.r,b.r);r++) for(var c=Math.min(a.c,b.c);c<=Math.max(a.c,b.c);c++) o[RF(c,r)]=1; }
+    }
+    return o;
+  }
+  function SHEET(root,cfg){
+    var NC=cfg.cols||6, NR=cfg.rows||8, lock=cfg.lock||{}, data=cfg.data||{}, raw={}, sel='A1', showF=false, ctype=(cfg.chart&&cfg.chart.type)||'bar';
+    var key=cfg.store?('ia26:ss:'+cfg.store):null;
+    function reset(){ for(var k0 in raw) delete raw[k0]; for(var k in data) raw[k]=String(data[k]); }
+    reset();
+    if(key){ try{ var sv=JSON.parse(localStorage.getItem(key)||'null'); if(sv) for(var k2 in sv) if(!lock[k2]) raw[k2]=sv[k2]; }catch(e){} }
+    function save(){ if(!key) return; try{ var o={}; for(var k in raw){ var d=data[k]===undefined?'':String(data[k]); if(raw[k]!==d) o[k]=raw[k]; } localStorage.setItem(key,JSON.stringify(o)); }catch(e){} }
+    var h='<div class="ss-bar"><span class="ss-name">A1</span><span class="ss-fx">fx</span><input class="ss-in" spellcheck="false" autocomplete="off" aria-label="Formula satri"></div><div class="ss-wrap"><table class="ss-t"><thead><tr><th class="ss-c0"></th>';
+    for(var c=0;c<NC;c++) h+='<th'+(cfg.w&&cfg.w[CL(c)]?' style="min-width:'+cfg.w[CL(c)]+'px"':'')+'>'+CL(c)+'</th>';
+    h+='</tr></thead><tbody>';
+    for(var r=0;r<NR;r++){ h+='<tr><th class="ss-c0">'+(r+1)+'</th>'; for(c=0;c<NC;c++) h+='<td data-r="'+RF(c,r)+'"></td>'; h+='</tr>'; }
+    h+='</tbody></table></div><div class="ss-tools"><button type="button" class="btn sm ss-fd" title="Excel’dagi to‘ldirish markerini ikki marta bosishga o‘xshaydi">⬇ Pastga to‘ldirish</button><button type="button" class="btn sm ss-fr">➡ O‘ngga to‘ldirish</button><button type="button" class="btn sm ss-sf">ƒ Formulalarni ko‘rsatish</button><button type="button" class="btn sm ss-rs">↺ Asl holat</button>'+(cfg.task?'<button type="button" class="btn sm primary ss-ck">🧪 Tekshirish</button><button type="button" class="btn sm ss-yc">💡 Maslahat</button>':'')+'</div><div class="ss-msg"></div>'+(cfg.chart?'<div class="ss-ch"></div>':'');
+    root.innerHTML=h; root.classList.add('ss');
+    var inp=root.querySelector('.ss-in'), nm=root.querySelector('.ss-name'), msg=root.querySelector('.ss-msg');
+    function say(t,cls){ msg.innerHTML=t; msg.className='ss-msg'+(cls?' '+cls:''); }
+    function render(){
+      var B=Book(raw), hi=refsOf(raw[sel]&&raw[sel].charAt(0)==='='?raw[sel]:'');
+      Array.prototype.forEach.call(root.querySelectorAll('td[data-r]'),function(td){
+        var r=td.getAttribute('data-r'), v=B.val(r), s=raw[r]||'', f=s.charAt(0)==='=';
+        td.textContent=showF&&f?s:(!f&&/%\s*$/.test(s)?s.trim():fmt(v));
+        td.className=(lock[r]?'ss-lock ':'')+(typeof v==='number'&&!(showF&&f)?'ss-num ':'')+(isE(v)?'ss-err ':'')+(f?'ss-f ':'')+(r===sel?'ss-sel ':'')+(hi[r]?'ss-ref':'');
+      });
+      if(cfg.chart) chart(B);
+      if(cfg.onRender) cfg.onRender(B,raw);
+    }
+    function select(r){ sel=r; nm.textContent=r; inp.value=raw[r]||''; inp.readOnly=!!lock[r]; render(); }
+    function commit(){ if(lock[sel]) return; var v=inp.value.trim(); if(v.charAt(0)==='=') v=upOut(v); if((raw[sel]||'')===v) return; raw[sel]=v; save(); render(); }
+    function move(dr,dc){ var p=PR(sel), r=Math.max(0,Math.min(NR-1,p.r+dr)), c=Math.max(0,Math.min(NC-1,p.c+dc)); select(RF(c,r)); }
+    root.querySelector('tbody').addEventListener('mousedown',function(e){ var td=e.target.closest('td[data-r]'); if(!td) return; e.preventDefault(); commit(); select(td.getAttribute('data-r')); inp.focus(); });
+    inp.addEventListener('keydown',function(e){
+      if(e.key==='Enter'){ e.preventDefault(); commit(); move(1,0); }
+      else if(e.key==='Tab'){ e.preventDefault(); commit(); move(0,1); }
+      else if(e.key==='Escape'){ inp.value=raw[sel]||''; }
+      else if((e.key==='ArrowUp'||e.key==='ArrowDown')&&inp.value.charAt(0)!=='='){ e.preventDefault(); commit(); move(e.key==='ArrowUp'?-1:1,0); }
+    });
+    inp.addEventListener('blur',commit);
+    function fill(dr){
+      commit(); var p=PR(sel), src=raw[sel]||'', n=0, r, c, t;
+      if(!src){ say('Avval to‘ldiriladigan katakni tanlang (unda formula yoki qiymat bo‘lsin).','bad'); return; }
+      if(dr){ var adj=p.c>0?p.c-1:p.c+1; for(r=p.r+1;r<NR;r++){ t=RF(p.c,r); if(lock[t]||!(raw[RF(adj,r)]||'')) break; raw[t]=src.charAt(0)==='='?shiftF(src,r-p.r,0):src; n++; } }
+      else { for(c=p.c+1;c<NC;c++){ t=RF(c,p.r); if(lock[t]||!(raw[RF(c,0)]||'')) break; raw[t]=src.charAt(0)==='='?shiftF(src,0,c-p.c):src; n++; } }
+      save(); render();
+      say(n?('✓ '+n+' ta katak to‘ldirildi. «ƒ Formulalarni ko‘rsatish» ni bosib, manzillar qanday siljiganini kuzating.'):(dr?'To‘ldirilmadi: chapdagi qo‘shni ustunda keyingi qatorlarda ma’lumot yo‘q.':'To‘ldirilmadi: o‘ng tomonda sarlavhali ustun yo‘q.'),n?'ok':'bad');
+    }
+    root.querySelector('.ss-fd').addEventListener('click',function(){ fill(1); });
+    root.querySelector('.ss-fr').addEventListener('click',function(){ fill(0); });
+    root.querySelector('.ss-sf').addEventListener('click',function(){ showF=!showF; this.textContent=showF?'123 Qiymatlarni ko‘rsatish':'ƒ Formulalarni ko‘rsatish'; render(); });
+    root.querySelector('.ss-rs').addEventListener('click',function(){ reset(); save(); select(sel); say('Jadval asl holatiga qaytarildi.',''); });
+    function chart(B){
+      var ch=cfg.chart, box=root.querySelector('.ss-ch'), a=ch.lab.split(':'), A=PR(a[0]), Z=PR(a[1]), labs=[], ser=[], r;
+      for(r=A.r;r<=Z.r;r++) labs.push(escH(B.txt(B.val(RF(A.c,r)))));
+      ch.val.forEach(function(rg){ var q=rg.split(':'), a1=PR(q[0]), a2=PR(q[1]), s=[]; for(var r2=a1.r;r2<=a2.r;r2++){ var v=B.val(RF(a1.c,r2)); s.push(typeof v==='number'?v:0); } ser.push(s); });
+      var all=[0]; ser.forEach(function(s){ all=all.concat(s); }); var mx=Math.max.apply(null,all), mn=Math.min.apply(null,all); if(mx===mn) mx=mn+1;
+      var W=640,H=250,L=64,T=26,BH=H-T-44,n=labs.length,gw=(W-L-12)/Math.max(n,1), y=function(v){ return T+BH*(mx-v)/(mx-mn); }, cols=['var(--accent)','var(--accent-2)','var(--info)'];
+      var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Diagramma" style="width:100%;height:auto;color:var(--text)"><text x="'+L+'" y="16" font-size="13" font-weight="700" fill="currentColor">'+(ch.title||'')+'</text>';
+      for(var g=0;g<=4;g++){ var gv=mn+(mx-mn)*g/4, gy=y(gv); s+='<line x1="'+L+'" x2="'+(W-8)+'" y1="'+gy+'" y2="'+gy+'" stroke="currentColor" stroke-opacity=".12"/><text x="'+(L-6)+'" y="'+(gy+4)+'" font-size="10" text-anchor="end" fill="currentColor" fill-opacity=".7">'+fmt(Math.round(gv))+'</text>'; }
+      s+='<line x1="'+L+'" x2="'+(W-8)+'" y1="'+y(0)+'" y2="'+y(0)+'" stroke="currentColor" stroke-opacity=".5"/>';
+      ser.forEach(function(sr,si){
+        if(ctype==='line'){ var pts=sr.map(function(v,i){ return (L+gw*i+gw/2)+','+y(v); }).join(' '); s+='<polyline points="'+pts+'" fill="none" stroke="'+cols[si%3]+'" stroke-width="3"/>'; sr.forEach(function(v,i){ s+='<circle cx="'+(L+gw*i+gw/2)+'" cy="'+y(v)+'" r="4" fill="'+cols[si%3]+'"><title>'+labs[i]+': '+fmt(v)+'</title></circle>'; }); }
+        else { var bw=gw*0.7/ser.length; sr.forEach(function(v,i){ var x=L+gw*i+gw*0.15+bw*si, y0=y(0), y1=y(v); s+='<rect x="'+x+'" y="'+Math.min(y0,y1)+'" width="'+bw+'" height="'+Math.max(1,Math.abs(y1-y0))+'" rx="3" fill="'+cols[si%3]+'"><title>'+labs[i]+': '+fmt(v)+'</title></rect>'; }); }
+      });
+      labs.forEach(function(l,i){ s+='<text x="'+(L+gw*i+gw/2)+'" y="'+(H-24)+'" font-size="11" text-anchor="middle" fill="currentColor">'+String(l).slice(0,12)+'</text>'; });
+      (ch.names||[]).forEach(function(nm2,si){ s+='<rect x="'+(L+si*140)+'" y="'+(H-12)+'" width="10" height="10" fill="'+cols[si%3]+'"/><text x="'+(L+14+si*140)+'" y="'+(H-3)+'" font-size="11" fill="currentColor">'+nm2+'</text>'; });
+      box.innerHTML=s+'</svg><div class="row" style="margin-top:6px"><button type="button" class="btn sm ss-ct">'+(ctype==='bar'?'📈 Chiziqli diagramma':'📊 Ustunli diagramma')+'</button></div>';
+      box.querySelector('.ss-ct').addEventListener('click',function(){ ctype=ctype==='bar'?'line':'bar'; render(); });
+    }
+    if(cfg.task){
+      var T=cfg.task;
+      root.querySelector('.ss-ck').addEventListener('click',function(){
+        commit(); var sol={}, k; for(k in data) sol[k]=String(data[k]); for(k in T.sol) sol[k]=T.sol[k];
+        var Bs=Book(sol), Bu=Book(raw), ok=0, rep=[];
+        T.targets.forEach(function(t){
+          var s=raw[t]||'', e=Bs.val(t), u=Bu.val(t), good;
+          if(s.charAt(0)!=='='){ rep.push('✕ '+t+': formula emas'+(s?' (qiymat qo‘lda yozilgan)':' (bo‘sh)')); return; }
+          if(typeof e==='number') good=typeof u==='number'&&Math.abs(u-e)<=1e-6*Math.max(1,Math.abs(e));
+          else good=Bu.txt(u).trim().toLowerCase()===Bs.txt(e).trim().toLowerCase();
+          if(!good){ rep.push('✕ '+t+': natija '+escH(fmt(u))+', kutilgan boshqa qiymat'); return; }
+          var bad=(T.need||[]).filter(function(q){ return q.cells.indexOf(t)>=0 && !q.re.test(s); });
+          if(bad.length){ rep.push('✕ '+t+': '+bad[0].msg); return; }
+          ok++;
+        });
+        var all=ok===T.targets.length;
+        say((all?'✅ Barakalla! Barcha '+ok+' ta katak to‘g‘ri.'+(T.xp?' <span class="xp">+'+T.xp+' XP</span>':''):'Natija: '+ok+' / '+T.targets.length+' to‘g‘ri.')+(rep.length?'<br>'+rep.slice(0,6).join('<br>')+(rep.length>6?'<br>… yana '+(rep.length-6)+' ta':''):''),all?'ok':'bad');
+      });
+      root.querySelector('.ss-yc').addEventListener('click',function(){ say('💡 '+T.yechim,''); });
+    }
+    select('A1');
+    return {raw:raw,render:render,book:function(){ return Book(raw); }};
+  }
+  window.IA_SHEET=SHEET;
+  var r=document.getElementById('m02-s1'); if(!r) return;
+  SHEET(r,{cols:5,rows:6,store:'m02-s1',w:{A:110},lock:{A1:1,B1:1,C1:1,D1:1,A6:1},data:{A1:'Mahsulot',B1:'Miqdor (kg)',C1:'Narx (so‘m)',D1:'Tushum',A2:'Olma',B2:120,C2:9000,D2:'=B2*C2',A3:'Uzum',B3:80,C3:15000,A4:'Anor',B4:45,C4:22000,A5:'Nok',B5:60,C5:12000,A6:'Jami'}});
+  })();
+  </script>
+
+  <h3>Murojaat turlari: formulani nusxalashning siri</h3>
+  <p>Formula nusxalanganda Excel manzilni «nisbiy» tushunadi: «mendan bir katak chapdagi va ikki katak chapdagi sonni ko‘paytir». Shuning uchun <code>=B2*C2</code> pastga tushganda <code>=B3*C3</code> bo‘ladi. Lekin ba’zan manzil <b>o‘zgarmasligi</b> kerak — masalan, hamma tovarga bir xil chegirma stavkasi qo‘llanganda. Buning uchun <code>$</code> belgisi qo‘yiladi.</p>
+  <div class="table-wrap"><div class="cap">2.3-jadval. Murojaat turlari (F4 tugmasi ular orasida almashtiradi)</div>
+  <table><thead><tr><th>Yozuv</th><th>Turi</th><th>Pastga nusxalanganda</th><th>O‘ngga nusxalanganda</th></tr></thead><tbody>
+    <tr><td><code>B1</code></td><td>nisbiy</td><td>B2, B3…</td><td>C1, D1…</td></tr>
+    <tr><td><code>$B$1</code></td><td>absolyut</td><td>$B$1</td><td>$B$1</td></tr>
+    <tr><td><code>B$1</code></td><td>aralash (satr qotirilgan)</td><td>B$1</td><td>C$1, D$1…</td></tr>
+    <tr><td><code>$B1</code></td><td>aralash (ustun qotirilgan)</td><td>$B2, $B3…</td><td>$B1</td></tr>
+  </tbody></table></div>
+  <p>Tajriba: B1 da chegirma stavkasi (10%). C3 da <b>nisbiy</b>, D3 da <b>absolyut</b> murojaatli formula bor. Ikkalasini ham pastga to‘ldiring va natijalarni solishtiring. Keyin «ƒ Formulalarni ko‘rsatish» ni bosing.</p>
+  <div id="m02-s2"></div>
+  <script>
+  (function(){ var r=document.getElementById('m02-s2'); if(!r||!window.IA_SHEET) return;
+  IA_SHEET(r,{cols:4,rows:6,store:'m02-s2',w:{A:110,C:150,D:150},lock:{A1:1,A2:1,B2:1,C2:1,D2:1},data:{A1:'Chegirma:',B1:'10%',A2:'Mahsulot',B2:'Narx',C2:'Nisbiy: =B3*(1-B1)',D2:'Absolyut: $B$1',A3:'Telefon',B3:2400000,C3:'=B3*(1-B1)',D3:'=B3*(1-$B$1)',A4:'Quloqchin',B4:350000,A5:'Zaryadlovchi',B5:120000,A6:'G‘ilof',B6:60000}});
+  })();
+  </script>
+  <div class="callout warn"><span class="ct">Nima bo‘ldi?</span><p>C ustunda formula pastga tushganda <code>B1</code> ham siljib, <code>B2</code> («Narx» matni), <code>B3</code>, <code>B4</code> ga aylandi — natijada <b>#VALUE!</b> xatosi va mutlaqo noto‘g‘ri sonlar chiqdi. D ustunda esa <code>$B$1</code> qotirilgani uchun hammasi to‘g‘ri. Qoida: <b>bitta yagona parametr</b> (kurs, stavka, soliq foizi, reja) ga murojaat — doim absolyut.</p></div>
+
+  <h3>Xato kodlari — Excel nima demoqchi?</h3>
+  <div class="table-wrap"><div class="cap">2.4-jadval. Eng ko‘p uchraydigan xato kodlari</div>
+  <table><thead><tr><th>Kod</th><th>Sababi</th><th>Misol</th></tr></thead><tbody>
+    <tr><td><code>#DIV/0!</code></td><td>Nolga bo‘lish</td><td><code>=E2/F2</code>, F2 bo‘sh</td></tr>
+    <tr><td><code>#NAME?</code></td><td>Noma’lum funksiya yoki nom</td><td><code>=SUMM(A1:A5)</code></td></tr>
+    <tr><td><code>#VALUE!</code></td><td>Noto‘g‘ri turdagi qiymat (matn bilan arifmetika)</td><td><code>="Narx"*2</code></td></tr>
+    <tr><td><code>#REF!</code></td><td>Mavjud bo‘lmagan katakka murojaat (o‘chirilgan satr)</td><td>formula ko‘chirilganda varaq chetidan chiqib ketish</td></tr>
+    <tr><td><code>#N/A</code></td><td>Qidirilgan qiymat topilmadi</td><td>VLOOKUP ro‘yxatda yo‘q kodni qidirmoqda</td></tr>
+    <tr><td><code>#####</code></td><td>Xato emas — ustun tor, son sig‘madi</td><td>ustunni kengaytiring</td></tr>
+  </tbody></table></div>
+
+  <div class="w-trials" data-title="Bashorat qiling: formulalar"><script type="application/json">
+  [{"t":"Ustuvorlik","task":"<p>Yuqoridagi birinchi jadvalning bo‘sh katagiga (masalan, E2) yozing: <code>=2+3*4</code></p>","predict":{"q":"Natija qancha?","o":["20","14","24","9"],"a":1},"result":"<code>14</code>","why":"Avval ko‘paytirish: 3*4=12, keyin 2+12=14. Qavs qo‘ysangiz <code>=(2+3)*4</code> → 20."},
+   {"t":"Foiz belgisi","task":"<p>Yozing: <code>=200*15%</code></p>","predict":{"q":"Natija?","o":["3000","30","0,15","Xato"],"a":1},"result":"<code>30</code>","why":"<code>15%</code> — bu 0,15. 200 × 0,15 = 30. Iqtisodiy hisoblarda juda qulay."},
+   {"t":"Noma’lum funksiya","task":"<p>Yozing: <code>=SUMM(B2:B5)</code></p>","predict":{"q":"Nima chiqadi?","o":["305","#NAME?","#VALUE!","0"],"a":1},"result":"<code>#NAME?</code>","why":"SUMM degan funksiya yo‘q. Excel tanimagan nomni ko‘rsa #NAME? beradi. To‘g‘risi — SUM."},
+   {"t":"Matn bilan arifmetika","task":"<p>Yozing: <code>=A2*2</code> (A2 da «Olma» matni)</p>","predict":{"q":"Natija?","o":["OlmaOlma","0","#VALUE!","#REF!"],"a":2},"result":"<code>#VALUE!</code>","why":"Matnni songa ko‘paytirib bo‘lmaydi. Matnlarni ulash uchun <code>&amp;</code> ishlatiladi: <code>=A2&amp;\" sotildi\"</code>."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Qayta ishlash instrumentlari" data-sub="2.2-mavzu">
+  <h2>Ma’lumotlarni ko‘rib chiqish, qayta ishlash va umumlashtirish instrumentlari</h2>
+  <p class="lead-p">Haqiqiy ish jadvallari kamdan-kam 5 qatordan iborat bo‘ladi. Distribyutorlik firmasining bir yillik savdo jurnali — minglab qator. Bunday jadval bilan ishlash uchun uch guruh instrument kerak: <b>ko‘rib chiqish</b> (kerakli qismni topish), <b>qayta ishlash</b> (hisoblash, o‘zgartirish) va <b>umumlashtirish</b> (xulosa chiqarish).</p>
+
+  <div class="grid c3">
+    <div class="feature"><div class="ic">👀</div><h4>Ko‘rib chiqish</h4><p>Saralash, filtr, qidirish (Ctrl+F), sarlavhani qotirish (Freeze Panes), shartli formatlash, masshtab.</p></div>
+    <div class="feature"><div class="ic">⚙️</div><h4>Qayta ishlash</h4><p>Formulalar, mantiqiy (IF), shartli hisob (SUMIF, COUNTIF), qidiruv (VLOOKUP, XLOOKUP), matn funksiyalari, Flash Fill.</p></div>
+    <div class="feature"><div class="ic">📦</div><h4>Umumlashtirish</h4><p>Oraliq jamlar (Subtotal), yig‘ma jadval (Pivot Table), konsolidatsiya, diagrammalar.</p></div>
+  </div>
+
+  <h3>Ma’lumot laboratoriyasi: saralash, filtr, shartli formatlash, yig‘ma jadval</h3>
+  <p>Shartli <b>«Vodiy Ulgurji»</b> distribyutorining 4 oylik savdo jurnali (tushum — mln so‘m, raqamlar o‘quv maqsadida tuzilgan). Ustun sarlavhasini bosib <b>saralang</b>, ro‘yxatlardan <b>filtr</b> tanlang, tushum chegarasini kiritib <b>shartli formatlash</b>ni ko‘ring, pastda esa <b>yig‘ma jadval</b> quring.</p>
+  <div class="card" id="m02-lab">
+    <style>
+      #m02-lab .m02-c{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:10px;font-size:.88rem}
+      #m02-lab select,#m02-lab input{padding:6px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--bg);color:var(--text);font:inherit}
+      #m02-lab input[type=number]{width:80px}
+      #m02-lab table{font:.84rem var(--f-mono);margin:0}
+      #m02-lab th,#m02-lab td{padding:6px 10px;border-bottom:1px solid var(--line);text-transform:none;letter-spacing:0}
+      #m02-lab thead th{cursor:pointer;user-select:none;font-size:.78rem}
+      #m02-lab thead th:hover{color:var(--accent)}
+      #m02-lab td.n{text-align:right}
+      #m02-lab td.hi{background:rgba(var(--accent-rgb),.22);font-weight:700}
+      #m02-lab td.lo{background:rgba(251,113,133,.18)}
+      #m02-lab .m02-sum{margin:8px 0 0;font-size:.9rem}
+      #m02-lab .m02-pv{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line-2)}
+      #m02-lab .m02-pv tbody tr:last-child td,#m02-lab .m02-pv td.t{font-weight:700;background:var(--surface-2)}
+    </style>
+    <h4 style="margin-top:0">🧪 Ma’lumot laboratoriyasi</h4>
+    <div class="m02-c">
+      <label>Hudud: <select class="m02-fh"><option value="">(hammasi)</option></select></label>
+      <label>Mahsulot: <select class="m02-fm"><option value="">(hammasi)</option></select></label>
+      <label>Shartli formatlash: tushum ≥ <input type="number" class="m02-th" value="35" step="1"> → yashil, <span style="opacity:.8">yarmidan kam → qizil</span></label>
+    </div>
+    <div class="table-wrap" style="margin:0"><table><thead><tr></tr></thead><tbody></tbody></table></div>
+    <p class="m02-sum"></p>
+    <div class="m02-pv">
+      <h4 style="margin:0 0 8px">📦 Yig‘ma jadval (Pivot Table) konstruktori</h4>
+      <div class="m02-c">
+        <label>Satrlar: <select class="m02-pr"><option>Hudud</option><option>Mahsulot</option><option>Oy</option></select></label>
+        <label>Ustunlar: <select class="m02-pc"><option value="">(yo‘q)</option><option>Hudud</option><option>Mahsulot</option><option>Oy</option></select></label>
+        <label>Qiymat: <select class="m02-pa"><option value="s">Tushum — yig‘indi (SUM)</option><option value="a">Tushum — o‘rtacha (AVERAGE)</option><option value="c">Yozuvlar soni (COUNT)</option><option value="q">Miqdor — yig‘indi (SUM)</option></select></label>
+      </div>
+      <div class="table-wrap" style="margin:0"><table class="m02-pt"></table></div>
+      <p style="font-size:.85rem;color:var(--text-2);margin:8px 0 0">Excel’da: <b>Insert → PivotTable</b>, keyin maydonlarni «Rows», «Columns», «Values» oynalariga sudrab tashlaysiz — xuddi shu tanlovlar.</p>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m02-lab'); if(!w) return;
+    var H=['Oy','Hudud','Mahsulot','Miqdor','Tushum'];
+    var D=[['Yanvar','Andijon','Un',120,36],['Yanvar','Farg‘ona','Shakar',80,28],['Yanvar','Namangan','Choy',40,24],['Fevral','Andijon','Shakar',95,33.25],['Fevral','Farg‘ona','Un',150,45],['Fevral','Namangan','Un',70,21],['Mart','Andijon','Choy',55,33],['Mart','Farg‘ona','Choy',30,18],['Mart','Namangan','Shakar',110,38.5],['Aprel','Andijon','Un',130,39],['Aprel','Farg‘ona','Shakar',60,21],['Aprel','Namangan','Choy',45,27]];
+    var OY=['Yanvar','Fevral','Mart','Aprel'], sc=-1, sd=1;
+    function f(x){ return (Math.round(x*100)/100).toString().replace('.',','); }
+    function uniq(i){ var o=[]; D.forEach(function(r){ if(o.indexOf(r[i])<0) o.push(r[i]); }); return i===0?OY:o.sort(); }
+    [['.m02-fh',1],['.m02-fm',2]].forEach(function(p){ var s=w.querySelector(p[0]); uniq(p[1]).forEach(function(v){ var o=document.createElement('option'); o.textContent=v; s.appendChild(o); }); });
+    var hr=w.querySelector('thead tr'); H.forEach(function(h,i){ var th=document.createElement('th'); th.setAttribute('data-i',i); th.textContent=h; hr.appendChild(th); });
+    hr.addEventListener('click',function(e){ var th=e.target.closest('th'); if(!th) return; var i=+th.getAttribute('data-i'); if(sc===i) sd=-sd; else { sc=i; sd=1; } draw(); });
+    function draw(){
+      var fh=w.querySelector('.m02-fh').value, fm=w.querySelector('.m02-fm').value, th=parseFloat(w.querySelector('.m02-th').value)||0;
+      var rows=D.filter(function(r){ return (!fh||r[1]===fh)&&(!fm||r[2]===fm); });
+      if(sc>=0) rows=rows.slice().sort(function(a,b){ var x=a[sc],y=b[sc]; if(sc===0){ x=OY.indexOf(x); y=OY.indexOf(y); } return (x<y?-1:x>y?1:0)*sd; });
+      Array.prototype.forEach.call(hr.children,function(t,i){ t.textContent=H[i]+(i===sc?(sd>0?' ▲':' ▼'):''); });
+      w.querySelector('tbody').innerHTML=rows.map(function(r){ return '<tr>'+r.map(function(v,i){ var c=i>=3?'n':''; if(i===4) c+=v>=th?' hi':(v<th/2?' lo':''); return '<td class="'+c+'">'+(i>=3?f(v):v)+'</td>'; }).join('')+'</tr>'; }).join('');
+      var s=rows.reduce(function(a,r){ return a+r[4]; },0);
+      w.querySelector('.m02-sum').innerHTML='Ko‘rinayotgan yozuvlar: <b>'+rows.length+'</b> / '+D.length+' · tushum yig‘indisi: <b>'+f(s)+'</b> mln so‘m'+(rows.length<D.length?' <span style="color:var(--text-2)">(Excel’da bu <code>=SUBTOTAL(9; E2:E13)</code> — faqat filtrdan o‘tgan qatorlarni qo‘shadi)</span>':'');
+      pivot();
+    }
+    function pivot(){
+      var ri=H.indexOf(w.querySelector('.m02-pr').value), cv=w.querySelector('.m02-pc').value, ci=cv?H.indexOf(cv):-1, ag=w.querySelector('.m02-pa').value;
+      if(ci===ri) ci=-1;
+      var RK=uniq(ri), CK=ci>=0?uniq(ci):['Qiymat'];
+      function cell(fr){ var rs=D.filter(fr); if(ag==='c') return rs.length; if(!rs.length) return null; var col=ag==='q'?3:4, s=rs.reduce(function(a,r){ return a+r[col]; },0); return ag==='a'?s/rs.length:s; }
+      var h='<thead><tr><th>'+H[ri]+(ci>=0?' \\ '+H[ci]:'')+'</th>'+CK.map(function(c){ return '<th>'+c+'</th>'; }).join('')+(ci>=0?'<th>Jami</th>':'')+'</tr></thead><tbody>';
+      RK.concat(['Jami']).forEach(function(rk){
+        h+='<tr><td>'+rk+'</td>';
+        CK.forEach(function(ck){ var v=cell(function(r){ return (rk==='Jami'||r[ri]===rk)&&(ci<0||r[ci]===ck); }); h+='<td class="n">'+(v===null?'—':f(v))+'</td>'; });
+        if(ci>=0){ var t=cell(function(r){ return rk==='Jami'||r[ri]===rk; }); h+='<td class="n t">'+(t===null?'—':f(t))+'</td>'; }
+        h+='</tr>';
+      });
+      w.querySelector('.m02-pt').innerHTML=h+'</tbody>';
+    }
+    Array.prototype.forEach.call(w.querySelectorAll('select,input'),function(x){ x.addEventListener('input',draw); x.addEventListener('change',draw); });
+    draw();
+  })();
+  </script>
+
+  <h3>Shartli hisob va qidiruv funksiyalari</h3>
+  <div class="table-wrap"><div class="cap">2.5-jadval. Iqtisodchining «oltin» funksiyalari</div>
+  <table><thead><tr><th>Funksiya</th><th>Sintaksis</th><th>Iqtisodiy misol</th></tr></thead><tbody>
+    <tr><td><code>IF</code></td><td><code>=IF(shart; rost_bo‘lsa; yolg‘on_bo‘lsa)</code></td><td><code>=IF(F2&gt;0;"Foyda";"Zarar")</code></td></tr>
+    <tr><td><code>SUMIF</code></td><td><code>=SUMIF(mezon_diapazoni; mezon; yig‘indi_diapazoni)</code></td><td>Andijon filialining jami tushumi</td></tr>
+    <tr><td><code>COUNTIF</code></td><td><code>=COUNTIF(diapazon; mezon)</code></td><td>Tushumi 30 mln dan oshgan bitimlar soni: <code>=COUNTIF(E2:E13;"&gt;30")</code></td></tr>
+    <tr><td><code>AVERAGEIF</code></td><td><code>=AVERAGEIF(diapazon; mezon; o‘rtacha_diapazoni)</code></td><td>«Un» bo‘yicha o‘rtacha tushum</td></tr>
+    <tr><td><code>VLOOKUP</code></td><td><code>=VLOOKUP(qidiriluvchi; jadval; ustun_raqami; FALSE)</code></td><td>Tovar kodi bo‘yicha narxni prays-listdan olish</td></tr>
+    <tr><td><code>XLOOKUP</code></td><td><code>=XLOOKUP(qidiriluvchi; qidiruv_ustuni; natija_ustuni)</code></td><td>VLOOKUP’ning zamonaviy o‘rinbosari (Excel 2021/365)</td></tr>
+  </tbody></table></div>
+  <p>Quyidagi jadvalda F2 va G2 da tayyor formulalar bor. Ularni bosib o‘rganing, keyin F2:G2 ni bittadan tanlab <b>pastga to‘ldiring</b> — E ustunidagi har bir hudud uchun hisob chiqadi. Formulalardagi <code>$</code> belgisiga e’tibor bering: diapazon qotirilgan, mezon (E2) esa nisbiy.</p>
+  <div id="m02-s3"></div>
+  <script>
+  (function(){ var r=document.getElementById('m02-s3'); if(!r||!window.IA_SHEET) return;
+  IA_SHEET(r,{cols:7,rows:9,store:'m02-s3',w:{A:90,B:80,E:90,F:110,G:110},lock:{A1:1,B1:1,C1:1,E1:1,F1:1,G1:1},data:{A1:'Hudud',B1:'Mahsulot',C1:'Tushum',A2:'Andijon',B2:'Un',C2:36,A3:'Farg‘ona',B3:'Shakar',C3:28,A4:'Namangan',B4:'Choy',C4:24,A5:'Andijon',B5:'Shakar',C5:33.25,A6:'Farg‘ona',B6:'Un',C6:45,A7:'Namangan',B7:'Un',C7:21,A8:'Andijon',B8:'Choy',C8:33,A9:'Farg‘ona',B9:'Choy',C9:18,E1:'Hudud',F1:'Jami tushum',G1:'Bitimlar soni',E2:'Andijon',F2:'=SUMIF($A$2:$A$9,E2,$C$2:$C$9)',G2:'=COUNTIF($A$2:$A$9,E2)',E3:'Farg‘ona',E4:'Namangan',E6:'"Un" jami:',F6:'=SUMIF(B2:B9,"Un",C2:C9)',E7:'30 dan katta:',F7:'=COUNTIF(C2:C9,">30")'}});
+  })();
+  </script>
+
+  <h3>VLOOKUP: buyurtmaga narxni avtomatik qo‘yish</h3>
+  <p>Do‘konda tovar kodi kiritiladi — narx o‘zi prays-listdan topilsin. C2 dagi formulani o‘rganing va pastga to‘ldiring. Keyin A3 ga prays-listda yo‘q kod (masalan, <code>T-9</code>) yozib, <b>#N/A</b> xatosini ko‘ring. Uni chiroyli yashirish uchun: <code>=IFERROR(VLOOKUP(…);"Kod topilmadi")</code>.</p>
+  <div id="m02-s4"></div>
+  <script>
+  (function(){ var r=document.getElementById('m02-s4'); if(!r||!window.IA_SHEET) return;
+  IA_SHEET(r,{cols:7,rows:6,store:'m02-s4',w:{C:110,D:110,G:110},lock:{A1:1,B1:1,C1:1,D1:1,F1:1,G1:1,F2:1,G2:1,F3:1,G3:1,F4:1,G4:1,F5:1,G5:1},data:{A1:'Kod',B1:'Miqdor',C1:'Narx',D1:'Summa',A2:'T-2',B2:3,C2:'=VLOOKUP(A2,$F$2:$G$5,2,FALSE)',D2:'=B2*C2',A3:'T-4',B3:1,A4:'T-1',B4:10,A5:'T-3',B5:2,F1:'Kod',G1:'Narx (so‘m)',F2:'T-1',G2:6500,F3:'T-2',G3:14000,F4:'T-3',G4:32000,F5:'T-4',G5:89000}});
+  })();
+  </script>
+
+  <h3>Umumlashtirishning boshqa vositalari</h3>
+  <ul>
+    <li><b>Oraliq jamlar (Data → Subtotal)</b> — saralangan jadvalda har bir guruh (masalan, har bir hudud) ostiga avtomatik jam qatori qo‘shadi.</li>
+    <li><b>Konsolidatsiya (Data → Consolidate)</b> — bir nechta varaqdagi (Yanvar, Fevral, Mart) bir xil tuzilishdagi jadvallarni bitta yig‘ma jadvalga birlashtiradi.</li>
+    <li><b>Diagrammalar</b> — ustunli (taqqoslash), chiziqli (dinamika), doiraviy (ulush, faqat bir nechta toifa uchun), nuqtali (ikki ko‘rsatkich bog‘liqligi).</li>
+    <li><b>Sarlavhani qotirish (View → Freeze Panes)</b> — uzun jadvalni pastga aylantirganda sarlavha qatori ko‘rinib turadi.</li>
+  </ul>
+  <div class="w-order" data-title="Diagramma yaratish tartibi" data-desc="Excel’da savdo dinamikasi diagrammasini yaratish qadamlarini to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Oylar va tushum ustunlarini (sarlavhalari bilan) belgilash","Insert (Вставка) lentasini ochish","Diagramma turini tanlash (dinamika uchun — chiziqli)","Diagramma sarlavhasi va o‘q nomlarini yozish","Rang, ma’lumot yorliqlari va legendani sozlash"]
+  </script></div>
+  <div class="w-match" data-title="Vazifa va instrument"><script type="application/json">
+  [["Har bir hudud bo‘yicha jami tushumni bitta jadvalda ko‘rish","Yig‘ma jadval (Pivot Table)"],["Faqat «Andijon» qatorlarini ko‘rsatish","Filtr (AutoFilter)"],["Rejadan past natijalarni qizil rangga bo‘yash","Shartli formatlash"],["Tovar kodi bo‘yicha narxni boshqa jadvaldan olish","VLOOKUP / XLOOKUP"],["Uch oylik varaqlarni bitta hisobotga birlashtirish","Konsolidatsiya"],["Uzun jadvalda sarlavhani doim ko‘rinadigan qilish","Freeze Panes (qotirish)"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Statistik tahlil" data-sub="2.3-mavzu">
+  <h2>Ma’lumotlarni statistik tahlil qilish va tahrirlash vositalari</h2>
+  <p class="lead-p">Jadvalni yig‘ish — yarim ish. Iqtisodchidan «Savdo qanday? Barqarormi? Reklama yordam beryaptimi? Kelasi oy nima kutamiz?» degan savollarga javob kutiladi. Bunga <b>statistik funksiyalar</b> va <b>tahlil vositalari</b> javob beradi.</p>
+
+  <h3>Tavsifiy statistika funksiyalari</h3>
+  <div class="table-wrap"><div class="cap">2.6-jadval. Asosiy statistik funksiyalar</div>
+  <table><thead><tr><th>Funksiya</th><th>Nima o‘lchaydi?</th><th>Iqtisodiy savol</th></tr></thead><tbody>
+    <tr><td><code>AVERAGE</code></td><td>o‘rta arifmetik</td><td>Oyiga o‘rtacha qancha sotamiz?</td></tr>
+    <tr><td><code>MEDIAN</code></td><td>tartiblangan qatorning o‘rtasidagi qiymat</td><td>«Odatdagi» xodim qancha maosh oladi?</td></tr>
+    <tr><td><code>MODE</code></td><td>eng ko‘p takrorlanadigan qiymat</td><td>Qaysi narx eng ko‘p uchraydi?</td></tr>
+    <tr><td><code>MIN</code>, <code>MAX</code></td><td>eng kichik / katta qiymat</td><td>Eng yomon va eng yaxshi oy</td></tr>
+    <tr><td><code>STDEV</code> (<code>STDEV.S</code>)</td><td>standart chetlanish — tarqoqlik</td><td>Savdo qanchalik barqaror?</td></tr>
+    <tr><td><code>CORREL</code></td><td>ikki ko‘rsatkich orasidagi chiziqli bog‘liqlik (−1 … +1)</td><td>Reklama xarajati va savdo bog‘liqmi?</td></tr>
+    <tr><td><code>FORECAST.LINEAR</code>, <code>TREND</code></td><td>chiziqli trend bo‘yicha prognoz</td><td>Kelasi oy savdosi qancha bo‘lishi mumkin?</td></tr>
+  </tbody></table></div>
+
+  <h3>O‘rtacha «aldashi» mumkin: mediana nima uchun kerak?</h3>
+  <p>Shartli kichik firmada 6 xodim va direktor ishlaydi. Direktor maoshini slayder bilan o‘zgartiring va o‘rtacha bilan mediananing qanday o‘zgarishini kuzating.</p>
+  <div class="card" id="m02-out">
+    <style>
+      #m02-out .m02-r{display:flex;align-items:flex-end;gap:6px;height:170px;margin:10px 0;padding:0 4px;border-bottom:1px solid var(--line-2)}
+      #m02-out .m02-r div{flex:1;border-radius:6px 6px 0 0;background:var(--accent);position:relative;min-height:2px;transition:height .3s}
+      #m02-out .m02-r div.d{background:var(--accent-2)}
+      #m02-out .m02-r span{position:absolute;top:-18px;left:0;right:0;text-align:center;font:600 .72rem var(--f-mono)}
+      #m02-out input[type=range]{width:100%;accent-color:var(--accent-2)}
+      #m02-out .m02-k{display:flex;gap:20px;flex-wrap:wrap;font-size:.95rem}
+      #m02-out .m02-k b{font:700 1.3rem var(--f-mono)}
+    </style>
+    <h4 style="margin-top:0">📊 O‘rtacha va mediana</h4>
+    <label for="m02-dir">Direktor maoshi (mln so‘m): <b class="m02-dv">12</b></label>
+    <input id="m02-dir" type="range" min="6" max="80" value="12">
+    <div class="m02-r"></div>
+    <div class="m02-k"><div>AVERAGE: <b class="m02-av" style="color:var(--accent)">—</b></div><div>MEDIAN: <b class="m02-me" style="color:var(--info)">—</b></div></div>
+    <p class="m02-t" style="margin:8px 0 0;color:var(--text-2)"></p>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m02-out'); if(!w) return;
+    var base=[4,4.5,5,5,5.5,6], sl=w.querySelector('input');
+    function f(x){ return (Math.round(x*10)/10).toString().replace('.',','); }
+    function upd(){
+      var d=+sl.value, a=base.concat([d]), s=a.slice().sort(function(x,y){return x-y;}), av=a.reduce(function(p,x){return p+x;},0)/a.length, me=s[3];
+      w.querySelector('.m02-dv').textContent=d;
+      w.querySelector('.m02-r').innerHTML=a.map(function(x,i){ return '<div class="'+(i===6?'d':'')+'" style="height:'+(x/80*150+2)+'px"><span>'+f(x)+'</span></div>'; }).join('');
+      w.querySelector('.m02-av').textContent=f(av); w.querySelector('.m02-me').textContent=f(me);
+      w.querySelector('.m02-t').textContent=av>me*1.5?'O‘rtacha maosh '+f(av)+' mln — lekin 7 kishidan 6 tasi bundan kam oladi! Bitta katta qiymat (chetga chiqqan qiymat — outlier) o‘rtachani tortib ketdi, mediana esa o‘zgarmadi.':'Qiymatlar bir-biriga yaqin — o‘rtacha ham, mediana ham «odatiy» maoshni yaxshi ko‘rsatadi.';
+    }
+    sl.addEventListener('input',upd); upd();
+  })();
+  </script>
+  <div class="callout tip"><span class="ct">Qoida</span><p>Daromad, maosh, uy-joy narxi kabi «qiyshiq» taqsimotlarda <b>mediana</b> odatda vaziyatni haqqoniyroq ko‘rsatadi. Hisobotda ikkalasini ham bering va farqini izohlang.</p></div>
+
+  <h3>Tahlil varag‘i: reklama va savdo</h3>
+  <p>Shartli do‘konning yarim yillik ma’lumotlari. F ustunidagi statistik formulalarni o‘rganing. B yoki C ustundagi istalgan sonni o‘zgartiring — barcha ko‘rsatkichlar va diagramma qayta hisoblanadi. Masalan, iyun savdosini 30 ga tushiring va CORREL qanday o‘zgarishini kuzating.</p>
+  <div id="m02-s5"></div>
+  <script>
+  (function(){ var r=document.getElementById('m02-s5'); if(!r||!window.IA_SHEET) return;
+  IA_SHEET(r,{cols:6,rows:8,store:'m02-s5',w:{A:80,B:110,C:100,E:130,F:110},lock:{A1:1,B1:1,C1:1,E1:1,F1:1,E2:1,E3:1,E4:1,E5:1,E6:1,E7:1,E8:1},data:{A1:'Oy',B1:'Reklama (mln)',C1:'Sotuv (mln)',A2:'Yanvar',B2:2,C2:40,A3:'Fevral',B3:3,C3:46,A4:'Mart',B4:2.5,C4:43,A5:'Aprel',B5:4,C5:55,A6:'May',B6:5,C6:62,A7:'Iyun',B7:4.5,C7:58,E1:'Ko‘rsatkich',F1:'Qiymat',E2:'O‘rtacha sotuv',F2:'=AVERAGE(C2:C7)',E3:'Mediana',F3:'=MEDIAN(C2:C7)',E4:'Std. chetlanish',F4:'=ROUND(STDEV(C2:C7),2)',E5:'Eng yuqori',F5:'=MAX(C2:C7)',E6:'Eng past',F6:'=MIN(C2:C7)',E7:'Korrelyatsiya',F7:'=ROUND(CORREL(B2:B7,C2:C7),3)',E8:'Reklama ulushi',F8:'=ROUND(SUM(B2:B7)/SUM(C2:C7)*100,1)&"%"'},chart:{lab:'A2:A7',val:['C2:C7'],names:['Sotuv (mln so‘m)'],title:'Sotuv dinamikasi',type:'line'}});
+  })();
+  </script>
+  <div class="callout warn"><span class="ct">Korrelyatsiya ≠ sabab</span><p>CORREL ≈ 0,998 «reklama va savdo birga o‘sgan» deydi, lekin «reklama savdoni oshirgan» deb isbotlamaydi. Ehtimol, ikkalasi ham bahor mavsumi sababli o‘sgandir. Sabab-oqibatni aniqlash uchun tajriba yoki chuqurroq tahlil kerak.</p></div>
+
+  <h3>Xuddi shu tahlil Python’da</h3>
+  <p>Katta hajmdagi ma’lumotlarda iqtisodchilar jadval o‘rniga Python’dan ham foydalanadi. Quyidagi kod yuqoridagi hisoblarni takrorlaydi va eng kichik kvadratlar usulida <b>chiziqli trend</b> bo‘yicha 7-oy uchun prognoz beradi (Excel’dagi <code>FORECAST.LINEAR</code> ga o‘xshash).</p>
+  <div class="w-py" data-title="Statistika va trend prognozi" data-desc="Ishga tushiring, keyin sotuv ro‘yxatidagi sonlarni o‘zgartirib ko‘ring.">
+  <script type="text/plain" class="kod">
+import statistics as st
+
+oylar = ["Yan", "Fev", "Mar", "Apr", "May", "Iyun"]
+reklama = [2, 3, 2.5, 4, 5, 4.5]
+sotuv = [40, 46, 43, 55, 62, 58]
+
+print("O‘rtacha:", round(st.mean(sotuv), 2))
+print("Mediana:", st.median(sotuv))
+print("Std. chetlanish:", round(st.stdev(sotuv), 2))
+
+# Korrelyatsiya (Pearson) — qo‘lda
+mx, my = st.mean(reklama), st.mean(sotuv)
+sxy = sum((x - mx) * (y - my) for x, y in zip(reklama, sotuv))
+sxx = sum((x - mx) ** 2 for x in reklama)
+syy = sum((y - my) ** 2 for y in sotuv)
+print("Korrelyatsiya:", round(sxy / (sxx * syy) ** 0.5, 3))
+
+# Chiziqli trend: sotuv = a + b * oy_raqami
+t = list(range(1, len(sotuv) + 1))
+mt = st.mean(t)
+b = sum((ti - mt) * (y - my) for ti, y in zip(t, sotuv)) / sum((ti - mt) ** 2 for ti in t)
+a = my - b * mt
+print(f"Trend: sotuv = {a:.2f} + {b:.2f} * oy")
+print("7-oy prognozi:", round(a + b * 7, 1), "mln so‘m")
+  </script></div>
+
+  <h3>Tahrirlash va ma’lumotni tozalash vositalari</h3>
+  <p>Statistika faqat <b>toza</b> ma’lumotda to‘g‘ri ishlaydi. «Andijon», «andijon », «Andijon sh.» — jadval uchun uch xil hudud! Shuning uchun tahlildan oldin ma’lumot tozalanadi:</p>
+  <div class="table-wrap"><div class="cap">2.7-jadval. Tahrirlash va tozalash vositalari</div>
+  <table><thead><tr><th>Vosita</th><th>Nima qiladi?</th></tr></thead><tbody>
+    <tr><td>Find &amp; Replace (Ctrl+H)</td><td>Bir xil xatoni butun jadvalda bir zumda almashtiradi</td></tr>
+    <tr><td><code>TRIM</code>, <code>PROPER</code>, <code>UPPER</code></td><td>Ortiqcha bo‘shliqlarni olib tashlaydi, harflar registrini bir xillashtiradi</td></tr>
+    <tr><td>Remove Duplicates</td><td>Takroriy yozuvlarni o‘chiradi</td></tr>
+    <tr><td>Data Validation (ma’lumotni tekshirish)</td><td>Katakka faqat ruxsat etilgan qiymat kiritilishini ta’minlaydi: ro‘yxatdan tanlash, 0 dan katta son va h.k.</td></tr>
+    <tr><td>Text to Columns, Flash Fill</td><td>«Aliyev Anvar» ni ikki ustunga ajratadi; namuna bo‘yicha avtomatik to‘ldiradi</td></tr>
+    <tr><td>Izohlar (Comments), o‘zgarishlar tarixi, varaqni himoyalash</td><td>Jamoaviy tahrirda kim nimani o‘zgartirganini kuzatish, formulalarni tasodifiy o‘chirishdan himoyalash</td></tr>
+    <tr><td>Analysis ToolPak (Data Analysis)</td><td>Excel qo‘shimchasi: tavsifiy statistika, gistogramma, regressiya, korrelyatsiya matritsasi — bir oynada</td></tr>
+  </tbody></table></div>
+  <div class="w-tf" data-title="Tez tekshiruv: 2.3-mavzu"><script type="application/json">
+  [{"s":"Bitta juda katta qiymat o‘rtachani (AVERAGE) ko‘p o‘zgartiradi, medianani esa kam.","a":true,"e":"Mediana faqat tartiblangan qatorning o‘rtasiga qaraydi, shuning uchun chetga chiqqan qiymatlarga chidamli."},
+   {"s":"CORREL = 0,95 bo‘lsa, birinchi ko‘rsatkich ikkinchisining sababi ekanligi isbotlangan bo‘ladi.","a":false,"e":"Korrelyatsiya faqat birga o‘zgarishni ko‘rsatadi; sabab-oqibat alohida isbot talab qiladi."},
+   {"s":"Standart chetlanish qancha katta bo‘lsa, ko‘rsatkich shuncha barqaror.","a":false,"e":"Aksincha: katta chetlanish — qiymatlar o‘rtachadan ko‘p tarqalgan, ya’ni beqaror."},
+   {"s":"Data Validation noto‘g‘ri ma’lumot kiritilishining oldini olishga yordam beradi.","a":true,"e":"Masalan, «Hudud» ustuniga faqat ro‘yxatdagi qiymatni tanlashga ruxsat beriladi."}]
+  </script></div>
+
+  <h3>Mashq: oydan-oyga o‘sish sur’ati</h3>
+  <p>Iqtisodchining eng ko‘p hisoblaydigan ko‘rsatkichlaridan biri — <b>o‘sish sur’ati</b>: <code>(joriy − oldingi) / oldingi × 100%</code>. Excel’da bu <code>=(C3-C2)/C2</code> va foiz formati. Endi Python’da yozing <span class="xp">+30 XP</span></p>
+  <div class="w-py" data-title="O‘sish sur’ati" data-desc="Bitta qatorda bo‘sh joy bilan ajratilgan oylik sotuvlar kiritiladi. 2-oydan boshlab har bir oy uchun «2-oy: +15.0%» ko‘rinishida chiqaring (bir xona aniqlik, musbat bo‘lsa + belgisi bilan, nol bo‘lsa +0.0%)." data-stdin="40 46 43 55">
+  <script type="text/plain" class="kod">
+sotuv = list(map(float, input().split()))
+# har bir oy uchun o‘sish sur’atini chiqaring
+  </script>
+  <script type="application/json" class="testlar">[{"in":"40 46 43 55","out":"2-oy: +15.0%\n3-oy: -6.5%\n4-oy: +27.9%","nom":"4 oy"},{"in":"100 100 50","out":"2-oy: +0.0%\n3-oy: -50.0%","nom":"o‘zgarishsiz va pasayish"},{"in":"20 25","out":"2-oy: +25.0%","nom":"2 oy"}]</script>
+  <script type="text/plain" class="yechim">
+sotuv = list(map(float, input().split()))
+for i in range(1, len(sotuv)):
+    o = (sotuv[i] - sotuv[i - 1]) / sotuv[i - 1] * 100
+    print(f"{i + 1}-oy: {o:+.1f}%")
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>Natijani qo‘lda yozish (formulasiz <code>1080000</code>)</td><td>Manba o‘zgarsa, natija eskirib qoladi</td><td>Doim formula: <code>=B2*C2</code></td></tr>
+    <tr><td>Stavkaga nisbiy murojaat: <code>=B3*B1</code></td><td>Nusxalanganda B2, B3… ga siljiydi</td><td><code>=B3*$B$1</code> (F4)</td></tr>
+    <tr><td><code>=SUM(D2:D5)</code> dan keyin yangi qator qo‘shib, diapazonni kengaytirmaslik</td><td>Yangi qator jamga kirmaydi</td><td>Diapazonni yangilang yoki jadvalni «Format as Table» qiling</td></tr>
+    <tr><td>Sonni matn sifatida kiritish («12 500 so‘m»)</td><td>SUM uni hisobga olmaydi</td><td>Katakka faqat son, birlik — sarlavhada</td></tr>
+    <tr><td>VLOOKUP’da 4-argumentni unutish</td><td>Taxminiy qidiruv — noto‘g‘ri narx chiqishi mumkin</td><td>Aniq qidiruv: <code>FALSE</code> (yoki 0)</td></tr>
+    <tr><td>Faqat o‘rtachaga tayanish</td><td>Chetga chiqqan qiymat xulosani buzadi</td><td>Mediana va standart chetlanishni ham ko‘ring</td></tr>
+    <tr><td>Doiraviy diagrammada 10+ toifa</td><td>O‘qib bo‘lmaydigan «pitsa»</td><td>Ustunli diagramma</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Ish kitobi → varaq → katak (manzil: <code>B3</code>), diapazon: <code>A2:D9</code>.</li>
+    <li>Formula <code>=</code> bilan boshlanadi; manba o‘zgarsa — avtomatik qayta hisoblanadi.</li>
+    <li>Nisbiy <code>B2</code> siljiydi, absolyut <code>$B$1</code> qotiriladi (F4).</li>
+    <li>IF — tanlov, SUMIF/COUNTIF — shartli jam/sanoq, VLOOKUP — boshqa jadvaldan qidirish.</li>
+    <li>Saralash, filtr, shartli formatlash — ko‘rish; Pivot Table — umumlashtirish.</li>
+    <li>AVERAGE + MEDIAN + STDEV + CORREL — tavsifiy tahlilning asosi; korrelyatsiya ≠ sabab.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">🏦</span><b>Kredit grafigi</b>Bank oylik to‘lovni jadvalda hisoblaydi — stavka absolyut murojaatda turadi.</div>
+    <div><span class="e">🛍</span><b>Marketpleys sotuvchisi</b>Har kuni yuklab olingan savdo hisobotini Pivot Table bilan tahlil qiladi.</div>
+    <div><span class="e">🎓</span><b>Stipendiya byudjeti</b>Oylik xarajatlaringizni SUM va diagramma bilan nazorat qiling.</div>
+  </div>
+  <div class="w-match" data-title="Funksiya va vazifa"><script type="application/json">
+  [["=SUM(D2:D20)","Jami tushum"],["=AVERAGE(D2:D20)","O‘rtacha tushum"],["=IF(F2&gt;=0;\"Foyda\";\"Zarar\")","Natija holatini aniqlash"],["=COUNTIF(A2:A20;\"Andijon\")","Andijondagi bitimlar soni"],["=VLOOKUP(A2;$F$2:$G$9;2;FALSE)","Kod bo‘yicha narx topish"],["=CORREL(B2:B7;C2:C7)","Reklama va savdo bog‘liqligi"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="2-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Elektron jadvalda formula qaysi belgi bilan boshlanadi?","o":["=","#","$","@"],"a":0,"e":"Teng belgisi dasturga «bu hisoblanadigan ifoda» deb aytadi."},
+   {"q":"<code>=2+3*4</code> natijasi?","o":["14","20","24","9"],"a":0,"e":"Ko‘paytirish qo‘shishdan oldin bajariladi."},
+   {"q":"<code>=C3*$B$1</code> formulasi C4 ga nusxalansa qanday bo‘ladi?","o":["=C4*$B$1","=C4*$B$2","=C3*$B$1","=D3*$B$1"],"a":0,"e":"Nisbiy C3 → C4, absolyut $B$1 o‘zgarmaydi."},
+   {"q":"<code>B$1</code> qanday murojaat?","o":["Aralash: satr qotirilgan","Absolyut","Nisbiy","Aralash: ustun qotirilgan"],"a":0,"e":"$ belgisi satr raqami oldida — satr qotirilgan, ustun siljiydi."},
+   {"q":"Katakda <code>#DIV/0!</code> chiqdi. Sababi?","o":["Nolga bo‘lish","Funksiya nomi xato","Ustun tor","Qidirilgan qiymat topilmadi"],"a":0,"e":"Bo‘luvchi katak bo‘sh yoki nol."},
+   {"q":"Har bir hudud bo‘yicha jami tushumni bitta formulada hisoblash uchun qaysi funksiya mos?","o":["SUMIF","COUNTIF","VLOOKUP","MAX"],"a":0,"e":"SUMIF mezon bo‘yicha (hudud) yig‘indi oladi."},
+   {"q":"VLOOKUP qidirilgan kodni topa olmasa qanday xato beradi?","o":["#N/A","#REF!","#NAME?","#VALUE!"],"a":0,"e":"Not Available — qiymat mavjud emas."},
+   {"q":"Katta jadvalni hudud va oy kesimida bir zumda jamlash uchun qaysi vosita qulay?","o":["Yig‘ma jadval (Pivot Table)","Shartli formatlash","Find &amp; Replace","Freeze Panes"],"a":0,"e":"Pivot Table — umumlashtirishning asosiy vositasi."},
+   {"q":"Maoshlar qatorida bitta juda katta qiymat bor. «Odatiy» maoshni qaysi ko‘rsatkich yaxshiroq ko‘rsatadi?","o":["MEDIAN","AVERAGE","MAX","SUM"],"a":0,"e":"Mediana chetga chiqqan qiymatlarga chidamli."},
+   {"q":"<code>CORREL</code> natijasi −0,9 bo‘lsa…","o":["Kuchli teskari bog‘liqlik: biri oshsa, ikkinchisi kamayishga moyil","Bog‘liqlik yo‘q","Kuchli to‘g‘ri bog‘liqlik","Hisobda xato bor"],"a":0,"e":"Korrelyatsiya −1 dan +1 gacha; −0,9 — kuchli teskari chiziqli bog‘liqlik."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Elektron jadval nima va u oddiy jadvaldan nimasi bilan farq qiladi?</summary><p>Kataklarda ma’lumot va formulalarni saqlovchi dastur; formulalar boshqa kataklarga bog‘liq bo‘lib, manba o‘zgarganda avtomatik qayta hisoblanadi.</p></details>
+    <details class="qa"><summary>Ish kitobi, varaq, katak va diapazon tushunchalarini izohlang.</summary><p>Ish kitobi — fayl; varaq — undagi alohida jadval sahifasi; katak — ustun va satr kesishmasi (B3); diapazon — kataklar bloki (A2:D9).</p></details>
+    <details class="qa"><summary>Nisbiy, absolyut va aralash murojaatlarning farqi nimada?</summary><p>Nisbiy (B2) nusxalanganda siljiydi; absolyut ($B$2) o‘zgarmaydi; aralashda faqat ustun ($B2) yoki faqat satr (B$2) qotiriladi.</p></details>
+    <details class="qa"><summary>Qachon absolyut murojaat ishlatish shart?</summary><p>Barcha qatorlar uchun yagona parametr (valyuta kursi, foiz stavkasi, chegirma, reja ko‘rsatkichi) ga murojaat qilinganda.</p></details>
+    <details class="qa"><summary>#DIV/0!, #NAME?, #VALUE!, #N/A xatolari nimani bildiradi?</summary><p>Nolga bo‘lish; noma’lum funksiya/nom; noto‘g‘ri turdagi qiymat bilan amal; qidirilgan qiymat topilmadi.</p></details>
+    <details class="qa"><summary>SUMIF va COUNTIF funksiyalarining vazifasi va sintaksisi qanday?</summary><p>SUMIF(mezon_diapazoni; mezon; yig‘indi_diapazoni) — shartga mos qatorlar yig‘indisi; COUNTIF(diapazon; mezon) — shartga mos kataklar soni.</p></details>
+    <details class="qa"><summary>VLOOKUP qanday ishlaydi? 4-argument nima uchun kerak?</summary><p>Jadvalning birinchi ustunidan qiymatni qidiradi va topilgan qatordagi ko‘rsatilgan ustun qiymatini qaytaradi. FALSE — aniq moslik; uni qo‘ymaslik taxminiy qidiruvga olib keladi.</p></details>
+    <details class="qa"><summary>Yig‘ma jadval (Pivot Table) qanday masalalarni hal qiladi?</summary><p>Katta jadvalni bir yoki bir nechta maydon (hudud, mahsulot, oy) bo‘yicha guruhlab, yig‘indi, o‘rtacha, son kabi ko‘rsatkichlarni tez hisoblaydi.</p></details>
+    <details class="qa"><summary>O‘rtacha va mediananing farqi nimada? Qachon mediana afzal?</summary><p>O‘rtacha — barcha qiymatlar yig‘indisi bo‘lingan soniga; mediana — tartiblangan qatorning o‘rtasi. Chetga chiqqan qiymatlar bo‘lganda (maosh, daromad) mediana afzal.</p></details>
+    <details class="qa"><summary>Ma’lumotni tozalash uchun qanday vositalar bor?</summary><p>Find &amp; Replace, TRIM/PROPER, Remove Duplicates, Data Validation, Text to Columns, Flash Fill.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim topshirig‘i (6 soat): <b>«Excel dasturida shartli korxona uchun quyidagi ustunlaridan ibrat oylik savdo ma’lumotlari jadvalini yarating: Oy Mahsulot Sotuv miqdori Birlik narxi Jami tushum Xarajat Foyda Topshiriq: Kamida 30 ta ma’lumot yozing.Formulalar yordamida tushum, xarajat va foydani hisoblang. SUM, AVERAGE, MAX, MIN, IF funksiyalaridan foydalaning.Ma’lumotlarni saralang va filtrlang.Pivot Table yordamida umumlashtiring.Savdo dinamikasi bo‘yicha diagramma yarating. Natijalar asosida 5 ta iqtisodiy xulosa yozing.»</b></p>
+  <ol class="num-list">
+    <li>Variantingizdagi shartli korxona uchun kamida 3 ta mahsulot va 10–12 oy bo‘yicha jami ≥ 30 qator yozing. Raqamlarni o‘zingiz shartli tanlang va buni hisobotda ko‘rsating.</li>
+    <li>Xarajatni hisoblash usulini tanlang (masalan, birlik tannarxi × miqdor) va uni alohida katakda absolyut murojaat bilan bering.</li>
+    <li>IF bilan «Foyda/Zarar» ustunini, SUM/AVERAGE/MAX/MIN bilan yakuniy blokni yarating.</li>
+    <li>Pivot Table: mahsulot × oy kesimida tushum; chiziqli diagramma: oylar bo‘yicha tushum.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: shartli korxona"><script type="application/json">
+  ["Novvoyxona: non, somsa, tort.","Kiyim do‘koni: ko‘ylak, shim, kurtka.","Dorixona: vitaminlar, gigiyena vositalari, tibbiy niqoblar.","Kafe: osh, lag‘mon, ichimliklar.","Qurilish mollari do‘koni: sement, bo‘yoq, g‘isht.","Avto ehtiyot qismlar: moy, filtr, shina.","Kitob do‘koni: darsliklar, badiiy adabiyot, kanselyariya.","Mebel sexi: stol, stul, shkaf.","Sut mahsulotlari: sut, qatiq, pishloq.","Maishiy texnika: changyutgich, choynak, dazmol.","Meva-sabzavot ulgurji savdosi: olma, kartoshka, pomidor.","Gul do‘koni: atirgul, lola, guldasta."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Jadval tuzilishi to‘g‘ri (7 ustun, ≥ 30 qator), tushum/xarajat/foyda formulalar bilan</td><td>1,5</td></tr>
+    <tr><td>SUM, AVERAGE, MAX, MIN, IF to‘g‘ri qo‘llangan, absolyut murojaat o‘rinli</td><td>1</td></tr>
+    <tr><td>Saralash, filtr va Pivot Table bajarilgan</td><td>1</td></tr>
+    <tr><td>Diagramma sarlavha va o‘q nomlari bilan</td><td>0,5</td></tr>
+    <tr><td>5 ta asosli iqtisodiy xulosa (raqamlarga tayangan)</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Jadval redaktori</b>Katak + formula + avtomatik qayta hisoblash = iqtisodchining laboratoriyasi.</div>
+    <div><b>Formula</b><code>=</code> bilan boshlanadi; ustuvorlik: %, ^, * /, + −, &amp;, taqqoslash.</div>
+    <div><b>Murojaat</b>Nisbiy siljiydi, absolyut <code>$B$1</code> qotiriladi — stavka va kurslar uchun.</div>
+    <div><b>Xato kodlari</b>#DIV/0!, #NAME?, #VALUE!, #REF!, #N/A — har biri aniq sababni aytadi.</div>
+    <div><b>Qayta ishlash</b>IF, SUMIF, COUNTIF, VLOOKUP — shartli hisob va qidiruv.</div>
+    <div><b>Umumlashtirish</b>Saralash, filtr, shartli formatlash, Subtotal, Pivot Table, diagramma.</div>
+    <div><b>Statistika</b>AVERAGE, MEDIAN, STDEV, CORREL, trend; korrelyatsiya sabab emas.</div>
+    <div><b>Toza ma’lumot</b>TRIM, dublikatlarni o‘chirish, Data Validation — tahlildan oldin.</div>
+  </div>
+</section>

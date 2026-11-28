@@ -1,0 +1,665 @@
+<!--meta
+{
+  "lead": "Kechqurun Telegram’dagi do‘kondan krossovka buyurtma qildingiz, Payme orqali to‘ladingiz, ertasi kuni kuryer eshik qo‘ng‘irog‘ini bosdi. Bu 30 soniyalik «klik» ortida butun bir iqtisodiy mashina ishlaydi: elektron bozor, to‘lov tizimi, protsessing markazi, banklar, logistika va marketing. Bu darsda shu mashinani qismlarga ajratamiz va har bir «tishli g‘ildirak»ni simulyatorlarda aylantirib ko‘ramiz.",
+  "goals": [
+    "elektron bozor, elektron tovar va elektron xizmat tushunchalarini farqlab, ularning an’anaviy bozordan farqini tushuntira olasiz",
+    "karta orqali onlayn to‘lovning bosqichlarini (avtorizatsiya, 3-D Secure, kliring) va ishtirokchilarini sxema bilan izohlay olasiz",
+    "elektron biznes va elektron tijoratni farqlab, B2B, B2C, C2C, C2B, B2G, G2C modellarini real misollarda aniqlay olasiz",
+    "Internet-banking, Internet-treyding, Internet-sug‘urta va Internet-marketing xizmatlarining vazifasi, afzalligi va xavflarini tahlil qila olasiz",
+    "Internet-marketing ko‘rsatkichlarini (CTR, konversiya, CAC, ROMI) hisoblay olasiz",
+    "mobil-tijoratning xususiyatlari, to‘lov usullari (QR, NFC, ilova) va cheklovlarini baholay olasiz"
+  ],
+  "z": "Har klik — bitimdir",
+  "pyto": "Salom, men Tanga 🪙! Bugun pul qanday qilib «raqamga aylanib» bir bankdan ikkinchisiga yugurishini ko‘rasiz. Simulyatorlarda bemalol «muvaffaqiyatsiz» ssenariylarni tanlang — xatolardan eng ko‘p narsa o‘rganiladi."
+}
+-->
+<div class="hook"><b class="q">Nega bir xil krossovka do‘konda 600 ming, internetda 520 ming so‘m turadi?</b><p>Onlayn do‘konga ko‘chadagi ijara, katta vitrina va ko‘p sotuvchi kerak emas; u bir vaqtning o‘zida butun mamlakatga sotadi, mijoz esa narxlarni bir daqiqada solishtiradi. Lekin onlayn do‘konning o‘z xarajatlari bor: marketpleys komissiyasi, yetkazib berish, qaytarilgan tovarlar, reklama. <b>Elektron biznes</b> — bu shunchaki «sayt ochish» emas, balki xarajat va daromadlarning butunlay boshqacha tuzilmasi. Bugun shu tuzilmani o‘rganamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Atamaning ma’nosini avval o‘zingiz eslang, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Elektron bozor (e-market)","d":"Sotuvchi va xaridorlar axborot-kommunikatsiya tarmoqlari orqali uchrashadigan, bitim tuzadigan va hisob-kitob qiladigan virtual makon."},
+   {"t":"Elektron tovar (raqamli tovar)","d":"To‘liq raqamli shaklda yaratiladigan va yetkaziladigan mahsulot: dastur, elektron kitob, musiqa, onlayn kurs, o‘yin ichidagi narsa, obuna."},
+   {"t":"Elektron to‘lov tizimi","d":"Pul mablag‘larini elektron shaklda o‘tkazishni ta’minlovchi texnik, dasturiy va huquqiy vositalar majmui (kartalar, protsessing, to‘lov ilovalari)."},
+   {"t":"Protsessing markazi","d":"Karta operatsiyalarini qabul qilib, tegishli bankka yo‘naltiradigan va javobni qaytaradigan tizim (masalan, Uzcard, Humo milliy to‘lov tizimlari)."},
+   {"t":"Emitent bank (issuer)","d":"Xaridorga kartani chiqargan bank. To‘lovni tasdiqlash yoki rad etish qarorini aynan u qabul qiladi."},
+   {"t":"Ekvayer bank (acquirer)","d":"Sotuvchiga (merchant) karta orqali to‘lov qabul qilish xizmatini ko‘rsatuvchi va pulni uning hisobiga o‘tkazuvchi bank."},
+   {"t":"Elektron tijorat (e-commerce)","d":"Tovar va xizmatlarni Internet orqali sotish-sotib olish. Elektron biznesning bir qismi."},
+   {"t":"Elektron biznes (e-business)","d":"Korxonaning barcha biznes-jarayonlarini (xarid, ishlab chiqarish, sotuv, hisob, mijozlar bilan ishlash) raqamli texnologiyalar asosida yuritish."},
+   {"t":"Mobil-tijorat (m-commerce)","d":"Smartfon, planshet kabi mobil qurilmalar orqali amalga oshiriladigan elektron tijorat."},
+   {"t":"Konversiya (conversion rate)","d":"Saytga kirganlardan necha foizi maqsadli harakat (xarid, ro‘yxatdan o‘tish) qilganini ko‘rsatuvchi ko‘rsatkich."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Elektron bozor" data-sub="6.1-mavzu">
+  <h2>Elektron bozor va elektron tovarlar tushunchasi</h2>
+  <p class="lead-p">Dehqon bozorini eslang: rastalar, sotuvchilar, xaridorlar, savdolashish, naqd pul. Elektron bozorda ham xuddi shu ishtirokchilar bor, faqat ular «rastalar» o‘rnida veb-sayt, ilova yoki Telegram-kanalda uchrashadi, savdolashish o‘rnida filtr va reyting ishlaydi, naqd pul o‘rnida esa elektron to‘lov.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Elektron bozor</strong> — tovar, xizmat va axborot ayirboshlash axborot-kommunikatsiya texnologiyalari (Internet, mobil aloqa) orqali amalga oshiriladigan iqtisodiy munosabatlar tizimi. Unda bitimning barcha bosqichlari — axborot qidirish, kelishish, to‘lov va hatto yetkazib berish (raqamli tovarlarda) — elektron shaklda bo‘lishi mumkin.</p></div>
+
+  <h3>An’anaviy va elektron bozor: nima o‘zgaradi?</h3>
+  <div class="table-wrap"><div class="cap">6.1-jadval. An’anaviy va elektron bozorning taqqoslanishi</div>
+  <table><thead><tr><th>Belgi</th><th>An’anaviy bozor</th><th>Elektron bozor</th></tr></thead><tbody>
+    <tr><td>Joy</td><td>Aniq hudud (do‘kon, bozor)</td><td>Virtual: sayt, ilova, marketpleys</td></tr>
+    <tr><td>Ish vaqti</td><td>Ish soatlari bilan cheklangan</td><td>24/7, dam olish kunisiz</td></tr>
+    <tr><td>Qamrov</td><td>Atrofdagi xaridorlar</td><td>Butun mamlakat, hatto xorij</td></tr>
+    <tr><td>Narx axboroti</td><td>Bir necha do‘konni aylanish kerak</td><td>Bir daqiqada solishtirish (yuqori narx shaffofligi)</td></tr>
+    <tr><td>Tranzaksiya xarajatlari</td><td>Ijara, sotuvchilar, vitrina</td><td>Platforma komissiyasi, reklama, logistika</td></tr>
+    <tr><td>Xaridor haqida ma’lumot</td><td>Deyarli yo‘q</td><td>Har bir klik, qidiruv va xarid tahlil qilinadi</td></tr>
+    <tr><td>Ishonch</td><td>Tovarni ushlab ko‘rish mumkin</td><td>Sharhlar, reyting, kafolat va qaytarish siyosati</td></tr>
+  </tbody></table></div>
+
+  <h3>Elektron bozorning turlari</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">S</div><h4>Sotuvchiga yo‘naltirilgan</h4><p>Bitta kompaniya o‘z tovarlarini o‘z saytida sotadi: brendning internet-do‘koni, aviakompaniya saytida chipta.</p></div>
+    <div class="feature"><div class="ic">X</div><h4>Xaridorga yo‘naltirilgan</h4><p>Xaridor talabini e’lon qiladi, sotuvchilar taklif beradi: elektron tenderlar, davlat xaridlari platformalari.</p></div>
+    <div class="feature"><div class="ic">V</div><h4>Vositachi (neytral)</h4><p>Ko‘p sotuvchi va ko‘p xaridorni uchrashtiradigan platforma: marketpleys (Uzum Market), e’lonlar sayti (OLX), birja.</p></div>
+  </div>
+
+  <h3>Elektron tovar: «raqamlilik» darajasi</h3>
+  <p>Iqtisodchilar uchun muhim farq: onlayn sotilgan hamma narsa ham «elektron tovar» emas. Tovar uch komponentdan iborat deb qarash mumkin: <b>mahsulotning o‘zi</b>, <b>sotish jarayoni</b> va <b>yetkazib berish</b>. Ularning qanchasi raqamli bo‘lsa, biznes shuncha «sof elektron» bo‘ladi.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 660 200" role="img" aria-label="Raqamlilik darajasi bo‘yicha tovarlar">
+      <defs><linearGradient id="m06g1" x1="0" x2="1"><stop offset="0" stop-color="#F59E0B" stop-opacity=".35"/><stop offset="1" stop-color="#10B981" stop-opacity=".45"/></linearGradient></defs>
+      <rect x="20" y="70" width="620" height="34" rx="17" fill="url(#m06g1)"/>
+      <g font-family="Inter, sans-serif" font-size="13" fill="currentColor">
+        <text x="20" y="58">An’anaviy savdo</text><text x="640" y="58" text-anchor="end">Sof elektron biznes</text>
+        <circle cx="70" cy="87" r="9" fill="#F59E0B"/><text x="70" y="130" text-anchor="middle">Bozordan</text><text x="70" y="146" text-anchor="middle">non olish</text>
+        <circle cx="250" cy="87" r="9" fill="#FBBF24"/><text x="250" y="130" text-anchor="middle">Onlayn buyurtma,</text><text x="250" y="146" text-anchor="middle">kuryer + naqd</text>
+        <circle cx="430" cy="87" r="9" fill="#34D399"/><text x="430" y="130" text-anchor="middle">Marketpleysda xarid,</text><text x="430" y="146" text-anchor="middle">karta bilan to‘lov</text>
+        <circle cx="600" cy="87" r="9" fill="#059669"/><text x="600" y="130" text-anchor="middle">Onlayn kurs,</text><text x="600" y="146" text-anchor="middle">e-kitob, obuna</text>
+        <text x="330" y="185" text-anchor="middle" font-size="12" fill="#6B8079">mahsulot · sotish jarayoni · yetkazish — qanchasi raqamli?</text>
+      </g>
+    </svg>
+    <figcaption><b>6.1-rasm.</b> Tovarning raqamlilik darajasi: o‘ng tomonga siljigan sari logistika xarajati nolga yaqinlashadi</figcaption>
+  </figure>
+
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Elektron (raqamli) tovarlarning xususiyatlari</h4><ul>
+      <li><b>Nusxa ko‘paytirish xarajati deyarli nol</b> — birinchi nusxani yaratish qimmat, 1000-nusxa esa deyarli tekin.</li>
+      <li><b>Eskirmaydi, lekin ma’naviy eskiradi</b> — dastur yangi versiyasi chiqsa, eskisi qadrsizlanadi.</li>
+      <li><b>Oson nusxalanadi</b> — shuning uchun litsenziya, DRM, obuna modeli kerak.</li>
+      <li><b>Darhol yetkaziladi</b> — to‘lovdan keyin yuklab olish havolasi.</li>
+    </ul></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent-2)">Misollar</h4><ul>
+      <li>Ofis dasturi litsenziyasi, antivirus obunasi</li>
+      <li>Musiqa va kino striming obunasi</li>
+      <li>Onlayn kurs, vebinarga chipta</li>
+      <li>Mobil o‘yindagi «olmos» va skinlar</li>
+      <li>Elektron chipta (poyezd, kino), elektron polis</li>
+    </ul></div>
+  </div>
+  <div class="callout info"><span class="ct">Iqtisodchi uchun</span><p>Raqamli tovarda <b>chegaraviy xarajat</b> (bitta qo‘shimcha birlikni ishlab chiqarish xarajati) nolga yaqin bo‘lgani uchun narx odatda xarajatga emas, <b>xaridor uchun qiymatga</b> qarab belgilanadi. Shu sabab bir xil dastur talabalar uchun arzon, korporatsiyalar uchun qimmat bo‘lishi mumkin (narx diskriminatsiyasi).</p></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 6.1-mavzu"><script type="application/json">
+  [{"s":"Marketpleysda buyurtma qilingan muzlatkich — sof elektron tovar.","a":false,"e":"Sotish jarayoni elektron, lekin mahsulot va yetkazish jismoniy. Bu — elektron tijorat orqali sotilgan jismoniy tovar."},
+   {"s":"Raqamli tovarning har bir qo‘shimcha nusxasi deyarli xarajatsiz yaratiladi.","a":true,"e":"Asosiy xarajat — birinchi nusxani yaratish (ishlab chiqish). Keyingi nusxalar chegaraviy xarajati nolga yaqin."},
+   {"s":"Elektron tender — xaridorga yo‘naltirilgan elektron bozorga misol.","a":true,"e":"Xaridor talabni e’lon qiladi, sotuvchilar raqobatlashib taklif beradi."},
+   {"s":"Elektron bozorda narx shaffofligi an’anaviy bozordagidan past.","a":false,"e":"Aksincha: narxlarni bir necha soniyada solishtirish mumkin, shuning uchun narx raqobati kuchliroq."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Elektron to‘lov" data-sub="6.2-mavzu">
+  <h2>Elektron to‘lov tizimi</h2>
+  <p class="lead-p">Payme’da «To‘lash» tugmasini bosganingizdan to «To‘lov muvaffaqiyatli ✅» yozuvigacha bir-ikki soniya o‘tadi. Shu vaqt ichida so‘rovingiz kamida 4–5 ta tashkilotdan o‘tib qaytadi. Keling, shu yo‘lni sekinlashtirib ko‘ramiz.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Elektron to‘lov tizimi</strong> — to‘lovchidan oluvchiga pul mablag‘larini elektron shaklda o‘tkazishni ta’minlovchi ishtirokchilar (banklar, protsessing markazlari, to‘lov tashkilotlari), qoidalar va texnologiyalar majmui.</p></div>
+
+  <h3>Elektron to‘lov vositalari</h3>
+  <div class="table-wrap"><div class="cap">6.2-jadval. Asosiy elektron to‘lov vositalari</div>
+  <table><thead><tr><th>Vosita</th><th>Qanday ishlaydi</th><th>Hayotiy misol</th></tr></thead><tbody>
+    <tr><td>Bank kartasi</td><td>Karta hisobidagi pul protsessing orqali yechiladi</td><td>Uzcard, Humo, xalqaro kartalar (Visa, Mastercard)</td></tr>
+    <tr><td>To‘lov ilovasi / to‘lov tashkiloti</td><td>Kartani ilovaga bog‘lab, xizmatlarga bir necha bosishda to‘lash</td><td>Payme, Click, banklarning mobil ilovalari</td></tr>
+    <tr><td>Elektron hamyon</td><td>Oldindan to‘ldirilgan virtual hisob</td><td>To‘lov ilovalari ichidagi hamyonlar</td></tr>
+    <tr><td>QR-to‘lov</td><td>Sotuvchi QR-kodini skanerlab to‘lash</td><td>Do‘kon kassasidagi QR, kafe stolidagi QR</td></tr>
+    <tr><td>Kontaktsiz (NFC) to‘lov</td><td>Karta yoki telefonni terminalga yaqinlashtirish</td><td>Metroda, do‘konda telefon bilan to‘lash</td></tr>
+    <tr><td>Bank o‘tkazmasi (Internet-banking)</td><td>Hisobdan hisobga to‘lov topshiriqnomasi</td><td>Korxonalar o‘rtasidagi B2B hisob-kitob</td></tr>
+  </tbody></table></div>
+
+  <h3>Karta orqali onlayn to‘lov: kim nima qiladi?</h3>
+  <figure class="fig">
+    <svg viewBox="0 0 700 230" role="img" aria-label="Onlayn karta to‘lovi sxemasi">
+      <g font-family="Inter, sans-serif" font-size="12.5" text-anchor="middle">
+        <g fill="none" stroke="#10B981" stroke-width="2">
+          <rect x="10" y="30" width="110" height="56" rx="12"/><rect x="150" y="30" width="110" height="56" rx="12"/><rect x="290" y="30" width="120" height="56" rx="12"/><rect x="440" y="30" width="110" height="56" rx="12"/><rect x="580" y="30" width="110" height="56" rx="12"/>
+          <rect x="290" y="150" width="120" height="56" rx="12" stroke="#F59E0B"/>
+        </g>
+        <g fill="currentColor"><text x="65" y="55">🧑 Xaridor</text><text x="65" y="73" font-size="11" fill="#6B8079">karta + telefon</text>
+        <text x="205" y="55">🛒 Sotuvchi</text><text x="205" y="73" font-size="11" fill="#6B8079">sayt / ilova</text>
+        <text x="350" y="55">💳 To‘lov shlyuzi</text><text x="350" y="73" font-size="11" fill="#6B8079">to‘lov xizmati</text>
+        <text x="495" y="55">⚙ Protsessing</text><text x="495" y="73" font-size="11" fill="#6B8079">to‘lov tizimi</text>
+        <text x="635" y="55">🏦 Emitent bank</text><text x="635" y="73" font-size="11" fill="#6B8079">xaridor banki</text>
+        <text x="350" y="175">🏦 Ekvayer bank</text><text x="350" y="193" font-size="11" fill="#6B8079">sotuvchi banki</text></g>
+        <g stroke="#10B981" stroke-width="2" marker-end="url(#m06ar)"><line x1="120" y1="58" x2="148" y2="58"/><line x1="260" y1="58" x2="288" y2="58"/><line x1="410" y1="58" x2="438" y2="58"/><line x1="550" y1="58" x2="578" y2="58"/></g>
+        <path d="M635 86 C635 140 520 178 412 178" fill="none" stroke="#F59E0B" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#m06ar2)"/>
+        <path d="M290 178 C230 178 205 130 205 88" fill="none" stroke="#F59E0B" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#m06ar2)"/>
+        <text x="540" y="140" font-size="11" fill="#B45309">kliring va hisob-kitob (keyinroq)</text>
+        <text x="350" y="112" font-size="11" fill="#047857">→ avtorizatsiya so‘rovi va javobi (soniyalarda)</text>
+      </g>
+      <defs><marker id="m06ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#10B981"/></marker><marker id="m06ar2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#F59E0B"/></marker></defs>
+    </svg>
+    <figcaption><b>6.2-rasm.</b> Onlayn karta to‘lovi: yashil — avtorizatsiya (bir zumda), sariq — pulning haqiqiy o‘tishi (kliring, odatda keyinroq)</figcaption>
+  </figure>
+
+  <p>Muhim nuance: «To‘lov muvaffaqiyatli» degani pul sotuvchining hisobiga <b>shu zahoti tushdi</b> degani emas. Avval <b>avtorizatsiya</b> bo‘ladi — emitent bank mablag‘ yetarliligini tekshirib, summani «band qiladi» (bloklaydi). Pulning banklar o‘rtasida haqiqiy o‘tkazilishi — <b>kliring va hisob-kitob</b> — keyinroq, odatda guruhlab amalga oshiriladi.</p>
+
+  <h3>Simulyator: to‘lov qanday yuradi?</h3>
+  <p>Ssenariyni tanlang va «Keyingi qadam» tugmasini bosib, so‘rov qaysi ishtirokchiga borayotganini kuzating. Keyin muvaffaqiyatsiz ssenariylarni ham sinang: to‘lov <b>qaysi bosqichda va kim tomonidan</b> to‘xtatiladi?</p>
+
+  <div class="card" id="m06-pay">
+    <style>
+      #m06-pay .m06-nodes{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:12px 0}
+      @media (max-width:700px){#m06-pay .m06-nodes{grid-template-columns:repeat(3,1fr)}}
+      #m06-pay .m06-n{padding:10px 6px;border-radius:12px;border:2px solid var(--line);background:var(--surface-2);text-align:center;font-size:.82rem;transition:.25s}
+      #m06-pay .m06-n b{display:block;font-size:1.3rem}
+      #m06-pay .m06-n.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.14);transform:translateY(-3px)}
+      #m06-pay .m06-n.err{border-color:var(--bad);background:rgba(220,38,38,.10)}
+      #m06-pay .m06-n.done{border-color:var(--ok)}
+      #m06-pay .m06-log{font:13px/1.6 var(--f-mono);background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:120px;max-height:260px;overflow:auto}
+      #m06-pay .m06-log div{padding:2px 0;border-bottom:1px dashed var(--line)}
+      #m06-pay .m06-log .ok{color:var(--ok)}#m06-pay .m06-log .bad{color:var(--bad)}
+      #m06-pay select{padding:8px 10px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit}
+      #m06-pay .m06-sms{display:none;margin-top:10px;padding:12px;border-radius:12px;border:1px dashed var(--accent-2)}
+      #m06-pay .m06-sms input{width:110px;padding:7px 10px;border-radius:9px;border:1px solid var(--line-2);font:600 1rem var(--f-mono);letter-spacing:.2em;background:var(--surface);color:var(--text)}
+    </style>
+    <h4 style="margin-top:0">💳 To‘lov yo‘li simulyatori <small style="color:var(--text-2);font-weight:400">(soddalashtirilgan o‘quv modeli)</small></h4>
+    <div class="row">
+      <label>Ssenariy: <select class="m06-sc">
+        <option value="ok">✅ Hammasi joyida</option>
+        <option value="sms">🔑 SMS-kod noto‘g‘ri kiritildi</option>
+        <option value="funds">💸 Kartada mablag‘ yetarli emas</option>
+        <option value="block">⛔ Karta bloklangan</option>
+        <option value="net">📶 Sotuvchi sayti bilan aloqa uzildi</option>
+      </select></label>
+      <span>Summa: <b style="font-family:var(--f-mono)">185 000 so‘m</b></span>
+    </div>
+    <div class="m06-nodes">
+      <div class="m06-n"><b>🧑</b>Xaridor</div><div class="m06-n"><b>🛒</b>Sotuvchi</div><div class="m06-n"><b>💳</b>To‘lov shlyuzi</div><div class="m06-n"><b>⚙</b>Protsessing</div><div class="m06-n"><b>🏦</b>Emitent bank</div><div class="m06-n"><b>🏛</b>Ekvayer bank</div>
+    </div>
+    <div class="m06-sms">📱 Telefoningizga SMS keldi: <b>«Tasdiqlash kodi: <span class="m06-code"></span>. Kodni hech kimga aytmang!»</b><br>Kodni kiriting: <input class="m06-in" maxlength="6" inputmode="numeric"> <button class="btn sm primary m06-ok" type="button">Tasdiqlash</button></div>
+    <div class="row" style="margin:10px 0"><button class="btn sm primary m06-next" type="button">▶ Keyingi qadam</button><button class="btn sm m06-reset" type="button">↺ Qaytadan</button><span class="m06-st" style="color:var(--text-2);font-size:.9rem"></span></div>
+    <div class="m06-log"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m06-pay'); if(!w) return;
+    var nodes=w.querySelectorAll('.m06-n'), log=w.querySelector('.m06-log'), sc=w.querySelector('.m06-sc'), st=w.querySelector('.m06-st'), sms=w.querySelector('.m06-sms'), bNext=w.querySelector('.m06-next');
+    var step=0, code='', seen={};
+    var S=[
+      {n:0,t:'Xaridor savatchani rasmiylashtirib, «To‘lash» tugmasini bosdi. Karta raqami va muddati kiritildi.'},
+      {n:1,t:'Sotuvchi sayti buyurtma raqami va summani to‘lov shlyuziga yubordi (karta ma’lumotlari sotuvchida saqlanmaydi — shlyuz sahifasida kiritiladi).'},
+      {n:2,t:'To‘lov shlyuzi so‘rovni shifrlab, karta turiga qarab tegishli protsessing markaziga yo‘naltirdi.'},
+      {n:3,t:'Protsessing markazi karta raqamining dastlabki raqamlari (BIN) bo‘yicha emitent bankni aniqladi.'},
+      {n:4,t:'Emitent bank xaridor telefoniga bir martalik SMS-kod yubordi (3-D Secure / ikki bosqichli tasdiqlash).',sms:1},
+      {n:4,t:'Emitent bank hisobni tekshirdi: karta faol, mablag‘ yetarli. 185 000 so‘m BAND QILINDI (avtorizatsiya).'},
+      {n:3,t:'Ijobiy javob (avtorizatsiya kodi) protsessing orqali orqaga qaytdi.'},
+      {n:1,t:'Sotuvchi «To‘lov tasdiqlandi» javobini oldi va buyurtmani yig‘ishga yubordi. Xaridorga chek keldi ✅',ok:1},
+      {n:5,t:'Keyinroq kliring jarayonida pul emitent bankdan ekvayer bankka o‘tkazildi, ekvayer xizmat haqini ushlab, qolganini sotuvchi hisobiga tushirdi.',ok:1,last:1}
+    ];
+    function add(t,c){ var d=document.createElement('div'); if(c) d.className=c; d.textContent=t; log.appendChild(d); log.scrollTop=log.scrollHeight; }
+    function mark(i,c){ nodes.forEach(function(n,j){ n.classList.remove('on'); if(j===i) n.classList.add(c||'on'); }); }
+    function stop(i,t){ mark(i,'err'); add('✕ '+t,'bad'); bNext.disabled=true; st.textContent='To‘lov to‘xtatildi. Boshqa ssenariyni tanlang.'; seen[sc.value]=1; score(); }
+    function score(){ var n=Object.keys(seen).length; if(window.KG) window.KG.setScore('m06-pay',n,5,'To‘lov simulyatori: ssenariylar'); st.textContent+=' Sinalgan ssenariylar: '+n+' / 5'; }
+    function next(){
+      var s=sc.value;
+      if(step>=S.length) return;
+      var x=S[step];
+      if(s==='net' && step===1){ stop(1,'Sotuvchi sayti to‘lov shlyuziga ulana olmadi (aloqa uzildi). Kartadan hech narsa yechilmadi — so‘rov bankka yetib bormadi. Xaridor keyinroq qayta urinadi.'); return; }
+      if(s==='block' && step===4){ stop(4,'Emitent bank: karta bloklangan (masalan, egasi uni yo‘qotgani haqida xabar bergan). Rad javobi qaytarildi, SMS ham yuborilmadi.'); return; }
+      if(x.sms){ mark(x.n); add((step+1)+'. '+x.t); code=String(Math.floor(100000+Math.random()*900000)); w.querySelector('.m06-code').textContent=code; sms.style.display='block'; bNext.disabled=true; step++; return; }
+      if(s==='funds' && step===5){ stop(4,'Emitent bank: hisobda mablag‘ yetarli emas. Avtorizatsiya rad etildi — «Недостаточно средств / Mablag‘ yetarli emas» xabari qaytdi.'); return; }
+      mark(x.n, x.ok?'done':'on'); add((step+1)+'. '+x.t, x.ok?'ok':''); step++;
+      if(x.last){ bNext.disabled=true; st.textContent='Bitim yakunlandi.'; seen[s]=1; score(); }
+    }
+    w.querySelector('.m06-ok').addEventListener('click',function(){
+      var v=w.querySelector('.m06-in').value.trim(); sms.style.display='none';
+      if(sc.value==='sms'){ add('Kiritilgan kod: '+(v||'(bo‘sh)')+' — ssenariy bo‘yicha noto‘g‘ri kod yuborildi.'); stop(4,'Emitent bank: tasdiqlash kodi noto‘g‘ri. Bir necha noto‘g‘ri urinishdan keyin operatsiya bekor qilinadi. Bu firibgarlardan himoya!'); return; }
+      if(v!==code){ add('Kiritilgan kod: '+(v||'(bo‘sh)')+' — SMS’dagi kod bilan mos emas.','bad'); stop(4,'Kod mos kelmadi — to‘lov tasdiqlanmadi.'); return; }
+      add('✓ Kod to‘g‘ri. Egasi ekani tasdiqlandi.','ok'); bNext.disabled=false; next();
+    });
+    function reset(){ step=0; log.innerHTML=''; sms.style.display='none'; w.querySelector('.m06-in').value=''; bNext.disabled=false; st.textContent=''; mark(-1); add('Ssenariy: '+sc.options[sc.selectedIndex].text+'. «Keyingi qadam»ni bosing.'); }
+    bNext.addEventListener('click',next); w.querySelector('.m06-reset').addEventListener('click',reset); sc.addEventListener('change',reset);
+    reset();
+  })();
+  </script>
+
+  <div class="callout warn"><span class="ct">Xavfsizlik qoidasi</span><p>SMS-kod — bu sizning <b>imzoingiz</b>. Bank xodimi, «kuryer», «OLX xaridori» yoki «yutuq tashkilotchisi» hech qachon bu kodni so‘ramaydi. Kodni aytish — firibgarga to‘lovni o‘zingiz tasdiqlab berish demakdir. Bu mavzu 7-ma’ruzada (axborot xavfsizligi) chuqurroq o‘rganiladi.</p></div>
+
+  <h3>Elektron to‘lov tizimiga qo‘yiladigan talablar</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">🔒</div><h4>Xavfsizlik</h4><p>Shifrlash, ikki bosqichli tasdiqlash, firibgarlikka qarshi monitoring.</p></div>
+    <div class="feature"><div class="ic">⚡</div><h4>Tezkorlik</h4><p>Avtorizatsiya soniyalarda; tizim 24/7 ishlashi kerak.</p></div>
+    <div class="feature"><div class="ic">📜</div><h4>Huquqiy asos</h4><p>To‘lov tizimlari va to‘lov tashkilotlari faoliyati qonunchilik va Markaziy bank tomonidan tartibga solinadi.</p></div>
+    <div class="feature"><div class="ic">🔁</div><h4>Qaytarilish imkoniyati</h4><p>Xato yoki firibgarlikda nizoni ko‘rib chiqish, mablag‘ni qaytarish tartibi.</p></div>
+    <div class="feature"><div class="ic">🧾</div><h4>Hisobdorlik</h4><p>Har bir tranzaksiya qayd etiladi: chek, ko‘chirma, soliq uchun ma’lumot.</p></div>
+    <div class="feature"><div class="ic">🤝</div><h4>Qulaylik</h4><p>Kam qadam, kartani saqlash, QR va bir bosishda to‘lash.</p></div>
+  </div>
+
+  <div class="w-order" data-title="Onlayn to‘lov bosqichlarini tartiblang" data-desc="Xaridor «To‘lash» tugmasini bosgandan keyingi voqealarni to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Xaridor karta ma’lumotlarini to‘lov sahifasiga kiritadi","To‘lov shlyuzi so‘rovni protsessing markaziga yuboradi","Protsessing emitent bankni aniqlaydi","Emitent bank SMS-kod orqali egasini tasdiqlaydi","Emitent bank mablag‘ni band qiladi (avtorizatsiya)","Sotuvchi tasdiq oladi va buyurtmani bajaradi","Kliring: pul ekvayer bank orqali sotuvchi hisobiga o‘tadi"]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Biznes modellari" data-sub="6.3-mavzu">
+  <h2>Elektron biznes va elektron tijorat modellari</h2>
+  <p class="lead-p">Ko‘pincha bu ikki atama sinonim sifatida ishlatiladi, lekin iqtisodchi ularni farqlashi kerak: elektron tijorat — «do‘kon peshtaxtasi», elektron biznes esa butun «korxona», ya’ni omborxona, buxgalteriya, ta’minotchilar bilan aloqa va mijozlar bazasi ham.</p>
+
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Elektron biznes (e-business)</h4><p>Korxona faoliyatining <b>barcha</b> jarayonlarini raqamli texnologiyalar asosida yuritish: ta’minot zanjirini boshqarish (SCM), mijozlar bilan munosabatlar (CRM), resurslarni rejalashtirish (ERP), elektron hujjat aylanishi, masofaviy ish, onlayn sotuv.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent-2)">Elektron tijorat (e-commerce)</h4><p>Elektron biznesning <b>bir qismi</b> — tovar va xizmatlarni Internet orqali sotish va sotib olish bilan bog‘liq bitimlar: katalog, savatcha, to‘lov, yetkazish, qaytarish.</p></div>
+  </div>
+  <figure class="fig">
+    <svg viewBox="0 0 560 210" role="img" aria-label="Elektron biznes va elektron tijorat munosabati">
+      <ellipse cx="280" cy="105" rx="260" ry="95" fill="#10B981" fill-opacity=".10" stroke="#10B981" stroke-width="2"/>
+      <ellipse cx="380" cy="110" rx="120" ry="55" fill="#F59E0B" fill-opacity=".18" stroke="#F59E0B" stroke-width="2"/>
+      <g font-family="Inter, sans-serif" font-size="13" fill="currentColor" text-anchor="middle">
+        <text x="170" y="60" font-weight="700">Elektron biznes</text>
+        <text x="150" y="90">ERP · CRM · SCM</text><text x="150" y="112">elektron hujjat aylanishi</text><text x="150" y="134">masofaviy ish, onlayn hisob</text>
+        <text x="380" y="100" font-weight="700">Elektron tijorat</text><text x="380" y="122">sotish · to‘lov · yetkazish</text>
+      </g>
+    </svg>
+    <figcaption><b>6.3-rasm.</b> Elektron tijorat — elektron biznesning tarkibiy qismi</figcaption>
+  </figure>
+
+  <h3>Ishtirokchilar bo‘yicha modellar</h3>
+  <p>Model nomi kim sotayotgani va kim sotib olayotganini bildiradi: <b>B</b> — business (biznes, korxona), <b>C</b> — consumer (iste’molchi, jismoniy shaxs), <b>G</b> — government (davlat).</p>
+  <div class="table-wrap"><div class="cap">6.3-jadval. Elektron tijorat modellari</div>
+  <table><thead><tr><th>Model</th><th>Kim → kimga</th><th>Mazmuni</th><th>Misol</th></tr></thead><tbody>
+    <tr><td><b>B2B</b></td><td>Biznes → biznes</td><td>Ulgurji xarid, xomashyo, korxonalararo xizmatlar; katta hajm, shartnoma, kechiktirilgan to‘lov</td><td>Ishlab chiqaruvchi do‘konlar tarmog‘iga onlayn portal orqali ulgurji tovar sotadi</td></tr>
+    <tr><td><b>B2C</b></td><td>Biznes → iste’molchi</td><td>Chakana savdo; ko‘p mijoz, kichik chek</td><td>Brend internet-do‘koni, marketpleysdagi do‘kon</td></tr>
+    <tr><td><b>C2C</b></td><td>Iste’molchi → iste’molchi</td><td>Shaxslar bir-biriga sotadi; platforma vositachi</td><td>OLX’da ishlatilgan telefon sotish</td></tr>
+    <tr><td><b>C2B</b></td><td>Iste’molchi → biznes</td><td>Shaxs biznesga xizmat yoki mahsulot taklif qiladi</td><td>Frilanser dizayner kompaniyaga logo chizadi; blogerning reklama xizmati</td></tr>
+    <tr><td><b>B2G</b></td><td>Biznes → davlat</td><td>Davlat xaridlarida elektron tender, raqobatli savdo</td><td>Firma maktablar uchun mebel yetkazish tenderida qatnashadi</td></tr>
+    <tr><td><b>G2C</b></td><td>Davlat → fuqaro</td><td>Elektron davlat xizmatlari, onlayn to‘lovlar</td><td>my.gov.uz orqali ariza, davlat boji, jarimani onlayn to‘lash</td></tr>
+  </tbody></table></div>
+
+  <h3>Daromad modellari: platforma pulni qayerdan topadi?</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">%</div><h4>Komissiya</h4><p>Har bir sotuvdan foiz (marketpleys, taksi agregatori).</p></div>
+    <div class="feature"><div class="ic">🔁</div><h4>Obuna</h4><p>Oylik/yillik to‘lov (striming, SaaS dasturlar).</p></div>
+    <div class="feature"><div class="ic">📣</div><h4>Reklama</h4><p>Bepul kontent, pul reklama beruvchidan (yangiliklar sayti, video platforma).</p></div>
+    <div class="feature"><div class="ic">🛍</div><h4>Chakana ustama</h4><p>Arzon olib, qimmatroq sotish (internet-do‘kon).</p></div>
+    <div class="feature"><div class="ic">⭐</div><h4>Freemium</h4><p>Asosiy funksiya bepul, kengaytirilgani pullik.</p></div>
+    <div class="feature"><div class="ic">📌</div><h4>Pullik e’lon / ko‘tarish</h4><p>E’lonni yuqoriga chiqarish, «TOP» belgisi (e’lonlar saytlari).</p></div>
+  </div>
+
+  <h3>Simulyator: modelni aniqlang</h3>
+  <p>Har bir biznes-keysni o‘qing va qaysi modelga tegishli ekanini tanlang. 8 ta keysning barchasini to‘g‘ri yechsangiz — «Biznes-analitik» nishonini olasiz.</p>
+  <div class="card" id="m06-cls">
+    <style>
+      #m06-cls .m06-case{padding:16px;border-radius:14px;background:var(--surface-2);border-left:4px solid var(--accent);font-size:1.02rem;min-height:64px}
+      #m06-cls .m06-opts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+      #m06-cls .m06-opts button{min-width:70px;font-family:var(--f-mono)}
+      #m06-cls .m06-opts button.r{background:rgba(5,150,105,.18);border-color:var(--ok)}
+      #m06-cls .m06-opts button.w{background:rgba(220,38,38,.12);border-color:var(--bad)}
+      #m06-cls .m06-fb{min-height:44px;color:var(--text-2);font-size:.93rem}
+      #m06-cls .m06-bar{height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden;margin-top:8px}#m06-cls .m06-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:.3s}
+    </style>
+    <div class="row" style="justify-content:space-between"><b>🧠 Model klassifikatori</b><span class="m06-cnt" style="font-family:var(--f-mono)"></span></div>
+    <div class="m06-bar"><i></i></div>
+    <div class="m06-case" style="margin-top:12px"></div>
+    <div class="m06-opts"></div>
+    <div class="m06-fb"></div>
+    <button class="btn sm m06-nx" type="button" disabled>Keyingi keys →</button>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m06-cls'); if(!w) return;
+    var M=['B2B','B2C','C2C','C2B','B2G','G2C'];
+    var K=[
+      ['Talaba eski darsliklarini e’lonlar saytiga qo‘yib, boshqa talabaga sotdi.','C2C','Sotuvchi ham, xaridor ham jismoniy shaxs, sayt — faqat vositachi.'],
+      ['Non zavodi supermarketlar tarmog‘iga ulgurji partiyani B2B portal orqali sotdi.','B2B','Ikkala tomon ham korxona: katta hajm, shartnoma asosida.'],
+      ['Fuqaro mashinasi uchun yo‘l harakati jarimasini davlat xizmatlari portali orqali to‘ladi.','G2C','Davlat fuqaroga elektron xizmat ko‘rsatmoqda.'],
+      ['Kosmetika brendi o‘z Instagram sahifasi va saytida mijozlarga krem sotadi.','B2C','Biznes yakuniy iste’molchiga chakana sotmoqda.'],
+      ['Frilanser dasturchi startapga mobil ilova yozib berdi va to‘lovni frilans platformasi orqali oldi.','C2B','Jismoniy shaxs biznesga xizmat sotmoqda.'],
+      ['Qurilish firmasi tuman hokimligining maktab ta’miri bo‘yicha elektron tenderida g‘olib bo‘ldi.','B2G','Biznes davlat buyurtmachisiga xizmat ko‘rsatmoqda.'],
+      ['Bloger o‘z auditoriyasi oldida brend mahsulotini reklama qilib, kompaniyadan haq oldi.','C2B','Shaxs (bloger) biznesga reklama xizmatini sotmoqda.'],
+      ['Ofis jihozlari kompaniyasi bank filiallari uchun 200 ta kreslo yetkazib berdi, to‘lov 30 kundan keyin.','B2B','Korxonalar o‘rtasidagi bitim, kechiktirilgan to‘lov — B2B ga xos.']
+    ];
+    var i=0, right=0, done=false;
+    var cs=w.querySelector('.m06-case'), op=w.querySelector('.m06-opts'), fb=w.querySelector('.m06-fb'), nx=w.querySelector('.m06-nx');
+    function show(){
+      w.querySelector('.m06-cnt').textContent='Keys '+(i+1)+' / '+K.length+' · to‘g‘ri: '+right;
+      w.querySelector('.m06-bar i').style.width=(i/K.length*100)+'%';
+      cs.textContent=K[i][0]; fb.textContent=''; op.innerHTML=''; nx.disabled=true;
+      M.forEach(function(m){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.textContent=m;
+        b.onclick=function(){ op.querySelectorAll('button').forEach(function(x){ x.disabled=true; if(x.textContent===K[i][1]) x.classList.add('r'); });
+          if(m===K[i][1]){ right++; fb.innerHTML='✅ <b>To‘g‘ri!</b> '+K[i][2]; } else { b.classList.add('w'); fb.innerHTML='❌ Bu — <b>'+K[i][1]+'</b>. '+K[i][2]; }
+          w.querySelector('.m06-cnt').textContent='Keys '+(i+1)+' / '+K.length+' · to‘g‘ri: '+right; nx.disabled=false;
+          if(i===K.length-1){ nx.textContent='↻ Qaytadan'; done=true; w.querySelector('.m06-bar i').style.width='100%';
+            if(window.KG){ window.KG.setScore('m06-cls',right,K.length,'Model klassifikatori'); if(right===K.length) window.KG.toast('🏅 «Biznes-analitik» nishoni!'); } } };
+        op.appendChild(b); });
+    }
+    nx.onclick=function(){ if(done){ i=0; right=0; done=false; nx.textContent='Keyingi keys →'; } else i++; show(); };
+    show();
+  })();
+  </script>
+
+  <h3>Marketpleysda sotish iqtisodiyoti</h3>
+  <p>Ko‘p yangi tadbirkorlar «tovar 100 ming so‘mga olinib, 150 mingga sotilsa — 50 ming foyda» deb o‘ylaydi. Haqiqatda esa platforma komissiyasi, yetkazish, qaytarilgan buyurtmalar va reklama foydani «yeb» qo‘yadi. Kalkulyatordagi barcha raqamlar <b>shartli</b> — real platformalarning tariflari turlicha va o‘zgarib turadi, ularni har doim platformaning rasmiy shartlaridan tekshiring.</p>
+  <div class="card" id="m06-mkt">
+    <style>
+      #m06-mkt .m06-g{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+      @media (max-width:700px){#m06-mkt .m06-g{grid-template-columns:1fr}}
+      #m06-mkt label{display:block;font-size:.88rem;color:var(--text-2);margin-top:8px}
+      #m06-mkt label b{color:var(--text);font-family:var(--f-mono);float:right}
+      #m06-mkt input[type=range]{width:100%;accent-color:var(--accent)}
+      #m06-mkt .m06-k{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line);font-family:var(--f-mono);font-size:.92rem}
+      #m06-mkt .m06-big{font:700 1.6rem var(--f-display);margin-top:10px}
+      #m06-mkt .m06-wf{display:flex;height:22px;border-radius:8px;overflow:hidden;margin-top:10px;border:1px solid var(--line)}
+      #m06-mkt .m06-wf i{display:block;height:100%}
+    </style>
+    <h4 style="margin-top:0">📦 Bitta buyurtmaning iqtisodiyoti (shartli raqamlar)</h4>
+    <div class="m06-g">
+      <div>
+        <label>Sotuv narxi <b class="v-p"></b><input type="range" class="i-p" min="50000" max="500000" step="5000" value="150000"></label>
+        <label>Tovar tannarxi <b class="v-c"></b><input type="range" class="i-c" min="10000" max="400000" step="5000" value="90000"></label>
+        <label>Platforma komissiyasi, % <b class="v-k"></b><input type="range" class="i-k" min="0" max="30" step="1" value="15"></label>
+        <label>Yetkazish (sotuvchi to‘laydi) <b class="v-d"></b><input type="range" class="i-d" min="0" max="40000" step="1000" value="12000"></label>
+        <label>Qaytarilgan buyurtmalar ulushi, % <b class="v-r"></b><input type="range" class="i-r" min="0" max="40" step="1" value="8"></label>
+        <label>Bitta buyurtmaga reklama <b class="v-a"></b><input type="range" class="i-a" min="0" max="50000" step="1000" value="10000"></label>
+      </div>
+      <div>
+        <div class="m06-k"><span>Komissiya</span><span class="o-k"></span></div>
+        <div class="m06-k"><span>Yetkazish</span><span class="o-d"></span></div>
+        <div class="m06-k"><span>Qaytarish yo‘qotishi*</span><span class="o-r"></span></div>
+        <div class="m06-k"><span>Reklama</span><span class="o-a"></span></div>
+        <div class="m06-k"><span>Tannarx</span><span class="o-c"></span></div>
+        <div class="m06-big">Sof foyda: <span class="o-f"></span></div>
+        <div class="o-m" style="color:var(--text-2)"></div>
+        <div class="m06-wf"></div>
+        <small style="color:var(--muted)">* Soddalashtirish: qaytgan har bir buyurtmada yetkazish xarajati ikki marta (borish-kelish) yo‘qotiladi, deb olingan.</small>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m06-mkt'); if(!w) return;
+    function g(c){ return +w.querySelector('.i-'+c).value; }
+    function f(n){ return Math.round(n).toLocaleString('ru-RU').replace(/ /g,' ')+' so‘m'; }
+    function upd(){
+      var p=g('p'),c=g('c'),k=g('k'),d=g('d'),r=g('r'),a=g('a');
+      ['p','c','d','a'].forEach(function(x){ w.querySelector('.v-'+x).textContent=f(g(x)); });
+      w.querySelector('.v-k').textContent=k+'%'; w.querySelector('.v-r').textContent=r+'%';
+      var kom=p*k/100, ret=r/100*2*d, foyda=p-c-kom-d-ret-a;
+      w.querySelector('.o-k').textContent=f(kom); w.querySelector('.o-d').textContent=f(d); w.querySelector('.o-r').textContent=f(ret); w.querySelector('.o-a').textContent=f(a); w.querySelector('.o-c').textContent=f(c);
+      var of=w.querySelector('.o-f'); of.textContent=f(foyda); of.style.color=foyda>=0?'var(--ok)':'var(--bad)';
+      w.querySelector('.o-m').textContent='Foyda me’yori (marja): '+(p?(foyda/p*100).toFixed(1):0)+'% · «Ko‘rinadigan» farq (narx − tannarx): '+f(p-c);
+      var parts=[[c,'#94A3B8'],[kom,'#F59E0B'],[d,'#60A5FA'],[ret,'#FB7185'],[a,'#A78BFA'],[Math.max(foyda,0),'#10B981']], tot=parts.reduce(function(s,x){return s+x[0];},0)||1;
+      w.querySelector('.m06-wf').innerHTML=parts.map(function(x){ return '<i style="width:'+(x[0]/tot*100)+'%;background:'+x[1]+'"></i>'; }).join('');
+    }
+    w.querySelectorAll('input').forEach(function(i){ i.addEventListener('input',upd); }); upd();
+  })();
+  </script>
+  <div class="callout tip"><span class="ct">Tajriba</span><p>Komissiyani 15% da qoldirib, qaytarishlarni 8% dan 25% ga ko‘taring. Keyin narxni 10% oshiring. Qaysi o‘zgarish foydaga ko‘proq ta’sir qiladi? Aynan shu sababli marketpleys sotuvchilari mahsulot kartochkasidagi rasm va o‘lchamlar jadvaliga katta e’tibor berishadi — noto‘g‘ri tavsif qaytarishni ko‘paytiradi.</p></div>
+</section>
+
+<section class="sec" data-toc="Internet-xizmatlar" data-sub="6.4-mavzu">
+  <h2>Internet-banking; Internet-treyding; Internet-sug‘urta, Internet-marketing xizmatlari</h2>
+  <p class="lead-p">Bundan bir avlod oldin kommunal to‘lov uchun bank navbatida turish, polis olish uchun sug‘urta idorasiga borish, aksiya sotib olish uchun broker ofisiga qo‘ng‘iroq qilish kerak edi. Bugun bularning barchasi bir ilovaning bir nechta ekranida.</p>
+
+  <div class="tabs">
+    <div class="tab" data-label="🏦 Internet-banking">
+      <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Internet-banking</strong> (masofaviy bank xizmati) — mijozning bankka bormasdan, Internet (veb-kabinet yoki mobil ilova) orqali o‘z hisoblarini boshqarishi va bank operatsiyalarini bajarishi.</p></div>
+      <div class="grid c2">
+        <div class="card"><h4 style="margin-top:0">Jismoniy shaxslar uchun</h4><ul><li>hisob va karta qoldig‘ini ko‘rish, ko‘chirma olish</li><li>kartadan kartaga o‘tkazma</li><li>kommunal, aloqa, soliq to‘lovlari</li><li>onlayn omonat ochish, kredit uchun ariza</li><li>kartani vaqtincha bloklash, limit o‘rnatish</li></ul></div>
+        <div class="card"><h4 style="margin-top:0">Yuridik shaxslar uchun</h4><ul><li>to‘lov topshiriqnomalarini elektron imzo bilan yuborish</li><li>ish haqini xodimlar kartalariga o‘tkazish (ish haqi loyihasi)</li><li>valyuta operatsiyalari, hisobvaraq-fakturalar</li><li>buxgalteriya dasturi bilan integratsiya</li></ul></div>
+      </div>
+      <p><b>Iqtisodiy samara:</b> bank uchun filial xarajati kamayadi, mijoz uchun vaqt tejaladi, korxona uchun to‘lov tezlashadi va qog‘oz hujjat aylanishi qisqaradi.</p>
+    </div>
+    <div class="tab" data-label="📈 Internet-treyding">
+      <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Internet-treyding</strong> — investorning broker taqdim etgan savdo terminali yoki ilovasi orqali birjada qimmatli qog‘ozlar (aksiya, obligatsiya), valyuta yoki boshqa moliyaviy instrumentlarni mustaqil ravishda sotib olishi va sotishi.</p></div>
+      <ol class="num-list"><li>Investor litsenziyaga ega broker bilan shartnoma tuzadi va hisob ochadi.</li><li>Hisobga pul kiritadi.</li><li>Terminalda buyurtma beradi: qaysi qog‘ozni, qancha, qaysi narxda.</li><li>Buyurtma birja savdo tizimiga uzatiladi va qarshi taklif bilan uchrashsa — bitim tuziladi.</li><li>Qimmatli qog‘ozlar depozitariyda investor nomiga hisobga olinadi.</li></ol>
+      <div class="callout warn"><span class="ct">Diqqat</span><p>Internet-treyding — bu <b>investitsiya xavfi</b> bilan bog‘liq faoliyat: narx tushishi mumkin. «Kuniga 10% daromad kafolatlanadi» degan Telegram-kanallar va litsenziyasiz «platformalar» — firibgarlikning klassik belgisi. Faqat litsenziyaga ega brokerlar orqali ishlash kerak.</p></div>
+    </div>
+    <div class="tab" data-label="🛡 Internet-sug‘urta">
+      <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Internet-sug‘urta</strong> — sug‘urta mahsulotlarini tanlash, narxini hisoblash, shartnoma (polis) tuzish, sug‘urta mukofotini to‘lash va ba’zan sug‘urta hodisasi bo‘yicha ariza berishni onlayn amalga oshirish.</p></div>
+      <p>Misollar: avtotransport egalarining fuqarolik javobgarligi majburiy sug‘urtasi polisini onlayn rasmiylashtirish, xorijga sayohat uchun tibbiy sug‘urta, uy-joy sug‘urtasi. Elektron polis qog‘oz polis bilan bir xil kuchga ega bo‘lishi uchun u qonunchilikda belgilangan tartibda rasmiylashtirilgan bo‘lishi kerak.</p>
+      <div class="grid c2"><div class="card"><b>Afzalliklari</b><p style="margin:.4em 0 0">Tez, 24/7, narxlarni solishtirish oson, agent xarajati yo‘q — kompaniya uchun tarqatish xarajati kamayadi.</p></div><div class="card"><b>Xavflari</b><p style="margin:.4em 0 0">Soxta sug‘urta saytlari, shartnoma shartlarini o‘qimaslik, shaxsiy ma’lumotlarning sizib chiqishi.</p></div></div>
+    </div>
+    <div class="tab" data-label="📣 Internet-marketing">
+      <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Internet-marketing</strong> — tovar va xizmatlarni Internet vositalari yordamida ilgari surish: mijozni topish, jalb qilish, xaridga undash va sodiq mijozga aylantirish.</p></div>
+      <div class="table-wrap"><div class="cap">6.4-jadval. Internet-marketing vositalari</div>
+      <table><thead><tr><th>Vosita</th><th>Mazmuni</th><th>Misol</th></tr></thead><tbody>
+        <tr><td>SEO</td><td>Saytni qidiruv tizimlarida yuqori o‘ringa chiqarish</td><td>«Andijonda ofis mebeli» so‘roviga sayt birinchi sahifada</td></tr>
+        <tr><td>Kontekstli / target reklama</td><td>Qidiruv so‘rovi yoki auditoriya belgilariga qarab ko‘rsatiladigan pullik reklama</td><td>18–24 yoshli, Farg‘ona vodiysidagi foydalanuvchilarga reklama</td></tr>
+        <tr><td>SMM</td><td>Ijtimoiy tarmoqlarda kontent va jamoa</td><td>Telegram-kanal, Instagram sahifa</td></tr>
+        <tr><td>Influencer marketing</td><td>Blogerlar orqali tavsiya</td><td>Bloger mahsulot sharhini qiladi</td></tr>
+        <tr><td>E-mail / messenjer rassilka</td><td>Mavjud mijozlarga shaxsiy takliflar</td><td>Bot orqali chegirma xabari</td></tr>
+        <tr><td>Veb-analitika</td><td>Tashrif, konversiya va xatti-harakatlarni o‘lchash</td><td>Qaysi reklama ko‘proq xarid keltirganini aniqlash</td></tr>
+      </tbody></table></div>
+    </div>
+  </div>
+
+  <h3>Internet-marketing ko‘rsatkichlari: iqtisodchining «asboblar paneli»</h3>
+  <p>Reklama «yoqdi-yoqmadi» bilan emas, raqamlar bilan baholanadi. Asosiy formulalar:</p>
+  <div class="table-wrap"><div class="cap">6.5-jadval. Asosiy metrikalar</div>
+  <table><thead><tr><th>Ko‘rsatkich</th><th>Formula</th><th>Nimani ko‘rsatadi</th></tr></thead><tbody>
+    <tr><td>CTR (bosish ulushi)</td><td>bosishlar ÷ ko‘rsatishlar × 100%</td><td>Reklama qanchalik qiziqarli</td></tr>
+    <tr><td>CPC (bosish narxi)</td><td>reklama xarajati ÷ bosishlar</td><td>Bitta tashrif qanchaga tushdi</td></tr>
+    <tr><td>CR (konversiya)</td><td>xaridlar ÷ tashriflar × 100%</td><td>Sayt/do‘kon qanchalik «sotadi»</td></tr>
+    <tr><td>CAC (mijozni jalb qilish narxi)</td><td>marketing xarajati ÷ yangi mijozlar</td><td>Bitta xaridor qanchaga tushdi</td></tr>
+    <tr><td>ROMI (marketingga investitsiya qaytimi)</td><td>(marketingdan olingan yalpi foyda − marketing xarajati) ÷ marketing xarajati × 100%</td><td>Reklama o‘zini oqladimi</td></tr>
+  </tbody></table></div>
+
+  <div class="card" id="m06-funnel">
+    <style>
+      #m06-funnel .m06-fr{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+      #m06-funnel label{font-size:.85rem;color:var(--text-2)}
+      #m06-funnel input{width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:600 .95rem var(--f-mono)}
+      #m06-funnel .m06-st{margin-top:14px}
+      #m06-funnel .m06-lv{margin:6px auto;padding:8px 12px;border-radius:10px;text-align:center;color:#fff;font:600 .9rem var(--f-mono);background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .3s;min-width:180px}
+      #m06-funnel .m06-kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+      #m06-funnel .m06-kp div{padding:10px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);text-align:center}
+      #m06-funnel .m06-kp b{display:block;font:700 1.15rem var(--f-mono)}
+    </style>
+    <h4 style="margin-top:0">📊 Reklama voronkasi kalkulyatori (shartli kampaniya)</h4>
+    <div class="m06-fr">
+      <label>Ko‘rsatishlar<input class="f-imp" type="number" value="200000" min="0"></label>
+      <label>Bosishlar<input class="f-clk" type="number" value="3000" min="0"></label>
+      <label>Xaridlar<input class="f-ord" type="number" value="90" min="0"></label>
+      <label>Reklama xarajati, so‘m<input class="f-sp" type="number" value="4500000" min="0"></label>
+      <label>Bitta xariddan yalpi foyda, so‘m<input class="f-gp" type="number" value="70000" min="0"></label>
+    </div>
+    <div class="m06-st"></div>
+    <div class="m06-kp"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m06-funnel'); if(!w) return;
+    function v(c){ return Math.max(0,+w.querySelector('.f-'+c).value||0); }
+    function n(x){ return Math.round(x).toLocaleString('ru-RU').replace(/ /g,' '); }
+    function upd(){
+      var imp=v('imp'),clk=v('clk'),ord=v('ord'),sp=v('sp'),gp=v('gp');
+      var ctr=imp?clk/imp*100:0, cr=clk?ord/clk*100:0, cpc=clk?sp/clk:0, cac=ord?sp/ord:0, romi=sp?(ord*gp-sp)/sp*100:0;
+      w.querySelector('.m06-st').innerHTML='<div class="m06-lv" style="width:100%">👀 '+n(imp)+' ko‘rsatish</div><div class="m06-lv" style="width:70%">🖱 '+n(clk)+' bosish (CTR '+ctr.toFixed(2)+'%)</div><div class="m06-lv" style="width:42%">🛒 '+n(ord)+' xarid (CR '+cr.toFixed(2)+'%)</div>';
+      w.querySelector('.m06-kp').innerHTML='<div>CTR<b>'+ctr.toFixed(2)+'%</b></div><div>CPC<b>'+n(cpc)+'</b></div><div>CR<b>'+cr.toFixed(2)+'%</b></div><div>CAC<b>'+n(cac)+'</b></div><div style="border-color:'+(romi>=0?'var(--ok)':'var(--bad)')+'">ROMI<b style="color:'+(romi>=0?'var(--ok)':'var(--bad)')+'">'+romi.toFixed(1)+'%</b></div>';
+    }
+    w.querySelectorAll('input').forEach(function(i){ i.addEventListener('input',upd); }); upd();
+  })();
+  </script>
+  <div class="callout info"><span class="ct">Savol</span><p>Standart raqamlarda ROMI ijobiymi? Xaridlar sonini 60 ga tushiring — kampaniya zararli bo‘lib qoladi. Demak, «ko‘p bosish» emas, <b>konversiya</b> va <b>bitta xariddan foyda</b> hal qiluvchi.</p></div>
+
+  <div class="w-match" data-title="Xizmat va uning vazifasi"><script type="application/json">
+  [["Internet-banking","Hisobni masofadan boshqarish, o‘tkazma va to‘lovlar"],["Internet-treyding","Broker terminali orqali birjada qimmatli qog‘oz sotib olish-sotish"],["Internet-sug‘urta","Polisni onlayn hisoblash, rasmiylashtirish va to‘lash"],["Internet-marketing","Tovarni Internet vositalari orqali ilgari surish"],["SEO","Saytni qidiruv natijalarida yuqoriga chiqarish"],["ROMI","Marketing xarajati o‘zini qanchalik oqlaganini ko‘rsatadi"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mobil-tijorat" data-sub="6.5-mavzu">
+  <h2>Mobil-tijorat</h2>
+  <p class="lead-p">Oxirgi marta noutbukdan nimadir sotib olganingizni eslay olasizmi? Ko‘pchilik talabalar uchun «internet-do‘kon» degani — telefondagi ilova yoki Telegram-bot. Bu bejiz emas: smartfon har doim yonimizda, unda kamera (QR), NFC, geolokatsiya va bank ilovasi bor.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Mobil-tijorat (m-commerce)</strong> — simsiz aloqa tarmoqlari va mobil qurilmalar yordamida tovar, xizmat va axborotni sotish-sotib olish hamda to‘lovlarni amalga oshirish. U elektron tijoratning mobil qurilmalarga moslashgan shakli.</p></div>
+
+  <h3>Mobil-tijoratning o‘ziga xos xususiyatlari</h3>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">📍</div><h4>Hamma joyda (ubiquity)</h4><p>Avtobusda, navbatda, darsdan keyin — istalgan joydan xarid.</p></div>
+    <div class="feature"><div class="ic">🎯</div><h4>Shaxsiylashtirish</h4><p>Telefon bitta odamniki: tavsiyalar va takliflar aynan unga moslanadi.</p></div>
+    <div class="feature"><div class="ic">🗺</div><h4>Joylashuvga bog‘liq xizmatlar</h4><p>Yaqin atrofdagi kafe, taksi, yetkazish vaqti — geolokatsiya asosida.</p></div>
+    <div class="feature"><div class="ic">⚡</div><h4>Tezkorlik</h4><p>Push-xabarnoma bilan aksiya; bir bosishda to‘lov (saqlangan karta).</p></div>
+    <div class="feature"><div class="ic">🔐</div><h4>Biometrik tasdiqlash</h4><p>Barmoq izi yoki yuz orqali kirish va to‘lovni tasdiqlash.</p></div>
+    <div class="feature"><div class="ic">🤖</div><h4>Messenjer-tijorat</h4><p>Telegram-bot va kanal orqali katalog, buyurtma va to‘lov.</p></div>
+  </div>
+
+  <h3>Mobil to‘lov usullari</h3>
+  <div class="table-wrap"><div class="cap">6.6-jadval. Mobil to‘lov texnologiyalari</div>
+  <table><thead><tr><th>Usul</th><th>Qanday ishlaydi</th><th>Qayerda qulay</th></tr></thead><tbody>
+    <tr><td>Ilova ichida to‘lov</td><td>Bog‘langan karta bilan ilova ichida to‘lash</td><td>Taksi, yetkazib berish, marketpleys</td></tr>
+    <tr><td>QR-kod (statik)</td><td>Sotuvchining doimiy QR-kodi; summa xaridor tomonidan kiritiladi</td><td>Kichik do‘kon, bozor rastasi</td></tr>
+    <tr><td>QR-kod (dinamik)</td><td>Har bir xarid uchun kassa summasi kiritilgan yangi QR</td><td>Supermarket kassasi, restoran hisobi</td></tr>
+    <tr><td>NFC (kontaktsiz)</td><td>Telefonni terminalga yaqinlashtirish</td><td>Do‘kon, transport</td></tr>
+    <tr><td>Messenjer-bot</td><td>Bot ichida to‘lov formasi</td><td>Telegram-do‘konlar</td></tr>
+  </tbody></table></div>
+
+  <h3>Mini-simulyator: QR orqali to‘lov</h3>
+  <p>Siz kafedasiz. Kassir dinamik QR ko‘rsatdi. Ilovani «oching», QR’ni «skanerlang» va to‘lovni tasdiqlang. Diqqat: soxta QR-stiker ssenariysini ham sinab ko‘ring!</p>
+  <div class="card" id="m06-qr">
+    <style>
+      #m06-qr .m06-ph{max-width:300px;margin:10px auto;border:3px solid var(--text);border-radius:30px;padding:18px 14px;background:var(--surface);min-height:330px;position:relative}
+      #m06-qr .m06-ph:before{content:"";display:block;width:60px;height:5px;border-radius:5px;background:var(--line-2);margin:0 auto 12px}
+      #m06-qr .m06-scr{text-align:center;font-size:.92rem}
+      #m06-qr .m06-qrbox{width:120px;height:120px;margin:12px auto;display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:6px;background:#fff;border:1px solid var(--line)}
+      #m06-qr .m06-qrbox i{background:#111}#m06-qr .m06-qrbox i.o{background:#fff}
+      #m06-qr .m06-pill{display:inline-block;padding:4px 10px;border-radius:99px;font-size:.8rem;background:var(--surface-2);border:1px solid var(--line)}
+    </style>
+    <div class="row" style="justify-content:center"><label><input type="checkbox" class="m06-fake"> Kassadagi QR ustiga begona stiker yopishtirilgan (firibgarlik ssenariysi)</label></div>
+    <div class="m06-ph"><div class="m06-scr"></div></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m06-qr'); if(!w) return;
+    var scr=w.querySelector('.m06-scr'), fake=w.querySelector('.m06-fake');
+    function qr(){ var h=''; for(var i=0;i<49;i++){ h+='<i class="'+(Math.random()<.45?'o':'')+'"></i>'; } return '<div class="m06-qrbox">'+h+'</div>'; }
+    function s0(){ scr.innerHTML='<b>☕ «Bahor» kafesi kassasi</b><p>Hisob: <b>46 000 so‘m</b></p>'+qr()+'<button class="btn sm primary" type="button">📷 Ilovada skanerlash</button>'; scr.querySelector('button').onclick=s1; }
+    function s1(){
+      var f=fake.checked;
+      scr.innerHTML='<span class="m06-pill">To‘lov ilovasi</span><p style="margin-top:14px">Qabul qiluvchi:</p><p><b>'+(f?'«Ali Valiyev» — jismoniy shaxs kartasi 8600 •••• 4417':'«Bahor» MChJ (kafe) ✔ tasdiqlangan sotuvchi')+'</b></p><p>Summa: <b>'+(f?'(o‘zingiz kiriting)':'46 000 so‘m')+'</b></p><div class="row" style="justify-content:center"><button class="btn sm primary" type="button">Tasdiqlash</button><button class="btn sm" type="button">Bekor qilish</button></div>';
+      var b=scr.querySelectorAll('button');
+      b[0].onclick=function(){ scr.innerHTML=f?'<p style="font-size:2rem">😱</p><p><b style="color:var(--bad)">Pul firibgar kartasiga ketdi!</b></p><p>Kafe pulni olmadi — siz yana to‘lashingiz kerak. Belgilar: qabul qiluvchi kafe emas, jismoniy shaxs; summa avtomatik chiqmadi.</p><button class="btn sm" type="button">↺ Qaytadan</button>':'<p style="font-size:2rem">✅</p><p><b style="color:var(--ok)">To‘lov qabul qilindi</b></p><p>Elektron chek ilovada saqlandi. Kassir ekranida ham «to‘landi» yozuvi chiqdi.</p><button class="btn sm" type="button">↺ Qaytadan</button>'; scr.querySelector('button').onclick=s0; if(window.KG) window.KG.toast(f?'Firibgarlik belgisini o‘tkazib yubordingiz':'To‘lov muvaffaqiyatli'); };
+      b[1].onclick=function(){ scr.innerHTML=f?'<p style="font-size:2rem">🛡</p><p><b style="color:var(--ok)">Barakalla! Firibgarlikni payqadingiz.</b></p><p>Qabul qiluvchi nomi kafe emas edi. Kassirga xabar bering.</p><button class="btn sm" type="button">↺ Qaytadan</button>':'<p>To‘lov bekor qilindi. Hisob hali to‘lanmagan.</p><button class="btn sm" type="button">↺ Qaytadan</button>'; scr.querySelector('button').onclick=s0; };
+    }
+    fake.addEventListener('change',s0); s0();
+  })();
+  </script>
+
+  <h3>Afzalliklar va cheklovlar</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--ok)">✓ Afzalliklar</h4><ul><li>Mijozga istalgan vaqtda va joyda yetib borish</li><li>Naqd pulsiz hisob-kitob — shaffoflik, soliq bazasining oqlanishi</li><li>Shaxsiy takliflar va sodiqlik dasturlari</li><li>Kichik biznes uchun arzon start (Telegram-do‘kon, QR)</li></ul></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--bad)">✕ Cheklovlar</h4><ul><li>Kichik ekran — murakkab tovarni ko‘rsatish qiyin</li><li>Mobil internet sifati hududlarda turlicha</li><li>Telefon yo‘qolsa yoki o‘g‘irlansa — xavfsizlik riski</li><li>Firibgarlik (soxta bot, QR, SMS) va raqamli savodxonlik yetishmasligi</li></ul></div>
+  </div>
+  <div class="w-tf" data-title="Tez tekshiruv: 6.5-mavzu"><script type="application/json">
+  [{"s":"Dinamik QR-kodda summa har bir xarid uchun avtomatik kiritilgan bo‘ladi.","a":true,"e":"Dinamik QR kassa tomonidan aniq bitim uchun yaratiladi; statik QR’da summani xaridor o‘zi kiritadi."},
+   {"s":"Mobil-tijorat elektron tijoratdan butunlay mustaqil, alohida soha.","a":false,"e":"U elektron tijoratning mobil qurilmalar orqali amalga oshiriladigan shakli."},
+   {"s":"QR orqali to‘lashdan oldin qabul qiluvchi nomini tekshirish kerak.","a":true,"e":"Soxta QR-stiker pulni firibgar hisobiga yo‘naltirishi mumkin."},
+   {"s":"Geolokatsiyaga asoslangan xizmatlar mobil-tijoratning o‘ziga xos imkoniyati.","a":true,"e":"Telefon foydalanuvchi joylashuvini biladi — yaqin atrofdagi takliflar shunga asoslanadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Noto‘g‘ri fikr</th><th>Nega noto‘g‘ri</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>«Elektron biznes = elektron tijorat»</td><td>Tijorat — faqat sotish-sotib olish</td><td>E-biznes kengroq: ERP, CRM, ta’minot, hujjat aylanishi + e-tijorat</td></tr>
+    <tr><td>«To‘lov muvaffaqiyatli — demak, pul sotuvchida»</td><td>Avtorizatsiya pulni faqat band qiladi</td><td>Pul kliring va hisob-kitobdan keyin sotuvchi hisobiga tushadi</td></tr>
+    <tr><td>«OLX’da sotish — B2C»</td><td>Sotuvchi korxona emas, jismoniy shaxs</td><td>Shaxsdan shaxsga — C2C (platforma vositachi)</td></tr>
+    <tr><td>«Narx − tannarx = foyda»</td><td>Komissiya, yetkazish, qaytarish, reklama hisobga olinmagan</td><td>Birlik iqtisodiyotini to‘liq hisoblang</td></tr>
+    <tr><td>«Bosishlar ko‘p — reklama muvaffaqiyatli»</td><td>Bosish hali xarid emas</td><td>Konversiya, CAC va ROMI ni o‘lchang</td></tr>
+    <tr><td>«SMS-kodni bank xodimiga aytsa bo‘ladi»</td><td>Bank hech qachon kod so‘ramaydi</td><td>Kod — to‘lovga imzo; hech kimga aytilmaydi</td></tr>
+    <tr><td>«Internet-treydingda daromad kafolatlangan»</td><td>Birjada narx ham ko‘tariladi, ham tushadi</td><td>Kafolat va’dasi — firibgarlik belgisi; faqat litsenziyali broker</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li><b>Elektron bozor</b> — sotuvchi va xaridor tarmoq orqali uchrashadigan makon; turlari: sotuvchiga, xaridorga yo‘naltirilgan va vositachi.</li>
+    <li><b>Raqamli tovar</b> — chegaraviy xarajati nolga yaqin; narx qiymatga qarab belgilanadi.</li>
+    <li><b>Karta to‘lovi</b>: xaridor → sotuvchi → shlyuz → protsessing → emitent (avtorizatsiya) → kliring → ekvayer → sotuvchi.</li>
+    <li><b>E-biznes ⊃ e-tijorat</b>; modellar: B2B, B2C, C2C, C2B, B2G, G2C.</li>
+    <li><b>Metrikalar</b>: CTR, CPC, CR, CAC, ROMI.</li>
+    <li><b>M-tijorat</b>: hamma joyda, shaxsiy, geolokatsiya; QR/NFC; xavf — firibgarlik.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">🛍</span><b>Marketpleys</b>Sotuvchi B2C, platforma — vositachi elektron bozor, daromadi — komissiya.</div>
+    <div><span class="e">🚕</span><b>Taksi ilovasi</b>Mobil-tijorat + geolokatsiya + ilova ichida to‘lov.</div>
+    <div><span class="e">🏛</span><b>my.gov.uz</b>G2C: davlat xizmatlari va to‘lovlar onlayn.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Emitent bank — sotuvchiga to‘lov qabul qilish xizmatini ko‘rsatuvchi bank.","a":false,"e":"Bu ekvayer bank. Emitent — xaridorga kartani chiqargan bank."},
+   {"s":"Frilanserning kompaniyaga xizmat sotishi C2B modeliga misol.","a":true,"e":"Iste’molchi (jismoniy shaxs) biznesga qiymat taklif qiladi."},
+   {"s":"CAC = marketing xarajati ÷ yangi mijozlar soni.","a":true,"e":"Bitta mijozni jalb qilish qanchaga tushganini ko‘rsatadi."},
+   {"s":"ROMI manfiy bo‘lsa, reklama o‘zini oqlagan.","a":false,"e":"Manfiy ROMI — reklamadan olingan yalpi foyda xarajatni qoplamagan."},
+   {"s":"Obuna — daromad modellaridan biri.","a":true,"e":"Mijoz davriy to‘lov qiladi (striming, SaaS)."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="6-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Elektron biznes va elektron tijorat o‘rtasidagi munosabat qanday?","o":["Elektron tijorat — elektron biznesning bir qismi","Ular aynan bir xil","Elektron biznes — elektron tijoratning bir qismi","Ular bir-biriga bog‘liq emas"],"a":0,"e":"E-biznes korxonaning barcha raqamli jarayonlarini, e-tijorat esa faqat sotish-sotib olishni qamraydi."},
+   {"q":"Quyidagilardan qaysi biri sof raqamli (elektron) tovar?","o":["Onlayn kursga kirish huquqi","Marketpleysdan olingan kitob","Kuryer olib kelgan pitsa","Onlayn buyurtma qilingan muzlatkich"],"a":0,"e":"Mahsulot ham, yetkazish ham raqamli."},
+   {"q":"Onlayn karta to‘lovida to‘lovni tasdiqlash yoki rad etish qarorini kim qabul qiladi?","o":["Emitent bank","Sotuvchi","Ekvayer bank","To‘lov shlyuzi"],"a":0,"e":"Kartani chiqargan bank mablag‘ va karta holatini tekshiradi."},
+   {"q":"«Avtorizatsiya» bosqichida nima sodir bo‘ladi?","o":["Summa xaridor hisobida band qilinadi","Pul darhol sotuvchi hisobiga tushadi","Tovar yetkaziladi","Karta yangi chiqariladi"],"a":0,"e":"Haqiqiy o‘tkazma keyinroq — kliringda."},
+   {"q":"Davlat xizmatlari portali orqali jarima to‘lash qaysi model?","o":["G2C","B2G","C2C","B2B"],"a":0,"e":"Davlat → fuqaro."},
+   {"q":"Talaba ishlatilgan velosipedini e’lonlar saytida boshqa shaxsga sotdi. Model?","o":["C2C","B2C","C2B","B2B"],"a":0,"e":"Iste’molchidan iste’molchiga."},
+   {"q":"10 000 ko‘rsatish, 250 bosish. CTR nechaga teng?","o":["2,5%","25%","0,25%","40%"],"a":0,"e":"250 ÷ 10 000 × 100% = 2,5%."},
+   {"q":"Reklamaga 2 000 000 so‘m sarflanib, 40 ta yangi mijoz keldi. CAC?","o":["50 000 so‘m","80 000 so‘m","20 000 so‘m","500 000 so‘m"],"a":0,"e":"2 000 000 ÷ 40 = 50 000 so‘m."},
+   {"q":"Internet-treyding bilan bog‘liq to‘g‘ri fikr qaysi?","o":["Investor broker terminali orqali birjada qimmatli qog‘oz bilan savdo qiladi","Daromad doim kafolatlangan","Brokerning litsenziyasi muhim emas","Bu faqat kommunal to‘lov xizmati"],"a":0,"e":"Bu investitsiya faoliyati, xavf bor; faqat litsenziyali broker orqali."},
+   {"q":"Mobil-tijoratning o‘ziga xos imkoniyati qaysi?","o":["Joylashuvga (geolokatsiyaga) asoslangan xizmatlar","Faqat naqd pulda to‘lash","Faqat ish soatlarida ishlash","Katta ekranda katalog"],"a":0,"e":"Telefon foydalanuvchi joylashuvini biladi — yaqin atrofdagi takliflar."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Elektron bozor nima va u an’anaviy bozordan nimasi bilan farq qiladi?</summary><p>Tarmoq orqali tovar, xizmat va axborot ayirboshlanadigan virtual makon. Farqlari: 24/7 ishlash, hududiy cheklov yo‘qligi, narx shaffofligi, xaridor haqida ko‘p ma’lumot, boshqacha tranzaksiya xarajatlari.</p></details>
+    <details class="qa"><summary>Elektron bozorning qanday turlarini bilasiz?</summary><p>Sotuvchiga yo‘naltirilgan (brend do‘koni), xaridorga yo‘naltirilgan (elektron tender), vositachi/neytral (marketpleys, e’lonlar sayti, birja).</p></details>
+    <details class="qa"><summary>Raqamli tovarning iqtisodiy xususiyatlari qanday?</summary><p>Birinchi nusxa qimmat, keyingilari deyarli tekin (chegaraviy xarajat ≈ 0); oson nusxalanadi; darhol yetkaziladi; narx qiymatga qarab belgilanadi.</p></details>
+    <details class="qa"><summary>Onlayn karta to‘lovi ishtirokchilarini sanang.</summary><p>Xaridor, sotuvchi, to‘lov shlyuzi (to‘lov xizmati), protsessing markazi (to‘lov tizimi), emitent bank, ekvayer bank.</p></details>
+    <details class="qa"><summary>Avtorizatsiya va kliringning farqi nimada?</summary><p>Avtorizatsiya — bir zumda mablag‘ni tekshirib band qilish; kliring va hisob-kitob — keyinroq pulning banklar o‘rtasida haqiqiy o‘tkazilishi.</p></details>
+    <details class="qa"><summary>Elektron biznes va elektron tijoratni farqlang.</summary><p>E-biznes korxonaning barcha jarayonlarini raqamlashtirish (ERP, CRM, SCM, hujjat aylanishi), e-tijorat — uning sotish-sotib olish qismi.</p></details>
+    <details class="qa"><summary>B2B, B2C, C2C, C2B, B2G, G2C modellariga bittadan misol keltiring.</summary><p>B2B — zavod supermarketga ulgurji; B2C — brend internet-do‘koni; C2C — OLX’da sotish; C2B — frilanser kompaniyaga; B2G — davlat tenderi; G2C — my.gov.uz xizmati.</p></details>
+    <details class="qa"><summary>Internet-banking jismoniy va yuridik shaxslarga qanday imkoniyat beradi?</summary><p>Qoldiq va ko‘chirma, o‘tkazma, to‘lovlar, omonat va kredit; korxonalarga — elektron imzoli to‘lov topshiriqnomalari, ish haqi loyihasi, buxgalteriya bilan integratsiya.</p></details>
+    <details class="qa"><summary>CTR, CR, CAC va ROMI qanday hisoblanadi?</summary><p>CTR = bosish ÷ ko‘rsatish; CR = xarid ÷ tashrif; CAC = marketing xarajati ÷ yangi mijozlar; ROMI = (marketingdan yalpi foyda − xarajat) ÷ xarajat (foizda).</p></details>
+    <details class="qa"><summary>Mobil-tijoratning afzallik va cheklovlarini ayting.</summary><p>Afzallik: hamma joyda, shaxsiylashtirish, geolokatsiya, tezkor to‘lov. Cheklov: kichik ekran, internet sifati, qurilma yo‘qolishi xavfi, firibgarlik.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim topshirig‘i (6 soat): <b>«Elektron biznes va elektron tijorat tushunchalarini taqqoslang. B2B, B2C, C2C va C2B modellarini tushuntiring. Elektron to‘lov tizimlarining ishlash mexanizmini o‘rganing. Internet-banking, Internet-marketing, Internet-sug‘urta va Internet-treyding xizmatlarini tahlil qiling. Mobil tijoratning afzallik va cheklovlarini aniqlang. Shartli elektron biznes loyihasini ishlab chiqing. Yakuniy mahsulot: “Elektron biznes loyihasi”: • biznes modeli; • maqsadli mijozlar; • elektron to‘lov; • marketing; • mobil ilova/web-platforma konsepsiyasi; • daromad modeli.»</b></p>
+  <p>Ma’ruzadan keyingi bosqich — <b>tahliliy qism</b> (loyihaning o‘zi 6-amaliy mashg‘ulotda quriladi):</p>
+  <ol class="num-list">
+    <li>E-biznes va e-tijoratni taqqoslovchi jadval tuzing (kamida 6 mezon).</li>
+    <li>B2B, B2C, C2C, C2B modellarining har biriga O‘zbekistondagi bittadan real platforma turini toping va ishtirokchilarini ko‘rsating.</li>
+    <li>Variantingizdagi xizmat bo‘yicha onlayn to‘lov yo‘lini sxema (blok-sxema yoki SVG/rasm) shaklida chizing: kim, qaysi tartibda, qanday ma’lumot uzatadi.</li>
+    <li>Variantingizga mos Internet-xizmatni (banking/marketing/sug‘urta/treyding) afzallik–xavf jadvali bilan tahlil qiling.</li>
+    <li>Mobil-tijoratning shu biznes uchun 3 ta afzalligi va 3 ta cheklovini yozing.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq (tahlil obyekti)"><script type="application/json">
+  ["Kiyim-kechak sotuvchi Telegram-do‘kon","Shahar ichida oziq-ovqat yetkazib berish xizmati","Onlayn ingliz tili kurslari (raqamli tovar)","Qishloq xo‘jaligi mahsulotlarini ulgurji sotuvchi B2B portal","Ishlatilgan avtomobillar e’lonlari platformasi (C2C)","Frilanserlar (dizayn, tarjima) platformasi (C2B)","Kitob do‘konining internet-do‘koni","Kinoteatr chiptalarini onlayn sotish xizmati","Qurilish materiallarini davlat xaridlarida taklif qiluvchi firma (B2G)","Mobil o‘yin ichidagi xaridlar (freemium)","Uy-joy ijarasi e’lonlari xizmati","Onlayn avtosug‘urta polisi sotuvchi sug‘urta kompaniyasi"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>E-biznes/e-tijorat taqqoslash jadvali va modellar tahlili to‘g‘ri, real misollar bilan</td><td>1,5</td></tr>
+    <tr><td>To‘lov yo‘li sxemasi barcha ishtirokchilar va bosqichlar bilan to‘g‘ri</td><td>1,5</td></tr>
+    <tr><td>Internet-xizmat va mobil-tijorat tahlili (afzallik–xavf) asoslangan</td><td>1</td></tr>
+    <tr><td>Rasmiylashtirish: manbalar, shartli raqamlar belgilangan, uydirma statistika yo‘q</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Elektron bozor</b>Virtual makon: 24/7, hududsiz, narx shaffof; uch turi — sotuvchi, xaridor, vositachi.</div>
+    <div><b>Raqamli tovar</b>Nusxasi deyarli tekin, narx qiymatga qarab, himoya — litsenziya va obuna.</div>
+    <div><b>To‘lov zanjiri</b>Shlyuz → protsessing → emitent (avtorizatsiya) → kliring → ekvayer → sotuvchi.</div>
+    <div><b>SMS-kod = imzo</b>3-D Secure egani tasdiqlaydi; kodni hech kimga aytmang.</div>
+    <div><b>E-biznes ⊃ e-tijorat</b>Modellar: B2B, B2C, C2C, C2B, B2G, G2C; daromad: komissiya, obuna, reklama, freemium.</div>
+    <div><b>Birlik iqtisodiyoti</b>Foyda = narx − tannarx − komissiya − yetkazish − qaytarish − reklama.</div>
+    <div><b>Internet-xizmatlar</b>Banking, treyding, sug‘urta, marketing — tezlik va arzonlik, lekin firibgarlik xavfi.</div>
+    <div><b>M-tijorat</b>Hamma joyda, shaxsiy, geolokatsiya; QR/NFC; qabul qiluvchini doim tekshiring.</div>
+  </div>
+</section>

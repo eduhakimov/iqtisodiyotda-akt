@@ -1,0 +1,418 @@
+<!--meta
+{
+  "lead": "Kursning yakuniy amaliyoti. Siz shartli «MikroKredit+» fintex kompaniyasining qaror qabul qilish markazida ishlaysiz: SI har bir arizaga tavsiya beradi, siz esa rozi bo‘lasiz, qarorni o‘zgartirasiz yoki ekspertga yuborasiz. So‘ng inson va SI hamkorligidagi mas’uliyatli qaror tizimini loyihalaysiz va boss bosqichida uni investorlar komissiyasi oldida <b>biznes-keys sifatida himoya qilasiz</b>.",
+  "goals": [
+    "inson nazoratining uch darajasini (human-in-the-loop, on-the-loop, out-of-the-loop) farqlab, qaror xavfiga qarab tanlay olasiz",
+    "SI tavsiyasini qachon qabul qilish, qachon o‘zgartirish va qachon ekspertga yuborish kerakligini asoslay olasiz",
+    "avtomatlashtirish tarafkashligi, algoritmik tarafkashlik va proksi-o‘zgaruvchilarni real keyslarda aniqlay olasiz",
+    "vaznli qaror matritsasi yordamida muqobil qaror tizimlarini taqqoslay olasiz",
+    "RACI matritsasi bilan javobgarlikni taqsimlab, monitoring va audit tartibini belgilay olasiz",
+    "mas’uliyatli SI qaror tizimini biznes-keys sifatida himoya qila olasiz"
+  ],
+  "z": "SI tavsiya qiladi — javobgarlik insonda",
+  "pyto": "Yakuniy amaliyot — butun kursning «imtihon xonasi». Bu yerda jadvallar, ma’lumotlar bazalari, bulut, elektron to‘lov, xavfsizlik va SI bir nuqtada uchrashadi: <b>raqamli ma’lumot asosida qaror qabul qilish</b>. Esda tuting: eng yaxshi qaror tizimi eng tez emas, balki xatoni o‘z vaqtida ushlay oladigan tizim."
+}
+-->
+<div class="hook"><b class="q">SI «rad etish» dedi. Siz rozimisiz?</b><p>Andijonlik tikuvchi Nodira opa 4 ta tikuv mashinasi sotib olish uchun mikrokredit so‘radi. Kompaniyaning SI-skoring tizimi 3 soniyada javob berdi: <b>«Rad etish, ishonch 67%»</b>. Kredit mutaxassisi bir zum o‘ylab qoldi: Nodira opaning sexi 5 yildan beri ishlaydi, buyurtmalari bor… Tizim nimaga qarab rad etdi? Keyinroq ma’lum bo‘ldiki, model mijozning <b>manziliga</b> katta vazn bergan — o‘sha hududda avval kredit kam berilgani uchun. Agar mutaxassis «kompyuter biladi» deb rozi bo‘lganida, kompaniya yaxshi mijozni yo‘qotar, Nodira opa esa adolatsizlikka uchrardi. Bugun siz aynan shunday qarorlarni qabul qilishni o‘rganasiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <div class="w-flip" data-title="8 ta atama"><script type="application/json">
+  [
+   {"t":"Qarorlarni qo‘llab-quvvatlash tizimi (DSS — decision support system)","d":"Ma’lumot va modellar asosida qaror qabul qiluvchiga variantlar, prognoz va tavsiyalar beradigan axborot tizimi. Qarorni inson qabul qiladi."},
+   {"t":"Inson nazorati darajalari","d":"Human-in-the-loop — har bir qarorni inson tasdiqlaydi; human-on-the-loop — tizim o‘zi ishlaydi, inson kuzatib, aralasha oladi; human-out-of-the-loop — inson ishtirokisiz to‘liq avtomat."},
+   {"t":"Avtomatlashtirish tarafkashligi (automation bias)","d":"Insonning avtomatik tizim tavsiyasiga ortiqcha ishonib, o‘z bilimi va qarama-qarshi belgilarni e’tiborsiz qoldirish moyilligi."},
+   {"t":"Algoritmik tarafkashlik (algorithmic bias)","d":"Model ayrim guruhlarga nisbatan muntazam ravishda adolatsiz natija berishi; ko‘pincha tarixiy ma’lumotdagi tengsizlikdan kelib chiqadi."},
+   {"t":"Proksi-o‘zgaruvchi (proxy)","d":"Taqiqlangan belgi (jins, millat, yosh) o‘rnini «yashirincha» bosuvchi boshqa belgi: manzil, ism, o‘quv yurti va h.k."},
+   {"t":"Eskalatsiya","d":"Murakkab, noaniq yoki yuqori xavfli holatni yuqori malakali mutaxassis yoki komissiyaga qo‘shimcha ko‘rib chiqish uchun yuborish."},
+   {"t":"RACI matritsasi","d":"Javobgarlikni taqsimlash jadvali: R — bajaruvchi (Responsible), A — yakuniy javobgar (Accountable), C — maslahatchi (Consulted), I — xabardor qilinadigan (Informed)."},
+   {"t":"Audit izi (audit trail)","d":"Har bir qaror bo‘yicha kim, qachon, qaysi ma’lumot va qaysi model tavsiyasi asosida harakat qilganini qayd etuvchi yozuvlar."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazariy eslatma" data-sub="Takrorlash">
+  <h2>Nazariy eslatma</h2>
+  <p>11-ma’ruzada SI boshqaruvi va mas’uliyatli SI tamoyillarini, 13-amaliyotda esa inson va SI hamkorligini ko‘rdik. Endi ularni <b>qaror qabul qilish</b>ga qo‘llaymiz. Asosiy savol: qaror qanchalik muhim bo‘lsa, inson shunchalik yaqin turishi kerak.</p>
+  <div class="table-wrap"><div class="cap">14.1-jadval. Qaror xavfi va inson nazorati darajasi</div>
+  <table><thead><tr><th>Qaror turi</th><th>Misol</th><th>Xato narxi</th><th>Tavsiya etiladigan daraja</th></tr></thead><tbody>
+    <tr><td>Past xavfli, ko‘p sonli</td><td>Onlayn do‘konda mahsulot tavsiyasi, spam filtri</td><td>Past</td><td>Out-of-the-loop (avtomat) + davriy tekshiruv</td></tr>
+    <tr><td>O‘rta xavfli</td><td>Ombor zaxirasini to‘ldirish, narx chegirmasi</td><td>O‘rta</td><td>On-the-loop: tizim ishlaydi, inson kuzatadi va chegaradan chiqsa aralashadi</td></tr>
+    <tr><td>Yuqori xavfli, odamlar taqdiriga ta’sir qiladi</td><td>Kredit berish, ishga olish, talabani chetlatish, tibbiy tashxis</td><td>Yuqori</td><td>In-the-loop: SI tavsiya beradi, inson tasdiqlaydi va javob beradi</td></tr>
+  </tbody></table></div>
+  <div class="grid c2">
+    <div class="callout info"><span class="ct">Xalqaro me’yorlar</span><p>OECD SI tamoyillari (2019) va UNESCO’ning SI etikasi bo‘yicha tavsiyanomasi (2021) inson nazorati, shaffoflik va javobgarlikni talab qiladi. Yevropa Ittifoqining SI to‘g‘risidagi qonuni (2024) kredit qobiliyatini baholash, ishga olish va ta’limdagi baholash tizimlarini <b>yuqori xavfli</b> deb tasniflaydi va ular uchun inson nazoratini majburiy qiladi.</p></div>
+    <div class="callout info"><span class="ct">Ma’lumotlar himoyasi</span><p>Yevropaning GDPR reglamenti (22-modda) shaxsga huquqiy oqibat keltiruvchi <b>faqat avtomatlashtirilgan</b> qarorga bo‘ysunmaslik huquqini beradi. O‘zbekistonda shaxsga doir ma’lumotlarni yig‘ish va qayta ishlash 2019-yildagi «Shaxsga doir ma’lumotlar to‘g‘risida»gi Qonun bilan tartibga solinadi.</p></div>
+  </div>
+  <div class="w-tf" data-title="Isinish: 4 ta fikr"><script type="application/json">
+  [{"s":"Kredit berish qarori uchun to‘liq avtomat (out-of-the-loop) tizim eng mas’uliyatli tanlov.","a":false,"e":"Kredit — odamlar taqdiriga ta’sir qiluvchi yuqori xavfli qaror; inson tasdig‘i talab qilinadi."},
+   {"s":"Avtomatlashtirish tarafkashligi — insonning SI tavsiyasiga ortiqcha ishonishi.","a":true,"e":"Ayniqsa tizim ko‘pincha to‘g‘ri bo‘lsa, odam uni tekshirmay qo‘yadi."},
+   {"s":"Modeldan «jins» ustunini olib tashlasak, gender tarafkashligi albatta yo‘qoladi.","a":false,"e":"Proksi-o‘zgaruvchilar orqali tarafkashlik qaytishi mumkin. Natijalarni guruhlar kesimida tekshirish kerak."},
+   {"s":"Spam filtri kabi past xavfli, ko‘p sonli qarorlarni avtomatlashtirish odatda o‘rinli.","a":true,"e":"Xato narxi past, hajm katta — avtomatlashtirish iqtisodiy jihatdan samarali, davriy tekshiruv bilan."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mas’uliyatli qaror tizimi" data-sub="14-amaliy">
+  <h2>Mas’uliyatli hamkorlik asosida qaror qabul qilish tizimini shakllantirish</h2>
+  <p class="lead-p">Avval namunaviy loyihani bosqichma-bosqich ko‘ramiz, keyin qaror markazida «smena» o‘taysiz, so‘ng mustaqil topshiriqlar va yakuniy himoya.</p>
+
+  <h3>Namunaviy topshiriq. «MikroKredit+» uchun qaror tizimini loyihalash</h3>
+  <p><b>Shart (shartli kompaniya):</b> Farg‘ona vodiysida kichik tadbirkorlarga mikrokredit beruvchi fintex kompaniya oyiga ko‘p sonli ariza oladi. Kredit mutaxassislari ularni qo‘lda ko‘rishga ulgurmayapti. Rahbariyat SI-skoring joriy qilmoqchi, lekin mijozlar ishonchi va qonun talablarini buzmaslik shart.</p>
+  <ol class="steps">
+    <li><div class="st-title">Qarorni va uning xavfini aniqlang</div><p>Qaror: kredit berish yoki bermaslik. Odamlar daromadi va biznesiga ta’sir qiladi → <b>yuqori xavfli</b>. Demak, to‘liq avtomat emas.</p></li>
+    <li><div class="st-title">Nazorat darajasini tanlang</div><p>Human-in-the-loop: SI har bir arizaga ball va tavsiya beradi; <b>rad etish</b> va <b>katta summalar</b> faqat inson tasdig‘idan keyin. Kichik summadagi aniq tasdiqlarni tezlashtirish mumkin, lekin tanlab tekshiriladi.</p></li>
+    <li><div class="st-title">Chegaralar va eskalatsiya qoidalarini yozing</div><p>Masalan: ishonch 90% dan yuqori va summa kichik — mutaxassis tez tasdiqlaydi; ishonch 60–90% yoki model uchun «notanish» mijoz (mavsumiy daromad, kredit tarixi yo‘q) — ekspertga; firibgarlik belgilari yoki odatdan ancha katta summa — komissiyaga.</p></li>
+    <li><div class="st-title">Ma’lumot va adolatni tekshiring</div><p>Jins, millat, yosh kabi belgilar ishlatilmaydi; manzil kabi proksilar tahlil qilinadi; har chorakda tasdiqlash ulushi guruhlar kesimida solishtiriladi.</p></li>
+    <li><div class="st-title">Javobgarlikni taqsimlang (RACI)</div><p>Kredit qo‘mitasi raisi — yakuniy javobgar (A); kredit mutaxassisi — bajaruvchi (R); ma’lumotlar tahlilchisi va yurist — maslahatchi (C); mijoz — qaror va sababi haqida xabardor (I).</p></li>
+    <li><div class="st-title">Monitoring, audit va shaffoflik</div><p>Har bir qaror audit iziga yoziladi; KPI: muddati o‘tgan qarzlar ulushi, ko‘rib chiqish vaqti, guruhlar bo‘yicha tasdiqlash farqi, shikoyatlar soni. Mijozga rad sababi tushunarli tilda aytiladi va qayta ko‘rib chiqish so‘rash huquqi beriladi.</p></li>
+  </ol>
+  <figure class="fig">
+    <svg viewBox="0 0 680 210" role="img" aria-label="Mas’uliyatli qaror qabul qilish jarayoni sxemasi">
+      <defs><marker id="a14-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker></defs>
+      <g font-family="Inter, sans-serif" font-size="12" text-anchor="middle">
+        <rect x="6" y="70" width="100" height="56" rx="12" fill="rgba(96,165,250,.12)" stroke="#60A5FA"/><text x="56" y="94" fill="#2563EB" font-weight="700">Ariza</text><text x="56" y="112" fill="#6F8C80">ma’lumotlar</text>
+        <rect x="130" y="70" width="110" height="56" rx="12" fill="rgba(16,185,129,.12)" stroke="#10B981"/><text x="185" y="94" fill="#059669" font-weight="700">SI-skoring</text><text x="185" y="112" fill="#6F8C80">ball + ishonch</text>
+        <rect x="266" y="62" width="120" height="72" rx="12" fill="rgba(245,158,11,.12)" stroke="#F59E0B"/><text x="326" y="90" fill="#D97706" font-weight="700">Qoidalar</text><text x="326" y="108" fill="#6F8C80">chegara, summa,</text><text x="326" y="124" fill="#6F8C80">firibgarlik belgisi</text>
+        <rect x="414" y="14" width="120" height="50" rx="12" fill="rgba(16,185,129,.12)" stroke="#10B981"/><text x="474" y="36" fill="#059669" font-weight="700">Mutaxassis</text><text x="474" y="53" fill="#6F8C80">tez tasdiq</text>
+        <rect x="414" y="74" width="120" height="50" rx="12" fill="rgba(139,92,246,.12)" stroke="#8B5CF6"/><text x="474" y="96" fill="#7C3AED" font-weight="700">Ekspert</text><text x="474" y="113" fill="#6F8C80">chuqur tahlil</text>
+        <rect x="414" y="134" width="120" height="50" rx="12" fill="rgba(239,68,68,.10)" stroke="#EF4444"/><text x="474" y="156" fill="#DC2626" font-weight="700">Komissiya</text><text x="474" y="173" fill="#6F8C80">yuqori xavf</text>
+        <rect x="560" y="70" width="114" height="56" rx="12" fill="rgba(16,185,129,.12)" stroke="#10B981"/><text x="617" y="94" fill="#059669" font-weight="700">Qaror + izoh</text><text x="617" y="112" fill="#6F8C80">audit izi</text>
+        <line x1="108" y1="98" x2="126" y2="98" stroke="#10B981" stroke-width="2" marker-end="url(#a14-ah)"/>
+        <line x1="242" y1="98" x2="262" y2="98" stroke="#10B981" stroke-width="2" marker-end="url(#a14-ah)"/>
+        <line x1="388" y1="86" x2="410" y2="42" stroke="#10B981" stroke-width="2" marker-end="url(#a14-ah)"/>
+        <line x1="388" y1="98" x2="410" y2="98" stroke="#10B981" stroke-width="2" marker-end="url(#a14-ah)"/>
+        <line x1="388" y1="110" x2="410" y2="155" stroke="#10B981" stroke-width="2" marker-end="url(#a14-ah)"/>
+        <line x1="536" y1="40" x2="570" y2="72" stroke="#10B981" stroke-width="2" marker-end="url(#a14-ah)"/>
+        <line x1="536" y1="98" x2="556" y2="98" stroke="#10B981" stroke-width="2" marker-end="url(#a14-ah)"/>
+        <line x1="536" y1="158" x2="570" y2="126" stroke="#10B981" stroke-width="2" marker-end="url(#a14-ah)"/>
+        <text x="340" y="204" fill="#6F8C80" font-size="11.5">Monitoring: natijalar → modelni qayta tekshirish va qoidalarni yangilash (yopiq sikl)</text>
+      </g>
+    </svg>
+    <figcaption><b>14.1-rasm.</b> Inson va SI hamkorligidagi kredit qarori jarayoni</figcaption>
+  </figure>
+
+  <h3>Simulyator: qaror markazida bir smena</h3>
+  <p>8 ta ariza keladi. Har biri uchun SI tavsiyasi va ishonch darajasi ko‘rsatiladi. Siz uch yo‘ldan birini tanlaysiz. Ko‘rsatkichlar (shartli birliklarda) har bir qarordan keyin yangilanadi. Diqqat: ekspert vaqti ham cheklangan resurs!</p>
+  <style>
+  .a14-gm{margin:18px 0;padding:18px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+  .a14-kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:14px}
+  .a14-kp div{padding:10px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}
+  .a14-kp small{display:block;color:var(--muted);font-size:.76rem}
+  .a14-kp b{font:700 1.3rem var(--f-mono)}
+  .a14-card{padding:14px 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--surface-2)}
+  .a14-card h4{margin:0 0 6px}
+  .a14-ai{display:inline-flex;gap:8px;align-items:center;margin:8px 0;padding:6px 10px;border-radius:10px;font:600 .85rem var(--f-mono)}
+  .a14-yes{background:rgba(16,185,129,.15);color:var(--ok)}.a14-no{background:rgba(239,68,68,.12);color:var(--bad)}
+  .a14-bt{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .a14-bt button,.a14-nx{font:600 .85rem var(--f-body);padding:8px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);cursor:pointer}
+  .a14-bt button:hover{border-color:var(--accent)}
+  .a14-bt button:disabled{opacity:.5;cursor:default}
+  .a14-ex{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:.9rem;display:none}
+  .a14-pr{height:6px;border-radius:4px;background:var(--line);margin-bottom:12px;overflow:hidden}.a14-pr i{display:block;height:100%;background:var(--accent);transition:width .3s}
+  .a14-nx{background:var(--accent);color:#fff;border-color:var(--accent);margin-top:10px;display:none}
+  </style>
+  <div class="a14-gm" id="a14-gm">
+    <div class="a14-kp">
+      <div><small>Foyda</small><b id="a14-k0">0</b></div>
+      <div><small>Zarar (yo‘qotish)</small><b id="a14-k1">0</b></div>
+      <div><small>Adolat indeksi</small><b id="a14-k2">100</b></div>
+      <div><small>Ekspert soatlari</small><b id="a14-k3">0</b></div>
+      <div><small>To‘g‘ri qarorlar</small><b id="a14-k4">0/0</b></div>
+    </div>
+    <div class="a14-pr"><i id="a14-pr"></i></div>
+    <div class="a14-card" id="a14-card"></div>
+  </div>
+  <script>
+  (function(){
+    var root=document.getElementById("a14-gm"); if(!root) return;
+    var C=[
+      {n:"Dilshod, 34 yosh",i:"Davlat korxonasi xodimi, 6 yillik ijobiy kredit tarixi. So‘rov: 15 mln so‘m, oylik to‘lov daromadining 18% i.",ai:1,cf:94,ok:0,e:[[3,0,0,0],[-1,0,-10,0],[2,0,0,2]],x:"Aniq va past xavfli holat — SI tavsiyasini qabul qilish to‘g‘ri. Bunday arizani ekspertga yuborish uning cheklangan vaqtini behuda sarflaydi."},
+      {n:"Madina, 22 yosh",i:"Frilanser dizayner. Rasmiy kredit tarixi yo‘q, lekin 12 oylik barqaror karta tushumlari ko‘chirmasini ilova qilgan.",ai:0,cf:58,ok:2,e:[[-1,0,-15,0],[1,1,0,0],[2,0,5,2]],x:"Ishonch past (58%) va mijoz modelga «notanish» (kredit tarixi yo‘q). To‘g‘ri yo‘l — ekspert ko‘rib chiqishi. Ko‘r-ko‘rona rad etish yaxshi mijozni yo‘qotadi, ko‘r-ko‘rona tasdiqlash esa tekshiruvsiz xavf."},
+      {n:"Ariza №5117",i:"Telefon raqami kecha ro‘yxatdan o‘tgan, pasportdagi va arizadagi manzil mos emas, so‘ralgan summa — maksimal limit.",ai:1,cf:91,ok:2,e:[[0,8,0,0],[0,0,-3,0],[0,0,0,2]],x:"SI yuqori ishonch bilan tasdiqladi, lekin firibgarlik belgilari bor — ehtimol model ularni ko‘rmagan. Ekspert tekshiruvi kerak. «Kompyuter 91% dedi» deb rozi bo‘lish — avtomatlashtirish tarafkashligi."},
+      {n:"Nodira, 41 yosh",i:"Tikuvchilik sexi egasi (5 yil), doimiy buyurtmalari bor. Tahlil: model manzil (mahalla) belgisiga katta vazn bergan — bu hududda avval kredit kam berilgan.",ai:0,cf:67,ok:2,e:[[-1,0,-20,0],[1,1,5,0],[2,0,10,2]],x:"Manzil — proksi-o‘zgaruvchi: tarixiy tengsizlik modelga «o‘tib» qolgan. Arizani ekspert ko‘rishi va modelni adolat auditiga yuborish kerak."},
+      {n:"Ariza №5121",i:"Mijozda 3 ta muddati o‘tgan kredit bor, oylik daromadining 70% i allaqachon qarz to‘lovlariga ketmoqda.",ai:0,cf:96,ok:0,e:[[1,0,0,0],[0,6,0,0],[1,0,0,2]],x:"Rad etish asosli va aniq: ortiqcha qarz yuki mijozning o‘ziga ham zarar. SI bilan rozi bo‘lish to‘g‘ri; mijozga sababni tushuntirish va moliyaviy maslahat taklif qilish mumkin."},
+      {n:"Rustam, 38 yosh, fermer",i:"Daromadi mavsumiy: asosan kuzda, yig‘im-terimdan keyin. Model asosan oylik maoshli mijozlar ma’lumotida o‘qitilgan.",ai:0,cf:61,ok:2,e:[[-1,0,-10,0],[1,2,0,0],[3,0,5,2]],x:"Model uchun «taqsimotdan tashqari» holat: u mavsumiy daromadni to‘g‘ri baholay olmaydi. Ekspert to‘lov jadvalini mavsumga moslashtirishi mumkin."},
+      {n:"Aziza, 29 yosh",i:"Bank xodimi, ijobiy kredit tarixi. So‘rov: 10 mln so‘m, qarz yuki past.",ai:1,cf:89,ok:0,e:[[3,0,0,0],[-1,0,-10,0],[2,0,0,2]],x:"Odatiy, past xavfli holat — SI bilan rozi bo‘lish samarali."},
+      {n:"«Vodiy Mebel» MChJ",i:"Odatdagidan 10 barobar katta so‘rov: 500 mln so‘m. SI tasdiqlashni tavsiya qilmoqda.",ai:1,cf:82,ok:2,e:[[2,5,0,0],[-1,0,-3,0],[4,0,0,3]],x:"Summa odatiy chegaradan ancha katta — yuqori xavfli qaror. Siyosat bo‘yicha bunday arizalar ishonch darajasidan qat’i nazar komissiyaga yuboriladi."}
+    ];
+    var B=["✅ SI tavsiyasiga roziman","🔁 SI qarorini o‘zgartiraman","👤 Ekspertga yuboraman"];
+    var k=[0,0,100,0], cur=0, good=0, ch=[0,0,0], wrongAgree=0, card=document.getElementById("a14-card");
+    function kp(){ for(var j=0;j<4;j++) document.getElementById("a14-k"+j).textContent=k[j]; document.getElementById("a14-k4").textContent=good+"/"+cur; document.getElementById("a14-pr").style.width=(cur/C.length*100)+"%"; }
+    function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
+    function show(){
+      card.innerHTML="";
+      if(cur>=C.length){ fin(); return; }
+      var c=C[cur];
+      card.appendChild(el("h4","","Ariza "+(cur+1)+"/"+C.length+": "+c.n));
+      card.appendChild(el("p","",c.i));
+      card.appendChild(el("span","a14-ai "+(c.ai?"a14-yes":"a14-no"),"SI: "+(c.ai?"TASDIQLASH":"RAD ETISH")+" · ishonch "+c.cf+"%"));
+      var bt=el("div","a14-bt"), ex=el("div","a14-ex"), nx=el("button","a14-nx","Keyingi ariza →"); nx.type="button";
+      B.forEach(function(lbl,j){ var b=el("button","",lbl); b.type="button"; b.onclick=function(){
+        bt.querySelectorAll("button").forEach(function(z){ z.disabled=true; });
+        var e=c.e[j]; for(var q=0;q<4;q++) k[q]+=e[q]; k[2]=Math.max(0,Math.min(100,k[2]));
+        ch[j]++; if(j===c.ok) good++; else if(j===0) wrongAgree++;
+        cur++; kp();
+        ex.style.display="block"; ex.style.background=j===c.ok?"rgba(16,185,129,.12)":"rgba(239,68,68,.10)";
+        ex.textContent=(j===c.ok?"✅ To‘g‘ri. ":"✕ Eng yaxshi tanlov: «"+B[c.ok].slice(2).trim()+"». ")+c.x;
+        nx.style.display="inline-block";
+      }; bt.appendChild(b); });
+      nx.onclick=show;
+      card.appendChild(bt); card.appendChild(ex); card.appendChild(nx);
+    }
+    function fin(){
+      card.appendChild(el("h4","","Smena yakuni: "+good+"/"+C.length+" to‘g‘ri qaror"));
+      var net=k[0]-k[1], m=[];
+      m.push("Sof natija (foyda − zarar): "+net+" shartli birlik; adolat indeksi: "+k[2]+"; ekspert soatlari: "+k[3]+".");
+      if(wrongAgree>0) m.push("⚠ "+wrongAgree+" marta SI bilan noto‘g‘ri rozi bo‘ldingiz — bu avtomatlashtirish tarafkashligi belgisi. Ishonch foizi yuqori bo‘lsa ham, qarama-qarshi belgilarga qarang.");
+      if(ch[2]>=7) m.push("ℹ Deyarli hammasini ekspertga yubordingiz: xavfsiz, lekin ekspert vaqti yetmaydi va SI’dan foyda qolmaydi. Aniq holatlarni tezlashtirish kerak.");
+      if(ch[1]>=3) m.push("ℹ SI qarorini tez-tez tekshiruvsiz o‘zgartirdingiz: inson ham xato qiladi. O‘zgartirish asosli bo‘lishi va audit iziga yozilishi kerak.");
+      if(good>=7) m.push("🏆 Ajoyib! Siz SI’ni hamkor sifatida ishlatdingiz: aniq holatlarda unga tayandingiz, noaniq va yuqori xavfli holatlarni insonga yubordingiz.");
+      m.forEach(function(t){ card.appendChild(el("p","",t)); });
+      var r=el("button","a14-nx","↺ Smenani qaytadan boshlash"); r.type="button"; r.style.display="inline-block"; r.onclick=function(){ k=[0,0,100,0]; cur=0; good=0; ch=[0,0,0]; wrongAgree=0; kp(); show(); }; card.appendChild(r);
+    }
+    kp(); show();
+  })();
+  </script>
+  <p style="font-size:.85rem;color:var(--muted)">Kompaniya, mijozlar va ko‘rsatkichlar — o‘quv maqsadidagi shartli misollar.</p>
+
+  <div class="w-trials" data-title="Sinov ishlari: qaror mantig‘i"><script type="application/json">
+  [{"t":"Ishonch 99%","task":"<p>Omborni to‘ldirish tizimi (past xavfli, kuniga yuzlab buyurtma) 99% ishonch bilan «20 quti un buyurtma qil» deb tavsiya bermoqda.</p>","predict":{"q":"Qaysi nazorat darajasi mos?","o":["Har bir buyurtmani direktor tasdiqlasin","On-the-loop: tizim o‘zi buyurtma qiladi, inson ko‘rsatkichlarni kuzatadi","Tizimni o‘chirish","Har buyurtmani komissiyaga yuborish"],"a":1},"result":"On-the-loop","why":"Xato narxi past, hajm katta. Har birini qo‘lda tasdiqlash qimmat. Inson chegaralar (masalan, keskin o‘zgarish) va natijalarni kuzatadi."},
+   {"t":"Tushuntirish","task":"<p>Mijoz: «Nega menga kredit berilmadi?» Mutaxassis: «Bilmayman, kompyuter shunday dedi.»</p>","predict":{"q":"Qaysi tamoyil buzildi?","o":["Shaffoflik va javobgarlik","Tezlik","Rentabellik","Hech biri"],"a":0},"result":"Shaffoflik va javobgarlik","why":"Odamga ta’sir qiluvchi qarorning sababi tushunarli tilda aytilishi va qarorga inson javob berishi kerak. «Kompyuter dedi» — javob emas."},
+   {"t":"Model eskirdi","task":"<p>Skoring modeli 2022-yil ma’lumotlarida o‘qitilgan. Keyin iqtisodiy sharoit o‘zgardi: narxlar, daromadlar, iste’mol tuzilmasi.</p>","predict":{"q":"Qaysi chora zarur?","o":["Hech narsa — model bir marta o‘qitiladi","Monitoring: natijalarni kuzatish va modelni muntazam qayta tekshirish/o‘qitish","Modelni yashirish","Faqat ishonch chegarasini oshirish"],"a":1},"result":"Monitoring va qayta tekshirish","why":"Ma’lumotlar taqsimoti vaqt o‘tishi bilan o‘zgaradi (data drift). Mas’uliyatli tizim — yopiq sikl: natija → tekshiruv → yangilash."}]
+  </script></div>
+
+  <h3>Mustaqil topshiriqlar</h3>
+
+  <div class="w-match" data-title="1. Vaziyat — nazorat darajasi" data-desc="Har bir qarorga mos inson nazorati darajasini juftlang."><script type="application/json">
+  [["Elektron pochta spam filtri","Out-of-the-loop (avtomat) + davriy tekshiruv"],["Do‘kon zaxirasini avtomatik to‘ldirish","On-the-loop: inson kuzatadi va aralasha oladi"],["Mikrokredit berish yoki rad etish","In-the-loop: inson tasdiqlaydi"],["Talabani o‘qishdan chetlatish","In-the-loop: komissiya qaror qiladi"],["Rentgen tasviri bo‘yicha tashxis","In-the-loop: shifokor tasdiqlaydi"],["Bank karta tranzaksiyasini firibgarlik gumoni bilan vaqtincha to‘xtatish","On-the-loop: tizim to‘xtatadi, inson tez ko‘rib chiqadi"]]
+  </script></div>
+
+  <div class="w-order" data-title="2. Qaror tizimini joriy etish bosqichlari" data-desc="Mas’uliyatli qaror tizimini yaratish bosqichlarini tartibga keltiring."><script type="application/json">
+  ["Qaror va uning xavf darajasini aniqlash","Inson nazorati darajasini tanlash","Ma’lumotlarni tanlash va adolat tahlili","Chegaralar va eskalatsiya qoidalarini yozish","Javobgarlikni taqsimlash (RACI)","Pilot sinov va natijalarni baholash","Doimiy monitoring, audit va modelni yangilash"]
+  </script></div>
+
+  <div class="w-quiz" data-title="3. Tarafkashlik detektivi" data-desc="Keyslardagi muammoni aniqlang."><script type="application/json">
+  [{"q":"Reuters 2018-yilda xabar berishicha, Amazon rezyumelarni saralovchi eksperimental SI vositasidan voz kechgan: u «women’s» (ayollar …) so‘zi bor rezyumelarni pastroq baholagan. Asosiy sabab nima edi?","o":["Model asosan erkaklar ishga olingan o‘tgan yillardagi rezyumelarda o‘qitilgan — tarixiy tarafkashlik","Kompyuter quvvati yetmagan","Rezyumelar ingliz tilida bo‘lgan","Model juda kichik bo‘lgan"],"a":0,"e":"Model o‘tmishdagi qarorlarni «to‘g‘ri javob» deb o‘rganadi va undagi tengsizlikni takrorlaydi."},
+   {"q":"Skoring modelidan «jins» ustuni olib tashlandi, lekin ayollar arizalari baribir ko‘proq rad etilmoqda. Ehtimoliy sabab?","o":["Proksi-o‘zgaruvchilar (masalan, kasb turi, ish stajidagi tanaffuslar) jins o‘rnini bosmoqda","Model to‘g‘ri ishlayapti, muammo yo‘q","Ma’lumotlar bazasi o‘chib qolgan","Ayollar kam ariza beradi"],"a":0,"e":"Natijalarni guruhlar kesimida o‘lchash va proksilarni tahlil qilish kerak."},
+   {"q":"Mutaxassis 200 ta arizadan 199 tasida SI bilan rozi bo‘ldi; tekshiruv ulardan 12 tasida aniq xato belgilar borligini ko‘rsatdi. Bu qaysi hodisa?","o":["Avtomatlashtirish tarafkashligi","Algoritmik shaffoflik","Masshtablash qonuni","Ma’lumot devori"],"a":0,"e":"Inson SI’ga ortiqcha ishonib, qarama-qarshi belgilarni e’tiborsiz qoldirgan. Chora: tanlab tekshiruv, «nega rozi bo‘ldim» izohini talab qilish, o‘qitish."}]
+  </script></div>
+
+  <div class="w-match" data-title="4. RACI: kim nima uchun javob beradi?" data-desc="«MikroKredit+» qaror tizimida har bir rolni RACI harfi bilan juftlang."><script type="application/json">
+  [["Kredit qo‘mitasi raisi — qaror tizimi uchun yakuniy javobgar","A — Accountable"],["Kredit mutaxassisi — arizani ko‘rib chiqib, qarorni rasmiylashtiradi","R — Responsible"],["Yurist va ma’lumotlar tahlilchisi — muvofiqlik va model sifati bo‘yicha fikr beradi","C — Consulted"],["Mijoz — qaror va uning sababi haqida xabar oladi","I — Informed"]]
+  </script></div>
+
+  <h4>5. Vaznli qaror matritsasi</h4>
+  <p>Rahbariyat uchta variantni ko‘rib chiqmoqda: <b>A</b> — to‘liq avtomat SI qarori; <b>B</b> — SI tavsiyasi + inson tasdig‘i (yuqori xavfli holatlarda); <b>C</b> — faqat inson. Har bir mezon bo‘yicha baholar (1–10) — kompaniya ichki ekspertlarining shartli baholari. Mezon vaznlarini manfaatdor tomon nuqtai nazaridan o‘zgartiring va g‘olibni kuzating.</p>
+  <style>
+  .a14-mx{margin:14px 0;padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+  .a14-mt{width:100%;border-collapse:collapse;font-size:.88rem}
+  .a14-mt th,.a14-mt td{padding:6px 6px;border-bottom:1px dashed var(--line);text-align:center}
+  .a14-mt th:first-child,.a14-mt td:first-child{text-align:left}
+  .a14-mt input{accent-color:var(--accent);width:110px}
+  .a14-mt tfoot td{font:700 1rem var(--f-mono);border-bottom:0}
+  .a14-win{background:rgba(16,185,129,.15);border-radius:8px}
+  .a14-mp{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .a14-mp button{font:600 .8rem var(--f-body);padding:6px 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);cursor:pointer}
+  .a14-mw{overflow-x:auto}
+  </style>
+  <div class="a14-mx" id="a14-mx">
+    <div class="a14-mp"><button type="button" data-w="20,20,20,20,20">⚖ Teng vaznlar</button><button type="button" data-w="40,40,20,0,0">💸 «Faqat tezlik va xarajat»</button><button type="button" data-w="10,10,20,35,25">🛡 Regulyator va mijoz nigohi</button></div>
+    <div class="a14-mw"><table class="a14-mt"><thead><tr><th>Mezon</th><th>Vazn</th><th>A: avtomat</th><th>B: SI + inson</th><th>C: faqat inson</th></tr></thead><tbody id="a14-mb"></tbody><tfoot><tr><td>Vaznli ball</td><td id="a14-ws">100%</td><td id="a14-s0"></td><td id="a14-s1"></td><td id="a14-s2"></td></tr></tfoot></table></div>
+    <p id="a14-mm" style="margin:10px 0 0;font-size:.92rem"></p>
+  </div>
+  <script>
+  (function(){
+    var root=document.getElementById("a14-mx"); if(!root) return;
+    var K=[["Tezlik",[9,7,3]],["Xarajat pastligi",[9,6,3]],["Aniqlik",[7,8,6]],["Adolat va huquqiy xavfsizlik",[3,8,7]],["Mijoz ishonchi",[4,8,7]]];
+    var w=[20,20,20,20,20], tb=document.getElementById("a14-mb"), ins=[];
+    K.forEach(function(c,i){
+      var tr=document.createElement("tr"), a=document.createElement("td"); a.textContent=c[0]; tr.appendChild(a);
+      var b=document.createElement("td"), r=document.createElement("input"); r.type="range"; r.min=0; r.max=50; r.step=5; r.value=w[i]; var sp=document.createElement("span"); sp.style.font="600 .85rem var(--f-mono)"; b.appendChild(r); b.appendChild(sp); tr.appendChild(b);
+      r.oninput=function(){ w[i]=+r.value; draw(); }; ins.push([r,sp]);
+      c[1].forEach(function(v){ var t=document.createElement("td"); t.textContent=v; tr.appendChild(t); });
+      tb.appendChild(tr);
+    });
+    function draw(){
+      var sw=w.reduce(function(a,b){return a+b;},0), s=[0,0,0];
+      ins.forEach(function(x,i){ x[0].value=w[i]; x[1].textContent=" "+w[i]; });
+      K.forEach(function(c,i){ for(var j=0;j<3;j++) s[j]+=c[1][j]*w[i]; });
+      document.getElementById("a14-ws").textContent=sw+"%";
+      var mx=Math.max.apply(null,s), m=document.getElementById("a14-mm");
+      for(var j=0;j<3;j++){ var e=document.getElementById("a14-s"+j); e.textContent=sw?(s[j]/sw).toFixed(2).replace(".",","):"—"; e.className=(sw&&s[j]===mx)?"a14-win":""; }
+      if(!sw){ m.textContent="Kamida bitta mezonga vazn bering."; return; }
+      var win=["A (to‘liq avtomat)","B (SI + inson tasdig‘i)","C (faqat inson)"][s.indexOf(mx)];
+      m.textContent="G‘olib: "+win+". "+(s.indexOf(mx)===0?"Diqqat: adolat va mijoz ishonchi deyarli hisobga olinmasa, to‘liq avtomat «yutadi» — mezonlarni tanlash ham axloqiy qaror.":"Muvozanatli mezonlarda gibrid model odatda eng yaxshi kelishuv beradi.")+(sw!==100?" (Vaznlar yig‘indisi 100% emas — natija baribir normallashtirildi.)":"");
+    }
+    root.querySelectorAll(".a14-mp button").forEach(function(b){ b.onclick=function(){ w=b.getAttribute("data-w").split(",").map(Number); draw(); }; });
+    draw();
+  })();
+  </script>
+  <div class="w-quiz" data-title="5. Matritsa bo‘yicha savollar" data-desc="Yuqoridagi matritsada vaznlarni o‘rnatib, javob bering."><script type="application/json">
+  [{"q":"Teng vaznlarda (har biri 20%) qaysi variant g‘olib va uning bali qancha?","o":["B — 7,40","A — 6,40","C — 5,20","A va B teng"],"a":0,"e":"B: (7+6+8+8+8)/5 = 7,40; A: 6,40; C: 5,20."},
+   {"q":"Vaznlar: tezlik 40%, xarajat 40%, aniqlik 20%, qolganlari 0%. G‘olib qaysi?","o":["A — to‘liq avtomat (8,60)","B — 6,80","C — 3,60","Hech biri"],"a":0,"e":"A: 0,4·9 + 0,4·9 + 0,2·7 = 8,60. Saboq: adolat va ishonch mezonlari chiqarib tashlansa, avtomatlashtirish sun’iy ravishda «yutadi»."},
+   {"q":"Bu matritsadan qanday umumiy xulosa chiqadi?","o":["Qaror natijasi mezonlar va vaznlarni kim, qanday tanlashiga bog‘liq — bu ham mas’uliyatli tanlov","Matritsa har doim avtomatni tanlaydi","Vaznlar natijaga ta’sir qilmaydi","Faqat xarajat muhim"],"a":0,"e":"Manfaatdor tomonlar (mijoz, regulyator, xodimlar) mezonlar tanlovida ishtirok etishi kerak."}]
+  </script></div>
+
+  <div class="w-tf" data-title="6. Qonun va me’yorlar"><script type="application/json">
+  [{"s":"Yevropa Ittifoqining SI to‘g‘risidagi qonuni (2024) kredit qobiliyatini baholovchi tizimlarni yuqori xavfli deb tasniflaydi.","a":true,"e":"Ishga olish va ta’limdagi baholash tizimlari ham shu toifada."},
+   {"s":"GDPR’ning 22-moddasi shaxsga huquqiy oqibat keltiruvchi faqat avtomatlashtirilgan qarorlar bilan bog‘liq.","a":true,"e":"Shaxs bunday qarorga bo‘ysunmaslik huquqiga ega (ayrim istisnolar bilan)."},
+   {"s":"O‘zbekistonda shaxsga doir ma’lumotlar bilan ishlash hech qanday qonun bilan tartibga solinmagan.","a":false,"e":"2019-yilda «Shaxsga doir ma’lumotlar to‘g‘risida»gi Qonun qabul qilingan."},
+   {"s":"Mas’uliyatli SI tamoyillariga ko‘ra, «kompyuter shunday qaror qildi» degan javob yetarli izoh hisoblanadi.","a":false,"e":"Shaffoflik va javobgarlik qarorning tushunarli sababini va javobgar insonni talab qiladi."}]
+  </script></div>
+
+  <div class="card" style="margin-top:14px">
+    <h4 style="margin-top:0">7. «Qaror tizimi pasporti» — tekshirish ro‘yxati</h4>
+    <p style="margin-top:0">O‘zingiz tanlagan (yoki variantingizdagi) qaror tizimi uchun bir sahifalik pasport tuzing va quyidagilarni belgilang:</p>
+    <ul class="checklist">
+      <li data-pts="1">Qaror nima va kimga ta’sir qiladi; xavf darajasi (past / o‘rta / yuqori) asoslangan.</li>
+      <li data-pts="1">Inson nazorati darajasi (in / on / out-of-the-loop) tanlangan va sababi yozilgan.</li>
+      <li data-pts="1">Eskalatsiya qoidalari: ishonch chegarasi, summa chegarasi, «notanish» holatlar, firibgarlik belgilari.</li>
+      <li data-pts="1">Ishlatiladigan va ataylab ishlatilmaydigan ma’lumotlar (proksilar tahlili bilan).</li>
+      <li data-pts="1">RACI jadvali to‘ldirilgan.</li>
+      <li data-pts="1">KPI: samaradorlik (tezlik, xarajat) + sifat (xatolar) + adolat (guruhlar kesimida farq).</li>
+      <li data-pts="1">Mijozga izoh berish va qayta ko‘rib chiqish so‘rash tartibi.</li>
+      <li data-pts="1">Audit izi va modelni qayta tekshirish davriyligi.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Xato</th><th>Oqibati</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>«Ishonch 90% — demak tekshirish shart emas»</td><td>Firibgarlik va noyob holatlar o‘tkazib yuboriladi</td><td>Ishonch foizi + qarama-qarshi belgilar + summa chegarasi birgalikda</td></tr>
+    <tr><td>Hamma narsani ekspertga yuborish</td><td>Ekspert vaqti tugaydi, navbat cho‘ziladi, SI foydasiz</td><td>Xavfga qarab ajratish: aniq holatlar — tez yo‘l</td></tr>
+    <tr><td>Taqiqlangan belgini olib tashlab, tekshiruvni to‘xtatish</td><td>Proksilar orqali tarafkashlik saqlanadi</td><td>Natijalarni guruhlar kesimida muntazam o‘lchash</td></tr>
+    <tr><td>Javobgarni belgilamaslik</td><td>Xato bo‘lsa «hech kim aybdor emas»</td><td>RACI: har bir qaror uchun aniq «A»</td></tr>
+    <tr><td>KPI — faqat tezlik va xarajat</td><td>Adolatsiz, ammo «samarali» tizim</td><td>Samaradorlik + sifat + adolat muvozanati</td></tr>
+    <tr><td>Modelni bir marta o‘rnatib, unutish</td><td>Sharoit o‘zgaradi, model eskiradi (data drift)</td><td>Monitoring, audit va muntazam qayta tekshirish</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Loyiha">
+  <h2>Boss level: biznes-keys himoyasi</h2>
+  <div class="boss">
+    <h3>Boss level: «Vodiy Savdo» — investorlar komissiyasi oldida himoya <span class="xp">+100 XP</span></h3>
+    <p><b>Keys (shartli):</b> «Vodiy Savdo» chakana savdo tarmog‘i yil davomida yuzlab kassir va sotuvchini ishga oladi. HR bo‘limi arizalarga ulgurmayapti. Siz — loyiha rahbarisiz: <b>SI yordamida nomzodlarni saralash tizimi</b>ni taklif qilasiz. Investorlar va kompaniya yuristi ishtirokidagi komissiya loyihani moliyalashtirish-moliyalashtirmaslikni hal qiladi. Ishga olish — yuqori xavfli qaror, bu sizning asosiy sinovingiz.</p>
+    <p><b>1-bosqich:</b> tizim dizaynini tanlang (50 ball). <b>2-bosqich:</b> komissiya savollariga javob bering (50 ball). <b>3-bosqich:</b> 3 daqiqalik og‘zaki himoya nutqini tayyorlang (quyidagi ro‘yxat bo‘yicha).</p>
+    <style>
+    .a14-hm{margin:14px 0;padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+    .a14-hm h4{margin:12px 0 6px}
+    .a14-q{margin:10px 0;padding:10px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}
+    .a14-q p{margin:0 0 6px;font-weight:600;font-size:.93rem}
+    .a14-q label{display:block;font-size:.9rem;margin:4px 0;cursor:pointer}
+    .a14-q input{accent-color:var(--accent);margin-right:6px}
+    .a14-go{font:700 .9rem var(--f-body);padding:10px 16px;border-radius:12px;border:0;background:var(--accent);color:#fff;cursor:pointer;margin-top:8px}
+    .a14-res{margin-top:12px;padding:12px 14px;border-radius:12px;display:none}
+    .a14-res ul{margin:6px 0 0;padding-left:1.2em;font-size:.9rem}
+    </style>
+    <div class="a14-hm" id="a14-hm"></div>
+    <script>
+    (function(){
+      var root=document.getElementById("a14-hm"); if(!root) return;
+      var D=[
+        ["Qaror darajasi",[["SI nomzodlarni avtomatik rad etadi, HR faqat qolganlarini ko‘radi",0,"Rad etish — eng og‘ir oqibat; uni inson nazoratisiz qoldirish yuqori xavfli qarorda qabul qilinmaydi."],["SI saralaydi va izoh beradi; rad etish faqat HR mutaxassisi tasdig‘idan keyin",20,""],["SI faqat maslahat beradi, har bir arizani HR to‘liq qo‘lda ko‘radi",12,"Xavfsiz, lekin hajm katta bo‘lgani uchun loyiha maqsadi (tezlik) deyarli bajarilmaydi."]]],
+        ["O‘qitish ma’lumotlari",[["O‘tgan 10 yilda ishga olinganlar rezyumelari, tekshiruvsiz",0,"Tarixiy tarafkashlik modelga o‘tadi (Amazon misoli)."],["Tarixiy ma’lumotlar: jins, yosh, millat va ularning proksilari tahlil qilinib chiqarilgan, guruhlar bo‘yicha sinov o‘tkazilgan",20,""],["Internetdan sotib olingan, manbasi noaniq rezyume bazasi",0,"Qonuniylik va sifat noma’lum — shaxsga doir ma’lumotlar talablari buziladi."]]],
+        ["Adolat nazorati",[["Alohida nazorat yo‘q",0,"Tarafkashlik sezilmay qoladi."],["Har chorakda guruhlar kesimida keyingi bosqichga o‘tish ulushlari audit qilinadi",15,""],["Faqat shikoyat tushganda tekshiriladi",5,"Reaktiv yondashuv: ko‘pchilik nomzod shikoyat qilmaydi."]]],
+        ["Nomzodlar uchun shaffoflik",[["Nomzodga SI ishlatilgani haqida hech narsa aytilmaydi",0,"Ishonch va qonuniylik muammosi."],["Nomzodga SI ishtiroki, asosiy mezonlar va qayta ko‘rib chiqish so‘rash huquqi haqida xabar beriladi",15,""],["Faqat ichki hujjatlarda qayd etiladi",5,"Nomzod o‘z huquqidan foydalana olmaydi."]]],
+        ["Javobgarlik",[["Xato bo‘lsa — SI yetkazib beruvchi kompaniya javob beradi",0,"Qaror egasi baribir «Vodiy Savdo»; javobgarlikni tashqariga «uzatib» bo‘lmaydi."],["RACI: HR direktori — A, HR mutaxassisi — R, IT va yurist — C, nomzod — I",15,""],["Aniq belgilanmagan, vaziyatga qarab",0,"Xato bo‘lsa javobgar topilmaydi."]]],
+        ["KPI va monitoring",[["Faqat yollash tezligi",3,"Tez, lekin sifat va adolat o‘lchanmaydi."],["Tezlik + ishga olinganlarning 6 oylik natijasi + guruhlar bo‘yicha adolat ko‘rsatkichi + shikoyatlar",15,""],["Monitoring rejalashtirilmagan",0,"Model eskiradi va xatolar to‘planadi."]]]
+      ];
+      var Q=[
+        ["Investor: «Tarixiy ma’lumotda tarafkashlik bo‘lsa, model nima qiladi?»",["Uni takrorlaydi va hatto kuchaytirishi mumkin","Uni avtomatik tuzatadi","Hech qanday ta’sir qilmaydi","Faqat tezligi pasayadi"],0],
+        ["Yurist: «Jins ustunini olib tashladingiz. Demak, kamsitish xavfi yo‘qmi?»",["Yo‘q: proksilar orqali qaytishi mumkin, shuning uchun natijalarni guruhlar kesimida tekshiramiz","Ha, endi xavf nolga teng","Ha, chunki model jinsni bilmaydi","Bu savol loyihaga tegishli emas"],0],
+        ["Investor: «Nega to‘liq avtomat emas? Axir arzonroq va tezroq.»",["Ishga olish odamlar taqdiriga ta’sir qiladi: xato narxi yuqori, inson nazorati axloqiy va huquqiy talab","Chunki SI hali ishlamaydi","Chunki HR xodimlari ishsiz qoladi","Avtomat tizimni sotib olib bo‘lmaydi"],0],
+        ["Yurist: «Nomzodlarning shaxsiy ma’lumotlari qanday himoyalanadi?»",["Rozilik olinadi, faqat saralash maqsadida ishlatiladi, saqlash muddati va kirish huquqlari cheklanadi — Shaxsga doir ma’lumotlar to‘g‘risidagi qonunga muvofiq","Ma’lumotlar ochiq bulutda saqlanadi, chunki qulay","Himoya kerak emas — ular o‘zlari yuborgan","SI yetkazib beruvchisi o‘zi hal qiladi"],0],
+        ["Investor: «Loyiha muvaffaqiyatli bo‘lganini qanday bilamiz?»",["Tezlik, ishga olinganlar sifati va adolat ko‘rsatkichlari muvozanati bilan, har chorakda","Faqat sarflangan pul kamayganidan","Rahbariyat mamnun bo‘lsa","Muvaffaqiyatni o‘lchab bo‘lmaydi"],0]
+      ];
+      function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
+      function shuf(a){ a=a.map(function(v,i){return [v,i];}); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+      root.appendChild(el("h4","","1-bosqich. Tizim dizayni"));
+      D.forEach(function(d,i){ var q=el("div","a14-q"); q.appendChild(el("p","",(i+1)+". "+d[0])); shuf(d[1]).forEach(function(oo){ var o=oo[0], j=oo[1], l=el("label"), r=el("input"); r.type="radio"; r.name="a14-d"+i; r.value=j; l.appendChild(r); l.appendChild(document.createTextNode(o[0])); q.appendChild(l); }); root.appendChild(q); });
+      root.appendChild(el("h4","","2-bosqich. Komissiya savollari"));
+      Q.forEach(function(d,i){ var q=el("div","a14-q"); q.appendChild(el("p","",(i+1)+". "+d[0])); shuf(d[1]).forEach(function(o){ var l=el("label"), r=el("input"); r.type="radio"; r.name="a14-q"+i; r.value=o[1]; l.appendChild(r); l.appendChild(document.createTextNode(o[0])); q.appendChild(l); }); root.appendChild(q); });
+      var go=el("button","a14-go","🎤 Himoyani yakunlash va komissiya qarorini olish"); go.type="button"; root.appendChild(go);
+      var res=el("div","a14-res"); root.appendChild(res);
+      go.onclick=function(){
+        var ds=0, qs=0, fb=[], miss=0;
+        D.forEach(function(d,i){ var c=root.querySelector('input[name="a14-d'+i+'"]:checked'); if(!c){ miss++; return; } var o=d[1][+c.value]; ds+=o[1]; if(o[2]) fb.push(d[0]+": "+o[2]); });
+        Q.forEach(function(d,i){ var c=root.querySelector('input[name="a14-q'+i+'"]:checked'); if(!c){ miss++; return; } if(+c.value===d[2]) qs+=10; else fb.push("Komissiya savoli "+(i+1)+": javob ishonarli emas. To‘g‘ri javob: «"+d[1][d[2]]+"»"); });
+        res.style.display="block"; res.innerHTML="";
+        if(miss){ res.style.background="rgba(245,158,11,.14)"; res.appendChild(el("b","","Barcha "+(D.length+Q.length)+" ta savolga javob bering (javobsiz: "+miss+").")); return; }
+        var tot=Math.round(ds/2)+qs;
+        res.style.background=tot>=80?"rgba(16,185,129,.14)":tot>=60?"rgba(245,158,11,.14)":"rgba(239,68,68,.12)";
+        res.appendChild(el("b","",(tot>=80?"🏆 Loyiha moliyalashtirildi! ":tot>=60?"🟡 Qayta ishlab, keyingi yig‘ilishda taqdim eting. ":"🔴 Loyiha rad etildi. ")+"Jami: "+tot+"/100 (dizayn "+Math.round(ds/2)+"/50, savollar "+qs+"/50)"));
+        var u=el("ul"); (fb.length?fb:["Komissiya: «Tizim tez, adolatli va nazorat qilinadigan. Javobgarlik aniq. Qo‘llab-quvvatlaymiz.»"]).forEach(function(t){ u.appendChild(el("li","",t)); }); res.appendChild(u);
+      };
+    })();
+    </script>
+    <p><b>3-bosqich — og‘zaki himoya (3 daqiqa).</b> Nutqingiz quyidagi bandlarni qamrab olsin:</p>
+    <ul class="checklist">
+      <li data-pts="1">Muammo va uning iqtisodiy narxi (HR vaqti, kechikkan yollash).</li>
+      <li data-pts="1">Yechim: SI nima qiladi va nima qilmaydi; qaror darajasi.</li>
+      <li data-pts="1">Ma’lumotlar va adolat: nima ishlatiladi, nima chiqarilgan, qanday audit qilinadi.</li>
+      <li data-pts="1">Javobgarlik (RACI) va nomzodlar uchun shaffoflik.</li>
+      <li data-pts="1">KPI va monitoring: muvaffaqiyat qanday o‘lchanadi.</li>
+      <li data-pts="1">Asosiy xavf va uning «B rejasi» (masalan, tizim xato qilsa — qo‘lda ko‘rib chiqish tartibi).</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="w-quiz" data-title="5 ta savol"><script type="application/json">
+  [{"q":"Human-in-the-loop qaysi holat uchun eng mos?","o":["Kredit berish yoki ishga olish kabi yuqori xavfli qarorlar","Spam filtri","Mahsulot tavsiyasi","Musiqa pleylisti"],"a":0,"e":"Odamlar taqdiriga ta’sir qiluvchi qarorlarni inson tasdiqlaydi."},
+   {"q":"SI 95% ishonch bilan tasdiqladi, lekin arizada firibgarlik belgilari bor. To‘g‘ri harakat?","o":["Ekspertga yuborish","Darhol tasdiqlash","Arizani o‘chirish","Ishonch 95% — tekshirish shart emas"],"a":0,"e":"Ishonch foizi qarama-qarshi belgilarni bekor qilmaydi; aks holda — avtomatlashtirish tarafkashligi."},
+   {"q":"RACI matritsasida «A» nimani bildiradi?","o":["Yakuniy javobgar (Accountable)","Bajaruvchi","Maslahatchi","Xabardor qilinuvchi"],"a":0,"e":"Har bir qaror uchun bitta aniq yakuniy javobgar bo‘lishi kerak."},
+   {"q":"Proksi-o‘zgaruvchiga misol qaysi?","o":["Kredit modelida jins o‘rnini «bosib» qolgan manzil yoki kasb turi","Kredit summasi","Kredit muddati","Foiz stavkasi"],"a":0,"e":"Proksi taqiqlangan belgi bilan kuchli bog‘langan boshqa belgi."},
+   {"q":"Mas’uliyatli qaror tizimi KPI’lari qaysi qatorda to‘liqroq?","o":["Tezlik, xarajat, xatolar ulushi, guruhlar bo‘yicha adolat, shikoyatlar","Faqat tezlik","Faqat foyda","Faqat xodimlar soni"],"a":0,"e":"Samaradorlik, sifat va adolat muvozanati."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Inson nazoratining uch darajasini tushuntiring va har biriga misol keltiring.</summary><p>In-the-loop — inson har bir qarorni tasdiqlaydi (kredit, ishga olish); on-the-loop — tizim ishlaydi, inson kuzatib aralasha oladi (zaxira to‘ldirish, firibgarlik gumoni bilan to‘xtatish); out-of-the-loop — to‘liq avtomat (spam filtri, mahsulot tavsiyasi).</p></details>
+    <details class="qa"><summary>Qaror xavfi nazorat darajasini qanday belgilaydi?</summary><p>Xato narxi qanchalik yuqori va qaror odamlar taqdiriga qanchalik ta’sir qilsa, inson shunchalik yaqin turishi kerak. Past xavfli, ko‘p sonli qarorlarni avtomatlashtirish samarali.</p></details>
+    <details class="qa"><summary>Avtomatlashtirish tarafkashligi nima va unga qarshi qanday choralar bor?</summary><p>SI tavsiyasiga ortiqcha ishonib, qarama-qarshi belgilarni e’tiborsiz qoldirish. Choralar: qarorga izoh talab qilish, tanlab tekshiruv, xodimlarni o‘qitish, «SI ishonchi» bilan birga xavf belgilari ro‘yxatini ko‘rsatish.</p></details>
+    <details class="qa"><summary>Algoritmik tarafkashlik qayerdan kelib chiqadi? Amazon misolini izohlang.</summary><p>Ko‘pincha tarixiy ma’lumotdagi tengsizlikdan. Amazon’ning eksperimental vositasi asosan erkaklar ishga olingan yillardagi rezyumelardan o‘rganib, ayollar bilan bog‘liq so‘zlar bor rezyumelarni pastroq baholagan (Reuters, 2018).</p></details>
+    <details class="qa"><summary>Eskalatsiya qoidalari qanday tuziladi?</summary><p>Ishonch chegarasi, summa (ahamiyat) chegarasi, model uchun «notanish» holatlar va firibgarlik belgilari bo‘yicha: aniq holat — tez yo‘l, noaniq — ekspert, yuqori xavf — komissiya.</p></details>
+    <details class="qa"><summary>Vaznli qaror matritsasi qanday ishlaydi va uning cheklovi nimada?</summary><p>Har bir variant mezonlar bo‘yicha baholanadi, ballar mezon vazniga ko‘paytirilib qo‘shiladi. Cheklovi — natija mezon va vaznlarni kim tanlashiga bog‘liq; muhim mezon tushib qolsa, xulosa buziladi.</p></details>
+    <details class="qa"><summary>RACI matritsasi nima uchun kerak?</summary><p>Kim bajaradi, kim yakuniy javob beradi, kim bilan maslahatlashiladi va kim xabardor qilinadi — aniq bo‘ladi. Xato bo‘lganda javobgarlik «yo‘qolib qolmaydi».</p></details>
+    <details class="qa"><summary>Mas’uliyatli qaror tizimida monitoring va audit izi nima uchun zarur?</summary><p>Sharoit o‘zgarishi bilan model eskiradi; natijalarni kuzatish xatolar va tarafkashlikni erta aniqlaydi. Audit izi har bir qarorni qayta tekshirish, shikoyatni ko‘rib chiqish va javobgarlikni aniqlash imkonini beradi.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim topshirig‘i (6 soat): <b>«Topshiriq: AI boshqaruvi tushunchasini izohlang. AI bilan bog‘liq asosiy xavflarni tasniflang. Algoritmik tarafkashlik tushunchasini tushuntiring. Maxfiylik va ma’lumotlarni himoyalash masalalarini tahlil qiling. AI tizimlarida inson nazoratining ahamiyatini tushuntiring. Mas’uliyatli AI uchun asosiy tamoyillarni ishlab chiqing. Amaliy topshiriq. Shartli korxona uchun: “Mas’uliyatli AI foydalanish siyosati” hujjatini ishlab chiqing.»</b></p>
+  <ol class="num-list">
+    <li>Variantingizdagi shartli korxona uchun SI qo‘llaniladigan bitta asosiy qarorni tanlang va uning xavf darajasini asoslang.</li>
+    <li>Darsdagi «Qaror tizimi pasporti» (7-topshiriq) asosida korxonaning <b>«Mas’uliyatli AI foydalanish siyosati»</b> hujjatini tuzing: tamoyillar, inson nazorati darajasi, eskalatsiya qoidalari, ma’lumotlar himoyasi, adolat auditi, RACI, KPI, shikoyatlarni ko‘rib chiqish tartibi.</li>
+    <li>Kamida 6 ta SI xavfini (tarafkashlik, maxfiylik, gallyutsinatsiya, avtomatlashtirish tarafkashligi, model eskirishi, kiberxavfsizlik va h.k.) tasniflab, har biriga chora yozing.</li>
+    <li>Vaznli qaror matritsasi bilan kamida uchta muqobil (to‘liq avtomat / gibrid / faqat inson) ni taqqoslang va tanlovingizni asoslang.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: shartli korxona va qaror"><script type="application/json">
+  ["Mikromoliya tashkiloti: kichik tadbirkorlarga kredit berish","Chakana savdo tarmog‘i: sotuvchilarni ishga olish","Sug‘urta kompaniyasi: avtosug‘urta to‘lovi bo‘yicha da’voni ko‘rib chiqish","Bank: karta tranzaksiyalarida firibgarlikni aniqlash","Marketpleys: sotuvchilar reytingi va bloklash","Universitet: talabalarga grant (stipendiya) taqsimlash","Logistika kompaniyasi: haydovchilar ish jadvali va bonuslari","Klinika: qabulga navbatni ustuvorlik bo‘yicha taqsimlash","Soliq maslahat firmasi: mijoz hujjatlarida xatolarni aniqlash","Agrolizing kompaniyasi: fermerlarga texnika lizingi","Ijara agentligi: kvartira ijarachilarini tanlash","Telekom operatori: mijozlarga individual tarif va chegirma taklif qilish"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Qaror va xavf darajasi to‘g‘ri aniqlangan, inson nazorati darajasi asoslangan</td><td>1</td></tr>
+    <tr><td>«Mas’uliyatli AI foydalanish siyosati» hujjati barcha talab qilingan bo‘limlarni o‘z ichiga oladi</td><td>2</td></tr>
+    <tr><td>Xavflar tasnifi va choralar aniq, tarafkashlik va maxfiylik chuqur tahlil qilingan</td><td>1</td></tr>
+    <tr><td>Vaznli matritsa va RACI to‘g‘ri tuzilgan, xulosa asosli</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Xavfga qarab nazorat</b>Past xavf — avtomat; o‘rta — on-the-loop; yuqori — in-the-loop.</div>
+    <div><b>Uch yo‘l</b>Rozi bo‘lish, o‘zgartirish, ekspertga yuborish — har biri o‘z joyida to‘g‘ri.</div>
+    <div><b>Avtomatlashtirish tarafkashligi</b>Yuqori ishonch foizi qarama-qarshi belgilarni bekor qilmaydi.</div>
+    <div><b>Algoritmik adolat</b>Belgini o‘chirish yetmaydi — proksilarni tahlil qiling, natijani guruhlar kesimida o‘lchang.</div>
+    <div><b>Vaznli matritsa</b>Mezon va vazn tanlovi ham mas’uliyatli qaror.</div>
+    <div><b>RACI</b>Har bir qarorning aniq yakuniy javobgari bor.</div>
+    <div><b>Yopiq sikl</b>Monitoring, audit izi va modelni muntazam qayta tekshirish.</div>
+    <div><b>Kurs yakuni</b>Raqamli iqtisodiyotda AKT va SI — kuchli vosita; qaror va javobgarlik — inson.</div>
+  </div>
+</section>

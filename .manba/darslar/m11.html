@@ -1,0 +1,474 @@
+<!--meta
+{
+  "lead": "Bank SI yordamida kredit arizalarini 2 daqiqada ko‘rib chiqadi — ajoyib! Lekin model bir tumandagi mijozlarni sababsiz rad eta boshlasa-chi? Rad etilgan mijoz «nega?» deb so‘rasa, kim javob beradi? Bu darsda SI bilan bog‘liq <b>xavflar tizimi</b>ni, ularni tartibga soluvchi <b>axloqiy va huquqiy me’yorlar</b>ni hamda kompaniya ichida <b>mas’uliyatli SI</b>ni qanday yo‘lga qo‘yishni o‘rganasiz — etika dilemmalari bo‘yicha ovoz berib, xavf matritsasini to‘ldirib va o‘z siyosatingizni yig‘ib.",
+  "goals": [
+    "SI boshqaruvi (AI governance) tushunchasini va uning nima uchun zarurligini tushuntira olasiz",
+    "SI bilan bog‘liq xavflarni texnik, ma’lumot, ijtimoiy va boshqaruv guruhlariga tasniflay olasiz",
+    "algoritmik tarafkashlik qanday paydo bo‘lishini misollar bilan izohlab, oddiy adolat ko‘rsatkichini hisoblay olasiz",
+    "xavflarni ehtimollik va ta’sir bo‘yicha baholab, xavf matritsasini tuza olasiz",
+    "xalqaro (UNESCO, OECD, Yevropa Ittifoqi) va milliy me’yoriy hujjatlarning SI boshqaruvidagi o‘rnini ayta olasiz",
+    "shartli korxona uchun mas’uliyatli SI foydalanish siyosatining asosiy bandlarini ishlab chiqa olasiz"
+  ],
+  "z": "Kuch — mas’uliyat bilan",
+  "pyto": "Bugun to‘g‘ri yoki noto‘g‘ri javobi har doim ham aniq bo‘lmagan savollar ko‘p bo‘ladi. Etika dilemmalarida asosiy narsa — <b>dalilingiz</b>: qaysi tamoyilni himoya qilyapsiz va qaysini qurbon qilyapsiz? 🪙"
+}
+-->
+<div class="hook"><b class="q">Algoritm xato qilsa, kim javob beradi?</b><p>Tasavvur qiling: «Fintex Andijon» startapi mikroqarzlar uchun SI-skoring ishga tushirdi. Uch oy o‘tib ma’lum bo‘ldiki, model ayrim tumanlardan kelgan arizalarni ko‘proq rad etyapti — chunki o‘qitish ma’lumotlarida o‘sha hududlar kam edi. Dasturchi «model shunday o‘rgandi» deydi, direktor «men kodni yozmaganman» deydi, mijoz esa qarzsiz qoldi. SIni <b>boshqarish</b> — aynan shunday vaziyatlar oldini olish uchun qoidalar, jarayonlar va mas’uliyat taqsimoti.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"SI boshqaruvi (AI governance)","d":"SI tizimlarini ishlab chiqish va qo‘llashni yo‘naltiruvchi qoidalar, jarayonlar, rollar va nazorat mexanizmlari majmui."},
+   {"t":"Algoritmik tarafkashlik (bias)","d":"SI tizimining ayrim guruhlarga nisbatan muntazam ravishda adolatsiz natija berishi. Ko‘pincha o‘qitish ma’lumotidagi nomutanosiblikdan kelib chiqadi."},
+   {"t":"Shaffoflik (transparency)","d":"SI ishlatilayotgani, u qanday ma’lumot va maqsadda ishlashi haqida foydalanuvchiga ochiq ma’lumot berilishi."},
+   {"t":"Tushuntiriluvchanlik (explainability)","d":"SI qarori qaysi omillar ta’sirida qabul qilinganini inson tushunadigan shaklda izohlay olish."},
+   {"t":"Hisobdorlik (accountability)","d":"SI natijasi uchun aniq shaxs yoki tashkilot javobgar bo‘lishi va zararni tuzatish mexanizmi mavjudligi."},
+   {"t":"Inson nazorati (human oversight)","d":"Muhim qarorlarda insonning SI natijasini tekshirish, o‘zgartirish yoki to‘xtatish imkoniyati («human-in-the-loop»)."},
+   {"t":"Xavf matritsasi","d":"Xavflarni yuzaga kelish ehtimolligi va ta’sir kuchi bo‘yicha jadvalga joylashtirib, ustuvorligini aniqlash vositasi."},
+   {"t":"Deepfake","d":"SI yordamida yaratilgan, real insonni u aytmagan gapni aytayotgandek ko‘rsatuvchi soxta video, ovoz yoki rasm."},
+   {"t":"Yumshoq huquq (soft law)","d":"Majburiy kuchga ega bo‘lmagan, lekin yo‘naltiruvchi me’yorlar: tavsiyalar, tamoyillar, axloq kodekslari (masalan, UNESCO tavsiyasi)."},
+   {"t":"Mas’uliyatli SI (responsible AI)","d":"SIni xavfsiz, adolatli, shaffof, maxfiylikni hurmat qilgan holda va inson nazorati ostida ishlab chiqish hamda qo‘llash yondashuvi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Muammolar va xavflar" data-sub="11.1-mavzu">
+  <h2>Sun’iy intellektni boshqarishdagi muammolar va xavf tizimi</h2>
+  <p class="lead-p">Oldingi darsda katta modellar qanchalik kuchli ekanini ko‘rdik. Har qanday kuchli texnologiya — elektr, avtomobil, internet — o‘z qoidalariga ega bo‘lgan. SI ham bundan mustasno emas. Lekin SIni boshqarish ayniqsa qiyin, chunki u <b>tez o‘zgaradi</b>, <b>har sohaga kirib boradi</b> va ko‘pincha <b>«qora quti»</b> bo‘lib qoladi.</p>
+
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>SI boshqaruvi</strong> (AI governance) — SI tizimlarining butun hayotiy sikli davomida (g‘oya → ma’lumot yig‘ish → ishlab chiqish → joriy etish → monitoring → to‘xtatish) xavfsizligi, adolatliligi, qonuniyligi va samaradorligini ta’minlovchi qoidalar, jarayonlar, rollar va nazorat vositalari tizimi.</p></div>
+
+  <h3>Nega SIni boshqarish qiyin? Beshta asosiy muammo</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">1. «Qora quti»</h4><p style="margin:0">Neyron tarmoq qarorini nima uchun aynan shunday qabul qilganini aniq tushuntirib berish qiyin. Rad etilgan mijozga «model shunday dedi» — yetarli javob emas.</p></div>
+    <div class="card"><h4 style="margin-top:0">2. Mas’uliyat «tarqoqligi»</h4><p style="margin:0">Ma’lumotni bir kishi yig‘adi, modelni boshqa kompaniya yaratadi, uchinchisi uni ilovaga qo‘shadi. Xato bo‘lsa, javobgarni topish murakkab.</p></div>
+    <div class="card"><h4 style="margin-top:0">3. Tezlik</h4><p style="margin:0">Texnologiya qonunchilikdan tez rivojlanadi: qonun qabul qilinguncha, yangi turdagi modellar paydo bo‘ladi.</p></div>
+    <div class="card"><h4 style="margin-top:0">4. Ko‘lam</h4><p style="margin:0">Bitta xato model bir kunda millionlab odamga ta’sir qilishi mumkin — inson xatosidan farqli o‘laroq u avtomatik takrorlanadi.</p></div>
+    <div class="card"><h4 style="margin-top:0" >5. Chegarasizlik</h4><p style="margin:0">Model bir mamlakatda yaratiladi, serveri boshqasida, foydalanuvchisi uchinchisida. Qaysi davlat qonuni amal qiladi?</p></div>
+    <div class="card"><h4 style="margin-top:0">6. Ikki tomonlama foydalanish</h4><p style="margin:0">Bir xil texnologiya foydali (ovozli yordamchi) va zararli (ovozni klonlab firibgarlik) maqsadda ishlatilishi mumkin.</p></div>
+  </div>
+
+  <h3>Xavflar tizimi: to‘rt guruh</h3>
+  <div class="table-wrap"><div class="cap">11.1-jadval. SI xavflari tasnifi va iqtisodiy misollar</div>
+  <table><thead><tr><th>Guruh</th><th>Xavf</th><th>Iqtisodiy misol</th></tr></thead><tbody>
+    <tr><td rowspan="3"><b>Texnik</b></td><td>Gallyutsinatsiya, xato natija</td><td>Chatbot mijozga mavjud bo‘lmagan chegirma va’da qiladi</td></tr>
+    <tr><td>Model «eskirishi» (drift)</td><td>Inflyatsiya yoki bozor o‘zgargach, skoring modeli noto‘g‘ri baholay boshlaydi</td></tr>
+    <tr><td>Hujumlar (prompt injection, aldovchi kiritish)</td><td>Hujjat ichiga yashirilgan buyruq orqali chatbotdan maxfiy ma’lumot olish</td></tr>
+    <tr><td rowspan="3"><b>Ma’lumot</b></td><td>Maxfiylik buzilishi</td><td>Xodim mijozlar bazasini ommaviy SI servisiga yuklaydi</td></tr>
+    <tr><td>Tarafkashlik</td><td>Model ma’lum guruh nomzodlarini muntazam past baholaydi</td></tr>
+    <tr><td>Sifatsiz ma’lumot</td><td>Takrorlangan va xato yozuvlar asosida noto‘g‘ri savdo prognozi</td></tr>
+    <tr><td rowspan="3"><b>Ijtimoiy</b></td><td>Dezinformatsiya, deepfake</td><td>Kompaniya rahbarining soxta videosi orqali aksiyalar narxiga ta’sir qilish</td></tr>
+    <tr><td>Firibgarlik</td><td>Klonlangan ovoz bilan «direktor» buxgalterga pul o‘tkazishni buyuradi</td></tr>
+    <tr><td>Mehnat bozoridagi siljishlar</td><td>Ba’zi vazifalar avtomatlashadi, xodimlarni qayta o‘qitish zarurati</td></tr>
+    <tr><td rowspan="2"><b>Boshqaruv</b></td><td>Javobgarlik noaniqligi</td><td>Noto‘g‘ri rad etilgan kredit uchun hech kim javob bermaydi</td></tr>
+    <tr><td>Bozor konsentratsiyasi</td><td>Kichik korxonalar bir nechta yirik provayderga qaram bo‘lib qoladi</td></tr>
+  </tbody></table></div>
+
+  <h3>Algoritmik tarafkashlik qanday paydo bo‘ladi?</h3>
+  <p>Model «yomon niyatli» emas — u shunchaki <b>ma’lumotdagi naqshlarni</b> takrorlaydi. Agar o‘tmishdagi qarorlar adolatsiz bo‘lgan bo‘lsa, model ham shuni o‘rganadi. Ma’lum bir real holat: 2018-yilda Reuters agentligi xabar berishicha, Amazon kompaniyasi tajriba tariqasida ishlab chiqqan rezyume saralash tizimi ayollar rezyumelarini past baholagani sababli loyihadan voz kechilgan — chunki model o‘tgan yillardagi, asosan erkaklar ishga olingan ma’lumotlarda o‘qitilgan edi.</p>
+  <div class="grid c3">
+    <div class="feature"><div class="ic">📉</div><h4>Tarixiy tarafkashlik</h4><p>O‘tmishdagi adolatsiz qarorlar ma’lumotga «yozilib» qolgan.</p></div>
+    <div class="feature"><div class="ic">🧩</div><h4>Vakillik yetishmasligi</h4><p>Ba’zi guruhlar (hudud, yosh) ma’lumotda kam uchraydi.</p></div>
+    <div class="feature"><div class="ic">🔗</div><h4>Yashirin belgilar (proxy)</h4><p>Jins yoki millat ustuni olib tashlansa ham, manzil yoki ism kabi belgilar ular o‘rnini «egallashi» mumkin.</p></div>
+  </div>
+  <div class="callout info"><span class="ct">Oddiy adolat tekshiruvi</span><p>Ikki guruhda ijobiy qaror ulushini solishtiring. Masalan, A tumanidan 200 ta arizaning 120 tasi (60%), B tumanidan 150 tasining 63 tasi (42%) tasdiqlangan. Nisbat: 42 / 60 = <b>0,70</b>. AQShda ishga qabul amaliyotida qo‘llanadigan «beshdan to‘rt qoidasi»ga ko‘ra, nisbat 0,8 dan past bo‘lsa — chuqurroq tekshiruv kerakligi haqida signal. Bu kamsitishning isboti emas, balki <b>ogohlantiruvchi belgi</b>.</p></div>
+
+  <h3>Xavfni baholash: ehtimollik × ta’sir</h3>
+  <p>Barcha xavflarga birdek kuch sarflab bo‘lmaydi. Risk-menejmentda har bir xavf ikki o‘lchovda baholanadi: <b>yuzaga kelish ehtimolligi</b> (1–5) va <b>ta’sir kuchi</b> (1–5). Ko‘paytma — xavf darajasi. Quyidagi dashboard’da «Fintex Andijon»ning SI-skoring loyihasi uchun xavf reestrini to‘ldiring.</p>
+
+  <div class="card" id="m11-rm">
+    <style>
+      #m11-rm .m11-wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+      @media (max-width:760px){#m11-rm .m11-wrap{grid-template-columns:1fr}}
+      #m11-rm table{width:100%;border-collapse:collapse;font-size:.9rem}
+      #m11-rm td,#m11-rm th{padding:6px;border-bottom:1px solid var(--line);text-align:left}
+      #m11-rm select{padding:4px 6px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit}
+      #m11-rm .m11-sc{font:700 .95rem var(--f-mono);padding:2px 8px;border-radius:8px;display:inline-block;min-width:34px;text-align:center}
+      #m11-rm .lv1{background:rgba(52,211,153,.22)} #m11-rm .lv2{background:rgba(251,191,36,.28)} #m11-rm .lv3{background:rgba(251,113,133,.30)}
+      #m11-rm .m11-prio{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:.92rem}
+    </style>
+    <h4 style="margin-top:0">📋 SI xavf reestri — «Fintex Andijon» skoring modeli</h4>
+    <div class="m11-wrap">
+      <div><table><thead><tr><th>Xavf</th><th>Ehtimollik</th><th>Ta’sir</th><th>Ball</th></tr></thead><tbody class="m11-tb"></tbody></table></div>
+      <div><svg class="m11-svg" viewBox="0 0 300 300" role="img" aria-label="Xavf matritsasi"></svg></div>
+    </div>
+    <div class="m11-prio"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m11-rm'); if(!w) return;
+    var R=[['T','Tarafkashlik (hududlar bo‘yicha)',3,4],['M','Mijoz ma’lumotlari sizishi',2,5],['D','Model eskirishi (drift)',4,3],['G','Chatbot gallyutsinatsiyasi',3,2],['P','Prompt injection hujumi',2,3],['N','Inson nazoratisiz avtomatik rad',3,5]];
+    var tb=w.querySelector('.m11-tb'), svg=w.querySelector('.m11-svg'), pr=w.querySelector('.m11-prio');
+    function opt(v){var s='';for(var i=1;i<=5;i++)s+='<option'+(i===v?' selected':'')+'>'+i+'</option>';return s;}
+    R.forEach(function(r,i){var tr=document.createElement('tr');tr.innerHTML='<td><b>'+r[0]+'</b> '+r[1]+'</td><td><select data-i="'+i+'" data-k="2" aria-label="ehtimollik">'+opt(r[2])+'</select></td><td><select data-i="'+i+'" data-k="3" aria-label="ta’sir">'+opt(r[3])+'</select></td><td><span class="m11-sc"></span></td>';tb.appendChild(tr);});
+    function lv(s){return s>=15?3:s>=8?2:1;}
+    function draw(){
+      var ns='http://www.w3.org/2000/svg', h='';
+      for(var y=0;y<5;y++)for(var x=0;x<5;x++){var s=(x+1)*(5-y),c=lv(s)===3?'rgba(251,113,133,.35)':lv(s)===2?'rgba(251,191,36,.30)':'rgba(52,211,153,.25)';h+='<rect x="'+(40+x*50)+'" y="'+(10+y*50)+'" width="48" height="48" rx="6" style="fill:'+c+'"/>';}
+      h+='<text x="165" y="292" text-anchor="middle" style="fill:var(--text-2)" font-size="12">Ehtimollik →</text><text x="14" y="135" text-anchor="middle" transform="rotate(-90 14 135)" style="fill:var(--text-2)" font-size="12">Ta’sir →</text>';
+      for(var i=1;i<=5;i++){h+='<text x="'+(64+(i-1)*50)+'" y="275" text-anchor="middle" style="fill:var(--muted)" font-size="11">'+i+'</text><text x="32" y="'+(38+(5-i)*50)+'" text-anchor="middle" style="fill:var(--muted)" font-size="11">'+i+'</text>';}
+      var cnt={};
+      R.forEach(function(r){var k=r[2]+'_'+r[3];cnt[k]=(cnt[k]||0)+1;var n=cnt[k]-1;var cx=40+(r[2]-1)*50+14+(n%2)*20, cy=10+(5-r[3])*50+16+Math.floor(n/2)*18;h+='<circle cx="'+cx+'" cy="'+cy+'" r="9" style="fill:var(--surface);stroke:var(--text)" stroke-width="1.5"/><text x="'+cx+'" y="'+(cy+4)+'" text-anchor="middle" font-size="10" font-weight="700" style="fill:var(--text)">'+r[0]+'</text>';});
+      svg.innerHTML=h;
+      var rows=tb.querySelectorAll('tr');
+      R.forEach(function(r,i){var s=r[2]*r[3],e=rows[i].querySelector('.m11-sc');e.textContent=s;e.className='m11-sc lv'+lv(s);});
+      var srt=R.slice().sort(function(a,b){return b[2]*b[3]-a[2]*a[3];});
+      var top=srt.filter(function(r){return r[2]*r[3]>=15;});
+      pr.innerHTML='<b>Ustuvorlik tartibi:</b> '+srt.map(function(r){return r[0]+' ('+r[2]*r[3]+')';}).join(' → ')+'<br>'+(top.length?'🔴 <b>Yuqori xavf ('+top.length+' ta):</b> '+top.map(function(r){return r[1];}).join('; ')+' — joriy etishdan oldin choralar majburiy (inson tekshiruvi, test, shifrlash).':'🟢 Yuqori darajadagi xavf yo‘q. Lekin baholaringiz real dalillarga asoslanganini tekshiring!')+'<br><span style="color:var(--text-2)">Daraja: 1–7 past 🟢, 8–14 o‘rta 🟡, 15–25 yuqori 🔴 (shartli shkala).</span>';
+    }
+    tb.addEventListener('change',function(e){var s=e.target;if(!s.dataset)return;R[+s.dataset.i][+s.dataset.k]=+s.value;draw();});
+    draw();
+  })();
+  </script>
+
+  <h3>Xavfga asoslangan yondashuv: Yevropa Ittifoqi misoli</h3>
+  <p>Dunyoda SIni tartibga solishning eng mashhur misollaridan biri — Yevropa Ittifoqining <b>SI to‘g‘risidagi Reglamenti</b> (AI Act, 2024-yilda kuchga kirgan, talablari bosqichma-bosqich amalga kiritiladi). Uning asosiy g‘oyasi: <b>xavf qanchalik yuqori bo‘lsa, talab shunchalik qattiq</b>. O‘zbekiston kompaniyalari Yevropa bozoriga chiqsa, bu talablar ular uchun ham dolzarb bo‘ladi.</p>
+  <div class="table-wrap"><div class="cap">11.2-jadval. Xavf darajalari (soddalashtirilgan)</div>
+  <table><thead><tr><th>Daraja</th><th>Talab</th><th>Misollar</th></tr></thead><tbody>
+    <tr><td>⛔ Qabul qilib bo‘lmaydigan xavf</td><td>Taqiqlanadi</td><td>Odamlarni ijtimoiy xulqi bo‘yicha ballab, adolatsiz cheklash (ijtimoiy reyting); internetdan yuz rasmlarini maqsadsiz yig‘ib, yuz tanish bazasini yaratish; zaif guruhlarni manipulyatsiya qilish</td></tr>
+    <tr><td>🔴 Yuqori xavf</td><td>Xavf boshqaruvi, ma’lumot sifati, hujjatlashtirish, inson nazorati, ro‘yxatga olish</td><td>Jismoniy shaxslarning kreditga layoqatliligini baholash, ishga nomzodlarni saralash, ta’limga qabul va baholash</td></tr>
+    <tr><td>🟡 Cheklangan xavf</td><td>Shaffoflik majburiyati</td><td>Chatbotlar (foydalanuvchi SI bilan gaplashayotganini bilishi kerak), SI yaratgan deepfake kontentni belgilash</td></tr>
+    <tr><td>🟢 Minimal xavf</td><td>Maxsus talab yo‘q (ixtiyoriy kodekslar)</td><td>Spam filtri, ombor zaxirasini prognozlash, o‘yinlardagi SI</td></tr>
+  </tbody></table></div>
+
+  <div class="card" id="m11-tier">
+    <style>
+      #m11-tier .m11-c{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:var(--surface)}
+      @media (max-width:640px){#m11-tier .m11-c{grid-template-columns:1fr}}
+      #m11-tier .m11-b{display:flex;flex-wrap:wrap;gap:6px}
+      #m11-tier .m11-b button{padding:6px 10px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);cursor:pointer;font:inherit;font-size:.85rem}
+      #m11-tier .m11-b button.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.18)}
+      #m11-tier .m11-c.ok{border-color:var(--ok)} #m11-tier .m11-c.no{border-color:var(--bad)}
+      #m11-tier .m11-e{grid-column:1/-1;font-size:.88rem;color:var(--text-2);display:none}
+      #m11-tier .m11-c.ok .m11-e,#m11-tier .m11-c.no .m11-e{display:block}
+      #m11-tier .m11-res{margin-top:8px;font-weight:700}
+    </style>
+    <h4 style="margin-top:0">🗂 Saralash o‘yini: qaysi xavf darajasi?</h4>
+    <p style="margin:0 0 6px;color:var(--text-2)">Har bir SI ilovasi uchun darajani tanlang, so‘ng «Tekshirish»ni bosing.</p>
+    <div class="m11-list"></div>
+    <button class="btn sm primary m11-chk" type="button">🧪 Tekshirish</button> <button class="btn sm m11-rs" type="button">↺ Qaytadan</button>
+    <div class="m11-res"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m11-tier'); if(!w) return;
+    var L=['⛔ Taqiq','🔴 Yuqori','🟡 Cheklangan','🟢 Minimal'];
+    var C=[['Bank jismoniy shaxsning kreditga layoqatliligini SI bilan baholaydi',1,'Kredit olish imkoniyati inson hayotiga jiddiy ta’sir qiladi — yuqori xavf: inson nazorati va hujjatlashtirish shart.'],
+      ['Onlayn do‘kon saytidagi maslahatchi chatbot',2,'Asosiy talab — shaffoflik: mijoz SI bilan gaplashayotganini bilishi kerak.'],
+      ['Elektron pochtadagi spam filtri',3,'Inson huquqlariga ta’siri kichik — minimal xavf.'],
+      ['Fuqarolarni ijtimoiy xulqi bo‘yicha ballab, xizmatlardan cheklash',0,'Ijtimoiy reyting — inson qadr-qimmatiga zid, taqiqlangan amaliyot.'],
+      ['Kadrlar bo‘limida rezyumelarni avtomatik saralash',1,'Ishga qabul — yuqori xavf: tarafkashlik ehtimoli katta, nomzod taqdiri hal bo‘ladi.'],
+      ['Reklamada SI yaratgan mashhur shaxs videosi (deepfake)',2,'Kontent SI yaratgani aniq belgilanishi shart (shaffoflik). Shaxs roziligisiz ishlatish esa boshqa qonunlarni ham buzadi.'],
+      ['Ombordagi tovar zaxirasini prognozlash modeli',3,'Ichki biznes optimizatsiyasi — minimal xavf.'],
+      ['Ijtimoiy tarmoqlardan yuz rasmlarini maqsadsiz yig‘ib, yuz tanish bazasi tuzish',0,'Taqiqlangan amaliyotlar ro‘yxatida bor — maxfiylikni ommaviy buzish.']];
+    var list=w.querySelector('.m11-list'), ch=[];
+    function build(){list.innerHTML='';ch=C.map(function(){return -1;});w.querySelector('.m11-res').textContent='';
+      C.forEach(function(c,i){var d=document.createElement('div');d.className='m11-c';var b='';L.forEach(function(l,j){b+='<button type="button" data-i="'+i+'" data-j="'+j+'">'+l+'</button>';});d.innerHTML='<span>'+c[0]+'</span><span class="m11-b">'+b+'</span><span class="m11-e"></span>';list.appendChild(d);});}
+    list.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var i=+b.dataset.i;ch[i]=+b.dataset.j;var bs=list.children[i].querySelectorAll('button');for(var k=0;k<bs.length;k++)bs[k].className=(k===ch[i]?'on':'');list.children[i].classList.remove('ok','no');});
+    w.querySelector('.m11-chk').addEventListener('click',function(){var ok=0;C.forEach(function(c,i){var d=list.children[i];d.classList.remove('ok','no');if(ch[i]<0)return;var g=ch[i]===c[1];if(g)ok++;d.classList.add(g?'ok':'no');d.querySelector('.m11-e').textContent=(g?'✓ ':'✕ To‘g‘risi: '+L[c[1]]+'. ')+c[2];});w.querySelector('.m11-res').textContent='Natija: '+ok+' / '+C.length+(ok===C.length?' — a’lo! 🎉':'');});
+    w.querySelector('.m11-rs').addEventListener('click',build);
+    build();
+  })();
+  </script>
+
+  <div class="callout note"><span class="ct">Xalqaro risk-menejment tizimlari</span><p>AQSh Milliy standartlar va texnologiyalar instituti (NIST) 2023-yilda <b>SI xavflarini boshqarish tizimi</b>ni (AI RMF 1.0) e’lon qildi. U to‘rt funksiyadan iborat: <b>Govern</b> (boshqaruvni tashkil etish), <b>Map</b> (kontekst va xavflarni aniqlash), <b>Measure</b> (o‘lchash, sinash), <b>Manage</b> (choralar ko‘rish). 2023-yilda esa tashkilotlarda SIni boshqarish tizimi uchun xalqaro standart — <b>ISO/IEC 42001</b> chiqdi.</p></div>
+</section>
+
+<section class="sec" data-toc="Etika va huquq" data-sub="11.2-mavzu">
+  <h2>Axloqiy me’yorlar va huquqiy nazoratning uyg‘un tizimi</h2>
+  <p class="lead-p">SIni faqat qonun bilan boshqarib bo‘lmaydi — qonun sekin, texnologiya tez. Faqat axloq bilan ham bo‘lmaydi — ixtiyoriy me’yorga hamma ham amal qilmaydi. Samarali tizim — bir necha qatlamning <b>uyg‘unligi</b>.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 700 230" role="img" aria-label="SI boshqaruvining to‘rt qatlami">
+      <g font-family="Inter, sans-serif" font-size="13">
+        <rect x="20" y="20" width="660" height="44" rx="10" style="fill:rgba(var(--accent-rgb),.20);stroke:var(--accent)"/>
+        <text x="350" y="47" text-anchor="middle" style="fill:var(--text)" font-weight="700">⚖ Huquq (majburiy): qonunlar, reglamentlar, javobgarlik — davlat nazorati</text>
+        <rect x="60" y="72" width="580" height="44" rx="10" style="fill:rgba(var(--accent-rgb),.14);stroke:var(--accent)"/>
+        <text x="350" y="99" text-anchor="middle" style="fill:var(--text)" font-weight="700">📐 Standartlar: ISO/IEC 42001, texnik talablar, sertifikatlash</text>
+        <rect x="100" y="124" width="500" height="44" rx="10" style="fill:rgba(var(--accent-rgb),.09);stroke:var(--accent)"/>
+        <text x="350" y="151" text-anchor="middle" style="fill:var(--text)" font-weight="700">🏢 Korporativ siyosat: ichki qoidalar, SI qo‘mitasi, auditlar</text>
+        <rect x="140" y="176" width="420" height="44" rx="10" style="fill:rgba(245,158,11,.14);stroke:var(--accent-2)"/>
+        <text x="350" y="203" text-anchor="middle" style="fill:var(--text)" font-weight="700">💡 Etika (ixtiyoriy): tamoyillar, kasb kodeksi, vijdon</text>
+      </g>
+    </svg>
+    <figcaption><b>11.1-rasm.</b> SI boshqaruvining qatlamlari: pastdagi etik tamoyillar yuqoridagi qoidalarning poydevori</figcaption>
+  </figure>
+
+  <h3>Asosiy axloqiy tamoyillar</h3>
+  <p>Turli xalqaro hujjatlar — <b>OECD SI tamoyillari</b> (2019, keyinroq yangilangan) va <b>UNESCOning SI etikasi bo‘yicha Tavsiyasi</b> (2021-yil noyabr, UNESCO a’zo davlatlari tomonidan qabul qilingan) — o‘xshash tamoyillarni ilgari suradi:</p>
+  <div class="table-wrap"><div class="cap">11.3-jadval. SI etikasining asosiy tamoyillari</div>
+  <table><thead><tr><th>Tamoyil</th><th>Mazmuni</th><th>Bankdagi misol</th></tr></thead><tbody>
+    <tr><td>Zarar yetkazmaslik va xavfsizlik</td><td>Tizim ishonchli, sinovdan o‘tgan, hujumlardan himoyalangan bo‘lishi</td><td>Skoring modeli joriy etishdan oldin sinovdan o‘tkaziladi</td></tr>
+    <tr><td>Adolat va kamsitmaslik</td><td>Guruhlarga nisbatan asossiz farq qilmaslik</td><td>Tumanlar, jins, yosh bo‘yicha tasdiqlash ulushi tekshiriladi</td></tr>
+    <tr><td>Maxfiylik</td><td>Shaxsga doir ma’lumotlar qonuniy, minimal va himoyalangan holda ishlatilishi</td><td>Mijoz roziligi, anonimlashtirish, shifrlash</td></tr>
+    <tr><td>Shaffoflik va tushuntiriluvchanlik</td><td>SI ishlatilayotgani va qaror sabablari haqida ma’lumot</td><td>Rad etilgan mijozga asosiy sabablar tushuntiriladi</td></tr>
+    <tr><td>Hisobdorlik</td><td>Aniq javobgar shaxs va shikoyat mexanizmi</td><td>«SI qarori ustidan shikoyat» tartibi bor</td></tr>
+    <tr><td>Inson nazorati</td><td>Muhim qarorlarni yakuniy inson tasdiqlaydi</td><td>Chegara holatlardagi arizalarni kredit mutaxassisi ko‘radi</td></tr>
+    <tr><td>Barqarorlik</td><td>Atrof-muhit va jamiyatga uzoq muddatli ta’sirni hisobga olish</td><td>Energiya sarfi hisobga olinib, yetarli darajadagi kichikroq model tanlanadi</td></tr>
+  </tbody></table></div>
+
+  <h3>Etika dilemmalari: ovoz bering</h3>
+  <p>Hayotda tamoyillar ko‘pincha bir-biri bilan <b>to‘qnashadi</b>: samaradorlik va maxfiylik, aniqlik va tushuntiriluvchanlik. Har bir kartada variantni tanlang — qaysi tamoyillarni qo‘llab-quvvatlaganingiz va qaysilarini xavf ostiga qo‘yganingiz ko‘rsatiladi. Oxirida sizning «etik profilingiz» chiqadi.</p>
+
+  <div class="card" id="m11-dl">
+    <style>
+      #m11-dl .m11-card{padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(var(--accent-rgb),.08),transparent);margin:10px 0}
+      #m11-dl .m11-card h5{margin:0 0 6px;font-size:1rem}
+      #m11-dl .m11-v{display:grid;gap:6px;margin-top:8px}
+      #m11-dl .m11-v button{text-align:left;padding:8px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);cursor:pointer;font:inherit;font-size:.92rem}
+      #m11-dl .m11-v button:hover{border-color:var(--accent)}
+      #m11-dl .m11-v button.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.16)}
+      #m11-dl .m11-an{display:none;margin-top:8px;font-size:.9rem;padding:8px 12px;border-radius:10px;background:var(--surface-2)}
+      #m11-dl .m11-an.show{display:block}
+      #m11-dl .tg{display:inline-block;font-size:.78rem;padding:1px 8px;border-radius:999px;margin:2px 3px 2px 0}
+      #m11-dl .tg.p{background:rgba(52,211,153,.22)} #m11-dl .tg.m{background:rgba(251,113,133,.25)}
+      #m11-dl .m11-prof{margin-top:10px;padding:12px 14px;border-radius:12px;border:1px dashed var(--accent)}
+      #m11-dl .m11-pr{display:grid;grid-template-columns:150px 1fr 40px;gap:8px;align-items:center;font-size:.88rem;margin:3px 0}
+      #m11-dl .m11-pr .b{height:10px;border-radius:5px;background:var(--surface-2);position:relative;overflow:hidden}
+      #m11-dl .m11-pr .b span{position:absolute;top:0;bottom:0;left:50%}
+    </style>
+    <h4 style="margin-top:0">🗳 Etika dilemmalari — ovoz berish kartalari</h4>
+    <div class="m11-cards"></div>
+    <div class="m11-prof"><b>Sizning etik profilingiz</b> <span style="color:var(--text-2)">(ovoz berganingiz sari yangilanadi; o‘ngga — tamoyil qo‘llab-quvvatlangan, chapga — xavf ostida)</span><div class="m11-pbars"></div></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m11-dl'); if(!w) return;
+    var P=['Adolat','Maxfiylik','Shaffoflik','Inson nazorati','Samaradorlik','Xavfsizlik'];
+    var D=[
+      {t:'1. Tezkor kredit',q:'Skoring modeli arizani 1 daqiqada hal qiladi. Ammo modelning qarorlarini tushuntirib bo‘lmaydi. Soddaroq, tushuntiriladigan model esa biroz kamroq aniq.',v:[
+        ['Murakkab modelni ishlataman — aniqlik muhimroq',{Samaradorlik:1,Shaffoflik:-1,Adolat:-1}],
+        ['Tushuntiriladigan modelni tanlayman, mijozga rad etish sabablarini aytaman',{Shaffoflik:1,Adolat:1,Samaradorlik:-1}],
+        ['Murakkab model + chegara holatlarni mutaxassis ko‘radi va sabablar alohida usul bilan tushuntiriladi',{Samaradorlik:1,'Inson nazorati':1,Shaffoflik:1}]],
+       e:'Ko‘plab xalqaro tavsiyalar inson hayotiga ta’sir qiluvchi qarorlarda <b>tushuntirish va inson nazoratini</b> talab qiladi. 3-variant murosani ko‘rsatadi, lekin u qo‘shimcha xarajat talab qiladi.'},
+      {t:'2. Xodimlar chatlari',q:'Kompaniya ichki ma’lumot sizib chiqmasligi uchun xodimlarning barcha korporativ chatlarini SI bilan kuzatmoqchi.',v:[
+        ['Barcha xabarlarni to‘liq kuzataman',{Xavfsizlik:1,Maxfiylik:-1,Shaffoflik:-1}],
+        ['Faqat maxfiy fayllar tashqariga yuborilishini avtomatik tekshiraman, xodimlarni oldindan ogohlantiraman',{Xavfsizlik:1,Maxfiylik:1,Shaffoflik:1}],
+        ['Hech qanday kuzatuv qilmayman',{Maxfiylik:1,Xavfsizlik:-1}]],
+       e:'<b>Mutanosiblik</b> tamoyili: maqsadga erishish uchun zarur bo‘lgan eng kam aralashuv tanlanadi va odamlar bundan xabardor qilinadi.'},
+      {t:'3. Chatbot va inson',q:'Bank qo‘ng‘iroq markazini to‘liq SI ovozli botiga almashtirmoqchi. Bot inson kabi gapiradi.',v:[
+        ['Bot o‘zini inson deb tanishtirsin — mijozlar xotirjam bo‘ladi',{Samaradorlik:1,Shaffoflik:-1}],
+        ['Bot boshida «Men SI yordamchisiman» deydi va xohlagan payt operatorga ulash imkoni bor',{Shaffoflik:1,'Inson nazorati':1}],
+        ['Botni umuman ishlatmayman',{Samaradorlik:-1}]],
+       e:'Ko‘p me’yorlarda foydalanuvchi SI bilan muloqotda ekanini <b>bilishi kerak</b>. Operatorga o‘tish imkoni — inson nazoratining amaliy shakli.'},
+      {t:'4. Ma’lumot uchun chegirma',q:'Onlayn do‘kon xaridorlarga 10% chegirma evaziga ularning geolokatsiya va kontaktlar ro‘yxatini tahlil qilmoqchi.',v:[
+        ['Ha, rozilik so‘raymiz — xaridor o‘zi tanlaydi',{Samaradorlik:1,Maxfiylik:-1}],
+        ['Faqat xarid tarixidan foydalanamiz, kontaktlar ro‘yxatini so‘ramaymiz',{Maxfiylik:1,Samaradorlik:1}],
+        ['Ruxsat so‘ramasdan yig‘amiz — foydalanish shartlarida yozilgan',{Samaradorlik:1,Maxfiylik:-1,Shaffoflik:-1}]],
+       e:'<b>Ma’lumotlarni minimallashtirish</b>: maqsad uchun kerakli ma’lumotgina yig‘iladi. Kontaktlar ro‘yxati — uchinchi shaxslarning ma’lumoti, ularning roziligi yo‘q.'},
+      {t:'5. Adolat va aniqlik',q:'Model umumiy aniqligi 90%, lekin bir hududda xatolar ikki baravar ko‘p. Tuzatish umumiy aniqlikni 88% ga tushiradi.',v:[
+        ['90% li modelni qoldiraman',{Samaradorlik:1,Adolat:-1}],
+        ['Tuzataman — 88% bo‘lsa ham, xatolar guruhlar o‘rtasida teng taqsimlansin',{Adolat:1,Samaradorlik:-1}],
+        ['Modelni qoldiraman, lekin o‘sha hududdagi arizalarni mutaxassis qo‘lda ko‘radi',{Adolat:1,'Inson nazorati':1,Samaradorlik:-1}]],
+       e:'Bu — klassik «aniqlik va adolat» murosasi. To‘g‘ri javob kontekstga bog‘liq, lekin <b>noma’lum qoldirish</b> eng yomon yo‘l: qaror hujjatlashtirilishi va asoslanishi kerak.'},
+      {t:'6. Talaba va SI',q:'Universitet talabalar ishini SI-detektor bilan tekshirib, «SI yozgan» deb topilganlarga avtomatik ravishda nol ball qo‘ymoqchi.',v:[
+        ['Ha, avtomatik nol ball',{Samaradorlik:1,Adolat:-1,'Inson nazorati':-1}],
+        ['Detektor faqat signal beradi; o‘qituvchi talaba bilan suhbatlashib qaror qiladi',{Adolat:1,'Inson nazorati':1}],
+        ['Detektor ishlatilmaydi, SIdan foydalanish qoidalari oldindan aniq e’lon qilinadi',{Shaffoflik:1,Adolat:1}]],
+       e:'SI-detektorlar xato qilishi mumkin. Jazo kabi jiddiy qarorni faqat avtomatik signalga asoslash <b>adolat va inson nazorati</b>ga zid.'}
+    ];
+    var cards=w.querySelector('.m11-cards'), pb=w.querySelector('.m11-pbars'), V=D.map(function(){return -1;});
+    D.forEach(function(d,i){var c=document.createElement('div');c.className='m11-card';var b='';d.v.forEach(function(v,j){b+='<button type="button" data-i="'+i+'" data-j="'+j+'">'+String.fromCharCode(65+j)+') '+v[0]+'</button>';});c.innerHTML='<h5>'+d.t+'</h5><div>'+d.q+'</div><div class="m11-v">'+b+'</div><div class="m11-an"></div>';cards.appendChild(c);});
+    function prof(){var s={};P.forEach(function(p){s[p]=0;});V.forEach(function(v,i){if(v<0)return;var m=D[i].v[v][1];for(var k in m)s[k]+=m[k];});
+      var h='';P.forEach(function(p){var x=s[p],wd=Math.min(50,Math.abs(x)*12);h+='<div class="m11-pr"><span>'+p+'</span><span class="b"><span style="'+(x>=0?'left:50%;width:'+wd+'%;background:var(--ok)':'left:'+(50-wd)+'%;width:'+wd+'%;background:var(--bad)')+'"></span></span><b style="font-family:var(--f-mono)">'+(x>0?'+':'')+x+'</b></div>';});
+      var n=V.filter(function(v){return v>=0;}).length;pb.innerHTML=h+'<div style="margin-top:6px;color:var(--text-2);font-size:.88rem">Ovoz berilgan kartalar: '+n+' / '+D.length+'. Bu baholash emas, balki tanlovlaringiz qaysi qadriyatlarga tayanishini ko‘rsatuvchi ko‘zgu.</div>';}
+    cards.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var i=+b.dataset.i,j=+b.dataset.j;V[i]=j;var c=cards.children[i],bs=c.querySelectorAll('button');for(var k=0;k<bs.length;k++)bs[k].className=(k===j?'on':'');
+      var m=D[i].v[j][1],t='';for(var key in m)t+='<span class="tg '+(m[key]>0?'p':'m')+'">'+(m[key]>0?'▲ ':'▼ ')+key+'</span>';var an=c.querySelector('.m11-an');an.innerHTML='Tanlovingiz: '+t+'<br>'+D[i].e;an.classList.add('show');prof();});
+    prof();
+  })();
+  </script>
+
+  <h3>Huquqiy nazorat: O‘zbekiston va dunyo</h3>
+  <p>O‘zbekistonda SIni rivojlantirish davlat siyosati darajasida ko‘tarilgan. Quyidagi hujjatlar bilan tanishing (to‘liq va amaldagi matnlarini <b>lex.uz</b> milliy bazasidan o‘qing — hujjatlarga o‘zgartirishlar kiritilishi mumkin):</p>
+  <div class="table-wrap"><div class="cap">11.4-jadval. SI va ma’lumotlarga oid ayrim me’yoriy hujjatlar</div>
+  <table><thead><tr><th>Hujjat</th><th>Mazmuni (qisqacha)</th></tr></thead><tbody>
+    <tr><td>«Shaxsga doir ma’lumotlar to‘g‘risida»gi Qonun (2019)</td><td>Shaxsiy ma’lumotlarni yig‘ish, ishlash va himoya qilish qoidalari; sub’ekt roziligi. SI tizimlari uchun ham asosiy cheklov.</td></tr>
+    <tr><td>«Raqamli O‘zbekiston — 2030» strategiyasi (2020)</td><td>Raqamli iqtisodiyot va elektron hukumatni rivojlantirish yo‘nalishlari.</td></tr>
+    <tr><td>Prezident qarori: SI texnologiyalarini jadal joriy etish uchun shart-sharoitlar yaratish chora-tadbirlari (2021)</td><td>SI sohasida ilmiy tadqiqot, kadrlar tayyorlash va tajriba loyihalarini qo‘llab-quvvatlash.</td></tr>
+    <tr><td>2030-yilgacha SI texnologiyalarini rivojlantirish strategiyasi (2024)</td><td>SIni iqtisodiyot va davlat boshqaruvida qo‘llashni kengaytirish, infratuzilma va kadrlar masalalari.</td></tr>
+    <tr><td>Yevropa Ittifoqi: GDPR (2018), AI Act (2024)</td><td>Ma’lumotlar himoyasi va xavfga asoslangan SI tartibga solinishi. Yevropa bozoriga chiquvchi kompaniyalar uchun muhim.</td></tr>
+  </tbody></table></div>
+  <div class="callout tip"><span class="ct">Iqtisodchi uchun amaliy xulosa</span><p>SI loyihasini boshlashdan oldin uchta savolni bering: 1) <b>Qanday ma’lumot</b> ishlatiladi va unga qonuniy asos (rozilik) bormi? 2) Natija <b>inson hayotiga</b> (kredit, ish, ta’lim) ta’sir qiladimi — bo‘lsa, inson nazorati qayerda? 3) Xato bo‘lsa, <b>kim javob beradi</b> va mijoz qayerga shikoyat qiladi?</p></div>
+
+  <div class="w-match" data-title="Hujjat yoki tamoyil — nima haqida?"><script type="application/json">
+  [["UNESCO Tavsiyasi (2021)","SI etikasi bo‘yicha global yumshoq huquq hujjati"],["AI Act (Yevropa Ittifoqi)","Xavf darajasiga qarab SIni tartibga soluvchi majburiy reglament"],["ISO/IEC 42001","Tashkilotda SIni boshqarish tizimi standarti"],["NIST AI RMF","Govern, Map, Measure, Manage funksiyalari"],["Shaxsga doir ma’lumotlar to‘g‘risidagi Qonun","Shaxsiy ma’lumotlarni yig‘ish va himoya qilish qoidalari"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Mas’uliyatli SI" data-sub="11.3-mavzu">
+  <h2>Mas’uliyatli sun’iy intellektni rivojlantirish yo‘llari,</h2>
+  <p class="lead-p">Tamoyillarni devorga osib qo‘yish oson, ularni kundalik ishga aylantirish — qiyin. Mas’uliyatli SI — bu <b>jarayon</b>: SI loyihasining har bir bosqichida aniq amallar bajariladi.</p>
+
+  <ol class="steps">
+    <li><div class="st-title">Boshqaruv tuzilmasi</div><p>SI uchun mas’ul shaxs yoki qo‘mita tayinlanadi (IT, yurist, biznes, xavfsizlik vakillari). Kompaniyada qaysi SI tizimlari ishlatilayotgani <b>reestri</b> yuritiladi.</p></li>
+    <li><div class="st-title">Ta’sirni oldindan baholash</div><p>Loyiha boshlanishidan oldin: kimga ta’sir qiladi? Qanday zarar bo‘lishi mumkin? Xavf darajasi qanday? (11.1-mavzudagi matritsa).</p></li>
+    <li><div class="st-title">Ma’lumotlar boshqaruvi</div><p>Ma’lumot manbasi, rozilik, sifat, vakillik tekshiriladi; shaxsiy ma’lumotlar minimallashtiriladi va himoyalanadi.</p></li>
+    <li><div class="st-title">Sinov va audit</div><p>Aniqlik bilan birga <b>adolat</b> (guruhlar bo‘yicha natija), mustahkamlik va xavfsizlik sinovlari; «qizil jamoa» (red teaming) — tizimni ataylab buzishga urinish.</p></li>
+    <li><div class="st-title">Hujjatlashtirish va shaffoflik</div><p>Model «pasporti» (model card): maqsadi, ma’lumotlari, cheklovlari, sinov natijalari. Foydalanuvchiga SI ishlatilgani haqida xabar.</p></li>
+    <li><div class="st-title">Inson nazorati</div><p>Qaysi qarorlarni SI mustaqil qiladi, qaysilarini inson tasdiqlaydi — aniq belgilanadi. Shikoyat va qayta ko‘rib chiqish tartibi.</p></li>
+    <li><div class="st-title">Monitoring va hodisalarga javob</div><p>Joriy etilgandan keyin ham natijalar kuzatiladi; muammo topilsa, tizimni to‘xtatish yoki tuzatish rejasi tayyor bo‘ladi.</p></li>
+    <li><div class="st-title">O‘qitish (SI savodxonligi)</div><p>Xodimlar SI vositalaridan xavfsiz foydalanishni, maxfiy ma’lumotni yubormaslikni va natijani tekshirishni bilishi kerak.</p></li>
+  </ol>
+
+  <div class="table-wrap"><div class="cap">11.5-jadval. Inson nazoratining uch darajasi</div>
+  <table><thead><tr><th>Daraja</th><th>Mazmuni</th><th>Qachon mos</th></tr></thead><tbody>
+    <tr><td>Human-in-the-loop (inson jarayon ichida)</td><td>Har bir qarorni inson tasdiqlaydi</td><td>Katta kredit, ishga qabul, tibbiy xulosa</td></tr>
+    <tr><td>Human-on-the-loop (inson kuzatuvchi)</td><td>SI o‘zi qaror qiladi, inson kuzatib boradi va aralasha oladi</td><td>Firibgarlik signallari, kichik to‘lovlar monitoringi</td></tr>
+    <tr><td>Human-in-command (inson boshqaruvda)</td><td>Inson tizimni qachon va qanday ishlatishni hal qiladi, uni to‘xtata oladi</td><td>Har qanday SI tizimi uchun umumiy talab</td></tr>
+  </tbody></table></div>
+
+  <h3>Siyosat konstruktori: «Mas’uliyatli SI foydalanish siyosati»</h3>
+  <p>Shartli «Vodiy Savdo» MCHJ xodimlari ChatGPT kabi vositalardan foydalana boshladi. Rahbariyat sizdan qisqa siyosat hujjati so‘radi. Kerakli bandlarni tanlang — hujjat qoralamasi avtomatik yig‘iladi. Bu mustaqil ishingiz uchun ham asos bo‘ladi.</p>
+  <div class="card" id="m11-pol">
+    <style>
+      #m11-pol .m11-g{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+      @media (max-width:640px){#m11-pol .m11-g{grid-template-columns:1fr}}
+      #m11-pol label{display:flex;gap:8px;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;font-size:.9rem}
+      #m11-pol .m11-doc{margin-top:10px;white-space:pre-wrap;font-size:.86rem;max-height:340px;overflow:auto}
+      #m11-pol .m11-cov{margin-top:8px;font-weight:700}
+    </style>
+    <h4 style="margin-top:0">📝 Siyosat konstruktori</h4>
+    <div class="m11-g"></div>
+    <pre class="code m11-doc"></pre>
+    <div class="m11-cov"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m11-pol'); if(!w) return;
+    var B=[
+      ['Maqsad va qamrov','Ushbu siyosat «Vodiy Savdo» MCHJ xodimlarining SI vositalaridan (matn, rasm, tahlil generatorlari) foydalanish qoidalarini belgilaydi va barcha bo‘limlarga tatbiq etiladi.','govern'],
+      ['Ruxsat etilgan vositalar ro‘yxati','Faqat IT bo‘limi tomonidan tasdiqlangan SI vositalaridan foydalaniladi; yangi vosita ulashdan oldin xavfsizlik tekshiruvidan o‘tadi.','govern'],
+      ['Maxfiy ma’lumot taqiqi','Mijozlarning shaxsga doir ma’lumotlari, tijorat siri, parollar va ichki moliyaviy hisobotlar ommaviy SI servislariga kiritilmaydi.','data'],
+      ['Natijani tekshirish majburiyati','SI yaratgan har qanday matn, raqam yoki xulosa — qoralama. Uni tegishli xodim tekshirmasdan tashqariga yuborish yoki qarorga asos qilish taqiqlanadi.','human'],
+      ['Yuqori xavfli qarorlar','Ishga qabul, xodim bahosi, kredit va mijozga rad javobi kabi qarorlarni SI mustaqil qabul qilmaydi; yakuniy qaror mas’ul xodimda.','human'],
+      ['Shaffoflik','Mijoz SI chatboti bilan muloqot qilsa, bu haqda ogohlantiriladi; SI yaratgan reklama tasvirlari belgilanadi.','trans'],
+      ['Adolat tekshiruvi','Mijoz yoki xodimlarga ta’sir qiluvchi SI tizimlari yiliga kamida bir marta guruhlar bo‘yicha natijalar farqi uchun tekshiriladi.','fair'],
+      ['Mas’ul shaxs va hodisalar','SI bo‘yicha mas’ul — axborot xavfsizligi bo‘limi boshlig‘i. SI bilan bog‘liq xato yoki sizib chiqish holatlari 24 soat ichida unga xabar qilinadi.','govern'],
+      ['Xodimlarni o‘qitish','Barcha xodimlar SI savodxonligi va xavfsiz foydalanish bo‘yicha qisqa kursdan o‘tadi.','govern'],
+      ['Intellektual mulk','SI natijalarida boshqalarning mualliflik huquqi buzilmasligi tekshiriladi; manbalar ko‘rsatiladi.','trans']
+    ];
+    var K={govern:'Boshqaruv',data:'Maxfiylik',human:'Inson nazorati',trans:'Shaffoflik',fair:'Adolat'};
+    var g=w.querySelector('.m11-g'), doc=w.querySelector('.m11-doc'), cov=w.querySelector('.m11-cov');
+    B.forEach(function(b,i){var l=document.createElement('label');l.innerHTML='<input type="checkbox" data-i="'+i+'"'+(i<2?' checked':'')+'><span>'+b[0]+'</span>';g.appendChild(l);});
+    function upd(){var t='MAS’ULIYATLI SI FOYDALANISH SIYOSATI (qoralama)\n«Vodiy Savdo» MCHJ\n\n',n=0,c={};
+      B.forEach(function(b,i){if(g.querySelector('input[data-i="'+i+'"]').checked){n++;t+=n+'. '+b[0]+'. '+b[1]+'\n\n';c[b[2]]=1;}});
+      if(!n)t+='(bandlarni tanlang)';doc.textContent=t;
+      var miss=Object.keys(K).filter(function(k){return !c[k];}).map(function(k){return K[k];});
+      cov.innerHTML=miss.length?'⚠ Qamrab olinmagan tamoyillar: '+miss.join(', '):'✅ Barcha asosiy tamoyillar qamrab olindi ('+n+' ta band).';cov.style.color=miss.length?'var(--warn)':'var(--ok)';}
+    g.addEventListener('change',upd);upd();
+  })();
+  </script>
+
+  <div class="w-order" data-title="Mas’uliyatli SI loyihasining bosqichlari" data-desc="Bosqichlarni to‘g‘ri tartibga keltiring."><script type="application/json">
+  ["Mas’ul shaxs va SI reestri","Ta’sirni oldindan baholash","Ma’lumotlarni tekshirish va himoyalash","Aniqlik va adolat sinovlari","Hujjatlashtirish (model pasporti)","Inson nazorati bilan joriy etish","Monitoring va hodisalarga javob"]
+  </script></div>
+
+  <div class="w-trials" data-title="Vaziyatlar: qanday chora to‘g‘ri?"><script type="application/json">
+  [{"t":"Buxgalter va hisobot","task":"<p>Buxgalter yillik moliyaviy hisobotni tahlil qildirish uchun to‘liq Excel faylni (mijozlar nomi va hisob raqamlari bilan) ommaviy SI chatiga yukladi.</p>","predict":{"q":"Qaysi tamoyil birinchi navbatda buzildi?","o":["Shaffoflik","Maxfiylik va ma’lumotlarni minimallashtirish","Barqarorlik","Hech qaysi"],"a":1},"result":"Maxfiylik buzildi.","why":"Ommaviy servisga yuborilgan ma’lumot tashkilot nazoratidan chiqadi. Tahlil uchun mijoz nomlari va hisob raqamlari kerak ham emas edi.","more":"Chora: siyosatda taqiq, anonimlashtirish, tasdiqlangan korporativ vosita."},
+   {"t":"Adolat ko‘rsatkichi","task":"<p>Ishga qabul modeli: erkak nomzodlarning 50% i, ayol nomzodlarning 30% i keyingi bosqichga o‘tkazilgan.</p>","predict":{"q":"Ulushlar nisbati qancha va bu nimani bildiradi?","o":["0,6 — chuqur tekshiruv kerakligi haqida signal","1,67 — hammasi joyida","0,2 — model ideal","Hisoblab bo‘lmaydi"],"a":0},"result":"30 / 50 = 0,6 &lt; 0,8.","why":"«Beshdan to‘rt» qoidasi bo‘yicha 0,8 dan past nisbat — ehtimoliy tarafkashlik signali. Sabab (ma’lumot, belgilar, malaka farqi) alohida tahlil qilinadi.","more":"Bu qoida — dastlabki skrining vositasi, yakuniy hukm emas."},
+   {"t":"Ovoz klonlash","task":"<p>Buxgalterga «direktor» qo‘ng‘iroq qilib, shoshilinch ravishda noma’lum hisobga pul o‘tkazishni buyurdi. Ovoz juda o‘xshash.</p>","predict":{"q":"Eng to‘g‘ri harakat?","o":["Darhol o‘tkazish — direktor ovozi-ku","Boshqa kanal orqali (ma’lum raqamga qayta qo‘ng‘iroq, yozma tasdiq) tekshirish","SI chatidan maslahat so‘rash","Telefonni o‘chirib, hech kimga aytmaslik"],"a":1},"result":"Ikkinchi kanal orqali tasdiqlash.","why":"Ovozni klonlash texnologiyalari mavjud. To‘lovlar uchun ikki bosqichli tasdiqlash tartibi — eng ishonchli himoya.","more":"Bunday tartib korxona siyosatida oldindan yozib qo‘yilishi kerak."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Noto‘g‘ri yondashuv</th><th>Nima uchun xato</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>«Jins ustunini olib tashladik — demak model adolatli»</td><td>Boshqa belgilar (ism, manzil, kasb) yashirin vakil bo‘lishi mumkin</td><td>Natijalarni guruhlar bo‘yicha tekshirish</td></tr>
+    <tr><td>«SI qaror qildi — biz javobgar emasmiz»</td><td>Javobgarlik SIni joriy etgan tashkilotda</td><td>Mas’ul shaxs va shikoyat tartibi</td></tr>
+    <tr><td>«Etika — bu faqat faylasuflar ishi»</td><td>Etik xato — reputatsiya, jarima va mijoz yo‘qotish demakdir</td><td>Etika — risk-menejmentning qismi</td></tr>
+    <tr><td>«Bir marta sinadik — yetarli»</td><td>Ma’lumot va bozor o‘zgaradi, model eskiradi</td><td>Doimiy monitoring</td></tr>
+    <tr><td>«Qonun yo‘q — demak hamma narsa mumkin»</td><td>Mavjud qonunlar (shaxsiy ma’lumotlar, iste’molchi huquqlari) SIga ham tatbiq etiladi</td><td>Huquqshunos bilan maslahat</td></tr>
+    <tr><td>«Inson nazorati = shunchaki «Tasdiqlash» tugmasini bosish»</td><td>O‘ylamasdan tasdiqlash — «avtomatlashtirish ishonchi» tuzog‘i</td><td>Nazoratchiga vaqt, ma’lumot va rad etish huquqi</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>SI boshqaruvi — butun hayotiy sikl davomida qoidalar, rollar, jarayonlar va nazorat.</li>
+    <li>Xavflar: texnik, ma’lumot, ijtimoiy, boshqaruv. Baholash: ehtimollik × ta’sir.</li>
+    <li>Tarafkashlik ma’lumotdan keladi; guruhlar bo‘yicha natijalarni solishtiring (0,8 signali).</li>
+    <li>Uyg‘un tizim: etika + korporativ siyosat + standartlar + huquq.</li>
+    <li>Mas’uliyatli SI: mas’ul shaxs, ta’sirni baholash, sinov, hujjat, inson nazorati, monitoring, o‘qitish.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">🏦</span><b>Kredit</b>Yuqori xavf: tushuntirish, inson nazorati, shikoyat tartibi.</div>
+    <div><span class="e">🤖</span><b>Chatbot</b>Shaffoflik: «Men SI yordamchisiman» + operatorga o‘tish.</div>
+    <div><span class="e">📞</span><b>Ovozli firibgarlik</b>To‘lovlarni ikkinchi kanal orqali tasdiqlash.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Yevropa Ittifoqining AI Act reglamenti xavfga asoslangan yondashuvni qo‘llaydi.","a":true,"e":"To‘rt daraja: taqiqlangan, yuqori, cheklangan, minimal xavf."},
+   {"s":"UNESCOning SI etikasi bo‘yicha Tavsiyasi barcha davlatlar uchun majburiy qonun hisoblanadi.","a":false,"e":"Bu — yumshoq huquq (tavsiya) hujjati; davlatlar uni o‘z qonunchiligida aks ettiradi."},
+   {"s":"Spam filtri odatda yuqori xavfli SI tizimi hisoblanadi.","a":false,"e":"Inson huquqlariga ta’siri kichik — minimal xavf."},
+   {"s":"Model natijalarini guruhlar bo‘yicha solishtirish tarafkashlikni aniqlashning oddiy usuli.","a":true,"e":"Masalan, tasdiqlash ulushlari nisbati."},
+   {"s":"Human-in-the-loop — har bir muhim qarorni inson tasdiqlashi.","a":true,"e":"Inson nazoratining eng qat’iy darajasi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="11-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"SI boshqaruvi (AI governance) nimani o‘z ichiga oladi?","o":["SI hayotiy sikli davomida qoidalar, rollar, jarayonlar va nazorat mexanizmlarini","Faqat dasturchilar yozadigan kodni","Faqat SI uchun soliq stavkalarini","Faqat kompyuter jihozlarini xarid qilishni"],"a":0,"e":"Boshqaruv — texnik, tashkiliy va huquqiy jihatlar majmui."},
+   {"q":"Algoritmik tarafkashlikning eng ko‘p uchraydigan manbasi qaysi?","o":["O‘qitish ma’lumotlaridagi nomutanosiblik va tarixiy adolatsizlik","Kompyuter protsessorining tezligi","Internet tezligi","Dasturlash tilining tanlovi"],"a":0,"e":"Model ma’lumotdagi naqshlarni takrorlaydi."},
+   {"q":"A guruhda tasdiqlash ulushi 50%, B guruhda 35%. Nisbat qancha?","o":["0,7","1,43","0,15","0,35"],"a":0,"e":"35 / 50 = 0,7 — 0,8 dan past, tekshiruv signali."},
+   {"q":"Xavf matritsasida xavf darajasi qanday aniqlanadi?","o":["Ehtimollik × ta’sir","Xarajat + foyda","Xodimlar soni ÷ mijozlar soni","Faqat ta’sir kuchi bilan"],"a":0,"e":"Ikki o‘lchovli baholash ustuvorlikni ko‘rsatadi."},
+   {"q":"AI Act bo‘yicha jismoniy shaxsning kreditga layoqatliligini baholash qaysi darajaga kiradi?","o":["Yuqori xavf","Minimal xavf","Taqiqlangan","Xavf yo‘q"],"a":0,"e":"Inson hayotiga sezilarli ta’sir — yuqori xavf."},
+   {"q":"Chatbotlar uchun asosiy talab qaysi?","o":["Foydalanuvchi SI bilan muloqotda ekanini bilishi (shaffoflik)","Chatbotni taqiqlash","Har bir javobni notarius tasdiqlashi","Chatbot o‘zini inson deb tanishtirishi"],"a":0,"e":"Cheklangan xavf — shaffoflik majburiyati."},
+   {"q":"NIST AI RMF ning to‘rt funksiyasi qaysi?","o":["Govern, Map, Measure, Manage","Plan, Do, Check, Act","Input, Process, Output, Storage","Collect, Clean, Train, Deploy"],"a":0,"e":"Boshqarish, xaritalash, o‘lchash, choralar ko‘rish."},
+   {"q":"Quyidagilardan qaysi biri yumshoq huquq (soft law) namunasi?","o":["UNESCOning SI etikasi bo‘yicha Tavsiyasi","Jinoyat kodeksi","Soliq kodeksi","Davlat byudjeti to‘g‘risidagi qonun"],"a":0,"e":"Tavsiyalar majburiy emas, lekin yo‘naltiruvchi."},
+   {"q":"«Ma’lumotlarni minimallashtirish» tamoyili nimani talab qiladi?","o":["Maqsad uchun zarur bo‘lgan eng kam ma’lumotni yig‘ishni","Ma’lumotlarni siqib, arxivlashni","Ma’lumotlarni o‘chirib yuborishni","Ma’lumotlarni faqat qog‘ozda saqlashni"],"a":0,"e":"Keraksiz ma’lumot — keraksiz xavf."},
+   {"q":"Mas’uliyatli SI loyihasida joriy etilgandan keyin nima qilinadi?","o":["Monitoring va hodisalarga javob berish","Hech narsa — loyiha tugadi","Model hujjatlarini o‘chirish","Inson nazoratini bekor qilish"],"a":0,"e":"Model eskiradi, xatolar keyin ham chiqadi — kuzatuv doimiy."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>SI boshqaruvi nima va nima uchun u boshqa texnologiyalarni boshqarishdan murakkabroq?</summary><p>SI hayotiy sikli davomida qoidalar, rollar va nazorat tizimi. Murakkabligi: «qora quti», mas’uliyat tarqoqligi, tez o‘zgarish, katta ko‘lam, chegarasizlik va ikki tomonlama foydalanish.</p></details>
+    <details class="qa"><summary>SI xavflarini qanday guruhlarga ajratish mumkin? Har biriga misol keltiring.</summary><p>Texnik (gallyutsinatsiya, drift), ma’lumot (maxfiylik, tarafkashlik), ijtimoiy (deepfake, firibgarlik), boshqaruv (javobgarlik noaniqligi, konsentratsiya).</p></details>
+    <details class="qa"><summary>Algoritmik tarafkashlik qanday yuzaga keladi va qanday aniqlanadi?</summary><p>Tarixiy adolatsiz qarorlar, vakillik yetishmasligi, yashirin belgilar orqali. Aniqlash: guruhlar bo‘yicha natijalarni solishtirish, masalan, tasdiqlash ulushlari nisbati.</p></details>
+    <details class="qa"><summary>Xavf matritsasi qanday tuziladi va nima uchun kerak?</summary><p>Har bir xavf ehtimollik (1–5) va ta’sir (1–5) bo‘yicha baholanadi, ko‘paytma — daraja. Resurslarni eng muhim xavflarga yo‘naltirish uchun kerak.</p></details>
+    <details class="qa"><summary>AI Act dagi to‘rt xavf darajasini misollar bilan ayting.</summary><p>Taqiqlangan (ijtimoiy reyting), yuqori (kredit skoringi, ishga qabul), cheklangan (chatbot, deepfake — shaffoflik), minimal (spam filtri).</p></details>
+    <details class="qa"><summary>SI etikasining asosiy tamoyillarini sanang.</summary><p>Zarar yetkazmaslik va xavfsizlik, adolat, maxfiylik, shaffoflik va tushuntiriluvchanlik, hisobdorlik, inson nazorati, barqarorlik.</p></details>
+    <details class="qa"><summary>Nega axloqiy me’yorlar va huquqiy nazorat «uyg‘un tizim» bo‘lishi kerak?</summary><p>Huquq majburiy, lekin sekin; etika moslashuvchan, lekin ixtiyoriy. Standartlar va korporativ siyosat ular orasidagi bo‘shliqni to‘ldiradi.</p></details>
+    <details class="qa"><summary>O‘zbekistonda SI va ma’lumotlarga oid qaysi hujjatlarni bilasiz?</summary><p>«Shaxsga doir ma’lumotlar to‘g‘risida»gi Qonun (2019), «Raqamli O‘zbekiston — 2030» strategiyasi, SIni joriy etish bo‘yicha Prezident qarori (2021), 2030-yilgacha SI strategiyasi (2024).</p></details>
+    <details class="qa"><summary>Inson nazoratining uch darajasini farqlang.</summary><p>In-the-loop — har qarorni inson tasdiqlaydi; on-the-loop — inson kuzatadi va aralasha oladi; in-command — inson tizimni ishlatish va to‘xtatish haqida qaror qiladi.</p></details>
+    <details class="qa"><summary>Korxona SI siyosatida qaysi bandlar albatta bo‘lishi kerak?</summary><p>Qamrov, ruxsat etilgan vositalar, maxfiy ma’lumot taqiqi, natijani tekshirish, yuqori xavfli qarorlarda inson nazorati, shaffoflik, mas’ul shaxs va hodisalar tartibi, o‘qitish.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim topshirig‘i (6 soat): <b>«Topshiriq: AI boshqaruvi tushunchasini izohlang. AI bilan bog‘liq asosiy xavflarni tasniflang. Algoritmik tarafkashlik tushunchasini tushuntiring. Maxfiylik va ma’lumotlarni himoyalash masalalarini tahlil qiling. AI tizimlarida inson nazoratining ahamiyatini tushuntiring. Mas’uliyatli AI uchun asosiy tamoyillarni ishlab chiqing. Amaliy topshiriq. Shartli korxona uchun: “Mas’uliyatli AI foydalanish siyosati” hujjatini ishlab chiqing.»</b></p>
+  <ol class="num-list">
+    <li>Variantingizdagi korxona uchun kamida 6 ta xavfdan iborat <b>xavf reestri</b> va 5×5 matritsani tuzing (darsdagi dashboard namuna).</li>
+    <li>Siyosat konstruktoridagi bandlarni o‘z korxonangizga moslab, kamida 8 bandli <b>«Mas’uliyatli AI foydalanish siyosati»</b>ni yozing.</li>
+    <li>Kamida bitta etika dilemmasini tanlab, ikki tomonlama argument bilan yechimingizni asoslang.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: shartli korxona"><script type="application/json">
+  ["Mikromoliya tashkiloti: SI asosida kredit skoringi va mijozlarga chatbot.","Onlayn do‘kon: tavsiya tizimi va narxlarni dinamik belgilash.","Xususiy klinika: qabulga yozilish chatboti va tibbiy hujjatlarni tahlil qilish.","Kadrlar agentligi: rezyumelarni saralash va suhbat yozuvlarini tahlil qilish.","Sug‘urta kompaniyasi: firibgarlikni aniqlash va zarar miqdorini baholash.","Xususiy universitet: talabalar ishini tekshirish va SI-tutor.","Logistika kompaniyasi: haydovchilarni kuzatish va marshrut optimallashtirish.","Telekom operatori: mijozlarni ketish ehtimoli bo‘yicha baholash va shaxsiy takliflar.","Davlat xizmatlari markazi: murojaatlarni avtomatik yo‘naltirish.","Reklama agentligi: SI yaratgan rasm va videolar bilan reklama kampaniyasi.","Fermer xo‘jaligi: dron va sensor ma’lumotlari asosida hosil prognozi.","Bank: ichki hujjatlar bo‘yicha xodimlar uchun SI-yordamchi (RAG)."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>AI boshqaruvi, xavflar tasnifi va tarafkashlik to‘g‘ri izohlangan</td><td>1</td></tr>
+    <tr><td>Xavf reestri va matritsa asoslangan (ehtimollik, ta’sir, choralar)</td><td>1</td></tr>
+    <tr><td>Siyosat hujjati to‘liq: maxfiylik, inson nazorati, shaffoflik, adolat, mas’ul shaxs</td><td>2</td></tr>
+    <tr><td>Etika dilemmasi bo‘yicha argumentlar va umumiy rasmiylashtirish</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>SI boshqaruvi</b>Butun hayotiy sikl uchun qoidalar, rollar, jarayonlar, nazorat.</div>
+    <div><b>Xavflar tizimi</b>Texnik, ma’lumot, ijtimoiy, boshqaruv xavflari.</div>
+    <div><b>Xavf matritsasi</b>Ehtimollik × ta’sir — ustuvorlikni belgilaydi.</div>
+    <div><b>Tarafkashlik</b>Ma’lumotdan keladi; guruhlar bo‘yicha natijani tekshiring.</div>
+    <div><b>Etika + huquq</b>Tamoyillar, korporativ siyosat, standartlar va qonun birgalikda ishlaydi.</div>
+    <div><b>Xavfga asoslangan tartib</b>Xavf yuqori — talab qattiq (AI Act mantiqi).</div>
+    <div><b>Inson nazorati</b>Muhim qarorlarda yakuniy so‘z — insonda.</div>
+    <div><b>Mas’uliyatli SI</b>Mas’ul shaxs, ta’sirni baholash, sinov, hujjat, monitoring, o‘qitish.</div>
+  </div>
+</section>

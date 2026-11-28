@@ -1,0 +1,390 @@
+<!--meta
+{
+  "lead": "Bank operatori endi 30 ta emas, 300 ta murojaatga javob beradi — chunki SI qoralama tayyorlaydi. Sotsiolog so‘rovnoma o‘rniga 100 000 ta onlayn sharhni tahlil qiladi. Biolog yillar talab qiladigan tajribani kompyuterda saralab, eng istiqbolli 10 tasini laboratoriyaga olib boradi. Bu darsda SI <b>jamiyat qanday ishlashini</b>, <b>ijtimoiy fanlar qanday tadqiqot qilishini</b> va <b>tabiiy fanlar qanday kashfiyot qilishini</b> qanday o‘zgartirayotganini o‘rganasiz.",
+  "goals": [
+    "SI ijtimoiy tizimlar (mehnat bozori, davlat xizmatlari, moliya, media) ishlash mexanizmini qanday o‘zgartirayotganini misollar bilan tushuntira olasiz",
+    "kasbni «vazifalar to‘plami» sifatida tahlil qilib, avtomatlashtirish va kuchaytirish (augmentatsiya) ni farqlay olasiz",
+    "ijtimoiy fanlarda raqamli tadqiqot usullarini (katta ma’lumotlar, matn tahlili, nowcasting, agent modellari) va ularning cheklovlarini ayta olasiz",
+    "oddiy lug‘atga asoslangan sentiment tahlili qanday ishlashini sinab ko‘rib, uning zaif tomonlarini aniqlay olasiz",
+    "tabiiy fanlarda SIga asoslangan tadqiqotlar (AlphaFold, ob-havo prognozi, materiallar) mohiyatini izohlay olasiz",
+    "SI ta’sirini «imkoniyat → o‘zgarish → xavf → inson roli» modeli bo‘yicha tahlil qila olasiz"
+  ],
+  "z": "SI — jamiyatning yangi «operatsion tizimi»",
+  "pyto": "Bu darsda bitta oddiy qoida: <b>kasb emas — vazifa</b>. SI butun kasbni emas, kasb ichidagi ayrim vazifalarni o‘zgartiradi. Kim qaysi vazifani SI bilan birga bajarishni o‘rgansa — o‘sha yutadi 🪙"
+}
+-->
+<div class="hook"><b class="q">SI ish o‘rinlarini yo‘q qiladimi yoki yaratadimi?</b><p>Bu savolga ikki xil javobni tez-tez eshitasiz: «hamma ishsiz qoladi» va «hech narsa o‘zgarmaydi». Ikkalasi ham noto‘g‘ri. Tarix ko‘rsatadiki, katta texnologiyalar (bug‘ mashinasi, elektr, kompyuter) jamiyatni <b>qayta tuzgan</b>: ayrim vazifalar yo‘qolgan, yangilari paydo bo‘lgan, ko‘p kasblarning mazmuni o‘zgargan. SI ham aynan shunday — faqat tezroq. Bugun bu jarayonni iqtisodchi ko‘zi bilan tahlil qilamiz.</p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Avtomatlashtirish","d":"Vazifani inson o‘rniga mashina yoki SI to‘liq bajarishi (masalan, chek ma’lumotlarini avtomatik kiritish)."},
+   {"t":"Augmentatsiya (kuchaytirish)","d":"SI insonning o‘rnini egallamay, uning ishini tezroq va sifatliroq qilishga yordam berishi (masalan, buxgalterga tahlil qoralamasi)."},
+   {"t":"Vazifaga asoslangan yondashuv","d":"Kasbni yaxlit emas, alohida vazifalar to‘plami sifatida tahlil qilish: qaysi vazifa avtomatlashadi, qaysi biri kuchayadi, qaysi biri insonda qoladi."},
+   {"t":"Hisoblash ijtimoiy fani","d":"Computational social science — jamiyatni katta raqamli ma’lumotlar, algoritmlar va modellashtirish yordamida o‘rganuvchi yo‘nalish."},
+   {"t":"Sentiment tahlili","d":"Matndagi fikrning ijobiy, salbiy yoki neytral ekanini avtomatik aniqlash (mijoz sharhlari, ijtimoiy tarmoq postlari)."},
+   {"t":"Nowcasting","d":"«Hozirni bashorat qilish»: rasmiy statistika chiqqunga qadar tezkor raqamli ma’lumotlar (qidiruv so‘rovlari, to‘lovlar) asosida joriy holatni baholash."},
+   {"t":"Agentga asoslangan model","d":"Ko‘plab «agent» (xaridor, firma, bank) xulqini kompyuterda simulyatsiya qilib, umumiy iqtisodiy natijani kuzatish usuli."},
+   {"t":"Filtr pufagi","d":"Tavsiya algoritmlari foydalanuvchiga faqat uning qarashlariga mos kontentni ko‘rsatib, boshqa fikrlardan ajratib qo‘yishi."},
+   {"t":"AlphaFold","d":"Google DeepMind ishlab chiqqan, oqsilning aminokislotalar ketma-ketligidan uning uch o‘lchamli tuzilishini bashorat qiluvchi SI tizimi."},
+   {"t":"Ma’lumotlarga asoslangan fan","d":"«To‘rtinchi paradigma»: kuzatish, nazariya va kompyuter simulyatsiyasidan keyin ulkan ma’lumotlar tahlili orqali kashfiyot qilish yondashuvi."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ijtimoiy tizimlar" data-sub="12.1-mavzu">
+  <h2>Ijtimoiy tizimlarning ishlash mexanizmini qayta shakllantirish</h2>
+  <p class="lead-p">Ijtimoiy tizim — bu odamlar, tashkilotlar va qoidalar o‘zaro bog‘langan majmua: mehnat bozori, bank tizimi, davlat xizmatlari, ta’lim, media. SI bu tizimlarning <b>qanday qaror qabul qilishini</b>, <b>kim nima ish qilishini</b> va <b>ma’lumot qanday tarqalishini</b> o‘zgartiradi.</p>
+
+  <h3>To‘rt asosiy o‘zgarish mexanizmi</h3>
+  <div class="grid c2">
+    <div class="feature"><div class="ic">⚙️</div><h4>1. Qaror qabul qilish avtomatlashadi</h4><p>Kredit, sug‘urta narxi, reklama ko‘rsatish, murojaatni yo‘naltirish kabi minglab mayda qarorlar algoritm tomonidan qabul qilinadi. Inson esa qoida va istisnolarni belgilaydi.</p></div>
+    <div class="feature"><div class="ic">🧑‍🔧</div><h4>2. Mehnat taqsimoti o‘zgaradi</h4><p>Takroriy, qoidaga asoslangan vazifalar SIga o‘tadi; muloqot, mas’uliyat, ijodkorlik va murakkab muammolarni hal qilish vazni oshadi.</p></div>
+    <div class="feature"><div class="ic">🎯</div><h4>3. Xizmatlar shaxsiylashadi</h4><p>Har bir fuqaro va mijozga moslashtirilgan taklif, eslatma, ta’lim yo‘li. Davlat xizmatlari «so‘rovga javob»dan <b>proaktiv</b> (o‘zi taklif qiluvchi) modelga o‘tmoqda.</p></div>
+    <div class="feature"><div class="ic">📡</div><h4>4. Axborot oqimi qayta tuziladi</h4><p>Yangiliklar va reklamani endi muharrir emas, tavsiya algoritmi tanlaydi. Bu qulaylik bilan birga filtr pufagi va dezinformatsiya xavfini oshiradi.</p></div>
+  </div>
+
+  <h3>Sohalar kesimida: imkoniyat → o‘zgarish → xavf → inson roli</h3>
+  <div class="table-wrap"><div class="cap">12.1-jadval. SI ta’siri tahlili modeli (mustaqil ishingiz uchun namuna)</div>
+  <table><thead><tr><th>Soha</th><th>SI imkoniyati</th><th>Kutilayotgan o‘zgarish</th><th>Potensial xavf</th><th>Inson roli</th></tr></thead><tbody>
+    <tr><td>Mehnat bozori</td><td>Takroriy vazifalarni avtomatlashtirish</td><td>Kasblar mazmuni o‘zgaradi, yangi kasblar (ma’lumot tahlilchisi, SI operatori)</td><td>Malakasi past ishchilar uchun qiyinchilik, tengsizlik</td><td>Qayta o‘qitish, umrbod ta’lim</td></tr>
+    <tr><td>Biznes</td><td>Talab prognozi, chatbotlar, marketing</td><td>Kichik firma ham yirik kompaniya vositalaridan foydalana oladi</td><td>Provayderlarga qaramlik, ma’lumot sizishi</td><td>Strategiya, mijoz bilan munosabat</td></tr>
+    <tr><td>Davlat boshqaruvi</td><td>Murojaatlarni tahlil, proaktiv xizmatlar</td><td>Tezroq va shaffofroq xizmat</td><td>Kuzatuv, avtomatik qarorlarda xato</td><td>Qonuniylik va adolat nazorati</td></tr>
+    <tr><td>Moliya</td><td>Skoring, firibgarlikni aniqlash</td><td>Kredit olish tezlashadi, moliyaviy qamrov kengayadi</td><td>Tarafkashlik, tushuntirib bo‘lmaydigan rad javoblari</td><td>Chegara holatlarda qaror, shikoyatlarni ko‘rib chiqish</td></tr>
+    <tr><td>Media</td><td>Kontent yaratish va tavsiya</td><td>Kontent hajmi keskin oshadi</td><td>Deepfake, filtr pufagi</td><td>Faktlarni tekshirish, tahririyat mas’uliyati</td></tr>
+  </tbody></table></div>
+
+  <h3>Kasb emas — vazifa: o‘zingiz tahlil qiling</h3>
+  <p>Iqtisodchilar (masalan, D. Autor va hammualliflari) kompyuterlashtirish ta’sirini o‘rganishda kasbni <b>vazifalar to‘plami</b> sifatida ko‘rishni taklif qilgan. Har bir vazifani uch toifaga ajratamiz: <b>🤖 avtomatlashadi</b>, <b>🤝 SI bilan kuchayadi</b>, <b>🧑 insonda qoladi</b>. Kasbni tanlang, vazifalarni taqsimlang, so‘ng «Ekspert varianti bilan solishtirish»ni bosing. Esda tuting: ekspert varianti ham — bitta asoslangan fikr, mutlaq haqiqat emas.</p>
+
+  <div class="card" id="m12-tk">
+    <style>
+      #m12-tk select{padding:8px 10px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:inherit}
+      #m12-tk .m12-r{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line)}
+      @media (max-width:620px){#m12-tk .m12-r{grid-template-columns:1fr}}
+      #m12-tk .m12-b{display:flex;gap:4px}
+      #m12-tk .m12-b button{border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);border-radius:8px;padding:4px 9px;cursor:pointer;font-size:1rem}
+      #m12-tk .m12-b button.on{background:rgba(var(--accent-rgb),.22);border-color:var(--accent)}
+      #m12-tk .m12-x{grid-column:1/-1;font-size:.86rem;color:var(--text-2);display:none}
+      #m12-tk.cmp .m12-x{display:block}
+      #m12-tk .m12-stack{display:flex;height:22px;border-radius:11px;overflow:hidden;margin:10px 0 4px;background:var(--surface-2)}
+      #m12-tk .m12-stack span{display:block;height:100%;transition:width .3s}
+      #m12-tk .m12-leg{font-size:.86rem;color:var(--text-2)}
+    </style>
+    <h4 style="margin-top:0">🧩 Vazifalar tahlilchisi</h4>
+    <label>Kasb: <select class="m12-sel">
+      <option value="0">Buxgalter</option><option value="1">Bank mijozlarga xizmat ko‘rsatish operatori</option><option value="2">Marketolog</option><option value="3">Do‘kon menejeri</option>
+    </select></label>
+    <div class="m12-list" style="margin-top:8px"></div>
+    <div class="m12-stack"><span style="background:var(--info)" class="s0"></span><span style="background:var(--accent)" class="s1"></span><span style="background:var(--accent-2)" class="s2"></span></div>
+    <div class="m12-leg">🤖 avtomatlashadi · 🤝 kuchayadi · 🧑 insonda qoladi — <b class="m12-sum"></b></div>
+    <div style="margin-top:10px"><button class="btn sm primary m12-cmp" type="button">🔍 Ekspert varianti bilan solishtirish</button></div>
+    <div class="m12-res" style="margin-top:8px;font-weight:700"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m12-tk'); if(!w) return;
+    var I=['🤖','🤝','🧑'];
+    var J=[
+      [['Birlamchi hujjatlarni tizimga kiritish',0,'Skanerlash va matnni aniqlash bilan avtomatlashtirish mumkin.'],['Bank ko‘chirmalarini hisob yozuvlari bilan solishtirish',0,'Qoidaga asoslangan takroriy ish.'],['Xarajatlarni toifalash',1,'SI taklif qiladi, buxgalter noaniq holatlarni hal qiladi.'],['Oylik hisobotga tahliliy izoh yozish',1,'SI qoralama beradi, mutaxassis to‘g‘riligini tekshiradi.'],['Soliq tekshiruvida kompaniyani himoya qilish',2,'Mas’uliyat, muzokara, kasbiy hukm talab qiladi.'],['Rahbarga moliyaviy qaror bo‘yicha maslahat',2,'Kontekst, ishonch va javobgarlik — insonda.']],
+      [['Standart savollarga javob (balans, tarif)',0,'Chatbot bilan avtomatlashadi.'],['Murojaatni bo‘limga yo‘naltirish',0,'Matnni tasniflash — SI uchun odatiy vazifa.'],['Murakkab shikoyatga javob loyihasi',1,'SI qoralama, operator moslaydi va tasdiqlaydi.'],['Mijozga yangi xizmatni tushuntirish',1,'SI ma’lumot beradi, operator ehtiyojni aniqlaydi.'],['Firibgarlik qurboni bo‘lgan mijozni tinchlantirish va yordam berish',2,'Hamdardlik va tezkor mas’uliyatli qaror.'],['Istisno holatda qoidadan chetga chiqishga ruxsat so‘rash',2,'Vakolat va javobgarlik — insonda.']],
+      [['Reklama matnining 10 xil variantini yozish',1,'SI tez yaratadi, marketolog tanlaydi va brendga moslaydi.'],['Kampaniya natijalari bo‘yicha hisobot yig‘ish',0,'Ma’lumotlarni avtomatik yig‘ish va jadval.'],['Mijoz sharhlarini guruhlash',1,'SI guruhlaydi, marketolog xulosa chiqaradi.'],['Brend strategiyasini belgilash',2,'Uzoq muddatli qaror, bozor intuitsiyasi.'],['Hamkor bilan muzokara',2,'Ishonch va munosabat.'],['Reklama byudjetini kanallarga taqsimlash tavsiyasi',1,'Model tavsiya beradi, yakuniy qaror — insonda.']],
+      [['Tovar qoldig‘ini kuzatish va buyurtma signali',0,'Prognoz modeli avtomatik signal beradi.'],['Talabni mavsumlar bo‘yicha prognozlash',1,'Model prognoz qiladi, menejer bayram va mahalliy omillarni hisobga oladi.'],['Kassa smenalari jadvali',1,'Algoritm taklif qiladi, xodimlar istaklari hisobga olinadi.'],['Narx yorliqlarini yangilash',0,'Elektron yorliqlar bilan avtomatlashadi.'],['Xodimlarni yollash va motivatsiya',2,'Insoniy munosabat va mas’uliyat.'],['Mijoz bilan nizoni hal qilish',2,'Hamdardlik va moslashuvchanlik.']]
+    ];
+    var sel=w.querySelector('.m12-sel'), list=w.querySelector('.m12-list'), A=[];
+    function build(){w.classList.remove('cmp');w.querySelector('.m12-res').textContent='';var j=J[+sel.value];A=j.map(function(){return -1;});list.innerHTML='';
+      j.forEach(function(t,i){var d=document.createElement('div');d.className='m12-r';d.innerHTML='<span>'+t[0]+'</span><span class="m12-b">'+I.map(function(ic,k){return '<button type="button" data-i="'+i+'" data-k="'+k+'" aria-label="'+ic+'">'+ic+'</button>';}).join('')+'</span><span class="m12-x"></span>';list.appendChild(d);});stack();}
+    function stack(){var n=A.length,c=[0,0,0];A.forEach(function(a){if(a>=0)c[a]++;});for(var k=0;k<3;k++)w.querySelector('.s'+k).style.width=(c[k]/n*100)+'%';
+      w.querySelector('.m12-sum').textContent=c[0]+' / '+c[1]+' / '+c[2]+(c[0]+c[1]+c[2]<n?' (hammasi taqsimlanmagan)':'');}
+    list.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var i=+b.dataset.i;A[i]=+b.dataset.k;var bs=list.children[i].querySelectorAll('button');for(var k=0;k<3;k++)bs[k].className=(k===A[i]?'on':'');stack();});
+    w.querySelector('.m12-cmp').addEventListener('click',function(){var j=J[+sel.value],ok=0;w.classList.add('cmp');j.forEach(function(t,i){var x=list.children[i].querySelector('.m12-x');var g=A[i]===t[1];if(g)ok++;x.innerHTML=(A[i]<0?'○ ':g?'✓ ':'≠ ')+'Ekspert: '+I[t[1]]+' — '+t[2];});
+      var full=j.filter(function(t){return t[1]===0;}).length;
+      w.querySelector('.m12-res').innerHTML='Mos kelgan: '+ok+' / '+j.length+'. E’tibor bering: 6 ta vazifadan faqat '+full+' tasi to‘liq avtomatlashadi — kasb yo‘qolmaydi, uning <i>mazmuni</i> o‘zgaradi.';});
+    sel.addEventListener('change',build);build();
+  })();
+  </script>
+
+  <div class="callout info"><span class="ct">O‘zbekiston kontekstida</span><p>Davlat xizmatlari elektron shaklga o‘tishi (my.gov.uz, Yagona interaktiv davlat xizmatlari portali), elektron to‘lov tizimlari va onlayn savdo platformalari kengaygani sari SI uchun ma’lumot va qo‘llash maydoni ham kengaymoqda. Ayrim davlat xizmatlarini fuqaro so‘rovisiz, ma’lumotlar asosida <b>proaktiv</b> taqdim etish amaliyoti ham joriy qilinmoqda. Bu jarayonda shaxsiy ma’lumotlar himoyasi va xizmatdan raqamli savodxonligi past fuqarolarning chetda qolmasligi alohida e’tibor talab qiladi.</p></div>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 12.1-mavzu"><script type="application/json">
+  [{"s":"Vazifaga asoslangan yondashuvda kasb yaxlit holda «avtomatlashadi» yoki «avtomatlashmaydi» deb baholanadi.","a":false,"e":"Aksincha: kasb alohida vazifalarga bo‘linadi va har biri alohida baholanadi."},
+   {"s":"Augmentatsiya — SI insonni almashtirmay, uning ishini kuchaytirishi.","a":true,"e":"Masalan, SI qoralama yozadi, mutaxassis tekshiradi va mas’uliyatni oladi."},
+   {"s":"Tavsiya algoritmlari filtr pufagini yuzaga keltirishi mumkin.","a":true,"e":"Foydalanuvchiga faqat yoqqan kontent ko‘rsatilib, boshqa nuqtayi nazarlar ko‘rinmay qoladi."},
+   {"s":"Proaktiv davlat xizmati — fuqaro ariza berishini kutmasdan xizmatni taklif qilish.","a":true,"e":"Mavjud ma’lumotlar asosida xizmat o‘zi «keladi»."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ijtimoiy fanlar" data-sub="12.2-mavzu">
+  <h2>Ijtimoiy fanlar tadqiqot usullarining raqamli o‘zgarishi</h2>
+  <p class="lead-p">An’anaviy iqtisodiyot, sotsiologiya va siyosatshunoslik asosan so‘rovnomalar, rasmiy statistika va kichik tanlanmalarga tayangan. Raqamli davrda odamlar har kuni «iz» qoldiradi: to‘lovlar, qidiruvlar, sharhlar, harakatlanish. SI bu ulkan ma’lumotlardan bilim chiqarish imkonini beradi.</p>
+
+  <div class="table-wrap"><div class="cap">12.2-jadval. An’anaviy va raqamli tadqiqot usullari</div>
+  <table><thead><tr><th>Jihat</th><th>An’anaviy usul</th><th>Raqamli / SI usuli</th></tr></thead><tbody>
+    <tr><td>Ma’lumot manbai</td><td>So‘rovnoma, intervyu, rasmiy statistika</td><td>Tranzaksiyalar, qidiruv so‘rovlari, ijtimoiy tarmoqlar, sensorlar, sun’iy yo‘ldosh tasvirlari</td></tr>
+    <tr><td>Hajm</td><td>Yuzlab–minglab respondent</td><td>Millionlab yozuv</td></tr>
+    <tr><td>Tezlik</td><td>Oylar, choraklar</td><td>Kunlar, hatto real vaqt</td></tr>
+    <tr><td>Matn tahlili</td><td>Qo‘lda kodlash (kontent-tahlil)</td><td>Avtomatik tasniflash, sentiment, mavzularni modellashtirish, LLM yordamida kodlash</td></tr>
+    <tr><td>Modellashtirish</td><td>Regressiya, ekonometrik modellar</td><td>Mashinali o‘qitish, agent modellari, simulyatsiya</td></tr>
+    <tr><td>Asosiy xavf</td><td>Kichik va noreprezentativ tanlanma</td><td>Tanlanma siljishi (faqat internetdagilar), maxfiylik, «katta ma’lumot mag‘rurligi»</td></tr>
+  </tbody></table></div>
+
+  <h3>Asosiy raqamli usullar</h3>
+  <div class="tabs">
+    <div class="tab" data-label="Matn tahlili">
+      <p>Mijoz sharhlari, yangiliklar, parlament nutqlari, markaziy bank bayonotlari kompyuter yordamida tahlil qilinadi: qaysi mavzular ko‘paydi, kayfiyat qanday o‘zgardi. Masalan, iqtisodchilar markaziy banklar bayonotlari ohangini tahlil qilib, kelajakdagi pul-kredit siyosati signallarini o‘rganadi.</p>
+    </div>
+    <div class="tab" data-label="Nowcasting">
+      <p>Rasmiy YaIM yoki ishsizlik statistikasi kechikib chiqadi. Tezkor ko‘rsatkichlar (karta to‘lovlari hajmi, qidiruv so‘rovlari, yuk tashish ma’lumotlari) asosida joriy holat baholanadi. <b>Ogohlantiruvchi misol:</b> Google Flu Trends loyihasi qidiruv so‘rovlari bo‘yicha gripp tarqalishini baholashga uringan, lekin 2012–2013-yillar mavsumida uni sezilarli darajada oshirib ko‘rsatgan — bu «katta ma’lumot mag‘rurligi»ning mashhur namunasi.</p>
+    </div>
+    <div class="tab" data-label="Agent modellari">
+      <p>Kompyuterda minglab «virtual» xaridor, firma va bank yaratiladi, ularga xulq qoidalari beriladi va natija kuzatiladi: narxlar qanday shakllanadi, bank vahimasi qanday tarqaladi. Endilikda ayrim tadqiqotchilar agent sifatida LLMlardan foydalanib ko‘rmoqda — bu yangi va bahsli yo‘nalish.</p>
+    </div>
+    <div class="tab" data-label="Sun’iy yo‘ldosh va geo-ma’lumot">
+      <p>Tungi yorug‘lik, dalalar holati, qurilishlar sun’iy yo‘ldosh tasvirlarida ko‘rinadi. SI ularni tahlil qilib, statistika kam bo‘lgan hududlarda iqtisodiy faollikni baholashga yordam beradi.</p>
+    </div>
+    <div class="tab" data-label="LLM yordamida kodlash">
+      <p>Ochiq savolli so‘rovnoma javoblarini toifalash uchun LLMdan yordamchi sifatida foydalanish. Muhim: natijaning bir qismini inson qo‘lda tekshirib, mosligini (ishonchliligini) o‘lchashi kerak.</p>
+    </div>
+  </div>
+
+  <h3>Laboratoriya: sentiment tahlili qanday ishlaydi?</h3>
+  <p>Shartli «FinPay» mobil ilovasi haqida mijoz sharhlari bor. Eng oddiy usul — <b>lug‘atga asoslangan</b> tahlil: har bir ijobiy so‘z +1, salbiy so‘z −1; inkor («emas», «yo‘q») kelsa, oldingi so‘z ishorasi teskari bo‘ladi. Sharhlarni o‘zgartirib, o‘zingiz yozib ko‘ring. Kinoya yoki murakkab gapda usul qanday «aldanishini» kuzating.</p>
+
+  <div class="card" id="m12-sn">
+    <style>
+      #m12-sn textarea{width:100%;min-height:140px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:.92rem var(--f-mono);box-sizing:border-box;resize:vertical}
+      #m12-sn .m12-o{margin-top:10px}
+      #m12-sn .m12-l{padding:8px 10px;border-radius:10px;border:1px solid var(--line);margin:6px 0;background:var(--surface);font-size:.92rem}
+      #m12-sn .m12-l b.sc{font-family:var(--f-mono);float:right}
+      #m12-sn .pos{background:rgba(52,211,153,.28);border-radius:4px;padding:0 2px} #m12-sn .neg{background:rgba(251,113,133,.30);border-radius:4px;padding:0 2px} #m12-sn .nt{text-decoration:underline wavy var(--warn)}
+      #m12-sn .m12-agg{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2)}
+    </style>
+    <h4 style="margin-top:0">💬 Sentiment analizatori (har qatorda bitta sharh)</h4>
+    <textarea aria-label="sharhlar" spellcheck="false">Ilova juda qulay va tez ishlaydi
+To‘lov o‘tmadi, pul yechildi, yomon xizmat
+Dizayn chiroyli lekin kirish sekin
+Operator yordam berdi, rahmat
+Ilova qulay emas, juda ko‘p reklama
+Zo‘r, yana bir marta ilova qotib qoldi
+Keshbek yaxshi, kurs foydali</textarea>
+    <div class="m12-o"></div>
+    <div class="m12-agg"></div>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m12-sn'); if(!w) return;
+    var P=['qulay','tez','chiroyli','yaxshi','rahmat','zo‘r','foydali','ajoyib','oson','ishonchli','yordam','tavsiya'];
+    var N=['yomon','sekin','qotib','xato','o‘tmadi','yechildi','reklama','qimmat','muammo','noqulay','shikoyat','o‘chib'];
+    var NG=['emas','yo‘q','hech'];
+    var ta=w.querySelector('textarea'), o=w.querySelector('.m12-o'), ag=w.querySelector('.m12-agg');
+    function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+    function norm(t){return t.toLowerCase().replace(/[.,!?;:()«»"]/g,'');}
+    function run(){
+      var lines=ta.value.split('\n').filter(function(l){return l.trim();}), h='', s=[0,0,0], tot=0;
+      lines.forEach(function(l){
+        var ws=l.split(/\s+/), sc=0, out=[], lastIdx=-1, lastVal=0;
+        ws.forEach(function(wd,i){var n=norm(wd),v=0,cls='';
+          if(P.indexOf(n)>=0){v=1;cls='pos';} else if(N.indexOf(n)>=0){v=-1;cls='neg';}
+          if(NG.indexOf(n)>=0&&lastIdx>=0&&i-lastIdx<=2){sc-=2*lastVal;out[lastIdx]='<span class="nt">'+out[lastIdx]+'</span>';lastIdx=-1;cls='nt';}
+          sc+=v; if(v){lastIdx=i;lastVal=v;}
+          out.push(cls?'<span class="'+cls+'">'+esc(wd)+'</span>':esc(wd));});
+        var lab=sc>0?'🙂 ijobiy':sc<0?'🙁 salbiy':'😐 neytral'; s[sc>0?0:sc<0?1:2]++; tot+=sc;
+        h+='<div class="m12-l"><b class="sc">'+(sc>0?'+':'')+sc+' '+lab+'</b>'+out.join(' ')+'</div>';});
+      o.innerHTML=h||'<p>Sharh yozing…</p>';
+      var n=lines.length||1;
+      ag.innerHTML='<b>Umumiy:</b> ijobiy '+s[0]+', salbiy '+s[1]+', neytral '+s[2]+' · o‘rtacha ball '+(tot/n).toFixed(2)+'<br><span style="color:var(--text-2)">Diqqat: «Zo‘r, yana bir marta ilova qotib qoldi» — kinoya! Lug‘at usuli uni neytral deb baholaydi, inson esa salbiy deb tushunadi. «Dizayn chiroyli lekin kirish sekin» — «lekin»dan keyingi qism muhimroq. Shuning uchun zamonaviy tadqiqotlarda mashinali o‘qitish yoki LLM modellari ishlatiladi va natija inson tekshiruvi bilan baholanadi.</span>';
+    }
+    ta.addEventListener('input',run);run();
+  })();
+  </script>
+
+  <h3>Raqamli tadqiqotning metodologik xavflari</h3>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">📱 Tanlanma siljishi</h4><p style="margin:0">Ijtimoiy tarmoq foydalanuvchilari butun aholini aks ettirmaydi: keksalar, qishloq aholisi kam vakil bo‘lishi mumkin.</p></div>
+    <div class="card"><h4 style="margin-top:0">🔁 Korrelyatsiya ≠ sababiyat</h4><p style="margin:0">Katta ma’lumotdagi bog‘liqlik sabab-oqibat emas. «Qidiruv ko‘paydi» — sababi har xil bo‘lishi mumkin.</p></div>
+    <div class="card"><h4 style="margin-top:0">🔐 Maxfiylik va rozilik</h4><p style="margin:0">Ochiq ma’lumot ham shaxsiy bo‘lishi mumkin; tadqiqot etik qo‘mitasi va anonimlashtirish zarur.</p></div>
+    <div class="card"><h4 style="margin-top:0">🧪 Takrorlanuvchanlik</h4><p style="margin:0">Platforma algoritmi o‘zgarsa, ma’lumot ham o‘zgaradi; LLM javoblari ham barqaror emas. Usul va versiyalar hujjatlashtirilishi kerak.</p></div>
+  </div>
+
+  <div class="w-match" data-title="Usul va tadqiqot savoli"><script type="application/json">
+  [["Sentiment tahlili","Bank ilovasi yangilangandan keyin mijozlar kayfiyati o‘zgardimi?"],["Nowcasting","Joriy chorakda chakana savdo hajmi taxminan qancha?"],["Agentga asoslangan model","Vahima mish-mishi bank omonatchilari orasida qanday tarqaladi?"],["Sun’iy yo‘ldosh tasvirlari tahlili","Statistika kam hududda iqtisodiy faollik qanday?"],["Mavzularni modellashtirish","Fuqarolar murojaatlarida qaysi mavzular ko‘paymoqda?"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Tabiiy fanlarda SI" data-sub="12.3-mavzu">
+  <h2>Tabiiy fanlar tadqiqotlarida sun’iy intellektga asoslangan</h2>
+  <p class="lead-p">Fan tarixida tadqiqot «paradigmalari» almashgan: avval <b>kuzatish va tajriba</b>, keyin <b>nazariya</b> (Nyuton qonunlari), XX asrda <b>kompyuter simulyatsiyasi</b>, so‘ng <b>ma’lumotlarga asoslangan fan</b> (Microsoft tadqiqotchisi Jim Grey g‘oyasi asosida «to‘rtinchi paradigma» deb nomlangan). Bugun SI bu jarayonni yanada tezlashtirib, ayrim olimlar SIga asoslangan tadqiqotni yangi bosqich sifatida ko‘rmoqda.</p>
+
+  <div class="table-wrap"><div class="cap">12.3-jadval. Tabiiy fanlarda SIga asoslangan tadqiqot namunalari</div>
+  <table><thead><tr><th>Soha</th><th>Namuna</th><th>Ahamiyati</th></tr></thead><tbody>
+    <tr><td>Biologiya</td><td><b>AlphaFold</b> (Google DeepMind): oqsil tuzilishini bashorat qilish. 2020-yilda CASP xalqaro tanlovida yuqori natija ko‘rsatdi; keyinchalik 200 milliondan ortiq oqsil tuzilishi bashoratlari ochiq bazaga joylandi</td><td>Dori ishlab chiqish va biologiya tadqiqotlari tezlashdi. 2024-yilgi kimyo bo‘yicha Nobel mukofotining yarmi D. Xassabis va J. Jamperga AlphaFold uchun, yarmi D. Beykerga oqsillarni hisoblash yo‘li bilan loyihalash uchun berildi</td></tr>
+    <tr><td>Meteorologiya</td><td>Mashinali o‘qitishga asoslangan ob-havo prognozi modellari (masalan, GraphCast, 2023)</td><td>Prognoz an’anaviy fizik modellarga nisbatan ancha kam hisoblash resursi bilan olinadi; qishloq xo‘jaligi va energetika uchun muhim</td></tr>
+    <tr><td>Materialshunoslik va kimyo</td><td>Yangi barqaror kristall tuzilmalar va molekulalarni kompyuterda saralash</td><td>Batareya, quyosh paneli, katalizator uchun materiallar izlashni tezlashtiradi</td></tr>
+    <tr><td>Tibbiyot</td><td>Tibbiy tasvirlarni tahlil qilishda shifokorga yordamchi tizimlar</td><td>Skrining tezlashadi; yakuniy tashxis — shifokorda</td></tr>
+    <tr><td>Agrar fan</td><td>Dala tasvirlari va sensor ma’lumotlari asosida hosil, kasallik va suv tanqisligini baholash</td><td>Suv resurslari cheklangan mintaqalar, jumladan, Markaziy Osiyo uchun dolzarb</td></tr>
+  </tbody></table></div>
+
+  <h3>SI fanni qanday tezlashtiradi? Simulyator</h3>
+  <p>Tasavvur qiling: laboratoriyada 1000 ta nomzod material bor, ulardan atigi bir nechtasi «yaxshi». Har bir sinov qimmat — byudjet faqat <b>N ta</b> sinovga yetadi. Tasodifiy tanlash o‘rniga SI modeli nomzodlarni «istiqbolli»dan «istiqbolsiz»ga saralaydi. Model sifati va byudjetni o‘zgartirib, topilgan kashfiyotlar sonini solishtiring. (Sonlar — shartli simulyatsiya, real tajriba natijasi emas.)</p>
+
+  <div class="card" id="m12-sc">
+    <style>
+      #m12-sc .m12-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:6px 0}
+      #m12-sc input[type=range]{width:200px;accent-color:var(--accent)}
+      #m12-sc .m12-k{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+      @media (max-width:600px){#m12-sc .m12-k{grid-template-columns:1fr}}
+      #m12-sc .m12-k div{padding:12px;border-radius:14px;background:var(--surface-2);text-align:center}
+      #m12-sc .m12-k b{display:block;font:700 1.6rem var(--f-mono);color:var(--accent)}
+      #m12-sc canvas{width:100%;height:auto;display:block;margin-top:10px;border-radius:12px;background:var(--surface-2)}
+    </style>
+    <h4 style="margin-top:0">🔬 Kashfiyot tezlatgichi</h4>
+    <div class="m12-row"><span>Model sifati:</span><input type="range" class="m12-q" min="0" max="100" value="70" aria-label="model sifati"><b class="m12-qv" style="font-family:var(--f-mono)">70%</b></div>
+    <div class="m12-row"><span>Sinov byudjeti (N):</span><input type="range" class="m12-n" min="10" max="200" step="10" value="50" aria-label="byudjet"><b class="m12-nv" style="font-family:var(--f-mono)">50</b></div>
+    <div class="m12-k"><div><b class="m12-r">0</b>tasodifiy tanlashda topilgan</div><div><b class="m12-a">0</b>SI saralagandan keyin topilgan</div><div><b class="m12-t">20</b>1000 tadagi jami «yaxshi» nomzod</div></div>
+    <canvas width="640" height="200" aria-label="kashfiyotlar grafigi"></canvas>
+    <p class="m12-msg" style="margin:8px 0 0;color:var(--text-2);font-size:.92rem"></p>
+  </div>
+  <script>
+  (function(){
+    var w=document.getElementById('m12-sc'); if(!w) return;
+    var seed=7;function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646;}
+    var M=1000,G=20,good=[],noise=[];for(var i=0;i<M;i++){good.push(i<G?1:0);noise.push(rnd());}
+    var q=w.querySelector('.m12-q'),n=w.querySelector('.m12-n'),cv=w.querySelector('canvas'),cx=cv.getContext('2d');
+    function curve(order){var c=[0],f=0;for(var k=0;k<200;k++){f+=good[order[k]];c.push(f);}return c;}
+    function upd(){
+      var Q=q.value/100,N=+n.value; w.querySelector('.m12-qv').textContent=q.value+'%'; w.querySelector('.m12-nv').textContent=N;
+      var score=[],i;
+      for(i=0;i<M;i++)score[i]=Q*(good[i]?0.5+0.5*noise[(i*7)%M]:0.6*noise[i])+(1-Q)*noise[(i*13+5)%M];
+      var ai=[],rn=[];for(i=0;i<M;i++){ai.push(i);rn.push(i);}
+      ai.sort(function(a,b){return score[b]-score[a];});
+      rn.sort(function(a,b){return noise[(a*31+3)%M]-noise[(b*31+3)%M];});
+      var ca=curve(ai),cr=curve(rn);
+      w.querySelector('.m12-a').textContent=ca[N]; w.querySelector('.m12-r').textContent=cr[N];
+      var W=cv.width,H=cv.height,css=getComputedStyle(w);cx.clearRect(0,0,W,H);
+      var acc=css.getPropertyValue('--accent').trim()||'#10B981',ac2=css.getPropertyValue('--accent-2').trim()||'#F59E0B',mut=css.getPropertyValue('--muted').trim()||'#888';
+      function px(k){return 30+k/200*(W-40);} function py(v){return H-20-v/G*(H-35);}
+      cx.strokeStyle=mut;cx.lineWidth=1;cx.beginPath();cx.moveTo(30,10);cx.lineTo(30,H-20);cx.lineTo(W-10,H-20);cx.stroke();
+      cx.fillStyle=mut;cx.font='11px sans-serif';cx.fillText('sinovlar soni →',W-110,H-6);cx.fillText(String(G),8,py(G)+4);cx.fillText('0',16,H-20);
+      [[ca,acc],[cr,ac2]].forEach(function(p){cx.strokeStyle=p[1];cx.lineWidth=2.5;cx.beginPath();p[0].forEach(function(v,k){if(k===0)cx.moveTo(px(k),py(v));else cx.lineTo(px(k),py(v));});cx.stroke();});
+      cx.strokeStyle=mut;cx.setLineDash([4,4]);cx.beginPath();cx.moveTo(px(N),10);cx.lineTo(px(N),H-20);cx.stroke();cx.setLineDash([]);
+      cx.fillStyle=acc;cx.fillText('SI saralagan',40,20);cx.fillStyle=ac2;cx.fillText('tasodifiy',40,34);
+      w.querySelector('.m12-msg').textContent=Q<0.15?'Model sifati juda past — SI tasodifiy tanlashdan deyarli farq qilmaydi. Yomon model resursni behuda sarflaydi.':(ca[N]>cr[N]?'SI saralashi '+N+' ta sinovda '+ca[N]+' ta kashfiyot berdi, tasodifiy tanlash — '+cr[N]+' ta. SI sinovlarni almashtirmaydi, balki ularni eng istiqbolli nomzodlarga yo‘naltiradi.':'Bu byudjetda farq kichik. Byudjet yoki model sifatini o‘zgartirib ko‘ring.');
+    }
+    q.addEventListener('input',upd);n.addEventListener('input',upd);upd();
+  })();
+  </script>
+  <div class="callout warn"><span class="ct">Muhim cheklov</span><p>SI bashorati — <b>gipoteza</b>, isbot emas. AlphaFold bashoratlari ham har doim tajriba bilan tasdiqlanishi kerak bo‘lgan holatlar bor. Tabiiy fanlarda SI eksperimentni almashtirmaydi — u tajribalarni <b>qayerga yo‘naltirish</b>ni aqlliroq tanlashga yordam beradi.</p></div>
+
+  <div class="w-order" data-title="Ilmiy paradigmalar ketma-ketligi" data-desc="Fan tarixidagi tadqiqot yondashuvlarini paydo bo‘lish tartibida joylashtiring."><script type="application/json">
+  ["Kuzatish va tajriba (empirik fan)","Nazariy fan (qonunlar va formulalar)","Kompyuter simulyatsiyasi","Ma’lumotlarga asoslangan fan (katta ma’lumotlar)","SIga asoslangan tadqiqot (model gipoteza taklif qiladi)"]
+  </script></div>
+
+  <div class="w-trials" data-title="Bashorat qiling"><script type="application/json">
+  [{"t":"Korrelyatsiya tuzog‘i","task":"<p>Tadqiqotchi aniqladi: qaysi hududda onlayn to‘lovlar ko‘p bo‘lsa, o‘sha yerda o‘rtacha daromad ham yuqori.</p>","predict":{"q":"Qaysi xulosa to‘g‘ri?","o":["Onlayn to‘lovlar daromadni oshiradi","Bog‘liqlik bor, lekin sabab-oqibatni alohida tekshirish kerak (masalan, shaharlashuv ikkalasiga ta’sir qilishi mumkin)","Bog‘liqlik tasodif, e’tiborga olmaslik kerak","Daromad onlayn to‘lovga hech qanday bog‘liq emas"],"a":1},"result":"Bog‘liqlik ≠ sababiyat.","why":"Uchinchi omil (shaharlashuv, internet qamrovi, ish turi) ikkala ko‘rsatkichga ham ta’sir qilishi mumkin.","more":"Sababiyatni aniqlash uchun tajriba yoki maxsus ekonometrik usullar kerak."},
+   {"t":"Tanlanma siljishi","task":"<p>Bank faqat Instagram izohlarini tahlil qilib, «barcha mijozlar yangi ilovadan mamnun» degan xulosaga keldi.</p>","predict":{"q":"Asosiy muammo?","o":["Instagram izohlari barcha mijozlarni aks ettirmaydi","Sentiment tahlili umuman ishlamaydi","Izohlar juda ko‘p","Muammo yo‘q"],"a":0},"result":"Tanlanma noreprezentativ.","why":"Ilovadan foydalanmaydigan yoki Instagram’da bo‘lmagan mijozlar (masalan, keksa yoshdagilar) fikri hisobga olinmagan.","more":"Bir necha manbani birlashtirish va an’anaviy so‘rovnoma bilan tekshirish kerak."},
+   {"t":"SI va laboratoriya","task":"<p>SI modeli 1000 ta molekuladan 10 tasini «eng istiqbolli» deb ko‘rsatdi.</p>","predict":{"q":"Keyingi qadam?","o":["Darhol dori sifatida ishlab chiqarish","Laboratoriyada sinab, tasdiqlash","Qolgan 990 tasini ham chiqarib yuborib, tadqiqotni tugatish","Natijani e’lon qilib, sinovsiz patentlash"],"a":1},"result":"Eksperimental tasdiqlash.","why":"SI natijasi — tekshirilishi kerak bo‘lgan gipoteza.","more":"SIning qiymati — sinovlar sonini va vaqtni qisqartirishda."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Noto‘g‘ri fikr</th><th>Nima uchun xato</th><th>To‘g‘ri yondashuv</th></tr></thead><tbody>
+    <tr><td>«SI X kasbni butunlay yo‘q qiladi»</td><td>SI vazifalarni o‘zgartiradi; kasb mazmuni qayta tuziladi</td><td>Vazifalar bo‘yicha tahlil</td></tr>
+    <tr><td>«Ma’lumot ko‘p — demak xulosa to‘g‘ri»</td><td>Katta, lekin noreprezentativ ma’lumot xato xulosaga olib keladi</td><td>Tanlanmani tekshirish, manbalarni birlashtirish</td></tr>
+    <tr><td>«Korrelyatsiya topildi — sabab aniq»</td><td>Uchinchi omil ta’siri bo‘lishi mumkin</td><td>Sababiyatni alohida usullar bilan tekshirish</td></tr>
+    <tr><td>«SI bashorati — ilmiy isbot»</td><td>Bashorat — gipoteza</td><td>Eksperimental tasdiqlash</td></tr>
+    <tr><td>«Lug‘at usuli matn kayfiyatini to‘liq aniqlaydi»</td><td>Kinoya, «lekin», kontekst hisobga olinmaydi</td><td>Murakkabroq modellar + inson tekshiruvi</td></tr>
+    <tr><td>«SI hammaga birdek foyda keltiradi»</td><td>Raqamli savodxonlik va infratuzilma farqi tengsizlikni oshirishi mumkin</td><td>Inklyuziya, o‘qitish, ijtimoiy siyosat</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>SI ijtimoiy tizimlarda qaror qabul qilish, mehnat taqsimoti, xizmatlar va axborot oqimini qayta tuzadi.</li>
+    <li>Kasb emas — vazifa: avtomatlashtirish, augmentatsiya, inson vazifasi.</li>
+    <li>Ijtimoiy fanlar: matn tahlili, nowcasting, agent modellari, geo-ma’lumot; xavf — tanlanma siljishi va maxfiylik.</li>
+    <li>Tabiiy fanlar: AlphaFold, ob-havo, materiallar; SI — gipoteza generatori, tajriba esa hakam.</li>
+    <li>Tahlil modeli: imkoniyat → o‘zgarish → xavf → inson roli.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">🏛</span><b>my.gov.uz</b>Elektron va proaktiv davlat xizmatlari — ijtimoiy tizim mexanizmining o‘zgarishi.</div>
+    <div><span class="e">⭐</span><b>Ilova sharhlari</b>Sentiment tahlili — mijoz kayfiyatini kuzatish vositasi.</div>
+    <div><span class="e">🌦</span><b>Ob-havo ilovasi</b>Prognozlarda mashinali o‘qitish modellari tobora ko‘proq qo‘llanmoqda.</div>
+  </div>
+  <div class="w-tf" data-title="To‘g‘rimi yoki noto‘g‘rimi?"><script type="application/json">
+  [{"s":"Nowcasting — rasmiy statistika chiqqunga qadar joriy holatni tezkor ma’lumotlar asosida baholash.","a":true,"e":"«Hozirni bashorat qilish»."},
+   {"s":"Google Flu Trends har doim aniq natija berib, rasmiy statistikani to‘liq almashtirgan.","a":false,"e":"Aksincha, u ayrim mavsumlarda sezilarli xato qilgan — katta ma’lumot mag‘rurligi namunasi."},
+   {"s":"AlphaFold oqsilning uch o‘lchamli tuzilishini bashorat qiladi.","a":true,"e":"Aminokislotalar ketma-ketligidan tuzilish bashorati."},
+   {"s":"Ijtimoiy tarmoqlar ma’lumotlari butun aholini to‘liq aks ettiradi.","a":false,"e":"Tanlanma siljishi: hamma ham ijtimoiy tarmoqda faol emas."},
+   {"s":"Agentga asoslangan modellar ko‘plab iqtisodiy subyektlar xulqini simulyatsiya qiladi.","a":true,"e":"Masalan, xaridor, firma va banklar o‘zaro ta’siri."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="12-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"Vazifaga asoslangan yondashuvning asosiy g‘oyasi nima?","o":["Kasbni alohida vazifalarga ajratib, har birining SI bilan munosabatini baholash","Barcha kasblarni bir xil baholash","Faqat ish haqi bo‘yicha tahlil qilish","Kasblarni alifbo bo‘yicha tartiblash"],"a":0,"e":"SI kasbni emas, vazifalarni o‘zgartiradi."},
+   {"q":"Augmentatsiya nima?","o":["SI insonning ishini kuchaytirishi, uni almashtirmasdan","SI insonni butunlay almashtirishi","Ish haqini oshirish","Ma’lumotlarni o‘chirish"],"a":0,"e":"Masalan, SI qoralama — inson tekshiruv."},
+   {"q":"Bank operatorining qaysi vazifasi avtomatlashtirishga eng moyil?","o":["Balans haqidagi standart savollarga javob berish","Firibgarlik qurbonini qo‘llab-quvvatlash","Istisno holatlarda qaror qabul qilish","Murakkab nizoni muzokara bilan hal qilish"],"a":0,"e":"Takroriy, qoidaga asoslangan vazifa."},
+   {"q":"Filtr pufagi qanday paydo bo‘ladi?","o":["Tavsiya algoritmlari faqat foydalanuvchiga yoqadigan kontentni ko‘rsatishi natijasida","Internet tezligi pastligidan","Antivirus dasturi tufayli","Elektron pochta to‘lib qolishi sababli"],"a":0,"e":"Foydalanuvchi boshqa fikrlarni kam ko‘radi."},
+   {"q":"Nowcasting uchun qaysi ma’lumot eng mos?","o":["Karta to‘lovlari hajmi kabi tezkor ko‘rsatkichlar","O‘n yil oldingi aholi ro‘yxati","Tarixiy romanlar","Faqat yillik hisobotlar"],"a":0,"e":"Tezkor, yuqori chastotali ma’lumotlar."},
+   {"q":"Lug‘atga asoslangan sentiment tahlilining asosiy zaif tomoni?","o":["Kinoya va kontekstni tushunmaydi","Juda sekin ishlaydi","Faqat raqamlar bilan ishlaydi","Internet talab qiladi"],"a":0,"e":"«Zo‘r, yana qotib qoldi» — kinoya."},
+   {"q":"Raqamli ijtimoiy tadqiqotlarda «tanlanma siljishi» nimani anglatadi?","o":["Ma’lumot manbasi butun aholini teng aks ettirmasligi","Ma’lumotlarning boshqa serverga ko‘chishi","Tadqiqot muddatining uzayishi","So‘rovnoma savollarining o‘zgarishi"],"a":0,"e":"Masalan, faqat internet foydalanuvchilari."},
+   {"q":"AlphaFold qaysi sohada inqilobiy natija bergan?","o":["Oqsillar tuzilishini bashorat qilish","Valyuta kursini prognozlash","Matnni tarjima qilish","Shaxmat o‘yini"],"a":0,"e":"Strukturaviy biologiya."},
+   {"q":"«To‘rtinchi paradigma» deganda nima tushuniladi?","o":["Ma’lumotlarga asoslangan (data-intensive) fan","Faqat nazariy fizika","Qo‘lda hisob-kitob","Faqat kuzatish"],"a":0,"e":"Kuzatish, nazariya, simulyatsiyadan keyingi bosqich."},
+   {"q":"Tabiiy fanlarda SI bashoratining to‘g‘ri maqomi qanday?","o":["Tajribada tekshirilishi kerak bo‘lgan gipoteza","Yakuniy ilmiy isbot","Faqat reklama vositasi","Qonun kuchiga ega xulosa"],"a":0,"e":"SI tajribalarni yo‘naltiradi, ularni almashtirmaydi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>SI ijtimoiy tizimlarning ishlash mexanizmini qaysi to‘rt yo‘nalishda o‘zgartiradi?</summary><p>Qaror qabul qilishni avtomatlashtirish, mehnat taqsimotini o‘zgartirish, xizmatlarni shaxsiylashtirish, axborot oqimini qayta tuzish.</p></details>
+    <details class="qa"><summary>Avtomatlashtirish va augmentatsiya farqini misol bilan tushuntiring.</summary><p>Avtomatlashtirish: chatbot balans haqida o‘zi javob beradi. Augmentatsiya: SI shikoyatga javob qoralamasini yozadi, operator moslab tasdiqlaydi.</p></details>
+    <details class="qa"><summary>Nega «kasb yo‘qoladi» emas, «vazifa o‘zgaradi» deyish to‘g‘riroq?</summary><p>Har bir kasb ko‘plab vazifalardan iborat; ularning faqat bir qismi avtomatlashadi, qolganlari kuchayadi yoki insonda qoladi — kasb mazmuni qayta tuziladi.</p></details>
+    <details class="qa"><summary>Davlat xizmatlarida SI qanday imkoniyat va xavflar tug‘diradi?</summary><p>Imkoniyat: murojaatlarni tez tahlil, proaktiv xizmat. Xavf: avtomatik qarorlarda xato, kuzatuv, raqamli savodxonligi past fuqarolarning chetda qolishi.</p></details>
+    <details class="qa"><summary>Ijtimoiy fanlardagi raqamli tadqiqot usullarini sanang.</summary><p>Matn tahlili (sentiment, mavzular), nowcasting, agent modellari, sun’iy yo‘ldosh va geo-ma’lumot tahlili, LLM yordamida kodlash.</p></details>
+    <details class="qa"><summary>Google Flu Trends misoli nimani o‘rgatadi?</summary><p>Katta ma’lumot o‘z-o‘zidan to‘g‘rilikni kafolatlamaydi: model nazariyasiz va doimiy tekshiruvsiz xato qilishi mumkin.</p></details>
+    <details class="qa"><summary>Raqamli tadqiqotlarning to‘rtta metodologik xavfi qaysi?</summary><p>Tanlanma siljishi, korrelyatsiyani sababiyat deb bilish, maxfiylik va rozilik, takrorlanuvchanlik muammosi.</p></details>
+    <details class="qa"><summary>AlphaFold nima uchun muhim yutuq hisoblanadi?</summary><p>Oqsil tuzilishini aniqlash uzoq va qimmat tajriba talab qilardi; SI ko‘plab oqsillar uchun yuqori sifatli bashorat berib, tadqiqotlarni tezlashtirdi. 2024-yilgi kimyo bo‘yicha Nobel mukofoti bilan e’tirof etildi.</p></details>
+    <details class="qa"><summary>SI tabiiy fanlarda tajribani qanday «tezlashtiradi»?</summary><p>Ko‘p nomzodlar ichidan eng istiqbollilarini saralab, cheklangan sinov byudjetini ularga yo‘naltiradi; natija baribir tajribada tasdiqlanadi.</p></details>
+    <details class="qa"><summary>«Imkoniyat → o‘zgarish → xavf → inson roli» modelini biror sohaga qo‘llang.</summary><p>Masalan, moliya: skoring (imkoniyat) → kredit tezlashadi (o‘zgarish) → tarafkashlik (xavf) → chegara holatlarda mutaxassis qarori va shikoyat ko‘rib chiqish (inson roli).</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim topshirig‘i (6 soat): <b>«AI ta’sirini quyidagi yo‘nalishlar bo‘yicha o‘rganing: mehnat bozori; biznes; davlat boshqaruvi; ta’lim; tibbiyot; ilmiy tadqiqot; media va kommunikatsiya. Har bir yo‘nalish uchun: AI imkoniyati → kutilayotgan o‘zgarish → potensial xavf → inson roli modelini to‘ldiring.»</b></p>
+  <ol class="num-list">
+    <li>12.1-jadval namunasida yettita yo‘nalishning barchasi uchun to‘liq jadval tuzing (har katakda 1–2 gap, kamida bitta real yoki shartli misol).</li>
+    <li>Variantingizdagi yo‘nalishni <b>chuqur</b> tahlil qiling: kamida 6 ta vazifa bo‘yicha «avtomatlashadi / kuchayadi / insonda qoladi» tahlili (darsdagi vazifalar tahlilchisi kabi).</li>
+    <li>Barcha raqamli da’volar uchun manba ko‘rsating; manbasiz statistikani ishlatmang.</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: chuqur tahlil yo‘nalishi"><script type="application/json">
+  ["Mehnat bozori: buxgalteriya xizmatlari kasbining o‘zgarishi.","Mehnat bozori: chakana savdo xodimlari (kassir, sotuvchi, menejer).","Biznes: kichik va o‘rta korxonalarda SI vositalarini qo‘llash.","Biznes: onlayn savdo platformalarida tavsiya va narx belgilash.","Davlat boshqaruvi: fuqarolar murojaatlari bilan ishlash.","Davlat boshqaruvi: soliq ma’muriyatchiligida ma’lumotlar tahlili.","Ta’lim: oliy ta’limda baholash va individual o‘quv yo‘li.","Tibbiyot: poliklinikada navbat va tibbiy tasvirlar tahlili.","Ilmiy tadqiqot: qishloq xo‘jaligi va suv resurslari tadqiqotlari.","Ilmiy tadqiqot: iqtisodiy statistika va nowcasting.","Media: yangiliklar ishlab chiqarish va faktlarni tekshirish.","Kommunikatsiya: banklar va telekom operatorlarida mijozlar bilan muloqot."]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>Yettita yo‘nalish bo‘yicha to‘rt bosqichli model to‘liq to‘ldirilgan</td><td>2</td></tr>
+    <tr><td>Variant bo‘yicha vazifalar tahlili asoslangan va mantiqiy</td><td>1</td></tr>
+    <tr><td>Xavflar va inson roli aniq, real hayotga mos</td><td>1</td></tr>
+    <tr><td>Manbalar ko‘rsatilgan, to‘qima statistika yo‘q, rasmiylashtirish</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Ijtimoiy tizimlar</b>Qarorlar, mehnat, xizmatlar va axborot oqimi SI bilan qayta tuziladi.</div>
+    <div><b>Vazifa, kasb emas</b>Avtomatlashtirish + augmentatsiya + insoniy vazifalar.</div>
+    <div><b>Proaktiv xizmat</b>Davlat va biznes fuqaroga o‘zi taklif bilan chiqadi.</div>
+    <div><b>Raqamli ijtimoiy fan</b>Matn tahlili, nowcasting, agent modellari, geo-ma’lumot.</div>
+    <div><b>Metodologik ehtiyot</b>Tanlanma siljishi, korrelyatsiya ≠ sababiyat, maxfiylik.</div>
+    <div><b>SIga asoslangan tabiiy fan</b>AlphaFold, ob-havo, materiallar — gipoteza generatori.</div>
+    <div><b>Tajriba — hakam</b>SI bashorati tasdiqlanmaguncha faqat gipoteza.</div>
+    <div><b>Inson roli</b>Har sohada: nazorat, mas’uliyat, ijodkorlik va hamdardlik.</div>
+  </div>
+</section>

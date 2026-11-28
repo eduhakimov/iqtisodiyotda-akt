@@ -1,0 +1,439 @@
+<!--meta
+{
+  "lead": "Bir o‘qituvchi va 30 talaba — har biri o‘z sur’atida, o‘z savollari bilan. Asrlar davomida ta’lim «hammaga bitta dars» tamoyilida ishladi, chunki har bir talabaga shaxsiy ustoz yollash juda qimmat edi. Sun’iy intellekt (SI) bu iqtisodiy cheklovni yumshatmoqda. Bu darsda ta’lim nima uchun va qanday mantiq bo‘yicha o‘zgarayotganini, universitetni SI asosida qayta qurishning amaliy modelini va bunda o‘qituvchi, talaba hamda algoritmning o‘rnini ko‘rib chiqasiz.",
+  "goals": [
+    "ta’limning SI asosida o‘zgarishining asosiy mantig‘ini (masshtab, shaxsiylashtirish, ma’lumotga tayanish, ko‘nikmalar siljishi) tushuntira olasiz",
+    "Bloomning «2 sigma» muammosi va shaxsiy repetitorning iqtisodiy cheklovi o‘rtasidagi bog‘liqlikni izohlay olasiz",
+    "adaptiv ta’lim, SI-tutor, o‘quv analitikasi va avtomatik baholash vositalarini farqlay olasiz",
+    "ta’lim tizimini SI asosida qayta qurishning to‘rt darajali (talaba – o‘qituvchi – muassasa – davlat) modelini tavsiflay olasiz",
+    "o‘qituvchi va SI o‘rtasidagi vazifalar taqsimotini asoslay olasiz",
+    "akademik halollik, ma’lumotlar maxfiyligi va raqamli tengsizlik xavflarini baholab, ularni kamaytirish choralarini taklif qila olasiz"
+  ],
+  "z": "Har kimga o‘z ustozi",
+  "pyto": "Bugungi savol iqtisodchi uchun juda tanish: <b>resurs cheklangan</b> (o‘qituvchi vaqti), <b>talab har xil</b> (har bir talaba boshqacha). SI — bu resursni qayta taqsimlash vositasi. Lekin u o‘qituvchining o‘rnini bosadimi yoki uni kuchaytiradimi? Dars oxirida o‘z javobingiz bo‘lsin."
+}
+-->
+<div class="hook"><b class="q">Kecha tunda SI bilan referat yozgan talaba — nimani o‘rgandi?</b><p>Dilnoza «Inflyatsiya va uning turlari» mavzusidagi referatni 15 daqiqada tayyorladi: chatbotga topshiriqni berdi, matnni nusxaladi, topshirdi. Uning kursdoshi Sardor ham SI’dan foydalandi, lekin boshqacha: mavzuni o‘zi o‘qidi, tushunmagan joylarini SI’dan so‘radi, chatbot taklif qilgan raqamlarni Markaziy bank saytida tekshirdi va bitta xatoni topdi. Ikkalasi ham bir xil vositani ishlatdi — natija esa butunlay boshqa. <b>Ta’limdagi SI inqilobining asosiy savoli texnologiyada emas, balki undan qanday foydalanishda.</b></p></div>
+
+<section class="sec" data-toc="Tayanch iboralar" data-sub="Lugʻat">
+  <h2>Tayanch iboralar</h2>
+  <p class="lead-p">Avval atamaning ma’nosini o‘zingiz eslab ko‘ring, keyin kartani bosib tekshiring.</p>
+  <div class="w-flip" data-title="10 ta asosiy atama"><script type="application/json">
+  [
+   {"t":"Shaxsiylashtirilgan ta’lim (personalized learning)","d":"Mazmun, sur’at, mashqlar va yordam har bir talabaning darajasi, qiziqishi va xatolariga moslashtiriladigan ta’lim."},
+   {"t":"Adaptiv ta’lim tizimi (adaptive learning)","d":"Talabaning javoblarini tahlil qilib, keyingi topshiriqning qiyinligi va mavzusini avtomatik tanlaydigan dasturiy platforma."},
+   {"t":"SI-tutor (AI tutor)","d":"Talaba bilan muloqot qilib, savollarga javob beradigan, yo‘naltiruvchi savollar beradigan va tushuntiradigan sun’iy intellekt yordamchisi."},
+   {"t":"O‘quv analitikasi (learning analytics)","d":"Talabalarning o‘quv faoliyati haqidagi ma’lumotlarni yig‘ish, tahlil qilish va ular asosida ta’limni yaxshilash."},
+   {"t":"Erta ogohlantirish tizimi (early warning system)","d":"Davomat, baholar va faollik ma’lumotlariga qarab o‘qishdan chetlashish xavfi bor talabalarni oldindan aniqlovchi tizim."},
+   {"t":"Formativ baholash","d":"O‘qish jarayonida, natijani yaxshilash maqsadida beriladigan joriy baholash va fikr-mulohaza. Yakuniy (summativ) baholashdan farq qiladi."},
+   {"t":"Bloomning «2 sigma» muammosi","d":"B. Bloom (1984): yakka repetitor bilan o‘qigan talabalar oddiy sinfdagilardan o‘rtacha taxminan 2 standart chetlanishga yaxshiroq natija ko‘rsatgan; muammo — buni ommaviy va arzon qilish."},
+   {"t":"Akademik halollik (academic integrity)","d":"O‘quv ishlarida mustaqillik, manbalarni ko‘rsatish va o‘zganing (shu jumladan SI’ning) ishini o‘ziniki qilib ko‘rsatmaslik tamoyili."},
+   {"t":"Inson nazorati (human-in-the-loop)","d":"Muhim qaror (baho, chetlatish, tavsiya) SI tomonidan taklif qilinsa ham, uni inson ko‘rib chiqib tasdiqlaydigan tartib."},
+   {"t":"Raqamli tengsizlik (digital divide)","d":"Qurilma, internet va raqamli ko‘nikmalarga ega bo‘lish imkoniyatidagi farq; SI ta’limi bu farqni kamaytirishi ham, kuchaytirishi ham mumkin."}
+  ]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="O‘zgarish mantig‘i" data-sub="13.1-mavzu">
+  <h2>Ta’limning sun’iy intellekt asosida o‘zgarishining asosiy mantig‘i</h2>
+  <p class="lead-p">Har qanday inqilobning ortida iqtisodiy mantiq turadi. Bug‘ mashinasi mehnatni, internet axborot tarqatishni arzonlashtirdi. Generativ SI esa <b>tushuntirish, fikr-mulohaza berish va shaxsiy yordamni</b> arzonlashtirmoqda — aynan ta’limning eng qimmat qismini.</p>
+
+  <h3>1. «Zavod modeli» va uning cheklovi</h3>
+  <p>Bugungi sinf-dars tizimi sanoat davrida shakllangan: bir xil yoshdagi talabalar, bir xil jadval, bir xil sur’at, bir xil imtihon. Bu model <b>arzon va boshqariladigan</b>, lekin har bir talabaga mos emas. Sinfda doim uch guruh bor: mavzuni allaqachon bilganlar (zerikadi), aynan sur’atga mos kelganlar va ortda qolganlar (adashadi). O‘qituvchi bitta — u «o‘rtacha talaba»ga moslashishga majbur.</p>
+  <div class="callout def"><span class="ct">Ta’rif</span><p><strong>Bloomning «2 sigma» muammosi</strong> — amerikalik pedagog Benjamin Bloom 1984-yilda e’lon qilgan tadqiqot natijasi: <b>yakka tartibdagi repetitor</b> bilan o‘qigan talabalarning o‘rtacha natijasi oddiy sinfdagi talabalarnikidan taxminan <b>ikki standart chetlanishga</b> (2σ) yuqori bo‘lgan. Bloom savolni shunday qo‘ygan: yakka repetitor kabi samarali, lekin ommaviy sinfdek arzon ta’lim usulini qanday topish mumkin?</p></div>
+  <p>Iqtisodchi nigohi bilan qarasak, muammo <b>chegaraviy xarajatda</b> (marginal cost): har bir qo‘shimcha talaba uchun shaxsiy ustoz yollash qo‘shimcha ish haqini talab qiladi. SI-tutorda esa qo‘shimcha talabaga xizmat ko‘rsatishning chegaraviy xarajati ancha past — asosan hisoblash quvvati va internet. Ana shu sababli SI ta’limdagi «2 sigma» orzusini qisman bo‘lsa-da ommaviy qilishga birinchi jiddiy urinish sifatida ko‘rilmoqda.</p>
+  <div class="callout warn"><span class="ct">Ehtiyot bo‘ling</span><p>SI-tutorlar Bloom natijasini avtomatik takrorlaydi, deb aytish noto‘g‘ri. Bloom tajribasida repetitor — tajribali <b>inson</b> bo‘lgan: u talabani taniydi, motivatsiya beradi, xatoni sabr bilan tushuntiradi. SI vositalarining ta’lim samaradorligi bo‘yicha tadqiqotlar hali davom etmoqda va natijalar vositaga, fanga hamda undan foydalanish usuliga qattiq bog‘liq.</p></div>
+
+  <h3>Simulyator: bitta sur’at, adaptiv yoki gibrid?</h3>
+  <p>Quyida 30 talabali shartli guruh. Har bir talabaning tayyorgarlik darajasi har xil (1–10). Rejimni va dars sur’atini o‘zgartirib, nechta talaba «oqimda» (mavzuga mos), nechtasi zerikayotgani va nechtasi adashib qolganini kuzating.</p>
+
+  <style>
+  .m13-sim{margin:18px 0;padding:18px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+  .m13-sim .m13-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+  .m13-sim button{font:600 .85rem var(--f-body);padding:7px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);cursor:pointer}
+  .m13-sim button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .m13-sim label{font-size:.9rem;color:var(--text-2);display:flex;gap:8px;align-items:center}
+  .m13-sim input[type=range]{accent-color:var(--accent);width:170px}
+  .m13-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;max-width:460px;margin:10px 0}
+  .m13-st{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:600 .72rem var(--f-mono);color:#fff;transition:background .3s}
+  .m13-g{background:#10B981}.m13-a{background:#F59E0B}.m13-r{background:#EF4444}.m13-v{background:#8B5CF6}
+  .m13-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:10px}
+  .m13-kpi div{padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2)}
+  .m13-kpi b{display:block;font:700 1.4rem var(--f-mono);color:var(--text)}
+  .m13-kpi span{font-size:.8rem;color:var(--muted)}
+  .m13-leg{display:flex;flex-wrap:wrap;gap:12px;font-size:.82rem;color:var(--text-2)}
+  .m13-leg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+  .m13-msg{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:rgba(var(--accent-rgb),.08);border-left:3px solid var(--accent);font-size:.92rem}
+  </style>
+  <div class="m13-sim" id="m13-sim">
+    <div class="m13-top">
+      <button type="button" data-m="0" class="on">🏫 An’anaviy: bitta sur’at</button>
+      <button type="button" data-m="1">🤖 Faqat SI-adaptiv</button>
+      <button type="button" data-m="2">🤝 Gibrid: SI + o‘qituvchi</button>
+    </div>
+    <label id="m13-pl">Dars sur’ati (qiyinlik darajasi): <input type="range" id="m13-pace" min="1" max="10" step="0.5" value="5"> <b id="m13-pv">5</b></label>
+    <div class="m13-grid" id="m13-grid"></div>
+    <div class="m13-leg"><span><i style="background:#10B981"></i>oqimda</span><span><i style="background:#F59E0B"></i>zerikmoqda (mavzu oson)</span><span><i style="background:#EF4444"></i>adashgan (mavzu qiyin)</span><span><i style="background:#8B5CF6"></i>motivatsiyasi pasaygan</span></div>
+    <div class="m13-kpi">
+      <div><b id="m13-k1">0</b><span>oqimdagi talabalar</span></div>
+      <div><b id="m13-k2">0</b><span>zerikayotganlar</span></div>
+      <div><b id="m13-k3">0</b><span>adashganlar</span></div>
+      <div><b id="m13-k4">0</b><span>motivatsiyasi pasayganlar</span></div>
+    </div>
+    <p class="m13-msg" id="m13-msg"></p>
+    <p style="font-size:.8rem;color:var(--muted);margin:8px 0 0">Eslatma: bu tushunchani ko‘rsatuvchi soddalashtirilgan o‘quv modeli; raqamlar real statistik ma’lumot emas.</p>
+  </div>
+  <script>
+  (function(){
+    var root=document.getElementById("m13-sim"); if(!root) return;
+    var lv=[2,3,3,4,4,4,5,5,5,5,5,6,6,6,6,6,7,7,7,8,8,9,3,4,5,6,7,2,9,10];
+    var low=[1,5,9,14,20,26];
+    var mode=0, grid=document.getElementById("m13-grid"), pace=document.getElementById("m13-pace");
+    var cells=lv.map(function(v){ var d=document.createElement("span"); d.className="m13-st"; d.textContent=v; grid.appendChild(d); return d; });
+    function draw(){
+      var p=+pace.value, c=[0,0,0,0];
+      document.getElementById("m13-pv").textContent=p;
+      document.getElementById("m13-pl").style.opacity=mode===0?1:.4; pace.disabled=mode!==0;
+      lv.forEach(function(v,i){
+        var k;
+        if(mode===0){ var d=v-p; k=d>1.5?1:(d<-1.5?2:0); }
+        else if(mode===1){ k=low.indexOf(i)>=0?3:0; }
+        else { k=0; }
+        c[k]++; cells[i].className="m13-st "+["m13-g","m13-a","m13-r","m13-v"][k];
+      });
+      for(var j=0;j<4;j++) document.getElementById("m13-k"+(j+1)).textContent=c[j];
+      var m=["Bitta sur’at: qaysi qiymatni tanlamang, guruhning bir qismi zerikadi, bir qismi ortda qoladi. O‘qituvchi «o‘rtacha talaba»ga moslashadi.",
+             "SI har kimga o‘z darajasidagi topshiriqni beradi — zerikish va adashish deyarli yo‘qoladi. Lekin ekran oldida yolg‘iz qolgan ayrim talabalarning motivatsiyasi pasayadi: SI ularni «sezmaydi».",
+             "Gibrid model: mashq va tushuntirishni SI moslashtiradi, o‘qituvchi esa bo‘shagan vaqtini motivatsiyasi pasaygan talabalar va muhokamaga sarflaydi. Eng yaxshi natija — inson va SI birgalikda."][mode];
+      document.getElementById("m13-msg").textContent=m;
+    }
+    root.querySelectorAll("button").forEach(function(b){ b.onclick=function(){ mode=+b.getAttribute("data-m"); root.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b);}); draw(); }; });
+    pace.oninput=draw; draw();
+  })();
+  </script>
+
+  <h3>2. O‘zgarishning to‘rtta asosiy mantig‘i</h3>
+  <div class="grid c2">
+    <div class="feature"><div class="ic">1</div><h4>Masshtab mantig‘i</h4><p>Tushuntirish va fikr-mulohazaning chegaraviy xarajati pasaydi. Bitta o‘qituvchining vaqti endi barcha talabalarga «yetmasligi» hal qiluvchi to‘siq emas — SI kundalik savollarni oladi.</p></div>
+    <div class="feature"><div class="ic">2</div><h4>Shaxsiylashtirish mantig‘i</h4><p>Ta’lim «hammaga bir xil» emas, «har kimga o‘z yo‘li» tamoyiliga o‘tmoqda: sur’at, misollar, til va qiyinlik talabaga moslashadi.</p></div>
+    <div class="feature"><div class="ic">3</div><h4>Ma’lumot mantig‘i</h4><p>Raqamli platformalar har bir javobni qayd etadi. Qarorlar «sezgi» emas, o‘quv analitikasi asosida qabul qilinadi: qaysi mavzu qiyin, kim xavf ostida.</p></div>
+    <div class="feature"><div class="ic">4</div><h4>Ko‘nikmalar siljishi mantig‘i</h4><p>Ma’lumotni topish va matn yozish arzonlashdi. Qimmatlashgani — savol qo‘yish, manbani tekshirish, tanqidiy fikrlash, mas’uliyatli qaror qabul qilish.</p></div>
+  </div>
+
+  <div class="table-wrap"><div class="cap">13.1-jadval. An’anaviy va SI asosidagi ta’limning taqqoslanishi</div>
+  <table><thead><tr><th>Jihat</th><th>An’anaviy model</th><th>SI asosidagi (gibrid) model</th></tr></thead><tbody>
+    <tr><td>Sur’at</td><td>Hammaga bir xil, jadval bo‘yicha</td><td>Talabaning o‘zlashtirishiga qarab moslashadi</td></tr>
+    <tr><td>Yordam</td><td>Faqat dars va konsultatsiya vaqtida</td><td>SI-tutor kun bo‘yi mavjud, murakkab holatlar o‘qituvchiga</td></tr>
+    <tr><td>Fikr-mulohaza</td><td>Kechikib (tekshirilgan ish bir haftadan keyin)</td><td>Darhol, mashq paytida</td></tr>
+    <tr><td>Baholash</td><td>Asosan yakuniy imtihon (natija)</td><td>Ko‘proq jarayon, loyiha, og‘zaki himoya</td></tr>
+    <tr><td>O‘qituvchi roli</td><td>Bilim manbai, ma’ruzachi</td><td>Dizayner, murabbiy, sifat va axloq nazoratchisi</td></tr>
+    <tr><td>Talaba roli</td><td>Tinglovchi, bajaruvchi</td><td>O‘z o‘qishini boshqaruvchi, SI’ni tanqidiy ishlatuvchi</td></tr>
+    <tr><td>Qaror asosi</td><td>Tajriba va sezgi</td><td>Tajriba + o‘quv analitikasi ma’lumotlari</td></tr>
+  </tbody></table></div>
+
+  <h3>3. Dunyo amaliyotidan misollar</h3>
+  <div class="hayot">
+    <div><span class="e">📘</span><b>Khan Academy — Khanmigo</b>2023-yilda notijorat Khan Academy GPT-4 asosidagi Khanmigo tutorini taqdim etdi. U javobni tayyor bermaslikka, balki yo‘naltiruvchi savollar bilan talabani o‘zi yechimga olib borishga mo‘ljallangan.</div>
+    <div><span class="e">🦉</span><b>Duolingo</b>Til o‘rgatish ilovasi mashqlarni foydalanuvchining xatolariga moslashtirish uchun uzoq yillardan beri algoritmlardan foydalanadi; 2023-yilda generativ SI asosidagi suhbat va «javobimni tushuntir» funksiyalarini qo‘shdi.</div>
+    <div><span class="e">🌍</span><b>UNESCO yo‘riqnomasi</b>2023-yilda UNESCO ta’lim va tadqiqotda generativ SI bo‘yicha birinchi global yo‘riqnomani e’lon qildi: insonga yo‘naltirilganlik, ma’lumotlar himoyasi va sinfda foydalanish uchun yosh chegarasi (13 yosh) tavsiya qilindi.</div>
+  </div>
+  <div class="callout info"><span class="ct">Iqtisodchi uchun</span><p>Ta’lim — <b>inson kapitaliga investitsiya</b>. Agar SI bir xil xarajat bilan o‘zlashtirishni oshirsa, bu investitsiyaning samaradorligi (qaytimi) ortadi. Biroq qurilma va internet hamma uchun bir xil mavjud bo‘lmasa, foyda notekis taqsimlanadi — <b>raqamli tengsizlik</b> chuqurlashadi. Shuning uchun SI ta’limi nafaqat texnologik, balki ijtimoiy-iqtisodiy siyosat masalasi.</p></div>
+
+  <h3>4. O‘zgarish zanjiri: sabab → natija</h3>
+  <figure class="fig">
+    <svg viewBox="0 0 680 190" role="img" aria-label="Ta’lim o‘zgarishining sabab-natija zanjiri">
+      <defs><marker id="m13-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker></defs>
+      <g font-family="Inter, sans-serif" font-size="12.5" text-anchor="middle">
+        <rect x="8" y="55" width="140" height="80" rx="14" fill="rgba(16,185,129,.12)" stroke="#10B981" stroke-width="1.6"/>
+        <text x="78" y="88" fill="#10B981" font-weight="700">Texnologiya</text><text x="78" y="108" fill="#6F8C80">generativ SI arzonlashdi</text>
+        <rect x="178" y="55" width="140" height="80" rx="14" fill="rgba(245,158,11,.12)" stroke="#F59E0B" stroke-width="1.6"/>
+        <text x="248" y="88" fill="#D97706" font-weight="700">Iqtisodiyot</text><text x="248" y="108" fill="#6F8C80">yordam narxi tushdi</text>
+        <rect x="348" y="55" width="140" height="80" rx="14" fill="rgba(96,165,250,.12)" stroke="#60A5FA" stroke-width="1.6"/>
+        <text x="418" y="88" fill="#2563EB" font-weight="700">Pedagogika</text><text x="418" y="108" fill="#6F8C80">shaxsiylashtirish</text>
+        <rect x="518" y="55" width="154" height="80" rx="14" fill="rgba(139,92,246,.12)" stroke="#8B5CF6" stroke-width="1.6"/>
+        <text x="595" y="88" fill="#7C3AED" font-weight="700">Institutlar</text><text x="595" y="108" fill="#6F8C80">baholash va rollar o‘zgaradi</text>
+        <line x1="150" y1="95" x2="174" y2="95" stroke="#10B981" stroke-width="2" marker-end="url(#m13-ah)"/>
+        <line x1="320" y1="95" x2="344" y2="95" stroke="#10B981" stroke-width="2" marker-end="url(#m13-ah)"/>
+        <line x1="490" y1="95" x2="514" y2="95" stroke="#10B981" stroke-width="2" marker-end="url(#m13-ah)"/>
+        <text x="340" y="30" fill="#6F8C80" font-size="12">Har bir bo‘g‘in keyingisini «tortadi», lekin institutlar eng sekin o‘zgaradi</text>
+        <text x="340" y="170" fill="#6F8C80" font-size="12">Texnologiya — yillar, o‘quv rejalari va qonunlar — o‘n yilliklar</text>
+      </g>
+    </svg>
+    <figcaption><b>13.1-rasm.</b> Ta’limdagi SI inqilobining sabab-natija zanjiri</figcaption>
+  </figure>
+  <p>Bu zanjirning eng muhim saboqi: <b>texnologiya tez, institutlar sekin</b>. Chatbot bir necha oyda millionlab foydalanuvchiga yetdi, lekin o‘quv rejalari, baholash qoidalari va akademik halollik nizomlarini qayta yozish yillar talab qiladi. Ana shu «kechikish» davrida eng ko‘p muammolar (ko‘chirmachilik, chalkashlik, taqiqlar) yuzaga keladi.</p>
+
+  <div class="w-tf" data-title="Tez tekshiruv: 13.1-mavzu"><script type="application/json">
+  [{"s":"Bloomning «2 sigma» tadqiqotida yakka repetitor bilan o‘qigan talabalar oddiy sinfdagilardan ancha yaxshi natija ko‘rsatgan.","a":true,"e":"O‘rtacha natija taxminan ikki standart chetlanishga yuqori bo‘lgan. Muammo — buni ommaviy qilish qimmatligida."},
+   {"s":"SI ta’limga asosan sinf xonalarini arzonlashtirgani uchun ta’sir qilmoqda.","a":false,"e":"Asosiy ta’sir — tushuntirish, fikr-mulohaza va shaxsiy yordamning chegaraviy xarajati pasayganida."},
+   {"s":"SI davrida tanqidiy fikrlash va manbani tekshirish ko‘nikmalarining qadri ortmoqda.","a":true,"e":"Matn yaratish arzonlashgani sari uni baholash, tekshirish va mas’uliyatli ishlatish qimmatlashadi."},
+   {"s":"Faqat SI’ga tayangan adaptiv tizim barcha talabalarning motivatsiyasini avtomatik ravishda saqlab turadi.","a":false,"e":"Motivatsiya, ishonch va ijtimoiy muloqot — inson o‘qituvchining kuchli tomoni. Shu sabab gibrid model tavsiya etiladi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Qayta qurish modeli" data-sub="13.2-mavzu">
+  <h2>Ta’lim tizimini sun’iy intellekt asosida qayta qurishning amaliy modeli</h2>
+  <p class="lead-p">Universitetga chatbot obunasini sotib olish — bu hali «qayta qurish» emas. Haqiqiy o‘zgarish to‘rt darajada bir vaqtda kechadi: <b>talaba, o‘qituvchi, muassasa va davlat</b>. Biri ortda qolsa, butun tizim «tiqilib» qoladi.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 680 300" role="img" aria-label="SI asosidagi ta’limning to‘rt darajali modeli">
+      <g font-family="Inter, sans-serif" font-size="12.5">
+        <rect x="20" y="14" width="640" height="62" rx="14" fill="rgba(139,92,246,.10)" stroke="#8B5CF6" stroke-width="1.5"/>
+        <text x="36" y="40" fill="#7C3AED" font-weight="700" font-size="14">4. Davlat darajasi</text>
+        <text x="36" y="62" fill="#6F8C80">ta’lim siyosati · ma’lumotlar himoyasi qonunchiligi · infratuzilma (internet, qurilmalar) · o‘qituvchilar malakasi</text>
+        <rect x="20" y="84" width="640" height="62" rx="14" fill="rgba(96,165,250,.10)" stroke="#60A5FA" stroke-width="1.5"/>
+        <text x="36" y="110" fill="#2563EB" font-weight="700" font-size="14">3. Muassasa (universitet) darajasi</text>
+        <text x="36" y="132" fill="#6F8C80">SI foydalanish nizomi · o‘quv analitikasi · erta ogohlantirish · platformalar va litsenziyalar</text>
+        <rect x="20" y="154" width="640" height="62" rx="14" fill="rgba(245,158,11,.10)" stroke="#F59E0B" stroke-width="1.5"/>
+        <text x="36" y="180" fill="#D97706" font-weight="700" font-size="14">2. O‘qituvchi darajasi</text>
+        <text x="36" y="202" fill="#6F8C80">dars dizayni SI bilan · mashq va test generatsiyasi · baholashga yordam · yakuniy qaror — o‘qituvchida</text>
+        <rect x="20" y="224" width="640" height="62" rx="14" fill="rgba(16,185,129,.10)" stroke="#10B981" stroke-width="1.5"/>
+        <text x="36" y="250" fill="#059669" font-weight="700" font-size="14">1. Talaba darajasi</text>
+        <text x="36" y="272" fill="#6F8C80">SI-tutor · shaxsiy o‘quv yo‘li · darhol fikr-mulohaza · SI’dan halol va tanqidiy foydalanish</text>
+      </g>
+    </svg>
+    <figcaption><b>13.2-rasm.</b> Ta’lim tizimini SI asosida qayta qurishning to‘rt darajali modeli</figcaption>
+  </figure>
+
+  <div class="tabs">
+    <div class="tab" data-label="Talaba">
+      <p><b>Nima o‘zgaradi:</b> talaba o‘z o‘qishining «menejeri»ga aylanadi. SI-tutor 24/7 mavjud: tushunmagan mavzuni boshqa misollar bilan qayta tushuntiradi, mashq beradi, xatoni darhol ko‘rsatadi.</p>
+      <p><b>Yangi mas’uliyat:</b> SI javobini tekshirish, uni qachon ishlatish mumkinligini bilish, foydalanganini ochiq ko‘rsatish (deklaratsiya). Iqtisodiyot talabasi uchun misol: SI tushuntirgan elastiklik formulasini darslik bilan solishtirish va o‘zi yangi misol bilan sinab ko‘rish.</p>
+    </div>
+    <div class="tab" data-label="O‘qituvchi">
+      <p><b>Nima o‘zgaradi:</b> rutin ishlar (test variantlari, tarqatma materiallar, birinchi bosqich tekshiruv) SI yordamida tezlashadi. Bo‘shagan vaqt — muhokama, loyiha rahbarligi va har bir talabaga individual e’tiborga.</p>
+      <p><b>O‘zgarmaydigan:</b> fan maqsadini belgilash, mazmun to‘g‘riligiga javobgarlik, yakuniy baho va axloqiy qarorlar. SI taklif qiladi — o‘qituvchi qaror qiladi.</p>
+    </div>
+    <div class="tab" data-label="Muassasa">
+      <p><b>Nima o‘zgaradi:</b> universitet SI foydalanish nizomini qabul qiladi (qaysi topshiriqda ruxsat, qaysida taqiq, qanday deklaratsiya qilinadi), platformalarni tanlaydi, talabalar ma’lumotlarini himoyalaydi.</p>
+      <p><b>O‘quv analitikasi:</b> davomat, topshiriq va faollik ma’lumotlari asosida xavf ostidagi talabani erta aniqlash mumkin. Lekin tizim faqat <b>signal</b> beradi — talaba bilan suhbat va qarorni kurator yoki o‘qituvchi qiladi.</p>
+    </div>
+    <div class="tab" data-label="Davlat">
+      <p><b>Nima o‘zgaradi:</b> davlat ta’lim standartlariga raqamli va SI savodxonligini kiritadi, maktab va OTMlarni internet bilan ta’minlaydi, o‘qituvchilar malakasini oshiradi, ma’lumotlar himoyasini qonun bilan tartibga soladi.</p>
+      <p><b>O‘zbekistonda:</b> shaxsga doir ma’lumotlar bilan ishlash 2019-yilda qabul qilingan «Shaxsga doir ma’lumotlar to‘g‘risida»gi Qonun bilan tartibga solinadi; talabalarning baholari, davomati va xatti-harakat ma’lumotlari ham shu toifaga kiradi.</p>
+    </div>
+  </div>
+
+  <h3>O‘qituvchi va SI o‘rtasidagi vazifalar taqsimoti</h3>
+  <p>Amaliy modelning yuragi — kim nima qiladi degan savolga aniq javob. Umumiy qoida: <b>SI — tezlik va hajm, inson — maqsad, ma’no va javobgarlik.</b></p>
+  <div class="table-wrap"><div class="cap">13.2-jadval. Vazifalar taqsimoti (gibrid model)</div>
+  <table><thead><tr><th>Vazifa</th><th>SI nima qiladi</th><th>O‘qituvchi nima qiladi</th></tr></thead><tbody>
+    <tr><td>Fan maqsadi va natijalari</td><td>Variantlar taklif qiladi</td><td><b>Belgilaydi</b>, kafedra bilan kelishadi</td></tr>
+    <tr><td>O‘quv materiallari</td><td>Qoralama, misollar, tarjima, soddalashtirish</td><td>Faktlarni tekshiradi, kontekstga moslaydi</td></tr>
+    <tr><td>Mashqlar</td><td>Har xil darajadagi ko‘plab mashqlar</td><td>Sifatini tanlaydi, qiyinlik ketma-ketligini tuzadi</td></tr>
+    <tr><td>Joriy fikr-mulohaza</td><td>Darhol, har bir urinishga</td><td>Murakkab va hissiy holatlarni oladi</td></tr>
+    <tr><td>Yakuniy baholash</td><td>Rubrika bo‘yicha dastlabki tahlil</td><td><b>Yakuniy baho va apellyatsiya</b> uchun javobgar</td></tr>
+    <tr><td>Motivatsiya va tarbiya</td><td>Eslatmalar, progress paneli</td><td>Ishonch, ilhom, shaxsiy namuna</td></tr>
+  </tbody></table></div>
+
+  <h3>Simulyator: «SI asosidagi universitet kursi» konstruktori</h3>
+  <p>Siz kafedra mudirisiz va «Mikroiqtisodiyot» kursini qayta loyihalayapsiz. Har bir komponent uchun SI’ning rolini tanlang va paneldagi ko‘rsatkichlarni kuzating. Maqsad — samaradorlikni oshirib, xavfni past ushlab turish.</p>
+  <style>
+  .m13-kurs{margin:18px 0;padding:18px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+  .m13-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+  .m13-row span{font-size:.93rem}
+  .m13-seg{display:inline-flex;border:1px solid var(--line-2);border-radius:10px;overflow:hidden}
+  .m13-seg button{font:600 .78rem var(--f-body);padding:6px 9px;border:0;background:transparent;color:var(--text-2);cursor:pointer}
+  .m13-seg button.on{background:var(--accent);color:#fff}
+  .m13-dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0 8px}
+  .m13-dash div{padding:10px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}
+  .m13-dash small{color:var(--muted);font-size:.78rem}
+  .m13-bar{height:8px;border-radius:6px;background:var(--line);margin-top:6px;overflow:hidden}
+  .m13-bar i{display:block;height:100%;border-radius:6px;transition:width .3s}
+  .m13-dash b{font:700 1.2rem var(--f-mono)}
+  .m13-warn{margin:6px 0 0;padding-left:1.2em;font-size:.9rem}
+  .m13-warn li{margin:4px 0}
+  .m13-pre{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .m13-pre button{font:600 .8rem var(--f-body);padding:6px 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);cursor:pointer}
+  @media (max-width:560px){.m13-row{grid-template-columns:1fr}}
+  </style>
+  <div class="m13-kurs" id="m13-kurs">
+    <div class="m13-pre"><button type="button" data-p="0">🛡 Ehtiyotkor</button><button type="button" data-p="1">⚖ Muvozanatli</button><button type="button" data-p="2">🚀 Hammasi SI</button></div>
+    <div id="m13-rows"></div>
+    <div class="m13-dash">
+      <div><small>Vaqt tejash</small><br><b id="m13-d0">0</b><div class="m13-bar"><i id="m13-b0" style="background:#10B981"></i></div></div>
+      <div><small>Shaxsiylashtirish</small><br><b id="m13-d1">0</b><div class="m13-bar"><i id="m13-b1" style="background:#60A5FA"></i></div></div>
+      <div><small>Xavf darajasi</small><br><b id="m13-d2">0</b><div class="m13-bar"><i id="m13-b2" style="background:#EF4444"></i></div></div>
+      <div><small>Inson nazorati</small><br><b id="m13-d3">0</b><div class="m13-bar"><i id="m13-b3" style="background:#F59E0B"></i></div></div>
+    </div>
+    <ul class="m13-warn" id="m13-warn"></ul>
+  </div>
+  <script>
+  (function(){
+    var root=document.getElementById("m13-kurs"); if(!root) return;
+    var C=[
+      ["🎯 Fan maqsadi va o‘quv natijalari",[0,0,0],[0,5,5],[0,2,9]],
+      ["📚 O‘quv materiallari",[0,14,20],[0,8,12],[0,2,6]],
+      ["🧩 Mashqlar va amaliyot",[0,14,22],[0,15,24],[0,1,4]],
+      ["🕒 Mustaqil ta’lim",[0,10,16],[0,14,20],[0,3,9]],
+      ["📝 Joriy baholash va fikr-mulohaza",[0,14,22],[0,12,16],[0,3,10]],
+      ["🎓 Yakuniy baholash",[0,8,14],[0,0,0],[0,4,24]],
+      ["👁 O‘qituvchi nazorati va axloq",[0,0,0],[0,0,0],[0,6,30]]
+    ];
+    var P=[[0,1,1,1,0,0,0],[0,1,2,2,1,1,0],[2,2,2,2,2,2,2]];
+    var st=[0,1,2,2,1,1,0], rows=document.getElementById("m13-rows"), L=["Faqat inson","SI + inson tasdig‘i","SI mustaqil"];
+    C.forEach(function(c,i){
+      var r=document.createElement("div"); r.className="m13-row";
+      var s=document.createElement("span"); s.textContent=c[0]; r.appendChild(s);
+      var g=document.createElement("div"); g.className="m13-seg";
+      L.forEach(function(l,k){ var b=document.createElement("button"); b.type="button"; b.textContent=l; b.onclick=function(){ st[i]=k; draw(); }; g.appendChild(b); });
+      r.appendChild(g); rows.appendChild(r);
+    });
+    function draw(){
+      var t=0,p=0,x=0,h=0;
+      rows.querySelectorAll(".m13-seg").forEach(function(g,i){ g.querySelectorAll("button").forEach(function(b,k){ b.classList.toggle("on",k===st[i]); }); });
+      C.forEach(function(c,i){ t+=c[1][st[i]]; p+=c[2][st[i]]; x+=c[3][st[i]]; h+=(st[i]===0?14:st[i]===1?10:0); });
+      t=Math.min(100,Math.round(t/1.1)); p=Math.min(100,Math.round(p/0.97)); x=Math.min(100,x); h=Math.min(100,Math.round(h/0.98));
+      [t,p,x,h].forEach(function(v,i){ document.getElementById("m13-d"+i).textContent=v; document.getElementById("m13-b"+i).style.width=v+"%"; });
+      var w=[];
+      if(st[0]===2) w.push("⚠ Fan maqsadini SI belgilamaydi: bu kafedra va o‘qituvchining vakolati (malaka talablari, fan dasturi).");
+      if(st[5]===2) w.push("⛔ Yakuniy baho to‘liq SI’ga berilgan: xato bo‘lsa kim javob beradi? Apellyatsiya va adolat muammosi.");
+      if(st[6]===2) w.push("⛔ Inson nazorati olib tashlangan: tizimdagi xato va tarafkashlik hech kim tomonidan sezilmaydi.");
+      if(st[1]===2) w.push("⚠ Materiallar tekshirilmasdan joylanmoqda: SI «gallyutsinatsiyasi» (to‘qima fakt) talabaga to‘g‘ridan-to‘g‘ri yetadi.");
+      if(st.every(function(v){return v===0;})) w.push("ℹ SI umuman ishlatilmayapti: xavf past, lekin shaxsiylashtirish va vaqt tejash imkoniyati boy berilmoqda.");
+      if(!w.length) w.push(x<=25&&t>=45?"✅ Muvozanatli dizayn: SI mashq va fikr-mulohazani kuchaytiradi, muhim qarorlar insonda qoladi.":"ℹ Yomon emas. Vaqt tejashni oshirish uchun mashqlar va mustaqil ta’limda SI rolini kuchaytirib ko‘ring.");
+      var u=document.getElementById("m13-warn"); u.innerHTML=""; w.forEach(function(s){ var li=document.createElement("li"); li.textContent=s; u.appendChild(li); });
+    }
+    root.querySelectorAll(".m13-pre button").forEach(function(b){ b.onclick=function(){ st=P[+b.getAttribute("data-p")].slice(); draw(); }; });
+    draw();
+  })();
+  </script>
+  <p style="font-size:.85rem;color:var(--muted)">Ko‘rsatkichlar — o‘quv maqsadidagi shartli ekspert baholari; real loyihada ularni kafedra o‘z tajribasi asosida belgilaydi.</p>
+
+  <h3>Akademik halollik: taqiqlashmi yoki qayta loyihalash?</h3>
+  <p>Generativ SI paydo bo‘lgach, ko‘plab ta’lim muassasalari dastlab uni taqiqlashga urindi. Keyinchalik ma’lum bo‘ldiki, taqiqni nazorat qilish deyarli imkonsiz: «SI matnini aniqlovchi» dasturlar ishonchsiz. Masalan, OpenAI 2023-yilda o‘zining SI matnini aniqlovchi vositasini <b>past aniqlik</b> sababli to‘xtatdi. Bunday detektorlar inson yozgan matnni ham «SI yozgan» deb belgilashi mumkin — bu esa begunoh talabani ayblashga olib keladi.</p>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0;color:var(--bad)">✕ Samarasiz yondashuv</h4><ul class="clean"><li>Barcha SI vositalarini to‘liq taqiqlash</li><li>Faqat «detektor» natijasiga qarab jazolash</li><li>Uyda yoziladigan referatni yagona baholash shakli qilib qoldirish</li></ul></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--ok)">✓ Samarali yondashuv</h4><ul class="clean"><li>Har bir topshiriqda SI’dan foydalanish darajasini aniq belgilash</li><li>SI’dan foydalanganlik deklaratsiyasi (qaysi vosita, nima uchun)</li><li>Jarayonni baholash: qoralamalar, og‘zaki himoya, auditoriyadagi ish</li></ul></div>
+  </div>
+
+  <h3>Joriy etish bosqichlari</h3>
+  <ol class="steps">
+    <li><div class="st-title">Audit</div><p>Hozirgi holat: qaysi fanlarda, kim, qanday SI vositalarini ishlatmoqda; infratuzilma (internet, kompyuter sinflari) yetarlimi?</p></li>
+    <li><div class="st-title">Nizom va qoidalar</div><p>SI foydalanish siyosati: ruxsat darajalari, deklaratsiya, ma’lumotlar himoyasi, akademik halollik qoidalari.</p></li>
+    <li><div class="st-title">O‘qituvchilarni tayyorlash</div><p>SI bilan dars loyihalash, prompt yozish, SI natijasini tekshirish bo‘yicha malaka oshirish.</p></li>
+    <li><div class="st-title">Pilot loyiha</div><p>Bir nechta fan va guruhda sinov; nazorat guruhi bilan solishtirish (o‘zlashtirish, qoniqish, vaqt).</p></li>
+    <li><div class="st-title">Baholash</div><p>Natijalarni ma’lumotlar asosida tahlil qilish: nima ishladi, nima ishlamadi, qanday xavflar chiqdi.</p></li>
+    <li><div class="st-title">Kengaytirish va monitoring</div><p>Muvaffaqiyatli tajribani boshqa fanlarga tarqatish, doimiy kuzatuv va nizomni yangilab borish.</p></li>
+  </ol>
+  <div class="w-order" data-title="Bosqichlarni tartibga keltiring" data-desc="Universitetda SI’ni joriy etish bosqichlarini to‘g‘ri ketma-ketlikda joylashtiring."><script type="application/json">
+  ["Hozirgi holatni o‘rganish (audit)","SI foydalanish nizomini ishlab chiqish","O‘qituvchilarni o‘qitish","Pilot loyihani o‘tkazish","Natijalarni ma’lumotlar asosida baholash","Kengaytirish va doimiy monitoring"]
+  </script></div>
+
+  <h3>Xavflar va ularni kamaytirish</h3>
+  <div class="table-wrap"><div class="cap">13.3-jadval. SI ta’limidagi asosiy xavflar</div>
+  <table><thead><tr><th>Xavf</th><th>Mohiyati</th><th>Kamaytirish chorasi</th></tr></thead><tbody>
+    <tr><td>Kognitiv «dangasalik»</td><td>Talaba o‘ylash o‘rniga tayyor javob oladi</td><td>Yo‘naltiruvchi tutor rejimi, jarayonni baholash</td></tr>
+    <tr><td>Gallyutsinatsiya</td><td>SI ishonchli ohangda noto‘g‘ri fakt aytadi</td><td>Manbani tekshirish qoidasi, o‘qituvchi tasdig‘i</td></tr>
+    <tr><td>Ma’lumotlar maxfiyligi</td><td>Talaba ma’lumotlari tashqi serverga ketadi</td><td>Shartnoma, anonimlashtirish, qonun talablariga rioya</td></tr>
+    <tr><td>Tarafkashlik</td><td>Algoritm ayrim guruhlarni noto‘g‘ri baholaydi</td><td>Muntazam audit, inson nazorati</td></tr>
+    <tr><td>Raqamli tengsizlik</td><td>Qurilmasi yoki interneti yo‘q talaba ortda qoladi</td><td>Kompyuter sinflari, oflayn muqobil, kirish imkoniyati</td></tr>
+    <tr><td>O‘qituvchining chetga surilishi</td><td>«SI bor, o‘qituvchi kerak emas» degan noto‘g‘ri qaror</td><td>O‘qituvchini SI bilan kuchaytirish, uning rolini qayta belgilash</td></tr>
+  </tbody></table></div>
+
+  <div class="w-trials" data-title="Keyslar: bashorat qiling"><script type="application/json">
+  [{"t":"Erta ogohlantirish","task":"<p>Universitet tizimi 2-kurs talabasi Bobur «o‘qishdan chetlashish xavfi yuqori» deb belgiladi: oxirgi 3 haftada davomati keskin tushgan.</p>","predict":{"q":"To‘g‘ri keyingi qadam qaysi?","o":["Avtomatik ogohlantirish xati va stipendiyani to‘xtatish","Kurator Bobur bilan suhbatlashib, sababini aniqlaydi","Hech narsa qilmaslik — tizim xato qilgan bo‘lishi mumkin","Ma’lumotni guruhga e’lon qilish"],"a":1},"result":"Kurator suhbati","why":"Tizim faqat <b>signal</b> beradi. Sabab kasallik, oilaviy muammo yoki ish bo‘lishi mumkin. Qarorni ma’lumot emas, inson — vaziyatni bilgan holda qabul qiladi.","more":"Bunday tizimlarda «noto‘g‘ri signal» (false positive) ham bo‘ladi; shuning uchun avtomatik jazo qo‘llanmaydi."},
+   {"t":"SI-tutor rejimi","task":"<p>Kafedra iqtisodiyot nazariyasi fani uchun SI-tutor sozlamoqda. Ikki variant: (A) savolga darhol to‘liq javob beradi; (B) avval yo‘naltiruvchi savol berib, talabani yechimga olib boradi.</p>","predict":{"q":"Qaysi biri o‘rganish uchun samaraliroq?","o":["A — vaqt tejaladi","B — talaba o‘zi fikrlaydi","Ikkalasi bir xil","Hech biri"],"a":1},"result":"B varianti","why":"Tayyor javob tezroq, lekin o‘rganish — faol fikrlash jarayoni. Yo‘naltiruvchi savollar (sokratik usul) talabani o‘ylashga majbur qiladi."},
+   {"t":"Detektor","task":"<p>«SI detektori» Malikaning esse ishini «87% SI yozgan» deb belgiladi. Malika esseni o‘zi yozganini aytmoqda.</p>","predict":{"q":"O‘qituvchi nima qilishi kerak?","o":["Darhol 0 ball qo‘yish","Qoralamalarni so‘rash va og‘zaki suhbat orqali tekshirish","Detektorni boshqa dasturda qayta tekshirish va o‘sha natijaga ishonish","Ishni e’tiborsiz qoldirish"],"a":1},"result":"Qo‘shimcha dalil va suhbat","why":"Detektorlar ishonchsiz va inson matnini ham xato belgilashi mumkin. Adolatli qaror bir nechta dalil va talabaning o‘z izohiga asoslanadi."},
+   {"t":"Raqamli tengsizlik","task":"<p>Fakultet barcha uy vazifalarini faqat SI platformasi orqali topshirishni majburiy qildi. Guruhdagi 4 talabaning uyida internet yo‘q.</p>","predict":{"q":"Bu qarorning asosiy muammosi nima?","o":["Platforma qimmat","Imkoniyat tengligi buziladi","SI noto‘g‘ri javob beradi","Hech qanday muammo yo‘q"],"a":1},"result":"Imkoniyat tengligi","why":"Texnologiya hamma uchun teng mavjud bo‘lmasa, u ta’limdagi tengsizlikni kuchaytiradi. Kompyuter sinflari va muqobil topshirish yo‘li kerak."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
+  <h2>Ko‘p uchraydigan xatolar</h2>
+  <div class="table-wrap"><table><thead><tr><th>Noto‘g‘ri tasavvur</th><th>Nima uchun xato</th><th>To‘g‘risi</th></tr></thead><tbody>
+    <tr><td>«SI o‘qituvchini almashtiradi»</td><td>Motivatsiya, axloq, javobgarlik va murakkab vaziyatlar insonni talab qiladi</td><td>SI o‘qituvchini <b>kuchaytiradi</b>, rolini o‘zgartiradi</td></tr>
+    <tr><td>«Chatbot obunasi = raqamli transformatsiya»</td><td>Nizom, malaka, baholash va infratuzilma o‘zgarmasa, natija bo‘lmaydi</td><td>To‘rt darajadagi tizimli o‘zgarish</td></tr>
+    <tr><td>«SI’ni taqiqlasak, muammo yo‘qoladi»</td><td>Taqiqni nazorat qilib bo‘lmaydi, detektorlar ishonchsiz</td><td>Topshiriq va baholashni qayta loyihalash</td></tr>
+    <tr><td>«SI yozgan matn — to‘g‘ri matn»</td><td>Gallyutsinatsiya: ishonchli ohangdagi to‘qima faktlar</td><td>Har bir raqam va manbani tekshirish</td></tr>
+    <tr><td>«Analitika talabani to‘liq biladi»</td><td>Ma’lumot — faqat iz; sabablar ko‘rinmaydi</td><td>Ma’lumot signal beradi, qarorni inson qiladi</td></tr>
+    <tr><td>«Shaxsiylashtirish = hamma yolg‘iz o‘qisin»</td><td>Ijtimoiy o‘rganish, muhokama va jamoaviy ish yo‘qoladi</td><td>Gibrid: individual mashq + guruh muhokamasi</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Mustahkamlash" data-sub="Mashqlar">
+  <h2>Mustahkamlash</h2>
+  <div class="minut"><h4>// 1 DAQIQADA ESLAB QOLING</h4><ol>
+    <li>Asosiy mantiq: SI <b>tushuntirish va fikr-mulohaza</b>ning chegaraviy xarajatini pasaytirdi → shaxsiylashtirish ommaviylashmoqda.</li>
+    <li>Bloomning «2 sigma» muammosi (1984): yakka repetitor samarali, lekin qimmat; SI — uni arzonlashtirishga urinish.</li>
+    <li>To‘rt mantiq: masshtab, shaxsiylashtirish, ma’lumot, ko‘nikmalar siljishi.</li>
+    <li>Qayta qurish modeli — 4 daraja: talaba, o‘qituvchi, muassasa, davlat.</li>
+    <li>SI taklif qiladi — inson qaror qiladi: maqsad, yakuniy baho va axloq insonda.</li>
+    <li>Akademik halollik: taqiq emas, topshiriq va baholashni qayta loyihalash + deklaratsiya.</li>
+  </ol></div>
+  <div class="hayot">
+    <div><span class="e">🎓</span><b>Talaba sifatida</b>SI’dan tushunmagan mavzuni boshqacha tushuntirishni so‘rang, lekin raqam va ta’riflarni darslik bilan solishtiring.</div>
+    <div><span class="e">🏦</span><b>Bank kadrlar bo‘limida</b>Xodimlarni o‘qitishda SI-tutor yangi mahsulotlarni tez o‘rgatadi; sertifikat berish qarori — inson komissiyasida.</div>
+    <div><span class="e">🏛</span><b>Davlat siyosatida</b>SI ta’limi samarasi infratuzilma va o‘qituvchilar malakasiga bog‘liq — bu byudjet ustuvorligi masalasi.</div>
+  </div>
+  <div class="w-match" data-title="Vosita va uning vazifasi"><script type="application/json">
+  [["SI-tutor","Talaba bilan muloqot qilib, yo‘naltiruvchi savollar bilan tushuntiradi"],["Adaptiv platforma","Javoblarga qarab keyingi mashqning qiyinligini tanlaydi"],["O‘quv analitikasi","Faollik ma’lumotlaridan qiyin mavzu va xavf ostidagi talabani aniqlaydi"],["Test generatori","Bir mavzu bo‘yicha ko‘plab savol variantlarini yaratadi"],["Deklaratsiya","Talaba SI’dan qanday foydalanganini ochiq ko‘rsatadi"]]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
+  <h2>Yakuniy test</h2>
+  <div class="w-quiz" data-title="13-ma’ruza bo‘yicha yakuniy test"><script type="application/json">
+  [{"q":"SI ta’limga kuchli ta’sir qilishining asosiy iqtisodiy sababi nima?","o":["Tushuntirish va shaxsiy yordamning chegaraviy xarajati pasaydi","Sinf xonalari arzonlashdi","Darsliklar narxi oshdi","O‘qituvchilar soni ko‘paydi"],"a":0,"e":"Shaxsiy yordam — ta’limning eng qimmat qismi; SI uni ommaviy va arzon qilishga imkon bermoqda."},
+   {"q":"Bloomning «2 sigma» muammosi nimani anglatadi?","o":["Yakka repetitor samarali, ammo uni hammaga ta’minlash qimmat","Talabalarning 2 foizi o‘qishni tashlaydi","Imtihonda 2 ta savol yetarli","Sinfda 2 ta o‘qituvchi bo‘lishi kerak"],"a":0,"e":"Yakka ta’lim natijasi o‘rtacha ~2 standart chetlanishga yuqori bo‘lgan; savol — buni ommaviy qilish."},
+   {"q":"Adaptiv ta’lim tizimining asosiy xususiyati qaysi?","o":["Talabaning javoblariga qarab keyingi topshiriqni moslashtiradi","Hammaga bir xil test beradi","Faqat video ma’ruza ko‘rsatadi","Davomatni qayd etadi"],"a":0,"e":"Adaptivlik — natijaga qarab mazmun va qiyinlikni o‘zgartirish."},
+   {"q":"Qayta qurish modelining to‘rt darajasi qaysi?","o":["Talaba, o‘qituvchi, muassasa, davlat","Maktab, litsey, kollej, OTM","Ma’ruza, amaliy, seminar, laboratoriya","Kompyuter, internet, bulut, SI"],"a":0,"e":"O‘zgarish shu to‘rt darajada bir vaqtda kechishi kerak."},
+   {"q":"Gibrid modelda yakuniy baho uchun kim javobgar?","o":["O‘qituvchi","SI tizimi","Talabaning o‘zi","Platforma ishlab chiquvchisi"],"a":0,"e":"SI dastlabki tahlil qilishi mumkin, lekin yakuniy qaror va apellyatsiya — inson vakolati."},
+   {"q":"«SI matnini aniqlovchi» dasturlar haqida qaysi fikr to‘g‘ri?","o":["Ular ishonchsiz, inson matnini ham xato belgilashi mumkin","Ular 100% aniq","Ularning natijasi yagona dalil bo‘la oladi","Ular faqat ingliz tilida xato qiladi"],"a":0,"e":"Masalan, OpenAI o‘z detektorini past aniqlik sababli 2023-yilda to‘xtatgan."},
+   {"q":"Erta ogohlantirish tizimi talabani «xavf ostida» deb belgilasa, to‘g‘ri qadam qaysi?","o":["Inson (kurator) vaziyatni o‘rganib, yordam beradi","Talaba avtomatik chetlatiladi","Signal e’tiborsiz qoldiriladi","Stipendiya darhol to‘xtatiladi"],"a":0,"e":"Analitika signal beradi; sababni aniqlash va qaror — inson ishi."},
+   {"q":"SI davrida qaysi ko‘nikmaning qadri ayniqsa oshadi?","o":["Manbani tekshirish va tanqidiy fikrlash","Matnni qo‘lda ko‘chirish","Formulalarni yodlash","Tez yozish"],"a":0,"e":"Matn yaratish arzonlashdi — uni baholash va tekshirish qimmatlashdi."},
+   {"q":"Akademik halollikni saqlashning eng samarali yo‘li qaysi?","o":["Topshiriq va baholashni qayta loyihalash, deklaratsiya joriy qilish","Barcha SI vositalarini taqiqlash","Faqat detektorga tayanish","Uy vazifalarini bekor qilish"],"a":0,"e":"Jarayonni baholash, og‘zaki himoya va ochiq qoidalar taqiqdan samaraliroq."},
+   {"q":"SI ta’limi raqamli tengsizlikni qanday kuchaytirishi mumkin?","o":["Qurilma va internetga ega bo‘lmaganlar foydadan chetda qoladi","SI hammaga bir xil javob beradi","SI faqat a’lochilar uchun ishlaydi","Raqamli tengsizlikka ta’sir qilmaydi"],"a":0,"e":"Kirish imkoniyati notekis bo‘lsa, foyda ham notekis taqsimlanadi."}]
+  </script></div>
+</section>
+
+<section class="sec" data-toc="Nazorat savollari" data-sub="Savol-javob">
+  <h2>Nazorat savollari</h2>
+  <div class="qa-list">
+    <details class="qa"><summary>Ta’limdagi «zavod modeli» deganda nima tushuniladi va uning asosiy cheklovi nimada?</summary><p>Bir xil yosh, jadval, sur’at va imtihonga asoslangan sanoat davri modeli. U arzon va boshqariladigan, lekin har bir talabaning darajasiga moslasha olmaydi: bir qism zerikadi, bir qism ortda qoladi.</p></details>
+    <details class="qa"><summary>Bloomning «2 sigma» muammosini iqtisodiy nuqtai nazardan tushuntiring.</summary><p>Yakka repetitor eng samarali, lekin har bir qo‘shimcha talaba uchun qo‘shimcha ustoz kerak — chegaraviy xarajat yuqori. SI shaxsiy yordamning chegaraviy xarajatini pasaytirib, bu muammoni qisman hal qilishga imkon beradi.</p></details>
+    <details class="qa"><summary>Ta’lim o‘zgarishining to‘rtta asosiy mantig‘ini sanab bering.</summary><p>Masshtab (yordam arzonlashdi), shaxsiylashtirish (har kimga o‘z yo‘li), ma’lumot (analitikaga asoslangan qaror), ko‘nikmalar siljishi (tanqidiy fikrlash va tekshirish qimmatlashdi).</p></details>
+    <details class="qa"><summary>Adaptiv ta’lim tizimi va SI-tutor o‘rtasidagi farq nima?</summary><p>Adaptiv tizim asosan topshiriqlar ketma-ketligi va qiyinligini moslashtiradi; SI-tutor esa talaba bilan tabiiy tilda muloqot qilib, tushuntiradi va yo‘naltiruvchi savollar beradi. Zamonaviy platformalarda ikkalasi birlashishi mumkin.</p></details>
+    <details class="qa"><summary>SI asosida qayta qurish modelining to‘rt darajasi va har biridagi asosiy o‘zgarish qanday?</summary><p>Talaba — shaxsiy o‘quv yo‘li va SI’dan halol foydalanish; o‘qituvchi — dars dizayneri va yakuniy qaror egasi; muassasa — nizom, analitika, platformalar; davlat — siyosat, infratuzilma, qonunchilik, malaka.</p></details>
+    <details class="qa"><summary>Qaysi vazifalar o‘qituvchida qolishi kerak va nima uchun?</summary><p>Fan maqsadini belgilash, mazmun to‘g‘riligi, yakuniy baho, apellyatsiya, motivatsiya va axloqiy qarorlar. Chunki ular uchun javobgarlik, kontekstni bilish va inson ishonchi zarur.</p></details>
+    <details class="qa"><summary>Nima uchun SI detektorlariga tayanib jazolash xavfli?</summary><p>Ular ishonchsiz: inson yozgan matnni ham SI yozgan deb belgilashi mumkin. Bu begunoh talabani ayblashga olib keladi. Qo‘shimcha dalillar (qoralamalar, og‘zaki suhbat) kerak.</p></details>
+    <details class="qa"><summary>Erta ogohlantirish tizimining foydasi va xavfi nimada?</summary><p>Foydasi — muammoni erta sezib, yordam berish. Xavfi — noto‘g‘ri signal, maxfiylik buzilishi va talabaga «tamg‘a» bosish. Shuning uchun u faqat inson qaroriga yordamchi bo‘lishi kerak.</p></details>
+    <details class="qa"><summary>SI ta’limi raqamli tengsizlikka qanday ta’sir qiladi va bunga qarshi qanday choralar bor?</summary><p>Qurilma va internet imkoniyati notekis bo‘lsa, tengsizlik kuchayadi. Choralar: kompyuter sinflari, bepul internet nuqtalari, oflayn muqobillar, raqamli savodxonlik kurslari.</p></details>
+    <details class="qa"><summary>Universitetda SI’ni joriy etish bosqichlari qanday ketma-ketlikda bo‘ladi?</summary><p>Audit → nizom va qoidalar → o‘qituvchilarni tayyorlash → pilot loyiha → natijalarni baholash → kengaytirish va monitoring.</p></details>
+  </div>
+</section>
+
+<section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
+  <h2>Mustaqil ish</h2>
+  <p>Fan dasturidagi mustaqil ta’lim topshirig‘i (6 soat): <b>«Topshiriq: AI ning ta’limdagi asosiy qo‘llanilish yo‘nalishlarini aniqlang. Individual ta’lim modelini tushuntiring. AI yordamida baholash imkoniyatlarini tahlil qiling. AI tutor tushunchasini o‘rganing. O‘qituvchi va AI o‘rtasidagi vazifalar taqsimotini ishlab chiqing. AI foydalanishdagi akademik halollik muammolarini tahlil qiling. Amaliy loyiha: “AI asosidagi universitet kursi” modelini ishlab chiqing. Modelda: fan maqsadi; AI vositalari; o‘quv materiallari; mustaqil ta’lim; baholash; o‘qituvchi nazorati ko‘rsatilishi kerak.»</b></p>
+  <ol class="num-list">
+    <li>Ta’limda SI qo‘llanilishining kamida 6 ta yo‘nalishini jadvalda keltiring: yo‘nalish, vosita misoli, foydasi, xavfi.</li>
+    <li>O‘qituvchi va SI o‘rtasidagi vazifalar taqsimoti jadvalini tuzing (kamida 8 ta vazifa).</li>
+    <li>Quyidagi variantingiz bo‘yicha «AI asosidagi universitet kursi» modelini ishlab chiqing: fan maqsadi, AI vositalari, o‘quv materiallari, mustaqil ta’lim, baholash va o‘qituvchi nazorati bandlarini albatta ko‘rsating. Darsdagi konstruktor yordamida dizayningizni sinab ko‘ring va panel skrinshotini ilova qiling.</li>
+    <li>Akademik halollik bo‘yicha kursingiz uchun 5 bandli qoidalar to‘plamini yozing (SI’dan foydalanish deklaratsiyasi namunasi bilan).</li>
+  </ol>
+  <div class="w-variant" data-title="Individual topshiriq: «AI asosidagi universitet kursi» uchun fan"><script type="application/json">
+  ["Mikroiqtisodiyot (1-kurs, 60 talaba)","Makroiqtisodiyot (2-kurs, 45 talaba)","Buxgalteriya hisobi asoslari (1-kurs)","Statistika (2-kurs, ko‘p hisob-kitobli fan)","Moliya va kredit (3-kurs)","Marketing asoslari (2-kurs, loyihaviy fan)","Menejment (1-kurs, keys-stadilarga boy)","Soliqlar va soliqqa tortish (3-kurs)","Bank ishi (3-kurs, amaliyotga yo‘naltirilgan)","Xalqaro iqtisodiy munosabatlar (ingliz tilidagi manbalar ko‘p)","Raqamli iqtisodiyot (2-kurs, sirtqi bo‘lim)","Iqtisodiy matematika (1-kurs, masalalar yechimi)"]
+  </script></div>
+  <div class="table-wrap"><div class="cap">Baholash mezonlari (individual topshiriq)</div>
+  <table><thead><tr><th>Mezon</th><th>Ball</th></tr></thead><tbody>
+    <tr><td>SI qo‘llanilish yo‘nalishlari va vazifalar taqsimoti jadvallari to‘liq va asosli</td><td>1</td></tr>
+    <tr><td>Kurs modelida 6 ta talab qilingan band (maqsad, vositalar, materiallar, mustaqil ta’lim, baholash, nazorat) bor</td><td>2</td></tr>
+    <tr><td>Akademik halollik qoidalari va deklaratsiya namunasi amaliy</td><td>1</td></tr>
+    <tr><td>Xavflar (maxfiylik, tengsizlik, gallyutsinatsiya) va ularni kamaytirish choralari ko‘rsatilgan</td><td>1</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" data-toc="Xulosa" data-sub="Yakun">
+  <h2>Xulosa</h2>
+  <div class="takeaways">
+    <div><b>Iqtisodiy mantiq</b>SI shaxsiy yordamning chegaraviy xarajatini pasaytirdi — shaxsiylashtirish ommaviylashmoqda.</div>
+    <div><b>2 sigma</b>Yakka ta’lim eng samarali; SI uni arzonlashtirishga urinish, lekin avtomatik kafolat emas.</div>
+    <div><b>To‘rt mantiq</b>Masshtab, shaxsiylashtirish, ma’lumotga tayanish, ko‘nikmalar siljishi.</div>
+    <div><b>To‘rt daraja</b>Talaba, o‘qituvchi, muassasa, davlat — o‘zgarish tizimli bo‘lishi shart.</div>
+    <div><b>Rollar</b>SI — tezlik va hajm; inson — maqsad, ma’no, yakuniy baho va javobgarlik.</div>
+    <div><b>Halollik</b>Taqiq emas: topshiriqni qayta loyihalash, jarayonni baholash, deklaratsiya.</div>
+    <div><b>Xavflar</b>Gallyutsinatsiya, maxfiylik, tarafkashlik, raqamli tengsizlik — har biriga aniq chora.</div>
+    <div><b>Gibrid model</b>Eng yaxshi natija: SI mashq va fikr-mulohazani, o‘qituvchi motivatsiya va muhokamani oladi.</div>
+  </div>
+</section>
