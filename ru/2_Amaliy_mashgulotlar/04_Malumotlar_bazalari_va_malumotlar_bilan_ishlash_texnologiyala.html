@@ -856,7 +856,7 @@ ORDER BY qoldiq;
     var C=['id','nomi','toifa','narx','qoldiq'];
     var M=[{t:'<b>Миссия 1.</b> Стоимость <b>дешевле 20 000 сумов</b> продукции , предназначенной <b>наименование и цена</b>Вытащите.',cfg:{cols:['nomi','narx'],wf:'narx',wo:'<',wv:'20000',of:'',lim:''},ord:false},
            {t:'<b>Миссия 2.</b> Максимально <b>дорогостоящих 3 шт .</b> наименование и цена продукции (начиная с самой дорогой).',cfg:{cols:['nomi','narx'],wf:'',of:'narx',od:'DESC',lim:'3'},ord:true},
-           {t:'<b>Миссия 3.</b> <b>Пищевые продукты</b> наименование и остаток товаров категории <b>остаточная убыль</b> в соответствии с',cfg:{cols:['nomi','qoldiq'],wf:'toifa',wo:'=',wv:'Oziq-ovqat',of:'qoldiq',od:'DESC',lim:''},ord:true}];
+           {t:'<b>Миссия 3.</b> <b>Пищевые продукты</b> наименование и остаток товаров категории <b>остаточная убыль</b> tartibida.',cfg:{cols:['nomi','qoldiq'],wf:'toifa',wo:'=',wv:'Oziq-ovqat',of:'qoldiq',od:'DESC',lim:''},ord:true}];
     var cur=0, done={};
     var cb=q('.a04q-cols'); C.forEach(function(c){ var l=document.createElement('label'); l.innerHTML='<input type="checkbox" value="'+c+'"'+(c==='nomi'?' checked':'')+'> '+c; cb.appendChild(l); });
     function cfg(){ return {cols:[].slice.call(w.querySelectorAll('.a04q-cols input:checked')).map(function(i){return i.value;}),wf:q('.a04q-wf').value,wo:q('.a04q-wo').value,wv:q('.a04q-wv').value.trim(),of:q('.a04q-of').value,od:q('.a04q-od').value,lim:q('.a04q-lim').value}; }

@@ -987,7 +987,7 @@ INSERT INTO Xodimlar VALUES (4, 'Sardor', 'Sotuvchi', -5000);
   <div class="grid c2">
     <div class="feature"><div class="ic">А . ~ ~ ~ В</div><h4>Atomicity неделимость</h4><p>Транзакция может быть выполнена полностью или не выполнена вообще.</p></div>
     <div class="feature"><div class="ic">С . ~ ~ ~ В</div><h4>Consistency соответствие</h4><p>Транзакция переносит базу данных из одной версии в другую; все правила и ограничения сохраняются.</p></div>
-    <div class="feature"><div class="ic">(пункт 1</div><h4>Isolation — изоляция</h4><p>Параллельные транзакции не видят полуфабрикованного результата друг друга.</p></div>
+    <div class="feature"><div class="ic">I</div><h4>Isolation — изоляция</h4><p>Параллельные транзакции не видят полуфабрикованного результата друг друга.</p></div>
     <div class="feature"><div class="ic">Г . Денисов</div><h4>Durability устойчивость</h4><p>Результат COMMIT сохраняется даже в случае отключения электроэнергии, когда сервер снова запускается.</p></div>
   </div>
 
@@ -1054,7 +1054,7 @@ INSERT INTO Xodimlar VALUES (4, 'Sardor', 'Sotuvchi', -5000);
       log.push("UPDATE Hisoblar SET qoldiq = qoldiq + 2000000 WHERE nomi = 'Ta’minotchi';");
       B+=2000000; flash('.m04t-b');
       if(mode()==='tx') log.push('COMMIT;  -- ikkala o‘zgarish birga, abadiy saqlandi ✅');
-      step=2; draw(); msg('✅ Перевод прошел успешно. Остальные 6 000 000 в соответствии с базой (consistent).','ok');
+      step=2; draw(); msg('✅ Перевод прошел успешно. Остальные 6 000 000  базой (consistent).','ok');
     });
     q('.m04t-x').addEventListener('click',function(){
       log.push('⚡⚡⚡ SERVER O‘CHDI ⚡⚡⚡');

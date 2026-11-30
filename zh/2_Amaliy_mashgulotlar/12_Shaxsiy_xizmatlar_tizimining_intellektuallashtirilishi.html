@@ -863,7 +863,7 @@ print("O‘xshashlik:", round(cos, 2))
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="先说出结果"><script type="application/json">
-  [{"t":"Ortogonal vektorlar","task":"<p>买家A：[5，0，0]，买家B：[0，4，3] 他们没有评估总产品.</p>","predict":{"q":"这是一个很好的方法.","o":["0","1","0,5","−1"],"a":0},"result":"0.","why":"Skalyar ko‘paytma 5·0 + 0·4 + 0·3 = 0. Umumiylik yo‘q — tizim bu ikki xaridorni o‘xshash deb hisoblamaydi.","more":"因此，对于那些知识极少的用户来说很难推."},
+  [{"t":"Ortogonal vektorlar","task":"<p>买家A：[5，0，0]，买家B：[0，4，3] 他们没有评估总产品.</p>","predict":{"q":"Kosinus o‘xshashlik qancha?","o":["0","1","0,5","−1"],"a":0},"result":"0.","why":"Skalyar ko‘paytma 5·0 + 0·4 + 0·3 = 0. Umumiylik yo‘q — tizim bu ikki xaridorni o‘xshash deb hisoblamaydi.","more":"因此，对于那些知识极少的用户来说很难推."},
    {"t":"Proporsional baholar","task":"<p>A: [2, 4, 2], B: [1, 2, 1].</p>","predict":{"q":"Kosinus o‘xshashlik?","o":["1","0,5","2","0"],"a":0},"result":"1.","why":"B  A 的一半：方向相同，只是\"强度\"不同.Cosinus 是对比口味的特征而不是评分尺寸上的差异.","more":"因此 ，在某些系统中 ，用户的平均价格被删除 （集中）."},
    {"t":"Yangi mahsulot","task":"<p>商店里有个新智能手机，还没有人评价过.</p>","predict":{"q":"哪个方法可以立即推他？","o":["基于内容 （类型，品牌，特点）","只有协同过","Hech qaysi","只有随机选择"],"a":0},"result":"这是一个基于内容的方法.","why":"协作选需要价格，而新产品没有 （冷启动）. 而内容方法则将产品的特性与消费者的兴趣相匹配.","more":"在实践中，这两种混合系统是合并的."},
    {"t":"聊天机器人和一个模糊的问题","task":"<p>客户： \"我的卡不起作用，没有付款\". 机器人对\"封锁卡的意图\"有45%，对\"公用事业费用\"有35%.</p>","predict":{"q":"To‘g‘ri harakat?","o":["立即封锁卡","询问问题或与操作员连接","打开公用事业收费页面","Javob bermaslik"],"a":1},"result":"让他们明白，或者把它们传递给人.","why":"信心率低于60%，错误的操作 （不必要地封锁卡） 会给客户带来损失.","more":"低信心地说\"我不知道，请具体说明\"是负责任的AI标志."}]

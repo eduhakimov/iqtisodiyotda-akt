@@ -778,7 +778,7 @@ code{color:var(--accent)}
   <p>All devices on the Internet <b>TCP or IP</b> The data is stored in a protocol suite called (which became the core standard for ARPANET in 1983). <b>the package</b>Each packet has a sender and receiver IP address; along the way, packets travel different routes before reassembling at their destination.</p>
   <div class="table-wrap"><div class="cap">Table 3.2: Layers of the TCP/IP model (simplified)</div>
   <table><thead><tr><th>Layer</th><th>Purpose</th><th>Examples</th></tr></thead><tbody>
-    <tr><td>Application name</td><td>User services</td><td>This is a list of the most commonly used HTTP/HTTPS, SMTP, IMAP, DNS, FTP</td></tr>
+    <tr><td>Application name</td><td>User services</td><td>HTTP/HTTPS, SMTP, IMAP, DNS, FTP</td></tr>
     <tr><td>Transport</td><td>Deliver information in an orderly fashion without loss</td><td>TCP (trusted), UDP (fast: video call)</td></tr>
     <tr><td>Network (internet) is</td><td>Select a Destination and Route</td><td>IP (IPv4, IPv6), and routers</td></tr>
     <tr><td>Channel / physical</td><td>Cable or radio transmission</td><td>Ethernet (IEEE 802.3), Wi-Fi (IEEE 802.11), optical fiber , and the like</td></tr>
@@ -825,7 +825,7 @@ code{color:var(--accent)}
     var w=document.getElementById('m03-pay'); if(!w) return;
     var N=[['📱','Ilova',20],['📶','Wi‑Fi / 4G',115],['🌐','Provayder',210],['📖','DNS',305],['🔀','Internet',400],['🖧','To‘lov servisi',495],['🏦','Protsessing + bank',600]];
     var S=[
-      [0,'<b>(b) the following:</b> You scan the QR code and click Payment. The app generates a query: amount, vendor ID, and your card number. <b>the token</b> (not the card number itself).'],
+      [0,'<b>1. Ilova.</b> You scan the QR code and click Payment. The app generates a query: amount, vendor ID, and your card number. <b>the token</b> (not the card number itself).'],
       [3,'<b>The second is DNA.</b> The application knows the domain name of the billing server, but not its IP address. The DNS server converts the name to an IP address much like finding a number in a phone book.'],
       [1,'<b>3. the input network.</b> The request is split into packets and sent through a Wi-Fi router or mobile carrier base station, where radio waves and cable are used (channel/physical layer).'],
       [2,'<b>4. the Provider.</b> An Internet service provider (ISP) sends packets over its network to the external Internet.'],
@@ -872,7 +872,7 @@ code{color:var(--accent)}
     <tr><td>Email</td><td>SMTP (sending), IMAP / POP3 (receiving) and other</td><td>Official correspondence, invoices and commercial offers</td></tr>
     <tr><td>Domain name system</td><td>DNS</td><td>Convert names like bank.uz to IP addresses</td></tr>
     <tr><td>Messengers and</td><td>Applications (such as Telegram)</td><td>Customer support, ordering bots and corporate chat rooms</td></tr>
-    <tr><td>Video conferencing with</td><td>You can also use Zoom, Google Meet and Microsoft Teams.</td><td>This is the first time that I've been able to do this.</td></tr>
+    <tr><td>Video conferencing with</td><td>You can also use Zoom, Google Meet and Microsoft Teams.</td><td>I've been able to do this.</td></tr>
     <tr><td>Cloud storage and collaboration</td><td>Google Drive, OneDrive and other apps.</td><td>Working together on documents, backing up</td></tr>
     <tr><td>File transfer</td><td>FTP or SFTP</td><td>Share large files with the server</td></tr>
     <tr><td>IP-telephony is</td><td>The VoIP</td><td>Call centers, low cost international connections</td></tr>
@@ -911,7 +911,7 @@ code{color:var(--accent)}
     function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
     function go(){
       var s=I.value.trim(), p=w.querySelector('.m03-p'), m=w.querySelector('.m03-w'), u, W=[];
-      try{ u=new URL(s); }catch(e){ p.innerHTML='<span>The error</span><span>This is not a complete URL.It must start with protocol: <code>What is it ?</code></span>'; m.innerHTML=''; return; }
+      try{ u=new URL(s); }catch(e){ p.innerHTML='<span>The error</span><span>This is not a complete URL.It must start with protocol: <code>https://</code></span>'; m.innerHTML=''; return; }
       var host=u.hostname, isIP=/^[0-9.]+$/.test(host), parts=isIP?[host]:host.split('.'), tld=parts.length>1?parts[parts.length-1]:'', reg=parts.length>1?parts.slice(-2).join('.'):host;
       var q=[]; u.searchParams.forEach(function(v,k){ q.push(esc(k)+' = '+esc(v)); });
       var rows=[['Protokol',u.protocol.replace(':','')],['Foydalanuvchi qismi',u.username?u.username+'@':'—'],['Host (full domain)',host],['Asosiy domen',reg],['The top level domain (TLD)',tld?'.'+tld:'—'],['Port',u.port||(u.protocol==='https:'?'443 (standart)':u.protocol==='http:'?'80 (standart)':'—')],['Yo‘l (path)',u.pathname],['So‘rov parametrlari',q.length?q.join('<br>'):'—'],['Fragment (#)',u.hash||'—']];

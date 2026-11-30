@@ -1373,7 +1373,7 @@ GROUP BY p.id ORDER BY foyda DESC LIMIT 3;
   <div class="qa-list">
     <details class="qa"><summary>What tables should be in the merchant database, and why was a linking table added?</summary><p>Customers, Products, Employees, Orders, Payments. Since there are many products in one order and one product in multiple orders (M:N), a link table is needed for the OrderOrder.</p></details>
     <details class="qa"><summary>What is a composite primary key? Give an example.</summary><p>A PK consisting of multiple columns. In the OrderSequence, pairs (order_id, product_id) are not repeated, but each can be repeated individually.</p></details>
-    <details class="qa"><summary>Specify the order in which SQL query parts are written.</summary><p>This is a list of the most commonly used commands.</p></details>
+    <details class="qa"><summary>Specify the order in which SQL query parts are written.</summary><p>SELECT → FROM → JOIN → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT.</p></details>
     <details class="qa"><summary>What's the difference between WHERE and HAVING?</summary><p>WHERE filters individual rows before grouping and cannot use aggregates; HAVING filters groups after grouping by the result of the aggregate.</p></details>
     <details class="qa"><summary>What's the difference between JOIN and LEFT JOIN?</summary><p>JOIN returns only rows that have a matching pair in both tables; LEFT JOIN keeps all the rows from the left table, and if there is no match, the columns on the right are NULL.</p></details>
     <details class="qa"><summary>What are SQL aggregate functions and their equivalents in Excel?</summary><p>COUNT COUNT/COUNTA, SUM SUM, AVG AVERAGE, MIN MIN, MAX MAX. and GROUP BY is similar to the Pivot Table.</p></details>
@@ -1410,7 +1410,7 @@ GROUP BY p.id ORDER BY foyda DESC LIMIT 3;
   <div class="takeaways">
     <div><b>The project is first</b>For tables, the connecting table for PK, FK and M:N is before queries.</div>
     <div><b>CREATE + restrictions</b>NOT NULL, CHECK, REFERENCES is not entering invalid data into the database.</div>
-    <div><b>The anatomy of SELECT</b>This is a list of the most commonly used commands.</div>
+    <div><b>The anatomy of SELECT</b>SELECT → FROM → JOIN → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT.</div>
     <div><b>Reports</b>COUNT, SUM, AVG + GROUP BY is the Pivot Table in SQL.</div>
     <div><b>JOIN</b>With the condition FK = PK; LEFT JOIN helps to find missing objects (NULL).</div>
     <div><b>Be Careful</b>SELECT before UPDATE/DELETE; NULL only when IS is NULL.</div>

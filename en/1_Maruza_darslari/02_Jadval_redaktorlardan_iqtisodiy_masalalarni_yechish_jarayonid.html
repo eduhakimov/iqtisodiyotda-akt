@@ -709,7 +709,7 @@ code{color:var(--accent)}
     <tr><td>1983</td><td>The Lotus 1-2-3</td><td>IBM combined tables, charts and a simple database for the PC.</td></tr>
     <tr><td>1985</td><td>Microsoft Excel is</td><td>Originally for Macintosh, since 1987 for Windows; today the most common spreadsheet editor</td></tr>
     <tr><td>2006</td><td>Google Sheets (formerly known as Google Spreadsheets)</td><td>Running in a browser, multiple people editing simultaneously Cloud-based collaboration</td></tr>
-    <tr><td>Today</td><td>Excel, Google Sheets, LibreOffice Calc, WPS Spreadsheets This is a list of the most commonly used forms.</td><td>The basic formulas and functions are pretty much the same You learn them all at once, you work on all of them</td></tr>
+    <tr><td>Today</td><td>Excel, Google Sheets, LibreOffice Calc, WPS Spreadsheets  forms.</td><td>The basic formulas and functions are pretty much the same You learn them all at once, you work on all of them</td></tr>
   </tbody></table></div>
 
   <h3>The structure is book → sheet → cell</h3>
@@ -1182,7 +1182,7 @@ code{color:var(--accent)}
     <tr><td><code>MIN</code>, <code>MAX</code></td><td>minimum / maximum value</td><td>Worst and best month</td></tr>
     <tr><td><code>STDEV</code> (<code>STDEV.S is</code>)</td><td>standard deviation scatter</td><td>How stable is the trade?</td></tr>
     <tr><td><code>CORREL</code></td><td>the linear relationship between two indices (−1 ... +1)</td><td>Is there a correlation between advertising costs and sales?</td></tr>
-    <tr><td><code>This is a list of the</code>, <code>TREND</code></td><td>forecast in linear trend</td><td>What is the next month's sales likely to be?</td></tr>
+    <tr><td><code>FORECAST.LINEAR</code>, <code>TREND</code></td><td>forecast in linear trend</td><td>What is the next month's sales likely to be?</td></tr>
   </tbody></table></div>
 
   <h3>So we can say, what's the median for?</h3>
@@ -1232,7 +1232,7 @@ code{color:var(--accent)}
   <div class="callout warn"><span class="ct">Correlation ≠ cause</span><p>CORREL ≈ 0.998 says that "advertising and sales increased together", but does not prove that "advertising increased sales". It is possible that both grew because of the spring season. An experiment or deeper analysis is needed to determine cause-and-effect.</p></div>
 
   <h3>The same analysis in Python</h3>
-  <p>For large data sets, economists also use Python instead of spreadsheets. The following code duplicates the calculations above and is written in least squares <b>linear trend</b> The forecast for the 7th month is given in Excel <code>This is a list of the</code> and similar).</p>
+  <p>For large data sets, economists also use Python instead of spreadsheets. The following code duplicates the calculations above and is written in least squares <b>linear trend</b> The forecast for the 7th month is given in Excel <code>FORECAST.LINEAR</code> and similar).</p>
   <div class="w-py" id="py-1" data-title="Statistics and trend forecast" data-desc="Run it, and then try to change the numbers on your sales list.">
   <script type="text/plain" class="kod">
 import statistics as st
@@ -1357,7 +1357,7 @@ for i in range(1, len(sotuv)):
     <details class="qa"><summary>How does VLOOKUP work?</summary><p>Searches for a value in the first column of the table and returns the specified column value in the row it was found. FALSE exact match; omitting it will result in an approximate search</p></details>
     <details class="qa"><summary>What problems does a Pivot Table solve?</summary><p>Quickly calculates aggregate, average, and number indicators by grouping a large table into one or more fields (area, product, month).</p></details>
     <details class="qa"><summary>What's the difference between the mean and the median, and when is the median preferable?</summary><p>The mean is the sum of all values divided by the number; the median is the middle of the ordered series. When there are extraneous values (salary, income), the median is preferred.</p></details>
-    <details class="qa"><summary>What tools are available to clean up data?</summary><p>Searching ... &amp; This is a list of the most commonly used commands.</p></details>
+    <details class="qa"><summary>What tools are available to clean up data?</summary><p>Searching ... &amp; Replace, TRIM/PROPER, Remove Duplicates, Data Validation, Text to Columns, Flash Fill.</p></details>
   </div>
 </section>
 
@@ -1391,7 +1391,7 @@ for i in range(1, len(sotuv)):
     <div><b>Address</b>The relative displacement is absolute. <code>$ B$ 1</code> subtract for the rate and exchange rates.</div>
     <div><b>Error codes</b>#DIV/0!, #NAME?, #VALUE!, #REF!, #N/A — har biri aniq sababni aytadi.</div>
     <div><b>Reworking</b>IF, SUMIF, COUNTIF, VLOOKUP is a conditional count and search.</div>
-    <div><b>Summary of data</b>This is a list of the most commonly used types.</div>
+    <div><b>Summary of data</b>Saralash, filtr, shartli formatlash, Subtotal, Pivot Table, diagramma.</div>
     <div><b>The statistics</b>AVERAGE, MEDIAN, STDEV, CORREL, trend; correlation is not the cause.</div>
     <div><b>Clean data</b>TRIM, removal of duplicates and data validation before analysis.</div>
   </div>
