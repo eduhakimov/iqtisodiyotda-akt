@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Report No. 4 - Databases and technologies for working with data Information communication technologies and systems in the economy</title>
-<meta name="description" content="Your grocery store order, credit card balance, library book, tax return -- all of that is in a database somewhere. This lesson will show you why an Excel spreadsheet might be lost one day, how to model the data and manage the database.">
+<title>Lecture 4. Databases and data-handling technologies — Information and Communication Technologies and Systems in Economics</title>
+<meta name="description" content="Your order on Uzum, the balance on your bank card, a book in the library, a declaration at the tax office — all of these lie somewhere in a database.">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/iqtisodiyotda-akt/en/1_Maruza_darslari/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html">
 <meta name="theme-color" content="#F4F7F5">
@@ -621,11 +621,11 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/iqtisodiyotda-akt/1_Maruza_darslari/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/iqtisodiyotda-akt/en/1_Maruza_darslari/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/iqtisodiyotda-akt/ru/1_Maruza_darslari/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/iqtisodiyotda-akt/zh/1_Maruza_darslari/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/iqtisodiyotda-akt/1_Maruza_darslari/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html">
 </head>
 <body data-prog="iakt">
-<script type="application/json" id="lesson-meta">{"id": "M04", "kind": "maruza", "num": 4, "prog": "iakt", "title": "Databases and technologies of working with data", "lead": "Your grocery order, your credit card balance, the library book, the tax return -- where is all of this? <b>in the database</b> In this lesson, you'll learn why Excel spreadsheets get stuck one day, how data is organized in models, and exactly what a database management system (DBMS) does through business keys and simulators.", "duration": "2 academic hours (80 minutes)", "goals": ["You can explain the concepts of database, table, record, field, key with economic examples", "You can tell the difference between a simple file/table and a database, showing data anomalies", "You can compare hierarchical, networked, relational and NoSQL models to choose the one that best fits your business task.", "ma’lumotlar bazasini loyihalash bosqichlarini (konseptual, mantiqiy, fizik) va bog‘lanish turlarini (1:1, 1:N, M:N) farqlay olasiz", "You can explain the basic functions of UNIX (DDL, DML, queries, integrity, security, transaction, backup) and the features of ACID", "You can run your first SQL query in the browser with SQLite"], "plan": ["Databases and their creation models", "The main functions and features of database management systems"], "file": "04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M04", "kind": "maruza", "num": 4, "prog": "iakt", "title": "Databases and data-handling technologies", "lead": "Your order on Uzum, the balance on your bank card, a book in the library, a declaration at the tax office — all of these lie somewhere <b>in a database</b>. In this lesson, through business cases and simulators, you will learn why an Excel spreadsheet “breaks” one day, which models data is organized in, and exactly what a database management system (DBMS) does.", "duration": "2 academic hours (80 minutes)", "goals": ["You can explain the concepts of database, table, record, field, key with economic examples", "You can tell the difference between a simple file/table and a database, showing data anomalies", "You can compare hierarchical, networked, relational and NoSQL models to choose the one that best fits your business task.", "you can distinguish the stages of database design (conceptual, logical, physical) and relationship types (1:1, 1:N, M:N)", "You can explain the basic functions of UNIX (DDL, DML, queries, integrity, security, transaction, backup) and the features of ACID", "You can run your first SQL query in the browser with SQLite"], "plan": ["Databases and their creation models", "The main functions and features of database management systems"], "file": "04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
-  <a class="brand" href="../index.html"><span class="logo">₿</span><span>Information and communication technologies in the economy</span></a>
-  <span class="crumb">/ Lesson of the lecture / Lecture 4</span>
+  <a class="brand" href="../index.html"><span class="logo">₿</span><span>Information and Communication Technologies and Systems in Economics</span></a>
+  <span class="crumb">/ Lecture / Lecture 4</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch color theme" title="Dark / light mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -641,18 +641,18 @@ code{color:var(--accent)}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Lecture course · Digital economy</span>
-  <h1>Databases and technologies of working with data</h1>
-  <p class="lead">Your grocery order, your credit card balance, the library book, the tax return -- where is all of this? <b>in the database</b> In this lesson, you'll learn why Excel spreadsheets get stuck one day, how data is organized in models, and exactly what a database management system (DBMS) does through business keys and simulators.</p>
+  <span class="kicker">Lecture · Digital economy</span>
+  <h1>Databases and data-handling technologies</h1>
+  <p class="lead">Your order on Uzum, the balance on your bank card, a book in the library, a declaration at the tax office — all of these lie somewhere <b>in a database</b>. In this lesson, through business cases and simulators, you will learn why an Excel spreadsheet “breaks” one day, which models data is organized in, and exactly what a database management system (DBMS) does.</p>
   <div class="meta">
-    <span class="chip">- two books: <b>Report number four</b></span>
+    <span class="chip">:ik-kitob: <b>Lecture 4</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">📊 <b>Business cases</b> · simulators</span>
-    <span class="chip">Information Fresh oil</span>
+    <span class="chip">⚡ Data is the new oil</span>
   </div>
   <div class="num">04</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>You can explain the concepts of database, table, record, field, key with economic examples</li><li>You can tell the difference between a simple file/table and a database, showing data anomalies</li><li>You can compare hierarchical, networked, relational and NoSQL models to choose the one that best fits your business task.</li><li>ma’lumotlar bazasini loyihalash bosqichlarini (konseptual, mantiqiy, fizik) va bog‘lanish turlarini (1:1, 1:N, M:N) farqlay olasiz</li><li>You can explain the basic functions of UNIX (DDL, DML, queries, integrity, security, transaction, backup) and the features of ACID</li><li>You can run your first SQL query in the browser with SQLite</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Databases and their creation models</li><li>The main functions and features of database management systems</li></ol></div></div><div class="pyto"><p>Hi, I'm Tanga your consultant at the startup office. Today we are playing a game of warehouse manager where you can organize data in an orderly way and find answers to any question within seconds. Feel free to change queries in SQL windows <b>The original query</b> And when you press the button, it puts everything back in place.</p></div></section>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>You can explain the concepts of database, table, record, field, key with economic examples</li><li>You can tell the difference between a simple file/table and a database, showing data anomalies</li><li>You can compare hierarchical, networked, relational and NoSQL models to choose the one that best fits your business task.</li><li>you can distinguish the stages of database design (conceptual, logical, physical) and relationship types (1:1, 1:N, M:N)</li><li>You can explain the basic functions of UNIX (DDL, DML, queries, integrity, security, transaction, backup) and the features of ACID</li><li>You can run your first SQL query in the browser with SQLite</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Databases and their creation models</li><li>The main functions and features of database management systems</li></ol></div></div><div class="pyto"><p>Hi, I'm Tanga your consultant at the startup office. Today we are playing a game of warehouse manager where you can organize data in an orderly way and find answers to any question within seconds. Feel free to change queries in SQL windows <b>The original query</b> And when you press the button, it puts everything back in place.</p></div></section>
 <div class="hook"><b class="q">Why can't the shopkeeper find an answer to a question that says "Excel has everything"?</b><p>A small grocery store in Andijan keeps track of sales in an Excel file: each purchase is a separate line, the customer's name and phone number are rewritten every time. A year later there are thousands of lines in the file, one customer has three different numbers, two cashiers open the file at the same time, but the change for one of them is gone. The owner asks a simple question: <i>Which customers have not made a purchase in the last 3 months?</i> Banks, tax agencies and marketplaces don't have that problem because they can do the same thing with their data. <b>the database</b> Today we're going to unlock this secret technology.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
@@ -779,7 +779,7 @@ code{color:var(--accent)}
     <tr><td>Size</td><td>There is a limit to the number of rows in a page (Excel has 1 048 576 rows), it slows down for large files</td><td>Quick search with millions and billions of records, indexes</td></tr>
     <tr><td>Integrity</td><td>You can write text to the price field</td><td>Type, constraint and keys reject invalid data</td></tr>
     <tr><td>Security</td><td>File or page password</td><td>Individual permissions for each user and table</td></tr>
-    <tr><td>Restore</td><td>If the file is corrupted , everything up to the last copy will be lost</td><td>Journal (log), backup and recovery through transactions</td></tr>
+    <tr><td>Recover</td><td>If the file is corrupted , everything up to the last copy will be lost</td><td>Journal (log), backup and recovery through transactions</td></tr>
     <tr><td>Wherever you want</td><td>Quick calculation, analysis and diagrams</td><td>Long term, multi-user account system</td></tr>
   </tbody></table></div>
   <div class="callout tip"><span class="ct">Conclusion for the economist</span><p>Excel and database are not competitors. <b>team mate</b>In practice, the data is stored in a database and then exported to Excel or a BI dashboard for analysis.</p></div>
@@ -822,13 +822,13 @@ code{color:var(--accent)}
         <g font-family="Roboto Mono, monospace" font-size="12">
           <rect x="15" y="20" width="170" height="130" rx="10" fill="rgba(16,185,129,.08)" stroke="#10B981"/>
           <text x="100" y="40" text-anchor="middle" fill="#10B981" font-weight="700">Customers</text>
-          <text x="28" y="66" fill="currentColor">🔑 id</text><text x="28" y="88" fill="currentColor">ism</text><text x="28" y="110" fill="currentColor">shahar</text><text x="28" y="132" fill="currentColor">telefon</text>
+          <text x="28" y="66" fill="currentColor">🔑 id</text><text x="28" y="88" fill="currentColor">ism</text><text x="28" y="110" fill="currentColor">city</text><text x="28" y="132" fill="currentColor">phone</text>
           <rect x="215" y="20" width="170" height="130" rx="10" fill="rgba(245,158,11,.08)" stroke="#F59E0B"/>
           <text x="300" y="40" text-anchor="middle" fill="#F59E0B" font-weight="700">Orders received</text>
-          <text x="228" y="66" fill="currentColor">🔑 id</text><text x="228" y="88" fill="currentColor">client_id</text><text x="228" y="110" fill="currentColor">sana</text><text x="228" y="132" fill="currentColor">summa</text>
+          <text x="228" y="66" fill="currentColor">🔑 id</text><text x="228" y="88" fill="currentColor">client_id</text><text x="228" y="110" fill="currentColor">date</text><text x="228" y="132" fill="currentColor">amount</text>
           <rect x="415" y="20" width="170" height="130" rx="10" fill="rgba(96,165,250,.08)" stroke="#60A5FA"/>
           <text x="500" y="40" text-anchor="middle" fill="#60A5FA" font-weight="700">Payments</text>
-          <text x="428" y="66" fill="currentColor">🔑 id</text><text x="428" y="88" fill="currentColor">order_id</text><text x="428" y="110" fill="currentColor">usul</text><text x="428" y="132" fill="currentColor">summa</text>
+          <text x="428" y="66" fill="currentColor">🔑 id</text><text x="428" y="88" fill="currentColor">order_id</text><text x="428" y="110" fill="currentColor">method</text><text x="428" y="132" fill="currentColor">amount</text>
           <path d="M215 84 C 200 84, 200 62, 185 62" fill="none" stroke="currentColor" opacity=".6"/>
           <path d="M415 84 C 400 84, 400 62, 385 62" fill="none" stroke="currentColor" opacity=".6"/>
           <text x="200" y="175" text-anchor="middle" fill="currentColor" font-size="11">1 , N:</text><text x="400" y="175" text-anchor="middle" fill="currentColor" font-size="11">1 , N:</text>
@@ -856,7 +856,7 @@ code{color:var(--accent)}
 
   <h3>Anatomy of the relational database</h3>
   <div class="table-wrap"><div class="cap">Table 4.2 . Sample of the table Products (price conditional)</div>
-  <table><thead><tr><th>id 🔑</th><th>nomi</th><th>toifa</th><th>narx</th><th>qoldiq</th></tr></thead><tbody>
+  <table><thead><tr><th>id 🔑</th><th>name</th><th>category</th><th>price</th><th>qoldiq</th></tr></thead><tbody>
     <tr><td>1</td><td>Tea (brown), 100 g</td><td>Drinks and drinks</td><td>18 000</td><td>120</td></tr>
     <tr><td>2</td><td>Coffee, 250 g</td><td>Drinks and drinks</td><td>65 000</td><td>40</td></tr>
     <tr><td>4</td><td>Rice, 1 kg</td><td>Foodstuffs</td><td>22 000</td><td>200</td></tr>
@@ -1101,7 +1101,7 @@ INSERT INTO Xodimlar VALUES (4, 'Sardor', 'Sotuvchi', -5000);
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Misconception or action</th><th>Why it is wrong</th><th>Correct answer</th></tr></thead><tbody>
     <tr><td>Excel is also a database, does not require MBBT</td><td>Multiple users, integrity, privileges and no recovery</td><td>Calculation system in the database, analysis in Excel</td></tr>
-    <tr><td>Primary key to the client name</td><td>Names repeated and changed</td><td>Artificial key <code>and id</code> or unique natural key (STIR)</td></tr>
+    <tr><td>Primary key to the client name</td><td>Names repeated and changed</td><td>Artificial key <code>id</code> or unique natural key (STIR)</td></tr>
     <tr><td>Multiple values in one cell: Choy, Coffee, Un</td><td>1NF is broken, search and count are not possible</td><td>Each product separate row (connecting table)</td></tr>
     <tr><td>Rewrite the city and phone number of the customer in each order</td><td>Excess, refresh anomaly</td><td>Customer information only in the Customers table, order <code>mijoz_id</code></td></tr>
     <tr><td>Save the amount as text: 110 000 soum</td><td>SUM, sort, compare not working</td><td>Numbered type (INTEGER/NUMERIC), unit in column name or document</td></tr>
@@ -1135,7 +1135,7 @@ INSERT INTO Xodimlar VALUES (4, 'Sardor', 'Sotuvchi', -5000);
   </script></div>
 </section>
 
-<section class="sec" data-toc="Final test" data-sub="Review">
+<section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 4"><script type="application/json">
   [{"q":"A database management system (DBMS) is a ...","o":["software for creating, maintaining, protecting and restoring the database","The set of all tables in the database","A program that opens Excel files only","hard disk of the computer"],"a":0,"e":"Baza — ma’lumotlar; MBBT — ular ustidan boshqaruv."},
@@ -1212,8 +1212,8 @@ INSERT INTO Xodimlar VALUES (4, 'Sardor', 'Sotuvchi', -5000);
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Clear results</button></div>
 </section>
-<nav class="pager"><a class="prev" href="03_Tarmoqli_texnologiyalari_va_Internet_xizmatlari.html"><small>← Previous lesson</small><b>Report No. 3 . Networked technologies and Internet services</b></a><a class="next" href="05_Bulutli_texnologiyalar_va_ular_bilan_ishlash.html"><small>Next class →</small><b>Report 5: Cloud technologies and working with them</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Information and communication technologies and systems in the economy on the basis of the science program (IAKTT105) · Andijan State University <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">: home: Home page · eduhakimov.github.io</a></footer>
+<nav class="pager"><a class="prev" href="03_Tarmoqli_texnologiyalari_va_Internet_xizmatlari.html"><small>← Previous lesson</small><b>Lecture 3. Network technologies and Internet services</b></a><a class="next" href="05_Bulutli_texnologiyalar_va_ular_bilan_ishlash.html"><small>Next lesson →</small><b>Lecture 5. Cloud technologies and working with them</b></a></nav>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · Based on the “Information and Communication Technologies and Systems in Economics” course syllabus (IAKTT105) · Andijan State University · <a href="../index.html">Course page</a> · <a href="https://eduhakimov.github.io/?lang=en" rel="author">:ik-uy: Home · eduhakimov.github.io</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>
