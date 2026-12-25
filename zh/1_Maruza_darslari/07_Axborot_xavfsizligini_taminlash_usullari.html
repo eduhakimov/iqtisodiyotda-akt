@@ -621,7 +621,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/iqtisodiyotda-akt/1_Maruza_darslari/07_Axborot_xavfsizligini_taminlash_usullari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/iqtisodiyotda-akt/en/1_Maruza_darslari/07_Axborot_xavfsizligini_taminlash_usullari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/iqtisodiyotda-akt/ru/1_Maruza_darslari/07_Axborot_xavfsizligini_taminlash_usullari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/iqtisodiyotda-akt/zh/1_Maruza_darslari/07_Axborot_xavfsizligini_taminlash_usullari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/iqtisodiyotda-akt/1_Maruza_darslari/07_Axborot_xavfsizligini_taminlash_usullari.html">
 </head>
 <body data-prog="iakt">
-<script type="application/json" id="lesson-meta">{"id": "M07", "kind": "maruza", "num": 7, "prog": "iakt", "title": "信息安全保障方法", "lead": "在数字经济中，钱就是数据：账户余额、卡号、订单数据库、纳税报表。数据一旦被盗、损坏或无法使用，企业就会损失金钱、客户和声誉。本课中，你将亲手体验信息安全的三大支柱（机密性、完整性、可用性），保护企业的法律、组织和技术手段，以及<b>密码学</b>——加密、哈希和电子数字签名——是如何工作的。", "duration": "2 个学时（80 分钟）", "goals": ["用生活实例解释信息安全的概念及其三项基本原则（CIA 三元组）", "按来源和类型对威胁分类，并选择相应的防护措施", "区分法律、组织和技术防护方法，并为小企业编制风险矩阵", "在实践中运用强密码、双因素认证和备份（3-2-1）规则", "比较对称加密、非对称加密和哈希函数，并说出它们的应用场景", "结合示意图解释电子数字签名如何生成和验证"], "plan": ["信息安全的概念与必要性", "数字经济中的信息安全保障方法", "密码学信息安全方法的应用"], "file": "07_Axborot_xavfsizligini_taminlash_usullari.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M07", "kind": "maruza", "num": 7, "prog": "iakt", "title": "信息安全保障方法", "lead": "在数字经济中，钱就是数据：账户余额、卡号、订单数据库、纳税报表。数据一旦被盗、损坏或无法使用，企业就会损失金钱、客户和声誉。本课中，你将亲手体验信息安全的三大支柱（机密性、完整性、可用性），保护企业的法律、组织和技术手段，以及<b>密码学</b>——加密、哈希和电子数字签名——是如何工作的。", "duration": "2课时（80分钟）", "goals": ["用生活实例解释信息安全的概念及其三项基本原则（CIA 三元组）", "按来源和类型对威胁分类，并选择相应的防护措施", "区分法律、组织和技术防护方法，并为小企业编制风险矩阵", "在实践中运用强密码、双因素认证和备份（3-2-1）规则", "比较对称加密、非对称加密和哈希函数，并说出它们的应用场景", "结合示意图解释电子数字签名如何生成和验证"], "plan": ["信息安全的概念与必要性", "数字经济中的信息安全保障方法", "密码学信息安全方法的应用"], "file": "07_Axborot_xavfsizligini_taminlash_usullari.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">₿</span><span>经济学中的信息通信技术与系统</span></a>
@@ -660,16 +660,16 @@ code{color:var(--accent)}
   <p class="lead-p">先自己回想这个术语的含义，再点击卡片核对。</p>
   <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
-   {"t":"Axborot xavfsizligi (information security)","d":"Axborotni ruxsatsiz kirish, o‘zgartirish, yo‘q qilish va ishdan chiqarishdan himoyalangan holat hamda shunga erishish choralari majmui."},
-   {"t":"Maxfiylik (confidentiality)","d":"Axborotni faqat ruxsati bor shaxslar ko‘ra olishi. Masalan, mijozning karta raqamini faqat to‘lov tizimi ko‘radi."},
-   {"t":"Yaxlitlik (integrity)","d":"Axborot ruxsatsiz o‘zgartirilmaganligi. Hisob-fakturadagi summa 1 000 000 edi — 1 000 000 bo‘lib qolishi kerak."},
-   {"t":"Mavjudlik (availability)","d":"Ruxsati bor foydalanuvchi axborotdan kerakli vaqtda foydalana olishi. Bank ilovasi 24/7 ishlashi kerak."},
-   {"t":"Tahdid (threat)","d":"Axborotga zarar yetkazishi mumkin bo‘lgan har qanday hodisa yoki harakat: virus, firibgar, yong‘in, xodim xatosi."},
-   {"t":"Zaiflik (vulnerability)","d":"Tizimdagi «teshik»: yangilanmagan dastur, oddiy parol, o‘qitilmagan xodim. Tahdid zaiflik orqali hujumga aylanadi."},
-   {"t":"Fishing (phishing)","d":"Ishonchli tashkilot (bank, Click, Payme, my.gov.uz) nomidan soxta xabar yoki sayt orqali parol, karta ma’lumotlari va kodlarni o‘g‘irlash."},
-   {"t":"Autentifikatsiya","d":"Foydalanuvchi o‘zi aytgan shaxs ekanini tekshirish: parol, SMS-kod, barmoq izi, kalit-kartochka."},
-   {"t":"Shifrlash (encryption)","d":"Ochiq matnni kalit yordamida begonalar tushunmaydigan shifrmatnga aylantirish. Teskarisi — deshifrlash."},
-   {"t":"Elektron raqamli imzo (ERI)","d":"Hujjatning muallifini va o‘zgartirilmaganini tasdiqlovchi kriptografik rekvizit. O‘zbekistonda E-IMZO kalitlari bilan my.gov.uz, soliq xizmatlarida ishlatiladi."}
+   {"t":"Axborot xavfsizligi (information security)","d":"信息免受未授权访问、篡改、销毁和瘫痪的受保护状态，以及实现这一状态的一整套措施。"},
+   {"t":"机密性（confidentiality）","d":"只有获得授权的人才能看到信息。例如客户的卡号只有支付系统能看到。"},
+   {"t":"完整性（integrity）","d":"信息未经授权不被修改。发票金额原来是1 000 000——就应当保持1 000 000。"},
+   {"t":"可用性（availability）","d":"授权用户能在需要时使用信息。银行应用必须7×24小时运行。"},
+   {"t":"Tahdid (threat)","d":"任何可能损害信息的事件或行为：病毒、骗子、火灾、员工失误。"},
+   {"t":"漏洞（vulnerability）","d":"系统中的“漏洞”：未更新的软件、简单密码、未经培训的员工。威胁经由漏洞变成攻击。"},
+   {"t":"网络钓鱼（phishing）","d":"冒充可信机构（银行、Click、Payme、my.gov.uz），通过虚假消息或网站窃取密码、卡信息和验证码。"},
+   {"t":"Autentifikatsiya","d":"核实用户确实是其声称的那个人：密码、短信验证码、指纹、门禁卡。"},
+   {"t":"Shifrlash (encryption)","d":"用密钥把明文变成外人看不懂的密文。反过来叫解密。"},
+   {"t":"电子数字签名（ERI）","d":"用于确认文件作者及文件未被篡改的密码学要素。在乌兹别克斯坦，E-IMZO密钥用于my.gov.uz和税务服务。"}
   ]
   </script></div>
 </section>
@@ -760,22 +760,22 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m07-cia'); if(!w) return;
     var D=[
-      ["Buxgalter ish noutbukini kafeda qoldirib ketdi. Unda xodimlarning maosh jadvali shifrlanmagan holda saqlangan edi.","C","Ma’lumot begona qo‘liga tushishi mumkin — maxfiylik. Noutbuk diskini shifrlash bu xavfni kamaytiradi."],
-      ["Onlayn do‘kon saytiga DDoS hujumi bo‘ldi, «qora juma» kuni sayt 3 soat ochilmadi.","A","Xizmat ishlamay qoldi — mavjudlik buzildi. Himoya: DDoS’dan filtrlash xizmatlari, zaxira serverlar."],
-      ["Firibgar ta’minotchining elektron xatini qalbakilashtirib, «yangi hisob raqamimiz» deb boshqa rekvizit yubordi; to‘lov o‘sha raqamga ketdi.","I","To‘lov ma’lumoti (rekvizit) ruxsatsiz o‘zgartirildi — yaxlitlik. Himoya: rekvizit o‘zgarishini telefon orqali qayta tasdiqlash, ERI bilan imzolangan hujjatlar."],
-      ["To‘lov-talab dasturi (ransomware) omborxona bazasini shifrlab qo‘ydi, xodimlar qoldiqni ko‘ra olmayapti.","A","Ma’lumot bor, lekin foydalanib bo‘lmaydi — mavjudlik. Eng yaxshi davo — oflayn zaxira nusxa (3-2-1 qoidasi)."],
-      ["Ishdan bo‘shayotgan menejer mijozlar bazasini flesh-xotiraga ko‘chirib, raqobatchi firmaga olib ketdi.","C","Ichki tahdid, maxfiylik buzildi. Himoya: kirish huquqlarini cheklash, ishdan ketishda akkauntlarni darhol yopish, USB nazorati."],
-      ["Kassa dasturidagi xato sababli kecha kechqurun ba’zi cheklar summasi ikki barobar yozilgan.","I","Ma’lumot noto‘g‘ri bo‘lib qoldi — yaxlitlik (bu yerda tahdid tasodifiy, texnogen). Himoya: dastur yangilanishlarini test qilish, nazorat summalari."],
-      ["Server xonasida konditsioner buzilib, server qizib o‘chdi; buyurtmalar qabul qilinmayapti.","A","Texnogen tahdid, mavjudlik buzildi. Himoya: harorat datchiklari, zaxira quvvat va bulutdagi zaxira server."],
-      ["Xodim ochiq Wi-Fi’da korxona pochtasiga kirdi va kimdir uning sessiyasini tutib, xatlarini o‘qidi.","C","Trafik tutib olindi — maxfiylik. Himoya: faqat HTTPS, korporativ VPN, jamoat Wi-Fi’da muhim tizimlarga kirmaslik."]
+      ["会计把工作笔记本落在了咖啡馆里。里面存着未加密的员工工资表。","C","数据可能落入他人之手——涉及机密性。给笔记本硬盘加密可降低这一风险。"],
+      ["一家网店遭受DDoS攻击，“黑色星期五”当天网站3小时打不开。","A","服务停止运行——可用性遭到破坏。防护：DDoS清洗服务、备用服务器。"],
+      ["骗子伪造供应商邮件，以“我们的新账号”为名发来另一套账户信息；货款打到了那个账号。","I","付款信息（账户资料）被未经授权修改——涉及完整性。防护：账户信息变更须电话复核，文件用电子数字签名签署。"],
+      ["勒索软件（ransomware）加密了仓库数据库，员工看不到库存。","A","数据还在却无法使用——涉及可用性。最好的对策是离线备份（3-2-1原则）。"],
+      ["一名即将离职的经理把客户数据库拷到U盘里，带到了竞争对手公司。","C","内部威胁，机密性遭到破坏。防护：限制访问权限、离职时立即停用账户、管控USB。"],
+      ["由于收银软件出错，昨天傍晚部分小票金额被记成了两倍。","I","数据变错了——涉及完整性（这里的威胁是偶然的技术性故障）。防护：测试软件更新、校验控制总数。"],
+      ["机房空调故障，服务器过热关机，无法接收订单。","A","技术性威胁，可用性遭到破坏。防护：温度传感器、备用电源和云端备用服务器。"],
+      ["员工在开放Wi-Fi上登录公司邮箱，有人劫持了会话并读取了邮件。","C","流量被截获——涉及机密性。防护：只用HTTPS、使用企业VPN、不在公共Wi-Fi上登录重要系统。"]
     ];
     var q=w.querySelector('.m07-q'), fb=w.querySelector('.m07-fb'), nx=w.querySelector('.m07-nx'), bar=w.querySelector('.m07-bar'), sc=w.querySelector('.m07-sc');
     var bs=w.querySelectorAll('.m07-bs button'), N={C:'机密性',I:'Yaxlitlik',A:'Mavjudlik'}, i=0, got=0, res=[];
     function draw(){ bar.innerHTML=''; for(var k=0;k<D.length;k++){ var e=document.createElement('i'); if(res[k]!=null) e.className=res[k]?'ok':'no'; bar.appendChild(e);} sc.textContent=got+' / '+D.length; }
-    function show(){ if(i>=D.length){ q.innerHTML='🏁 Smena tugadi! Natija: <b>'+got+' / '+D.length+'</b>. '+(got>=7?'Siz tayyor xavfsizlik tahlilchisisiz.':got>=5?'Yaxshi, lekin tushuntirishlarni qayta o‘qing.':'Triadani yana bir bor ko‘rib chiqing.'); fb.className='m07-fb'; fb.textContent='Har bir hodisada «asosiy» tamoyil so‘raldi; real hayotda bitta hujum bir nechtasiga zarba berishi mumkin.'; nx.disabled=true; for(var k=0;k<bs.length;k++) bs[k].disabled=true; return; }
-      q.textContent=(i+1)+'. '+D[i][0]; fb.className='m07-fb'; fb.textContent='Qaysi tamoyil buzildi?'; nx.disabled=true; for(var k=0;k<bs.length;k++){ bs[k].disabled=false; bs[k].classList.remove('primary'); } }
+    function show(){ if(i>=D.length){ q.innerHTML='🏁 值班结束！结果：<b>'+got+' / '+D.length+'</b>. '+(got>=7?'你已经是合格的安全分析员了。':got>=5?'不错，但请重读一下解析。':'请再复习一遍三要素。'); fb.className='m07-fb'; fb.textContent='每个事件问的是“主要”原则；现实中一次攻击可能同时损害多项。'; nx.disabled=true; for(var k=0;k<bs.length;k++) bs[k].disabled=true; return; }
+      q.textContent=(i+1)+'. '+D[i][0]; fb.className='m07-fb'; fb.textContent='哪项原则被破坏了？'; nx.disabled=true; for(var k=0;k<bs.length;k++){ bs[k].disabled=false; bs[k].classList.remove('primary'); } }
     for(var k=0;k<bs.length;k++){ bs[k].addEventListener('click',function(){ if(i>=D.length||res[i]!=null) return; var ok=this.dataset.v===D[i][1]; res[i]=ok; if(ok) got++; this.classList.add('primary');
-      fb.className='m07-fb '+(ok?'ok':'no'); fb.innerHTML=(ok?'✅ <b>To‘g‘ri.</b> ':'❌ <b>Asosiy javob — '+N[D[i][1]]+'.</b> ')+D[i][2]; for(var j=0;j<bs.length;j++) bs[j].disabled=true; nx.disabled=false; draw(); }); }
+      fb.className='m07-fb '+(ok?'ok':'no'); fb.innerHTML=(ok?'✅ <b>正确。</b> ':'❌ <b>最主要的答案—— '+N[D[i][1]]+'.</b> ')+D[i][2]; for(var j=0;j<bs.length;j++) bs[j].disabled=true; nx.disabled=false; draw(); }); }
     nx.addEventListener('click',function(){ i++; show(); });
     w.querySelector('.m07-rs').addEventListener('click',function(){ i=0; got=0; res=[]; draw(); show(); });
     draw(); show();
@@ -783,10 +783,10 @@ code{color:var(--accent)}
   </script>
 
   <div class="w-tf" data-title="快速检测：主题 7.1"><script type="application/json">
-  [{"s":"Axborot xavfsizligi faqat xakerlardan himoyalanishdir.","a":false,"e":"Tahdidlar tabiiy (yong‘in, suv), texnogen (disk buzilishi) va inson xatosi ham bo‘lishi mumkin."},
-   {"s":"Sayt DDoS hujumi tufayli ochilmasa, eng avvalo mavjudlik tamoyili buziladi.","a":true,"e":"Ma’lumot o‘g‘irlanmagan, lekin xizmatdan foydalanib bo‘lmaydi."},
-   {"s":"Zaiflik — bu tizimga zarar yetkazmoqchi bo‘lgan odam.","a":false,"e":"Odam yoki hodisa — tahdid. Zaiflik — tizimdagi «teshik» (oddiy parol, yangilanmagan dastur), tahdid aynan shu orqali amalga oshadi."},
-   {"s":"Ichki xodim ham axborot xavfsizligiga tahdid manbai bo‘lishi mumkin.","a":true,"e":"Ichki tahdid (insider) — xodimning xatosi yoki qasddan qilgan harakati. Shuning uchun huquqlar «zarur minimum» tamoyili bilan beriladi."}]
+  [{"s":"信息安全只是防范黑客。","a":false,"e":"威胁可能来自自然（火灾、水灾）、技术故障（硬盘损坏），也可能是人为失误。"},
+   {"s":"网站因DDoS攻击打不开时，首先被破坏的是可用性。","a":true,"e":"数据没有被窃，但服务无法使用。"},
+   {"s":"漏洞就是想破坏系统的人。","a":false,"e":"人或事件是威胁。漏洞是系统中的“缺口”（简单密码、未更新的软件），威胁正是借此得逞。"},
+   {"s":"内部员工也可能成为信息安全的威胁来源。","a":true,"e":"内部威胁（insider）指员工的失误或故意行为。因此权限按“必要最小化”原则授予。"}]
   </script></div>
 </section>
 
@@ -867,8 +867,8 @@ code{color:var(--accent)}
     var w=document.getElementById('m07-pass'); if(!w) return;
     var inp=w.querySelector('input'), bar=w.querySelector('.m07-meter i'), ver=w.querySelector('.m07-verdict'), tips=w.querySelector('.m07-tips');
     var COMMON=['123456','12345678','123456789','qwerty','password','parol','111111','000000','admin','iloveyou','qwerty123','1q2w3e4r','abc123','123123','salom','uzbekistan'];
-    function vaqt(s){ if(s<1) return 'bir zumda'; var u=[[31536000*1e6,'mln yil'],[31536000*1e3,'ming yil'],[31536000,'yil'],[86400,'kun'],[3600,'soat'],[60,'daqiqa'],[1,'soniya']];
-      for(var i=0;i<u.length;i++){ if(s>=u[i][0]){ var v=s/u[i][0]; if(i===0&&v>=1e6) return '> trln yil'; return (v>=100?Math.round(v):v.toFixed(1))+' '+u[i][1]; } } return 'bir zumda'; }
+    function vaqt(s){ if(s<1) return '瞬间'; var u=[[31536000*1e6,'mln yil'],[31536000*1e3,'千年'],[31536000,'yil'],[86400,'kun'],[3600,'soat'],[60,'daqiqa'],[1,'soniya']];
+      for(var i=0;i<u.length;i++){ if(s>=u[i][0]){ var v=s/u[i][0]; if(i===0&&v>=1e6) return '> trln yil'; return (v>=100?Math.round(v):v.toFixed(1))+' '+u[i][1]; } } return '瞬间'; }
     function upd(){
       var p=inp.value, L=p.length, set=0, t=[];
       var lo=/[a-z]/.test(p), up=/[A-Z]/.test(p), di=/[0-9]/.test(p), sy=/[^a-zA-Z0-9]/.test(p);
@@ -882,13 +882,13 @@ code{color:var(--accent)}
       w.querySelector('.k-len').textContent=L; w.querySelector('.k-set').textContent=set; w.querySelector('.k-ent').textContent=Math.round(ent)+' bit'; w.querySelector('.k-time').textContent=L?vaqt(sec):'—';
       var pct=Math.min(100,ent/90*100), col=ent<28?'var(--bad)':ent<50?'var(--warn)':ent<70?'var(--info)':'var(--ok)';
       bar.style.width=pct+'%'; bar.style.background=col; ver.style.color=col;
-      ver.textContent=!L?'Parol kiriting':common?'❌ Mashhur parol — lug‘atda birinchi qatorda turadi':ent<28?'❌ Juda zaif':ent<50?'⚠ Zaif':ent<70?'🙂 O‘rtacha — bank uchun yetarli emas':'✅ Kuchli';
-      if(L&&L<12) t.push('Uzunlikni kamida 12 belgiga yetkazing — har bir qo‘shimcha belgi variantlar sonini ko‘p marta oshiradi.');
-      if(L&&!(up&&lo&&di)) t.push('Katta va kichik harf hamda raqamni aralashtiring.');
-      if(year) t.push('Oxiridagi tug‘ilgan yil — hujumchilar birinchi sinaydigan narsa.');
-      if(word&&L<12&&!common) t.push('Ism yoki lug‘at so‘zi + raqam — maxsus lug‘atlar bilan tez topiladi.');
-      if(L>=16&&/[-_ ]/.test(p)) t.push('Bir nechta tasodifiy so‘zdan iborat «parol-ibora» — esda qoladi va uzun. Zo‘r tanlov!');
-      t.push('Har bir xizmat uchun alohida parol va parollar menejeridan foydalaning; muhim akkauntlarda 2FA yoqing.');
+      ver.textContent=!L?'请输入密码':common?'❌ 常见密码——在破解字典里排第一行':ent<28?'❌ 太弱':ent<50?'⚠ 弱':ent<70?'🙂 中等强度——对银行来说不够':'✅ 强';
+      if(L&&L<12) t.push('长度至少提高到12个字符——每多一个字符，组合数就成倍增加。');
+      if(L&&!(up&&lo&&di)) t.push('大小写字母和数字混合使用。');
+      if(year) t.push('末尾加出生年份——攻击者最先尝试的就是它。');
+      if(word&&L<12&&!common) t.push('姓名或字典词 + 数字，用专门的字典很快就能破解。');
+      if(L>=16&&/[-_ ]/.test(p)) t.push('由几个随机词组成的“密码短语”既好记又长。非常好的选择！');
+      t.push('每个服务使用不同的密码并借助密码管理器；重要账户开启2FA。');
       tips.innerHTML=t.map(function(x){return '<li>'+x+'</li>';}).join('');
     }
     inp.addEventListener('input',upd);
@@ -929,11 +929,11 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m07-risk'); if(!w) return;
-    var R=[["Xodim fishing xatini ochadi",4,3],["To‘lov-talab virusi bazani shifrlaydi",2,5],["Sayt DDoS sababli to‘xtaydi",2,3],["Noutbuk yo‘qoladi",3,3],["Ishdan ketgan xodim bazani olib ketadi",2,4],["Server diski buziladi",2,4]];
+    var R=[["员工打开钓鱼邮件",4,3],["勒索病毒加密数据库",2,5],["网站因DDoS瘫痪",2,3],["笔记本电脑丢失",3,3],["离职员工带走数据库",2,4],["服务器硬盘损坏",2,4]];
     var list=w.querySelector('.m07-list'), map=w.querySelector('.m07-map'), top=w.querySelector('.m07-top3');
-    function lvl(s){ return s>=15?['Kritik','rgba(251,113,133,.85)']:s>=10?['高','rgba(245,158,11,.75)']:s>=5?['O‘rta','rgba(250,204,21,.45)']:['Past','rgba(16,185,129,.35)']; }
+    function lvl(s){ return s>=15?['Kritik','rgba(251,113,133,.85)']:s>=10?['高','rgba(245,158,11,.75)']:s>=5?['中等','rgba(250,204,21,.45)']:['Past','rgba(16,185,129,.35)']; }
     R.forEach(function(r,i){ var d=document.createElement('div'); d.className='m07-it';
-      d.innerHTML='<b>'+(i+1)+'. '+r[0]+'<span class="sc"></span></b><label>Ehtimollik <input type="range" min="1" max="5" value="'+r[1]+'" data-k="1"> <i>'+r[1]+'</i></label><label>Ta’sir <input type="range" min="1" max="5" value="'+r[2]+'" data-k="2"> <i>'+r[2]+'</i></label>';
+      d.innerHTML='<b>'+(i+1)+'. '+r[0]+'<span class="sc"></span></b><label>可能性 <input type="range" min="1" max="5" value="'+r[1]+'" data-k="1"> <i>'+r[1]+'</i></label><label>影响 <input type="range" min="1" max="5" value="'+r[2]+'" data-k="2"> <i>'+r[2]+'</i></label>';
       var ins=d.querySelectorAll('input'); for(var k=0;k<2;k++){ ins[k].addEventListener('input',function(){ r[+this.dataset.k]=+this.value; this.nextElementSibling.textContent=this.value; draw(); }); }
       list.appendChild(d); });
     function draw(){
@@ -942,7 +942,7 @@ code{color:var(--accent)}
       var h=''; for(var t=5;t>=1;t--){ h+='<div class="ax">'+t+'</div>'; for(var p=1;p<=5;p++){ var dots=''; R.forEach(function(r,i){ if(r[1]===p&&r[2]===t) dots+='<span>'+(i+1)+'</span>'; }); h+='<div style="background:'+lvl(p*t)[1]+'">'+dots+'</div>'; } }
       h+='<div class="ax"></div>'; for(var p2=1;p2<=5;p2++) h+='<div class="ax" style="text-align:center">'+p2+'</div>'; map.innerHTML=h;
       var s=R.map(function(r,i){return [r[1]*r[2],i];}).sort(function(a,b){return b[0]-a[0];}).slice(0,3);
-      top.innerHTML='<b>Birinchi navbatdagi vazifalar:</b><ol style="margin:.3em 0 0;padding-left:1.2em">'+s.map(function(x){return '<li>'+R[x[1]][0]+' — <b>'+x[0]+'</b> ball</li>';}).join('')+'</ol>';
+      top.innerHTML='<b>首要任务：</b><ol style="margin:.3em 0 0;padding-left:1.2em">'+s.map(function(x){return '<li>'+R[x[1]][0]+' — <b>'+x[0]+'</b> ball</li>';}).join('')+'</ol>';
     }
     draw();
   })();
@@ -950,10 +950,10 @@ code{color:var(--accent)}
   <div class="callout info"><span class="ct">你知道吗？</span><p>风险管理有四种方式：<b>降低</b>（部署防护）、<b>转移</b>（保险、与云服务商签合同）、<b>规避</b>（放弃高风险活动）和<b>接受</b>（损失较小时有意识地承受）。对经济学者来说，这就是一般的“成本与收益”分析。</p></div>
 
   <div class="w-quiz" data-title="快速检测：主题 7.2"><script type="application/json">
-  [{"q":"Kassir buxgalteriya bazasiga kira olmasligi kerak. Bu qaysi tamoyil?","o":["«Zarur minimum» (least privilege)","3-2-1 qoidasi","Chuqur himoya","Ikki bosqichli autentifikatsiya"],"a":0,"e":"Har bir xodimga faqat ishi uchun zarur huquqlar beriladi."},
-   {"q":"Parol + telefonga kelgan kod — bu…","o":["ikki bosqichli autentifikatsiya","shifrlash","zaxira nusxa","tarmoqlararo ekran"],"a":0,"e":"Ikki xil omil: «bilaman» (parol) va «egaman» (telefon)."},
-   {"q":"Ehtimolligi 3, ta’siri 5 bo‘lgan xavfning bali nechaga teng?","o":["15","8","2","35"],"a":0,"e":"Xavf = Ehtimollik × Ta’sir = 3 × 5 = 15 (kritik daraja)."},
-   {"q":"Qaysi biri tashkiliy himoya usuliga kiradi?","o":["Xodimlarni fishingni tanishga o‘rgatish","Antivirus o‘rnatish","Diskni shifrlash","Firewall sozlash"],"a":0,"e":"Qolganlari texnik yoki kriptografik usullar."}]
+  [{"q":"收银员不应能进入会计数据库。这是哪项原则？","o":["«Zarur minimum» (least privilege)","3-2-1 原则","纵深防御","两步验证"],"a":0,"e":"每位员工只授予工作所需的权限。"},
+   {"q":"密码 + 发到手机上的验证码，这是……","o":["两步验证","shifrlash","备份","防火墙"],"a":0,"e":"两种不同的因素：“我知道”（密码）和“我拥有”（手机）。"},
+   {"q":"可能性为3、影响为5的风险得分是多少？","o":["15","8","2","35"],"a":0,"e":"风险 = 可能性 × 影响 = 3 × 5 = 15（严重级别）。"},
+   {"q":"下列哪项属于管理性（组织性）防护措施？","o":["培训员工识别网络钓鱼","安装杀毒软件","磁盘加密","配置防火墙"],"a":0,"e":"其余属于技术或密码学方法。"}]
   </script></div>
 </section>
 
@@ -1059,9 +1059,9 @@ code{color:var(--accent)}
     var A='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
     function sez(t,k){ return t.toUpperCase().replace(/[A-Z]/g,function(c){ return A[(A.indexOf(c)+k+26)%26]; }); }
     var ci=w.querySelector('.c-in'), ck=w.querySelector('.c-k'), co=w.querySelector('.c-out'), bf=w.querySelector('.c-bf');
-    function cz(){ var k=+ck.value; w.querySelector('.c-kv').textContent=k; co.innerHTML='Shifrmatn: <b>'+sez(ci.value,k).replace(/</g,'&lt;')+'</b>\nTekshiruv (ochish, −'+k+'): '+sez(sez(ci.value,k),-k).replace(/</g,'&lt;'); }
+    function cz(){ var k=+ck.value; w.querySelector('.c-kv').textContent=k; co.innerHTML='Shifrmatn: <b>'+sez(ci.value,k).replace(/</g,'&lt;')+'</b>\n验证（解开，−'+k+'): '+sez(sez(ci.value,k),-k).replace(/</g,'&lt;'); }
     ci.addEventListener('input',cz); ck.addEventListener('input',cz); cz();
-    w.querySelector('.c-brute').addEventListener('click',function(){ var s=sez(ci.value,+ck.value), o=''; for(var k=1;k<=25;k++) o+=(k<10?' ':'')+k+': '+sez(s,-k).replace(/</g,'&lt;')+(k===+ck.value?'   ← ma’noli matn!':'')+'\n'; bf.style.display='block'; bf.innerHTML=o; });
+    w.querySelector('.c-brute').addEventListener('click',function(){ var s=sez(ci.value,+ck.value), o=''; for(var k=1;k<=25;k++) o+=(k<10?' ':'')+k+': '+sez(s,-k).replace(/</g,'&lt;')+(k===+ck.value?'   ← 有意义的文本！':'')+'\n'; bf.style.display='block'; bf.innerHTML=o; });
     function sha256(ascii){
       function rr(v,a){ return (v>>>a)|(v<<(32-a)); }
       var mp=Math.pow, mw=mp(2,32), i, j, res='', words=[], bl=ascii.length*8, hash=[], k=[], pc=0, isC={};
@@ -1082,20 +1082,20 @@ code{color:var(--accent)}
     var ha=w.querySelector('.h-a'), hb=w.querySelector('.h-b'), ho=w.querySelector('.h-out');
     function hz(){ var x=sha256(utf(ha.value)), y=sha256(utf(hb.value)), d=0, o='';
       for(var i=0;i<y.length;i++){ if(x[i]!==y[i]){ d++; o+='<span>'+y[i]+'</span>'; } else o+=y[i]; }
-      ho.innerHTML='1: '+x+'\n2: '+o+'\n\nFarq qilgan belgilar: <b>'+d+' / 64</b>'+(d===0?' — hujjatlar bir xil.':''); }
+      ho.innerHTML='1: '+x+'\n2: '+o+'\n\n不同的字符：<b>'+d+' / 64</b>'+(d===0?' ——两份文件相同。':''); }
     ha.addEventListener('input',hz); hb.addEventListener('input',hz); hz();
     function mpow(b,e,m){ var r=1; b%=m; while(e>0){ if(e&1) r=(r*b)%m; b=(b*b)%m; e=Math.floor(e/2); } return r; }
     var rm=w.querySelector('.r-m'), rs=w.querySelector('.r-s'), ro=w.querySelector('.r-out'), N=3233, E=17, Dk=2753;
-    w.querySelector('.r-sign').addEventListener('click',function(){ var m=parseInt(rm.value,10); if(!(m>=1&&m<N)){ ro.innerHTML='Xabar 1 dan 3232 gacha bo‘lsin.'; return; } var s=mpow(m,Dk,N); rs.value=s; ro.innerHTML='Imzo: s = '+m+'<sup>2753</sup> mod 3233 = <b>'+s+'</b>\nHujjat bilan birga yuboriladi: (m = '+m+', s = '+s+')'; });
-    w.querySelector('.r-ver').addEventListener('click',function(){ var m=parseInt(rm.value,10), s=parseInt(rs.value,10); if(isNaN(s)){ ro.innerHTML='Avval imzo kerak.'; return; } var v=mpow(s,E,N);
-      ro.innerHTML='Tekshiruv: s<sup>17</sup> mod 3233 = <b>'+v+'</b>; xabar m = <b>'+m+'</b>\n'+(v===m?'✅ Mos keldi — imzo haqiqiy: hujjat o‘zgarmagan va uni yopiq kalit egasi imzolagan.':'❌ Mos kelmadi — imzo yaroqsiz: hujjat yoki imzo o‘zgartirilgan. Yopiq kalitsiz to‘g‘ri imzo yasab bo‘lmaydi.'); });
+    w.querySelector('.r-sign').addEventListener('click',function(){ var m=parseInt(rm.value,10); if(!(m>=1&&m<N)){ ro.innerHTML='消息应在1到3232之间。'; return; } var s=mpow(m,Dk,N); rs.value=s; ro.innerHTML='Imzo: s = '+m+'<sup>2753</sup> mod 3233 = <b>'+s+'</b>\n与文件一起发送：（m = '+m+', s = '+s+')'; });
+    w.querySelector('.r-ver').addEventListener('click',function(){ var m=parseInt(rm.value,10), s=parseInt(rs.value,10); if(isNaN(s)){ ro.innerHTML='需要先签名。'; return; } var v=mpow(s,E,N);
+      ro.innerHTML='Tekshiruv: s<sup>17</sup> mod 3233 = <b>'+v+'</b>; xabar m = <b>'+m+'</b>\n'+(v===m?'✅ 匹配——签名有效：文件未被改动，且由私钥持有人签署。':'❌ 不匹配——签名无效：文件或签名已被改动。没有私钥无法生成正确的签名。'); });
   })();
   </script>
 
   <div class="callout info"><span class="ct">你知道吗？</span><p>非对称密码的安全性依赖于“正向容易、反向极难”的问题。在 RSA 中，两个大质数相乘很容易，但要从乘积反推出它们（因数分解）却非常困难。我们例子里的 3233 = 61 × 53 手算也能找到，而真实密钥中的 n 是一个有数百位十进制数字的数。</p></div>
 
   <div class="w-match" data-title="任务与密码工具"><script type="application/json">
-  [["Mijoz trafigini o‘g‘irlab o‘qishdan himoyalash","Shifrlash (HTTPS)"],["Fayl yo‘lda o‘zgarmaganini tekshirish","Xesh-funksiya"],["Soliq hisobotini kim yuborganini tasdiqlash","电子数字签名"],["Ochiq kalit kimga tegishli ekanini kafolatlash","Sertifikat (tasdiqlovchi markaz)"],["Saytda parolni xavfsiz saqlash","Parolning xeshini saqlash"]]
+  [["防止客户流量被窃取阅读","加密 (HTTPS)"],["检查文件在传输途中是否被改动","Xesh-funksiya"],["确认纳税报告由谁发送","电子数字签名"],["保证公钥的归属","证书（认证中心）"],["在网站上安全存储密码","存储密码的哈希值"]]
   </script></div>
 </section>
 
@@ -1127,27 +1127,27 @@ code{color:var(--accent)}
     <div><span class="e">🛒</span><b>网上商店</b>客户数据库——保密性，价格——完整性，网站——可用性。这三项原则都直接关系到钱。</div>
   </div>
   <div class="w-tf" data-title="对还是错？"><script type="application/json">
-  [{"s":"Asimmetrik shifrlashda ochiq kalit bilan shifrlangan xabarni yopiq kalit ochadi.","a":true,"e":"Shuning uchun ochiq kalitni hammaga berish xavfsiz."},
-   {"s":"SHA-256 xeshidan asl hujjatni tiklab olish mumkin.","a":false,"e":"Xesh — bir tomonlama funksiya; u faqat solishtirish uchun ishlatiladi."},
-   {"s":"ERI hujjat muallifini ham, uning o‘zgarmaganligini ham tasdiqlaydi.","a":true,"e":"Imzo xeshga bog‘langan: hujjat o‘zgarsa, tekshiruv o‘tmaydi."},
-   {"s":"Zaxira nusxani asl ma’lumot bilan bitta diskda saqlash yetarli.","a":false,"e":"3-2-1: 2 xil tashuvchi va 1 nusxa tashqarida/oflayn."},
-   {"s":"HTTPS simmetrik va asimmetrik shifrlashni birgalikda ishlatadi.","a":true,"e":"Gibrid sxema: kalit asimmetrik usulda kelishiladi, trafik simmetrik usulda shifrlanadi."}]
+  [{"s":"在非对称加密中，用公钥加密的消息由私钥解开。","a":true,"e":"因此把公钥发给所有人是安全的。"},
+   {"s":"可以从SHA-256哈希值还原出原始文件。","a":false,"e":"哈希是单向函数，只用于比对。"},
+   {"s":"电子数字签名既确认文件作者，也确认文件未被改动。","a":true,"e":"签名与哈希值绑定：文件一旦改动，验证就通不过。"},
+   {"s":"备份和原始数据存放在同一块硬盘上就够了。","a":false,"e":"3-2-1原则：2种不同介质，1份异地/离线副本。"},
+   {"s":"HTTPS同时使用对称加密和非对称加密。","a":true,"e":"混合方案：密钥用非对称方法协商，通信数据用对称方法加密。"}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="总测验" data-sub="考核">
   <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 7 结业测试"><script type="application/json">
-  [{"q":"Axborot xavfsizligining uchta asosiy tamoyili qaysi?","o":["Maxfiylik, yaxlitlik, mavjudlik","Tezlik, arzonlik, qulaylik","Shifrlash, xesh, imzo","Login, parol, kod"],"a":0,"e":"CIA triadasi: Confidentiality, Integrity, Availability."},
-   {"q":"Firibgar to‘lov topshiriqnomasidagi hisob raqamini almashtirdi. Qaysi tamoyil buzildi?","o":["Yaxlitlik","机密性","Mavjudlik","Hech biri"],"a":0,"e":"Ma’lumot ruxsatsiz o‘zgartirildi."},
-   {"q":"«Zaiflik» tushunchasiga eng mos misol qaysi?","o":["Yangilanmagan dastur va «123456» paroli","Xaker guruhi","Suv toshqini","Antivirus"],"a":0,"e":"Zaiflik — tizimdagi «teshik»; xaker va toshqin — tahdid."},
-   {"q":"Xodimlarni fishingni tanishga o‘rgatish qaysi himoya usuliga kiradi?","o":["Tashkiliy","Huquqiy","Kriptografik","Apparat"],"a":0,"e":"Ichki qoida, o‘qitish va nazorat — tashkiliy usullar."},
-   {"q":"Parol va barmoq izi bilan kirish — bu…","o":["Ikki bosqichli (ikki omilli) autentifikatsiya","Bir omilli autentifikatsiya","Shifrlash","Avtorizatsiya emas, xeshlash"],"a":0,"e":"«Bilaman» + «kim ekanman» — ikki xil omil."},
-   {"q":"3-2-1 qoidasi nimaga tegishli?","o":["Zaxira nusxa","Parol uzunligi","Xavf matritsasi","Sertifikat"],"a":0,"e":"3 nusxa, 2 xil tashuvchi, 1 tasi tashqarida/oflayn."},
-   {"q":"Simmetrik shifrlashning asosiy muammosi nima?","o":["Umumiy kalitni ikkinchi tomonga xavfsiz yetkazish","Juda sekin ishlashi","Ikkita kalit kerakligi","Faqat matnni shifrlay olishi"],"a":0,"e":"Bitta kalit ikkala tomonda bo‘lishi kerak — uni qanday yetkazish masalasi."},
-   {"q":"ERIni yaratishda qaysi kalit ishlatiladi?","o":["Imzolovchining yopiq kaliti","Imzolovchining ochiq kaliti","Tekshiruvchining yopiq kaliti","Umumiy simmetrik kalit"],"a":0,"e":"Imzo yopiq kalit bilan qo‘yiladi, ochiq kalit bilan tekshiriladi."},
-   {"q":"Xesh-funksiyaning «ko‘chki effekti» nimani bildiradi?","o":["Kirishdagi kichik o‘zgarish xeshni butunlay o‘zgartiradi","Xesh uzunligi matnga qarab o‘sadi","Xeshdan matnni tiklash mumkin","Ikki xil matn doim bir xil xesh beradi"],"a":0,"e":"Bitta belgi farqi ham xeshning deyarli barcha belgilarini o‘zgartiradi."},
-   {"q":"Ehtimolligi 4, ta’siri 4 bo‘lgan xavf va ehtimolligi 1, ta’siri 5 bo‘lgan xavfdan qaysi biri birinchi navbatda hal qilinadi?","o":["Birinchisi (16 ball)","Ikkinchisi (5 ball)","Ikkalasi teng","Hech biri"],"a":0,"e":"Xavf = Ehtimollik × Ta’sir: 16 > 5."}]
+  [{"q":"信息安全的三项基本原则是什么？","o":["机密性、完整性、可用性","速度快、价格低、使用方便","加密、哈希、签名","Login, parol, kod"],"a":0,"e":"CIA triadasi: Confidentiality, Integrity, Availability."},
+   {"q":"骗子调换了付款指令中的账号。哪项原则被破坏了？","o":["Yaxlitlik","机密性","Mavjudlik","Hech biri"],"a":0,"e":"数据在未经授权的情况下被修改。"},
+   {"q":"下列哪个例子最符合“漏洞”的概念？","o":["未更新的软件和密码“123456”","黑客组织","Suv toshqini","Antivirus"],"a":0,"e":"漏洞是系统中的“缺口”；黑客和洪水是威胁。"},
+   {"q":"培训员工识别网络钓鱼属于哪种防护方法？","o":["Tashkiliy","Huquqiy","Kriptografik","硬件"],"a":0,"e":"内部制度、培训和监督属于组织管理方法。"},
+   {"q":"用密码和指纹登录是……","o":["两步（双因素）验证","单因素身份验证","加密","不是授权，而是哈希"],"a":0,"e":"“我知道的”+“我本身的特征”——两种不同的因素。"},
+   {"q":"3-2-1 原则是针对什么的？","o":["备份","口令长度","Xavf matritsasi","证书"],"a":0,"e":"3 份副本，2 种不同介质，其中 1 份异地/离线保存。"},
+   {"q":"对称加密的主要问题是什么？","o":["把共享密钥安全地交给对方","运行速度很慢","需要两把密钥","只能加密文本"],"a":0,"e":"双方必须持有同一把密钥——问题在于如何传递。"},
+   {"q":"生成电子数字签名时使用哪把密钥？","o":["签名者的私钥","签名者的公钥","验证者的私钥","Umumiy simmetrik kalit"],"a":0,"e":"用私钥签名，用公钥验证。"},
+   {"q":"哈希函数的“雪崩效应”是什么意思？","o":["输入的微小变化会使哈希值完全改变","哈希长度随文本增长","可以从哈希值还原文本","两段不同文本总得到相同的哈希值"],"a":0,"e":"哪怕只差一个字符，哈希值的几乎所有字符都会改变。"},
+   {"q":"可能性4、影响4的风险与可能性1、影响5的风险，应先处理哪一个？","o":["Birinchisi (16 ball)","第二项（5 分）","Ikkalasi teng","Hech biri"],"a":0,"e":"风险 = 可能性 × 影响：16 > 5。"}]
   </script></div>
 </section>
 
@@ -1177,7 +1177,7 @@ code{color:var(--accent)}
     <li>“企业信息安全政策”草案（3–5 页）：目标、适用范围、角色与职责、密码与访问规则、备份、事件响应流程、员工培训计划。</li>
   </ol>
   <div class="w-variant" data-title="个人任务：企业类型"><script type="application/json">
-  ["Onlayn kiyim do‘koni (Instagram va Telegram orqali savdo, kuryer yetkazib berish)","Mikromoliya tashkiloti (onlayn mikroqarz arizalari)","Xususiy klinika (bemorlar kartasi, onlayn navbat)","Logistika kompaniyasi (yuk kuzatuvi, haydovchilar ilovasi)","Restoran tarmog‘i (POS-kassalar, yetkazib berish xizmati bilan integratsiya)","Audit va buxgalteriya firmasi (mijozlar hisobotlari, ERI kalitlari)","Supermarket (sodiqlik kartalari, ombor hisobi)","IT-startap (bulutda SaaS mahsulot, masofaviy jamoa)","Turistik agentlik (pasport ma’lumotlari, onlayn to‘lov)","Ishlab chiqarish korxonasi (to‘quvchilik, eksport hujjatlari)","Xususiy o‘quv markazi (talabalar bazasi, onlayn darslar, to‘lovlar)","Qishloq xo‘jaligi kooperativi (fermerlar bilan elektron shartnomalar, subsidiya hisoboti)"]
+  ["网上服装店（通过Instagram和Telegram销售，快递配送）","小额信贷机构（在线小额贷款申请）","私立诊所（病历、在线排号）","物流公司（货物跟踪、司机应用）","连锁餐厅（POS收银机、与配送服务对接）","审计与会计事务所（客户报表、电子签名密钥）","超市（会员卡、仓库管理）","IT 初创公司（云端 SaaS 产品，远程团队）","旅行社（护照信息、在线支付）","生产企业（织造、出口单据）","私立培训中心（学员数据库、在线课程、缴费）","农业合作社（与农户的电子合同、补贴报表）"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1375,7 +1375,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1389,7 +1389,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1521,7 +1521,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

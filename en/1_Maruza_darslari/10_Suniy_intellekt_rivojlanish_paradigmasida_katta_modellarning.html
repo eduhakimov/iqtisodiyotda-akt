@@ -660,16 +660,16 @@ code{color:var(--accent)}
   <p class="lead-p">First try to recall the meaning of the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"Large model","d":"A neural network that is pre-trained on very high parameters and large amounts of data, so one model can handle many different tasks."},
-   {"t":"Large language model (LLM)","d":"The Large Language Model is a large text-based model that understands and continues the text (writes response, translates, deducts)."},
-   {"t":"The foundation model","d":"A model that can be studied in a wide range of contexts and then adapted to multiple tasks."},
-   {"t":"Token","d":"The part of text that the model works on: a word, phrase or character. The word economy can be broken down into several tokens."},
-   {"t":"Parametr","d":"And the number of training weights that a neural network has, and in modern large models, there are billions."},
-   {"t":"Pre-training","d":"The training phase of the model to predict the next token in a large set of texts."},
-   {"t":"Transformer","d":"A neural network architecture proposed in 2017 that centers on the attention mechanism, which almost all modern LLMs are based upon."},
-   {"t":"Prompt","d":"The quality of the response depends largely on how accurate the prompt is."},
-   {"t":"Gallyutsinatsiya","d":"The model creates information in a credible tone, but incorrect or fabricated (e.g., an article of law that doesn't exist)."},
-   {"t":"RAG","d":"The Retrieval-Augmented Generation model searches and relies on the relevant bits in a trusted database before typing an answer."}
+   {"t":"Large model","d":"A neural network with a very large number of parameters, pre-trained on an enormous amount of data. One model can perform many different tasks."},
+   {"t":"Large language model (LLM)","d":"Large Language Model — a large model that works with text: it understands text and continues it (writes answers, translates, draws conclusions)."},
+   {"t":"Foundation model","d":"A model trained on broad data and then adapted to many tasks. The term was popularised by Stanford University researchers in 2021."},
+   {"t":"Token","d":"A piece of text the model works with: a word, part of a word or a symbol. The word “Iqtisodiyot” may be split into several tokens."},
+   {"t":"Parameter","d":"A number (weight) inside a neural network that is tuned during training. Modern large models have billions of them."},
+   {"t":"Pre-training","d":"The stage of training a model on an enormous text collection with the task “predict the next token”. It needs no labelling."},
+   {"t":"Transformer","d":"A neural network architecture proposed in 2017. At its centre is the “attention” mechanism. Almost all modern LLMs are based on it."},
+   {"t":"Prompt","d":"The text of an instruction or question given to the model. The quality of the answer depends largely on how precise the prompt is."},
+   {"t":"Gallyutsinatsiya","d":"A model producing wrong or made-up information in a confident tone (for example, a non-existent article of a law)."},
+   {"t":"RAG","d":"Retrieval-Augmented Generation — before writing an answer, the model retrieves the needed passages from a base of trusted documents and relies on them."}
   ]
   </script></div>
 </section>
@@ -758,12 +758,12 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m10-nt'); if(!w) return;
     var D=[
-      {ctx:'Central bank base rate',c:[[' o‘zgarishsiz qoldirdi',3.1],[' pasaytirdi',2.5],[' oshirdi',2.3],[' ko‘rib chiqdi',1.4],[' bekor qildi',-0.6],[' sotib oldi',-1.8],[' banan',-3.5]],
-       nxt:{' o‘zgarishsiz qoldirdi':[[' .',3],[', chunki',2.4],[' va inflyatsiya',1.2],[' 🎉',-1.5]],' pasaytirdi':[[' .',2.8],[', bu kreditlarni',2.2],[' va',1.5],[' osmonga',-2.2]],' oshirdi':[[' .',2.8],[', inflyatsiyani',2.3],[' va',1.4],[' qo‘shiq aytdi',-2.5]]}},
-      {ctx:'Retail sales compared to last month',c:[[' oshdi',3.0],[' kamaydi',2.6],[' barqaror qoldi',1.8],[' doubled',0.4],[' uchib ketdi',-1.9],[' mushuk',-3.6]],
-       nxt:{' oshdi':[[' .',2.9],[', asosan',2.4],[' va foyda',1.6],[' tushdi',-2.6]],' kamaydi':[[' .',2.9],[', sababi',2.5],[' va',1.4],[' oshdi',-2.4]]}},
-      {ctx:'Reply to the client: Dear customer, your request',c:[[' qabul qilindi',3.3],[' ko‘rib chiqilmoqda',2.7],[' rad etildi',1.2],[' done',1.6],[' yo‘qoldi',-1.2],[' juda kulgili',-2.8]],
-       nxt:{' qabul qilindi':[[' .',2.8],[' and 3 working days',2.3],[', rahmat',1.9],[' lekin bilmaymiz',-1.8]],' ko‘rib chiqilmoqda':[[' .',2.8],[', natija haqida',2.4],[' va',1.2],[' balki',-0.8]]}}
+      {ctx:'The Central Bank’s key rate',c:[[' was left unchanged',3.1],[' pasaytirdi',2.5],[' oshirdi',2.3],[' was reviewed',1.4],[' cancelled',-0.6],[' bought',-1.8],[' banan',-3.5]],
+       nxt:{' was left unchanged':[[' .',3],[', because',2.4],[' and inflation',1.2],[' 🎉',-1.5]],' pasaytirdi':[[' .',2.8],[', bu kreditlarni',2.2],[' va',1.5],[' osmonga',-2.2]],' oshirdi':[[' .',2.8],[', inflyatsiyani',2.3],[' va',1.4],[' sang a song',-2.5]]}},
+      {ctx:'Compared with last month, the shop’s sales',c:[[' oshdi',3.0],[' kamaydi',2.6],[' remained stable',1.8],[' doubled',0.4],[' flew away',-1.9],[' mushuk',-3.6]],
+       nxt:{' oshdi':[[' .',2.9],[', asosan',2.4],[' and profit',1.6],[' tushdi',-2.6]],' kamaydi':[[' .',2.9],[', the reason',2.5],[' va',1.4],[' oshdi',-2.4]]}},
+      {ctx:'Reply to customer: Dear customer, your application',c:[[' was accepted',3.3],[' is being reviewed',2.7],[' was rejected',1.2],[' done',1.6],[' has got lost',-1.2],[' very funny',-2.8]],
+       nxt:{' was accepted':[[' .',2.8],[' and 3 working days',2.3],[', thank you',1.9],[' but we don’t know',-1.8]],' is being reviewed':[[' .',2.8],[', about the result',2.4],[' va',1.2],[' perhaps',-0.8]]}}
     ];
     var sel=w.querySelector('select'), sl=w.querySelector('input[type=range]'), ctx=w.querySelector('.m10-ctx'), bars=w.querySelector('.m10-bars'), tv=w.querySelector('.m10-tv'), note=w.querySelector('.m10-note');
     var cur, added, cand, last=-1;
@@ -772,7 +772,7 @@ code{color:var(--accent)}
     function draw(){
       var T=parseFloat(sl.value); tv.textContent=T.toFixed(1);
       ctx.innerHTML=esc(cur.ctx)+added.map(function(a){return '<i>'+esc(a)+'</i>';}).join('');
-      if(!cand){bars.innerHTML='<p style="margin:6px 0;color:var(--text-2)">There are no more options to continue this simulation. Click From the list or select other text.</p>';return;}
+      if(!cand){bars.innerHTML='<p style="margin:6px 0;color:var(--text-2)">There are no more continuation options for this simulation. Click “Start over” or choose another text.</p>';return;}
       var p=soft(cand,T), h='';
       cand.forEach(function(x,i){h+='<div class="m10-bar'+(i===last?' sel':'')+'"><span class="t">'+esc(x[0])+'</span><span class="b"><span style="width:'+(p[i]*100).toFixed(1)+'%"></span></span><span class="p">'+(p[i]*100).toFixed(1)+'%</span></div>';});
       bars.innerHTML=h;
@@ -781,7 +781,7 @@ code{color:var(--accent)}
     function pick(i){
       var tok=cand[i][0], pr=soft(cand,parseFloat(sl.value))[i]; last=i; added.push(tok);
       var weird=cand[i][1]<0;
-      note.innerHTML='Tanlandi: <b>'+esc(tok)+'</b> (ehtimoli '+(pr*100).toFixed(1)+'%). '+(weird?'This is an illogical continuation of .At high temperature, the model will also begin to select less likely tokens: text creative, but unreliable.':'The model chose a likely continuation.');
+      note.innerHTML='Tanlandi: <b>'+esc(tok)+'</b> (ehtimoli '+(pr*100).toFixed(1)+'%). '+(weird?'⚠ This is an illogical continuation. At a high temperature the model starts choosing low-probability tokens too: the text is “creative” but unreliable.':'The model chose the probable continuation.');
       var n=cur.nxt&&added.length===1?cur.nxt[tok]:null; cand=n||null; if(!n) last=-1; else last=-1; draw();
     }
     w.querySelector('.m10-samp').addEventListener('click',function(){if(!cand)return;var p=soft(cand,parseFloat(sl.value)),r=Math.random(),a=0;for(var i=0;i<p.length;i++){a+=p[i];if(r<=a){pick(i);return;}}pick(p.length-1);});
@@ -826,7 +826,7 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-order" data-title="Put the steps in order" data-desc="Put the events in the development of large models in chronological order."><script type="application/json">
-  ["Vector representation of words (word2vec)","Transformer architecture proposed","BERT and GPT-1: advance training + adjustment","GPT-3: learning by example (few-shots)","ChatGPT: the chat interface is now public","Multimodal and agent systems"]
+  ["Representing words as vectors (word2vec)","The Transformer architecture was proposed","BERT and GPT-1: pre-training + adaptation","GPT-3: learning from examples (few-shot)","ChatGPT: the chat interface reached the public","Multimodal and agent systems"]
   </script></div>
 
   <h3>The main properties of large models</h3>
@@ -843,11 +843,11 @@ code{color:var(--accent)}
   </div>
 
   <div class="w-tf" data-title="Quick check: Topic 10.1"><script type="application/json">
-  [{"s":"The big language model is that every time you write a response, it picks the next token based on probabilities.","a":true,"e":"This is the basic working principle of LLM: autoregressive, or token-by-token generation."},
-   {"s":"The Transformer architecture was introduced in 2022 alongside ChatGPT.","a":false,"e":"Transformer was proposed in 2017.ChatGPT is based on Transformer, which will be released at the end of 2022."},
-   {"s":"For the pre-training phase, people have to mark each text by hand.","a":false,"e":"The self-supervised method of advance training: The following token is taken from the text itself."},
-   {"s":"When the temperature is lower, model responses are more stable and predictable.","a":true,"e":"At low temperatures, the most likely tokens prevail. Low temperatures are recommended for calculations and official texts."},
-   {"s":"The big model is that knowledge is automatically updated after the day of training.","a":false,"e":"The model weights don't change after training."}]
+  [{"s":"When writing an answer, a large language model chooses the next token each time on the basis of probabilities.","a":true,"e":"This is the basic working principle of an LLM: autoregressive, that is, token-by-token generation."},
+   {"s":"The Transformer architecture appeared in 2022 together with ChatGPT.","a":false,"e":"The Transformer was proposed in 2017. ChatGPT came out at the end of 2022 and is based on the Transformer."},
+   {"s":"For pre-training, people must label every text by hand.","a":false,"e":"Pre-training is a self-supervised method: the “next token” is taken from the text itself."},
+   {"s":"If the temperature is low, the model’s answers are more stable and predictable.","a":true,"e":"At a low temperature the most probable tokens dominate. A low temperature is recommended for calculations and official texts."},
+   {"s":"A large model’s knowledge keeps updating automatically even after the training date.","a":false,"e":"The model’s weights do not change after training. New information needs retrieval (RAG) or retraining."}]
   </script></div>
 </section>
 
@@ -883,7 +883,7 @@ code{color:var(--accent)}
   </div>
 
   <div class="w-match" data-title="Achievement and economic application" data-desc="Match each technological achievement with the example that suits it best."><script type="application/json">
-  [["Few-shot (learning in context)","Classification of 200 expenses based on 3 samples"],["RAG","The chatbot responds by quoting an internal tariff document"],["Multimodallik","Move sums from checksum to table"],["Agent + vositalar","Preparation of reports and diagrams from the database"],["Open weight model","A bank uses the model with confidential information on its server"]]
+  [["Few-shot (in-context learning)","Categorising 200 expenses on the basis of 3 examples"],["RAG","A chatbot answers by quoting an internal tariff document"],["Multimodallik","Copying amounts from a photo of a receipt into a spreadsheet"],["Agent + tools","Fetching data from a database and preparing a report and chart"],["Open-weight model","A bank runs the model on its own server with confidential data"]]
   </script></div>
 
   <h3>The prompt is the key skill for working with a large model</h3>
@@ -915,28 +915,28 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m10-pr'); if(!w) return;
     var O=[
-      {k:'rol',b:'Rol',t:'You\'re a seasoned financial analyst.',p:12,f:'The role is given the model chooses the correct style and terminology.'},
-      {k:'vaz',b:'Vazifa',t:'Write a short summary for the director based on the October sales schedule below.',p:20,f:'The task is clear it\'s clear what to do.'},
-      {k:'kon',b:'Kontekst',t:'Table: [product, quantity, price, revenue, previous month\'s revenue] Row 12 (included below).',p:18,f:'The model doesn\'t guess, it relies on a table.'},
-      {k:'aud',b:'Auditoriya',t:'The CEO is not an economist, he has limited time: write plainly.',p:8,f:'Audience shown Adapts to language complexity.'},
-      {k:'fmt',b:'Format',t:'The answer is 5 points + 1 recommendation at the end.',p:14,f:'The format is set and the result can be used immediately.'},
-      {k:'tek',b:'Tekshiruv',t:'Just use the numbers in the table. If you don\'t have enough information, write not in the table and don\'t make assumptions.',p:20,f:'The requirement for testing reduces the risk of hallucinations, and that\'s the most important part of financing!'},
-      {k:'nam',b:'Namuna',t:'Point sample: Sugar: revenue increased 12% (seasonal demand) .',p:8,f:'The few-shot method is stable.'},
-      {k:'x1',b:'Noaniq',t:'Please make it awesome and interesting!',p:-8,f:'Extremely great Unmeasurable demand. Replace with a clear format.',bad:1},
-      {k:'x2',b:'Maxfiylik',t:'I\'ll also add a list of clients with passport series and phone numbers.',p:-30,f:'RISK: Sending personal information to an external AI server is a breach of privacy!',bad:1},
-      {k:'x3',b:'Ortiqcha ishonch',t:'Tell me exactly what the sales will be next year.',p:-12,f:'The model does not know the future certainly such a query results in a composite number.',bad:1}
+      {k:'rol',b:'Rol',t:'You are an experienced financial analyst.',p:12,f:'A role is given — the model picks the right style and terminology.'},
+      {k:'vaz',b:'Task',t:'Write a brief summary for the director based on the October sales table below.',p:20,f:'The task is clear — it is obvious what has to be done.'},
+      {k:'kon',b:'Context',t:'Table: [product, quantity, price, revenue, last month’s revenue] — 12 rows (attached below).',p:18,f:'The data are given — the model does not guess but relies on the table.'},
+      {k:'aud',b:'Audience',t:'The director is not an economist and has little time: write in plain language.',p:8,f:'The audience is specified — the language complexity adapts.'},
+      {k:'fmt',b:'Format',t:'Answer: 5 points + 1 recommendation at the end. Each point should have the percentage change.',p:14,f:'The format is set — the result can be used straight away.'},
+      {k:'tek',b:'Check',t:'Use only the figures in the table. If data are missing, write “not in the table”, do not guess.',p:20,f:'A verification requirement reduces the risk of hallucination. The most important part in finance!'},
+      {k:'nam',b:'Example',t:'Sample point: “Sugar: revenue up 12% (seasonal demand)”.',p:8,f:'A sample is given (few-shot) — the style stays stable.'},
+      {k:'x1',b:'Vague',t:'Please write it really great and interesting!',p:-8,f:'“Really great” is a requirement that cannot be measured. Replace it with a precise format.',bad:1},
+      {k:'x2',b:'Confidentiality',t:'I will also add the customer list with passport series and phone numbers.',p:-30,f:'DANGER: sending personal data to an external AI service violates confidentiality! It is not even needed for the summary.',bad:1},
+      {k:'x3',b:'Overconfidence',t:'Tell me exactly what next year’s sales will be.',p:-12,f:'The model does not know the future “exactly” — such a request leads to a made-up figure. Ask for “likely scenarios”.',bad:1}
     ];
     var box=w.querySelector('.m10-opts'), out=w.querySelector('.m10-out'), bar=w.querySelector('.m10-meter span'), sc=w.querySelector('.m10-score'), vd=w.querySelector('.m10-verdict'), fb=w.querySelector('.m10-fb');
     O.forEach(function(o,i){var l=document.createElement('label');l.innerHTML='<input type="checkbox" data-i="'+i+'"><span><b>'+o.b+'</b>'+o.t+'</span>';box.appendChild(l);});
     function upd(){
       var s=0,txt=[],h='';
       O.forEach(function(o,i){var on=box.querySelector('input[data-i="'+i+'"]').checked; if(on){s+=o.p;txt.push(o.t);}
-        if(on) h+='<li class="'+(o.bad?'bad':'ok')+'">'+(o.bad?'✕ ':'✓ ')+o.f+'</li>'; else if(!o.bad) h+='<li class="no">○ '+o.b+' qismi yo‘q.</li>';});
+        if(on) h+='<li class="'+(o.bad?'bad':'ok')+'">'+(o.bad?'✕ ':'✓ ')+o.f+'</li>'; else if(!o.bad) h+='<li class="no">○ '+o.b+' part is missing.</li>';});
       s=Math.max(0,Math.min(100,s));
-      out.textContent=txt.length?txt.join('\n'):'(prompt bo‘sh — bo‘laklarni tanlang)';
+      out.textContent=txt.length?txt.join('\n'):'(the prompt is empty — choose the pieces)';
       bar.style.width=s+'%'; bar.style.background=s>=80?'var(--ok)':s>=50?'var(--warn)':'var(--bad)';
       sc.textContent=s+' / 100';
-      vd.textContent=s>=90?'good: clear, verifiable and secure prompt.':s>=70?'is good, but you can add a few more.':s>=40?'Average: The answer can be general and vague.':'Weak or dangerous prompt.';
+      vd.textContent=s>=90?'— excellent: a clear, verifiable and safe prompt.':s>=70?'— good, but a part or two more could be added.':s>=40?'— average: the answer may come out general and vague.':'— a weak or risky prompt.';
       fb.innerHTML=h;
     }
     box.addEventListener('change',upd); upd();
@@ -944,9 +944,9 @@ code{color:var(--accent)}
   </script>
 
   <div class="w-trials" data-title="Predict: how will the model answer?"><script type="application/json">
-  [{"t":"Item not available","task":"<p>User asks: What is Article 999 of the Code of Conduct? Short text The model isn't connected to the Internet and hasn't been given the code.</p>","predict":{"q":"What is the biggest risk?","o":["The model definitely says , \" I don ' t know . \"","Model can write texture content in a trusted tone","The model returns an error code","Download the text of the Model Code from the Internet"],"a":1},"result":"There is a high risk of hallucination.","why":"The model writes next probable token. Since there are many texts on the subject of taxation, it can fabricate a content of valuable article. Modern models often give cautious answers but no guarantees.","more":"To‘g‘ri yo‘l: rasmiy matnni lex.uz dan olib, promptga qo‘shish (RAG g‘oyasi) va javobni manba bilan solishtirish."},
-   {"t":"Namuna qo‘shish","task":"<p>Prompt: «Xarajatni toifala: <i>Benzin 300 000 → Transport; Ijara 5 mln → Bino</i>. Endi: <i>Internet 250 000 → ?</i>»</p>","predict":{"q":"What is this method?","o":["Zero-shot","Few-shot (learning in context)","Fine-tuning","RLHF"],"a":1},"result":"Learning through examples in the Few-shot prompt.","why":"The model was not retrained, it only understood the format from 2 samples in the prompt and suggested a category like \"Communication Services\".","more":"The higher the quality and variety of samples, the more stable the result."},
-   {"t":"The most recent course","task":"<p>Question: What is the current dollar exchange rate? Model not connected to search engine.</p>","predict":{"q":"What is the right approach?","o":["The model knows the exact current course","The model can make guesses based on old data from the time it was trained You should check the official source","The model calculates the course itself","The model is always correct because it's large."],"a":1},"result":"The course must be obtained from an official source (the website of the Central Bank).","why":"Model science is frozen at the date of training. Real-time data requires a tool (search, API) or an official source.","more":"This is a practical consequence of the fact that \"science has been frozen\"."}]
+  [{"t":"A non-existent article","task":"<p>The user asks: “What is Article 999 of the Tax Code about? Answer briefly.” The model is not connected to the Internet and has not been given the text of the code.</p>","predict":{"q":"What is the biggest risk?","o":["The model will definitely say “I don’t know”","The model may write made-up content in a confident tone","The model returns an error code","The model downloads the code’s text from the Internet"],"a":1},"result":"The risk of hallucination is high.","why":"The model writes the “next probable token”. Since there is a lot of text on tax, it may invent a “convincing” article. Modern models often answer cautiously, but there is no guarantee.","more":"The right way: take the official text from lex.uz, add it to the prompt (the RAG idea) and compare the answer with the source."},
+   {"t":"Adding examples","task":"<p>Prompt: «Xarajatni toifala: <i>Benzin 300 000 → Transport; Ijara 5 mln → Bino</i>. Endi: <i>Internet 250 000 → ?</i>»</p>","predict":{"q":"Which method is this?","o":["Zero-shot","Few-shot (in-context learning)","Fine-tuning","RLHF"],"a":1},"result":"Few-shot — learning from examples in the prompt.","why":"The model was not retrained; it understood the format just from the 2 examples in the prompt and suggests a category such as “Aloqa xizmatlari” (communication services).","more":"The higher the quality and variety of the examples, the more stable the result."},
+   {"t":"The latest exchange rate","task":"<p>Request: “What is today’s dollar rate?” The model is not connected to a search tool.</p>","predict":{"q":"Which approach is correct?","o":["The model knows today’s rate exactly","The model may guess from old training-period data — the official source must be checked","The model calculates the rate itself","The model always answers correctly because it is large"],"a":1},"result":"The rate must be taken from an official source (the Central Bank’s website).","why":"The model’s knowledge is “frozen” at the training date. Real-time data need a tool (search, API) or an official source.","more":"This is the practical consequence of the “frozen knowledge” property."}]
   </script></div>
 
   <h3>Areas of application in the economy</h3>
@@ -986,27 +986,27 @@ code{color:var(--accent)}
     <div><span class="e">🧾</span><b>Receipt scanner</b>A multimodal model: image → table.</div>
   </div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
-  [{"s":"In a few-shot approach, the model isn't retrained, but only uses patterns from the prompt.","a":true,"e":"Learning in this context: weights don't change."},
-   {"s":"An RAG is a way of searching through a piece of trusted document before responding to the model.","a":true,"e":"The Retrieval-Augmented Generation is a generation enriched by retrieval."},
-   {"s":"Moliyaviy hisobot uchun yuqori harorat (masalan, 1.8) eng to‘g‘ri tanlov.","a":false,"e":"For formal and digital text, a lower temperature is recommended."},
-   {"s":"Using an open-weighted model on your own server can be useful for privacy.","a":true,"e":"Data is not outsourced (but security should still be ensured)."},
-   {"s":"The GPT-3 model had about 175 billion parameters.","a":true,"e":"The volume of the GPT-3 announced in 2020 was 175 billion parameters."}]
+  [{"s":"In few-shot the model is not retrained; it only uses the examples in the prompt.","a":true,"e":"This is in-context learning: the weights do not change."},
+   {"s":"RAG is a method of retrieving passages from trusted documents and giving them to the model before it answers.","a":true,"e":"Retrieval-Augmented Generation — generation enriched with retrieval."},
+   {"s":"For a financial report, a high temperature (for example, 1.8) is the best choice.","a":false,"e":"A low temperature is recommended for official and numerical texts."},
+   {"s":"Running an open-weight model on the organisation’s own server may be useful for confidentiality.","a":true,"e":"The data do not leave for an external service (but security must still be ensured)."},
+   {"s":"GPT-3 had about 175 billion parameters.","a":true,"e":"GPT-3, announced in 2020, had 175 billion parameters."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 10"><script type="application/json">
-  [{"q":"What does the Large Language Model (LLM) basically do in generating text?","o":["Predicts the next token based on probabilities","Copy the ready-made response from the Internet","Returns a SQL query from the database","Selects a pre-written answer to each question"],"a":0,"e":"This is called a token-by-token prediction."},
-   {"q":"What is the mechanism at the heart of Transformer architecture?","o":["Diqqat (attention)","Qaror daraxti","Saralash algoritmi","Ekspert qoidalari"],"a":0,"e":"Attention calculates the value of all other tokens for each token."},
-   {"q":"In what year was the Transformer introduced?","o":["2017","2012","2020","2022"],"a":0,"e":"Attention Is All You Need article from 2017."},
-   {"q":"What is the foundation model?","o":["A model that can be read in advance from a wide range of data and adapted to multiple tasks","Small model trained for only one task","Main table of the database","Operating system of the computer"],"a":0,"e":"One foundation many buildings (appendix)."},
-   {"q":"What do you call adding 3 samples to a prompt and teaching the model the format?","o":["Few-shot (learning in context)","Pre-training","Kvantlash","Distillyatsiya"],"a":0,"e":"The model weights remain the same."},
-   {"q":"What does RLHF stand for?","o":["Reinforcing Teaching Based on Human Thought","High resolution image processing","The data encryption mode","Replicate the database"],"a":0,"e":"Reinforcement Learning from Human Feedback Enhancing model responses with human ratings."},
-   {"q":"Which technology is best suited for a bank chatbot that relies on an internal tariff document to provide the source?","o":["RAG","Yuqori harorat","Faqat zero-shot","Modelni o‘chirish"],"a":0,"e":"Research-enriched generation has been shown to reduce hallucinations."},
-   {"q":"What happens when the temperature rises?","o":["Less likely tokens are also selected more often, the answer is more diverse and unreliable","The model runs faster","The answer is always the same","The model connects to the Internet"],"a":0,"e":"High temperature is going to flatten the distribution."},
-   {"q":"Which of the following is a constraint on the larger model?","o":["May be frozen and hallucinated at the date of training","Cannot accept natural language assignment","Performs only one task","Cannot work with text"],"a":0,"e":"Yangi ma’lumot uchun tashqi manba kerak; to‘g‘rilik kafolatlanmaydi."},
-   {"q":"What's the most important safety rule for a director on the sales pitch?","o":["Do not send personal data (passport, phone)","Make the prompt as short as possible","Write in English only","Maximizing the Temperature"],"a":0,"e":"Maxfiylik — birinchi qoida; xulosa uchun shaxsiy ma’lumot kerak ham emas."}]
+  [{"q":"What does a large language model (LLM) mainly do when generating text?","o":["Predicts the next token on the basis of probabilities","Copies a ready answer from the Internet","Gets the answer from a database with an SQL query","Chooses a pre-written answer to every question"],"a":0,"e":"Autoregressive generation: token-by-token prediction."},
+   {"q":"Which mechanism is at the centre of the Transformer architecture?","o":["Attention","Decision tree","Sorting algorithm","Expert rules"],"a":0,"e":"Attention computes, for each token, the importance of the other tokens."},
+   {"q":"In which year was the Transformer proposed?","o":["2017","2012","2020","2022"],"a":0,"e":"The paper “Attention Is All You Need”, 2017."},
+   {"q":"What is meant by a “foundation model”?","o":["A model pre-trained on broad data and adapted to many tasks","A small model trained for one task only","The main table of a database","A computer’s operating system"],"a":0,"e":"One foundation — many “buildings” (applications)."},
+   {"q":"What is it called to add 3 examples to a prompt to teach the model a format?","o":["Few-shot (in-context learning)","Pre-training","Kvantlash","Distillyatsiya"],"a":0,"e":"The model’s weights do not change."},
+   {"q":"What does RLHF mean?","o":["Reinforcement learning from human feedback","High-resolution image processing","A method of encrypting data","Database replication"],"a":0,"e":"Reinforcement Learning from Human Feedback — improving the model’s answers using human ratings."},
+   {"q":"Which technology suits a bank chatbot that must answer from an internal tariff document and cite the source?","o":["RAG","High temperature","Zero-shot only","Deleting the model"],"a":0,"e":"Retrieval-augmented generation reduces hallucination."},
+   {"q":"What happens if the temperature is raised?","o":["Low-probability tokens are chosen more often too, the answer is more varied and less reliable","The model works faster","The answer is always the same","The model connects to the Internet"],"a":0,"e":"A high temperature “flattens” the distribution."},
+   {"q":"Which of the following is a limitation of a large model?","o":["Its knowledge is frozen at the training date and it may hallucinate","It cannot accept a task in natural language","It performs only one task","It cannot work with text"],"a":0,"e":"New information needs an external source; correctness is not guaranteed."},
+   {"q":"What is the most important safety rule in a prompt for a director’s sales summary?","o":["Do not send personal data (passport, phone)","Make the prompt as short as possible","Write only in English","Set the temperature to maximum"],"a":0,"e":"Confidentiality is rule number one; personal data are not even needed for the summary."}]
   </script></div>
 </section>
 
@@ -1035,7 +1035,7 @@ code{color:var(--accent)}
     <li>Write at least 2 prompt variants (a weak one and an improved one) and explain the difference. If you use an AI service, use only hypothetical (made-up) data.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment: the economic task"><script type="application/json">
-  ["Commercial bank: categorization of written customer complaints and preparation of response scans.","Trading enterprise: a brief analytical conclusion for the head based on the monthly trading schedule.","Accounting: categorization of expenses in primary documents (invoices).","Marketing agency: 5 advertising texts for a new product and an A/B testing plan.","A tax advisor: a system of answering client questions that relies on official regulatory documents (RAGs).","Insurance company: extract the key information from an insurance claim.","A logistics firm: analyzing delivery complaints to identify the main problems.","Hotel: preparation of a monthly report by dividing customer reviews into positive/negative groups.","Center of state services: topic-oriented routing of citizens' appeals.","Personnel department: preparation of vacancy announcement and draft interview questions (without reduction).","Farmer's cooperative: Schedule the term and penalties in purchase agreements.","Online store: preparation of product descriptions in Uzbek and Russian languages in the same style."]
+  ["Commercial bank: categorising customers’ written enquiries and drafting replies.","Trading company: a brief analytical summary for the manager based on the monthly sales table.","Accounting: sorting expenses in primary documents (invoices) into categories.","Marketing agency: 5 advertising texts for a new product and a plan for A/B testing them.","Tax consultant: an answer system for client questions based on official regulations (RAG).","Insurance company: extracting the key data from an insurance claim.","Logistics firm: analysing delivery complaints to identify the main problems.","Hotel: grouping guest reviews into positive/negative and preparing a monthly report.","Government services centre: routing citizens’ enquiries by topic.","HR department: drafting a job advertisement and interview questions (without discrimination).","Farmers’ cooperative: putting deadlines and penalties from purchase contracts into a table.","Online shop: preparing product descriptions in Uzbek and Russian in one style."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1379,7 +1379,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

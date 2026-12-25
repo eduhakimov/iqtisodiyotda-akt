@@ -659,14 +659,14 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"Ma’lumot resursi","d":"It's a collection of data that has value to the organization: customer base, transaction history, invoices, sensor data."},
-   {"t":"The data governance","d":"A system that defines rules for data, responsible parties, quality standards and access rights."},
-   {"t":"Data engineering","d":"Design and construction of pipelines to collect, clean, transform, store and deliver data to analysts."},
-   {"t":"ETL","d":"Extract Transform Load: extract from source → clean and transform → upload to a repository."},
-   {"t":"Data warehouse","d":"A central database where data is stored, cleaned and consolidated for analysis."},
-   {"t":"The data lake","d":"A repository where raw data in various formats (table, text, image, log) is stored in its original state."},
-   {"t":"Metama’lumot","d":"Data about the column: name, type, source, owner, update date. The basis of a data catalog."},
-   {"t":"Data owner and studio","d":"Data owner — ma’lumot uchun biznes jihatidan javobgar rahbar; data steward — kundalik sifat va qoidalarga rioya qilishni ta’minlovchi mutaxassis."}
+   {"t":"Data resource","d":"A body of data with value for an organisation: customer base, sales history, invoices, sensor data. It is managed as an economic asset."},
+   {"t":"Data governance","d":"A system that sets rules, responsible people, quality standards and access rights for data."},
+   {"t":"Data engineering","d":"The work of designing and building pipelines that collect, clean, transform, store and deliver data to analysts."},
+   {"t":"ETL","d":"Extract – Transform – Load: take from the source → clean and transform → load into the warehouse. In the ELT variant, data is loaded first and then transformed inside the warehouse."},
+   {"t":"Data warehouse","d":"A central database holding structured, cleaned and combined data for analysis."},
+   {"t":"Data lake","d":"A store that keeps raw data of various formats (tables, text, images, logs) as it is."},
+   {"t":"Metadata","d":"Data about data: column name, type, source, owner, date of update. The basis of a data catalogue."},
+   {"t":"Data owner and steward","d":"The data owner is the manager responsible for the data from a business point of view; the data steward is the specialist who ensures day-to-day quality and compliance with the rules."}
   ]
   </script></div>
 </section>
@@ -698,10 +698,10 @@ code{color:var(--accent)}
     <tr><td>Accuracy</td><td>Does it match reality?</td><td>The customer's phone number belongs to someone else</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"Repeat entries can artificially inflate the total revenue.","a":true,"e":"Each repeated sum is added to the total one more time."},
-   {"s":"Tashkent and toshkent are always the same value for a computer.","a":false,"e":"Satrlarni taqqoslash katta-kichik harf va bo‘sh joyga sezgir; standartlash kerak."},
-   {"s":"The T in ETL stands for Transfer.","a":false,"e":"Transform Change and clean."},
-   {"s":"A data steward is a professional who oversees the quality of data on a daily basis.","a":true,"e":"The owner takes on business responsibility, and the steward has operational control."}]
+  [{"s":"Duplicate records can artificially inflate total revenue.","a":true,"e":"Each duplicate amount is added to the total once more."},
+   {"s":"To a computer, “Toshkent” and “toshkent” are always the same value.","a":false,"e":"String comparison is sensitive to letter case and spaces, so standardisation is needed."},
+   {"s":"The T in ETL stands for “Transfer” (moving).","a":false,"e":"It stands for Transform: changing and cleaning."},
+   {"s":"A data steward is a specialist who monitors data quality day to day.","a":true,"e":"The owner takes business responsibility, the steward practical control."}]
   </script></div>
 </section>
 
@@ -762,7 +762,7 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a10-cl'); if(!w) return;
-    var RAW=[[1001,'Andijon','Shakar 1 kg',20,14000],[1002,'ANDIJON','Un 2 kg',10,22000],[1003,'Namangan','Yog‘ 1 l',15,26000],[1002,' andijon','Un 2 kg',10,22000],[1004,'Farg‘ona','Choy 100 g',30,9000],[1005,'namangan ','Guruch 1 kg',25,null],[1006,'Andijon','Shakar 1 kg',-4,14000],[1007,'Farg‘ona','Un 2 kg',12,22000],[1004,'farg‘ona','Choy 100 g',30,9000],[1008,'Namangan','Makaron',40,8000],[1009,'Andijon','Yog‘ 1 l',0,26000],[1010,'Andijon','Guruch 1 kg',18,17000]];
+    var RAW=[[1001,'Andijon','Shakar 1 kg',20,14000],[1002,'ANDIJON','Un 2 kg',10,22000],[1003,'Namangan','Yog‘ 1 l',15,26000],[1002,' andijon','Un 2 kg',10,22000],[1004,'Fergana','Choy 100 g',30,9000],[1005,'namangan ','Guruch 1 kg',25,null],[1006,'Andijon','Shakar 1 kg',-4,14000],[1007,'Fergana','Un 2 kg',12,22000],[1004,'farg‘ona','Choy 100 g',30,9000],[1008,'Namangan','Makaron',40,8000],[1009,'Andijon','Yog‘ 1 l',0,26000],[1010,'Andijon','Guruch 1 kg',18,17000]];
     var rows,done,log,base;
     var tb=w.querySelector('.a10-b'),kp=w.querySelector('.a10-k'),kpi=w.querySelector('.a10-kpi'),lg=w.querySelector('.a10-log');
     function cap(s){s=s.trim().toLowerCase();return s.charAt(0).toUpperCase()+s.slice(1);}
@@ -773,10 +773,10 @@ code{color:var(--accent)}
       var n=rows.length,nul=rows.filter(function(r){return r[4]===null;}).length,neg=rows.filter(function(r){return !(r[3]>0);}).length;
       var reg={};rows.forEach(function(r){reg[r[1]]=1;});var regs=Object.keys(reg).length;
       var seen={},dup=0;rows.forEach(function(r){var k=[r[0],cap(r[1]),r[2]].join('|');if(seen[k])dup++;seen[k]=1;});
-      var M=[['To‘liqlik',n?1-nul/n:1,nul+' free price'],['Yagonalik',n?1-dup/n:1,dup+' ta takror'],['Izchillik',regs<=3?1:3/regs,regs+' different area record (must be 3)'],['Yaroqlilik',n?1-neg/n:1,neg+' ta number of invalids']];
+      var M=[['Completeness',n?1-nul/n:1,nul+' empty price(s)'],['Yagonalik',n?1-dup/n:1,dup+' duplicate(s)'],['Izchillik',regs<=3?1:3/regs,regs+' region spellings (should be 3)'],['Yaroqlilik',n?1-neg/n:1,neg+' invalid quantity value(s)']];
       kp.innerHTML=M.map(function(m){var p=Math.round(m[1]*100),c=p>=99?'var(--ok)':p>=80?'var(--warn)':'var(--bad)';return '<div>'+m[0]+'<b style="color:'+c+'">'+p+'%</b><span style="color:var(--text-2)">'+m[2]+'</span><div class="a10-bar"><span style="width:'+p+'%;background:'+c+'"></span></div></div>';}).join('');
       var s=sum(rows);var regSum={};rows.forEach(function(r){if(r[3]>0&&r[4]){var k=r[1];regSum[k]=(regSum[k]||0)+r[3]*r[4];}});
-      kpi.innerHTML='💰 Jami tushum: <span style="font-family:var(--f-mono)">'+fmt(s)+'</span> so‘m'+(s!==base?' <span style="color:var(--text-2)">(boshida '+fmt(base)+' — farq '+fmt(base-s)+' so‘m)</span>':'')+'<br>🗺 Hududlar bo‘yicha: '+Object.keys(regSum).sort().map(function(k){return '«'+k+'» '+fmt(regSum[k]);}).join(' · ');
+      kpi.innerHTML='💰 Jami tushum: <span style="font-family:var(--f-mono)">'+fmt(s)+'</span> soum'+(s!==base?' <span style="color:var(--text-2)">(at the start '+fmt(base)+' — difference '+fmt(base-s)+' soum)</span>':'')+'<br>🗺 By region: '+Object.keys(regSum).sort().map(function(k){return '«'+k+'» '+fmt(regSum[k]);}).join(' · ');
     }
     function draw(){
       var seen={};tb.innerHTML=rows.map(function(r,i){var k=[r[0],cap(r[1]),r[2]].join('|'),d=seen[k];seen[k]=1;
@@ -785,14 +785,14 @@ code{color:var(--accent)}
       metrics();lg.textContent=log.join('\n');
       w.querySelectorAll('.a10-a').forEach(function(b){b.disabled=!!done[b.dataset.a];});
     }
-    function reset(){rows=RAW.map(function(r){return r.slice();});done={};base=sum(rows);log=['Boshlang‘ich holat: '+rows.length+' The yellow line is repeated, the red cell is incorrect.'];draw();}
+    function reset(){rows=RAW.map(function(r){return r.slice();});done={};base=sum(rows);log=['Initial state: '+rows.length+' record(s). Yellow row: duplicate; red cell: error.'];draw();}
     w.addEventListener('click',function(e){var b=e.target.closest('.a10-a');if(!b||b.disabled)return;var a=b.dataset.a,n0=rows.length;
-      if(a==='std'){var c=0;rows.forEach(function(r){var v=cap(r[1]);if(v!==r[1]){r[1]=v;c++;}});log.push('✓ Standartlash: '+c+' The name of the region has been corrected (TRIM + capital letter).');}
-      if(a==='dup'){var s={},out=[];rows.forEach(function(r){var k=key(r);if(!s[k]){s[k]=1;out.push(r);}});rows=out;log.push('✓ Takrorlar: '+(n0-rows.length)+' ta o‘chirildi.'+(done.std?'':' Attention: before standardization, ANDIJON and andijon were considered different, leaving some duplicates!'));}
-      if(a==='nul'){rows=rows.filter(function(r){return r[4]!==null;});log.push('✓ Quarantine: there is no cost '+(n0-rows.length)+' the entry was moved to a separate table (not deleted price is determined and returned).');}
-      if(a==='neg'){rows=rows.filter(function(r){return r[3]>0;});log.push('✓ Quarantine: with number ≤ 0 '+(n0-rows.length)+' the recording has been isolated (return or input error is checked).');}
+      if(a==='std'){var c=0;rows.forEach(function(r){var v=cap(r[1]);if(v!==r[1]){r[1]=v;c++;}});log.push('✓ Standartlash: '+c+' region name(s) corrected (TRIM + capital letter).');}
+      if(a==='dup'){var s={},out=[];rows.forEach(function(r){var k=key(r);if(!s[k]){s[k]=1;out.push(r);}});rows=out;log.push('✓ Duplicates: '+(n0-rows.length)+' removed.'+(done.std?'':' ⚠ Note: this was done BEFORE standardisation, so “ANDIJON” and “ andijon” were treated as different and some duplicates remained!'));}
+      if(a==='nul'){rows=rows.filter(function(r){return r[4]!==null;});log.push('✓ Quarantine: no price, '+(n0-rows.length)+' record(s) moved to a separate table (not deleted: they return once the price is found).');}
+      if(a==='neg'){rows=rows.filter(function(r){return r[3]>0;});log.push('✓ Quarantine: quantity ≤ 0, '+(n0-rows.length)+' record(s) set aside (a return or an entry error, to be checked).');}
       done[a]=1;
-      if(done.std&&done.dup&&done.nul&&done.neg)log.push('Ready! Cleaned table: '+rows.length+' Now we can feed this information into a report and an AI model.');
+      if(done.std&&done.dup&&done.nul&&done.neg)log.push('🎉 Done! Clean table: '+rows.length+' record(s). This data can now be passed to reports and the AI model.');
       draw();});
     w.querySelector('.a10-rs').addEventListener('click',reset);
     reset();
@@ -850,10 +850,10 @@ print("Karantinga:", rad, "ta yozuv")
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Say the result in advance"><script type="application/json">
-  [{"t":"Tartib muhimmi?","task":"<p>Jadvalda «ANDIJON;Un;10» va « andijon;Un;10» bor (bir xil chek). Avval <b>takrorlarni o‘chirish</b>, keyin <b>standartlash</b> bajarildi.</p>","predict":{"q":"How many records are left?","o":["1 ta","2 ta","0 ta","Xato chiqadi"],"a":1},"result":"2 repeats not caught.","why":"When searching for duplicates, ANDIJON and andijon were still different rows. Standardization must be done before deleting the duplicates.","more":"The rule: normalize first, compare later."},
-   {"t":"Bo‘sh narx","task":"<p>Excel’da jami tushum <code>=SUM(G2:G13)</code> bilan hisoblanadi. Bir qatorda narx bo‘sh, shuning uchun summa ustuni ham bo‘sh.</p>","predict":{"q":"What's the total?","o":["Xato (#VALUE!)","The empty cell is not counted, so it's a smaller amount","The empty cell is filled with the average price","Jadval ochilmaydi"],"a":1},"result":"SUM skips the empty cells.","why":"You don't see any errors - that's the worst part: it looks clean, but there is little revenue.","more":"Therefore , the completeness measure is checked separately (COUNTBLANK)."},
-   {"t":"Manfiy son","task":"<p>Kassada «soni = −4» yozuvi bor. Tahlilchi uni jadvaldan o‘chirib tashladi.</p>","predict":{"q":"What was the best approach?","o":["Delete correctly incorrect information is not needed","Quarantine and determine the cause (return or insertion error)","4 ga almashtirish","Hammasini 0 qilish"],"a":1},"result":"Quarantine and testing.","why":"A negative number can mean a return of goods, which is a real economic phenomenon.","more":"The data steward documents such rules (how the return is written)."},
-   {"t":"Katalogda maxfiylik","task":"<p>The marketer wants to ask the AI service for customer segmentation and upload a complete customer database (name, phone number, purchases).</p>","predict":{"q":"So what do you do from a data governance perspective?","o":["Uploaded Quick result is important","Remove (anonymise) name and phone number , only send purchases and get permission","Placing the database on a social network","Doing nothing"],"a":1},"result":"Anonymization + permission from the data owner.","why":"The customer base is marked as private in the directory.","more":"This is a practical application of the principle of data minimization."}]
+  [{"t":"Does the order matter?","task":"<p>The table contains “ANDIJON;Un;10” and “ andijon;Un;10” (the same receipt). First <b>removing duplicates</b> was run, then <b>standardisation</b>.</p>","predict":{"q":"How many records will remain?","o":["1 ta","2 ta","0 ta","An error occurs"],"a":1},"result":"2: the duplicate was not caught.","why":"While duplicates were being searched, “ANDIJON” and “ andijon” were still different strings. Standardisation must be done before removing duplicates.","more":"The rule: normalise first, then compare."},
+   {"t":"Empty price","task":"<p>In Excel, total revenue is calculated with <code>=SUM(G2:G13)</code>. One row has no price, so its amount column is empty too.</p>","predict":{"q":"What will the total revenue be?","o":["Error (#VALUE!)","The empty cell is ignored and the total comes out lower","The empty cell is filled with the average price","The table does not open"],"a":1},"result":"SUM skips empty cells.","why":"No error is shown, and this is the most dangerous part: the report looks “clean” but revenue is understated.","more":"That is why completeness is checked separately (COUNTBLANK)."},
+   {"t":"Negative number","task":"<p>The till has a record “quantity = −4”. The analyst deleted it from the table.</p>","predict":{"q":"What would have been the most correct approach?","o":["Deleting is right: wrong data is useless","Quarantine it and find the cause (a return or an entry error)","Replace it with 4","Set everything to 0"],"a":1},"result":"Quarantine and check.","why":"A negative number may mean a product return, a real economic event. Deleting it distorts revenue and stock records.","more":"The data steward documents such rules (how a return is recorded)."},
+   {"t":"Confidentiality in the catalogue","task":"<p>A marketer wants to ask an AI service for customer segmentation and upload the whole customer base (names, phones, purchases).</p>","predict":{"q":"From the data governance point of view, how should this be done?","o":["Upload it: quick results matter","Remove names and phones (anonymise), send only purchase figures and get permission","Post the database on a social network","Doing nothing"],"a":1},"result":"Anonymisation + the data owner’s permission.","why":"The customer base is marked “confidential” in the catalogue. Segmentation does not need personal identifiers.","more":"This is a practical application of the “data minimisation” principle."}]
   </script></div>
 </section>
 
@@ -862,18 +862,18 @@ print("Karantinga:", rad, "ta yozuv")
   <p class="lead-p">7 tasks arranged from easy to hard. Each is checked automatically. In the SQL tasks the table is called <code>savdo</code>, with columns <code>chek, hudud, mahsulot, soni, narx</code>.</p>
 
   <div class="w-order" data-title="1. Assemble the ETL pipeline" data-desc="Put in the correct order the steps from cash register data to the monthly report."><script type="application/json">
-  ["Extract daily checks from the cash database","Removing spaces and standardizing domain names","Delete duplicate checks","Isolate invalid records for quarantine","Aggregation by regions and products","Load to data store","Update the dashboard and prediction model of AI"]
+  ["Get the daily receipts from the till database (Extract)","Remove extra spaces and standardise region names","Delete duplicate receipts","Put invalid records into quarantine","Aggregate by region and product","Load into the data warehouse (Load)","Update the dashboard and the AI forecasting model"]
   </script></div>
 
   <div class="w-match" data-title="2. Quality dimension and error" data-desc="Match each error with the quality dimension it violates."><script type="application/json">
-  [["30% free in the client phone column","To‘liqlik"],["The same order is written twice","Yagonalik"],["Tashkent city and","Izchillik"],["Tug‘ilgan yil: 2087","Yaroqlilik"],["Price list not updated for 8 months","Dolzarblik"],["Product weight is written 10 kg instead of 1 kg","Aniqlik"]]
+  [["30% of the customer phone column is empty","Completeness"],["One order is recorded twice","Yagonalik"],["“Toshkent sh.” and “Toshkent shahri”","Izchillik"],["Year of birth: 2087","Yaroqlilik"],["The price list has not been updated for 8 months","Timeliness"],["A product’s weight is entered as 10 kg instead of 1 kg","Accuracy"]]
   </script></div>
 
   <div class="w-quiz" data-title="3. Roles and concepts"><script type="application/json">
-  [{"q":"Who is the manager with business responsibility for sales data?","o":["Owner of data","Ma’lumot styuardi","Ma’lumot muhandisi","Each cashier"],"a":0,"e":"The owner approves the rules and grants access."},
-   {"q":"A place where raw data in various formats (logs, images, tables) are stored in their original state?","o":["The data lake","Data warehouse","Excel shabloni","Arxiv qog‘ozlari"],"a":0,"e":"Ombor — tuzilgan va tozalangan; ko‘l — xom va xilma-xil."},
-   {"q":"An expert who builds pipelines to collect and purify data?","o":["Data engineer","Employee of personnel department","Marketolog","Yurist"],"a":0,"e":"Data engineering pipelines and infrastructure."},
-   {"q":"Column name, type, source, owner, update date What is it?","o":["Metama’lumot","Xom ma’lumot","Takroriy ma’lumot","Shifrlangan ma’lumot"],"a":0,"e":"The data reference is the catalog base."}]
+  [{"q":"Who is the manager responsible for sales data from a business point of view?","o":["The data owner","The data steward","The data engineer","Every cashier"],"a":0,"e":"The owner approves the rules and grants access."},
+   {"q":"Where is raw data of various formats (logs, images, tables) kept as it is?","o":["Data lake","Data warehouse","Excel template","Paper archives"],"a":0,"e":"A warehouse is structured and cleaned; a lake is raw and varied."},
+   {"q":"Which specialist builds data collection and cleaning pipelines?","o":["Data engineer","HR department employee","Marketolog","Yurist"],"a":0,"e":"Data engineering means pipelines and infrastructure."},
+   {"q":"Column name, type, source, owner, date of update: what is this?","o":["Metadata","Raw data","Duplicate data","Encrypted data"],"a":0,"e":"Data about data, the basis of a catalogue."}]
   </script></div>
 
   <div class="w-sql" data-title="4. Clean revenue by region (SQL)" data-desc="Calculate each region's revenue (soni*narx) using only records with soni > 0 and a price present (NOT NULL). Columns: hudud, tushum. In alphabetical order of region.">
@@ -1034,11 +1034,11 @@ print("Takror:", takror)
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"What is the correct order of cleaning operations?","o":["Standardize → delete duplicates → quarantine the unfit","Delete duplicates → standardize","Upload → download → clean up","Delete only duplicates"],"a":0,"e":"Repeats are only found explicitly among standardized values."},
-   {"q":"So let's say that 2 of the 12 entries are empty.","o":["≈83%","≈17%","100%","50%"],"a":0,"e":"10 / 12 ≈ 0,83."},
-   {"q":"What's the difference between ELT and ETL?","o":["Data is first loaded into the repository and then modified within the repository","ELT does not clean data at all","ELT for paper documents only","Farqi yo‘q"],"a":0,"e":"ELTs are commonplace in modern cloud storage."},
-   {"q":"The customer base is marked \"confidential\" in the directory.","o":["Restricted access, not forwarded to external servers, protection required","It ' s open to all","It needs to be deleted","Save only in Excel"],"a":0,"e":"Level of confidentiality Control policy."},
-   {"q":"Why is data quality important in an AI project?","o":["The model learns errors in raw data and makes incorrect predictions","The AI cleans the data automatically, so it doesn't matter","Only data size is important","Attribute required for design only"],"a":0,"e":"\"Garbage in\" and \"garbage out\"."}]
+  [{"q":"What is the correct order of cleaning operations?","o":["Standardise → remove duplicates → quarantine invalid records","Remove duplicates → standardise","Load → extract → clean","Removing duplicates alone is enough"],"a":0,"e":"Duplicates are found accurately only among standardised values."},
+   {"q":"2 of 12 records have no price. What is the level of completeness?","o":["≈83%","≈17%","100%","50%"],"a":0,"e":"10 / 12 ≈ 0,83."},
+   {"q":"How does ELT differ from ETL?","o":["Data is loaded into the warehouse first and then transformed inside it","In ELT data is not cleaned at all","ELT is only for paper documents","It makes no difference"],"a":0,"e":"ELT is widespread in modern cloud warehouses."},
+   {"q":"The customer base is marked “confidential” in the catalogue. What does this mean?","o":["Access is restricted, it is not sent to external services and it must be protected","Everyone may see it","It must be deleted","It is stored only in Excel"],"a":0,"e":"The confidentiality level is a governance rule."},
+   {"q":"Why is data quality important in an AI project?","o":["The model learns the errors in dirty data and gives wrong forecasts","AI cleans data automatically by itself, so it does not matter","Only the volume of data matters","Quality is needed only for design"],"a":0,"e":"“Garbage in, garbage out”."}]
   </script></div>
 </section>
 
@@ -1066,7 +1066,7 @@ print("Takror:", takror)
     <li>Draw a diagram of the ETL pipeline for the AI scenario (source → cleaning steps → warehouse → model) and define the responsible roles.</li>
   </ol>
   <div class="w-variant" data-title="Individual task: organisation and AI task"><script type="application/json">
-  ["Supermarket chains: forecasting the daily demand.","Commercial bank: automated classification of customer complaints.","An online store is a system of product recommendations.","Microfinance organization: pre-sorting of loan applications.","Pharmacy network: managing drug stocks.","Hotel: set prices according to the season.","Logistics company: predicting delivery time.","Telecom operator: identifying the risk of a customer leaving.","Farmer cooperatives: predicting yields.","Tax consulting firm: extracting information from documents.","Car dealership: predicting the demand for spare parts.","Private clinic: forecasting appointments and cancellations."]
+  ["Supermarket chain: forecasting daily demand.","Commercial bank: automatic classification of customer requests.","Online shop: a product recommendation system.","Microfinance organisation: initial screening of loan applications.","Pharmacy chain: managing medicine stocks.","Hotel: setting prices by season.","Logistics company: predicting delivery times.","Telecom operator: identifying the risk of customers leaving.","Farmers’ cooperative: forecasting crop yields.","Tax consulting firm: extracting data from documents.","Car dealership: predicting demand for spare parts.","Private clinic: forecasting appointments and cancellations."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1298,7 +1298,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1409,7 +1409,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

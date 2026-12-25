@@ -659,14 +659,14 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"Co-teaching (humanAI)","d":"A model in which the teacher and AI roles are clearly distributed in a lesson design and delivery: the AI provides speed and volume, while the teacher provides purpose, quality, and responsibility."},
-   {"t":"Dars ssenariysi","d":"A step-by-step plan of the lesson: time, activity, leader, tools and expected outcome for each stage."},
-   {"t":"Prompt","d":"A good prompt includes roles, context, tasks, formats and constraints."},
-   {"t":"Rubrika","d":"A table of job evaluation criteria: each criterion and what is required at each level are clearly outlined."},
-   {"t":"Sokratik usul","d":"Instead of providing a ready-made answer, the AI tutor can be configured to ask guiding questions that lead the student to their own conclusions."},
-   {"t":"Refleksiya","d":"At the end of a lesson, it is up to the student to analyze what they have learned, what they did not understand and then do something about it."},
-   {"t":"Fact-checking of facts","d":"Comparing the definition, number and sources given by an AI with a reliable source (textbook, official website)."},
-   {"t":"SI deklaratsiyasi","d":"A brief statement clearly indicating which AI tool was used in the work, at what stage and for what purpose."}
+   {"t":"Human–AI co-teaching","d":"A model in which the roles of teacher and AI in designing and delivering a lesson are clearly divided: AI provides speed and volume, the teacher provides goals, quality and responsibility."},
+   {"t":"Lesson scenario","d":"A step-by-step lesson plan: the time, activity, leader, tools and expected result of each stage."},
+   {"t":"Prompt","d":"The text of a task given to AI. A good prompt contains a role, context, task, format and constraints."},
+   {"t":"Rubrika","d":"A table of assessment criteria: it states clearly what is required for each criterion at each level."},
+   {"t":"Socratic method","d":"Leading the student to their own conclusion with guiding questions instead of a ready answer. An AI tutor can be set up to work this way."},
+   {"t":"Reflection","d":"The student’s own analysis at the end of a lesson of what they learned, what they did not understand and what they will do next."},
+   {"t":"Fact-checking","d":"Comparing definitions, figures and sources given by AI with a reliable source (textbook, official website)."},
+   {"t":"SI deklaratsiyasi","d":"A short statement openly showing which AI tool was used in the work, at which stage and for what purpose."}
   ]
   </script></div>
 </section>
@@ -702,10 +702,10 @@ code{color:var(--accent)}
     <tr><td><b>SI</b></td><td>Drafts, examples, levelled exercises, test variants, instant feedback</td><td>Giving the final grade, setting the objective</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"In a collaborative model, the AI sets the goal of the lesson and the teacher follows it.","a":false,"e":"Objective authority of the teacher (and science program)."},
-   {"s":"It is useful for quick preparation of AI-level exercises and test variants.","a":true,"e":"Volume and velocity are the strengths of AI."},
-   {"s":"A student must conceal the use of AI, or else their value will decrease.","a":false,"e":"In a partnership model, declaration is the rule of honesty."},
-   {"s":"At the end of a lesson, reflection helps students control their reading.","a":true,"e":"Reflection is a metacognitive skill: I know what I don't know, and then I do it."}]
+  [{"s":"In the co-teaching model, AI sets the lesson goal and the teacher carries it out.","a":false,"e":"Goals are the teacher’s (and syllabus’s) authority. AI may suggest options."},
+   {"s":"AI is useful for quickly preparing graded exercises and test versions.","a":true,"e":"Volume and speed are AI’s strength."},
+   {"s":"A student should hide that they used AI, otherwise their grade will drop.","a":false,"e":"In the co-teaching model, a declaration is a rule of honesty. Permitted use is not punished."},
+   {"s":"Reflection at the end of a lesson helps a student manage their own learning.","a":true,"e":"Reflection is a metacognitive skill: “what I know, what I don’t, what I will do next”."}]
   </script></div>
 </section>
 
@@ -736,9 +736,9 @@ Cheklovlar: jami aynan 80 daqiqa; har bosqichda talaba faol bo‘lsin;
   <div class="callout warn"><span class="ct">An excerpt from an AI draft (it contains errors!)</span><p>1) <b>The law of demand:</b> other things being equal, when the price of a good rises, the quantity demanded also rises.<br>2) <b>The equilibrium price</b> is the price at the point where the demand and supply curves intersect.<br>3) If the absolute value of the price elasticity of demand is greater than 1 (|E| &gt; 1), demand is called <b>inelastic</b>.<br>4) The law of supply: when the price rises, producers increase the quantity supplied.</p></div>
 
   <div class="w-trials" data-title="Trial work: check the AI draft"><script type="application/json">
-  [{"t":"1-band","task":"<p>Read paragraph 1 of the article: \"As price increases, so does demand\".</p>","predict":{"q":"Is that definition correct?","o":["To‘g‘ri","False: As price increases, quantity demanded decreases","True for high-value goods only","Valid for services only"],"a":1},"result":"Incorrect inverse relationship","why":"The law of demand: the relationship between price and quantity demanded under no other conditions <b>reversed</b> There's a correlation. the AI has spelled it wrong in trusted tone which is why we have to check.","more":"Exceptions (such as Giffen's commodities) are discussed separately in textbooks, but the general rule is inverse."},
-   {"t":"3-band","task":"<p>3-bandni o‘qing: «|E| &gt; 1 bo‘lsa, talab noelastik».</p>","predict":{"q":"What is the correct term?","o":["|E| > 1 — elastik talab","|E| > 1 — noelastik talab","|E| > 1 — birlik elastiklik","|E| > 1 — mutlaq noelastik"],"a":0},"result":"|E| &gt; 1 — elastik talab","why":"|E| &gt; 1 — elastik, |E| &lt; 1 — noelastik, |E| = 1 — birlik elastiklik. SI atamalarni almashtirib yuborgan."},
-   {"t":"Vaqt balansi","task":"<p>The steps in the AI plan are: introduction 15, new topic 40, exercise 25, group work 20, supervision 15, and 5 minutes of reflection.</p>","predict":{"q":"What's the real problem?","o":["Total of 120 minutes Less than 80 minutes","Refleksiya ortiqcha","Not enough practice","Muammo yo‘q"],"a":0},"result":"Jami 120 daqiqa","why":"The AI doesn't always follow the constraints, so a teacher can redistribute time: say 20 minutes for new material, 15 minutes for group work."}]
+  [{"t":"1-band","task":"<p>Read item 1 of the draft: “when the price rises, the quantity demanded also rises.”</p>","predict":{"q":"Is this definition correct?","o":["Correct","Wrong: if the price rises, the quantity demanded falls","Correct only for expensive goods","Correct only for services"],"a":1},"result":"Wrong: the relationship is inverse","why":"The law of demand: other things being equal, there is an <b>inverse</b> relationship between price and quantity demanded. AI wrote the error in a confident tone, which is exactly why checking is essential.","more":"Exceptions (for example, Giffen goods) are discussed separately in textbooks, but the general law is an inverse relationship."},
+   {"t":"3-band","task":"<p>Read item 3: “if |E| &gt; 1, demand is inelastic.”</p>","predict":{"q":"Which is the correct term?","o":["|E| > 1 — elastic demand","|E| > 1 — inelastic demand","|E| > 1: unit elasticity","|E| > 1 — perfectly inelastic"],"a":0},"result":"|E| &gt; 1 — elastic demand","why":"|E| &gt; 1: elastic, |E| &lt; 1: inelastic, |E| = 1: unit elasticity. AI swapped the terms."},
+   {"t":"Vaqt balansi","task":"<p>Stages in the AI plan: introduction 15, new topic 40, practice 25, group work 20, check 15, reflection 5 minutes.</p>","predict":{"q":"What is the main problem?","o":["120 minutes in total: it does not fit into 80 minutes","Reflection is unnecessary","There is not enough practice","There is no problem"],"a":0},"result":"Jami 120 daqiqa","why":"AI does not always keep to constraints. The teacher reallocates the time: for example, cuts the new topic to 20 and group work to 15 minutes."}]
   </script></div>
 
   <h3>Simulator: collaborative lesson planner</h3>
@@ -765,31 +765,31 @@ Cheklovlar: jami aynan 80 daqiqa; har bosqichda talaba faol bo‘lsin;
   <p>The tasks are arranged from easy to hard. Complete each and check the result.</p>
 
   <div class="w-match" data-title="1. Task — who does it?" data-desc="Match each task with the most suitable performer in the cooperation model."><script type="application/json">
-  [["Determining the purpose of a lesson and learning outcomes","Teacher (in agreement with the program and department)"],["Preparation of 30 three-level exercise drafts","SI"],["Comparing the definitions given by AI with textbooks","Teacher and student"],["Immediately comment on each attempt during the exercise","SI-tutor"],["Final assessment and review of appeal","Teacher (with the appeal commission)"],["Declare where AI is used in their work","Student"]]
+  [["Setting the lesson goal and learning outcomes","The teacher (in line with the course syllabus and the department)"],["Preparing drafts of 30 exercises at three levels","SI"],["Comparing AI’s definitions with the textbook","Teacher and student"],["Giving immediate feedback on each attempt during practice","SI-tutor"],["Giving the final grade and reviewing appeals","The teacher (with the appeals committee)"],["Declaring where AI was used in one’s own work","Student"]]
   </script></div>
 
   <div class="w-quiz" data-title="2. Prompt workshop" data-desc="Choose the most effective prompt for each situation."><script type="application/json">
-  [{"q":"What's the best prompt to get a lesson plan review from an AI?","o":["\"You're an economics methodist. 1st course, 30 students, 80 minutes, subject: Supply and demand. The six-step plan is in the form of a table: stage, minute, activity, leader. A total of 80 minutes, weaving statistics\".","Write the lesson plan","Tell us all about supply and demand","Create the best lesson plan, as long as possible"],"a":0,"e":"There are roles, contexts, tasks, formats and constraints the result is clear and easy to check."},
-   {"q":"What is the best instruction for students to set up an AI tutor?","o":["Don't say the answer right away: ask a guiding question first, and if they make a mistake, give them a hint.","Write a complete answer to each question","Just answer True or False","Write homework for the student"],"a":0,"e":"Sokratik rejim talabani o‘ylashga majbur qiladi; tayyor javob esa o‘rganishni qisqartiradi."},
-   {"q":"When asking an AI a test question, what additional requirement will increase quality the most?","o":["For each question , give the correct answer and explain why the other options are wrong","Make the questions difficult","Write 50 questions","Write the questions in English"],"a":0,"e":"Notes allow the teacher to quickly review a question and give feedback to the student."}]
+  [{"q":"Which prompt is best for getting a draft lesson plan from AI?","o":["“You are an economics teaching methodologist. 1st year, 30 students, 80 minutes, topic: Demand and supply. A 6-stage plan as a table: stage, minutes, activity, leader. 80 minutes in total, do not invent statistics.”","“Write a lesson plan”","“Tell me everything about demand and supply”","“Make the best lesson plan, as long as possible”"],"a":0,"e":"It has a role, context, task, format and constraints: the result is precise and easy to check."},
+   {"q":"Which instruction for setting up an AI tutor for students helps learning more?","o":["“Do not give the answer at once: first ask the student a guiding question, and if they err, give a hint”","“Write a full solution to every question”","“Answer only ‘correct’ or ‘wrong’”","“Write the student’s homework for them”"],"a":0,"e":"Socratic mode makes the student think; a ready answer cuts learning short."},
+   {"q":"When asking AI for test questions, which extra requirement improves quality the most?","o":["“For each question, explain the correct answer and why the other options are wrong”","“Make the questions difficult”","“Write 50 questions”","“Write the questions in English”"],"a":0,"e":"Explanations let the teacher check a question quickly and give the student feedback."}]
   </script></div>
 
   <div class="w-quiz" data-title="3. Editor-in-chief: find AI's errors" data-desc="Identify the errors in study material prepared by AI."><script type="application/json">
-  [{"q":"SI: The law of demand says that as price increases, so does the quantity demanded.","o":["Unless other conditions change, quantity demanded decreases as price increases.","Supply decreases as price increases","Price does not affect demand","Demand decreases only when income increases"],"a":0,"e":"The inverse relationship between price and quantity demanded."},
-   {"q":"SI: \"A shortage occurs when the market price is above the equilibrium price\".","o":["Taqchillik narx muvozanatdan past bo‘lganda yuzaga keladi; yuqori narxda ortiqcha taklif bo‘ladi","Inequality is always in balance","Xato yo‘q","Deficit only exists when the government sets the price"],"a":0,"e":"Past narxda talab miqdori taklifdan oshadi — taqchillik; yuqori narxda esa ortiqcha (profitsit)."},
-   {"q":"In an AI example: \"The price of tomatoes in Uzbekistan will increase by 3.7 times by 2025\". What should a teacher do?","o":["Raqamni rasmiy manbada tekshiradi; tasdiqlanmasa, olib tashlaydi yoki «shartli raqam» deb belgilaydi","The number is clearly visible leaves","Rounds the number 4 times","Asks students to memorize the number"],"a":0,"e":"Unsourced exact statistics can be a sign of hallucination. An unchecked number is not part of the lesson."}]
+  [{"q":"AI: “According to the law of demand, when the price rises, the quantity demanded rises.” Which is the correct edit?","o":["Other things being equal, when the price rises, the quantity demanded falls","When the price rises, the quantity supplied falls","Price does not affect demand","Demand falls only when income rises"],"a":0,"e":"An inverse relationship between price and quantity demanded."},
+   {"q":"AI: “A shortage of goods on the market arises when the price is above the equilibrium price.” What is the error?","o":["A shortage arises when the price is below equilibrium; at a high price there is excess supply","A shortage always exists at equilibrium","There is no error","A shortage happens only when the state sets the price"],"a":0,"e":"At a low price the quantity demanded exceeds supply: a shortage; at a high price there is a surplus."},
+   {"q":"In an AI example: “In Uzbekistan in 2025 tomato prices rose exactly 3.7 times.” What should the teacher do?","o":["Check the figure in an official source; if it is not confirmed, remove it or mark it as a “hypothetical figure”","The figure looks precise, so keep it","Round the figure up to 4 times","Ask students to memorise the figure"],"a":0,"e":"A precise statistic without a source may be a sign of hallucination. An unchecked figure does not go into a lesson."}]
   </script></div>
 
   <div class="w-order" data-title="4. A collaborative lesson scenario" data-desc="Put in the correct order the stages of preparing and teaching a lesson with AI."><script type="application/json">
-  ["Teacher sets goals and learning outcomes","Obtain a blueprint from the AI with an explicit prompt","The teacher checks and corrects the balance of facts and time","Prepares AI-level exercises and test options","In class , students practice with an AI tutor and discuss in a group","Teacher evaluates the results of mini-surveillance","The lesson ends with a reflection and declaration of the SI"]
+  ["The teacher sets the goal and learning outcomes","A draft plan is obtained from AI with a clear prompt","The teacher checks facts and time balance and corrects them","AI prepares graded exercises and test versions","In class students practise with an AI tutor and discuss in groups","The teacher assesses the mini-check results","The lesson ends with reflection and an AI declaration"]
   </script></div>
 
   <div class="w-tf" data-title="5. Academic integrity: cases"><script type="application/json">
-  [{"s":"The student discussed the essay plan with the AI, wrote the text himself and indicated this in a declaration.","a":true,"e":"Permissioned and open access is the norm of this collaborative model."},
-   {"s":"A student submits a text written by an AI on his behalf, without declaration, and it's a violation of academic integrity.","a":true,"e":"It's disingenuous to claim someone else's work (including AI) as your own."},
-   {"s":"The teacher gave the student a 0 without an interview because the AI detector was 90% SI.","a":false,"e":"The detectors are unreliable. We need more evidence and the student's explanation."},
-   {"s":"And the teacher used a test that was created by an AI without actually testing it, but the responsibility is still on the teacher.","a":true,"e":"The teacher is ultimately responsible for the accuracy of the material, regardless of who the medium may be."},
-   {"s":"The rules for using AI should be the same in every task.","a":false,"e":"The rules vary depending on the purpose of the task: some are prohibited, others are encouraged."}]
+  [{"s":"A student discussed the essay outline with AI, wrote the text themselves and stated this in the declaration. This is not a violation (if the assignment permits it).","a":true,"e":"Permitted and openly stated use is the norm of the co-teaching model."},
+   {"s":"A student submitted AI-written text under their own name without a declaration. This breaches academic integrity.","a":true,"e":"Presenting another’s work (including AI’s) as one’s own is a breach of integrity."},
+   {"s":"Because an AI detector said “90% AI”, the teacher gave a student 0 without talking to them. This is a fair approach.","a":false,"e":"Detectors are unreliable. Additional evidence and the student’s explanation are needed."},
+   {"s":"The teacher used an AI-prepared test in an exam without checking it. The responsibility is still the teacher’s.","a":true,"e":"Whatever the tool, the teacher is responsible for the correctness of the material."},
+   {"s":"The rules for using AI must be the same for every assignment.","a":false,"e":"Rules differ by the aim of the assignment: forbidden in some work, encouraged in other. What matters is stating it clearly in advance."}]
   </script></div>
 
   <div class="card">
@@ -842,9 +842,9 @@ Cheklovlar: jami aynan 80 daqiqa; har bosqichda talaba faol bo‘lsin;
   </div>
   <script>
   (function(){
-    var PH=[["Entry and motivation",10,"o","yoq"],["Explanation of the new topic",20,"o","yoq"],["Amaliy mashq",20,"h","tutor"],["Group work and discussion",15,"t","yoq"],["Mini-nazorat",10,"h","test"],["Reflection and homework",5,"o","yoq"]];
-    var LD=[["o","Teacher"],["h","Collaboration: teacher + AI"],["t","Talabalar (guruh)"],["ai","SI-tutor (mustaqil)"]];
-    var TL=[["yoq","There is no SI tool"],["tutor","SI-tutor / chatbot"],["test","Test generatori"],["anal","Analitika paneli"],["vizual","Graphics / visual generator"]];
+    var PH=[["Introduction and motivation",10,"o","yoq"],["Explaining the new topic",20,"o","yoq"],["Practical exercise",20,"h","tutor"],["Group work and discussion",15,"t","yoq"],["Mini-test",10,"h","test"],["Reflection and homework",5,"o","yoq"]];
+    var LD=[["o","Teacher"],["h","Collaboration: teacher + AI"],["t","Students (group)"],["ai","AI tutor (independent)"]];
+    var TL=[["yoq","No AI tool"],["tutor","SI-tutor / chatbot"],["test","Test generator"],["anal","Analytics dashboard"],["vizual","Chart / visual generator"]];
     var COL=["#F59E0B","#60A5FA","#10B981","#8B5CF6","#EF4444","#14B8A6"];
     function sel(opts,val){ var s=document.createElement("select"); opts.forEach(function(o){ var e=document.createElement("option"); e.value=o[0]; e.textContent=o[1]; if(String(o[0])===String(val)) e.selected=true; s.appendChild(e); }); return s; }
     function make(id,boss,start){
@@ -852,7 +852,7 @@ Cheklovlar: jami aynan 80 daqiqa; har bosqichda talaba faol bo‘lsin;
       var st=start.map(function(p){return p.slice(1);});
       var wrap=document.createElement("div"); wrap.className="a13-wrap";
       var tb=document.createElement("table"); tb.className="a13-tb";
-      var hr=document.createElement("tr"); ["Bosqich","Daqiqa","Yetakchi","SI vositasi"].forEach(function(h){ var th=document.createElement("th"); th.textContent=h; hr.appendChild(th); }); tb.appendChild(hr);
+      var hr=document.createElement("tr"); ["Stage","Daqiqa","Yetakchi","AI tool"].forEach(function(h){ var th=document.createElement("th"); th.textContent=h; hr.appendChild(th); }); tb.appendChild(hr);
       var mins=[]; for(var m=0;m<=40;m+=5) mins.push([m,m+" daq"]);
       PH.forEach(function(p,i){
         var tr=document.createElement("tr"), td=document.createElement("td"); td.textContent=(i+1)+". "+p[0]; tr.appendChild(td);
@@ -865,8 +865,8 @@ Cheklovlar: jami aynan 80 daqiqa; har bosqichda talaba faol bo‘lsin;
       var fb=document.createElement("ul"); fb.className="a13-fb"; root.appendChild(fb);
       var bx=null; if(boss){ bx=document.createElement("div"); bx.className="a13-boss"; root.appendChild(bx); }
       else {
-        var bt=document.createElement("button"); bt.type="button"; bt.className="a13-btn"; bt.textContent="↺ Boshlang‘ich holat"; bt.onclick=function(){ root.innerHTML=""; make(id,boss,start); };
-        var bn=document.createElement("button"); bn.type="button"; bn.className="a13-btn"; bn.style.marginLeft="8px"; bn.textContent="⭐ Show the sample plan"; bn.onclick=function(){ root.innerHTML=""; make(id,boss,PH); };
+        var bt=document.createElement("button"); bt.type="button"; bt.className="a13-btn"; bt.textContent="↺ Initial state"; bt.onclick=function(){ root.innerHTML=""; make(id,boss,start); };
+        var bn=document.createElement("button"); bn.type="button"; bn.className="a13-btn"; bn.style.marginLeft="8px"; bn.textContent="⭐ Show sample plan"; bn.onclick=function(){ root.innerHTML=""; make(id,boss,PH); };
         root.appendChild(bt); root.appendChild(bn);
       }
       function draw(){
@@ -874,22 +874,22 @@ Cheklovlar: jami aynan 80 daqiqa; har bosqichda talaba faol bo‘lsin;
         st.forEach(function(r){ tot+=r[0]; if(r[1]==="ai"||r[1]==="h"||r[2]!=="yoq") ait+=r[0]; });
         tl.innerHTML=""; st.forEach(function(r,i){ if(!r[0]) return; var s=document.createElement("span"); s.style.width=(r[0]/Math.max(tot,80)*100)+"%"; s.style.background=COL[i]; s.textContent=r[0]; s.title=PH[i][0]; tl.appendChild(s); });
         var share=tot?Math.round(ait/tot*100):0;
-        if(tot===80){ pts+=15; } else f.push("✕ Jami vaqt "+tot+" minute should be exactly 80 (−15).");
-        if(share>=20&&share<=60){ pts+=15; } else if(share<20){ pts+=5; f.push("ℹ SI ulushi "+share+"% is underutilized (−10)."); } else f.push("⚠ SI ulushi "+share+"% of the class is on screen (−15).");
-        var r2=st[1]; if(r2[1]==="o"||r2[1]==="h") pts+=15; else if(r2[1]==="ai"){ pts+=3; f.push("The new topic has been fully delegated to AI: error and motivational risk (−12)."); } else { pts+=8; f.push("i Only the students are learning the new subject The teacher should guide (−7)."); }
-        var r3=st[2]; if(r3[2]==="tutor"||r3[1]==="h"||r3[1]==="ai") pts+=15; else { pts+=7; f.push("i The AI-tutor allowed personalization in a practical exercise (−8)."); }
-        var r4=st[3]; if((r4[1]==="t"||r4[1]==="h")&&r4[0]>=10) pts+=10; else f.push("No group discussion or less than 10 minutes (−10).");
-        var r5=st[4]; if(r5[0]>=5&&(r5[1]==="o"||r5[1]==="h")){ pts+=10; if(r5[2]==="test"||r5[2]==="anal") pts+=5; else f.push("i The test generator or analytics saved time in the control (−5)."); } else f.push("No control or evaluation given to SI/students (−15).");
-        var r6=st[5]; if(r6[0]>=5&&(r6[1]==="o"||r6[1]==="h")) pts+=15; else f.push("Reflection should be at least 5 minutes and with the teacher present (−15).");
+        if(tot===80){ pts+=15; } else f.push("✕ Jami vaqt "+tot+" minutes: it must be exactly 80 (−15).");
+        if(share>=20&&share<=60){ pts+=15; } else if(share<20){ pts+=5; f.push("ℹ Share of AI "+share+"%: the opportunity is underused (−10)."); } else f.push("⚠ Share of AI "+share+"%: the lesson has become screen-dependent (−15).");
+        var r2=st[1]; if(r2[1]==="o"||r2[1]==="h") pts+=15; else if(r2[1]==="ai"){ pts+=3; f.push("⚠ The new topic is handed over entirely to AI: risk of errors and lost motivation (−12)."); } else { pts+=8; f.push("ℹ Students are learning the new topic entirely on their own: the teacher should guide them (−7)."); }
+        var r3=st[2]; if(r3[2]==="tutor"||r3[1]==="h"||r3[1]==="ai") pts+=15; else { pts+=7; f.push("ℹ In practice, an AI tutor would allow personalisation (−8)."); }
+        var r4=st[3]; if((r4[1]==="t"||r4[1]==="h")&&r4[0]>=10) pts+=10; else f.push("⚠ There is no group discussion or it is under 10 minutes (−10).");
+        var r5=st[4]; if(r5[0]>=5&&(r5[1]==="o"||r5[1]==="h")){ pts+=10; if(r5[2]==="test"||r5[2]==="anal") pts+=5; else f.push("ℹ A test generator or analytics would save time in the check (−5)."); } else f.push("⛔ There is no check, or assessment is handed entirely to AI/students (−15).");
+        var r6=st[5]; if(r6[0]>=5&&(r6[1]==="o"||r6[1]==="h")) pts+=15; else f.push("⚠ Reflection must be at least 5 minutes and involve the teacher (−15).");
         sc.innerHTML=""; var b=document.createElement("b"); b.textContent=pts+"/100"; sc.appendChild(b);
-        var sp=document.createElement("span"); sp.textContent="Jami: "+tot+" fraction of SI: "+share+"% · "+(pts>=85?"✅ Kuchli reja":pts>=60?"🟡 Yaxshilash mumkin":"🔴 Qayta ishlang"); sc.appendChild(sp);
-        if(!f.length) f.push("✅ All the criteria are met: AI provides speed and personalization, while humans make important decisions.");
+        var sp=document.createElement("span"); sp.textContent="Jami: "+tot+" min · AI share: "+share+"% · "+(pts>=85?"✅ Strong plan":pts>=60?"🟡 Can be improved":"🔴 Rework it"); sc.appendChild(sp);
+        if(!f.length) f.push("✅ All criteria are met: AI brings speed and personalisation, and important decisions stay with people.");
         fb.innerHTML=""; f.forEach(function(t){ var li=document.createElement("li"); li.textContent=t; fb.appendChild(li); });
         if(bx){
-          var c=[[pts>=90,"Baho ≥ 90 (hozir "+pts+")"],[st.every(function(r){return r[1]!=="ai";}),"No leading SI-tutor (independent) at any stage"],[share>=25&&share<=50,"The share of SI is 2550% (current "+share+"%)"],[r5[2]==="test"&&(r5[1]==="o"||r5[1]==="h"),"Test generator + teacher / collaboration under control"],[st[0][2]==="anal","Login analytics panel (previous theme difficulties)"],[st[3][0]>=15&&(st[3][1]==="t"||st[3][1]==="h"),"Group work of at least 15 minutes"]];
+          var c=[[pts>=90,"Score ≥ 90 (now "+pts+")"],[st.every(function(r){return r[1]!=="ai";}),"No stage is led by “AI tutor (independent)”"],[share>=25&&share<=50,"AI share 25–50% (currently "+share+"%)"],[r5[2]==="test"&&(r5[1]==="o"||r5[1]==="h"),"Test generator + teacher/collaboration in the check"],[st[0][2]==="anal","Analytics dashboard in the introduction (difficulties from the last topic)"],[st[3][0]>=15&&(st[3][1]==="t"||st[3][1]==="h"),"Group work at least 15 minutes"]];
           bx.innerHTML=""; var ok=c.every(function(x){return x[0];});
           c.forEach(function(x){ var d=document.createElement("div"); d.textContent=(x[0]?"✅ ":"✕ ")+x[1]; bx.appendChild(d); });
-          var d2=document.createElement("div"); d2.style.fontWeight="700"; d2.style.marginTop="6px"; d2.textContent=ok?"The conditions of the judges are met! Now write a 3-sentence justification.":"The conditions of the referees have not yet been fully met."; bx.appendChild(d2);
+          var d2=document.createElement("div"); d2.style.fontWeight="700"; d2.style.marginTop="6px"; d2.textContent=ok?"🏆 The judges’ conditions are met! Now write a 3-sentence justification.":"The judges’ conditions are not yet fully met."; bx.appendChild(d2);
         }
       }
       draw();
@@ -904,11 +904,11 @@ Cheklovlar: jami aynan 80 daqiqa; har bosqichda talaba faol bo‘lsin;
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"What is the most appropriate role for AI in a collaborative model?","o":["Rapid preparation of level practice and test drills","Determining the purpose of science","Putting the final score","Review the appeal"],"a":0,"e":"Hajm va tezlik — SI; maqsad, baho va apellyatsiya — o‘qituvchi."},
-   {"q":"Which row is the complete set of components for a good prompt?","o":["Role, context, purpose, format and restrictions","Theme name only","Theme and fastest word","Faqat format"],"a":0,"e":"This makes the five-point outcome more specific and easier to test."},
-   {"q":"What do you do when you encounter an unsourced, accurate statistic in an AI blackmail?","o":["Verified in official source, removed if not verified or marked as conditional","O‘zgarishsiz qoldiriladi","Yaxlitlanadi","Talabalarga yodlatiladi"],"a":0,"e":"The unchecked number could be a hallucination."},
-   {"q":"What is a reasonable range (according to the planner ' s criteria) for AI participation in an 80-minute collaborative class ?","o":["Taxminan 20–60%","0%","100%","90% dan ko‘p"],"a":0,"e":"Juda kam — imkoniyat boy beriladi; juda ko‘p — jonli muloqot yo‘qoladi."},
-   {"q":"What is the best solution if there are students in a group who don't have devices?","o":["Working in pairs, including auditorium computers and paper alternatives","Release them from the class","Requiring independent work with only the AI-tutor","Rate them down"],"a":0,"e":"The partnership model needs to provide equality of opportunity."}]
+  [{"q":"Which is the most suitable task for AI in the co-teaching model?","o":["Quickly drafting graded exercises and tests","Setting the goal of the course","Giving the final grade","Reviewing appeals"],"a":0,"e":"Volume and speed belong to AI; goals, grades and appeals to the teacher."},
+   {"q":"Which line gives all the components of a good prompt?","o":["Role, context, task, format, constraints","Only the topic name","The topic and the word “faster”","Only the format"],"a":0,"e":"These five make the result precise and easy to check."},
+   {"q":"What should be done if an AI draft contains a precise statistic without a source?","o":["Check it in an official source; if unconfirmed, remove it or mark it “hypothetical”","Leave it unchanged","Yaxlitlanadi","Have students memorise it"],"a":0,"e":"An unchecked figure may be a hallucination."},
+   {"q":"What is a reasonable range for the AI share in an 80-minute co-taught lesson (by the planner’s criterion)?","o":["About 20–60%","0%","100%","More than 90%"],"a":0,"e":"Too little and an opportunity is lost; too much and live interaction disappears."},
+   {"q":"If some students in a group have no device, what is the most correct solution?","o":["Plan pair work, classroom computers and a paper alternative","Excuse them from the lesson","Require independent work only with an AI tutor","Give them a low grade"],"a":0,"e":"The co-teaching model must ensure equal opportunity."}]
   </script></div>
 </section>
 
@@ -936,7 +936,7 @@ Cheklovlar: jami aynan 80 daqiqa; har bosqichda talaba faol bo‘lsin;
     <li>Write a sample AI declaration for your lesson.</li>
   </ol>
   <div class="w-variant" data-title="Individual task: scenario topic"><script type="application/json">
-  ["Demand elasticity and its types","Inflation and its types","Money and its Functions","Production costs: constant and variable","Market structures: competition and monopoly","Gross domestic product (GDP) and methods of calculating it","Unemployment and its types","Taxes and types of taxes","Banking system and tasks of the Central bank","Credit and Interest Rate","E-commerce models (B2B, B2C and C2C)","Compiling a business plan for small businesses"]
+  ["Elasticity of demand and its types","Inflation and its types","Money and its functions","Production costs: fixed and variable","Market structures: competition and monopoly","Gross domestic product (GDP) and methods of calculating it","Unemployment and its types","Taxes and types of tax","The banking system and the functions of the Central Bank","Credit and the interest rate","E-commerce models (B2B, B2C, C2C)","Drawing up a business plan for a small business"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1169,7 +1169,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1280,7 +1280,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

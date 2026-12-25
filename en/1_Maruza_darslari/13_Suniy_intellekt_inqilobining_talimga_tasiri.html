@@ -660,16 +660,16 @@ code{color:var(--accent)}
   <p class="lead-p">First try to recall the meaning of the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"Personalized learning","d":"Content, pace, exercises and support are tailored to each student's level, interests and mistakes."},
-   {"t":"Adaptive education system (adaptive learning)","d":"It's a software platform that automatically selects the difficulty and topic of the next assignment by analyzing the student's answers."},
-   {"t":"AI-tutor (AI tutor) is a","d":"It's an AI assistant that interacts with the student, answers questions, asks guiding questions and explains."},
-   {"t":"Learning analytics","d":"Collect, analyze and improve education based on data about student learning."},
-   {"t":"Early warning system","d":"It's a system that predicts students who are at risk of dropping out based on duration, grades and activity data."},
-   {"t":"Formativ baholash","d":"It differs from summative evaluation, which is the process of giving ongoing assessments and feedback to improve learning outcomes."},
-   {"t":"Bloom ' s problem of 2 sigma","d":"B. Bloom (1984): yakka repetitor bilan o‘qigan talabalar oddiy sinfdagilardan o‘rtacha taxminan 2 standart chetlanishga yaxshiroq natija ko‘rsatgan; muammo — buni ommaviy va arzon qilish."},
-   {"t":"Academic integrity","d":"The principle of autonomy in learning, citing sources and not making someone else's work (including AI) their own."},
-   {"t":"Human-in the loop control","d":"The process by which an important decision (price, exclusion, recommendation) is reviewed and approved by a human despite being suggested by an AI."},
-   {"t":"The digital divide","d":"Qurilma, internet va raqamli ko‘nikmalarga ega bo‘lish imkoniyatidagi farq; SI ta’limi bu farqni kamaytirishi ham, kuchaytirishi ham mumkin."}
+   {"t":"Personalised learning","d":"Learning in which content, pace, exercises and support are adapted to each student’s level, interests and mistakes."},
+   {"t":"Adaptive learning system","d":"A software platform that analyses a student’s answers and automatically chooses the difficulty and topic of the next task."},
+   {"t":"AI tutor","d":"An AI assistant that talks with a student, answers questions, asks guiding questions and explains."},
+   {"t":"Learning analytics","d":"Collecting and analysing data about students’ learning activity and improving teaching on that basis."},
+   {"t":"Early warning system","d":"A system that identifies in advance students at risk of dropping out, based on attendance, grade and activity data."},
+   {"t":"Formative assessment","d":"Ongoing assessment and feedback given during learning in order to improve results. It differs from final (summative) assessment."},
+   {"t":"Bloom’s “2 sigma” problem","d":"B. Bloom (1984): students taught by a one-to-one tutor performed on average about 2 standard deviations better than those in an ordinary class; the problem is making this mass-scale and cheap."},
+   {"t":"Academic integrity","d":"The principle of working independently in study, citing sources and not presenting another’s work (including AI’s) as one’s own."},
+   {"t":"Human oversight (human-in-the-loop)","d":"A procedure where even if AI proposes an important decision (grade, expulsion, recommendation), a person reviews and confirms it."},
+   {"t":"Digital divide","d":"The difference in access to devices, the Internet and digital skills; AI in education may either narrow or widen it."}
   ]
   </script></div>
 </section>
@@ -742,9 +742,9 @@ code{color:var(--accent)}
         c[k]++; cells[i].className="m13-st "+["m13-g","m13-a","m13-r","m13-v"][k];
       });
       for(var j=0;j<4;j++) document.getElementById("m13-k"+(j+1)).textContent=c[j];
-      var m=["Here's a snapshot: no matter what the value is, part of the group gets bored and part of the group gets left behind.",
-             "The AI assigns everyone a task that is at their own level, eliminating the feeling of boredom and confusion, but also reducing motivation for some students who are alone in front of a screen because the AI doesn't understand them.",
-             "Hybrid model: the AI coordinates training and explanation, while the teacher spends his free time dealing with students who are less motivated and discussing."][mode];
+      var m=["One pace: whatever value you choose, part of the group gets bored and part falls behind. The teacher adjusts to the “average student”.",
+             "AI gives everyone a task at their own level — boredom and getting lost almost disappear. But some students left alone at the screen lose motivation: AI does not “sense” them.",
+             "Hybrid model: AI adapts practice and explanation, while the teacher spends the freed time on students with falling motivation and on discussion. The best result comes from people and AI together."][mode];
       document.getElementById("m13-msg").textContent=m;
     }
     root.querySelectorAll("button").forEach(function(b){ b.onclick=function(){ mode=+b.getAttribute("data-m"); root.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b);}); draw(); }; });
@@ -804,10 +804,10 @@ code{color:var(--accent)}
   <p>The most important lesson of this chain: <b>technology is fast, institutions are slow</b>. A chatbot reached millions of users within a few months, but rewriting curricula, assessment rules and academic integrity regulations takes years. It is during this “lag” that most problems arise (plagiarism, confusion, bans).</p>
 
   <div class="w-tf" data-title="Quick check: Topic 13.1"><script type="application/json">
-  [{"s":"In Bloom's 2 sigma study, students who studied with a solo tutor performed significantly better than those in the regular classroom.","a":true,"e":"The average score was about two standard deviations higher, but the problem is the cost of making it public."},
-   {"s":"AI is impacting education mainly because it's making classrooms cheaper.","a":false,"e":"The main effect is that the marginal cost of explanation, feedback and personal support decreases."},
-   {"s":"In the age of AI, critical thinking and source-checking skills are becoming increasingly valued.","a":true,"e":"And as it becomes cheaper to create content, the cost of evaluating, verifying and using it responsibly also increases."},
-   {"s":"An adaptive system that relies solely on AI automatically maintains the motivation of all students.","a":false,"e":"Motivation, trust and social interaction are the strengths of a human teacher, which is why we recommend a hybrid model."}]
+  [{"s":"In Bloom’s “2 sigma” study, students with a one-to-one tutor performed much better than those in an ordinary class.","a":true,"e":"The average result was about two standard deviations higher. The problem is that doing this at scale is expensive."},
+   {"s":"AI is affecting education mainly because it has made classrooms cheaper.","a":false,"e":"The main effect is that the marginal cost of explanation, feedback and personal help has fallen."},
+   {"s":"In the AI era the value of critical thinking and source checking is rising.","a":true,"e":"The cheaper it becomes to create text, the more valuable it is to assess, verify and use it responsibly."},
+   {"s":"An adaptive system relying only on AI will automatically keep all students motivated.","a":false,"e":"Motivation, trust and social interaction are the human teacher’s strengths. That is why the hybrid model is recommended."}]
   </script></div>
 </section>
 
@@ -902,16 +902,16 @@ code{color:var(--accent)}
   (function(){
     var root=document.getElementById("m13-kurs"); if(!root) return;
     var C=[
-      ["Purpose of the subject and study results",[0,0,0],[0,5,5],[0,2,9]],
-      ["📚 O‘quv materiallari",[0,14,20],[0,8,12],[0,2,6]],
-      ["Exercises and practices",[0,14,22],[0,15,24],[0,1,4]],
-      ["🕒 Mustaqil ta’lim",[0,10,16],[0,14,20],[0,3,9]],
-      ["Current evaluation and feedback",[0,14,22],[0,12,16],[0,3,10]],
-      ["🎓 Yakuniy baholash",[0,8,14],[0,0,0],[0,4,24]],
-      ["👁 Teacher supervision and ethics",[0,0,0],[0,0,0],[0,6,30]]
+      ["🎯 Course aim and learning outcomes",[0,0,0],[0,5,5],[0,2,9]],
+      ["📚 Learning materials",[0,14,20],[0,8,12],[0,2,6]],
+      ["🧩 Exercises and practice",[0,14,22],[0,15,24],[0,1,4]],
+      ["🕒 Independent study",[0,10,16],[0,14,20],[0,3,9]],
+      ["📝 Ongoing assessment and feedback",[0,14,22],[0,12,16],[0,3,10]],
+      ["🎓 Summative assessment",[0,8,14],[0,0,0],[0,4,24]],
+      ["👁 Teacher oversight and ethics",[0,0,0],[0,0,0],[0,6,30]]
     ];
     var P=[[0,1,1,1,0,0,0],[0,1,2,2,1,1,0],[2,2,2,2,2,2,2]];
-    var st=[0,1,2,2,1,1,0], rows=document.getElementById("m13-rows"), L=["Faqat inson","AI + human verification","SI mustaqil"];
+    var st=[0,1,2,2,1,1,0], rows=document.getElementById("m13-rows"), L=["Human only","AI + human approval","AI on its own"];
     C.forEach(function(c,i){
       var r=document.createElement("div"); r.className="m13-row";
       var s=document.createElement("span"); s.textContent=c[0]; r.appendChild(s);
@@ -926,12 +926,12 @@ code{color:var(--accent)}
       t=Math.min(100,Math.round(t/1.1)); p=Math.min(100,Math.round(p/0.97)); x=Math.min(100,x); h=Math.min(100,Math.round(h/0.98));
       [t,p,x,h].forEach(function(v,i){ document.getElementById("m13-d"+i).textContent=v; document.getElementById("m13-b"+i).style.width=v+"%"; });
       var w=[];
-      if(st[0]===2) w.push("The purpose of science is not determined by AI: it's the department and faculty (qualification requirements, science curriculum).");
-      if(st[5]===2) w.push("The final score given to the full AI: who is responsible if it's wrong?");
-      if(st[6]===2) w.push("Human control is removed: errors and biases in the system are not noticed by anyone.");
-      if(st[1]===2) w.push("Materials are placed without checking: the SI gallyutsination (texture fact) reaches the student directly.");
-      if(st.every(function(v){return v===0;})) w.push("AI is not being used at all: low risk, but the potential for personalization and time savings are being ignored.");
-      if(!w.length) w.push(x<=25&&t>=45?"✅ Balanced design: AI enhances practice and reasoning, leaving the important decisions to humans.":"It's not that bad, but to increase the amount of time you save, try increasing the role of AI in training and independent learning.");
+      if(st[0]===2) w.push("⚠ AI does not set the course aim: that is the authority of the department and the teacher (qualification requirements, syllabus).");
+      if(st[5]===2) w.push("⛔ The final grade is given entirely to AI: who answers if it is wrong? A problem of appeals and fairness.");
+      if(st[6]===2) w.push("⛔ Human oversight has been removed: nobody will notice errors and bias in the system.");
+      if(st[1]===2) w.push("⚠ Materials are posted without checking: AI “hallucinations” (made-up facts) reach students directly.");
+      if(st.every(function(v){return v===0;})) w.push("ℹ AI is not used at all: the risk is low, but the chance to personalise and save time is lost.");
+      if(!w.length) w.push(x<=25&&t>=45?"✅ Balanced design: AI strengthens practice and feedback, important decisions stay with people.":"ℹ Not bad. To save more time, try strengthening AI’s role in exercises and independent study.");
       var u=document.getElementById("m13-warn"); u.innerHTML=""; w.forEach(function(s){ var li=document.createElement("li"); li.textContent=s; u.appendChild(li); });
     }
     root.querySelectorAll(".m13-pre button").forEach(function(b){ b.onclick=function(){ st=P[+b.getAttribute("data-p")].slice(); draw(); }; });
@@ -957,7 +957,7 @@ code{color:var(--accent)}
     <li><div class="st-title">Scaling up and monitoring</div><p>Spread the successful experience to other subjects, monitor continuously and keep the rules up to date.</p></li>
   </ol>
   <div class="w-order" data-title="Put the stages in order" data-desc="Arrange the stages of introducing AI at a university in the correct sequence."><script type="application/json">
-  ["Study of the current situation (audit)","Development of a regulation on the use of AI","O‘qituvchilarni o‘qitish","Carrying out a pilot project","Evaluation of results based on data","Extension and continuous monitoring"]
+  ["Study the current situation (audit)","Draw up regulations on AI use","Train teachers","Run a pilot project","Evaluate the results on the basis of data","Scale up and monitor continuously"]
   </script></div>
 
   <h3>Risks and how to reduce them</h3>
@@ -972,10 +972,10 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-trials" data-title="Cases: make your prediction"><script type="application/json">
-  [{"t":"Erta ogohlantirish","task":"<p>The university system classified Bobur, a sophomore, as being at high risk of dropping out: the duration has fallen sharply in the last 3 weeks.</p>","predict":{"q":"What's the right next step?","o":["Automatic alert letter and suspension of scholarship","The curator talks to Bobur and asks why","Do nothing There may be a system error","Publish information to the group"],"a":1},"result":"Kurator suhbati","why":"System only <b>the signal</b> It could be a disease, it could be a family problem, or it could be work-related.","more":"Bunday tizimlarda «noto‘g‘ri signal» (false positive) ham bo‘ladi; shuning uchun avtomatik jazo qo‘llanmaydi."},
-   {"t":"SI-tutor rejimi","task":"<p>Kafedra iqtisodiyot nazariyasi fani uchun SI-tutor sozlamoqda. Ikki variant: (A) savolga darhol to‘liq javob beradi; (B) avval yo‘naltiruvchi savol berib, talabani yechimga olib boradi.</p>","predict":{"q":"Which one is the most effective to learn?","o":["A — vaqt tejaladi","B student thinks for himself","Both are the same","Hech biri"],"a":1},"result":"B varianti","why":"Ready answers are faster, but learning is an active thought process."},
-   {"t":"Detektor","task":"<p>The SI detector identifies Malika's essay as written by 87% AI.</p>","predict":{"q":"What should a teacher do?","o":["Immediately set to 0","Requesting and checking in-text by voice","Test the detector again in another program and trust that result","Ignore the task"],"a":1},"result":"Additional evidence and interview","why":"Detectors are unreliable and can misidentify human text, so a fair decision is based on multiple pieces of evidence and the student's own interpretation."},
-   {"t":"Digital divide","task":"<p>The faculty made it mandatory for all homework to be done through an AI platform, and four of the students in our group don't have Internet at home.</p>","predict":{"q":"What's the problem with this decision?","o":["Platforma qimmat","The equality of opportunity is broken","The SI gives an incorrect answer","There is no problem"],"a":1},"result":"Imkoniyat tengligi","why":"And it's going to exacerbate the inequality in education when technology is not equally available."}]
+  [{"t":"Early warning","task":"<p>The university system flagged second-year student Bobur as “at high risk of dropping out”: his attendance has fallen sharply over the last 3 weeks.</p>","predict":{"q":"What is the right next step?","o":["An automatic warning letter and stopping the scholarship","The academic adviser talks with Bobur and finds out the reason","Do nothing — the system may have made a mistake","Announce the data to the group"],"a":1},"result":"Kurator suhbati","why":"The system only gives a <b>signal</b>. The reason may be illness, a family problem or a job. The decision is made not by data but by a person who knows the situation.","more":"Such systems also give false positives; therefore no automatic penalty is applied."},
+   {"t":"AI tutor mode","task":"<p>A department is configuring an AI tutor for economic theory. Two options: (A) it gives a full answer to a question at once; (B) it first asks a guiding question and leads the student to the solution.</p>","predict":{"q":"Which one is more effective for learning?","o":["A — it saves time","B — the student thinks for themselves","Both are the same","Hech biri"],"a":1},"result":"Option B","why":"A ready answer is faster, but learning is a process of active thinking. Guiding questions (the Socratic method) make the student think."},
+   {"t":"Detektor","task":"<p>An “AI detector” marked Malika’s essay as “87% written by AI”. Malika says she wrote the essay herself.</p>","predict":{"q":"What should the teacher do?","o":["Give 0 points at once","Ask for drafts and check through an oral conversation","Re-check the detector in another program and trust that result","Ignore the work"],"a":1},"result":"Additional evidence and a conversation.","why":"Detectors are unreliable and may wrongly flag human text too. A fair decision rests on several pieces of evidence and the student’s own explanation."},
+   {"t":"Digital divide","task":"<p>A faculty made it compulsory to submit all homework only through an AI platform. 4 students in the group have no Internet at home.</p>","predict":{"q":"What is the main problem with this decision?","o":["Platforma qimmat","Equality of opportunity is violated","AI gives wrong answers","There is no problem"],"a":1},"result":"Imkoniyat tengligi","why":"If technology is not equally available to all, it deepens inequality in education. Computer rooms and an alternative way to submit are needed."}]
   </script></div>
 </section>
 
@@ -1007,23 +1007,23 @@ code{color:var(--accent)}
     <div><span class="e">🏛</span><b>In public policy</b>The benefit of AI in education depends on infrastructure and teachers’ skills, which makes it a matter of budget priorities.</div>
   </div>
   <div class="w-match" data-title="The tool and its task"><script type="application/json">
-  [["SI-tutor","Interacts with students and explains through guiding questions"],["Adaptiv platforma","Selects the difficulty of the next exercise based on your answers"],["O‘quv analitikasi","Identifies difficult topics and at-risk students from activity data"],["Test generatori","Generates multiple question options on a topic"],["Deklaratsiya","Publicly displays how the student used AI"]]
+  [["SI-tutor","Talks with the student and explains with guiding questions"],["Adaptiv platforma","Chooses the difficulty of the next exercise based on the answers"],["Learning analytics","Identifies difficult topics and at-risk students from activity data"],["Test generator","Creates many question variants on one topic"],["Deklaratsiya","The student openly shows how they used AI"]]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 13"><script type="application/json">
-  [{"q":"What is the main economic reason why AI has such a strong impact on education?","o":["The marginal cost of interpretation and personal assistance decreases","Classrooms are cheaper","Tuition fees increased","Number of teachers increased"],"a":0,"e":"Shaxsiy yordam — ta’limning eng qimmat qismi; SI uni ommaviy va arzon qilishga imkon bermoqda."},
-   {"q":"What does Bloom's 2 sigma problem mean?","o":["A single repeater is efficient, but it's expensive to provide for everyone.","2% of students drop out","2 questions in the exam are enough","There should be 2 teachers per class"],"a":0,"e":"Yakka ta’lim natijasi o‘rtacha ~2 standart chetlanishga yuqori bo‘lgan; savol — buni ommaviy qilish."},
-   {"q":"What's the main feature of adaptive education?","o":["Adjusts the next assignment based on the student ' s answers","Gives everyone the same test","Display only video lectures","Record the duration"],"a":0,"e":"Adaptability changing content and difficulty depending on the outcome."},
-   {"q":"What are the four levels of the reconstruction model?","o":["Student, teacher, institution and state","School, lyceum, college, OTM","Lecture, practical workshop and laboratory","Computer, Internet and the Cloud"],"a":0,"e":"Change has to happen at all four of these levels simultaneously."},
-   {"q":"In a hybrid model, who is responsible for the final score?","o":["O‘qituvchi","SI tizimi","Talabaning o‘zi","Developer of the platform"],"a":0,"e":"AI can do preliminary analysis, but the final decision and appeal is a human authority."},
-   {"q":"Which of these is true about SI text detection programs?","o":["They're unreliable, and they can misidentify human text.","Ular 100% aniq","Their result could be the only evidence","They only make mistakes in English"],"a":0,"e":"For example, OpenAI stopped its detector in 2023 due to low accuracy."},
-   {"q":"What's the right thing to do if an early warning system identifies a student as \"at risk\"?","o":["A person (curator) assesses the situation and helps","The student is automatically excluded","Ignore the signal","The scholarship will be terminated immediately"],"a":0,"e":"Analitika signal beradi; sababni aniqlash va qaror — inson ishi."},
-   {"q":"In the age of AI, what skill will be especially valuable?","o":["Verifying the source and critical thinking","Moving text manually","Formulalarni yodlash","Tez yozish"],"a":0,"e":"It's cheaper to create content, but more expensive to evaluate and verify it."},
-   {"q":"What is the most effective way to maintain academic integrity?","o":["Re-design of the assignment and assessment, introduction of declaration","Ban all AI tools","Rely on detector only","Cancel the homework"],"a":0,"e":"Evaluation of the process, oral defense and open rules are more effective than prohibition."},
-   {"q":"How can AI education exacerbate digital inequality?","o":["Those without a device and internet will be excluded from the benefit","AI gives the same answer to everyone","AI only works for the elite","The number does not affect the inequality"],"a":0,"e":"If there's an unequal access, the benefits are distributed unequally."}]
+  [{"q":"What is the main economic reason AI strongly affects education?","o":["The marginal cost of explanation and personal help has fallen","Classrooms became cheaper","Textbook prices rose","The number of teachers grew"],"a":0,"e":"Personal help is the most expensive part of education; AI is making it possible to provide it widely and cheaply."},
+   {"q":"What does Bloom’s “2 sigma” problem mean?","o":["A one-to-one tutor is effective, but providing one to everyone is expensive","2 per cent of students drop out","2 questions are enough in an exam","There must be 2 teachers in a class"],"a":0,"e":"The result of one-to-one teaching was on average ~2 standard deviations higher; the question is how to make it mass-scale."},
+   {"q":"What is the main feature of an adaptive learning system?","o":["It adjusts the next task to the student’s answers","It gives everyone the same test","It only shows a video lecture","It records attendance"],"a":0,"e":"Adaptivity is changing content and difficulty according to results."},
+   {"q":"What are the four levels of the redesign model?","o":["Student, teacher, institution, state","School, academic lyceum, college, university","Lecture, practical, seminar, lab","Computer, Internet, cloud, AI"],"a":0,"e":"Change must take place at these four levels at the same time."},
+   {"q":"In the hybrid model, who is responsible for the final grade?","o":["Teacher","AI system","The student themselves","The platform developer"],"a":0,"e":"AI may do a preliminary analysis, but the final decision and appeals are a human’s authority."},
+   {"q":"Which statement about “AI text detector” programs is correct?","o":["They are unreliable and may wrongly flag human text","They are 100% accurate","Their result can serve as the only evidence","They make mistakes only in English"],"a":0,"e":"For example, OpenAI discontinued its own detector in 2023 because of low accuracy."},
+   {"q":"If an early warning system marks a student as “at risk”, what is the right step?","o":["A person (academic adviser) studies the situation and helps","The student is expelled automatically","The signal is ignored","The scholarship is stopped at once"],"a":0,"e":"Analytics gives a signal; finding the cause and deciding is human work."},
+   {"q":"Which skill becomes especially valuable in the AI era?","o":["Source checking and critical thinking","Copying text by hand","Memorising formulas","Fast typing"],"a":0,"e":"Creating text has become cheaper — assessing and verifying it has become more valuable."},
+   {"q":"What is the most effective way to maintain academic integrity?","o":["Redesign tasks and assessment, introduce a declaration","Ban all AI tools","Rely only on a detector","Abolish homework"],"a":0,"e":"Assessing the process, oral defence and clear rules are more effective than a ban."},
+   {"q":"How can AI in education deepen the digital divide?","o":["Those without devices and Internet are left without the benefit","AI gives everyone the same answer","AI works only for top students","It has no effect on the digital divide"],"a":0,"e":"If access is uneven, the benefit is also distributed unevenly."}]
   </script></div>
 </section>
 
@@ -1053,7 +1053,7 @@ code{color:var(--accent)}
     <li>Write a set of 5 academic integrity rules for your course (with a sample AI-use declaration).</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment: the subject for the “AI-based university course”"><script type="application/json">
-  ["Microeconomics (first year , 60 students)","Macroeconomics (second year , 45 students)","Basics of accounting (1st course)","Statistics (second year, multi-disciplinary)","Finance and credit (Course 3)","Marketing basics (2nd course, project science)","Management (1st course, with a wealth of case studies)","Taxes and taxation (Course 3)","Banking (3rd course, focused on practice)","International economic relations (many sources in English)","Digital economy (second course, external section)","Economic mathematics (first course, solving problems)"]
+  ["Microeconomics (1st year, 60 students)","Macroeconomics (2nd year, 45 students)","Fundamentals of accounting (1st year)","Statistics (2nd year, calculation-heavy course)","Finance and credit (3rd year)","Fundamentals of marketing (2nd year, project-based course)","Management (1st year, rich in case studies)","Taxes and taxation (3rd year)","Banking (3rd year, practice-oriented)","International economic relations (many sources in English)","Digital economy (2nd year, part-time department)","Mathematics for economics (1st year, problem solving)"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1286,7 +1286,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1397,7 +1397,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

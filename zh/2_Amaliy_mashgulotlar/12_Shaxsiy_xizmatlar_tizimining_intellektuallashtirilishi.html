@@ -621,7 +621,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/iqtisodiyotda-akt/2_Amaliy_mashgulotlar/12_Shaxsiy_xizmatlar_tizimining_intellektuallashtirilishi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/iqtisodiyotda-akt/en/2_Amaliy_mashgulotlar/12_Shaxsiy_xizmatlar_tizimining_intellektuallashtirilishi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/iqtisodiyotda-akt/ru/2_Amaliy_mashgulotlar/12_Shaxsiy_xizmatlar_tizimining_intellektuallashtirilishi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/iqtisodiyotda-akt/zh/2_Amaliy_mashgulotlar/12_Shaxsiy_xizmatlar_tizimining_intellektuallashtirilishi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/iqtisodiyotda-akt/2_Amaliy_mashgulotlar/12_Shaxsiy_xizmatlar_tizimining_intellektuallashtirilishi.html">
 </head>
 <body data-prog="iakt">
-<script type="application/json" id="lesson-meta">{"id": "A12", "kind": "amaliy", "num": 12, "prog": "iakt", "title": "个人服务系统的智能化", "lead": "网上商店在“你可能喜欢”里恰好展示你需要的商品，银行应用在你生日前推送返现优惠，聊天机器人凌晨 2 点帮你冻结银行卡。这就是<b>个人服务的智能化</b>。今天我们打开这类系统的内部：手工计算一个<b>推荐系统</b>，测试<b>银行聊天机器人的意图识别器</b>，并划定个性化的<b>伦理边界</b>。", "duration": "2 个学时（80 分钟）", "goals": ["区分个人服务智能化的层级（大众化 → 分群 → 基于规则 → AI → 生成式助手）", "解释协同过滤和基于内容的推荐方法，并在简单示例中计算相似度", "用Python计算余弦相似度和杰卡德系数", "测试聊天机器人的意图识别和转人工逻辑，并评估其局限", "识别个性化中的隐私、同意、信息茧房和价格歧视风险，并提出应对措施"], "plan": ["个人服务系统的智能化"], "file": "12_Shaxsiy_xizmatlar_tizimining_intellektuallashtirilishi.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A12", "kind": "amaliy", "num": 12, "prog": "iakt", "title": "个人服务系统的智能化", "lead": "网上商店在“你可能喜欢”里恰好展示你需要的商品，银行应用在你生日前推送返现优惠，聊天机器人凌晨 2 点帮你冻结银行卡。这就是<b>个人服务的智能化</b>。今天我们打开这类系统的内部：手工计算一个<b>推荐系统</b>，测试<b>银行聊天机器人的意图识别器</b>，并划定个性化的<b>伦理边界</b>。", "duration": "2课时（80分钟）", "goals": ["区分个人服务智能化的层级（大众化 → 分群 → 基于规则 → AI → 生成式助手）", "解释协同过滤和基于内容的推荐方法，并在简单示例中计算相似度", "用Python计算余弦相似度和杰卡德系数", "测试聊天机器人的意图识别和转人工逻辑，并评估其局限", "识别个性化中的隐私、同意、信息茧房和价格歧视风险，并提出应对措施"], "plan": ["个人服务系统的智能化"], "file": "12_Shaxsiy_xizmatlar_tizimining_intellektuallashtirilishi.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">₿</span><span>经济学中的信息通信技术与系统</span></a>
@@ -659,14 +659,14 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
-   {"t":"Shaxsiylashtirish (personalization)","d":"将服务，产品或内容定制为每个用户的个人数据和行为."},
-   {"t":"推系统 （recommender system）","d":"它会自动推用户可能感兴趣的产品，电影，服务或内容."},
-   {"t":"Kollaborativ filtrlash","d":"基于用户的喜好 （或共同选择的产品） 的推： \"像你这样的人也得到了这点\"."},
-   {"t":"基于内容的过","d":"根据产品特征 （类型，品牌，标签） 与用户的兴趣相匹配."},
-   {"t":"Kosinus o‘xshashlik","d":"两个向量之间的角的小数：接近1非常相似， 0没有共同点. 用户评价向量的比较."},
-   {"t":"冷启动问题","d":"难以推新用户或新产品，因为没有相关的信息."},
-   {"t":"Niyat (intent)","d":"在聊天机器人中，用户信息的目的是：封锁卡，查看余额，与运营商交谈."},
-   {"t":"Rozilik (consent)","d":"用户的知情同意使用个人信息，但必须有权撤销."}
+   {"t":"个性化","d":"根据每位用户的数据和行为调整服务、优惠或内容。"},
+   {"t":"推荐系统","d":"自动向用户推荐其可能感兴趣的商品、电影、服务或内容的系统。"},
+   {"t":"协同过滤","d":"基于口味相似的用户（或常被一起选购的商品）推荐：“和你相似的人也买了这个”。"},
+   {"t":"基于内容的过滤","d":"根据商品特征（类别、品牌、标签）与用户兴趣的匹配程度推荐。"},
+   {"t":"余弦相似度","d":"两个向量夹角的余弦：接近 1 表示非常相似，0 表示毫无共同点。用于比较用户的评分向量。"},
+   {"t":"冷启动问题","d":"由于缺少新用户或新商品的信息而难以推荐。"},
+   {"t":"Niyat (intent)","d":"聊天机器人中用户消息的目的：“挂失银行卡”“查询余额”“找人工客服”。"},
+   {"t":"同意（consent）","d":"用户对其个人数据用于特定目的所作的知情、自愿的许可。还应当可以撤回。"}
   ]
   </script></div>
 </section>
@@ -699,10 +699,10 @@ code{color:var(--accent)}
     <figcaption><b>图12.1.</b>个性化循环：数据 → 画像 → 模型 → 推送 → 反应</figcaption>
   </figure>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
-  [{"s":"协同过可以在没有阅读产品说明书的情况下提供建议.","a":true,"e":"它只使用用户行为 （价格，购买） 的相似性."},
-   {"s":"协作过提供给新注册的客户最明确的推.","a":false,"e":"没有历史，这是一个冷启动问题."},
-   {"s":"细分是给每一个客户提供完全个性化的服务.","a":false,"e":"Segmentatsiyada taklif guruhga beriladi; individual shaxsiylashtirish — keyingi darajalar."},
-   {"s":"两个向量方向是相同的，因为等比率为1.","a":true,"e":"这意味着评分与形状是成比例的."}]
+  [{"s":"协同过滤不读商品描述也能给出推荐。","a":true,"e":"它只利用用户行为（评分、购买）上的相似性。"},
+   {"s":"协同过滤给新注册客户的推荐最准确。","a":false,"e":"他没有历史记录——这就是冷启动问题。"},
+   {"s":"市场细分就是给每位客户完全个性化的优惠。","a":false,"e":"细分是面向群体给优惠；个体个性化属于更高层次。"},
+   {"s":"余弦相似度等于 1 时，两个向量方向相同。","a":true,"e":"也就是说评分“画像”成比例。"}]
   </script></div>
 </section>
 
@@ -740,11 +740,11 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a12-rc'); if(!w) return;
-    var IT=['👟 Krossovka','🎧 Quloqchin','📚 Kitob','🍳 Tova','⌚ Fitnes-soat','🎒 Ryukzak'];
+    var IT=['👟 Krossovka','🎧 耳机','📚 Kitob','🍳 Tova','⌚ Fitnes-soat','🎒 Ryukzak'];
     var U=[['Aziz',[5,4,0,1,0,2]],['Dilnoza',[4,0,0,1,5,4]],['Kamola',[1,2,5,5,0,1]],['Jasur',[5,5,1,0,4,0]]];
     var me=[5,0,0,1,0,0];
     var th=w.querySelector('.a12-h'),tb=w.querySelector('.a12-b'),out=w.querySelector('.a12-out');
-    th.innerHTML='<tr><th>Xaridor</th>'+IT.map(function(t){return '<th>'+t+'</th>';}).join('')+'<th>O‘xshashlik</th></tr>';
+    th.innerHTML='<tr><th>Xaridor</th>'+IT.map(function(t){return '<th>'+t+'</th>';}).join('')+'<th>相似度</th></tr>';
     function cos(a,b){var d=0,x=0,y=0;for(var i=0;i<a.length;i++){d+=a[i]*b[i];x+=a[i]*a[i];y+=b[i]*b[i];}return (x&&y)?d/Math.sqrt(x*y):0;}
     function stars(v,i){var s='';for(var k=1;k<=5;k++)s+='<span data-i="'+i+'" data-k="'+k+'" class="'+(k<=v?'on':'')+'">★</span>';return '<span class="a12-s">'+s+'</span>';}
     function draw(){
@@ -754,11 +754,11 @@ code{color:var(--accent)}
       h+='<tr class="me"><td><b>Siz</b></td>'+me.map(function(v,i){return '<td>'+stars(v,i)+(pred[i]!==null&&pred[i]!==undefined?'<br><span class="a12-pr">≈'+pred[i].toFixed(1)+'</span>':'')+'</td>';}).join('')+'<td>—</td></tr>';
       tb.innerHTML=h;
       var rated=me.filter(function(v){return v;}).length;
-      if(!rated){out.innerHTML='❄ <b>冷启动：</b> 你还没有评价，因为系统无法将你与其他人匹配. 这时通常会显示"最受欢迎产品".';return;}
+      if(!rated){out.innerHTML='❄ <b>冷启动：</b>你还没有给任何商品评分——系统无法把你和任何人比较。此时通常展示“最热门商品”。';return;}
       var best=-1;pred.forEach(function(p,i){if(p!==null&&p!==undefined&&(best<0||p>pred[best]))best=i;});
       var top=0;sims.forEach(function(s,j){if(s>sims[top])top=j;});
-      if(best<0){out.innerHTML='您已经评价了所有产品，或者没有其他类似的顾客提供过相关信息.';return;}
-      out.innerHTML=(pred[best]>=3.5?'✅ <b>Tavsiya: '+IT[best]+'</b> (bashorat ≈ '+pred[best].toFixed(1)+' ball).':'🤔 最高预测值 '+IT[best]+' (≈ '+pred[best].toFixed(1)+'但如果低于3.5，则系统不会推任何东西.')+'<br>为什么呢？最像你这样的顾客 <b>'+U[top][0]+'</b> (o‘xshashlik '+sims[top].toFixed(2)+'). Tizim sizga o‘xshash odamlar yuqori baholagan mahsulotlarni taklif qiladi.<br><span style="color:var(--text-2)">Tajriba: 📚 Kitob va 🍳 Tovaga 5 ball qo‘ying — eng o‘xshash xaridor Kamolaga almashadi; qolgan mahsulotlar bashorati qanday o‘zgarganini kuzating. Keyin ⌚ Fitnes-soatga 1 ball qo‘ying — tavsiya natijasi ham o‘zgaradi.</span>';
+      if(best<0){out.innerHTML='你已给所有商品评分，或相似买家没有提供相关信息——需要有新商品才能推荐。';return;}
+      out.innerHTML=(pred[best]>=3.5?'✅ <b>Tavsiya: '+IT[best]+'</b> (bashorat ≈ '+pred[best].toFixed(1)+' ball).':'🤔 预测最高的是—— '+IT[best]+' (≈ '+pred[best].toFixed(1)+')，但低于 3.5：系统不作任何推荐。')+'<br>为什么？与你最相似的买家是 <b>'+U[top][0]+'</b>（相似度 '+sims[top].toFixed(2)+'）。系统会推荐与你相似的人打高分的商品。<br><span style="color:var(--text-2)">试一试：给 📚 书和 🍳 煎锅打 5 分——最相似的买家会变成 Kamola；观察其他商品的预测值如何变化。再给 ⌚ 健身手表打 1 分——推荐结果也会改变。</span>';
     }
     tb.addEventListener('click',function(e){var s=e.target.closest('span[data-k]');if(!s)return;var i=+s.dataset.i,k=+s.dataset.k;me[i]=(me[i]===k?0:k);draw();});
     draw();
@@ -819,12 +819,12 @@ print("O‘xshashlik:", round(cos, 2))
   <script>
   (function(){
     var w=document.getElementById('a12-bt'); if(!w) return;
-    var I=[['Balans',['balans','qoldi','qancha pul','hisobim','qoldiq'],'您的当前资产负债表将显示在应用程序的主页上. 我可以看一下吗？'],
-      ['Kartani bloklash',['blok','bloklang','yo‘qotdim','yo‘qoldi','o‘g‘irla','karta'],'为了安全，我建议暂时封锁您的卡.请验证 （通过短信代码进行验证）'],
-      ['Kredit',['kredit','qarz','foiz','muddatli','ipoteka'],'Kredit shartlari haqida umumiy ma’lumot beraman; aniq qaror va hisob-kitobni kredit mutaxassisi tasdiqlaydi.'],
-      ['Kommunal to‘lov',['gaz','svet','elektr','suv','kommunal','to‘lov'],'我打开了公用事业账户，你会选择哪一个？'],
-      ['Operator',['operator','inson','xodim','shikoyat','gaplashmoqchi'],'现在让我把你连接到电话...']];
-    var RISK=['firibgar','o‘g‘irlandi','o‘g‘irla','shikoyat','aldab'];
+    var I=[['Balans',['balans','qoldi','多少钱','hisobim','qoldiq'],'您的当前余额显示在应用首页。需要我带您看吗？'],
+      ['冻结银行卡',['blok','bloklang','丢了','不见了','偷','karta'],'为了安全，建议暂时冻结您的银行卡。是否确认？（通过短信验证码确认）'],
+      ['Kredit',['kredit','qarz','foiz','muddatli','ipoteka'],'我提供贷款条件的一般信息；具体决定和测算由信贷专员确认。'],
+      ['水电费缴纳',['gaz','svet','elektr','suv','kommunal','缴费'],'正在打开水电费缴纳栏目。您要选择哪项服务？'],
+      ['Operator',['operator','inson','xodim','shikoyat','gaplashmoqchi'],'正在为您转接人工客服……']];
+    var RISK=['firibgar','被偷了','偷','shikoyat','aldab'];
     var q=w.querySelector('.a12-q'),bars=w.querySelector('.a12-bars'),chat=w.querySelector('.a12-chat');
     function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
     function run(txt){
@@ -834,9 +834,9 @@ print("O‘xshashlik:", round(cos, 2))
       var conf=tot?sc[best]/tot:0, risk=RISK.some(function(r){return t.indexOf(r)>=0;});
       bars.innerHTML=I.map(function(it,i){var p=tot?sc[i]/tot*100:0;return '<div class="a12-row"><span>'+it[0]+'</span><span class="b"><span style="width:'+p+'%"></span></span><b style="font-family:var(--f-mono)">'+Math.round(p)+'%</b></div>';}).join('');
       var ans;
-      if(!tot)ans='抱歉，我不明白您的问题 （信任率为0%）. 我在银行服务方面提供帮助. 请与运营商联系？ <i>[Qoida: tushunilmagan so‘rov — to‘qib javob bermaslik]</i>';
-      else if(risk)ans='这是一个微妙的情况. '+(sc[1]?'我建议您立即阻止使用该卡. ':'')+'让您 <b>安全部门操作员</b> 不要透露你的短信和卡的信息. <i>[Qoida: firibgarlik — inson nazorati]</i>';
-      else if(conf<0.6)ans='您的问题可能涉及多个主题 （请参见 '+Math.round(conf*100)+'%）. 具体说明或连接到运营商？ <i>[Qoida: ishonch &lt; 60% 询问或传递给人</i>';
+      if(!tot)ans='抱歉，我没有理解您的问题（置信度 0%）。我提供银行业务方面的帮助。需要转人工吗？<i>[规则：听不懂的请求——不编造答案]</i>';
+      else if(risk)ans='⚠ 这是敏感情况。 '+(sc[1]?'建议您先立即冻结银行卡。 ':'')+'正在为您转接<b>安全部门客服</b>。请勿向任何人透露短信验证码和银行卡信息。<i>[规则：涉及诈骗——人工监督]</i>';
+      else if(conf<0.6)ans='您的问题可能涉及多个主题（置信度 '+Math.round(conf*100)+'%）。请说明清楚，或者需要转人工吗？<i>[规则：置信度 &lt; 60%——追问或转交人工]</i>';
       else ans=I[best][2]+' <i>[Niyat: '+I[best][0]+', ishonch '+Math.round(conf*100)+'%]</i>';
       chat.insertAdjacentHTML('beforeend','<div class="a12-msg u">'+esc(txt)+'</div><div class="a12-msg b">'+ans+'</div>');
       while(chat.children.length>9)chat.removeChild(chat.children[1]);
@@ -864,10 +864,10 @@ print("O‘xshashlik:", round(cos, 2))
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="先说出结果"><script type="application/json">
-  [{"t":"Ortogonal vektorlar","task":"<p>买家A：[5，0，0]，买家B：[0，4，3] 他们没有评估总产品.</p>","predict":{"q":"Kosinus o‘xshashlik qancha?","o":["0","1","0,5","−1"],"a":0},"result":"0.","why":"Skalyar ko‘paytma 5·0 + 0·4 + 0·3 = 0. Umumiylik yo‘q — tizim bu ikki xaridorni o‘xshash deb hisoblamaydi.","more":"因此，对于那些知识极少的用户来说很难推."},
-   {"t":"Proporsional baholar","task":"<p>A: [2, 4, 2], B: [1, 2, 1].</p>","predict":{"q":"Kosinus o‘xshashlik?","o":["1","0,5","2","0"],"a":0},"result":"1.","why":"B  A 的一半：方向相同，只是\"强度\"不同.Cosinus 是对比口味的特征而不是评分尺寸上的差异.","more":"因此 ，在某些系统中 ，用户的平均价格被删除 （集中）."},
-   {"t":"Yangi mahsulot","task":"<p>商店里有个新智能手机，还没有人评价过.</p>","predict":{"q":"哪个方法可以立即推他？","o":["基于内容 （类型，品牌，特点）","只有协同过","Hech qaysi","只有随机选择"],"a":0},"result":"这是一个基于内容的方法.","why":"协作选需要价格，而新产品没有 （冷启动）. 而内容方法则将产品的特性与消费者的兴趣相匹配.","more":"在实践中，这两种混合系统是合并的."},
-   {"t":"聊天机器人和一个模糊的问题","task":"<p>客户： \"我的卡不起作用，没有付款\". 机器人对\"封锁卡的意图\"有45%，对\"公用事业费用\"有35%.</p>","predict":{"q":"To‘g‘ri harakat?","o":["立即封锁卡","询问问题或与操作员连接","打开公用事业收费页面","Javob bermaslik"],"a":1},"result":"让他们明白，或者把它们传递给人.","why":"信心率低于60%，错误的操作 （不必要地封锁卡） 会给客户带来损失.","more":"低信心地说\"我不知道，请具体说明\"是负责任的AI标志."}]
+  [{"t":"正交向量","task":"<p>买家 A：[5, 0, 0]，买家 B：[0, 4, 3]。他们没有给同一件商品评过分。</p>","predict":{"q":"余弦相似度是多少？","o":["0","1","0,5","−1"],"a":0},"result":"0.","why":"点积 5·0 + 0·4 + 0·3 = 0。没有共同点——系统不认为这两位买家相似。","more":"因此很难给数据极少（稀疏）的用户做推荐。"},
+   {"t":"成比例的评分","task":"<p>A: [2, 4, 2], B: [1, 2, 1].</p>","predict":{"q":"余弦相似度是多少？","o":["1","0,5","2","0"],"a":0},"result":"1.","why":"B 恰好是 A 的一半：方向相同，只是打分“严格程度”不同。余弦比较的是口味画像，而不是评分尺度的差异。","more":"因此有些系统会从评分中减去该用户的平均分（中心化）。"},
+   {"t":"新商品","task":"<p>商店上架了一款还没有任何人评分的新手机。</p>","predict":{"q":"哪种方法能立刻推荐它？","o":["基于内容（按类别、品牌、特征）","仅协同过滤","都不是","仅随机选择"],"a":0},"result":"基于内容的方法。","why":"协同过滤需要评分——新商品没有（冷启动）。内容方法则把商品特征与买家兴趣进行比较。","more":"实践中常用两者结合的混合系统。"},
+   {"t":"聊天机器人与模糊提问","task":"<p>客户：“我的卡不能用了，付款没成功。”机器人给“冻结银行卡”意图的置信度为 45%，给“水电费缴纳”为 35%。</p>","predict":{"q":"正确的做法是？","o":["立即冻结银行卡","追问澄清或转接人工","打开水电费缴纳页面","不予回答"],"a":1},"result":"澄清或转交人工。","why":"置信度低于 60%——错误操作（无谓地冻结银行卡）会损害客户利益。","more":"置信度低时说“我不确定，请说明清楚”，是负责任人工智能的标志。"}]
   </script></div>
 </section>
 
@@ -876,18 +876,18 @@ print("O‘xshashlik:", round(cos, 2))
   <p class="lead-p">7道任务，由易到难。Python题中<code>input()</code>不写提示文字。</p>
 
   <div class="w-match" data-title="1. 服务与智能技术" data-desc="将每项个人服务与其使用的主要AI技术配对。"><script type="application/json">
-  [["在网上商店的 您可能喜欢块","推系统 （协作过）"],["在银行应用程序中24 / 7助手","聊天机器人 / LLM"],["阻止可疑卡交易","异常检测模型"],["音乐应用程序的个人播放列表","基于内容和行为的建议"],["在语言学习应用程序中调整练习难度","适应式学习算法"]]
+  [["网店中的“猜你喜欢”板块","推荐系统（协同过滤）"],["银行应用中的全天候助手","意图识别聊天机器人 / LLM"],["拦截可疑的银行卡交易","异常检测模型"],["音乐应用的个性化歌单","基于内容和行为的推荐"],["语言学习应用中练习难度的自适应","自适应学习算法"]]
   </script></div>
 
   <div class="w-order" data-title="2. 个性化项目的阶段" data-desc="请将在银行应用中推出个性化返现优惠的各阶段按顺序排列。"><script type="application/json">
-  ["确定业务目标和客户的利","确定同意和隐私规则","收集和清除数据","模型训练和正义测试","小组A/B测试","为什么这是一项建议？","结果和投诉监测"]
+  ["明确业务目标和对客户的价值","制定同意和隐私规则","收集并清洗数据","训练模型并测试公平性","在小范围人群中做 A/B 测试","上线并附带“为什么推荐这个？”的说明","监测结果和投诉"]
   </script></div>
 
   <div class="w-quiz" data-title="3. 推荐方法"><script type="application/json">
-  [{"q":"谁买了这个产品，他们也买了下面的东西.","o":["Kollaborativ filtrlash","基于内容的过","基于规则的细分","Ommaviy reklama"],"a":0,"e":"基于其他用户的行为."},
-   {"q":"什么时候会出现冷启动问题？","o":["没有新用户或产品信息","如果服务器过热","在冬季的贸易减少","当价值太多时"],"a":0,"e":"没有历史，你就无法计算相似性."},
-   {"q":"如何降低过气泡的压力？","o":["建议将增加多样性和新类别","仅显示最常被点击的内容","隐藏用户设置","建议数量增加"],"a":0,"e":"多样性是一种平衡."},
-   {"q":"什么时候聊天机器人需要将对话传递给交谈者？","o":["如果信任较低或涉及欺诈等敏感主题","Hech qachon","只有当客户表示好时","在每封邮件后"],"a":0,"e":"人类的控制原则."}]
+  [{"q":"“购买此商品的人还买了……”——这是哪种方法？","o":["协同过滤","基于内容的过滤","基于规则的细分","大众广告"],"a":0,"e":"它基于其他用户的行为。"},
+   {"q":"冷启动问题何时出现？","o":["当新用户或新商品没有任何信息时","当服务器过热时","当冬季销售下降时","当评分非常多时"],"a":0,"e":"没有历史记录就无法计算相似度。"},
+   {"q":"怎样减轻“过滤气泡”？","o":["在推荐中加入多样性和新类别","只展示点击最多的内容","隐藏用户设置","增加推荐数量"],"a":0,"e":"多样性是一种平衡手段。"},
+   {"q":"聊天机器人在什么情况下应把对话转给人工？","o":["置信度低，或涉及诈骗等敏感话题时","从不","只有客户打招呼时","每条消息之后"],"a":0,"e":"人工监督规则。"}]
   </script></div>
 
   <div class="w-py" id="py-2" data-title="4. 余弦相似度" data-desc="分两行输入用空格分隔的评分（长度相同的整数列）。输出余弦相似度，保留2位小数（在f字符串中用{x:.2f}）。如果某个向量全为零，输出0.00。" data-stdin="5 0 0 1 0 0\n5 4 0 1 0 2">
@@ -948,10 +948,10 @@ else:
   </script></div>
 
   <div class="w-tf" data-title="7. 伦理与法律：对不对？"><script type="application/json">
-  [{"s":"客户应该有权选择关闭个性化.","a":true,"e":"撤销同意权是数据保护的基本原则之一."},
-   {"s":"如果推的原因被解释，客户对系统的信任通常会下降，所以你必须隐藏它.","a":false,"e":"透明度可以提高信任度，帮助我们发现错误."},
-   {"s":"基于健康信息的广告需要特别谨慎.","a":true,"e":"医疗资料特别 （敏感） 的类别."},
-   {"s":"聊天机器人自称是人类操作员，这对客户来说更为方便和合理.","a":false,"e":"客户需要知道他们正在与人工智能交谈 （透明度）."}]
+  [{"s":"客户应当能够关闭个性化功能。","a":true,"e":"撤回同意的权利是数据保护的基本原则之一。"},
+   {"s":"解释推荐理由通常会降低客户对系统的信任，所以应当隐瞒。","a":false,"e":"透明能增强信任，并有助于发现错误。"},
+   {"s":"基于健康数据投放广告需要格外谨慎。","a":true,"e":"健康数据属于特殊（敏感）类别。"},
+   {"s":"聊天机器人向客户自称是人工客服，既方便又正确。","a":false,"e":"客户应当知道自己在与人工智能交流（透明原则）。"}]
   </script></div>
 </section>
 
@@ -1022,11 +1022,11 @@ else:
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"A = [1, 0], B = [1, 1]. Kosinus o‘xshashlik taxminan qancha?","o":["0,71","1","0","0,5"],"a":0,"e":"1 / (1 · √2) ≈ 0,71."},
-   {"q":"银行在每月的工资中提供存款.这是什么级别？","o":["基于规则的个性化","Generativ SI-yordamchi","Ommaviy xizmat","Kollaborativ filtrlash"],"a":0,"e":"如果规则."},
-   {"q":"什么是混合推系统？","o":["结合协作和内容导向的方法","只有人类推的系统","双服务器系统","只有广告的系统"],"a":0,"e":"每个人的弱点都被另一个弥补."},
-   {"q":"如果聊天机器人信任率为40%，那么最好的做法是什么？","o":["询问问题或与操作员连接","立即执行最可能的动机","Suhbatni yopish","随机回复"],"a":0,"e":"低信任度人为监督."},
-   {"q":"哪些个性化做法会带来最大的道德风险？","o":["根据支付能力隐藏定价","为什么推？按","可否关闭个性化","增加建议的多样性"],"a":0,"e":"隐藏的价格低会破坏信任，而且可能是不公平的."}]
+  [{"q":"A = [1, 0]，B = [1, 1]。余弦相似度大约是多少？","o":["0,71","1","0","0,5"],"a":0,"e":"1 / (1 · √2) ≈ 0,71."},
+   {"q":"银行使用“工资到账就推荐存款”的规则。这属于哪个层次？","o":["基于规则的个性化","生成式 AI 助手","大众化服务","协同过滤"],"a":0,"e":"“如果……那么……”规则。"},
+   {"q":"什么是混合推荐系统？","o":["结合协同过滤和内容方法的系统","只由人来推荐的系统","运行在两台服务器上的系统","只由广告构成的系统"],"a":0,"e":"两者互相弥补对方的弱点。"},
+   {"q":"聊天机器人置信度为 40%，最正确的做法是？","o":["追问澄清或转接人工","按最可能的意图立即执行","结束对话","随机回答"],"a":0,"e":"置信度低——人工监督。"},
+   {"q":"哪种个性化做法的伦理风险最大？","o":["根据支付能力暗中定价","“为什么推荐这个？”按钮","可关闭个性化功能","在推荐中增加多样性"],"a":0,"e":"隐性价格歧视会破坏信任，也可能有失公平。"}]
   </script></div>
 </section>
 
@@ -1054,7 +1054,7 @@ else:
     <li>按负责任个性化检查清单（7项）评估该服务，并提出至少3项改进建议。</li>
   </ol>
   <div class="w-variant" data-title="个人任务：个人服务"><script type="application/json">
-  ["银行应用程序提供个人提款和储蓄建议.","在网上商店推产品和个性化折扣.","在出租车应用程序中，您可以选择路线，价格和司机.","在音乐和视频服务上提供个人推.","在语言学习应用程序中的自适应练习.","在诊所的预约和备忘录.","在移动运营商的个人推费用.","在公共服务门户网站上提供积极的服务.","个人保险的价格.","健身应用程序中的炼和饮食计划.","在书店里，有书籍推和阅读计划.","这是一所大学为学生提供的人工智能咨询服务."]
+  ["银行应用中的个性化返现和储蓄建议。","网店中的商品推荐和专属折扣。","打车应用中的路线、价格和司机匹配。","音乐和视频服务中的个性化推荐。","语言学习应用中的自适应练习。","门诊部的预约挂号和提醒。","移动运营商的个性化套餐推荐。","政务服务门户上的主动服务。","保险公司的个性化保单价格。","健身应用中的训练和饮食计划。","书店的图书推荐和阅读计划。","大学面向学生的人工智能咨询服务。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1251,7 +1251,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1265,7 +1265,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1286,7 +1286,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','记住快捷键');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' 或 ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1397,7 +1397,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

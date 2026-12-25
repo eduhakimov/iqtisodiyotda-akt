@@ -660,16 +660,16 @@ code{color:var(--accent)}
   <p class="lead-p">First recall the meaning of the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"The electronic market (e-market)","d":"A virtual space in which sellers and buyers meet, transact, and settle via information-communication networks."},
-   {"t":"Electronic goods (digital goods)","d":"A product that is created and delivered entirely digitally: software, eBooks, music, online courses, in-game content, subscriptions."},
-   {"t":"The electronic payment system","d":"A set of technical, software and legal tools (cards, processing, payment applications) that provide for the transfer of money in electronic form."},
-   {"t":"Protsessing markazi","d":"A system that accepts card transactions, routes them to the corresponding bank and returns a response (for example, national payment systems Uzcard, Humo)."},
-   {"t":"The issuing bank (issuer)","d":"It's the issuing bank that decides whether to approve or reject a transaction."},
-   {"t":"Acquirer of equity","d":"A bank that accepts card payments from a merchant and transfers the money to his account."},
-   {"t":"E-commerce","d":"The buying and selling of goods and services over the Internet."},
-   {"t":"E-business","d":"Conducting all business processes of the enterprise (purchasing, production, sales, accounting, working with customers) on the basis of digital technologies."},
-   {"t":"Mobil-tijorat (m-commerce)","d":"E-commerce is the practice of doing business through mobile devices, such as smartphones and tablets."},
-   {"t":"Conversion rate","d":"A metric that shows the percentage of visitors to a site who have taken a targeted action (purchase, sign-up)."}
+   {"t":"Electronic market (e-market)","d":"A virtual space where sellers and buyers meet, make deals and settle payments through information and communication networks."},
+   {"t":"Electronic (digital) goods","d":"A product created and delivered entirely in digital form: software, an e-book, music, an online course, an in-game item, a subscription."},
+   {"t":"The electronic payment system","d":"A set of technical, software and legal means that ensure money transfers in electronic form (cards, processing, payment apps)."},
+   {"t":"Processing centre","d":"A system that accepts card transactions, routes them to the relevant bank and returns the response (for example, the national payment systems Uzcard and Humo)."},
+   {"t":"Issuing bank (issuer)","d":"The bank that issued the buyer’s card. It is this bank that decides whether to approve or decline the payment."},
+   {"t":"Acquiring bank (acquirer)","d":"The bank that gives the seller (merchant) the service of accepting card payments and transfers the money to the seller’s account."},
+   {"t":"E-commerce","d":"Buying and selling goods and services over the Internet. A part of e-business."},
+   {"t":"E-business","d":"Running all of a company’s business processes (purchasing, production, sales, accounting, customer relations) on the basis of digital technologies."},
+   {"t":"Mobile commerce (m-commerce)","d":"E-commerce carried out through mobile devices such as smartphones and tablets."},
+   {"t":"Conversion rate","d":"An indicator showing what percentage of site visitors performed the target action (purchase, registration)."}
   ]
   </script></div>
 </section>
@@ -735,10 +735,10 @@ code{color:var(--accent)}
   <div class="callout info"><span class="ct">For an economist</span><p>Because the <b>marginal cost</b> of a digital good (the cost of producing one more unit) is close to zero, the price is usually set not according to cost but according to <b>its value to the buyer</b>. That is why the same program can be cheap for students and expensive for corporations (price discrimination).</p></div>
 
   <div class="w-tf" data-title="Quick check: Topic 6.1"><script type="application/json">
-  [{"s":"A refrigerator ordered from Marketplace is a pure electronic good.","a":false,"e":"The process of selling is electronic, but the product and delivery are physical."},
-   {"s":"Each additional copy of a digital good is created at almost no cost.","a":true,"e":"The marginal cost is the creation (development) of the first copy. The marginal cost for subsequent copies is close to zero."},
-   {"s":"Electronic tender is an example of a consumer-oriented electronic marketplace.","a":true,"e":"The buyer announces demand, the sellers compete and offer."},
-   {"s":"The price transparency in an electronic marketplace is lower than that of a traditional one.","a":false,"e":"On the contrary: you can compare prices in a matter of seconds, so there's more price competition."}]
+  [{"s":"A refrigerator ordered on a marketplace is a pure electronic good.","a":false,"e":"The sales process is electronic, but the product and delivery are physical. It is a physical good sold through e-commerce."},
+   {"s":"Each additional copy of a digital good is created at almost no cost.","a":true,"e":"The main cost is creating the first copy (development). The marginal cost of further copies is close to zero."},
+   {"s":"An electronic tender is an example of a buyer-oriented electronic market.","a":true,"e":"The buyer announces the demand, and sellers compete with offers."},
+   {"s":"Price transparency in an electronic market is lower than in a traditional one.","a":false,"e":"The opposite: prices can be compared in a few seconds, so price competition is stronger."}]
   </script></div>
 </section>
 
@@ -829,38 +829,38 @@ code{color:var(--accent)}
     var nodes=w.querySelectorAll('.m06-n'), log=w.querySelector('.m06-log'), sc=w.querySelector('.m06-sc'), st=w.querySelector('.m06-st'), sms=w.querySelector('.m06-sms'), bNext=w.querySelector('.m06-next');
     var step=0, code='', seen={};
     var S=[
-      {n:0,t:'The buyer decommissioned the cart, clicked on the Payment button, and entered the card number and expiration date.'},
-      {n:1,t:'The seller sent the site order number and amount to the payment gateway (the card details are not stored with the seller , they are entered on the gateway page).'},
-      {n:2,t:'The payment gateway encrypted the request and routed it to the appropriate processing center, depending on your card type.'},
-      {n:3,t:'The processing center identified the issuing bank by the initial digits (BIN) of the card number.'},
-      {n:4,t:'The issuing bank sent a one-time SMS code (3-D Secure / two-step verification) to the phone of the buyer .',sms:1},
-      {n:4,t:'The issuing bank checked the account: the card is active, there are enough funds. 185 000 soums BANDED (authorization).'},
-      {n:3,t:'A positive response (authentication code) is sent back through the process.'},
-      {n:1,t:'The seller received a reply of Payment confirmed and sent the order to collection.',ok:1},
-      {n:5,t:'Later in the clearing process, money was transferred from the issuing bank to the equity bank, with the equity retaining the service fee and crediting the seller for the rest.',ok:1,last:1}
+      {n:0,t:'The buyer checked out the cart and clicked “Pay”. The card number and expiry date were entered.'},
+      {n:1,t:'The seller’s site sent the order number and amount to the payment gateway (card data are not stored by the seller — they are entered on the gateway page).'},
+      {n:2,t:'The payment gateway encrypted the request and routed it to the appropriate processing centre according to the card type.'},
+      {n:3,t:'The processing centre identified the issuing bank by the first digits of the card number (BIN).'},
+      {n:4,t:'The issuing bank sent a one-time SMS code to the buyer’s phone (3-D Secure / two-step confirmation).',sms:1},
+      {n:4,t:'The issuing bank checked the account: the card is active and funds are sufficient. 185 000 soum was BLOCKED (authorisation).'},
+      {n:3,t:'The positive response (authorisation code) travelled back through processing.'},
+      {n:1,t:'The seller received “Payment confirmed” and sent the order to be assembled. The buyer got a receipt ✅',ok:1},
+      {n:5,t:'Later, during clearing, the money was transferred from the issuing bank to the acquiring bank; the acquirer kept its fee and credited the rest to the seller’s account.',ok:1,last:1}
     ];
     function add(t,c){ var d=document.createElement('div'); if(c) d.className=c; d.textContent=t; log.appendChild(d); log.scrollTop=log.scrollHeight; }
     function mark(i,c){ nodes.forEach(function(n,j){ n.classList.remove('on'); if(j===i) n.classList.add(c||'on'); }); }
-    function stop(i,t){ mark(i,'err'); add('✕ '+t,'bad'); bNext.disabled=true; st.textContent='Payment has been stopped. Select another scenario.'; seen[sc.value]=1; score(); }
-    function score(){ var n=Object.keys(seen).length; if(window.KG) window.KG.setScore('m06-pay',n,5,'The payment simulator: scenarios'); st.textContent+=' Sinalgan ssenariylar: '+n+' / 5'; }
+    function stop(i,t){ mark(i,'err'); add('✕ '+t,'bad'); bNext.disabled=true; st.textContent='The payment was stopped. Choose another scenario.'; seen[sc.value]=1; score(); }
+    function score(){ var n=Object.keys(seen).length; if(window.KG) window.KG.setScore('m06-pay',n,5,'Payment simulator: scenarios'); st.textContent+=' Scenarios tried: '+n+' / 5'; }
     function next(){
       var s=sc.value;
       if(step>=S.length) return;
       var x=S[step];
-      if(s==='net' && step===1){ stop(1,'The seller\'s website could not connect to the payment gateway (connection was lost). Nothing from the card has been processed the request did not reach the bank. The buyer will try again later.'); return; }
-      if(s==='block' && step===4){ stop(4,'Issuing bank: the card has been blocked (for example, the owner reported it lost).'); return; }
+      if(s==='net' && step===1){ stop(1,'The seller’s site could not connect to the payment gateway (the connection dropped). Nothing was debited from the card — the request never reached the bank. The buyer will try again later.'); return; }
+      if(s==='block' && step===4){ stop(4,'Issuing bank: the card is blocked (for example, the holder reported it lost). A refusal was returned; no SMS was even sent.'); return; }
       if(x.sms){ mark(x.n); add((step+1)+'. '+x.t); code=String(Math.floor(100000+Math.random()*900000)); w.querySelector('.m06-code').textContent=code; sms.style.display='block'; bNext.disabled=true; step++; return; }
-      if(s==='funds' && step===5){ stop(4,'Issuing bank: insufficient funds on account. Authorization denied Message returned as Недостаточно средств / Недостатковые средства'); return; }
+      if(s==='funds' && step===5){ stop(4,'Issuing bank: not enough funds in the account. Authorisation was declined — the message “Недостаточно средств / Insufficient funds” was returned.'); return; }
       mark(x.n, x.ok?'done':'on'); add((step+1)+'. '+x.t, x.ok?'ok':''); step++;
-      if(x.last){ bNext.disabled=true; st.textContent='Bitim yakunlandi.'; seen[s]=1; score(); }
+      if(x.last){ bNext.disabled=true; st.textContent='The deal is complete.'; seen[s]=1; score(); }
     }
     w.querySelector('.m06-ok').addEventListener('click',function(){
       var v=w.querySelector('.m06-in').value.trim(); sms.style.display='none';
-      if(sc.value==='sms'){ add('Kiritilgan kod: '+(v||'(bo‘sh)')+' incorrect code was sent based on the script.'); stop(4,'Issuing bank: invalid authentication code. The transaction will be canceled after a few failed attempts. This is fraud protection!'); return; }
-      if(v!==code){ add('Kiritilgan kod: '+(v||'(bo‘sh)')+' Doesn\'t match the code in the text message.','bad'); stop(4,'The code didn\'t match the payment wasn\'t confirmed.'); return; }
-      add('✓ The code is valid.','ok'); bNext.disabled=false; next();
+      if(sc.value==='sms'){ add('Code entered: '+(v||'(empty)')+' — according to the scenario, a wrong code was sent.'); stop(4,'Issuing bank: the confirmation code is wrong. After several wrong attempts the transaction is cancelled. This protects against fraudsters!'); return; }
+      if(v!==code){ add('Code entered: '+(v||'(empty)')+' — it does not match the code in the SMS.','bad'); stop(4,'The code did not match — the payment was not confirmed.'); return; }
+      add('✓ The code is correct. The holder’s identity is confirmed.','ok'); bNext.disabled=false; next();
     });
-    function reset(){ step=0; log.innerHTML=''; sms.style.display='none'; w.querySelector('.m06-in').value=''; bNext.disabled=false; st.textContent=''; mark(-1); add('Ssenariy: '+sc.options[sc.selectedIndex].text+'. «Keyingi qadam»ni bosing.'); }
+    function reset(){ step=0; log.innerHTML=''; sms.style.display='none'; w.querySelector('.m06-in').value=''; bNext.disabled=false; st.textContent=''; mark(-1); add('Ssenariy: '+sc.options[sc.selectedIndex].text+'. Click “Next step”.'); }
     bNext.addEventListener('click',next); w.querySelector('.m06-reset').addEventListener('click',reset); sc.addEventListener('change',reset);
     reset();
   })();
@@ -879,7 +879,7 @@ code{color:var(--accent)}
   </div>
 
   <div class="w-order" data-title="Put the stages of an online payment in order" data-desc="Put the events after the buyer presses the “Pay” button in the correct order."><script type="application/json">
-  ["Buyer enters card details on the payment page","The payment gateway sends the request to a processing center","Processing identifies the issuing bank","The issuing bank confirms the owner via SMS-code","The issuing bank commits funds (authorisation)","Seller receives confirmation and executes order","Clearing: money is transferred to the seller ' s account via equator bank"]
+  ["The buyer enters card details on the payment page","The payment gateway sends the request to the processing centre","Processing identifies the issuing bank","The issuing bank verifies the holder with an SMS code","The issuing bank blocks the funds (authorisation)","The seller gets confirmation and fulfils the order","Clearing: money reaches the seller’s account through the acquiring bank"]
   </script></div>
 </section>
 
@@ -950,25 +950,25 @@ code{color:var(--accent)}
     var w=document.getElementById('m06-cls'); if(!w) return;
     var M=['B2B','B2C','C2C','C2B','B2G','G2C'];
     var K=[
-      ['The student put his old textbooks on an ad site and sold them to another student.','C2C','The seller and the buyer are both natural persons, the site is just a middleman.'],
-      ['The bakery sold the wholesale batch to a chain of supermarkets through a B2B portal.','B2B','Both sides have enterprises: large-scale, contractual.'],
-      ['A citizen pays a traffic fine for his car through the portal of state services.','G2C','The state provides electronic services to citizens.'],
-      ['The cosmetics brand sells creams to customers on its Instagram page and website.','B2C','A business sells retail to the end consumer.'],
-      ['A freelance developer wrote a mobile app for the startup and got paid through the freelancing platform.','C2B','The individual sells a service to the business.'],
-      ['The construction firm won the electronic tender of the district khokimiyat for school repair.','B2G','Business is serving a government customer.'],
-      ['The blogger promoted the brand\'s products in front of his audience and was paid by the company.','C2B','A blogger sells advertising services to businesses.'],
-      ['An office supply company delivered 200 chairs for bank branches, payment 30 days late.','B2B','A transaction between businesses, a deferred payment is typical of B2B.']
+      ['A student put their old textbooks on a classifieds site and sold them to another student.','C2C','Both seller and buyer are individuals; the site is only an intermediary.'],
+      ['A bread factory sold a wholesale batch to a supermarket chain through a B2B portal.','B2B','Both sides are companies: large volume, on a contract basis.'],
+      ['A citizen paid a traffic fine for their car through the government services portal.','G2C','The state is providing an electronic service to a citizen.'],
+      ['A cosmetics brand sells cream to customers on its own Instagram page and website.','B2C','A business sells retail to the end consumer.'],
+      ['A freelance developer built a mobile app for a startup and was paid through a freelance platform.','C2B','An individual sells a service to a business.'],
+      ['A construction firm won the district administration’s electronic tender for school repairs.','B2G','A business provides a service to a government customer.'],
+      ['A blogger advertised a brand’s product to their audience and was paid by the company.','C2B','An individual (the blogger) sells an advertising service to a business.'],
+      ['An office equipment company supplied 200 chairs to bank branches, with payment after 30 days.','B2B','A deal between companies with deferred payment is typical of B2B.']
     ];
     var i=0, right=0, done=false;
     var cs=w.querySelector('.m06-case'), op=w.querySelector('.m06-opts'), fb=w.querySelector('.m06-fb'), nx=w.querySelector('.m06-nx');
     function show(){
-      w.querySelector('.m06-cnt').textContent='Keys '+(i+1)+' / '+K.length+' · to‘g‘ri: '+right;
+      w.querySelector('.m06-cnt').textContent='Keys '+(i+1)+' / '+K.length+' · correct: '+right;
       w.querySelector('.m06-bar i').style.width=(i/K.length*100)+'%';
       cs.textContent=K[i][0]; fb.textContent=''; op.innerHTML=''; nx.disabled=true;
       M.forEach(function(m){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.textContent=m;
         b.onclick=function(){ op.querySelectorAll('button').forEach(function(x){ x.disabled=true; if(x.textContent===K[i][1]) x.classList.add('r'); });
-          if(m===K[i][1]){ right++; fb.innerHTML='✅ <b>To‘g‘ri!</b> '+K[i][2]; } else { b.classList.add('w'); fb.innerHTML='❌ Bu — <b>'+K[i][1]+'</b>. '+K[i][2]; }
-          w.querySelector('.m06-cnt').textContent='Keys '+(i+1)+' / '+K.length+' · to‘g‘ri: '+right; nx.disabled=false;
+          if(m===K[i][1]){ right++; fb.innerHTML='✅ <b>Correct!</b> '+K[i][2]; } else { b.classList.add('w'); fb.innerHTML='❌ Bu — <b>'+K[i][1]+'</b>. '+K[i][2]; }
+          w.querySelector('.m06-cnt').textContent='Keys '+(i+1)+' / '+K.length+' · correct: '+right; nx.disabled=false;
           if(i===K.length-1){ nx.textContent='↻ Start over'; done=true; w.querySelector('.m06-bar i').style.width='100%';
             if(window.KG){ window.KG.setScore('m06-cls',right,K.length,'Model klassifikatori'); if(right===K.length) window.KG.toast('🏅 «Biznes-analitik» nishoni!'); } } };
         op.appendChild(b); });
@@ -1019,7 +1019,7 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m06-mkt'); if(!w) return;
     function g(c){ return +w.querySelector('.i-'+c).value; }
-    function f(n){ return Math.round(n).toLocaleString('ru-RU').replace(/ /g,' ')+' so‘m'; }
+    function f(n){ return Math.round(n).toLocaleString('ru-RU').replace(/ /g,' ')+' soum'; }
     function upd(){
       var p=g('p'),c=g('c'),k=g('k'),d=g('d'),r=g('r'),a=g('a');
       ['p','c','d','a'].forEach(function(x){ w.querySelector('.v-'+x).textContent=f(g(x)); });
@@ -1027,7 +1027,7 @@ code{color:var(--accent)}
       var kom=p*k/100, ret=r/100*2*d, foyda=p-c-kom-d-ret-a;
       w.querySelector('.o-k').textContent=f(kom); w.querySelector('.o-d').textContent=f(d); w.querySelector('.o-r').textContent=f(ret); w.querySelector('.o-a').textContent=f(a); w.querySelector('.o-c').textContent=f(c);
       var of=w.querySelector('.o-f'); of.textContent=f(foyda); of.style.color=foyda>=0?'var(--ok)':'var(--bad)';
-      w.querySelector('.o-m').textContent='Margin of profit: '+(p?(foyda/p*100).toFixed(1):0)+'% · Visible difference (price − cost): '+f(p-c);
+      w.querySelector('.o-m').textContent='Profit margin: '+(p?(foyda/p*100).toFixed(1):0)+'% · “Visible” difference (price − cost): '+f(p-c);
       var parts=[[c,'#94A3B8'],[kom,'#F59E0B'],[d,'#60A5FA'],[ret,'#FB7185'],[a,'#A78BFA'],[Math.max(foyda,0),'#10B981']], tot=parts.reduce(function(s,x){return s+x[0];},0)||1;
       w.querySelector('.m06-wf').innerHTML=parts.map(function(x){ return '<i style="width:'+(x[0]/tot*100)+'%;background:'+x[1]+'"></i>'; }).join('');
     }
@@ -1115,7 +1115,7 @@ code{color:var(--accent)}
     function upd(){
       var imp=v('imp'),clk=v('clk'),ord=v('ord'),sp=v('sp'),gp=v('gp');
       var ctr=imp?clk/imp*100:0, cr=clk?ord/clk*100:0, cpc=clk?sp/clk:0, cac=ord?sp/ord:0, romi=sp?(ord*gp-sp)/sp*100:0;
-      w.querySelector('.m06-st').innerHTML='<div class="m06-lv" style="width:100%">👀 '+n(imp)+' ko‘rsatish</div><div class="m06-lv" style="width:70%">🖱 '+n(clk)+' bosish (CTR '+ctr.toFixed(2)+'%)</div><div class="m06-lv" style="width:42%">🛒 '+n(ord)+' xarid (CR '+cr.toFixed(2)+'%)</div>';
+      w.querySelector('.m06-st').innerHTML='<div class="m06-lv" style="width:100%">👀 '+n(imp)+' impressions</div><div class="m06-lv" style="width:70%">🖱 '+n(clk)+' clicks (CTR '+ctr.toFixed(2)+'%)</div><div class="m06-lv" style="width:42%">🛒 '+n(ord)+' xarid (CR '+cr.toFixed(2)+'%)</div>';
       w.querySelector('.m06-kp').innerHTML='<div>CTR<b>'+ctr.toFixed(2)+'%</b></div><div>CPC<b>'+n(cpc)+'</b></div><div>CR<b>'+cr.toFixed(2)+'%</b></div><div>CAC<b>'+n(cac)+'</b></div><div style="border-color:'+(romi>=0?'var(--ok)':'var(--bad)')+'">ROMI<b style="color:'+(romi>=0?'var(--ok)':'var(--bad)')+'">'+romi.toFixed(1)+'%</b></div>';
     }
     w.querySelectorAll('input').forEach(function(i){ i.addEventListener('input',upd); }); upd();
@@ -1124,7 +1124,7 @@ code{color:var(--accent)}
   <div class="callout info"><span class="ct">Question</span><p>Is ROMI positive with the default figures? Reduce purchases to 60 and the campaign starts losing money. So what decides is not “lots of clicks” but <b>conversion</b> and <b>profit per purchase</b>.</p></div>
 
   <div class="w-match" data-title="The service and its purpose"><script type="application/json">
-  [["Internet-banking","Remote account management, transfers and payments"],["Internet-treyding","Buying-selling of securities on the stock exchange through a broker terminal"],["Internet-sug‘urta","Calculation, registration and payment of the policy online"],["Internet-marketing","Promotion of goods through Internet tools"],["SEO","Move a site to the top of search results"],["ROMI","Marketing spending shows how much it justifies itself"]]
+  [["Internet-banking","Managing the account remotely, transfers and payments"],["Internet-treyding","Buying and selling securities on the exchange through a broker terminal"],["Internet insurance","Calculating, issuing and paying for a policy online"],["Internet-marketing","Promoting a product using Internet tools"],["SEO","Raising a site higher in search results"],["ROMI","Shows how far the marketing spend has paid off"]]
   </script></div>
 </section>
 
@@ -1173,13 +1173,13 @@ code{color:var(--accent)}
     var w=document.getElementById('m06-qr'); if(!w) return;
     var scr=w.querySelector('.m06-scr'), fake=w.querySelector('.m06-fake');
     function qr(){ var h=''; for(var i=0;i<49;i++){ h+='<i class="'+(Math.random()<.45?'o':'')+'"></i>'; } return '<div class="m06-qrbox">'+h+'</div>'; }
-    function s0(){ scr.innerHTML='<b>Box of the cafe Bahor</b><p>Account: <b>46 thousand soums</b></p>'+qr()+'<button class="btn sm primary" type="button">📷 Ilovada skanerlash</button>'; scr.querySelector('button').onclick=s1; }
+    function s0(){ scr.innerHTML='<b>☕ “Bahor” café till</b><p>Bill: <b>46 000 soum</b></p>'+qr()+'<button class="btn sm primary" type="button">📷 Scan in the app</button>'; scr.querySelector('button').onclick=s1; }
     function s1(){
       var f=fake.checked;
-      scr.innerHTML='<span class="m06-pill">Application for payment</span><p style="margin-top:14px">The receiver:</p><p><b>'+(f?'Ali Valiyev Card of the physical person 8600 •••• 4417':'Bahor LLC (cafe) ✔ certified seller')+'</b></p><p>Summa: <b>'+(f?'(o‘zingiz kiriting)':'46 000 so‘m')+'</b></p><div class="row" style="justify-content:center"><button class="btn sm primary" type="button">Authentication by</button><button class="btn sm" type="button">Cancelled</button></div>';
+      scr.innerHTML='<span class="m06-pill">Payment app</span><p style="margin-top:14px">Recipient:</p><p><b>'+(f?'“Ali Valiyev” — an individual’s card 8600 •••• 4417':'“Bahor” LLC (café) ✔ verified merchant')+'</b></p><p>Summa: <b>'+(f?'(enter it yourself)':'46 000 soum')+'</b></p><div class="row" style="justify-content:center"><button class="btn sm primary" type="button">Confirm</button><button class="btn sm" type="button">Cancel</button></div>';
       var b=scr.querySelectorAll('button');
-      b[0].onclick=function(){ scr.innerHTML=f?'<p style="font-size:2rem">😱</p><p><b style="color:var(--bad)">Pul firibgar kartasiga ketdi!</b></p><p>Kafe pulni olmadi — siz yana to‘lashingiz kerak. Belgilar: qabul qiluvchi kafe emas, jismoniy shaxs; summa avtomatik chiqmadi.</p><button class="btn sm" type="button">↺ Qaytadan</button>':'<p style="font-size:2rem">✅</p><p><b style="color:var(--ok)">Payment accepted</b></p><p>The electronic check is saved in the app. Paid out appears on the cashier\'s screen as well.</p><button class="btn sm" type="button">From</button>'; scr.querySelector('button').onclick=s0; if(window.KG) window.KG.toast(f?'You missed the cheat checkmark':'To‘lov muvaffaqiyatli'); };
-      b[1].onclick=function(){ scr.innerHTML=f?'<p style="font-size:2rem">🛡</p><p><b style="color:var(--ok)">Congratulations! You have spotted the trick.</b></p><p>The name of the recipient was not a café.</p><button class="btn sm" type="button">From</button>':'<p>Payment canceled. Account not yet paid.</p><button class="btn sm" type="button">From</button>'; scr.querySelector('button').onclick=s0; };
+      b[0].onclick=function(){ scr.innerHTML=f?'<p style="font-size:2rem">😱</p><p><b style="color:var(--bad)">The money went to a fraudster’s card!</b></p><p>The café did not get the money — you will have to pay again. Warning signs: the recipient is not the café but an individual; the amount was not filled in automatically.</p><button class="btn sm" type="button">↺ Start over</button>':'<p style="font-size:2rem">✅</p><p><b style="color:var(--ok)">Payment accepted</b></p><p>The electronic receipt is saved in the app. “Paid” also appeared on the cashier’s screen.</p><button class="btn sm" type="button">↺ Start over</button>'; scr.querySelector('button').onclick=s0; if(window.KG) window.KG.toast(f?'You missed the sign of fraud':'Payment successful'); };
+      b[1].onclick=function(){ scr.innerHTML=f?'<p style="font-size:2rem">🛡</p><p><b style="color:var(--ok)">Well done! You spotted the fraud.</b></p><p>The recipient’s name was not the café’s. Tell the cashier.</p><button class="btn sm" type="button">↺ Start over</button>':'<p>Payment cancelled. The bill is still unpaid.</p><button class="btn sm" type="button">↺ Start over</button>'; scr.querySelector('button').onclick=s0; };
     }
     fake.addEventListener('change',s0); s0();
   })();
@@ -1191,10 +1191,10 @@ code{color:var(--accent)}
     <div class="card"><h4 style="margin-top:0;color:var(--bad)">✕ Limitations</h4><ul><li>Small screen — hard to show complex products</li><li>Mobile Internet quality differs from region to region</li><li>If the phone is lost or stolen — a security risk</li><li>Fraud (fake bots, QR, SMS) and lack of digital literacy</li></ul></div>
   </div>
   <div class="w-tf" data-title="Quick check: topic 6.5"><script type="application/json">
-  [{"s":"In a dynamic QR code, the amount is automatically entered for each purchase.","a":true,"e":"Dinamik QR kassa tomonidan aniq bitim uchun yaratiladi; statik QR’da summani xaridor o‘zi kiritadi."},
-   {"s":"Mobile commerce is completely separate from e-commerce.","a":false,"e":"It's a form of e-commerce that happens on mobile devices."},
-   {"s":"You must verify the recipient's name before paying via QR.","a":true,"e":"A fake QR-sticker can funnel money to a fraudster's account."},
-   {"s":"Geolocation-based services are a distinctive feature of mobile commerce.","a":true,"e":"The phone knows the user's location nearby offers are based on that."}]
+  [{"s":"In a dynamic QR code the amount is filled in automatically for each purchase.","a":true,"e":"A dynamic QR is generated by the till for a specific deal; with a static QR the buyer enters the amount."},
+   {"s":"M-commerce is a separate field, completely independent of e-commerce.","a":false,"e":"It is the form of e-commerce carried out through mobile devices."},
+   {"s":"Before paying by QR you should check the recipient’s name.","a":true,"e":"A fake QR sticker may send the money to a fraudster’s account."},
+   {"s":"Location-based services are a distinctive feature of m-commerce.","a":true,"e":"The phone knows the user’s location — nearby offers are based on this."}]
   </script></div>
 </section>
 
@@ -1227,27 +1227,27 @@ code{color:var(--accent)}
     <div><span class="e">🏛</span><b>my.gov.uz</b>G2C: public services and payments online.</div>
   </div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
-  [{"s":"Issuing bank Bank that provides the seller with a payment acceptance service.","a":false,"e":"This is an equity bank -- the issuer of the card to the buyer."},
-   {"s":"An example of a C2B model is when the freelancer sells services to the company.","a":true,"e":"A consumer is a person who offers value to a business."},
-   {"s":"CAC = marketing xarajati ÷ yangi mijozlar soni.","a":true,"e":"It shows you how much it costs to get one customer."},
-   {"s":"If ROMI is negative, the ad has justified itself.","a":false,"e":"Negative ROMI The gross profit from advertising did not cover the cost."},
-   {"s":"Subscriptions are one of the revenue models.","a":true,"e":"The customer is paying periodically (streaming, SaaS)."}]
+  [{"s":"The issuing bank is the bank that provides the seller with payment acceptance.","a":false,"e":"That is the acquiring bank. The issuer is the bank that issued the card to the buyer."},
+   {"s":"A freelancer selling a service to a company is an example of the C2B model.","a":true,"e":"A consumer (an individual) offers value to a business."},
+   {"s":"CAC = marketing spend ÷ number of new customers.","a":true,"e":"It shows how much it cost to attract one customer."},
+   {"s":"If ROMI is negative, the advertising has paid off.","a":false,"e":"Negative ROMI means the gross profit from the advertising did not cover its cost."},
+   {"s":"Subscription is one of the revenue models.","a":true,"e":"The customer pays periodically (streaming, SaaS)."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 6"><script type="application/json">
-  [{"q":"What is the relationship between e-business and e-commerce?","o":["Electronic commerce part of electronic business","They ' re exactly the same .","Electronic business part of electronic commerce","They are unrelated"],"a":0,"e":"E-business covers all the digital processes of an enterprise, whereas e-commerce is just buying and selling."},
-   {"q":"Which of the following is a pure digital (electronic) good?","o":["Access to online course","Book from Marketplays","Pizza brought by courier","Freezer ordered online"],"a":0,"e":"Both the product and delivery are digital."},
-   {"q":"Who makes the decision to approve or reject an online card payment?","o":["Emitent bank","Sotuvchi","Ekvayer bank","To‘lov shlyuzi"],"a":0,"e":"The issuing bank checks the funds and card status."},
-   {"q":"What happens in the Authorization stage?","o":["The amount is charged to the account of the buyer","The money is immediately credited to the seller ' s account","Tovar yetkaziladi","New release map"],"a":0,"e":"The actual transfer is later in the clearing."},
-   {"q":"What is the model for paying fines through the portal of public services?","o":["G2C","B2G","C2C","B2B"],"a":0,"e":"Davlat → fuqaro."},
-   {"q":"The student sold his used bicycle on an ad site to another person.","o":["C2C","B2C","C2B","B2B"],"a":0,"e":"Iste’molchidan iste’molchiga."},
-   {"q":"10,000 impressions, 250 clicks -- what is the CTR?","o":["2,5%","25%","0,25%","40%"],"a":0,"e":"250 ÷ 10 000 × 100% = 2,5%."},
-   {"q":"We spent $2,000,000 on advertising and got 40 new clients.","o":["50 000 so‘m","80 000 so‘m","20 000 so‘m","500 000 so‘m"],"a":0,"e":"2 000 000 ÷ 40 = 50 000 so‘m."},
-   {"q":"What's the right thing to think about when it comes to online trading?","o":["Investor trades securities on the stock exchange through a broker terminal","Income is always guaranteed","Broker ' s license is irrelevant","This is just a utility bill service"],"a":0,"e":"Bu investitsiya faoliyati, xavf bor; faqat litsenziyali broker orqali."},
-   {"q":"What are the unique capabilities of mobile commerce?","o":["Location-based (geolocation) services","Payment in cash only","Only work during business hours","Catalogue on the big screen"],"a":0,"e":"The phone knows the user's location nearby offers."}]
+  [{"q":"What is the relationship between e-business and e-commerce?","o":["E-commerce is a part of e-business","They are exactly the same","E-business is a part of e-commerce","They are unrelated"],"a":0,"e":"E-business covers all of a company’s digital processes, e-commerce only buying and selling."},
+   {"q":"Which of the following is a purely digital (electronic) good?","o":["Access to an online course","A book bought on a marketplace","A pizza delivered by courier","A refrigerator ordered online"],"a":0,"e":"Both the product and its delivery are digital."},
+   {"q":"In an online card payment, who decides whether to approve or decline it?","o":["Emitent bank","Sotuvchi","Ekvayer bank","The payment gateway"],"a":0,"e":"The bank that issued the card checks the funds and the card status."},
+   {"q":"What happens at the “authorisation” stage?","o":["The amount is blocked in the buyer’s account","The money goes to the seller’s account immediately","The goods are delivered","A new card is issued"],"a":0,"e":"The actual transfer happens later, during clearing."},
+   {"q":"Which model is paying a fine through the government services portal?","o":["G2C","B2G","C2C","B2B"],"a":0,"e":"Government → citizen."},
+   {"q":"A student sold their used bicycle to another person on a classifieds site. Model?","o":["C2C","B2C","C2B","B2B"],"a":0,"e":"Consumer to consumer."},
+   {"q":"10 000 impressions, 250 clicks. What is the CTR?","o":["2,5%","25%","0,25%","40%"],"a":0,"e":"250 ÷ 10 000 × 100% = 2,5%."},
+   {"q":"2 000 000 soum was spent on advertising and brought 40 new customers. CAC?","o":["50 000 soum","80 000 soum","20 000 soum","500 000 soum"],"a":0,"e":"2 000 000 ÷ 40 = 50 000 soum."},
+   {"q":"Which statement about Internet trading is correct?","o":["The investor trades securities on the exchange through a broker terminal","Income is always guaranteed","The broker’s licence does not matter","It is only a utility payment service"],"a":0,"e":"It is investment activity and carries risk; only through a licensed broker."},
+   {"q":"What is a distinctive feature of m-commerce?","o":["Location-based (geolocation) services","Paying only in cash","Working only during business hours","A catalogue on a large screen"],"a":0,"e":"The phone knows the user’s location — nearby offers."}]
   </script></div>
 </section>
 
@@ -1279,7 +1279,7 @@ code{color:var(--accent)}
     <li>Write 3 advantages and 3 limitations of mobile commerce for this business.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment (object of analysis)"><script type="application/json">
-  ["Telegram-shop selling clothes","Service of food delivery within the city","Online English courses (digital goods)","B2B portal for wholesalers of agricultural products","Platform for second-hand car ads (C2C)","The freelancers (design, translation) platform is C2B","Internet shop of the bookstore","Service of online sale of cinema tickets","Firm offering construction materials in public procurement (B2G)","Mobile in-game purchases (freemium)","Service of housing rental announcements","Insurance company selling online auto insurance policy"]
+  ["A Telegram shop selling clothing","A food delivery service within the city","Online English courses (digital goods)","A B2B portal selling agricultural produce wholesale","A classifieds platform for used cars (C2C)","A platform for freelancers (design, translation) (C2B)","A bookshop’s online store","A service for selling cinema tickets online","A firm offering building materials in public procurement (B2G)","In-app purchases in a mobile game (freemium)","A housing rental listings service","An insurance company selling car insurance policies online"]
   </script></div>
   <div class="table-wrap"><div class="cap">Evaluation criteria</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1623,7 +1623,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

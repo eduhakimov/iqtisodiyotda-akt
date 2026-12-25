@@ -621,7 +621,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/iqtisodiyotda-akt/2_Amaliy_mashgulotlar/10_Malumot_resurslarini_boshqarish_va_malumotlar_muhandisligi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/iqtisodiyotda-akt/en/2_Amaliy_mashgulotlar/10_Malumot_resurslarini_boshqarish_va_malumotlar_muhandisligi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/iqtisodiyotda-akt/ru/2_Amaliy_mashgulotlar/10_Malumot_resurslarini_boshqarish_va_malumotlar_muhandisligi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/iqtisodiyotda-akt/zh/2_Amaliy_mashgulotlar/10_Malumot_resurslarini_boshqarish_va_malumotlar_muhandisligi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/iqtisodiyotda-akt/2_Amaliy_mashgulotlar/10_Malumot_resurslarini_boshqarish_va_malumotlar_muhandisligi.html">
 </head>
 <body data-prog="iakt">
-<script type="application/json" id="lesson-meta">{"id": "A10", "kind": "amaliy", "num": 10, "prog": "iakt", "title": "数据资源管理与数据工程", "lead": "无论 AI 模型多聪明，给它“脏”数据，结果也会是脏的。今天是动手日：你要对虚构的“Vodiy Savdo”有限责任公司的销售数据<b>进行盘点</b>、<b>检查质量</b>、<b>清洗</b>，并搭建一条简单的 <b>ETL 管道</b>。最后是 boss level：用一个程序运行整条管道。", "duration": "2 个学时（80 分钟）", "goals": ["区分数据资源、数据治理（data governance）和数据工程这几个概念", "按数据质量的主要维度（完整性、唯一性、一致性、有效性、时效性、准确性）审计数据表", "发现并清理重复、空值、格式错误等问题，并评估其对经济指标的影响", "设计ETL（Extract – Transform – Load）数据管道的各阶段，并用简单的SQL和Python操作完成", "为企业编制数据目录并明确数据所有者等角色（data owner、steward）"], "plan": ["数据资源管理与数据工程"], "file": "10_Malumot_resurslarini_boshqarish_va_malumotlar_muhandisligi.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A10", "kind": "amaliy", "num": 10, "prog": "iakt", "title": "数据资源管理与数据工程", "lead": "无论 AI 模型多聪明，给它“脏”数据，结果也会是脏的。今天是动手日：你要对虚构的“Vodiy Savdo”有限责任公司的销售数据<b>进行盘点</b>、<b>检查质量</b>、<b>清洗</b>，并搭建一条简单的 <b>ETL 管道</b>。最后是 boss level：用一个程序运行整条管道。", "duration": "2课时（80分钟）", "goals": ["区分数据资源、数据治理（data governance）和数据工程这几个概念", "按数据质量的主要维度（完整性、唯一性、一致性、有效性、时效性、准确性）审计数据表", "发现并清理重复、空值、格式错误等问题，并评估其对经济指标的影响", "设计ETL（Extract – Transform – Load）数据管道的各阶段，并用简单的SQL和Python操作完成", "为企业编制数据目录并明确数据所有者等角色（data owner、steward）"], "plan": ["数据资源管理与数据工程"], "file": "10_Malumot_resurslarini_boshqarish_va_malumotlar_muhandisligi.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">₿</span><span>经济学中的信息通信技术与系统</span></a>
@@ -659,14 +659,14 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
-   {"t":"Ma’lumot resursi","d":"对于一个组织来说有价值的数据集：客户群，交易历史，账单，传感器数据. 它被管理成一种经济资产."},
-   {"t":"数据管理 （data governance）","d":"规则，负责人，质量标准和访问权限的系统."},
-   {"t":"数据工程 （data engineering）","d":"设计和建设数据收集，清理，转换，存储和传输给分析人员的管道."},
-   {"t":"ETL","d":"Extract  Transform  Load：从源头提取 → 清理和转换 → 上传到仓库. 在ELT中，先下载然后在仓库内进行更改."},
-   {"t":"数据仓库（data warehouse）","d":"这是一个中央数据库，存储和分析已被打造，清理和整合的数据."},
-   {"t":"数据湖","d":"存储各种格式的原始数据 （如表，文本，图像和日志） 的库."},
-   {"t":"Metama’lumot","d":"数据信息： 列名称，类型，来源，所有者，更新日期. 数据库的基础."},
-   {"t":"数据所有者和工作台","d":"Data owner — ma’lumot uchun biznes jihatidan javobgar rahbar; data steward — kundalik sifat va qoidalarga rioya qilishni ta’minlovchi mutaxassis."}
+   {"t":"数据资源","d":"对组织有价值的数据集合：客户库、销售记录、发票、传感器数据。按经济资产进行管理。"},
+   {"t":"数据治理（data governance）","d":"为数据确立规则、责任人、质量标准和访问权限的体系。"},
+   {"t":"数据工程（data engineering）","d":"设计和搭建数据管道，用于采集、清洗、转换、存储数据并交付给分析人员的工作。"},
+   {"t":"ETL","d":"Extract – Transform – Load：从数据源抽取 → 清洗转换 → 装载到数据仓库。ELT 方式则先装载，再在仓库内部转换。"},
+   {"t":"数据仓库（data warehouse）","d":"存放经过结构化、清洗和整合、供分析使用的数据的中央数据库。"},
+   {"t":"数据湖（data lake）","d":"以原始形态存放各种格式原始数据（表格、文本、图片、日志）的存储库。"},
+   {"t":"元数据","d":"关于数据的数据：列名、类型、来源、所有者、更新日期。是数据目录的基础。"},
+   {"t":"数据所有者与数据专员","d":"数据所有者（data owner）是从业务角度对数据负责的主管；数据专员（data steward）是保证日常数据质量和规则执行的专业人员。"}
   ]
   </script></div>
 </section>
@@ -698,10 +698,10 @@ code{color:var(--accent)}
     <tr><td>准确性（accuracy）</td><td>是否符合实际？</td><td>客户电话号码是别人的</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
-  [{"s":"复制的录音可以使总收益人为地增加.","a":true,"e":"每次重复，总和会被加上一次."},
-   {"s":"塔什干特和塔什干特的计算机总是相同.","a":false,"e":"Satrlarni taqqoslash katta-kichik harf va bo‘sh joyga sezgir; standartlash kerak."},
-   {"s":"在ETL中，字母T表示\"转移\".","a":false,"e":"转换  修改和清除"},
-   {"s":"数据管理员是负责日常数据质量的专家.","a":true,"e":"业主承担着企业的责任，而司机则负责运营."}]
+  [{"s":"重复记录会人为抬高总收入。","a":true,"e":"每个重复金额都会在总和中多加一次。"},
+   {"s":"对计算机来说，“Toshkent”和“toshkent”永远是同一个值。","a":false,"e":"字符串比较区分大小写和空格，需要做标准化。"},
+   {"s":"ETL 中的 T 表示“Transfer”（传输）。","a":false,"e":"是 Transform——转换与清洗。"},
+   {"s":"数据专员是负责日常监控数据质量的专业人员。","a":true,"e":"所有者承担业务责任，数据专员负责实际管控。"}]
   </script></div>
 </section>
 
@@ -762,7 +762,7 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a10-cl'); if(!w) return;
-    var RAW=[[1001,'Andijon','Shakar 1 kg',20,14000],[1002,'ANDIJON','Un 2 kg',10,22000],[1003,'Namangan','Yog‘ 1 l',15,26000],[1002,' andijon','Un 2 kg',10,22000],[1004,'Farg‘ona','Choy 100 g',30,9000],[1005,'namangan ','Guruch 1 kg',25,null],[1006,'Andijon','Shakar 1 kg',-4,14000],[1007,'Farg‘ona','Un 2 kg',12,22000],[1004,'farg‘ona','Choy 100 g',30,9000],[1008,'Namangan','Makaron',40,8000],[1009,'Andijon','Yog‘ 1 l',0,26000],[1010,'Andijon','Guruch 1 kg',18,17000]];
+    var RAW=[[1001,'Andijon','Shakar 1 kg',20,14000],[1002,'ANDIJON','Un 2 kg',10,22000],[1003,'Namangan','Yog‘ 1 l',15,26000],[1002,' andijon','Un 2 kg',10,22000],[1004,'费尔干纳','Choy 100 g',30,9000],[1005,'namangan ','Guruch 1 kg',25,null],[1006,'Andijon','Shakar 1 kg',-4,14000],[1007,'费尔干纳','Un 2 kg',12,22000],[1004,'farg‘ona','Choy 100 g',30,9000],[1008,'Namangan','Makaron',40,8000],[1009,'Andijon','Yog‘ 1 l',0,26000],[1010,'Andijon','Guruch 1 kg',18,17000]];
     var rows,done,log,base;
     var tb=w.querySelector('.a10-b'),kp=w.querySelector('.a10-k'),kpi=w.querySelector('.a10-kpi'),lg=w.querySelector('.a10-log');
     function cap(s){s=s.trim().toLowerCase();return s.charAt(0).toUpperCase()+s.slice(1);}
@@ -773,10 +773,10 @@ code{color:var(--accent)}
       var n=rows.length,nul=rows.filter(function(r){return r[4]===null;}).length,neg=rows.filter(function(r){return !(r[3]>0);}).length;
       var reg={};rows.forEach(function(r){reg[r[1]]=1;});var regs=Object.keys(reg).length;
       var seen={},dup=0;rows.forEach(function(r){var k=[r[0],cap(r[1]),r[2]].join('|');if(seen[k])dup++;seen[k]=1;});
-      var M=[['To‘liqlik',n?1-nul/n:1,nul+' 这是一个空价格'],['Yagonalik',n?1-dup/n:1,dup+' ta takror'],['Izchillik',regs<=3?1:3/regs,regs+' 不同的区域标记 （必须有3）'],['Yaroqlilik',n?1-neg/n:1,neg+' 这是一个不合适的数字']];
+      var M=[['完整性',n?1-nul/n:1,nul+' 个空价格'],['Yagonalik',n?1-dup/n:1,dup+' 条重复'],['Izchillik',regs<=3?1:3/regs,regs+' 种地区写法（应为 3 种）'],['Yaroqlilik',n?1-neg/n:1,neg+' 个无效数量']];
       kp.innerHTML=M.map(function(m){var p=Math.round(m[1]*100),c=p>=99?'var(--ok)':p>=80?'var(--warn)':'var(--bad)';return '<div>'+m[0]+'<b style="color:'+c+'">'+p+'%</b><span style="color:var(--text-2)">'+m[2]+'</span><div class="a10-bar"><span style="width:'+p+'%;background:'+c+'"></span></div></div>';}).join('');
       var s=sum(rows);var regSum={};rows.forEach(function(r){if(r[3]>0&&r[4]){var k=r[1];regSum[k]=(regSum[k]||0)+r[3]*r[4];}});
-      kpi.innerHTML='💰 Jami tushum: <span style="font-family:var(--f-mono)">'+fmt(s)+'</span> so‘m'+(s!==base?' <span style="color:var(--text-2)">(boshida '+fmt(base)+' — farq '+fmt(base-s)+' so‘m)</span>':'')+'<br>🗺 Hududlar bo‘yicha: '+Object.keys(regSum).sort().map(function(k){return '«'+k+'» '+fmt(regSum[k]);}).join(' · ');
+      kpi.innerHTML='💰 Jami tushum: <span style="font-family:var(--f-mono)">'+fmt(s)+'</span> 苏姆'+(s!==base?' <span style="color:var(--text-2)">(开始时 '+fmt(base)+' ——相差 '+fmt(base-s)+' 苏姆）</span>':'')+'<br>🗺 按地区： '+Object.keys(regSum).sort().map(function(k){return '«'+k+'» '+fmt(regSum[k]);}).join(' · ');
     }
     function draw(){
       var seen={};tb.innerHTML=rows.map(function(r,i){var k=[r[0],cap(r[1]),r[2]].join('|'),d=seen[k];seen[k]=1;
@@ -785,14 +785,14 @@ code{color:var(--accent)}
       metrics();lg.textContent=log.join('\n');
       w.querySelectorAll('.a10-a').forEach(function(b){b.disabled=!!done[b.dataset.a];});
     }
-    function reset(){rows=RAW.map(function(r){return r.slice();});done={};base=sum(rows);log=['Boshlang‘ich holat: '+rows.length+' 黄色行是重复的，红色单元错误.'];draw();}
+    function reset(){rows=RAW.map(function(r){return r.slice();});done={};base=sum(rows);log=['初始状态： '+rows.length+' 条记录。黄色行——重复，红色单元格——错误。'];draw();}
     w.addEventListener('click',function(e){var b=e.target.closest('.a10-a');if(!b||b.disabled)return;var a=b.dataset.a,n0=rows.length;
-      if(a==='std'){var c=0;rows.forEach(function(r){var v=cap(r[1]);if(v!==r[1]){r[1]=v;c++;}});log.push('✓ Standartlash: '+c+' 地区名称修改 （TRIM + 大写）.');}
-      if(a==='dup'){var s={},out=[];rows.forEach(function(r){var k=key(r);if(!s[k]){s[k]=1;out.push(r);}});rows=out;log.push('✓ Takrorlar: '+(n0-rows.length)+' ta o‘chirildi.'+(done.std?'':' 注意：在标准化之前，ANDIJON和andijon被认为是不同的，有些重复！'));}
-      if(a==='nul'){rows=rows.filter(function(r){return r[4]!==null;});log.push('✓ 隔离：没有价格 '+(n0-rows.length)+' 每个条目都被转移到一个单独的表格 （未删除） 确定价格，然后返回.');}
-      if(a==='neg'){rows=rows.filter(function(r){return r[3]>0;});log.push('✓ 隔离： 数量 ≤ 0 '+(n0-rows.length)+' 已分开记录 （检查返回或输入错误）.');}
+      if(a==='std'){var c=0;rows.forEach(function(r){var v=cap(r[1]);if(v!==r[1]){r[1]=v;c++;}});log.push('✓ Standartlash: '+c+' 个地区名称已修正（TRIM + 首字母大写）。');}
+      if(a==='dup'){var s={},out=[];rows.forEach(function(r){var k=key(r);if(!s[k]){s[k]=1;out.push(r);}});rows=out;log.push('✓ 重复项： '+(n0-rows.length)+' 条已删除。'+(done.std?'':' ⚠ 注意：此步骤在标准化之前执行——“ANDIJON”和“ andijon”被视为不同值，部分重复项漏掉了！'));}
+      if(a==='nul'){rows=rows.filter(function(r){return r[4]!==null;});log.push('✓ 隔离区：缺少价格的 '+(n0-rows.length)+' 条记录已移到单独的表中（未删除——查明价格后放回）。');}
+      if(a==='neg'){rows=rows.filter(function(r){return r[3]>0;});log.push('✓ 隔离区：数量 ≤ 0 的 '+(n0-rows.length)+' 条记录已分出（可能是退货或录入错误——需核实）。');}
       done[a]=1;
-      if(done.std&&done.dup&&done.nul&&done.neg)log.push('准备好了！清洁表： '+rows.length+' 现在我们可以将这些数据输入到报告和人工智能模型中.');
+      if(done.std&&done.dup&&done.nul&&done.neg)log.push('🎉 完成！干净的数据表： '+rows.length+' 条记录。现在这些数据可以用于报表和人工智能模型了。');
       draw();});
     w.querySelector('.a10-rs').addEventListener('click',reset);
     reset();
@@ -850,10 +850,10 @@ print("Karantinga:", rad, "ta yozuv")
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="先说出结果"><script type="application/json">
-  [{"t":"Tartib muhimmi?","task":"<p>Jadvalda «ANDIJON;Un;10» va « andijon;Un;10» bor (bir xil chek). Avval <b>takrorlarni o‘chirish</b>, keyin <b>standartlash</b> bajarildi.</p>","predict":{"q":"剩下多少条记录？","o":["1 ta","2 ta","0 ta","Xato chiqadi"],"a":1},"result":"没有抓到2个重复.","why":"在查找重复时，ANDIJON和andijon仍然是不同的行. 删除重复之前必须进行标准化.","more":"规则是：先进行标准化，然后进行比较."},
-   {"t":"Bo‘sh narx","task":"<p>Excel’da jami tushum <code>=SUM(G2:G13)</code> bilan hisoblanadi. Bir qatorda narx bo‘sh, shuning uchun summa ustuni ham bo‘sh.</p>","predict":{"q":"总的收入是多少？","o":["Xato (#VALUE!)","不考虑空的单元格，结果会更少","填写空白的平均价格","Jadval ochilmaydi"],"a":1},"result":"跳过空的单元格.","why":"没有错误，这是最危险的：报告看起来很干净，但收入不多.","more":"因此 ，单独检查完整度 （COUNTBLANK）."},
-   {"t":"Manfiy son","task":"<p>Kassada «soni = −4» yozuvi bor. Tahlilchi uni jadvaldan o‘chirib tashladi.</p>","predict":{"q":"哪一个方法更好？","o":["删除是正确的 不需要错误信息","检疫并查明原因 （返回还是输入错误）","4 ga almashtirish","Hammasini 0 qilish"],"a":1},"result":"隔离和检查.","why":"负数可能意味着回报，这是一个真实的经济现象.删除它会破坏收入和余额计算.","more":"数据工作室记录了这些规则 （回归的写法）."},
-   {"t":"Katalogda maxfiylik","task":"<p>营销人员要从人工智能服务器上传客户细分信息，并获取完整的客户数据库 （如姓名，电话和购物记录）.</p>","predict":{"q":"如何从数据管理的角度来看呢？","o":["可上传  快速的结果很重要","删除 （匿名） 名字和电话 ，只发送购物指南并获取许可","将数据库发布到社交网络","什么都不做"],"a":1},"result":"匿名化+数据所有者的授权","why":"客户数据库在目录中被标记为\"隐私\". 分段不需要个人ID.","more":"这就是\"数据最小化\"的实用应用."}]
+  [{"t":"顺序重要吗？","task":"<p>表中有“ANDIJON;Un;10”和“ andijon;Un;10”（同一张小票）。先执行了<b>删除重复项</b>，再执行<b>标准化</b>。</p>","predict":{"q":"会剩下几条记录？","o":["1 ta","2 ta","0 ta","会报错"],"a":1},"result":"2 条——重复项没有被识别出来。","why":"查找重复项时，“ANDIJON”和“ andijon”还是不同的字符串。标准化必须在删除重复项之前进行。","more":"规则：先归一化，再比较。"},
+   {"t":"空价格","task":"<p>Excel 中总收入用 <code>=SUM(G2:G13)</code> 计算。有一行价格为空，所以金额列也是空的。</p>","predict":{"q":"总收入会是多少？","o":["错误（#VALUE!）","空单元格不计入，总额偏小","空单元格用平均价格填充","表格打不开"],"a":1},"result":"SUM 会跳过空单元格。","why":"看不到任何错误——这才最危险：报表看上去“干净”，收入却少计了。","more":"因此要单独检查完整性（COUNTBLANK）。"},
+   {"t":"负数","task":"<p>收银记录中有一条“数量 = −4”。分析员把它从表中删掉了。</p>","predict":{"q":"最正确的做法应当是什么？","o":["删除是对的——错误数据没有用","放入隔离区并查明原因（退货还是录入错误）","改成 4","全部改为 0"],"a":1},"result":"隔离并核查。","why":"负数可能表示退货——这是真实的经济事件。删掉它会扭曲收入和库存核算。","more":"数据专员要把这类规则（退货如何记录）写成文档。"},
+   {"t":"目录中的保密级别","task":"<p>营销人员想让人工智能服务做客户细分，并打算上传完整客户库（姓名、电话、购买记录）。</p>","predict":{"q":"从数据治理角度应该怎么做？","o":["可以上传——快出结果最重要","去掉姓名和电话（匿名化），只发送购买指标，并取得许可","把数据库发到社交网络上","什么都不做"],"a":1},"result":"匿名化 + 数据所有者的许可。","why":"客户库在目录中标记为“机密”。细分并不需要个人身份标识。","more":"这是“数据最小化”原则的实际应用。"}]
   </script></div>
 </section>
 
@@ -862,18 +862,18 @@ print("Karantinga:", rad, "ta yozuv")
   <p class="lead-p">7道任务，由易到难。每道都自动检查。SQL题中的表名为<code>savdo</code>，列为：<code>chek, hudud, mahsulot, soni, narx</code>。</p>
 
   <div class="w-order" data-title="1. 组装ETL管道" data-desc="请将从收银数据到月度报告的步骤按正确顺序排列。"><script type="application/json">
-  ["从收银库获取每日支票 （Extract）","删除空格和标准化域名","删除重复检查","将不有效的记录隔离","按地区和产品汇总","将数据存储器加载","更新仪表板和AI预测模型"]
+  ["从收银数据库提取当日小票（Extract）","去除多余空格并统一地区名称","删除重复小票","把无效记录分到隔离区","按地区和商品汇总","装载到数据仓库（Load）","更新仪表板和人工智能预测模型"]
   </script></div>
 
   <div class="w-match" data-title="2. 质量维度与错误" data-desc="将每个错误与其破坏的质量维度配对。"><script type="application/json">
-  [["在客户电话列中留有30%的空位","To‘liqlik"],["一个订单被写了两次","Yagonalik"],["塔什干特市 和","Izchillik"],["Tug‘ilgan yil: 2087","Yaroqlilik"],["8个月没有更新价格表","Dolzarblik"],["产品重量为10公斤 ，而不是1公斤","Aniqlik"]]
+  [["客户电话列有 30% 为空","完整性"],["同一订单记录了两次","Yagonalik"],["“Toshkent sh.”和“Toshkent shahri”","Izchillik"],["出生年份：2087","Yaroqlilik"],["价目表 8 个月没有更新","时效性"],["商品重量本应 1 公斤却录成 10 公斤","准确性"]]
   </script></div>
 
   <div class="w-quiz" data-title="3. 角色与概念"><script type="application/json">
-  [{"q":"谁是商业上对销售数据的负责人？","o":["数据所有者","Ma’lumot styuardi","Ma’lumot muhandisi","每个收银员"],"a":0,"e":"经理批准了规则，并允许访问."},
-   {"q":"存储各种格式的原始数据 （日志，图片，表） 在原始状态？","o":["数据湖","数据仓库（data warehouse）","Excel shabloni","Arxiv qog‘ozlari"],"a":0,"e":"Ombor — tuzilgan va tozalangan; ko‘l — xom va xilma-xil."},
-   {"q":"构建数据收集和处理管道的专家？","o":["数据工程师","人事部工作人员","Marketolog","Yurist"],"a":0,"e":"数据工程管道和基础设施."},
-   {"q":"列名，类型，来源，所有者，更新日期这是什么？","o":["Metama’lumot","Xom ma’lumot","Takroriy ma’lumot","Shifrlangan ma’lumot"],"a":0,"e":"数据库是目录的基础."}]
+  [{"q":"从业务角度对销售数据负责的主管是谁？","o":["数据所有者（data owner）","数据专员","数据工程师","每一位收银员"],"a":0,"e":"所有者审批规则并授予访问权限。"},
+   {"q":"各种格式的原始数据（日志、图片、表格）按原样存放在哪里？","o":["数据湖（data lake）","数据仓库（data warehouse）","Excel 模板","纸质档案"],"a":0,"e":"数据仓库是结构化、清洗过的；数据湖是原始、多样的。"},
+   {"q":"搭建数据采集和清洗管道的专业人员是？","o":["数据工程师（data engineer）","人力资源部职员","Marketolog","Yurist"],"a":0,"e":"数据工程就是管道和基础设施。"},
+   {"q":"列名、类型、来源、所有者、更新日期——这是什么？","o":["元数据","原始数据","重复数据","加密数据"],"a":0,"e":"关于数据的数据——目录的基础。"}]
   </script></div>
 
   <div class="w-sql" data-title="4. 各地区的干净营业收入（SQL）" data-desc="仅用soni > 0且有价格（NOT NULL）的记录，计算每个地区的营业收入（soni*narx）。列：hudud、tushum。按地区名称字母顺序排列。">
@@ -1034,11 +1034,11 @@ print("Takror:", takror)
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"清理过程的正确顺序是什么？","o":["标准化 → 删除重复 → 将不合格者隔离","删除重复 → 标准化","上传 → 获取 → 清除","仅删除重复内容"],"a":0,"e":"只有在标准化值之间才会发现重复."},
-   {"q":"12条记录中有2个是空的. 完整度有多大？","o":["≈83%","≈17%","100%","50%"],"a":0,"e":"10 / 12 ≈ 0,83."},
-   {"q":"什么是ELT和ETL的区别？","o":["数据先被加载到存储器，然后在存储器内进行更改","无法在 ELT 中清除任何数据","只有纸质文件的ELT","Farqi yo‘q"],"a":0,"e":"现在的云存储系统中，ELT是最常见的."},
-   {"q":"客户数据库在目录中被标记为\"机密\". 这意味着什么？","o":["访问受限，不会发送到外部服务器，需要保护","任何人都可以看到","需要删除","只有在 Excel 中保存"],"a":0,"e":"隐私级别是管理策略."},
-   {"q":"为什么数据质量在人工智能项目中很重要？","o":["模型分析了污染数据中的错误，并预测出错的结果.","人工智能会自动清理数据，所以不重要","只有数据大小是重要的","仅需要设计的属性"],"a":0,"e":"垃圾进去，垃圾出去."}]
+  [{"q":"清洗操作的正确顺序是什么？","o":["标准化 → 删除重复项 → 无效记录隔离","删除重复项 → 标准化","装载 → 抽取 → 清洗","只删除重复项就够了"],"a":0,"e":"只有在标准化后的值之间才能准确找出重复项。"},
+   {"q":"12 条记录中有 2 条价格为空。完整率是多少？","o":["≈83%","≈17%","100%","50%"],"a":0,"e":"10 / 12 ≈ 0,83."},
+   {"q":"ELT 与 ETL 有什么区别？","o":["数据先装载进仓库，再在仓库内部转换","ELT 中完全不清洗数据","ELT 只用于纸质文件","没有区别"],"a":0,"e":"在现代云数据仓库中，ELT 很常见。"},
+   {"q":"客户库在目录中标记为“机密”。这意味着什么？","o":["访问受限、不得发送给外部服务、需要保护","所有人都能查看","应当把它删除","只能保存在 Excel 中"],"a":0,"e":"保密级别是一项治理规则。"},
+   {"q":"为什么人工智能项目中数据质量很重要？","o":["模型会学到脏数据中的错误，给出错误预测","人工智能会自动清洗数据，所以不重要","只有数据量重要","质量只对设计有用"],"a":0,"e":"“Garbage in — garbage out”：垃圾进，垃圾出。"}]
   </script></div>
 </section>
 
@@ -1066,7 +1066,7 @@ print("Takror:", takror)
     <li>为AI场景绘制ETL管道示意图（数据源 → 清洗步骤 → 仓库 → 模型），并明确责任角色。</li>
   </ol>
   <div class="w-variant" data-title="个人任务：组织与AI任务"><script type="application/json">
-  ["超市连锁：预测每天的需求.","商业银行：自动分类客户信息.","在线商店：产品推系统.","微型金融机构：对贷款申请进行初选.","药房网络：管理药品库存.","酒店：根据季节而定价.","物流公司：预测运输时间.","电信运营商：识别客户离开的风险.","农民合作社：预测产量","税务咨询公司：从文件中提取信息.","预测汽车零部件需求.","私人诊所：预测注册和取消的情况."]
+  ["连锁超市：预测每日需求。","商业银行：客户咨询自动分类。","网店：商品推荐系统。","小额贷款机构：贷款申请初步筛选。","连锁药房：药品库存管理。","酒店：按季节定价。","物流公司：预测配送时间。","电信运营商：识别客户流失风险。","农民合作社：产量预测。","税务咨询公司：从文件中提取数据。","汽车经销店：预测配件需求。","私立诊所：预测预约和取消情况。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1263,7 +1263,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1277,7 +1277,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1298,7 +1298,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','记住快捷键');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' 或 ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1409,7 +1409,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

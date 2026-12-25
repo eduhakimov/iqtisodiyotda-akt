@@ -659,14 +659,14 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"ipconfig","d":"Windows command: shows the computer's IP address, network mask and main gateway (on Linux/macOS <code>ip addr</code> / <code>ifconfig</code>)."},
-   {"t":"ping","d":"It sends a small query to the node, checks if it gets a response and how much time (ms) goes by."},
-   {"t":"nslookup","d":"Requests the IP address of a domain name from DNS."},
-   {"t":"tracert","d":"Indicates which routers the packet will use to reach its destination (on Linux <code>traceroute</code>)."},
-   {"t":"Default gateway","d":"The gateway is typically the office router address."},
-   {"t":"Xususiy IP-manzil","d":"Faqat lokal tarmoqda ishlatiladigan diapazonlar: 10.x.x.x, 172.16–31.x.x, 192.168.x.x."},
-   {"t":"Kechikish (latency)","d":"The round-trip time of a packet, in milliseconds (ms), is important for video calling and online payments."},
-   {"t":"Port (commutator port)","d":"The most common office switches have 8, 16, 24, or 48 ports."}
+   {"t":"ipconfig","d":"A Windows command: shows the computer’s IP address, subnet mask and default gateway (on Linux/macOS: <code>ip addr</code> / <code>ifconfig</code>)."},
+   {"t":"ping","d":"Sends a small request to a node and checks whether a reply comes and how long it takes (ms)."},
+   {"t":"nslookup","d":"Asks DNS for the IP address of a domain name."},
+   {"t":"tracert","d":"Shows which routers a packet passes through on the way to the address (<code>traceroute</code> on Linux)."},
+   {"t":"Default gateway","d":"The door out of the local network, usually the address of the office router."},
+   {"t":"Xususiy IP-manzil","d":"Ranges used only inside a local network: 10.x.x.x, 172.16–31.x.x, 192.168.x.x."},
+   {"t":"Latency","d":"The round-trip time of a packet in milliseconds (ms). Important for video calls and online payments."},
+   {"t":"Port (switch port)","d":"The socket a cable plugs into. Common office switches have 8, 16, 24 or 48 ports."}
   ]
   </script></div>
 </section>
@@ -684,10 +684,10 @@ code{color:var(--accent)}
   <div class="callout info"><span class="ct">Did you know?</span><p>An IPv4 address consists of 32 bits, so in theory there are 2<sup>32</sup> ≈ 4.3 billion addresses. Since the number of internet-connected devices far exceeds this, two solutions are used: <b>private addresses</b> inside the office that are “hidden” behind one public address by the router (NAT), and 128-bit <b>IPv6</b> addresses (for example, <code>2001:db8::1</code>). That is why the <code>192.168.1.37</code> you see in ipconfig is not your “external” address on the internet.</p></div>
   <div class="callout tip"><span class="ct">For an economist</span><p>For a company the network is an <b>infrastructure expense</b>. When planning it, include in the estimate not only the price of equipment but also installation and setup work, the monthly internet fee, a backup link, maintenance and security tools. Today’s boss level is a simplified model of exactly such an estimate.</p></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"<code>192.168.5.20</code> — xususiy (lokal) IP-manzil.","a":true,"e":"192.168.x.x diapazoni xususiy tarmoqlar uchun ajratilgan."},
-   {"s":"<code>300.10.1.1</code> — to‘g‘ri IPv4 manzil.","a":false,"e":"Each number must be in the range of 0255, 300 is not allowed."},
-   {"s":"If there is no ping to the gateway, it's often a problem on the local network (cable, Wi-Fi, router).","a":true,"e":"The gateway is your nearest router, and if you can't get to it, then you haven't gotten to the Internet yet."},
-   {"s":"It takes 45 cables to connect 10 computers in a star topology.","a":false,"e":"On the star, each computer is connected to a switch with one cable: 10 of them."}]
+  [{"s":"<code>192.168.5.20</code> — xususiy (lokal) IP-manzil.","a":true,"e":"The 192.168.x.x range is reserved for private networks."},
+   {"s":"<code>300.10.1.1</code> is a valid IPv4 address.","a":false,"e":"Each number must be in the range 0–255, so 300 is impossible."},
+   {"s":"If the gateway does not answer a ping, the problem is usually in the local network (cable, Wi‑Fi, router).","a":true,"e":"The gateway is the router nearest to you. If you cannot reach even it, you have not got anywhere near the Internet yet."},
+   {"s":"To connect 10 computers in a star topology, 45 cables are needed.","a":false,"e":"In a star, each computer connects to the switch with one cable: 10 cables. 45 is for a mesh."}]
   </script></div>
 </section>
 
@@ -728,47 +728,47 @@ code{color:var(--accent)}
     var w=document.getElementById('a03-term'); if(!w) return;
     var sc=w.querySelector('.a03-sc'), inp=w.querySelector('input'), KEY='ia26:a03-term';
     var H={'192.168.1.1':{ip:'192.168.1.1',ms:2,hops:[]},'example.uz':{ip:'203.0.113.25',ms:18,hops:['192.168.1.1','10.20.0.1','198.51.100.1','203.0.113.1','203.0.113.25']},'www.example.uz':{ip:'203.0.113.25',ms:18,hops:['192.168.1.1','10.20.0.1','198.51.100.1','203.0.113.1','203.0.113.25']},'bank.example':{ip:'198.51.100.10',ms:24,hops:['192.168.1.1','10.20.0.1','198.51.100.1','198.51.100.10']},'ombor.lan':{ip:'192.168.1.50',down:true,hops:[]},'192.168.1.50':{ip:'192.168.1.50',down:true,hops:[]},'203.0.113.25':{ip:'203.0.113.25',ms:18,hops:['192.168.1.1','10.20.0.1','198.51.100.1','203.0.113.1','203.0.113.25']}};
-    var M=[['ipconfig','Identify the IP address and gateway of your computer (ipconfig)'],['pinggw','Ping the main gateway'],['ns','example.uz domenining IP-manzilini DNS’dan so‘rang'],['pingex','example.uz saytiga ping yuboring'],['tr','example.uz gacha marshrutni kuzating (tracert)'],['pingom','ombor.lan serverini tekshiring']];
+    var M=[['ipconfig','Find the computer’s IP address and gateway (ipconfig)'],['pinggw','Ping the default gateway'],['ns','Ask DNS for the IP address of the example.uz domain'],['pingex','Ping the site example.uz'],['tr','Trace the route to example.uz (tracert)'],['pingom','Check the ombor.lan server']];
     var done={}; try{ done=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){}
     function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
     function out(t,c){ sc.insertAdjacentHTML('beforeend','<span class="'+(c||'')+'">'+esc(t)+'</span>\n'); sc.scrollTop=sc.scrollHeight; }
     function mark(k){ if(done[k]) return; done[k]=1; try{ localStorage.setItem(KEY,JSON.stringify(done)); }catch(e){} renderM(); }
-    function renderM(){ var n=0; w.querySelector('.a03-m').innerHTML=M.map(function(m,i){ if(done[m[0]]) n++; return '<li class="'+(done[m[0]]?'ok':'')+'">'+(i+1)+'. '+m[1]+'</li>'; }).join(''); w.querySelector('.a03-r').innerHTML=n===M.length?'🏆 Barcha missiyalar bajarildi! Tashxis: Internet va DNS ishlayapti, muammo — ombor.lan serverida. <span class="xp">+30 XP</span>':'Missiyalar: '+n+' / '+M.length; }
+    function renderM(){ var n=0; w.querySelector('.a03-m').innerHTML=M.map(function(m,i){ if(done[m[0]]) n++; return '<li class="'+(done[m[0]]?'ok':'')+'">'+(i+1)+'. '+m[1]+'</li>'; }).join(''); w.querySelector('.a03-r').innerHTML=n===M.length?'🏆 All missions completed! Diagnosis: the Internet and DNS work; the problem is in the ombor.lan server. <span class="xp">+30 XP</span>':'Missions: '+n+' / '+M.length; }
     function run(cmd){
       var c=cmd.trim(); if(!c) return; out('C:\\> '+c,'p');
       var a=c.split(/\s+/), k=a[0].toLowerCase(), t=(a[1]||'').toLowerCase(), h=H[t];
-      if(k==='help'){ out('Mavjud buyruqlar: ipconfig, ipconfig /all, ping <manzil>, nslookup <domen>, tracert <manzil>, cls\nTanish manzillar: 192.168.1.1, example.uz, bank.example, ombor.lan','c'); return; }
+      if(k==='help'){ out('Available commands: ipconfig, ipconfig /all, ping <manzil>, nslookup <domen>, tracert <manzil>, cls\nKnown addresses: 192.168.1.1, example.uz, bank.example, ombor.lan','c'); return; }
       if(k==='cls'){ sc.innerHTML=''; return; }
-      if(k==='ipconfig'){ out('Windows IP Configuration\n\nWireless LAN adapter Wi-Fi:\n'+(t==='/all'?'   Physical Address. . . . . . . . . : 3C-52-82-1A-7F-09\n   DHCP Enabled. . . . . . . . . . . : Yes\n   DNS Servers . . . . . . . . . . . : 192.168.1.1\n':'')+'   IPv4 Address. . . . . . . . . . . : 192.168.1.37\n   Subnet Mask . . . . . . . . . . . : 255.255.255.0\n   Default Gateway . . . . . . . . . : 192.168.1.1'); out('// IPv4 — sizning lokal (xususiy) manzilingiz; Default Gateway — ofis routeri.','c'); mark('ipconfig'); return; }
+      if(k==='ipconfig'){ out('Windows IP Configuration\n\nWireless LAN adapter Wi-Fi:\n'+(t==='/all'?'   Physical Address. . . . . . . . . : 3C-52-82-1A-7F-09\n   DHCP Enabled. . . . . . . . . . . : Yes\n   DNS Servers . . . . . . . . . . . : 192.168.1.1\n':'')+'   IPv4 Address. . . . . . . . . . . : 192.168.1.37\n   Subnet Mask . . . . . . . . . . . : 255.255.255.0\n   Default Gateway . . . . . . . . . : 192.168.1.1'); out('// IPv4 is your local (private) address; Default Gateway is the office router.','c'); mark('ipconfig'); return; }
       if(k==='ping'){
-        if(!t){ out('Foydalanish: ping <manzil>','e'); return; }
-        if(!h){ out('Ping request could not find host '+a[1]+'. Please check the name and try again.','e'); out('// Bunday nom DNS’da topilmadi: nom xato yozilgan bo‘lishi mumkin.','c'); return; }
+        if(!t){ out('Usage: ping <manzil>','e'); return; }
+        if(!h){ out('Ping request could not find host '+a[1]+'. Please check the name and try again.','e'); out('// No such name was found in DNS: it may be misspelled.','c'); return; }
         out('Pinging '+a[1]+(h.ip!==t?' ['+h.ip+']':'')+' with 32 bytes of data:');
-        if(h.down){ out('Request timed out.\nRequest timed out.\nRequest timed out.\nRequest timed out.\n\nPing statistics for '+h.ip+':\n    Packets: Sent = 4, Received = 0, Lost = 4 (100% loss),','e'); out('// Javob yo‘q: qurilma o‘chiq, kabel uzilgan yoki u ping’ni bloklaydi.','c'); if(t==='ombor.lan'||t==='192.168.1.50') mark('pingom'); return; }
+        if(h.down){ out('Request timed out.\nRequest timed out.\nRequest timed out.\nRequest timed out.\n\nPing statistics for '+h.ip+':\n    Packets: Sent = 4, Received = 0, Lost = 4 (100% loss),','e'); out('// No reply: the device is off, the cable is unplugged or it blocks ping.','c'); if(t==='ombor.lan'||t==='192.168.1.50') mark('pingom'); return; }
         var s=''; for(var i=0;i<4;i++) s+='Reply from '+h.ip+': bytes=32 time='+(h.ms+[0,1,0,2][i])+'ms TTL='+(h.hops.length?64-h.hops.length+1:64)+'\n';
         out(s+'\nPing statistics for '+h.ip+':\n    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),\nApproximate round trip times in milli-seconds:\n    Minimum = '+h.ms+'ms, Maximum = '+(h.ms+2)+'ms, Average = '+(h.ms+1)+'ms');
-        out('// 4 ta so‘rov — 4 ta javob: aloqa bor. time — kechikish.','c');
+        out('// 4 requests, 4 replies: the connection works. time is the latency.','c');
         if(t==='192.168.1.1') mark('pinggw'); if(t==='example.uz'||t==='www.example.uz') mark('pingex'); return; }
-      if(k==='nslookup'){ if(!t){ out('Foydalanish: nslookup <domen>','e'); return; } out('Server:  router.lan\nAddress:  192.168.1.1\n');
+      if(k==='nslookup'){ if(!t){ out('Usage: nslookup <domen>','e'); return; } out('Server:  router.lan\nAddress:  192.168.1.1\n');
         if(!h||/^\d/.test(t)){ out('*** router.lan can\'t find '+a[1]+': Non-existent domain','e'); return; }
-        out('Name:    '+a[1]+'\nAddress:  '+h.ip); out('// DNS domen nomini IP-manzilga aylantirdi.','c'); if(t==='example.uz'||t==='www.example.uz') mark('ns'); return; }
+        out('Name:    '+a[1]+'\nAddress:  '+h.ip); out('// DNS turned the domain name into an IP address.','c'); if(t==='example.uz'||t==='www.example.uz') mark('ns'); return; }
       if(k==='tracert'){ if(!h){ out('Unable to resolve target system name '+(a[1]||'')+'.','e'); return; } out('Tracing route to '+a[1]+' ['+h.ip+']\nover a maximum of 30 hops:\n');
-        if(h.down){ out('  1     *        *        *     Request timed out.\n  2     *        *        *     Request timed out.\n  3     *        *        *     Request timed out.','e'); out('// 192.168.1.50 siz bilan bir lokal tarmoqda (192.168.1.x), router kerak emas — lekin u umuman javob bermayapti: server o‘chiq yoki uning kabeli uzilgan.','c'); return; }
-        var r=''; h.hops.forEach(function(x,i){ var m=1+i*4; r+='  '+(i+1)+'    '+m+' ms    '+(m+1)+' ms    '+m+' ms  '+x+'\n'; }); out(r+'\nTrace complete.'); out('// Har bir qator — bitta marshrutizator («hop»). Birinchisi — ofis routeri.','c'); if(t==='example.uz'||t==='www.example.uz') mark('tr'); return; }
-      out('\''+a[0]+'\' is not recognized as an internal or external command.','e'); out('// help — buyruqlar ro‘yxati.','c');
+        if(h.down){ out('  1     *        *        *     Request timed out.\n  2     *        *        *     Request timed out.\n  3     *        *        *     Request timed out.','e'); out('// 192.168.1.50 is in the same local network as you (192.168.1.x), no router is needed, yet it does not answer at all: the server is off or its cable is unplugged.','c'); return; }
+        var r=''; h.hops.forEach(function(x,i){ var m=1+i*4; r+='  '+(i+1)+'    '+m+' ms    '+(m+1)+' ms    '+m+' ms  '+x+'\n'; }); out(r+'\nTrace complete.'); out('// Each line is one router (“hop”). The first is the office router.','c'); if(t==='example.uz'||t==='www.example.uz') mark('tr'); return; }
+      out('\''+a[0]+'\' is not recognized as an internal or external command.','e'); out('// help — list of commands.','c');
     }
     function go(){ run(inp.value); inp.value=''; inp.focus(); }
     inp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); go(); } });
     w.querySelector('.a03-in button').addEventListener('click',go);
-    out('Terminal trainer. help list of commands','c'); renderM();
+    out('Terminal trainer. help — list of commands.','c'); renderM();
   })();
   </script>
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Say the result in advance"><script type="application/json">
-  [{"t":"Misspelled name","task":"<p>Terminalda yozing: <code>ping exmaple.uz</code> (harflar almashgan).</p>","predict":{"q":"Nima chiqadi?","o":["4 ta javob","Request timed out","could not find host","Sayt ochiladi"],"a":2},"result":"<code>Ping request could not find host…</code>","why":"This domain does not exist in the DNS. name is not converted to an IP address."},
-   {"t":"O‘chiq server","task":"<p><code>tracert ombor.lan</code></p>","predict":{"q":"Which knot is the answer?","o":["Hech biri","Faqat 192.168.1.1 (router)","Hammasi","Faqat server"],"a":0},"result":"None all rows Request timed out","why":"ombor.lan (192.168.1.50) kompyuteringiz bilan bitta lokal tarmoqda, paket unga router orqali emas, to‘g‘ridan-to‘g‘ri boradi. Shlyuzga ping ishlagani lokal tarmoq sog‘ligini ko‘rsatadi, demak muammo aynan serverda yoki uning kabelida."},
-   {"t":"Bits and bytes","task":"<p>Description 50 Mbit/s. We are uploading a report file with the size of 100 MB.</p>","predict":{"q":"How many seconds would be ideal?","o":["2 s","16 s","0,5 s","50 s"],"a":1},"result":"16 s","why":"100 MB × 8 = 800 Mbit; 800 / 50 = 16 s. Real hayotda biroz ko‘proq — protokol «xarajatlari» va tarmoq yuklamasi tufayli."}]
+  [{"t":"Misspelled name","task":"<p>Type in the terminal: <code>ping exmaple.uz</code> (letters swapped).</p>","predict":{"q":"What will be output?","o":["4 replies","Request timed out","could not find host","The site opens"],"a":2},"result":"<code>Ping request could not find host…</code>","why":"There is no such domain in DNS, so the name was not turned into an IP address. Phishing sites use exactly such “look-alike” names."},
+   {"t":"Server switched off","task":"<p><code>tracert ombor.lan</code></p>","predict":{"q":"Which node replies?","o":["Hech biri","Only 192.168.1.1 (router)","All of them","Only the server"],"a":0},"result":"None of them: every line says “Request timed out”.","why":"ombor.lan (192.168.1.50) is in the same local network as your computer, so the packet goes to it directly, not through the router. The successful ping of the gateway shows the local network is healthy, so the problem is in the server itself or its cable."},
+   {"t":"Bit and byte","task":"<p>The plan is 50 Mbit/s. We download a 100 MB report file.</p>","predict":{"q":"How many seconds in the ideal case?","o":["2 s","16 s","0,5 s","50 s"],"a":1},"result":"16 s","why":"100 MB × 8 = 800 Mbit; 800 / 50 = 16 s. In real life a little longer, because of protocol “overhead” and network load."}]
   </script></div>
 </section>
 
@@ -777,14 +777,14 @@ code{color:var(--accent)}
   <p class="lead-p">8 tasks: classification, ordering and 4 Python programs (<b>🧪 Check</b> with tests). Write <code>input()</code> without a prompt message.</p>
 
   <div class="w-match" data-title="1. Network type and an example"><script type="application/json">
-  [["PAN","Smartwatch with smartphone and Bluetooth connection"],["LAN","20 computers and printer in one office"],["MAN","An optical network connecting ATMs across the city"],["WAN","Network connecting regional branches with head office"],["Intranet","Internal HR portal for staff only"],["Extranet","Portal where dealers can view order status"]]
+  [["PAN","A smartphone and a smartwatch connected via Bluetooth"],["LAN","20 computers and a printer in one office"],["MAN","A fibre-optic network connecting ATMs across a city"],["WAN","A network connecting regional branches with head office"],["Intranet","An internal HR portal for staff only"],["Extranet","A portal where dealers see order status"]]
   </script></div>
 
   <div class="w-quiz" data-title="2. Choose a topology"><script type="application/json">
-  [{"q":"A small office: 12 computers, an affordable solution that's easy to scale.","o":["Yulduz (kommutator)","To‘liq mesh","Halqa","Separate Internet for each"],"a":0,"e":"Eng keng tarqalgan ofis topologiyasi; kabel soni = kompyuterlar soni."},
-   {"q":"The 4 main servers of the payment processing center: not a single disconnection should interrupt service.","o":["Fully connected (mesh)","Shina","Star, one commutator","Daisy-chain"],"a":0,"e":"Mesh increases reliability for a small number of critical nodes (4 nodes 6 connections)."},
-   {"q":"What is the main danger of a star topology?","o":["Central commutator single point of failure","Too many cables","Cannot connect computer","Speed too low"],"a":0,"e":"That's why we put a back-up commutator, or second line of communication, in important offices."},
-   {"q":"In a six-node loop, two wires were cut in two different places.","o":["The network can be divided into two parts","Nothing changes","Disconnect only one computer","Tezlik oshadi"],"a":0,"e":"The ring can withstand one break, not two."}]
+  [{"q":"A small office: 12 computers; a cheap, easily expandable solution is needed.","o":["Star (switch)","Full mesh","Ring","A separate Internet line for each"],"a":0,"e":"The most common office topology; number of cables = number of computers."},
+   {"q":"4 main servers of a payment processing centre: even one broken link must not stop the service.","o":["Fully connected (mesh)","Shina","Star with one switch","Daisy-chain"],"a":0,"e":"For a small number of important nodes, a mesh increases reliability (4 nodes: 6 links)."},
+   {"q":"What is the main risk of a star topology?","o":["The central switch is a single point of failure","Far too many cables","Computers cannot be added","The speed is very low"],"a":0,"e":"That is why important offices add a backup switch or a second connection path."},
+   {"q":"In a ring of 6 nodes, the cable was broken in two different places. The result?","o":["The network may split into two parts","Nothing changes","Only one computer is cut off","The speed increases"],"a":0,"e":"A ring survives one break, but not two."}]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="3. File transfer time" data-desc="The file size (MB) and channel speed (Mbit/s) are entered (they may be fractional). Print “Vaqt: X s” (1 decimal place). Formula: size × 8 / speed." data-stdin="800\n100">
@@ -819,7 +819,7 @@ else:
   </script></div>
 
   <div class="w-order" data-title="5. Stages of opening a website" data-desc="Put in the correct order the stages that follow after you type https://www.example.uz in the browser and press Enter."><script type="application/json">
-  ["Brauzer DNS’dan www.example.uz ning IP-manzilini so‘raydi","Establishing a TCP connection to the server","The connection is encrypted over TLS (HTTPS)","The browser sends an HTTP request to GET /","The server returns the HTML page and files as a response","Browser page rendering"]
+  ["The browser asks DNS for the IP address of www.example.uz","A TCP connection is established with the server","Encrypted communication is negotiated via TLS (HTTPS)","The browser sends an HTTP request: GET /","The server returns the HTML page and files in response","The browser draws (renders) the page"]
   </script></div>
 
   <div class="w-py" id="py-3" data-title="6. Parts of a URL" data-desc="A full URL is entered. Print three lines: “Protokol: …”, “Domen: …”, “Yo‘l: …”. The path is the part after the domain and before ? and #; if there is no path, print “/”." data-stdin="https://www.example.uz/katalog/telefonlar?narx=max">
@@ -864,7 +864,7 @@ else:
   </script></div>
 
   <div class="w-match" data-title="8. Internet service and protocol"><script type="application/json">
-  [["Open the web page encrypted","HTTPS"],["Sending an email","SMTP"],["Synchronously read mailboxes on the server","IMAP"],["Converting a domain name into an IP address","DNS"],["Upload large files to the server","FTP / SFTP"],["Calling over the Internet","VoIP"]]
+  [["Opening a web page in encrypted form","HTTPS"],["Sending an email","SMTP"],["Reading mailbox messages on the server with synchronisation","IMAP"],["Converting a domain name into an IP address","DNS"],["Uploading large files to a server","FTP / SFTP"],["Phone calls over the Internet","VoIP"]]
   </script></div>
 </section>
 
@@ -921,11 +921,11 @@ print(f"Jami: {jami} so‘m")
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"Which command displays the IP address and gateway of your computer (Windows)?","o":["ipconfig","ping","tracert","nslookup"],"a":0,"e":"ipconfig network settings"},
-   {"q":"<code>ping ombor.lan</code>: «Lost = 4 (100% loss)». Eng to‘g‘ri xulosa?","o":["Server not responding open or disconnected","DNS ishlamayapti","Slow internet speed","Hammasi joyida"],"a":0,"e":"The name was converted to an IP (address is shown), but the device did not respond."},
-   {"q":"How many seconds would you ideally take to upload a 200 MB file on a 40 Mbit/s channel?","o":["40 s","5 s","8 s","25 s"],"a":0,"e":"200 × 8 / 40 = 40 s."},
-   {"q":"Which address is private (local)?","o":["172.18.0.9","172.40.0.9","203.0.113.9","8.8.4.4"],"a":0,"e":"172.16.0.0–172.31.255.255 xususiy diapazon."},
-   {"q":"How many lines of communication are there in a 7-node mesh topology?","o":["21","49","42","7"],"a":0,"e":"7·6/2 = 21."}]
+  [{"q":"Which command shows the computer’s IP address and gateway (Windows)?","o":["ipconfig","ping","tracert","nslookup"],"a":0,"e":"ipconfig shows network settings."},
+   {"q":"<code>ping ombor.lan</code>: “Lost = 4 (100% loss)”. The most accurate conclusion?","o":["The server is not responding: it is off or disconnected","DNS ishlamayapti","Slow internet speed","Everything is fine"],"a":0,"e":"The name was turned into an IP (the address is shown), but the device did not reply."},
+   {"q":"In the ideal case, how many seconds does it take to download a 200 MB file over a 40 Mbit/s link?","o":["40 s","5 s","8 s","25 s"],"a":0,"e":"200 × 8 / 40 = 40 s."},
+   {"q":"Which address is private (local)?","o":["172.18.0.9","172.40.0.9","203.0.113.9","8.8.4.4"],"a":0,"e":"172.16.0.0–172.31.255.255 is a private range."},
+   {"q":"How many links are there in a mesh topology of 7 nodes?","o":["21","49","42","7"],"a":0,"e":"7·6/2 = 21."}]
   </script></div>
 </section>
 
@@ -948,7 +948,7 @@ print(f"Jami: {jami} so‘m")
   <p>The independent work assignment from the course syllabus (6 hours): <b>“Study the use of computer networks in the economy. Task: 1. Compare the concepts of LAN, MAN, WAN and the Internet. 2. Show the main components of computer networks as a diagram. 3. Identify at least 10 types of Internet services. 4. Put their uses in the economy into a table. 5. Develop an ‘Internet infrastructure’ model for a chosen company. 6. Identify at least 5 network security threats and write down measures to prevent them.”</b></p>
   <p>Practical class variant: in addition to item 5, draw up a <b>hypothetical cost estimate</b> for your company’s network based on the rules of today’s boss level (in Excel, with formulas), and provide explained screenshots of the <code>ipconfig</code>, <code>ping</code> and <code>tracert</code> results from your own computer.</p>
   <div class="w-variant" data-title="Individual assignment: a company"><script type="application/json">
-  ["A network of pharmacies (4 pharmacies, a central warehouse).","The restaurant (hall, kitchen and delivery area).","The bus station (the cash room, the dispatchers' office, the administration).","Fitness club (reception, 3 halls, subscription through the mobile app).","Publishing house (editorial, design department and print shop).","Construction company (office and 3 construction sites).","Coffee and bakery chain (5 points).","Private school (class 12, computer room, administration).","A bakery (a shop, a laboratory and a sales department).","Freight company (office, garage, 15 cars)","Call center (40 operators, shift work).","Real estate agency (2 offices, mobile agents)."]
+  ["A pharmacy chain (4 pharmacies, a central warehouse).","A restaurant (dining hall, kitchen, delivery department).","A bus station (ticket hall, dispatch office, administration).","A fitness club (reception, 3 halls, booking via a mobile app).","A publishing house (editorial office, design department, print shop).","A construction company (office and 3 building sites).","A café-bakery chain (5 outlets).","A private school (12 classes, computer room, administration).","A bread factory (workshop, laboratory, sales department).","A freight company (office, garage, 15 vehicles).","A call centre (40 operators, shift work).","A real estate agency (2 offices, mobile agents)."]
   </script></div>
   <div class="table-wrap"><div class="cap">Evaluation criteria</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1290,7 +1290,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -660,16 +660,16 @@ code{color:var(--accent)}
   <p class="lead-p">Сначала попробуйте сами вспомнить значение термина, а затем нажмите на карточку и проверьте себя.</p>
   <div class="w-flip" data-title="10 основных терминов"><script type="application/json">
   [
-   {"t":"Axborot xavfsizligi (information security)","d":"Axborotni ruxsatsiz kirish, o‘zgartirish, yo‘q qilish va ishdan chiqarishdan himoyalangan holat hamda shunga erishish choralari majmui."},
-   {"t":"Maxfiylik (confidentiality)","d":"Axborotni faqat ruxsati bor shaxslar ko‘ra olishi. Masalan, mijozning karta raqamini faqat to‘lov tizimi ko‘radi."},
-   {"t":"Yaxlitlik (integrity)","d":"Axborot ruxsatsiz o‘zgartirilmaganligi. Hisob-fakturadagi summa 1 000 000 edi — 1 000 000 bo‘lib qolishi kerak."},
-   {"t":"Mavjudlik (availability)","d":"Ruxsati bor foydalanuvchi axborotdan kerakli vaqtda foydalana olishi. Bank ilovasi 24/7 ishlashi kerak."},
-   {"t":"Tahdid (threat)","d":"Axborotga zarar yetkazishi mumkin bo‘lgan har qanday hodisa yoki harakat: virus, firibgar, yong‘in, xodim xatosi."},
-   {"t":"Zaiflik (vulnerability)","d":"Tizimdagi «teshik»: yangilanmagan dastur, oddiy parol, o‘qitilmagan xodim. Tahdid zaiflik orqali hujumga aylanadi."},
-   {"t":"Fishing (phishing)","d":"Ishonchli tashkilot (bank, Click, Payme, my.gov.uz) nomidan soxta xabar yoki sayt orqali parol, karta ma’lumotlari va kodlarni o‘g‘irlash."},
-   {"t":"Autentifikatsiya","d":"Foydalanuvchi o‘zi aytgan shaxs ekanini tekshirish: parol, SMS-kod, barmoq izi, kalit-kartochka."},
-   {"t":"Shifrlash (encryption)","d":"Ochiq matnni kalit yordamida begonalar tushunmaydigan shifrmatnga aylantirish. Teskarisi — deshifrlash."},
-   {"t":"Elektron raqamli imzo (ERI)","d":"Hujjatning muallifini va o‘zgartirilmaganini tasdiqlovchi kriptografik rekvizit. O‘zbekistonda E-IMZO kalitlari bilan my.gov.uz, soliq xizmatlarida ishlatiladi."}
+   {"t":"Axborot xavfsizligi (information security)","d":"Состояние защищённости информации от несанкционированного доступа, изменения, уничтожения и вывода из строя, а также комплекс мер для его достижения."},
+   {"t":"Конфиденциальность (confidentiality)","d":"Информацию могут видеть только лица с разрешением. Например, номер карты клиента видит только платёжная система."},
+   {"t":"Целостность (integrity)","d":"Информация не изменена без разрешения. Сумма в счёте-фактуре была 1 000 000 — она должна остаться 1 000 000."},
+   {"t":"Доступность (availability)","d":"Пользователь с правами может получить информацию в нужное время. Банковское приложение должно работать 24/7."},
+   {"t":"Tahdid (threat)","d":"Любое событие или действие, способное навредить информации: вирус, мошенник, пожар, ошибка сотрудника."},
+   {"t":"Уязвимость (vulnerability)","d":"«Дыра» в системе: необновлённая программа, простой пароль, необученный сотрудник. Через уязвимость угроза превращается в атаку."},
+   {"t":"Фишинг (phishing)","d":"Кража паролей, данных карт и кодов через поддельное сообщение или сайт от имени надёжной организации (банк, Click, Payme, my.gov.uz)."},
+   {"t":"Autentifikatsiya","d":"Проверка, что пользователь — тот, за кого себя выдаёт: пароль, SMS-код, отпечаток пальца, ключ-карта."},
+   {"t":"Shifrlash (encryption)","d":"Преобразование открытого текста с помощью ключа в непонятный посторонним шифртекст. Обратное — расшифрование."},
+   {"t":"Электронная цифровая подпись (ЭЦП)","d":"Криптографический реквизит, подтверждающий автора документа и его неизменность. В Узбекистане ключи E-IMZO используются на my.gov.uz и в налоговых услугах."}
   ]
   </script></div>
 </section>
@@ -760,22 +760,22 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m07-cia'); if(!w) return;
     var D=[
-      ["Buxgalter ish noutbukini kafeda qoldirib ketdi. Unda xodimlarning maosh jadvali shifrlanmagan holda saqlangan edi.","C","Ma’lumot begona qo‘liga tushishi mumkin — maxfiylik. Noutbuk diskini shifrlash bu xavfni kamaytiradi."],
-      ["Onlayn do‘kon saytiga DDoS hujumi bo‘ldi, «qora juma» kuni sayt 3 soat ochilmadi.","A","Xizmat ishlamay qoldi — mavjudlik buzildi. Himoya: DDoS’dan filtrlash xizmatlari, zaxira serverlar."],
-      ["Firibgar ta’minotchining elektron xatini qalbakilashtirib, «yangi hisob raqamimiz» deb boshqa rekvizit yubordi; to‘lov o‘sha raqamga ketdi.","I","To‘lov ma’lumoti (rekvizit) ruxsatsiz o‘zgartirildi — yaxlitlik. Himoya: rekvizit o‘zgarishini telefon orqali qayta tasdiqlash, ERI bilan imzolangan hujjatlar."],
-      ["To‘lov-talab dasturi (ransomware) omborxona bazasini shifrlab qo‘ydi, xodimlar qoldiqni ko‘ra olmayapti.","A","Ma’lumot bor, lekin foydalanib bo‘lmaydi — mavjudlik. Eng yaxshi davo — oflayn zaxira nusxa (3-2-1 qoidasi)."],
-      ["Ishdan bo‘shayotgan menejer mijozlar bazasini flesh-xotiraga ko‘chirib, raqobatchi firmaga olib ketdi.","C","Ichki tahdid, maxfiylik buzildi. Himoya: kirish huquqlarini cheklash, ishdan ketishda akkauntlarni darhol yopish, USB nazorati."],
-      ["Kassa dasturidagi xato sababli kecha kechqurun ba’zi cheklar summasi ikki barobar yozilgan.","I","Ma’lumot noto‘g‘ri bo‘lib qoldi — yaxlitlik (bu yerda tahdid tasodifiy, texnogen). Himoya: dastur yangilanishlarini test qilish, nazorat summalari."],
-      ["Server xonasida konditsioner buzilib, server qizib o‘chdi; buyurtmalar qabul qilinmayapti.","A","Texnogen tahdid, mavjudlik buzildi. Himoya: harorat datchiklari, zaxira quvvat va bulutdagi zaxira server."],
-      ["Xodim ochiq Wi-Fi’da korxona pochtasiga kirdi va kimdir uning sessiyasini tutib, xatlarini o‘qidi.","C","Trafik tutib olindi — maxfiylik. Himoya: faqat HTTPS, korporativ VPN, jamoat Wi-Fi’da muhim tizimlarga kirmaslik."]
+      ["Бухгалтер забыл рабочий ноутбук в кафе. На нём хранилась незашифрованная таблица зарплат сотрудников.","C","Данные могут попасть в чужие руки — конфиденциальность. Шифрование диска ноутбука снижает этот риск."],
+      ["На сайт интернет-магазина была DDoS-атака, в «чёрную пятницу» сайт не открывался 3 часа.","A","Сервис перестал работать — нарушена доступность. Защита: сервисы фильтрации DDoS, резервные серверы."],
+      ["Мошенник подделал письмо поставщика и прислал другие реквизиты под видом «нового расчётного счёта»; платёж ушёл туда.","I","Платёжные данные (реквизиты) изменены без разрешения — целостность. Защита: перепроверять изменение реквизитов по телефону, документы, подписанные ЭЦП."],
+      ["Программа-вымогатель (ransomware) зашифровала складскую базу, сотрудники не видят остатки.","A","Данные есть, но пользоваться ими нельзя — доступность. Лучшее лечение — офлайн-копия (правило 3-2-1)."],
+      ["Увольняющийся менеджер скопировал клиентскую базу на флешку и унёс в фирму-конкурента.","C","Внутренняя угроза, нарушена конфиденциальность. Защита: ограничение прав доступа, немедленное закрытие учётных записей при увольнении, контроль USB."],
+      ["Из-за ошибки в кассовой программе вчера вечером суммы некоторых чеков записались вдвое больше.","I","Данные стали неверными — целостность (здесь угроза случайная, техногенная). Защита: тестирование обновлений программ, контрольные суммы."],
+      ["В серверной сломался кондиционер, сервер перегрелся и выключился; заказы не принимаются.","A","Техногенная угроза, нарушена доступность. Защита: датчики температуры, резервное питание и резервный сервер в облаке."],
+      ["Сотрудник вошёл в корпоративную почту через открытый Wi-Fi, и кто-то перехватил сессию и прочитал письма.","C","Трафик перехвачен — конфиденциальность. Защита: только HTTPS, корпоративный VPN, не входить в важные системы через публичный Wi-Fi."]
     ];
     var q=w.querySelector('.m07-q'), fb=w.querySelector('.m07-fb'), nx=w.querySelector('.m07-nx'), bar=w.querySelector('.m07-bar'), sc=w.querySelector('.m07-sc');
     var bs=w.querySelectorAll('.m07-bs button'), N={C:'Конфиденциальность',I:'Yaxlitlik',A:'Mavjudlik'}, i=0, got=0, res=[];
     function draw(){ bar.innerHTML=''; for(var k=0;k<D.length;k++){ var e=document.createElement('i'); if(res[k]!=null) e.className=res[k]?'ok':'no'; bar.appendChild(e);} sc.textContent=got+' / '+D.length; }
-    function show(){ if(i>=D.length){ q.innerHTML='🏁 Smena tugadi! Natija: <b>'+got+' / '+D.length+'</b>. '+(got>=7?'Siz tayyor xavfsizlik tahlilchisisiz.':got>=5?'Yaxshi, lekin tushuntirishlarni qayta o‘qing.':'Triadani yana bir bor ko‘rib chiqing.'); fb.className='m07-fb'; fb.textContent='Har bir hodisada «asosiy» tamoyil so‘raldi; real hayotda bitta hujum bir nechtasiga zarba berishi mumkin.'; nx.disabled=true; for(var k=0;k<bs.length;k++) bs[k].disabled=true; return; }
-      q.textContent=(i+1)+'. '+D[i][0]; fb.className='m07-fb'; fb.textContent='Qaysi tamoyil buzildi?'; nx.disabled=true; for(var k=0;k<bs.length;k++){ bs[k].disabled=false; bs[k].classList.remove('primary'); } }
+    function show(){ if(i>=D.length){ q.innerHTML='🏁 Смена окончена! Результат: <b>'+got+' / '+D.length+'</b>. '+(got>=7?'Вы готовый аналитик по безопасности.':got>=5?'Хорошо, но перечитайте объяснения.':'Повторите триаду ещё раз.'); fb.className='m07-fb'; fb.textContent='В каждом инциденте спрашивался «основной» принцип; в жизни одна атака может задеть несколько.'; nx.disabled=true; for(var k=0;k<bs.length;k++) bs[k].disabled=true; return; }
+      q.textContent=(i+1)+'. '+D[i][0]; fb.className='m07-fb'; fb.textContent='Какой принцип нарушен?'; nx.disabled=true; for(var k=0;k<bs.length;k++){ bs[k].disabled=false; bs[k].classList.remove('primary'); } }
     for(var k=0;k<bs.length;k++){ bs[k].addEventListener('click',function(){ if(i>=D.length||res[i]!=null) return; var ok=this.dataset.v===D[i][1]; res[i]=ok; if(ok) got++; this.classList.add('primary');
-      fb.className='m07-fb '+(ok?'ok':'no'); fb.innerHTML=(ok?'✅ <b>To‘g‘ri.</b> ':'❌ <b>Asosiy javob — '+N[D[i][1]]+'.</b> ')+D[i][2]; for(var j=0;j<bs.length;j++) bs[j].disabled=true; nx.disabled=false; draw(); }); }
+      fb.className='m07-fb '+(ok?'ok':'no'); fb.innerHTML=(ok?'✅ <b>Верно.</b> ':'❌ <b>Главный ответ — '+N[D[i][1]]+'.</b> ')+D[i][2]; for(var j=0;j<bs.length;j++) bs[j].disabled=true; nx.disabled=false; draw(); }); }
     nx.addEventListener('click',function(){ i++; show(); });
     w.querySelector('.m07-rs').addEventListener('click',function(){ i=0; got=0; res=[]; draw(); show(); });
     draw(); show();
@@ -783,10 +783,10 @@ code{color:var(--accent)}
   </script>
 
   <div class="w-tf" data-title="Быстрая проверка: тема 7.1"><script type="application/json">
-  [{"s":"Axborot xavfsizligi faqat xakerlardan himoyalanishdir.","a":false,"e":"Tahdidlar tabiiy (yong‘in, suv), texnogen (disk buzilishi) va inson xatosi ham bo‘lishi mumkin."},
-   {"s":"Sayt DDoS hujumi tufayli ochilmasa, eng avvalo mavjudlik tamoyili buziladi.","a":true,"e":"Ma’lumot o‘g‘irlanmagan, lekin xizmatdan foydalanib bo‘lmaydi."},
-   {"s":"Zaiflik — bu tizimga zarar yetkazmoqchi bo‘lgan odam.","a":false,"e":"Odam yoki hodisa — tahdid. Zaiflik — tizimdagi «teshik» (oddiy parol, yangilanmagan dastur), tahdid aynan shu orqali amalga oshadi."},
-   {"s":"Ichki xodim ham axborot xavfsizligiga tahdid manbai bo‘lishi mumkin.","a":true,"e":"Ichki tahdid (insider) — xodimning xatosi yoki qasddan qilgan harakati. Shuning uchun huquqlar «zarur minimum» tamoyili bilan beriladi."}]
+  [{"s":"Информационная безопасность — это только защита от хакеров.","a":false,"e":"Угрозы бывают природные (пожар, вода), техногенные (отказ диска) и человеческие ошибки."},
+   {"s":"Если сайт не открывается из-за DDoS-атаки, прежде всего нарушается доступность.","a":true,"e":"Данные не украдены, но сервисом пользоваться нельзя."},
+   {"s":"Уязвимость — это человек, желающий навредить системе.","a":false,"e":"Человек или событие — это угроза. Уязвимость — «дыра» в системе (простой пароль, необновлённая программа), через неё угроза и реализуется."},
+   {"s":"Внутренний сотрудник тоже может быть источником угрозы информационной безопасности.","a":true,"e":"Внутренняя угроза (инсайдер) — ошибка или умышленное действие сотрудника. Поэтому права выдают по принципу «необходимого минимума»."}]
   </script></div>
 </section>
 
@@ -867,8 +867,8 @@ code{color:var(--accent)}
     var w=document.getElementById('m07-pass'); if(!w) return;
     var inp=w.querySelector('input'), bar=w.querySelector('.m07-meter i'), ver=w.querySelector('.m07-verdict'), tips=w.querySelector('.m07-tips');
     var COMMON=['123456','12345678','123456789','qwerty','password','parol','111111','000000','admin','iloveyou','qwerty123','1q2w3e4r','abc123','123123','salom','uzbekistan'];
-    function vaqt(s){ if(s<1) return 'bir zumda'; var u=[[31536000*1e6,'mln yil'],[31536000*1e3,'ming yil'],[31536000,'yil'],[86400,'kun'],[3600,'soat'],[60,'daqiqa'],[1,'soniya']];
-      for(var i=0;i<u.length;i++){ if(s>=u[i][0]){ var v=s/u[i][0]; if(i===0&&v>=1e6) return '> trln yil'; return (v>=100?Math.round(v):v.toFixed(1))+' '+u[i][1]; } } return 'bir zumda'; }
+    function vaqt(s){ if(s<1) return 'мгновенно'; var u=[[31536000*1e6,'mln yil'],[31536000*1e3,'тыс. лет'],[31536000,'yil'],[86400,'kun'],[3600,'soat'],[60,'daqiqa'],[1,'soniya']];
+      for(var i=0;i<u.length;i++){ if(s>=u[i][0]){ var v=s/u[i][0]; if(i===0&&v>=1e6) return '> trln yil'; return (v>=100?Math.round(v):v.toFixed(1))+' '+u[i][1]; } } return 'мгновенно'; }
     function upd(){
       var p=inp.value, L=p.length, set=0, t=[];
       var lo=/[a-z]/.test(p), up=/[A-Z]/.test(p), di=/[0-9]/.test(p), sy=/[^a-zA-Z0-9]/.test(p);
@@ -882,13 +882,13 @@ code{color:var(--accent)}
       w.querySelector('.k-len').textContent=L; w.querySelector('.k-set').textContent=set; w.querySelector('.k-ent').textContent=Math.round(ent)+' bit'; w.querySelector('.k-time').textContent=L?vaqt(sec):'—';
       var pct=Math.min(100,ent/90*100), col=ent<28?'var(--bad)':ent<50?'var(--warn)':ent<70?'var(--info)':'var(--ok)';
       bar.style.width=pct+'%'; bar.style.background=col; ver.style.color=col;
-      ver.textContent=!L?'Parol kiriting':common?'❌ Mashhur parol — lug‘atda birinchi qatorda turadi':ent<28?'❌ Juda zaif':ent<50?'⚠ Zaif':ent<70?'🙂 O‘rtacha — bank uchun yetarli emas':'✅ Kuchli';
-      if(L&&L<12) t.push('Uzunlikni kamida 12 belgiga yetkazing — har bir qo‘shimcha belgi variantlar sonini ko‘p marta oshiradi.');
-      if(L&&!(up&&lo&&di)) t.push('Katta va kichik harf hamda raqamni aralashtiring.');
-      if(year) t.push('Oxiridagi tug‘ilgan yil — hujumchilar birinchi sinaydigan narsa.');
-      if(word&&L<12&&!common) t.push('Ism yoki lug‘at so‘zi + raqam — maxsus lug‘atlar bilan tez topiladi.');
-      if(L>=16&&/[-_ ]/.test(p)) t.push('Bir nechta tasodifiy so‘zdan iborat «parol-ibora» — esda qoladi va uzun. Zo‘r tanlov!');
-      t.push('Har bir xizmat uchun alohida parol va parollar menejeridan foydalaning; muhim akkauntlarda 2FA yoqing.');
+      ver.textContent=!L?'Введите пароль':common?'❌ Популярный пароль — стоит в первой строке словаря':ent<28?'❌ Очень слабый':ent<50?'⚠ Слабый':ent<70?'🙂 Средний — для банка недостаточно':'✅ Надёжный';
+      if(L&&L<12) t.push('Доведите длину хотя бы до 12 символов — каждый лишний символ многократно увеличивает число вариантов.');
+      if(L&&!(up&&lo&&di)) t.push('Смешайте прописные и строчные буквы и цифры.');
+      if(year) t.push('Год рождения в конце — первое, что пробуют злоумышленники.');
+      if(word&&L<12&&!common) t.push('Имя или словарное слово + число быстро подбираются по специальным словарям.');
+      if(L>=16&&/[-_ ]/.test(p)) t.push('«Парольная фраза» из нескольких случайных слов запоминается и длинная. Отличный выбор!');
+      t.push('Для каждого сервиса заведите отдельный пароль и пользуйтесь менеджером паролей; на важных аккаунтах включите 2FA.');
       tips.innerHTML=t.map(function(x){return '<li>'+x+'</li>';}).join('');
     }
     inp.addEventListener('input',upd);
@@ -929,11 +929,11 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m07-risk'); if(!w) return;
-    var R=[["Xodim fishing xatini ochadi",4,3],["To‘lov-talab virusi bazani shifrlaydi",2,5],["Sayt DDoS sababli to‘xtaydi",2,3],["Noutbuk yo‘qoladi",3,3],["Ishdan ketgan xodim bazani olib ketadi",2,4],["Server diski buziladi",2,4]];
+    var R=[["Сотрудник открывает фишинговое письмо",4,3],["Вирус-вымогатель шифрует базу",2,5],["Сайт останавливается из-за DDoS",2,3],["Теряется ноутбук",3,3],["Уволившийся сотрудник уносит базу",2,4],["Ломается диск сервера",2,4]];
     var list=w.querySelector('.m07-list'), map=w.querySelector('.m07-map'), top=w.querySelector('.m07-top3');
-    function lvl(s){ return s>=15?['Kritik','rgba(251,113,133,.85)']:s>=10?['Высокий','rgba(245,158,11,.75)']:s>=5?['O‘rta','rgba(250,204,21,.45)']:['Past','rgba(16,185,129,.35)']; }
+    function lvl(s){ return s>=15?['Kritik','rgba(251,113,133,.85)']:s>=10?['Высокий','rgba(245,158,11,.75)']:s>=5?['Средний','rgba(250,204,21,.45)']:['Past','rgba(16,185,129,.35)']; }
     R.forEach(function(r,i){ var d=document.createElement('div'); d.className='m07-it';
-      d.innerHTML='<b>'+(i+1)+'. '+r[0]+'<span class="sc"></span></b><label>Ehtimollik <input type="range" min="1" max="5" value="'+r[1]+'" data-k="1"> <i>'+r[1]+'</i></label><label>Ta’sir <input type="range" min="1" max="5" value="'+r[2]+'" data-k="2"> <i>'+r[2]+'</i></label>';
+      d.innerHTML='<b>'+(i+1)+'. '+r[0]+'<span class="sc"></span></b><label>Вероятность <input type="range" min="1" max="5" value="'+r[1]+'" data-k="1"> <i>'+r[1]+'</i></label><label>Воздействие <input type="range" min="1" max="5" value="'+r[2]+'" data-k="2"> <i>'+r[2]+'</i></label>';
       var ins=d.querySelectorAll('input'); for(var k=0;k<2;k++){ ins[k].addEventListener('input',function(){ r[+this.dataset.k]=+this.value; this.nextElementSibling.textContent=this.value; draw(); }); }
       list.appendChild(d); });
     function draw(){
@@ -942,7 +942,7 @@ code{color:var(--accent)}
       var h=''; for(var t=5;t>=1;t--){ h+='<div class="ax">'+t+'</div>'; for(var p=1;p<=5;p++){ var dots=''; R.forEach(function(r,i){ if(r[1]===p&&r[2]===t) dots+='<span>'+(i+1)+'</span>'; }); h+='<div style="background:'+lvl(p*t)[1]+'">'+dots+'</div>'; } }
       h+='<div class="ax"></div>'; for(var p2=1;p2<=5;p2++) h+='<div class="ax" style="text-align:center">'+p2+'</div>'; map.innerHTML=h;
       var s=R.map(function(r,i){return [r[1]*r[2],i];}).sort(function(a,b){return b[0]-a[0];}).slice(0,3);
-      top.innerHTML='<b>Birinchi navbatdagi vazifalar:</b><ol style="margin:.3em 0 0;padding-left:1.2em">'+s.map(function(x){return '<li>'+R[x[1]][0]+' — <b>'+x[0]+'</b> ball</li>';}).join('')+'</ol>';
+      top.innerHTML='<b>Первоочередные задачи:</b><ol style="margin:.3em 0 0;padding-left:1.2em">'+s.map(function(x){return '<li>'+R[x[1]][0]+' — <b>'+x[0]+'</b> ball</li>';}).join('')+'</ol>';
     }
     draw();
   })();
@@ -950,10 +950,10 @@ code{color:var(--accent)}
   <div class="callout info"><span class="ct">Знаете ли вы?</span><p>Есть четыре способа управления риском: <b>снижение</b> (установка защиты), <b>передача</b> (страхование, договор с облачным провайдером), <b>избежание</b> (отказ от рискованной деятельности) и <b>принятие</b> (если ущерб мал, осознанно мириться с ним). Для экономиста это обычный анализ «затраты — выгоды».</p></div>
 
   <div class="w-quiz" data-title="Быстрая проверка: тема 7.2"><script type="application/json">
-  [{"q":"Kassir buxgalteriya bazasiga kira olmasligi kerak. Bu qaysi tamoyil?","o":["«Zarur minimum» (least privilege)","3-2-1 qoidasi","Chuqur himoya","Ikki bosqichli autentifikatsiya"],"a":0,"e":"Har bir xodimga faqat ishi uchun zarur huquqlar beriladi."},
-   {"q":"Parol + telefonga kelgan kod — bu…","o":["ikki bosqichli autentifikatsiya","shifrlash","zaxira nusxa","tarmoqlararo ekran"],"a":0,"e":"Ikki xil omil: «bilaman» (parol) va «egaman» (telefon)."},
-   {"q":"Ehtimolligi 3, ta’siri 5 bo‘lgan xavfning bali nechaga teng?","o":["15","8","2","35"],"a":0,"e":"Xavf = Ehtimollik × Ta’sir = 3 × 5 = 15 (kritik daraja)."},
-   {"q":"Qaysi biri tashkiliy himoya usuliga kiradi?","o":["Xodimlarni fishingni tanishga o‘rgatish","Antivirus o‘rnatish","Diskni shifrlash","Firewall sozlash"],"a":0,"e":"Qolganlari texnik yoki kriptografik usullar."}]
+  [{"q":"Кассир не должен иметь доступа к бухгалтерской базе. Какой это принцип?","o":["«Zarur minimum» (least privilege)","Правило 3-2-1","Глубокая защита","Двухэтапная аутентификация"],"a":0,"e":"Каждому сотруднику дают только права, нужные для работы."},
+   {"q":"Пароль + код, пришедший на телефон — это…","o":["двухэтапная аутентификация","shifrlash","резервная копия","межсетевой экран"],"a":0,"e":"Два разных фактора: «знаю» (пароль) и «имею» (телефон)."},
+   {"q":"Чему равен балл риска с вероятностью 3 и воздействием 5?","o":["15","8","2","35"],"a":0,"e":"Риск = Вероятность × Воздействие = 3 × 5 = 15 (критический уровень)."},
+   {"q":"Что из этого относится к организационным мерам защиты?","o":["Учить сотрудников распознавать фишинг","Установка антивируса","Шифрование диска","Настройка firewall"],"a":0,"e":"Остальные — технические или криптографические методы."}]
   </script></div>
 </section>
 
@@ -1059,9 +1059,9 @@ code{color:var(--accent)}
     var A='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
     function sez(t,k){ return t.toUpperCase().replace(/[A-Z]/g,function(c){ return A[(A.indexOf(c)+k+26)%26]; }); }
     var ci=w.querySelector('.c-in'), ck=w.querySelector('.c-k'), co=w.querySelector('.c-out'), bf=w.querySelector('.c-bf');
-    function cz(){ var k=+ck.value; w.querySelector('.c-kv').textContent=k; co.innerHTML='Shifrmatn: <b>'+sez(ci.value,k).replace(/</g,'&lt;')+'</b>\nTekshiruv (ochish, −'+k+'): '+sez(sez(ci.value,k),-k).replace(/</g,'&lt;'); }
+    function cz(){ var k=+ck.value; w.querySelector('.c-kv').textContent=k; co.innerHTML='Shifrmatn: <b>'+sez(ci.value,k).replace(/</g,'&lt;')+'</b>\nПроверка (открытие, −'+k+'): '+sez(sez(ci.value,k),-k).replace(/</g,'&lt;'); }
     ci.addEventListener('input',cz); ck.addEventListener('input',cz); cz();
-    w.querySelector('.c-brute').addEventListener('click',function(){ var s=sez(ci.value,+ck.value), o=''; for(var k=1;k<=25;k++) o+=(k<10?' ':'')+k+': '+sez(s,-k).replace(/</g,'&lt;')+(k===+ck.value?'   ← ma’noli matn!':'')+'\n'; bf.style.display='block'; bf.innerHTML=o; });
+    w.querySelector('.c-brute').addEventListener('click',function(){ var s=sez(ci.value,+ck.value), o=''; for(var k=1;k<=25;k++) o+=(k<10?' ':'')+k+': '+sez(s,-k).replace(/</g,'&lt;')+(k===+ck.value?'   ← осмысленный текст!':'')+'\n'; bf.style.display='block'; bf.innerHTML=o; });
     function sha256(ascii){
       function rr(v,a){ return (v>>>a)|(v<<(32-a)); }
       var mp=Math.pow, mw=mp(2,32), i, j, res='', words=[], bl=ascii.length*8, hash=[], k=[], pc=0, isC={};
@@ -1082,20 +1082,20 @@ code{color:var(--accent)}
     var ha=w.querySelector('.h-a'), hb=w.querySelector('.h-b'), ho=w.querySelector('.h-out');
     function hz(){ var x=sha256(utf(ha.value)), y=sha256(utf(hb.value)), d=0, o='';
       for(var i=0;i<y.length;i++){ if(x[i]!==y[i]){ d++; o+='<span>'+y[i]+'</span>'; } else o+=y[i]; }
-      ho.innerHTML='1: '+x+'\n2: '+o+'\n\nFarq qilgan belgilar: <b>'+d+' / 64</b>'+(d===0?' — hujjatlar bir xil.':''); }
+      ho.innerHTML='1: '+x+'\n2: '+o+'\n\nОтличающиеся символы: <b>'+d+' / 64</b>'+(d===0?' — документы одинаковы.':''); }
     ha.addEventListener('input',hz); hb.addEventListener('input',hz); hz();
     function mpow(b,e,m){ var r=1; b%=m; while(e>0){ if(e&1) r=(r*b)%m; b=(b*b)%m; e=Math.floor(e/2); } return r; }
     var rm=w.querySelector('.r-m'), rs=w.querySelector('.r-s'), ro=w.querySelector('.r-out'), N=3233, E=17, Dk=2753;
-    w.querySelector('.r-sign').addEventListener('click',function(){ var m=parseInt(rm.value,10); if(!(m>=1&&m<N)){ ro.innerHTML='Xabar 1 dan 3232 gacha bo‘lsin.'; return; } var s=mpow(m,Dk,N); rs.value=s; ro.innerHTML='Imzo: s = '+m+'<sup>2753</sup> mod 3233 = <b>'+s+'</b>\nHujjat bilan birga yuboriladi: (m = '+m+', s = '+s+')'; });
-    w.querySelector('.r-ver').addEventListener('click',function(){ var m=parseInt(rm.value,10), s=parseInt(rs.value,10); if(isNaN(s)){ ro.innerHTML='Avval imzo kerak.'; return; } var v=mpow(s,E,N);
-      ro.innerHTML='Tekshiruv: s<sup>17</sup> mod 3233 = <b>'+v+'</b>; xabar m = <b>'+m+'</b>\n'+(v===m?'✅ Mos keldi — imzo haqiqiy: hujjat o‘zgarmagan va uni yopiq kalit egasi imzolagan.':'❌ Mos kelmadi — imzo yaroqsiz: hujjat yoki imzo o‘zgartirilgan. Yopiq kalitsiz to‘g‘ri imzo yasab bo‘lmaydi.'); });
+    w.querySelector('.r-sign').addEventListener('click',function(){ var m=parseInt(rm.value,10); if(!(m>=1&&m<N)){ ro.innerHTML='Сообщение должно быть от 1 до 3232.'; return; } var s=mpow(m,Dk,N); rs.value=s; ro.innerHTML='Imzo: s = '+m+'<sup>2753</sup> mod 3233 = <b>'+s+'</b>\nОтправляется вместе с документом: (m = '+m+', s = '+s+')'; });
+    w.querySelector('.r-ver').addEventListener('click',function(){ var m=parseInt(rm.value,10), s=parseInt(rs.value,10); if(isNaN(s)){ ro.innerHTML='Сначала нужна подпись.'; return; } var v=mpow(s,E,N);
+      ro.innerHTML='Tekshiruv: s<sup>17</sup> mod 3233 = <b>'+v+'</b>; xabar m = <b>'+m+'</b>\n'+(v===m?'✅ Совпало — подпись подлинная: документ не изменён, его подписал владелец закрытого ключа.':'❌ Не совпало — подпись недействительна: документ или подпись изменены. Без закрытого ключа верную подпись не создать.'); });
   })();
   </script>
 
   <div class="callout info"><span class="ct">Знаете ли вы?</span><p>Безопасность асимметричной криптографии опирается на задачи, которые «легко решаются в одну сторону и очень трудно — в обратную». В RSA перемножить два больших простых числа легко, а найти их по произведению (факторизация) очень трудно. В нашем примере 3233 = 61 × 53 можно найти и вручную, а в настоящих ключах n — число из сотен десятичных знаков.</p></div>
 
   <div class="w-match" data-title="Задача и криптографическое средство"><script type="application/json">
-  [["Mijoz trafigini o‘g‘irlab o‘qishdan himoyalash","Shifrlash (HTTPS)"],["Fayl yo‘lda o‘zgarmaganini tekshirish","Xesh-funksiya"],["Soliq hisobotini kim yuborganini tasdiqlash","Электронная цифровая подпись"],["Ochiq kalit kimga tegishli ekanini kafolatlash","Sertifikat (tasdiqlovchi markaz)"],["Saytda parolni xavfsiz saqlash","Parolning xeshini saqlash"]]
+  [["Защита трафика клиента от перехвата и чтения","Шифрование (HTTPS)"],["Проверка, что файл не изменился в пути","Xesh-funksiya"],["Подтверждение того, кто отправил налоговый отчёт","Электронная цифровая подпись"],["Гарантия того, кому принадлежит открытый ключ","Сертификат (удостоверяющий центр)"],["Безопасное хранение пароля на сайте","Хранение хеша пароля"]]
   </script></div>
 </section>
 
@@ -1127,27 +1127,27 @@ code{color:var(--accent)}
     <div><span class="e">🛒</span><b>Интернет-магазин</b>Клиентская база — конфиденциальность, цены — целостность, сайт — доступность. Все три принципа превращаются в деньги.</div>
   </div>
   <div class="w-tf" data-title="Верно или неверно?"><script type="application/json">
-  [{"s":"Asimmetrik shifrlashda ochiq kalit bilan shifrlangan xabarni yopiq kalit ochadi.","a":true,"e":"Shuning uchun ochiq kalitni hammaga berish xavfsiz."},
-   {"s":"SHA-256 xeshidan asl hujjatni tiklab olish mumkin.","a":false,"e":"Xesh — bir tomonlama funksiya; u faqat solishtirish uchun ishlatiladi."},
-   {"s":"ERI hujjat muallifini ham, uning o‘zgarmaganligini ham tasdiqlaydi.","a":true,"e":"Imzo xeshga bog‘langan: hujjat o‘zgarsa, tekshiruv o‘tmaydi."},
-   {"s":"Zaxira nusxani asl ma’lumot bilan bitta diskda saqlash yetarli.","a":false,"e":"3-2-1: 2 xil tashuvchi va 1 nusxa tashqarida/oflayn."},
-   {"s":"HTTPS simmetrik va asimmetrik shifrlashni birgalikda ishlatadi.","a":true,"e":"Gibrid sxema: kalit asimmetrik usulda kelishiladi, trafik simmetrik usulda shifrlanadi."}]
+  [{"s":"При асимметричном шифровании сообщение, зашифрованное открытым ключом, открывает закрытый ключ.","a":true,"e":"Поэтому раздавать открытый ключ всем безопасно."},
+   {"s":"По хешу SHA-256 можно восстановить исходный документ.","a":false,"e":"Хеш — односторонняя функция; его используют только для сравнения."},
+   {"s":"ЭЦП подтверждает и автора документа, и его неизменность.","a":true,"e":"Подпись связана с хешем: если документ изменится, проверка не пройдёт."},
+   {"s":"Достаточно хранить резервную копию на одном диске с исходными данными.","a":false,"e":"3-2-1: 2 разных носителя и 1 копия вне офиса/офлайн."},
+   {"s":"HTTPS использует симметричное и асимметричное шифрование вместе.","a":true,"e":"Гибридная схема: ключ согласуют асимметричным методом, а трафик шифруют симметричным."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Итоговый тест" data-sub="Контроль">
   <h2>Итоговый тест</h2>
   <div class="w-quiz" data-title="Итоговый тест по лекции 7"><script type="application/json">
-  [{"q":"Axborot xavfsizligining uchta asosiy tamoyili qaysi?","o":["Maxfiylik, yaxlitlik, mavjudlik","Tezlik, arzonlik, qulaylik","Shifrlash, xesh, imzo","Login, parol, kod"],"a":0,"e":"CIA triadasi: Confidentiality, Integrity, Availability."},
-   {"q":"Firibgar to‘lov topshiriqnomasidagi hisob raqamini almashtirdi. Qaysi tamoyil buzildi?","o":["Yaxlitlik","Конфиденциальность","Mavjudlik","Hech biri"],"a":0,"e":"Ma’lumot ruxsatsiz o‘zgartirildi."},
-   {"q":"«Zaiflik» tushunchasiga eng mos misol qaysi?","o":["Yangilanmagan dastur va «123456» paroli","Xaker guruhi","Suv toshqini","Antivirus"],"a":0,"e":"Zaiflik — tizimdagi «teshik»; xaker va toshqin — tahdid."},
-   {"q":"Xodimlarni fishingni tanishga o‘rgatish qaysi himoya usuliga kiradi?","o":["Tashkiliy","Huquqiy","Kriptografik","Apparat"],"a":0,"e":"Ichki qoida, o‘qitish va nazorat — tashkiliy usullar."},
-   {"q":"Parol va barmoq izi bilan kirish — bu…","o":["Ikki bosqichli (ikki omilli) autentifikatsiya","Bir omilli autentifikatsiya","Shifrlash","Avtorizatsiya emas, xeshlash"],"a":0,"e":"«Bilaman» + «kim ekanman» — ikki xil omil."},
-   {"q":"3-2-1 qoidasi nimaga tegishli?","o":["Zaxira nusxa","Parol uzunligi","Xavf matritsasi","Sertifikat"],"a":0,"e":"3 nusxa, 2 xil tashuvchi, 1 tasi tashqarida/oflayn."},
-   {"q":"Simmetrik shifrlashning asosiy muammosi nima?","o":["Umumiy kalitni ikkinchi tomonga xavfsiz yetkazish","Juda sekin ishlashi","Ikkita kalit kerakligi","Faqat matnni shifrlay olishi"],"a":0,"e":"Bitta kalit ikkala tomonda bo‘lishi kerak — uni qanday yetkazish masalasi."},
-   {"q":"ERIni yaratishda qaysi kalit ishlatiladi?","o":["Imzolovchining yopiq kaliti","Imzolovchining ochiq kaliti","Tekshiruvchining yopiq kaliti","Umumiy simmetrik kalit"],"a":0,"e":"Imzo yopiq kalit bilan qo‘yiladi, ochiq kalit bilan tekshiriladi."},
-   {"q":"Xesh-funksiyaning «ko‘chki effekti» nimani bildiradi?","o":["Kirishdagi kichik o‘zgarish xeshni butunlay o‘zgartiradi","Xesh uzunligi matnga qarab o‘sadi","Xeshdan matnni tiklash mumkin","Ikki xil matn doim bir xil xesh beradi"],"a":0,"e":"Bitta belgi farqi ham xeshning deyarli barcha belgilarini o‘zgartiradi."},
-   {"q":"Ehtimolligi 4, ta’siri 4 bo‘lgan xavf va ehtimolligi 1, ta’siri 5 bo‘lgan xavfdan qaysi biri birinchi navbatda hal qilinadi?","o":["Birinchisi (16 ball)","Ikkinchisi (5 ball)","Ikkalasi teng","Hech biri"],"a":0,"e":"Xavf = Ehtimollik × Ta’sir: 16 > 5."}]
+  [{"q":"Каковы три основных принципа информационной безопасности?","o":["Конфиденциальность, целостность, доступность","Скорость, дешевизна, удобство","Шифрование, хеш, подпись","Login, parol, kod"],"a":0,"e":"CIA triadasi: Confidentiality, Integrity, Availability."},
+   {"q":"Мошенник подменил номер счёта в платёжном поручении. Какой принцип нарушен?","o":["Yaxlitlik","Конфиденциальность","Mavjudlik","Hech biri"],"a":0,"e":"Данные изменены без разрешения."},
+   {"q":"Какой пример лучше всего соответствует понятию «уязвимость»?","o":["Необновлённая программа и пароль «123456»","Группа хакеров","Suv toshqini","Antivirus"],"a":0,"e":"Уязвимость — «дыра» в системе; хакер и наводнение — угрозы."},
+   {"q":"К какому методу защиты относится обучение сотрудников распознаванию фишинга?","o":["Tashkiliy","Huquqiy","Kriptografik","Аппаратура"],"a":0,"e":"Внутренние правила, обучение и контроль — организационные методы."},
+   {"q":"Вход по паролю и отпечатку пальца — это…","o":["Двухэтапная (двухфакторная) аутентификация","Однофакторная аутентификация","Шифрование","Не авторизация, а хеширование"],"a":0,"e":"«Знаю» + «кто я есть» — два разных фактора."},
+   {"q":"К чему относится правило 3-2-1?","o":["Резервная копия","Длина пароля","Xavf matritsasi","Сертификат"],"a":0,"e":"3 копии, 2 разных носителя, 1 из них вне офиса/офлайн."},
+   {"q":"В чём главная проблема симметричного шифрования?","o":["Безопасно передать общий ключ второй стороне","Очень медленная работа","Необходимость двух ключей","Что шифровать можно только текст"],"a":0,"e":"Один ключ должен быть у обеих сторон — вопрос, как его передать."},
+   {"q":"Какой ключ используется при создании ЭЦП?","o":["Закрытый ключ подписывающего","Открытый ключ подписывающего","Закрытый ключ проверяющего","Umumiy simmetrik kalit"],"a":0,"e":"Подпись ставится закрытым ключом, а проверяется открытым."},
+   {"q":"Что означает «лавинный эффект» хеш-функции?","o":["Малое изменение на входе полностью меняет хеш","Длина хеша растёт вместе с текстом","По хешу можно восстановить текст","Два разных текста всегда дают одинаковый хеш"],"a":0,"e":"Различие даже в один символ меняет почти все символы хеша."},
+   {"q":"Риск с вероятностью 4 и воздействием 4 или с вероятностью 1 и воздействием 5: какой устраняют первым?","o":["Birinchisi (16 ball)","Второе (5 баллов)","Ikkalasi teng","Hech biri"],"a":0,"e":"Риск = Вероятность × Воздействие: 16 > 5."}]
   </script></div>
 </section>
 
@@ -1177,7 +1177,7 @@ code{color:var(--accent)}
     <li>Проект «Политики информационной безопасности предприятия» (3–5 страниц): цель, область действия, роли и ответственность, правила паролей и доступа, резервное копирование, порядок реагирования на инциденты, план обучения сотрудников.</li>
   </ol>
   <div class="w-variant" data-title="Индивидуальное задание: вид предприятия"><script type="application/json">
-  ["Onlayn kiyim do‘koni (Instagram va Telegram orqali savdo, kuryer yetkazib berish)","Mikromoliya tashkiloti (onlayn mikroqarz arizalari)","Xususiy klinika (bemorlar kartasi, onlayn navbat)","Logistika kompaniyasi (yuk kuzatuvi, haydovchilar ilovasi)","Restoran tarmog‘i (POS-kassalar, yetkazib berish xizmati bilan integratsiya)","Audit va buxgalteriya firmasi (mijozlar hisobotlari, ERI kalitlari)","Supermarket (sodiqlik kartalari, ombor hisobi)","IT-startap (bulutda SaaS mahsulot, masofaviy jamoa)","Turistik agentlik (pasport ma’lumotlari, onlayn to‘lov)","Ishlab chiqarish korxonasi (to‘quvchilik, eksport hujjatlari)","Xususiy o‘quv markazi (talabalar bazasi, onlayn darslar, to‘lovlar)","Qishloq xo‘jaligi kooperativi (fermerlar bilan elektron shartnomalar, subsidiya hisoboti)"]
+  ["Интернет-магазин одежды (продажи через Instagram и Telegram, доставка курьером)","Микрофинансовая организация (онлайн-заявки на микрозаймы)","Частная клиника (карты пациентов, онлайн-очередь)","Логистическая компания (отслеживание грузов, приложение водителей)","Сеть ресторанов (POS-кассы, интеграция со службой доставки)","Аудиторско-бухгалтерская фирма (отчёты клиентов, ключи ЭЦП)","Супермаркет (карты лояльности, складской учёт)","IT-стартап (SaaS-продукт в облаке, удалённая команда)","Туристическое агентство (паспортные данные, онлайн-оплата)","Производственное предприятие (ткачество, экспортные документы)","Частный учебный центр (база студентов, онлайн-занятия, оплата)","Сельскохозяйственный кооператив (электронные договоры с фермерами, отчётность по субсидиям)"]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
@@ -1521,7 +1521,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

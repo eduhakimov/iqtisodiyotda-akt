@@ -659,14 +659,14 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"Ijtimoiy muhandislik","d":"Breaking the person, not the technique: getting information using trust, fear, greed or haste."},
-   {"t":"Smishing / vishing","d":"Fishing by SMS (smishing) and fishing by phone call (fishing, bank employee call)."},
-   {"t":"Domen","d":"Sayt manzilining asosiy qismi. <code>pay.example.uz/kirish</code> da domen — <code>example.uz</code>. U o‘ngdan chapga o‘qiladi."},
-   {"t":"Access rights matrix","d":"Table: whether rows have positions, columns have resources, and cells permission."},
-   {"t":"Vazifalarni ajratish","d":"It's important to have two people doing the work: one prepares for redemption, and the other confirms it."},
-   {"t":"Parol siyosati","d":"Mandatory requirements for corporate passwords: length, type of characters, non-duplication and 2FA."},
-   {"t":"Incident response","d":"A pre-programmed sequence of steps that are executed when a security incident occurs."},
-   {"t":"Monitoring of fraud","d":"Automatically verifying payments based on rules or models, and withholding unusual transactions."}
+   {"t":"Social engineering","d":"“Hacking” the person, not the technology: getting information by exploiting trust, fear, greed or haste."},
+   {"t":"Smishing / vishing","d":"Phishing by SMS (smishing) and by phone call (vishing, a call from a “bank employee”)."},
+   {"t":"Domain","d":"The main part of a website address. In <code>pay.example.uz/kirish</code> the domain is <code>example.uz</code>. It is read from right to left."},
+   {"t":"Access rights matrix","d":"A table with job roles in rows, resources in columns, and in the cells whether access is allowed or not."},
+   {"t":"Separation of duties","d":"Splitting an important action between two people: one prepares the payment, the other approves it. No one can both prepare and approve alone."},
+   {"t":"Password policy","d":"Mandatory requirements for passwords in an organisation: length, character types, no reuse, 2FA."},
+   {"t":"Incident response","d":"A sequence of steps prepared in advance and carried out when a security incident occurs."},
+   {"t":"Fraud monitoring","d":"Automatically checking payments by rules or models and catching unusual transactions."}
   ]
   </script></div>
 </section>
@@ -683,10 +683,10 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout warn"><span class="ct">7 signs of phishing</span><p>1) Rushing (“within 2 hours!”); 2) intimidation (“your account has been blocked”); 3) a too-good offer (“you have won an iPhone”); 4) asking for a code, password, card number or CVV; 5) a look-alike but unrelated domain or a shortened link; 6) an impersonal greeting and spelling mistakes; 7) an unexpected file (.apk, .exe, «Hujjat.pdf.exe»).</p></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"<code>https://click.uz.akciya-2026.com</code> manzili Click’ning rasmiy sayti.","a":false,"e":"Domen o‘ngdan o‘qiladi: bu <b>akciya-2026.com</b> sayti, «click.uz» uning boshidagi oddiy qism."},
-   {"s":"A bank employee can ask for an SMS code to \"protect\" your card by phone.","a":false,"e":"An official bank clerk never asks for a code, and the most obvious sign of fraud is that you're being asked."},
-   {"s":"The HTTPS sign guarantees that the site is not a scam site.","a":false,"e":"HTTPS only means that the connection is encrypted. The scammer can also get a certificate to his fake site Check the domain."},
-   {"s":"Having one employee prepare the payment and have another confirm it reduces the risk of internal fraud.","a":true,"e":"It's called the allocation principle."}]
+  [{"s":"The address <code>https://click.uz.akciya-2026.com</code> is Click’s official website.","a":false,"e":"The domain is read from the right: this is the site <b>akciya-2026.com</b>, and “click.uz” is just an ordinary part at its beginning."},
+   {"s":"A bank employee may ask for the SMS code by phone to “protect” your card.","a":false,"e":"A real bank employee never asks for the code. Being asked for a code is the clearest sign of fraud."},
+   {"s":"The lock icon (HTTPS) guarantees that a site is not run by fraudsters.","a":false,"e":"HTTPS only means the connection is encrypted. A fraudster can also get a certificate for a fake site: check the domain."},
+   {"s":"Having one employee prepare a payment and another approve it lowers the risk of internal fraud.","a":true,"e":"This is the principle of separation of duties."}]
   </script></div>
 </section>
 
@@ -737,23 +737,23 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('a07-ph'); if(!w) return;
     var M=[
-      {f:["SMS","+998 9X XXX XX XX"],t:"Tabriklaymiz! Siz «Yil xaridori» aksiyasida 5 000 000 so‘m yutdingiz. Pulni olish uchun karta raqami, amal qilish muddati va SMS-kodni yuboring: <u>t.me/yutuq_bonus_uz</u>",p:1,r:["Unexpected win very good offer","Requesting card details and SMS code","Private number and unknown Telegram channel"]},
-      {f:["SMS","Bank alfa-nomi"],t:"Card *4417: the purchase is 85 000 soums, KAFE NAVROZ. The balance is 1 240 300 soums.",p:0,r:["There is no query, no link","A simple notification of your purchase","Check history in the official app if you have any doubts"]},
-      {f:["E-pochta","buxgalteriya@savdo-p1us.uz"],t:"Hello! The director today urgently requested a transfer of 48 million soums to the supplier. New props have been attached. Please do not call, I am in a meeting.",p:1,r:["Domain name<b>1</b>1 instead of us l (similar domain)","Urgent, large sum of money, new prop","Do not call Avoidance of confirmation (fraud on behalf of the leader)"]},
-      {f:["E-pochta","noreply@my.gov.uz"],t:"Arizangiz №… ko‘rib chiqildi. Natija bilan shaxsiy kabinetingizda tanishishingiz mumkin. Portalga o‘zingiz kiring: my.gov.uz",p:0,r:["No data or code requested","You don ' t have to click on the link you can log in yourself","If you have actually applied Expected message"]},
-      {f:["Telegram","@ Username: user name"],t:"Hurmatli sotuvchi! Do‘koningiz qoidabuzarlik uchun yopilmoqda. Apellyatsiya uchun ilovani o‘rnating: <u>Uzum_Seller_Update.apk</u>",p:1,r:["The official support service will not send .apk from the personal Telegram account","Threat: Your store is closing","Unknown .apk may be a Trojan"]},
-      {f:["E-pochta","dekanat@adu.uz"],t:"Dear students, the timetable for midterm examination of 1st year has been published on the university's website.",p:0,r:["No file or suspicious link requested","Expected content, redirects to official source","Open the site yourself if in doubt"]},
-      {f:["Qo‘ng‘iroq","Bank security service"],t:"You're receiving a suspicious transaction from your card. Tell us the code that came to your phone right now to cancel it, otherwise we will lose money.",p:1,r:["Requesting code bank never asks","Qo‘rquv + shoshilish","The right thing to do: put down the phone and call your bank using their official number."]},
-      {f:["E-pochta","hr@savdo-plus.uz (ichki)"],t:"Hamkasblar, ertaga soat 10:00 da yangi xodimlar uchun kiberxavfsizlik treningi bo‘ladi. Majlislar zali, 2-qavat. Ro‘yxatdan o‘tish shart emas.",p:0,r:["Internal, expected content","No links, files or data requested"]},
-      {f:["SMS","SOLIQ-INFO"],t:"Sizda 1 250 000 so‘m soliq qarzi bor! Bugun to‘lanmasa, jarima 200%. Tez to‘lash: <u>soliq-tolov.uz.pay-online.top</u>",p:1,r:["Domen aslida <b>pay-online.top</b>","Intimidation and bugun pressure, excessive fine","Soliq qarzini rasmiy kabinet (soliq.uz) orqali o‘zingiz tekshiring"]},
-      {f:["E-pochta","invoice@xizmat-cloud.com"],t:"Hurmatli mijoz, oylik obuna uchun hisob-faktura ilova qilindi: <u>Hisob_faktura_noyabr.pdf.exe</u>. Ochish uchun makroslarni yoqing.",p:1,r:["The two extensions: .pdf<b>.exe</b> program, not document","Enable macros Classic way to run malicious code","Have you subscribed to such a service?"]}
+      {f:["SMS","+998 9X XXX XX XX"],t:"Congratulations! You have won 5,000,000 soum in the “Buyer of the Year” promotion. To receive the money, send your card number, expiry date and SMS code: <u>t.me/yutuq_bonus_uz</u>",p:1,r:["An unexpected “prize”: an offer too good to be true","Card details and the SMS code are requested","A personal number and an unknown Telegram channel"]},
+      {f:["SMS","Bank alfa-nomi"],t:"Card *4417: purchase 85,000 soum, “KAFE NAVRO‘Z”. Balance: 1,240,300 soum.",p:0,r:["Nothing is asked of you, there is no link","A routine notification about a purchase you made yourself","If in doubt, check the history in the official app"]},
+      {f:["E-pochta","buxgalteriya@savdo-p1us.uz"],t:"Hello! The director has urgently asked to transfer 48 million soum to a supplier today. The new bank details are attached. Please do not call, I am in a meeting.",p:1,r:["Domain “savdo-p<b>1</b>us”: “1” instead of “l” (look-alike domain)","Urgency, a large sum, new bank details","“Do not call”: avoiding confirmation (fraud in a manager’s name)"]},
+      {f:["E-pochta","noreply@my.gov.uz"],t:"Your application No.… has been reviewed. You can see the result in your personal account. Log in to the portal yourself: my.gov.uz",p:0,r:["No information or code is requested","There is no need to click a link: you open the portal yourself","If you really did submit an application, this is an expected message"]},
+      {f:["Telegram","@Uzum_Support_Official24"],t:"Dear seller! Your shop is being closed for a violation. To appeal, install the app: <u>Uzum_Seller_Update.apk</u>",p:1,r:["Official support does not send .apk files from a personal Telegram account","Intimidation: “your shop is being closed”","An unknown .apk may be malware (a trojan)"]},
+      {f:["E-pochta","dekanat@adu.uz"],t:"Dear students! The midterm test schedule for year 1 has been posted on the university website. If you have questions, contact the dean’s office.",p:0,r:["Nothing is requested; no file or suspicious link","Expected content that directs you to an official source","If in doubt, open the site yourself"]},
+      {f:["Phone call","“Bank security service”"],t:"“A suspicious transfer is being made from your card. To cancel it, tell me the code just sent to your phone, otherwise the money will be lost.”",p:1,r:["A code is requested: a bank never asks for it","Fear + haste","The right action: hang up and call the bank yourself on its official number"]},
+      {f:["E-pochta","hr@savdo-plus.uz (internal)"],t:"Colleagues, tomorrow at 10:00 there will be cybersecurity training for new employees. Meeting hall, 2nd floor. No registration is needed.",p:0,r:["Internal, expected content","No link, file or information is requested"]},
+      {f:["SMS","SOLIQ-INFO"],t:"You have a tax debt of 1,250,000 soum! If it is not paid today, the fine is 200%. Pay quickly: <u>soliq-tolov.uz.pay-online.top</u>",p:1,r:["The domain is actually <b>pay-online.top</b>","Intimidation and “today” pressure, an exaggerated fine","Check your tax debt yourself through the official account (soliq.uz)"]},
+      {f:["E-pochta","invoice@xizmat-cloud.com"],t:"Dear customer, the invoice for your monthly subscription is attached: <u>Hisob_faktura_noyabr.pdf.exe</u>. Enable macros to open it.",p:1,r:["Two extensions: .pdf<b>.exe</b> is a program, not a document","“Enable macros” is a classic way of getting malicious code to run","Did you subscribe to such a service? An unexpected invoice"]}
     ];
     var i=0, got=0, ans=[], fr=w.querySelector('.a07-from'), tx=w.querySelector('.a07-txt'), ex=w.querySelector('.a07-ex'), nx=w.querySelector('.a07-nx'), bs=w.querySelectorAll('.a07-bs button'), sc=w.querySelector('.a07-sc'), pr=w.querySelector('.a07-prog i');
     function show(){ pr.style.width=(i/M.length*100)+'%'; sc.textContent='Ball: '+got+' / '+M.length; ex.className='a07-ex';
-      if(i>=M.length){ fr.innerHTML='<span>Smena yakuni</span>'; tx.innerHTML='Natija: <b>'+got+' / '+M.length+'</b> — '+(got>=9?'🏆 Xavfsizlik chempioni!':got>=7?'It\'s a good detector, but one mistake can cost the company.':'Read the 7 Signs of Phishing again and try again.'); nx.disabled=true; for(var k=0;k<bs.length;k++) bs[k].disabled=true; return; }
+      if(i>=M.length){ fr.innerHTML='<span>End of shift</span>'; tx.innerHTML='Result: <b>'+got+' / '+M.length+'</b> — '+(got>=9?'🏆 Security champion!':got>=7?'👍 A good detector, but even one mistake can cost a company dearly.':'⚠ Reread “7 signs of phishing” and try again.'); nx.disabled=true; for(var k=0;k<bs.length;k++) bs[k].disabled=true; return; }
       var m=M[i]; fr.innerHTML='<span>'+(i+1)+'/'+M.length+'</span><span>'+m.f[0]+'</span><span>'+m.f[1]+'</span>'; tx.innerHTML=m.t; nx.disabled=true; for(var k2=0;k2<bs.length;k2++) bs[k2].disabled=false; }
     for(var k=0;k<bs.length;k++) bs[k].addEventListener('click',function(){ var m=M[i]; if(!m||ans[i]!=null) return; var ok=+this.dataset.v===m.p; ans[i]=ok; if(ok) got++;
-      ex.className='a07-ex '+(ok?'ok':'no'); ex.innerHTML=(ok?'✅ <b>To‘g‘ri!</b> ':'❌ <b>Xato.</b> ')+'Bu xabar — <b>'+(m.p?'firibgarlik':'xavfsiz')+'</b>.<ul>'+m.r.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';
+      ex.className='a07-ex '+(ok?'ok':'no'); ex.innerHTML=(ok?'✅ <b>Correct!</b> ':'❌ <b>Wrong.</b> ')+'Bu xabar — <b>'+(m.p?'firibgarlik':'xavfsiz')+'</b>.<ul>'+m.r.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';
       for(var j=0;j<bs.length;j++) bs[j].disabled=true; nx.disabled=false; sc.textContent='Ball: '+got+' / '+M.length; });
     nx.addEventListener('click',function(){ i++; show(); });
     w.querySelector('.a07-rs').addEventListener('click',function(){ i=0; got=0; ans=[]; show(); });
@@ -807,8 +807,8 @@ code{color:var(--accent)}
     w.querySelector('.a07-chk').addEventListener('click',function(){ var extra=0, miss=0, sod=[], tds=tb.querySelectorAll('td.x');
       for(var k=0;k<tds.length;k++){ var a=+tds[k].dataset.i,b=+tds[k].dataset.j; tds[k].classList.remove('bad','miss'); if(S[a][b]&&!OK[a][b]){extra++;tds[k].classList.add('bad');} if(!S[a][b]&&OK[a][b]){miss++;tds[k].classList.add('miss');} }
       R.forEach(function(r,i){ if(S[i][4]&&S[i][5]) sod.push(r); });
-      if(!extra&&!miss){ out.innerHTML='✅ <b>It\'s perfect!</b> Each position has only the necessary privileges and is allocated for payment preparation (the bookkeeper) and approval (the director). + 20 XP'; return; }
-      out.innerHTML='Red line <b>excessive right</b> ('+extra+' ta), the yellow dot is <b>missing right</b> ('+miss+' ta).'+(sod.length?'<br>Task allocation is broken: <b>'+sod.join(', ')+'</b> He can provide a ransom and confirm it!':'')+'<br>Re-read the instruction manual: For each ✔, ask what is this task?.'; });
+      if(!extra&&!miss){ out.innerHTML='✅ <b>Excellent!</b> Each role has only the permissions it needs, and preparing a payment (accountant) is separated from approving it (director). +20 XP'; return; }
+      out.innerHTML='Red line: <b>excess permission</b> ('+extra+' ), yellow dashed line: <b>missing permission</b> ('+miss+' ta).'+(sod.length?'<br>⚠ Separation of duties is violated: <b>'+sod.join(', ')+'</b> can prepare a payment and approve it alone!':'')+'<br>Reread the instruction: for each ✔, ask “which duty does this follow from?”'; });
     w.querySelector('.a07-clr').addEventListener('click',function(){ S=R.map(function(){return [0,0,0,0,0,0];}); var tds=tb.querySelectorAll('td.x'); for(var k=0;k<tds.length;k++){ tds[k].className='x'; tds[k].textContent='·'; } out.textContent='Click a cell to grant (✔) or remove permission.'; });
   })();
   </script>
@@ -838,10 +838,10 @@ else:
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Predictions about links and messages"><script type="application/json">
-  [{"t":"Domain read from right","task":"<p>Havola: <code>https://bank.uz.kartani-tasdiqlash.com/login</code></p>","predict":{"q":"What domain does this link belong to?","o":["bank.uz","kartani-tasdiqlash.com","login","uz"],"a":1},"result":"<code>kartani-tasdiqlash.com</code>","why":"Domen — <code>/</code> belgisigacha bo‘lgan qismning <b>oxirgi ikki bo‘lagi</b>: <code>kartani-tasdiqlash.com</code>. «bank.uz» bu yerda shunchaki subdomen nomi, uni istalgan kishi yozishi mumkin.","more":"Rule: Address from right to left, first <code>/</code> You can read about it in the article \"Young People Ask ."},
-   {"t":"Qulf belgisi","task":"<p>The fake taxpayment site was opened in the browser with a lock sign (HTTPS).</p>","predict":{"q":"What does this mean?","o":["Sayt rasmiy","Connection to the site is encrypted only","The site is virus-checked","Approved by the State"],"a":1},"result":"Only encrypted connection","why":"HTTPS means that no one can hear what you're saying, but it doesn't guarantee who you're talking to.","more":"Verify the trust with a domain name and an official source (such as a bank application)."},
-   {"t":"Fayl kengaytmasi","task":"<p>Xatga <code>Shartnoma_2026.docx.exe</code> fayli ilova qilingan, belgisi Word hujjatiga o‘xshaydi.</p>","predict":{"q":"What happens when they do?","o":["Opening the Word document","Launch the program","Hech narsa","Fayl o‘chadi"],"a":1},"result":"Launches the program (.exe)","why":"The file type <b>the last</b> The icon can be replaced at will This is an old way of distributing a Trojan.","more":"Turn on Show file extensions in Windows."},
-   {"t":"Letter from the leader","task":"<p>From the director's email: \"Transfer 20 million soums to a new account now, I am in a meeting, do not call\".</p>","predict":{"q":"What should an accountant do?","o":["Immediate transfer Director ' s order","Reply to an email and ask for confirmation","Confirmation to the Director through another channel (phone, in person)","Delete the email"],"a":2},"result":"Authenticate through a different channel","why":"If the mail is corrupted, writing a reply to an email goes directly to the scammer. <b>independent channel</b> The Commission shall be empowered","more":"This is called Business Email Compromise (BEC)."}]
+  [{"t":"The domain is read from the right","task":"<p>Link: <code>https://bank.uz.kartani-tasdiqlash.com/login</code></p>","predict":{"q":"Which domain does this link belong to?","o":["bank.uz","kartani-tasdiqlash.com","login","uz"],"a":1},"result":"<code>kartani-tasdiqlash.com</code>","why":"The domain is the <b>last two parts</b> of what comes before the <code>/</code> sign: <code>kartani-tasdiqlash.com</code>. “bank.uz” here is merely a subdomain name that anyone can write.","more":"The rule: read the address from right to left, starting from the first <code>/</code>."},
+   {"t":"The padlock icon","task":"<p>A fake “tax payment” site opened in the browser with the lock icon (HTTPS).</p>","predict":{"q":"What does this mean?","o":["The site is official","It only means the connection to the site is encrypted","The site has been checked for viruses","It is approved by the government"],"a":1},"result":"Only the connection is encrypted","why":"HTTPS means “no one can eavesdrop on your conversation”, but it does not guarantee “who you are talking to”. Fraudsters get free certificates too.","more":"Verify trust by the domain name and an official source (for example, the bank’s app)."},
+   {"t":"Fayl kengaytmasi","task":"<p>The file <code>Shartnoma_2026.docx.exe</code> is attached to an email; its icon looks like a Word document.</p>","predict":{"q":"What happens if it is opened?","o":["A Word document opens","A program starts","Nothing","The file is deleted"],"a":1},"result":"A program (.exe) starts","why":"The file type is determined by the <b>last</b> extension. The icon can be replaced with any other: an old way of spreading trojans.","more":"Turn on “Show file name extensions” in Windows."},
+   {"t":"An email in the manager’s name","task":"<p>From the director’s email: “Transfer 20 million soum to a new account now; I am in a meeting, do not call.”</p>","predict":{"q":"What should the accountant do?","o":["Transfer at once: it is the director’s order","Reply to the email asking for confirmation","Have the director confirm it through another channel (phone, in person)","Delete the email"],"a":2},"result":"Confirmation through another channel","why":"If the mailbox is hacked, your reply goes to the fraudster. An unusual money request is checked through an <b>independent channel</b>.","more":"This method is called “Business Email Compromise” (BEC)."}]
   </script></div>
 </section>
 
@@ -850,19 +850,19 @@ else:
   <p class="lead-p">7 tasks, from easy to hard. Quiz widgets are checked automatically; in code tasks, click the 🧪 Check button (<code>input()</code> without any prompt text).</p>
 
   <div class="w-match" data-title="1. Threat and protective measure"><script type="application/json">
-  [["The employee has written the password on a sticker and pasted it to the monitor","Password policy and password manager"],["Ransomware encrypted files","Restore from offline backup"],["Supplier details changed by mail","Re-authenticate by phone"],["The account of the employee who left work is working","Block the account on the same day"],["Log in to a bank client over public Wi-Fi","VPN and trusted network only"],["Known vulnerability in the program","Regularly update (patch)"],["Parol o‘g‘irlandi","Authentication in two steps"],["Noutbuk yo‘qoldi","Full disk encryption"]]
+  [["An employee wrote their password on a sticky note on the monitor","Password policy and a password manager"],["Ransomware has encrypted the files","Restore from an offline backup"],["A supplier’s bank details “changed” by email","Reconfirm by phone"],["The account of a former employee is still active","Block the account the same day"],["Logging in to the bank client over open Wi-Fi","VPN and only trusted networks"],["A known vulnerability in a program","Regular updating (patching)"],["A password has been stolen","Authentication in two steps"],["A laptop has been lost","Encrypt the whole disk"]]
   </script></div>
 
   <div class="w-quiz" data-title="2. Link detective"><script type="application/json">
-  [{"q":"Qaysi manzil haqiqatan <code>soliq.uz</code> saytiga tegishli?","o":["<code>https://my.soliq.uz/kabinet</code>","<code>https://soliq.uz.tolov-info.net</code>","<code>https://soliq-uz.com</code>","<code>https://soIiq.uz</code> (katta «I»)"],"a":0,"e":"<code>my.soliq.uz</code> — soliq.uz ning subdomeni. Qolganlari: begona domen, defisli o‘xshash nom va «l» o‘rniga «I»."},
-   {"q":"<code>https://www.example-bank.uz@login-secure.top/</code> havolasi qaysi saytni ochadi?","o":["login-secure.top","example-bank.uz","www.example-bank.uz","No wrong address"],"a":0,"e":"Manzildagi <code>@</code> belgisidan oldingi qism «foydalanuvchi nomi» deb qabul qilinadi; brauzer <code>@</code> dan keyingi saytga boradi."},
-   {"q":"Qisqartirilgan havola (bit.ly/…) kelganda eng to‘g‘ri harakat?","o":["Open the official website by searching without clicking","Click and continue if the page is beautiful","Send a request to friends","Feel free to click if you have an antivirus"],"a":0,"e":"The short link hides the location. For important actions, you can scan the location yourself or use an official app."},
-   {"q":"Which file application is the most dangerous?","o":["<code>Akt_sverka.xlsx.exe</code>","<code>Akt_sverka.xlsx</code>","<code>Akt_sverka.pdf</code>","<code>Rasm.jpg</code>"],"a":0,"e":"The last extension .exe is the program to run."},
-   {"q":"The bank called \"Security\" and asked for the code.","o":["I'm going to leave my cell phone and call the bank myself using the official number.","I 'll say the code they are from a bank","I 'll tell you half the code .","I'll ask her name and tell you later"],"a":0,"e":"The code isn't disclosed to anyone, and the caller number can be spoofed."}]
+  [{"q":"Which address really belongs to the site <code>soliq.uz</code>?","o":["<code>https://my.soliq.uz/kabinet</code>","<code>https://soliq.uz.tolov-info.net</code>","<code>https://soliq-uz.com</code>","<code>https://soIiq.uz</code> (capital “I”)"],"a":0,"e":"<code>my.soliq.uz</code> is a subdomain of soliq.uz. The others are a foreign domain, a hyphenated look-alike and “I” instead of “l”."},
+   {"q":"Which site does the link <code>https://www.example-bank.uz@login-secure.top/</code> open?","o":["login-secure.top","example-bank.uz","www.example-bank.uz","Neither: the address is wrong"],"a":0,"e":"The part of an address before the <code>@</code> sign is treated as a “user name”; the browser goes to the site after <code>@</code>."},
+   {"q":"What is the right thing to do when a shortened link (bit.ly/…) arrives?","o":["Do not click; search for the official site and open it yourself","Click it and continue if the page looks nice","Forward the link to friends and ask them","Click freely if you have antivirus"],"a":0,"e":"A short link hides the address. For important actions you type the address yourself or use the official app."},
+   {"q":"Which file attachment is the most dangerous?","o":["<code>Akt_sverka.xlsx.exe</code>","<code>Akt_sverka.xlsx</code>","<code>Akt_sverka.pdf</code>","<code>Rasm.jpg</code>"],"a":0,"e":"The last extension is .exe: it is a program that runs."},
+   {"q":"The bank’s “security service” calls and asks for a code. What do you do?","o":["I hang up and call the bank myself on its official number","I tell them the code: they are from the bank","I tell them half of the code","I ask their name, then tell them"],"a":0,"e":"The code is told to no one. The caller’s number can also be faked."}]
   </script></div>
 
   <div class="w-order" data-title="3. Ransomware incident: order of response" data-desc="In the morning it was found that all files on the accountant's computer had been encrypted and a ransom was demanded. Put the actions in the correct order."><script type="application/json">
-  ["Immediately disconnect the infected computer (isolation)","Reporting the incident to the responsible person and management","Determine which systems and data are affected","Remove the malware and restore to a clean state","Restore data from offline backup","Analysis of causes and updating security policy"]
+  ["Disconnect the infected computer from the network at once (isolation)","Report the incident to the responsible person and management","Determine which systems and data are affected","Remove the malware and return the system to a clean state","Restore the data from an offline backup","Analyse the causes and update the security policy"]
   </script></div>
 
   <div class="w-py" id="py-2" data-title="4. Password policy checker" data-desc="One password is entered. Order of checks: 1) length less than 12 → «Rad: kamida 12 belgi»; 2) no digit → «Rad: raqam yo‘q»; 3) no capital letter → «Rad: katta harf yo‘q»; 4) no small letter → «Rad: kichik harf yo‘q»; otherwise → «Qabul qilindi»." data-stdin="Aziz2007">
@@ -940,9 +940,9 @@ else:
   </script></div>
 
   <div class="w-quiz" data-title="7. Deciding with a risk matrix"><script type="application/json">
-  [{"q":"Risk A: probability 4, effect 2. risk B: probability 2, effect 5. which one is higher?","o":["B (10 ball)","A (8 ball)","Teng","Aniqlab bo‘lmaydi"],"a":0,"e":"A = 4 × 2 = 8, B = 2 × 5 = 10."},
-   {"q":"The company assigned the fire risk to an insurance company.","o":["O‘tkazish","Kamaytirish","Qochish","Qabul qilish"],"a":0,"e":"The financial consequence has been transferred to the other party (the insurer)."},
-   {"q":"Risk score 2 (probability 1, impact 2) means that the cost of protection is too high.","o":["Awareness of risk","Spending the entire budget on this risk","Korxonani yopish","Write nothing"],"a":0,"e":"When the cost of protection for a small risk exceeds the loss, it is economically justifiable to take it but the decision will be documented."}]
+  [{"q":"Risk A: likelihood 4, impact 2. Risk B: likelihood 2, impact 5. Which is higher?","o":["B (10 ball)","A (8 ball)","Equal","It cannot be determined"],"a":0,"e":"A = 4 × 2 = 8, B = 2 × 5 = 10."},
+   {"q":"A company handed its fire risk to an insurance company. Which risk management method is this?","o":["Transfer","Reduction","Qochish","Acceptance"],"a":0,"e":"The financial consequence is transferred to another party (the insurer)."},
+   {"q":"Risk score 2 (likelihood 1, impact 2), and protection is very expensive. The sensible decision?","o":["Consciously accept the risk","Spend the whole budget on this risk","Close the company","Write nothing down"],"a":0,"e":"If protecting against a small risk costs more than the damage, accepting it is economically right, but the decision is documented."}]
   </script></div>
 </section>
 
@@ -1042,11 +1042,11 @@ print("Jami shubhali:", jami)
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"What's the most obvious sign of phishing?","o":["Request for an SMS code or password","Whether the message contains an emoji","Message arrived late","The message is written in Uzbek"],"a":0,"e":"Official organizations will never ask you for a code or password."},
-   {"q":"<code>https://uzum.uz.sotuvchi-yordam.org</code> qaysi domen?","o":["sotuvchi-yordam.org","uzum.uz","uz.sotuvchi","yordam.org.uz"],"a":0,"e":"Domen o‘ngdan o‘qiladi: oxirgi ikki bo‘lak — sotuvchi-yordam.org."},
-   {"q":"What is an example of the assignment principle?","o":["The payment is prepared by the accountant and approved by the director","The director can access all systems","Temporary administrator rights for trainee","All use the same common password"],"a":0,"e":"The important task is split between two people."},
-   {"q":"What's the first step when you detect ransomware?","o":["Disconnect computer from network","To‘lovni to‘lash","Open files manually","Format the computer without telling anyone"],"a":0,"e":"Avval izolyatsiya — virus tarqalmasin; keyin xabar, tahlil, tiklash."},
-   {"q":"Monitoring rule: sum &gt; 3 times the previous average, so a customer's previous payouts are 100,000 and 200,000.","o":["450 001","450 000","300 000","150 000"],"a":0,"e":"O‘rtacha = 150 000; 3 × 150 000 = 450 000; qat’iy katta bo‘lishi kerak → 450 001."}]
+  [{"q":"What is the clearest sign of phishing?","o":["A request for an SMS code or password","The message contains emoji","The message arrived in the evening","The message is written in Uzbek"],"a":0,"e":"Official organisations never ask for codes or passwords."},
+   {"q":"What is the domain of <code>https://uzum.uz.sotuvchi-yordam.org</code>?","o":["sotuvchi-yordam.org","uzum.uz","uz.sotuvchi","yordam.org.uz"],"a":0,"e":"The domain is read from the right: the last two parts are sotuvchi-yordam.org."},
+   {"q":"Which is an example of the separation of duties principle?","o":["The accountant prepares a payment, the director approves it","The director can access every system","Temporary administrator rights for an intern","Everyone uses one shared password"],"a":0,"e":"The important action is split between two people."},
+   {"q":"The first step when ransomware is detected?","o":["Disconnect the computer from the network","Pay the ransom","Open the files by hand to look","Format the computer without telling anyone"],"a":0,"e":"Isolation first, so the virus does not spread; then reporting, analysis, recovery."},
+   {"q":"Monitoring rule: “amount &gt; 3 × previous average”. The customer’s earlier payments are 100,000 and 200,000. Which amount is suspicious?","o":["450 001","450 000","300 000","150 000"],"a":0,"e":"Average = 150,000; 3 × 150,000 = 450,000; it must be strictly greater → 450,001."}]
   </script></div>
 </section>
 
@@ -1074,7 +1074,7 @@ print("Jami shubhali:", jami)
     <li>An “incident response” plan for the incident in your variant: stages, people responsible, deadlines.</li>
   </ol>
   <div class="w-variant" data-title="Individual task: enterprise and incident"><script type="application/json">
-  ["Online clothing store Instagram account was hacked","The customer base of a microfinance organization has leaked to the Internet","Private clinic ransomware has encrypted patient records","DDoS attack on the driver app of a logistics company","The restaurant chain POS-cashiers are writing the amount incorrectly","The audit firm employee left the key of the ERI on a foreign computer","Supermarket loyalty card points are being solved by fraudsters","IT-startup retired developer continues to log into cloud account","Fake payment links are being sent to clients on behalf of the travel agency","Production enterprise Accountant received an urgent payment letter from the Director","Training center Telegram group .apk class schedule distributed","Agricultural Cooperative Suspicious payment after logging into a bank-client via open Wi-Fi"]
+  ["Online clothing shop: the Instagram account was stolen","Microfinance organisation: the customer database leaked onto the Internet","Private clinic: ransomware encrypted the patient records","Logistics company: a DDoS attack on the drivers’ app","Restaurant chain: POS terminals record wrong amounts","Audit firm: an employee left their e-signature key on someone else’s computer","Supermarket: fraudsters are spending loyalty card points","IT startup: a developer who left still has access to the cloud account","Travel agency: customers are sent fake payment links in the agency’s name","Manufacturing company: the accountant received an urgent payment email “from the director”","Training centre: an .apk “class timetable” was spread in a Telegram group","Agricultural cooperative: a suspicious payment after logging in to the bank client over open Wi-Fi"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1307,7 +1307,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1418,7 +1418,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

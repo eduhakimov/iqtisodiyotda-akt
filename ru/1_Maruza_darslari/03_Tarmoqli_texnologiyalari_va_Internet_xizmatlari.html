@@ -660,16 +660,16 @@ code{color:var(--accent)}
   <p class="lead-p">Сначала попробуйте сами вспомнить значение термина, а затем нажмите на карточку и проверьте себя.</p>
   <div class="w-flip" data-title="10 основных терминов"><script type="application/json">
   [
-   {"t":"Kompyuter tarmog‘i","d":"Комплекс компьютеров и устройств, связанных по каналам связи для обмена информацией и совместного использования ресурсов."},
-   {"t":"Tugun (node)","d":"Любое устройство, подключенное к сети: компьютер, сервер, принтер, POS-терминал, смартфон, маршрутизатор."},
-   {"t":"Protokol","d":"Набор правил, по которым устройства обмениваются информацией: TCP/IP, HTTP, SMTP, DNS."},
-   {"t":"IP-manzil","d":"Tarmoqdagi qurilmaning raqamli manzili. IPv4 ko‘rinishi: <code>192.168.1.15</code> (4 ta son, har biri 0–255)."},
-   {"t":"DNS","d":"Domain Name System — domen nomini (bank.uz) IP-manzilga aylantiruvchi xizmat, Internetning «telefon kitobchasi»."},
-   {"t":"Kommutator (switch)","d":"Устройство, которое соединяет устройства в локальной сети и направляет данные на нужное устройство."},
-   {"t":"Marshrutizator (router)","d":"Устройство, которое соединяет различные сети и выбирает наиболее подходящий путь для пакетов (например, офисная сеть Интернет)."},
-   {"t":"Topologiya","d":"Схема расположения узлов сети и линий связи: шина, звезда, кольцо, цельносвязанная (машина)."},
-   {"t":"Provayder (ISP)","d":"Интернет-провайдер - это организация или компания, предоставляющая доступ к Интернету населению."},
-   {"t":"O‘tkazuvchanlik (bandwidth)","d":"Kanal orqali vaqt birligida uzatiladigan ma’lumot hajmi: Mbit/s, Gbit/s. 1 bayt = 8 bit!"}
+   {"t":"Компьютерная сеть","d":"Совокупность компьютеров и устройств, связанных каналами связи для обмена данными и совместного использования ресурсов."},
+   {"t":"Tugun (node)","d":"Любое устройство, подключённое к сети: компьютер, сервер, принтер, POS-терминал, смартфон, маршрутизатор."},
+   {"t":"Protokol","d":"Набор согласованных правил обмена данными между устройствами: TCP/IP, HTTP, SMTP, DNS."},
+   {"t":"IP-manzil","d":"Числовой адрес устройства в сети. Вид IPv4: <code>192.168.1.15</code> (4 числа, каждое 0–255)."},
+   {"t":"DNS","d":"Domain Name System — служба, преобразующая доменное имя (bank.uz) в IP-адрес, «телефонная книга» Интернета."},
+   {"t":"Коммутатор (switch)","d":"Устройство, которое связывает устройства внутри локальной сети и направляет данные нужному из них."},
+   {"t":"Marshrutizator (router)","d":"Устройство, которое связывает разные сети и выбирает лучший путь для пакетов (например, сеть офиса ↔ Интернет)."},
+   {"t":"Topologiya","d":"Схема расположения узлов и линий связи сети: шина, звезда, кольцо, полносвязная (mesh)."},
+   {"t":"Провайдер (ISP)","d":"Internet Service Provider — компания, подключающая организации и население к Интернету."},
+   {"t":"Пропускная способность (bandwidth)","d":"Объём данных, передаваемых по каналу за единицу времени: Мбит/с, Гбит/с. 1 байт = 8 бит!"}
   ]
   </script></div>
 </section>
@@ -742,10 +742,10 @@ code{color:var(--accent)}
     }
     function draw(){
       var g=build(), h='', i;
-      if(g.t==='bus') h+='<text x="280" y="160" text-anchor="middle" font-size="12" style="fill:var(--text-2)">Перейти по сегментам магистрального кабеля</text>';
-      g.E.forEach(function(e,k){ var a=g.P[e[0]], b=g.P[e[1]], br=bE[g.t+k]; h+='<line class="m03-e" data-k="'+k+'" x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'" stroke-width="'+(g.t==='bus'?7:4)+'" stroke-linecap="round" style="stroke:'+(br?'var(--bad)':'var(--accent)')+';opacity:'+(br?.9:.75)+'" '+(br?'stroke-dasharray="6 6"':'')+'><title>Kabel: bosib uzish/ulash</title></line>'; });
-      g.P.forEach(function(p,k){ var dn=bN[g.t+k]; if(p.sw) h+='<g class="m03-n" data-n="'+k+'"><rect x="'+(p.x-34)+'" y="'+(p.y-18)+'" width="68" height="36" rx="8" style="fill:'+(dn?'rgba(251,113,133,.35)':'var(--surface-2)')+';stroke:'+(dn?'var(--bad)':'var(--accent-2)')+'" stroke-width="2"/><text x="'+p.x+'" y="'+(p.y+5)+'" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--text)">'+(dn?'✕ switch':'switch')+'</text><title>Переключатель: печать/запуск</title></g>';
-        else h+='<g class="m03-n" data-n="'+k+'"><circle cx="'+p.x+'" cy="'+p.y+'" r="20" style="fill:'+(dn?'rgba(251,113,133,.35)':'var(--surface)')+';stroke:'+(dn?'var(--bad)':'var(--accent)')+'" stroke-width="2"/><text x="'+p.x+'" y="'+(p.y+5)+'" text-anchor="middle" font-size="14">'+(dn?'✕':'🖥')+'</text><text x="'+p.x+'" y="'+(p.y+36)+'" text-anchor="middle" font-size="11" style="fill:var(--text-2)">PC'+(k+1)+'</text><title>Компьютер: печать/запуск</title></g>'; });
+      if(g.t==='bus') h+='<text x="280" y="160" text-anchor="middle" font-size="12" style="fill:var(--text-2)">Нажимайте на сегменты магистрального кабеля, чтобы разорвать их</text>';
+      g.E.forEach(function(e,k){ var a=g.P[e[0]], b=g.P[e[1]], br=bE[g.t+k]; h+='<line class="m03-e" data-k="'+k+'" x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'" stroke-width="'+(g.t==='bus'?7:4)+'" stroke-linecap="round" style="stroke:'+(br?'var(--bad)':'var(--accent)')+';opacity:'+(br?.9:.75)+'" '+(br?'stroke-dasharray="6 6"':'')+'><title>Кабель: нажмите, чтобы разорвать/соединить</title></line>'; });
+      g.P.forEach(function(p,k){ var dn=bN[g.t+k]; if(p.sw) h+='<g class="m03-n" data-n="'+k+'"><rect x="'+(p.x-34)+'" y="'+(p.y-18)+'" width="68" height="36" rx="8" style="fill:'+(dn?'rgba(251,113,133,.35)':'var(--surface-2)')+';stroke:'+(dn?'var(--bad)':'var(--accent-2)')+'" stroke-width="2"/><text x="'+p.x+'" y="'+(p.y+5)+'" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--text)">'+(dn?'✕ switch':'switch')+'</text><title>Коммутатор: нажмите, чтобы выключить/включить</title></g>';
+        else h+='<g class="m03-n" data-n="'+k+'"><circle cx="'+p.x+'" cy="'+p.y+'" r="20" style="fill:'+(dn?'rgba(251,113,133,.35)':'var(--surface)')+';stroke:'+(dn?'var(--bad)':'var(--accent)')+'" stroke-width="2"/><text x="'+p.x+'" y="'+(p.y+5)+'" text-anchor="middle" font-size="14">'+(dn?'✕':'🖥')+'</text><text x="'+p.x+'" y="'+(p.y+36)+'" text-anchor="middle" font-size="11" style="fill:var(--text-2)">PC'+(k+1)+'</text><title>Компьютер: нажмите, чтобы выключить/включить</title></g>'; });
       svg.innerHTML=h;
       var adj={}; for(i=0;i<g.P.length;i++) adj[i]=[];
       g.E.forEach(function(e,k){ if(bE[g.t+k]||bN[g.t+e[0]]||bN[g.t+e[1]]) return; adj[e[0]].push(e[1]); adj[e[1]].push(e[0]); });
@@ -756,11 +756,11 @@ code{color:var(--accent)}
       w.querySelector('.m03-kc').textContent=kc+(g.t==='bus'?' segment':'')+(g.t==='mesh'?' = n(n−1)/2':'');
       w.querySelector('.m03-kp').textContent=ok+' / '+tot;
       var brk=Object.keys(bE).filter(function(k){ return bE[k]&&k.indexOf(g.t)===0; }).length+Object.keys(bN).filter(function(k){ return bN[k]&&k.indexOf(g.t)===0; }).length;
-      var X={star:'Arzon va oson kengaytiriladi; bitta kabel uzilsa faqat bitta kompyuter uziladi. Lekin switch ishdan chiqsa — butun tarmoq to‘xtaydi (yagona nosozlik nuqtasi). Ofislarda eng ko‘p ishlatiladi.',
-             bus:'Это самый маленький кабель, но если один сегмент магистрали отключится, сеть будет разорвана на две части.',
-             ring:'У каждого компьютера есть два пути: один из них не останавливает сеть, а другой - делает.',
-             mesh:'Eng ishonchli: ko‘p uzilishga chidaydi. Lekin kabel soni n(n−1)/2 — tez o‘sadi. Bank va provayderlarning magistral tarmoqlarida qisman qo‘llanadi.'};
-      w.querySelector('.m03-kx').textContent=(brk?(ok===tot?'✅ Несмотря на болезнь, все в контакте. ':'⚠ '+(tot-ok)+' и пары потеряли связь. ')+'':'Нажмите на кабель или устройство. ')+X[g.t];
+      var X={star:'Дёшево и легко расширяется; при обрыве одного кабеля отключается только один компьютер. Но если выйдет из строя switch, остановится вся сеть (единая точка отказа). Чаще всего используется в офисах.',
+             bus:'Меньше всего кабеля, но при обрыве одного сегмента магистрали сеть делится на две части. Сегодня это в основном историческая топология.',
+             ring:'У каждого компьютера есть два пути: один обрыв не останавливает сеть, а второй — останавливает.',
+             mesh:'Самая надёжная: выдерживает много обрывов. Но число кабелей n(n−1)/2 быстро растёт. Частично применяется в магистральных сетях банков и провайдеров.'};
+      w.querySelector('.m03-kx').textContent=(brk?(ok===tot?'✅ Несмотря на неисправность, все на связи. ':'⚠ '+(tot-ok)+' пар(ы) остались без связи. ')+'':'Нажмите на кабель или устройство. ')+X[g.t];
     }
     svg.addEventListener('click',function(e){ var t=T.value, l=e.target.closest('.m03-e'), n=e.target.closest('.m03-n'); if(l){ var k=t+l.getAttribute('data-k'); bE[k]=!bE[k]; } else if(n){ var m=t+n.getAttribute('data-n'); bN[m]=!bN[m]; } else return; draw(); });
     T.addEventListener('change',draw);
@@ -770,9 +770,9 @@ code{color:var(--accent)}
   })();
   </script>
   <div class="w-trials" data-title="Опыт в симуляторе: сделайте прогноз"><script type="application/json">
-  [{"t":"Yulduzning yuragi","task":"<p>Центральная в топологии Звезды <b>переключатель</b>Нажмите на кнопку</p>","predict":{"q":"Сколько пар останутся на связи (6 компьютеров)?","o":["15 / 15","10 / 15","0 / 15","5 / 15"],"a":2},"result":"<b>0 / 15</b> Вся сеть остановилась.","why":"Все пути проходят через переключатель, поэтому в офисах с большим потенциалом используется резервный переключатель или второй канал."},
-   {"t":"Одно отключение в цикле","task":"<p>Выберите Сеть и <b>один</b> Нажмите на кабель.</p>","predict":{"q":"Natija?","o":["Все останутся на связи","Сеть разделяется на две части","Hamma uziladi","Выключается только 1 компьютер"],"a":0},"result":"15 / 15 — hamma aloqada.","why":"В кольце есть два пути к каждому компьютеру с двух сторон."},
-   {"t":"Сколько стоит сетка?","task":"<p>Выберите \"Полно подключенный\" и увеличьте количество компьютеров на 9.</p>","predict":{"q":"Kabellar soni?","o":["9","18","36","81"],"a":2},"result":"<b>36</b> = 9·8/2","why":"Har bir juftlik alohida kabel: n(n−1)/2. 100 ta kompyuter uchun 4950 ta kabel — shuning uchun to‘liq mesh faqat bir necha muhim tugun orasida quriladi."}]
+  [{"t":"Сердце звезды","task":"<p>В топологии «звезда» нажмите на <b>switch</b> в центре.</p>","predict":{"q":"Сколько пар останется на связи (6 компьютеров)?","o":["15 / 15","10 / 15","0 / 15","5 / 15"],"a":2},"result":"<b>0 / 15</b> — остановилась вся сеть.","why":"Все пути проходят через switch. Поэтому в важных офисах ставят резервный switch или второй путь подключения."},
+   {"t":"Один обрыв в кольце","task":"<p>Выберите «Кольцо» и нажмите на <b>один</b> кабель.</p>","predict":{"q":"Natija?","o":["Все остаются на связи","Сеть делится на две части","Отключаются все","Отключается только 1 компьютер"],"a":0},"result":"15 / 15 — все на связи.","why":"В кольце к каждому компьютеру есть путь с двух сторон. Теперь разорвите и второй кабель — сеть разделится на две части."},
+   {"t":"Во сколько обходится mesh?","task":"<p>Выберите «Полносвязная» и увеличьте число компьютеров до 9.</p>","predict":{"q":"Число кабелей?","o":["9","18","36","81"],"a":2},"result":"<b>36</b> = 9·8/2","why":"Отдельный кабель для каждой пары: n(n−1)/2. Для 100 компьютеров это 4950 кабелей, поэтому полный mesh строят только между несколькими важными узлами."}]
   </script></div>
 
   <h3>TCP/IP: «язык» сети</h3>
@@ -824,28 +824,28 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m03-pay'); if(!w) return;
-    var N=[['📱','Ilova',20],['📶','Wi‑Fi / 4G',115],['🌐','Provayder',210],['📖','DNS',305],['🔀','Internet',400],['🖧','To‘lov servisi',495],['🏦','Protsessing + bank',600]];
+    var N=[['📱','Приложение',20],['📶','Wi‑Fi / 4G',115],['🌐','Провайдер',210],['📖','DNS',305],['🔀','Internet',400],['🖧','Платёжный сервис',495],['🏦','Protsessing + bank',600]];
     var S=[
-      [0,'<b>1 . Приложение</b> Вы сканируете QR-код и нажимаете Платить. Приложение создает запрос: сумму, идентификатор продавца и данные вашей карты <b>токен</b> (не самого номера карты).'],
-      [3,'<b>2. ДНК.</b> Приложение знает доменное имя сервера платежей, но не его IP-адрес. DNS-сервер преобразует имя в IP-адрес так же, как и поиск номера из телефонной книги.'],
-      [1,'<b>3. Сеть доступа.</b> Запрос разбивается на пакеты и отправляется через Wi-Fi роутер или базовую станцию мобильного оператора, где работают радиоволны и кабель (канал/физический слой).'],
-      [2,'<b>4. Провайдер.</b> Интернет-провайдер (ISP) отправляет пакеты через свою сеть в внешний интернет.'],
-      [4,'<b>5. Интернет.</b> Маршрутизаторы перенаправляют каждый пакет по IP-адресу на следующий узел. Пакеты могут следовать разными путями в адрес, где TCP собирает их последовательно.'],
-      [5,'<b>6. Платежный сервис.</b> Запрос: <b>HTTPS</b> Сервер проверяет запрос и передает его в карточную систему.'],
-      [6,'<b>7.Процессинг и банковское дело.</b> Центр обработки карт отправляет запрос в банк, выпустивший вашу карту. <b>авторизация</b> (разрешает или отказывает).'],
-      [0,'<b>Ответ 8.</b> Ответ "Успешный" возвращается обратно: чек в приложении, подтверждение от продавца, SMS или сообщение на почту - обычно всего за секунду-другую.']
+      [0,'<b>1. Приложение.</b> Вы сканируете QR-код и нажимаете «Оплатить». Приложение готовит запрос: сумму, идентификатор продавца и <b>токен</b> вашей карты (а не сам номер карты).'],
+      [3,'<b>2. DNS.</b> Приложение знает доменное имя платёжного сервера, но не его IP-адрес. DNS-сервер превращает имя в IP-адрес — как поиск номера в телефонной книге.'],
+      [1,'<b>3. Сеть доступа.</b> Запрос разбивается на пакеты и отправляется через Wi‑Fi-роутер или базовую станцию мобильного оператора. Здесь работают радиоволны и кабели (канальный/физический уровень).'],
+      [2,'<b>4. Провайдер.</b> Интернет-провайдер (ISP) выводит пакеты через свою сеть во внешний Интернет.'],
+      [4,'<b>5. Интернет.</b> Маршрутизаторы передают каждый пакет по IP-адресу следующему узлу. Пакеты могут идти разными путями — на месте назначения TCP собирает их по порядку.'],
+      [5,'<b>6. Платёжный сервис.</b> Запрос приходит по <b>HTTPS</b> (шифрование TLS): перехвативший его в пути не сможет прочитать. Сервер проверяет запрос и передаёт его в карточную систему.'],
+      [6,'<b>7. Процессинг и банк.</b> Процессинговый центр отправляет запрос банку, выпустившему вашу карту. Банк проверяет баланс и лимиты и проводит <b>авторизацию</b> операции (разрешает или отклоняет).'],
+      [0,'<b>8. Ответ.</b> Ответ «Успешно» возвращается обратным путём: в приложении чек, у продавца подтверждение, вам SMS или push-уведомление. Всё это обычно за одну-две секунды. ✅']
     ];
     var h='';
     for(var i=0;i<N.length-1;i++) h+='<line class="m03-ar" data-a="'+i+'" x1="'+(N[i][2]+84)+'" y1="85" x2="'+(N[i+1][2]+4)+'" y2="85" stroke-width="3" style="stroke:var(--accent)" marker-end="url(#m03-ah)"/>';
     N.forEach(function(n,i){ h+='<g class="m03-nd" data-i="'+i+'"><rect x="'+n[2]+'" y="50" width="84" height="70" rx="12" style="fill:var(--surface);stroke:var(--line-2)" stroke-width="1.5"/><text x="'+(n[2]+42)+'" y="82" text-anchor="middle" font-size="22">'+n[0]+'</text><text x="'+(n[2]+42)+'" y="106" text-anchor="middle" font-size="11" style="fill:var(--text)">'+n[1]+'</text></g>'; });
-    w.querySelector('svg').innerHTML='<defs><marker id="m03-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--accent)"/></marker></defs>'+h+'<text x="350" y="150" text-anchor="middle" font-size="12" style="fill:var(--text-2)">so‘rov →  · ·  ← javob</text>';
+    w.querySelector('svg').innerHTML='<defs><marker id="m03-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--accent)"/></marker></defs>'+h+'<text x="350" y="150" text-anchor="middle" font-size="12" style="fill:var(--text-2)">запрос →  · ·  ← ответ</text>';
     var k=0, tm=null;
     function show(){ var s=S[k]; w.querySelector('.m03-st').innerHTML=s[1]; w.querySelector('.m03-c').textContent=(k+1)+' / '+S.length;
       Array.prototype.forEach.call(w.querySelectorAll('.m03-nd'),function(g){ g.classList.toggle('on',+g.getAttribute('data-i')===s[0]); });
       var reach=[0,0,1,2,3,4,5,6][k]; Array.prototype.forEach.call(w.querySelectorAll('.m03-ar'),function(a){ a.classList.toggle('on',k>=2&&k<7&&+a.getAttribute('data-a')<reach||k===7); }); }
     w.querySelector('.m03-nx').addEventListener('click',function(){ if(k<S.length-1){ k++; show(); } });
     w.querySelector('.m03-pv').addEventListener('click',function(){ if(k>0){ k--; show(); } });
-    w.querySelector('.m03-au').addEventListener('click',function(){ if(tm){ clearInterval(tm); tm=null; this.textContent='▶▶ Автоматически'; return; } var b=this; b.textContent='⏸ To‘xtatish'; k=0; show(); tm=setInterval(function(){ if(k>=S.length-1){ clearInterval(tm); tm=null; b.textContent='▶▶ Автоматически'; return; } k++; show(); },2600); });
+    w.querySelector('.m03-au').addEventListener('click',function(){ if(tm){ clearInterval(tm); tm=null; this.textContent='▶▶ Автоматически'; return; } var b=this; b.textContent='⏸ Остановить'; k=0; show(); tm=setInterval(function(){ if(k>=S.length-1){ clearInterval(tm); tm=null; b.textContent='▶▶ Автоматически'; return; } k++; show(); },2600); });
     show();
   })();
   </script>
@@ -859,7 +859,7 @@ code{color:var(--accent)}
     <li><b>Интернет вещей (IoT)</b> — датчики и устройства автоматически обмениваются данными между собой и с сервером: температура на складе, полив, счётчики.</li>
   </ul>
   <div class="w-match" data-title="Ситуация и технология"><script type="application/json">
-  [["Бухгалтер должен безопасно подключаться к базе 1С на сервере предприятия из дома","VPN"],["Температура холодильника на складе должна автоматически отправляться на сервер","Интернет вещей (IoT)"],["Дилеры должны видеть статус своих заказов","Extranet"],["В одном офисе необходимо подключить 12 компьютеров и принтеров","LAN (топология звезды)"],["14 филиалов в областях необходимо подключить к головному офису","Korporativ WAN"]]
+  [["Бухгалтеру нужно из дома безопасно подключиться к базе 1C на сервере предприятия","VPN"],["Температура холодильника на складе должна автоматически передаваться на сервер","Интернет вещей (IoT)"],["Дилеры должны видеть статус своих заказов","Extranet"],["Нужно связать 12 компьютеров и принтер в одном офисе","LAN (топология «звезда»)"],["Нужно связать 14 филиалов в областях с головным офисом","Korporativ WAN"]]
   </script></div>
 </section>
 
@@ -912,19 +912,19 @@ code{color:var(--accent)}
     function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
     function go(){
       var s=I.value.trim(), p=w.querySelector('.m03-p'), m=w.querySelector('.m03-w'), u, W=[];
-      try{ u=new URL(s); }catch(e){ p.innerHTML='<span>Ошибка</span><span>Это не полный URL . Он должен начинаться с протокола: <code>https://</code></span>'; m.innerHTML=''; return; }
+      try{ u=new URL(s); }catch(e){ p.innerHTML='<span>Ошибка</span><span>Это неполный URL. Он должен начинаться с протокола: <code>https://</code></span>'; m.innerHTML=''; return; }
       var host=u.hostname, isIP=/^[0-9.]+$/.test(host), parts=isIP?[host]:host.split('.'), tld=parts.length>1?parts[parts.length-1]:'', reg=parts.length>1?parts.slice(-2).join('.'):host;
       var q=[]; u.searchParams.forEach(function(v,k){ q.push(esc(k)+' = '+esc(v)); });
-      var rows=[['Protokol',u.protocol.replace(':','')],['Foydalanuvchi qismi',u.username?u.username+'@':'—'],['Хост (полный домен)',host],['Asosiy domen',reg],['Домен верхнего уровня (TLD)',tld?'.'+tld:'—'],['Port',u.port||(u.protocol==='https:'?'443 (standart)':u.protocol==='http:'?'80 (standart)':'—')],['Yo‘l (path)',u.pathname],['So‘rov parametrlari',q.length?q.join('<br>'):'—'],['Fragment (#)',u.hash||'—']];
-      p.innerHTML=rows.map(function(r){ return '<span>'+r[0]+'</span><span><code>'+(r[0]==='So‘rov parametrlari'?r[1]:esc(r[1]))+'</code></span>'; }).join('');
-      if(u.protocol==='http:') W.push(['b','HTTP нешифрованное соединение. Никогда не вводите пароль или данные карты на такой странице.']);
-      if(u.protocol==='https:') W.push(['g','HTTPS - это шифрование, но это не гарантирует честности сайта: мошенники тоже используют HTTPS!']);
-      if(u.username) W.push(['b','Часть , предшествующая знаку @ ('+esc(u.username)+') просто имя пользователя. В действительности браузер перенаправляет ('+esc(host)+'Классический обман!']);
-      if(isIP) W.push(['b','Вместо домена IP-адрес официальный сайт банка или магазина не будет выглядеть так.']);
-      if(parts.length>=4) W.push(['b','Домен имеет несколько частей. Основной домен последние две части:'+esc(reg)+'». «'+esc(parts.slice(0,-2).join('.'))+'только поддомен, который может нанести любой человек.']);
-      if(host.indexOf('xn--')>=0) W.push(['b','Punycode (xn--) может содержать другие буквы алфавита, похожие на латинские.']);
-      if(/login|verify|tasdiq|karta|parol/i.test(u.pathname+host)&&parts.length>=3&&tld!=='uz') W.push(['b','В адресе слова login/confirmation/card и зона чужого домена фишинговый символ.']);
-      if(W.length===1&&u.protocol==='https:') W.push(['g','В общем, проверьте доменное имя буквально и откройте ссылку не из сообщения, а вручную.']);
+      var rows=[['Protokol',u.protocol.replace(':','')],['Часть пользователя',u.username?u.username+'@':'—'],['Хост (полный домен)',host],['Основной домен',reg],['Верхний уровень (TLD)',tld?'.'+tld:'—'],['Port',u.port||(u.protocol==='https:'?'443 (стандартный)':u.protocol==='http:'?'80 (стандартный)':'—')],['Путь (path)',u.pathname],['Параметры запроса',q.length?q.join('<br>'):'—'],['Fragment (#)',u.hash||'—']];
+      p.innerHTML=rows.map(function(r){ return '<span>'+r[0]+'</span><span><code>'+(r[0]==='Параметры запроса'?r[1]:esc(r[1]))+'</code></span>'; }).join('');
+      if(u.protocol==='http:') W.push(['b','HTTP — незашифрованное соединение. Никогда не вводите пароль или данные карты на такой странице.']);
+      if(u.protocol==='https:') W.push(['g','HTTPS — соединение зашифровано. Но это не гарантирует «честность» сайта: мошенники тоже используют HTTPS!']);
+      if(u.username) W.push(['b','Часть перед знаком «@» ('+esc(u.username)+') — это всего лишь «имя пользователя». На самом деле браузер идёт по адресу после «@» ('+esc(host)+'). Классический способ обмана!']);
+      if(isIP) W.push(['b','IP-адрес вместо домена — официальные сайты банков и магазинов так не выглядят.']);
+      if(parts.length>=4) W.push(['b','Домен состоит из слишком многих частей. Основной домен — две последние части: «'+esc(reg)+'». «'+esc(parts.slice(0,-2).join('.'))+'» — всего лишь поддомен, его может поставить кто угодно.']);
+      if(host.indexOf('xn--')>=0) W.push(['b','Punycode (xn--) — возможно, это буквы другого алфавита, похожие на латинские.']);
+      if(/login|verify|tasdiq|karta|parol/i.test(u.pathname+host)&&parts.length>=3&&tld!=='uz') W.push(['b','Слова «login/подтверждение/карта» в адресе и чужая доменная зона — типичный признак фишинга.']);
+      if(W.length===1&&u.protocol==='https:') W.push(['g','Серьёзных подозрительных признаков не найдено. Всё же проверяйте доменное имя по буквам и открывайте ссылку, набрав её сами, а не из сообщения.']);
       m.innerHTML=W.map(function(x){ return '<li class="'+x[0]+'">'+x[1]+'</li>'; }).join('');
     }
     I.addEventListener('input',go);
@@ -945,9 +945,9 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout tip"><span class="ct">Информационная гигиена</span><p>Берите статистику и нормативные документы из первоисточника: законы — <b>lex.uz</b>, решения правительства — <b>gov.uz</b>, официальная статистика — сайт государственного органа статистики. Не считайте источником «скриншот» из соцсети.</p></div>
   <div class="w-quiz" data-title="Сервисы Интернета: быстрый тест"><script type="application/json">
-  [{"q":"Отправка электронной почты <b>Отправка</b> Какой протокол будет использоваться для этого?","o":["SMTP","IMAP","HTTP","DNS"],"a":0,"e":"SMTP — Simple Mail Transfer Protocol; IMAP/POP3 — qabul qilish uchun."},
-   {"q":"Faqat lex.uz saytidan «elektron tijorat» haqida qidirish uchun so‘rov qaysi?","o":["<code>elektron tijorat site:lex.uz</code>","<code>elektron tijorat filetype:lex.uz</code>","<code>\"lex.uz\" -elektron</code>","<code>elektron OR lex.uz</code>"],"a":0,"e":"оператор site: ограничивает поиск одним сайтом."},
-   {"q":"<code>https://example.uz@203.0.113.7/pay</code> havolasi aslida qayerga olib boradi?","o":["203.0.113.7 manzilidagi serverga","example.uz saytiga","Никуда ошибка","Bank ilovasiga"],"a":0,"e":"«@» dan oldingi qism foydalanuvchi nomi sifatida qaraladi; haqiqiy xost — «@» dan keyingi qism."}]
+  [{"q":"Какой протокол используется для <b>отправки</b> электронного письма?","o":["SMTP","IMAP","HTTP","DNS"],"a":0,"e":"SMTP — Simple Mail Transfer Protocol; IMAP/POP3 — для получения."},
+   {"q":"Каким запросом искать «электронную коммерцию» только на сайте lex.uz?","o":["<code>elektron tijorat site:lex.uz</code>","<code>elektron tijorat filetype:lex.uz</code>","<code>\"lex.uz\" -elektron</code>","<code>elektron OR lex.uz</code>"],"a":0,"e":"Оператор site: ограничивает поиск одним сайтом."},
+   {"q":"Куда на самом деле ведёт ссылка <code>https://example.uz@203.0.113.7/pay</code>?","o":["203.0.113.7 manzilidagi serverga","example.uz saytiga","Никуда — это ошибка","Bank ilovasiga"],"a":0,"e":"Часть до «@» воспринимается как имя пользователя; настоящий хост — часть после «@»."}]
   </script></div>
 </section>
 
@@ -979,23 +979,23 @@ code{color:var(--accent)}
     <div><span class="e">🎓</span><b>Университетский Wi‑Fi</b>Кампусная LAN: вы, сервер библиотеки и электронный журнал — в одной сети.</div>
   </div>
   <div class="w-match" data-title="Понятие и определение"><script type="application/json">
-  [["LAN","Локальная сеть внутри здания или офиса"],["WAN","Широкая территориальная сеть по городам и странам"],["DNS","Преобразует доменное имя в IP- адрес"],["Router","Подключает различные сети и выбирает путь пакета"],["Intranet","Внутренняя сеть только для работников предприятия"],["HTTPS","Шифрованное соединение между браузером и сайтом"]]
+  [["LAN","Локальная сеть внутри здания или офиса"],["WAN","Глобальная (территориально распределённая) сеть между городами и странами"],["DNS","Преобразует доменное имя в IP-адрес"],["Маршрутизатор","Связывает разные сети и выбирает путь пакета"],["Intranet","Внутренняя сеть только для сотрудников предприятия"],["HTTPS","Зашифрованная связь между браузером и сайтом"]]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Итоговый тест" data-sub="Контроль">
   <h2>Итоговый тест</h2>
   <div class="w-quiz" data-title="Итоговый тест по лекции 3"><script type="application/json">
-  [{"q":"К какому типу относится компьютерная сеть в здании филиала банка?","o":["LAN","WAN","PAN","MAN"],"a":0,"e":"Сеть внутри одного здания локальная сеть."},
-   {"q":"Сеть , соединяющая 14 областных филиалов банка с головным офисом...","o":["WAN","LAN","PAN","Intranet emas"],"a":0,"e":"Широкополосная сеть WAN."},
-   {"q":"В какой топологии, если центральное устройство выйдет из строя, вся сеть остановится?","o":["Yulduz","Кольцо","To‘liq bog‘langan","Hech birida"],"a":0,"e":"Все коммуникации на звезде проходят через центральный переключатель."},
-   {"q":"Сколько кабелей нужно, чтобы подключить 8 компьютеров в полной сетчатой топологии?","o":["28","8","16","64"],"a":0,"e":"n(n−1)/2 = 8·7/2 = 28."},
-   {"q":"Служба преобразования доменного имени в IP-адрес?","o":["DNS","SMTP","FTP","VPN"],"a":0,"e":"Система доменных имен"},
-   {"q":"Что используется для безопасного подключения сотрудника к корпоративной сети из дома?","o":["VPN","FTP","Bluetooth","POP3"],"a":0,"e":"VPN создает зашифрованный туннель."},
-   {"q":"Часть корпоративной сети, частично открытой для поставщиков...","o":["Extranet","Intranet","Internet","PAN"],"a":0,"e":"Extranet контролируемый доступ для внешних партнеров."},
-   {"q":"При скорости 100 Мбит/с, за сколько секунд в идеале будет загружен файл размером 50 МБ?","o":["4 s","0,5 s","50 s","8 s"],"a":0,"e":"50 MB × 8 = 400 Mbit; 400 / 100 = 4 s."},
-   {"q":"В модели TCP/IP, на каком уровне находится протокол IP?","o":["Сетевой (интернет) слой","Amaliy qatlam","Transport qatlami","Fizik qatlam"],"a":0,"e":"IP-адрес и маршрутизация."},
-   {"q":"<code>http://bank.uz.karta-tasdiq.example/login</code> havolasining asosiy domeni qaysi?","o":["karta-tasdiq.example","bank.uz","bank.uz.karta-tasdiq","login"],"a":0,"e":"Asosiy domen — oxirgi ikki qism. «bank.uz» bu yerda shunchaki subdomen."}]
+  [{"q":"К какому типу относится сеть компьютеров в здании филиала банка?","o":["LAN","WAN","PAN","MAN"],"a":0,"e":"Сеть внутри одного здания — локальная."},
+   {"q":"Сеть, связывающая 14 областных филиалов банка с головным офисом, — это…","o":["WAN","LAN","PAN","Не интранет"],"a":0,"e":"Сеть, охватывающая большую территорию, — WAN."},
+   {"q":"В какой топологии при отказе центрального устройства останавливается вся сеть?","o":["Звезда","Кольцо","Полносвязная","Ни в одном"],"a":0,"e":"В «звезде» вся связь идёт через центральный switch."},
+   {"q":"Сколько кабелей нужно, чтобы соединить 8 компьютеров в полносвязной (mesh) топологии?","o":["28","8","16","64"],"a":0,"e":"n(n−1)/2 = 8·7/2 = 28."},
+   {"q":"Какая служба преобразует доменное имя в IP-адрес?","o":["DNS","SMTP","FTP","VPN"],"a":0,"e":"Domain Name System."},
+   {"q":"Что используют, чтобы сотрудник мог безопасно подключиться из дома к сети предприятия?","o":["VPN","FTP","Bluetooth","POP3"],"a":0,"e":"VPN создаёт зашифрованный туннель."},
+   {"q":"Часть корпоративной сети, частично открытая поставщикам, — это…","o":["Extranet","Intranet","Internet","PAN"],"a":0,"e":"Extranet — контролируемый доступ для внешних партнёров."},
+   {"q":"За сколько примерно секунд в идеальных условиях загрузится файл 50 МБ при скорости 100 Мбит/с?","o":["4 s","0,5 s","50 s","8 s"],"a":0,"e":"50 MB × 8 = 400 Mbit; 400 / 100 = 4 s."},
+   {"q":"На каком уровне модели TCP/IP находится протокол IP?","o":["Сетевой (internet) уровень","Прикладной уровень","Transport qatlami","Физический уровень"],"a":0,"e":"IP отвечает за адресацию и маршрутизацию."},
+   {"q":"Каков основной домен ссылки <code>http://bank.uz.karta-tasdiq.example/login</code>?","o":["karta-tasdiq.example","bank.uz","bank.uz.karta-tasdiq","login"],"a":0,"e":"Основной домен — две последние части. «bank.uz» здесь всего лишь поддомен."}]
   </script></div>
 </section>
 
@@ -1020,7 +1020,7 @@ code{color:var(--accent)}
   <p>Задание для самостоятельной работы из программы дисциплины (6 часов): <b>«Изучение применения компьютерных сетей в экономике. Задание: 1. Сравните понятия LAN, MAN, WAN и Интернет. 2. Покажите основные компоненты компьютерных сетей в виде схемы. 3. Определите не менее 10 видов сервисов Интернета. 4. Разместите их применение в экономике в таблице. 5. Разработайте модель “интернет-инфраструктуры” для выбранного предприятия. 6. Определите не менее 5 угроз сетевой безопасности и опишите меры их предотвращения».</b></p>
   <p>Для пункта 5 возьмите предприятие по своему варианту. В модели покажите: здания и филиалы, топологию LAN, способ подключения к Интернету, Wi‑Fi (отдельно для сотрудников и гостей), серверы или облачные сервисы, VPN, резервный канал связи, средства защиты.</p>
   <div class="w-variant" data-title="Индивидуальное задание: предприятие"><script type="application/json">
-  ["Городской филиал коммерческого банка (15 рабочих мест, 2 банкомата).","Сеть супермаркетов (3 магазина, центральный склад).","Частная клиника (регистрация, 10 кабинетов врача, лаборатория).","Логистическая компания (офис, склад, 25 грузовых автомобилей).","Гостиница (40 номеров, ресторан, приемная).","Колледж (5 компьютерных классов, библиотека, администрация).","Швейная фабрика (производственный цех, склад, торговый отдел).","Стартап IT-аутсорсинга (20 сотрудников, гибридный режим работы).","Страховая компания (главный офис и 4 областных представительства).","Фермерское хозяйство (теплицы, холодильный склад, офис).","Автосалон и сервисный центр (выставочный зал, мастерская, склад).","Интернет-магазин (офис, call-центр, служба доставки)."]
+  ["Городской филиал коммерческого банка (15 рабочих мест, 2 банкомата).","Сеть супермаркетов (3 магазина, центральный склад).","Частная клиника (регистратура, 10 кабинетов врачей, лаборатория).","Логистическая компания (офис, склад, 25 грузовиков).","Гостиница (40 номеров, ресторан, ресепшен).","Колледж (5 компьютерных классов, библиотека, администрация).","Швейная фабрика (производственный цех, склад, отдел продаж).","IT-аутсорсинговый стартап (20 сотрудников, гибридный режим работы).","Страховая компания (головной офис и 4 областных представительства).","Фермерское хозяйство (теплицы, склад с холодильниками, офис).","Автосалон и сервисный центр (выставочный зал, мастерская, склад).","Интернет-магазин (офис, колл-центр, служба доставки)."]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценки</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
@@ -1252,7 +1252,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Запомните горячие клавиши');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>Все горячие клавиши</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Действие</th><th>Клавиша</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>Все горячие клавиши</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Действие</th><th>Клавиша</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' или ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1363,7 +1363,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

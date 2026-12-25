@@ -621,7 +621,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/iqtisodiyotda-akt/1_Maruza_darslari/05_Bulutli_texnologiyalar_va_ular_bilan_ishlash.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/iqtisodiyotda-akt/en/1_Maruza_darslari/05_Bulutli_texnologiyalar_va_ular_bilan_ishlash.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/iqtisodiyotda-akt/ru/1_Maruza_darslari/05_Bulutli_texnologiyalar_va_ular_bilan_ishlash.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/iqtisodiyotda-akt/zh/1_Maruza_darslari/05_Bulutli_texnologiyalar_va_ular_bilan_ishlash.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/iqtisodiyotda-akt/1_Maruza_darslari/05_Bulutli_texnologiyalar_va_ular_bilan_ishlash.html">
 </head>
 <body data-prog="iakt">
-<script type="application/json" id="lesson-meta">{"id": "M05", "kind": "maruza", "num": 5, "prog": "iakt", "title": "云技术及其使用", "lead": "你的创业公司是买服务器还是按月租用？如今在 Google Docs 里写文档、在银行应用里开卡、从在线收银机发送小票——这一切都在“云”上运行。本课中，你将以经济学者的视角学习云技术的本质，IaaS、PaaS 和 SaaS 模型，云在税务、会计和银行系统中的应用方式，以及如何保护云中的数据。", "duration": "2 个学时（80 分钟）", "goals": ["解释云计算（cloud computing）的概念及其 5 个基本特征", "区分 IaaS、PaaS、SaaS 服务模式以及公有云、私有云、混合云和社区云", "从资本支出（CAPEX）和运营支出（OPEX）角度计算上云的经济效益", "举例说明云服务在税务、会计和银行系统中的应用方式", "理解云的主要风险和“责任共担”模型并选择防护措施"], "plan": ["云技术的概念", "云技术的主要类型", "在税务、会计和银行系统中应用云技术的方法", "云技术中的信息安全保障"], "file": "05_Bulutli_texnologiyalar_va_ular_bilan_ishlash.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M05", "kind": "maruza", "num": 5, "prog": "iakt", "title": "云技术及其使用", "lead": "你的创业公司是买服务器还是按月租用？如今在 Google Docs 里写文档、在银行应用里开卡、从在线收银机发送小票——这一切都在“云”上运行。本课中，你将以经济学者的视角学习云技术的本质，IaaS、PaaS 和 SaaS 模型，云在税务、会计和银行系统中的应用方式，以及如何保护云中的数据。", "duration": "2课时（80分钟）", "goals": ["解释云计算（cloud computing）的概念及其 5 个基本特征", "区分 IaaS、PaaS、SaaS 服务模式以及公有云、私有云、混合云和社区云", "从资本支出（CAPEX）和运营支出（OPEX）角度计算上云的经济效益", "举例说明云服务在税务、会计和银行系统中的应用方式", "理解云的主要风险和“责任共担”模型并选择防护措施"], "plan": ["云技术的概念", "云技术的主要类型", "在税务、会计和银行系统中应用云技术的方法", "云技术中的信息安全保障"], "file": "05_Bulutli_texnologiyalar_va_ular_bilan_ishlash.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">₿</span><span>经济学中的信息通信技术与系统</span></a>
@@ -660,16 +660,16 @@ code{color:var(--accent)}
   <p class="lead-p">先自己回想这个术语的含义，再点击卡片核对。</p>
   <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
-   {"t":"云技术（cloud computing）","d":"计算资源 （服务器，内存，网络，应用程序） 在互联网上按需求提供，根据所使用的容量."},
-   {"t":"云服务提供商（cloud provider）","d":"公司拥有数据中心，并将其资源租给客户作为服务."},
-   {"t":"数据中心（data center）","d":"这里有成千上万台服务器，储存系统，备用电力和冷却系统."},
-   {"t":"IaaS (Infrastructure as a Service)","d":"Infratuzilma xizmat sifatida: virtual serverlar, disklar, tarmoq ijaraga olinadi; OT va dasturlarni mijoz o‘zi boshqaradi."},
-   {"t":"PaaS (Platform as a Service)","d":"平台即服务：为开发者提供一个完整的环境 （OT，数据库，启动工具） 仅应用程序代码和数据客户端."},
-   {"t":"SaaS (Software as a Service)","d":"软件作为服务：通过浏览器或移动应用程序 （Google Docs，微软 365，在线会计） 在订阅基础上使用预制的应用程序."},
-   {"t":"Virtualizatsiya","d":"在一个物理服务器上运行多个独立的\"虚拟机\". 云计算的技术基础."},
-   {"t":"CAPEX 和 OPEX","d":"CAPEX 资本成本 （即一次性设备购买），OPEX 运营成本 （每月租金，订阅）.云将CAPEX转换为OPEX."},
-   {"t":"Masshtablanuvchanlik (scalability)","d":"负载增加时可以快速增加资源，而负载减少时则可缩减."},
-   {"t":"共同责任模型（shared responsibility）","d":"云的安全性由供应商和客户分成：提供者 云的安全，客户 云上的数据和访问权限的安全."}
+   {"t":"云计算（cloud computing）","d":"通过互联网按需提供计算资源（服务器、存储、网络、软件），并按实际使用量计费的模式。"},
+   {"t":"云服务提供商（cloud provider）","d":"拥有数据中心并将其资源作为服务出租给客户的公司。"},
+   {"t":"数据中心（data center）","d":"安置数千台服务器、存储系统、备用电源和冷却系统的专用建筑。"},
+   {"t":"IaaS (Infrastructure as a Service)","d":"基础设施即服务：租用虚拟服务器、磁盘和网络；操作系统和软件由客户自行管理。"},
+   {"t":"PaaS (Platform as a Service)","d":"平台即服务：为开发者提供现成环境（操作系统、数据库、部署工具）——客户只需负责应用代码和数据。"},
+   {"t":"SaaS (Software as a Service)","d":"软件即服务：按订阅方式通过浏览器或手机应用使用现成软件（Google Docs、Microsoft 365、在线会计）。"},
+   {"t":"Virtualizatsiya","d":"在一台物理服务器上运行多个独立“虚拟机”的技术。它是云的技术基础。"},
+   {"t":"CAPEX与OPEX","d":"CAPEX是资本支出（一次性购置设备），OPEX是运营支出（月租、订阅费）。云把CAPEX变为OPEX。"},
+   {"t":"可扩展性（scalability）","d":"负载上升时快速增加资源、负载下降时缩减资源的能力。"},
+   {"t":"责任共担模型（shared responsibility）","d":"云安全由服务商和客户分担：服务商负责“云本身”的安全，客户负责“云中”数据和访问权限的安全。"}
   ]
   </script></div>
 </section>
@@ -764,18 +764,18 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m05-tco'); if(!w) return;
     function q(s){return w.querySelector(s);}
-    function f(x){return x.toLocaleString('ru-RU',{maximumFractionDigits:1})+' mln so‘m';}
+    function f(x){return x.toLocaleString('ru-RU',{maximumFractionDigits:1})+' 百万苏姆';}
     function upd(){
       var u=+q('[data-i=u]').value, m=+q('[data-i=m]').value, p=+q('[data-i=p]').value;
       q('[data-o=u]').textContent=u; q('[data-o=m]').textContent=m; q('[data-o=p]').textContent=p;
       var srv=Math.ceil(u*p/25), capex=srv*60+40, opex=(9+srv*0.5)*m, A=capex+opex;
       var peakMonths=Math.round(m/12*2), B=u*0.35*m+u*0.35*(p-1)*peakMonths;
-      q('[data-o=a]').textContent=f(A); q('[data-o=a2]').textContent='CAPEX '+f(capex)+' (darhol) + OPEX '+f(opex)+' · '+srv+' ta server';
-      q('[data-o=b]').textContent=f(B); q('[data-o=b2]').textContent='CAPEX 0 + OPEX '+f(B)+' · 第一个月付 ≈ '+f(u*0.35);
+      q('[data-o=a]').textContent=f(A); q('[data-o=a2]').textContent='CAPEX '+f(capex)+' （一次性）+ OPEX '+f(opex)+' · '+srv+' 台服务器';
+      q('[data-o=b]').textContent=f(B); q('[data-o=b2]').textContent='CAPEX 0 + OPEX '+f(B)+' · 首月费用 ≈ '+f(u*0.35);
       var mx=Math.max(A,B); q('[data-b=a]').style.width=(A/mx*100)+'%'; q('[data-b=b]').style.width=(B/mx*100)+'%';
       var v=q('[data-o=v]');
-      if(B<A) v.innerHTML='✅ <b>云更有用</b>： 不同 '+f(A-B)+'. Ayniqsa boshlang‘ich '+f(capex)+' 资本可以转移到其他行业 （如营销，商品）. '+p+'由于x是主机，它们的服务器在一年中的大部分时间都空着.';
-      else v.innerHTML='⚖ <b>自家服务器房变得更便宜</b>： 不同 '+f(B-A)+'. Bu katta, barqaror yuklama va uzoq muddatda kuzatiladi. Lekin hisobga oling: boshida '+f(capex)+' 设备会过时，安全和备份也由你来负责.';
+      if(B<A) v.innerHTML='✅ <b>云更划算</b>：相差 '+f(A-B)+'。尤其是，最初的 '+f(capex)+' 资金可以投到别处（营销、进货）。由于峰值为 '+p+'×，自有服务器一年中大部分时间处于闲置状态。';
+      else v.innerHTML='⚖ <b>自建机房更便宜</b>：相差 '+f(B-A)+'。这种情况出现在负载大而稳定、周期长的时候。但要注意：一开始需要支付 '+f(capex)+' ，设备会老化，安全和备份也要由你负责。';
     }
     w.querySelectorAll('input').forEach(function(i){i.addEventListener('input',upd);});
     upd();
@@ -784,10 +784,10 @@ code{color:var(--accent)}
   <div class="callout tip"><span class="ct">动手实验</span><p>把员工设为 20、高峰设为 3×，云方案明显更划算。再把员工设为 300、期限设为 84 个月、高峰设为 1×，结果有什么变化？结论：<b>小型、波动大的企业适合用云；负载大而稳定时需要仔细核算</b>。</p></div>
 
   <div class="w-tf" data-title="快速检查：主题5.1"><script type="application/json">
-  [{"s":"在云计算中，资源是通过互联网提供的.","a":true,"e":"这就是NIST定义的核心思想."},
-   {"s":"云计算将企业的资本支出转化为运营成本.","a":true,"e":"在购买设备 （CAPEX） 之前，支付一个月的订阅或租金 （OPEX）."},
-   {"s":"云计算是企业最便宜的选择.","a":false,"e":"在稳定，更大的负载中，自己的基础设施可能会比较便宜. 这一决定是基于TCO计算的."},
-   {"s":"快速弹性 能够迅速增加和减少资源.","a":true,"e":"例如，在假日前的高峰期，服务器数量会暂时增加."}]
+  [{"s":"在云计算中，资源通过互联网按需提供。","a":true,"e":"这是NIST定义的核心思想。"},
+   {"s":"迁移到云端使企业的资本支出变为运营支出。","a":true,"e":"不再购买设备（CAPEX），而是按月支付订阅费或租金（OPEX）。"},
+   {"s":"对任何企业来说，云永远是最便宜的方案。","a":false,"e":"在负载稳定且较大时，自有基础设施可能更便宜。决策应基于TCO测算。"},
+   {"s":"“快速弹性”指能够迅速增减资源。","a":true,"e":"例如节前销售高峰时临时增加服务器数量。"}]
   </script></div>
 </section>
 
@@ -824,12 +824,12 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m05-stack'); if(!w) return;
-    var L=['数据和用户权限','Ilova (dastur)','启动环境，联合国','Operatsion tizim','Virtualizatsiya','服务器和磁盘','网络，建筑物，电力，冷却'];
+    var L=['数据与用户权限','应用（程序）','运行环境、DBMS','操作系统','Virtualizatsiya','服务器与磁盘','网络、机房、电力、制冷'];
     var chegara=[7,4,2,1];
-    var iz=['你买的设备，房间，电力，冷却和安全 - - 都是你的. 最多的控制权，最大的成本和责任.',
-      '提供商提供了硬件和虚拟化，你安装了OT，升级，配置软件和数据库. 和银行或大型企业的IT部门一样.',
-      '服务提供商还会管理OT和MBBT （更新，备份）. 你只能写你的应用程序并管理你的数据. 这对于初创开发人员来说很方便.',
-      '你只是在使用这个软件.但请注意：你的数据，以及你授权的权利 <b>总是你的责任</b> ，甚至在SaaS上也是如此！'];
+    var iz=['一切由你负责：购买设备，机房、电力、制冷、安全全是你的事。控制权最大，成本和责任也最大。',
+      '服务商提供硬件和虚拟化。你安装、更新操作系统，配置软件和数据库。适合银行或大型企业的IT部门。',
+      '服务商还负责管理操作系统和DBMS（更新、备份）。你只需编写应用、管理数据。适合初创公司的开发者。',
+      '你只是使用软件。但要注意：你的数据以及授予了谁什么权限，<b>始终是你的责任</b>——即使是SaaS！'];
     var st=w.querySelector('.m05-st');
     function show(m){
       w.querySelectorAll('.m05-tabs button').forEach(function(b){b.classList.toggle('on',+b.dataset.m===m);});
@@ -852,13 +852,13 @@ code{color:var(--accent)}
   </div>
 
   <div class="w-match" data-title="商业案例与部署模式"><script type="application/json">
-  [["学生们需要一个快速而廉价的网站","Ommaviy bulut"],["银行：客户必须严格控制账号信息","Xususiy bulut"],["销售网络：在现货库内，在线商店在高负载时扩展","Gibrid bulut"],["几所大学共同运营电子图书馆系统","Jamoaviy bulut"]]
+  [["学生创业团队：需要一个快速、便宜的网站","公有云"],["银行：客户账户数据必须严格管控","私有云"],["零售连锁：收银数据库留在内部，网店在高峰负载时扩容","混合云"],["几所大学共同运营一套电子图书馆系统","社区云"]]
   </script></div>
 
   <div class="w-quiz" data-title="属于哪种服务模式？"><script type="application/json">
-  [{"q":"一个小咖啡馆的老板订阅了一个在浏览器上运行的预制在线账户，以进行支付.这是什么模型？","o":["SaaS","IaaS","PaaS","On-premise"],"a":0,"e":"订阅即可使用的软件"},
-   {"q":"银行IT部门从提供商租用虚拟服务器，安装自己的OT和软件.","o":["IaaS","SaaS","PaaS","Jamoaviy bulut"],"a":0,"e":"基础设施被租用，OT和软件由客户管理."},
-   {"q":"Startap dasturchilari faqat ilova kodini yuklaydi; server, OT va ma’lumotlar bazasini yangilash provayder ishi. Bu qaysi model?","o":["PaaS","IaaS","SaaS","Xususiy bulut"],"a":0,"e":"仅运行您的应用程序在现成平台上."}]
+  [{"q":"一家小餐馆老板订阅了在浏览器中运行的现成在线会计软件。这是哪种模式？","o":["SaaS","IaaS","PaaS","On-premise"],"a":0,"e":"按订阅使用现成软件——SaaS。"},
+   {"q":"银行IT部门向服务商租用虚拟服务器，并在上面安装自己的操作系统和软件。这是哪种模式？","o":["IaaS","SaaS","PaaS","社区云"],"a":0,"e":"租用基础设施，操作系统和软件由客户管理——IaaS。"},
+   {"q":"初创公司开发者只上传应用代码；服务器、操作系统和数据库的更新由服务商负责。这是哪种模式？","o":["PaaS","IaaS","SaaS","私有云"],"a":0,"e":"在现成平台上只运行自己的应用——PaaS。"}]
   </script></div>
 </section>
 
@@ -897,13 +897,13 @@ code{color:var(--accent)}
   <h3>实施方法：分步推进</h3>
   <p>企业上云不是一蹴而就的，而是分阶段进行。请还原正确顺序：</p>
   <div class="w-order" data-title="会计系统迁移上云的阶段" data-desc="请将步骤按逻辑顺序排列。"><script type="application/json">
-  ["分析当前情况：哪些应用程序，多少数据，谁在使用","确定要求：法律，安全，预算 （TCO）","选择模型和提供商 （SaaS / IaaS，公共/混合），研究合同","备份数据并进行测试迁移 （试点）","培训员工和设置访问权限","完全迁移，并行监控旧系统，然后关闭"]
+  ["分析现状：有哪些软件、多少数据、谁在使用","明确要求：法律法规、安全、预算（TCO）","选择模式与服务商（SaaS / IaaS，公有云 / 混合云），研读合同","备份数据并进行试迁移（试点）","培训员工并设置访问权限","全面迁移，并行观察旧系统，然后停用"]
   </script></div>
 
   <div class="w-tf" data-title="快速检测：主题 5.3"><script type="application/json">
-  [{"s":"通过个人办公室进行报表与SaaS类似：不需要安装软件，只需浏览器即可.","a":true,"e":"在服务中心，用户只能使用浏览器和ERP."},
-   {"s":"如果银行使用云计算，它可以将所有客户数据存储在任何公共云上，而法律不会干扰.","a":false,"e":"Bank sohasi qat’iy tartibga solinadi; shaxsga doir ma’lumotlar uchun qonun talablari bor. Ko‘pincha gibrid yoki xususiy yechim tanlanadi."},
-   {"s":"云计算可以让一个会计师远程管理多家公司的账户.","a":true,"e":"由于数据都在云端，所以地理位置并不重要 - 这是外包公司的会计基础."}]
+  [{"s":"通过纳税人个人中心报税接近SaaS原则：无需安装软件，在浏览器中操作。","a":true,"e":"服务运行在中央服务器上，用户只需浏览器和电子数字签名。"},
+   {"s":"银行若使用云，可以把全部客户数据放在任何公有云上，法律不予干涉。","a":false,"e":"银行业监管严格，个人数据有法律要求。通常选择混合云或私有云方案。"},
+   {"s":"云让一名会计可以远程为多家公司记账。","a":true,"e":"数据在云端，地点不再重要——会计外包正是基于这一点。"}]
   </script></div>
 </section>
 
@@ -959,22 +959,22 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m05-who'); if(!w) return;
-    var D=[["数据中心大楼的外人禁用","p","身体安全总是供应商的工作."],
-      ["如果会计师的密码是 12345678","m","密码和帐户是客户的责任."],
-      ["服务器硬盘故障时更换","p","设备由供应商负责."],
-      ["封锁失业的收银员账户","m","用户管理是一项客户事务."],
-      ["安装在线会计应用程序的安全更新","p","在SaaS中，提供商会更新应用程序."],
-      ["在\"有空气的每个人\"模式下共享薪水表","m","分享设置是客户决定的."],
-      ["启用双步身份验证","m","供应商提供服务，但客户必须自己启动."],
-      ["在停电时启动备用发电机","p","基础设施的存在是供应商的责任."]];
+    var D=[["防止外人进入数据中心大楼","p","物理安全始终是服务商的事。"],
+      ["会计的密码一直是“12345678”","m","密码和账户由客户负责。"],
+      ["更换服务器中损坏的硬盘","p","设备由服务商负责。"],
+      ["停用离职收银员的账户","m","用户管理是客户的事。"],
+      ["安装在线会计软件的安全更新","p","在SaaS中软件由服务商更新。"],
+      ["把工资表设为“任何拥有链接的人”可访问","m","共享设置由客户决定。"],
+      ["启用双重身份验证","m","服务商提供功能，但开启是客户的事。"],
+      ["停电时备用发电机启动","p","基础设施的可用性由服务商负责。"]];
     var i=0, ok=0, done=false, lock=false;
-    function show(){ w.querySelector('.m05-n').textContent=(i+1)+' / '+D.length+' · to‘g‘ri: '+ok; w.querySelector('.m05-q').textContent=D[i][0]; w.querySelector('.m05-p i').style.width=(i/D.length*100)+'%'; lock=false; }
+    function show(){ w.querySelector('.m05-n').textContent=(i+1)+' / '+D.length+' · 正确： '+ok; w.querySelector('.m05-q').textContent=D[i][0]; w.querySelector('.m05-p i').style.width=(i/D.length*100)+'%'; lock=false; }
     w.querySelectorAll('[data-a]').forEach(function(b){ b.addEventListener('click',function(){
       if(done||lock) return; lock=true; var r=b.dataset.a===D[i][1]; if(r) ok++;
-      w.querySelector('.m05-f').innerHTML=(r?'✅ To‘g‘ri. ':'❌ Yo‘q. ')+D[i][2];
+      w.querySelector('.m05-f').innerHTML=(r?'✅ 正确。 ':'❌ 不对。 ')+D[i][2];
       i++;
-      if(i>=D.length){ done=true; w.querySelector('.m05-p i').style.width='100%'; w.querySelector('.m05-n').textContent='Yakun: '+ok+' / '+D.length;
-        w.querySelector('.m05-q').innerHTML='🎯 Natija: <b>'+ok+' / '+D.length+'</b>. Xulosa: SaaS’da ham <b>parollar, huquqlar va ulashish</b> — korxonaning o‘z mas’uliyati.';
+      if(i>=D.length){ done=true; w.querySelector('.m05-p i').style.width='100%'; w.querySelector('.m05-n').textContent='总计： '+ok+' / '+D.length;
+        w.querySelector('.m05-q').innerHTML='🎯 结果：<b>'+ok+' / '+D.length+'</b>。结论：即使是SaaS，<b>密码、权限和共享</b>也是企业自己的责任。';
         if(window.KG&&window.KG.setScore) window.KG.setScore('m05-who',ok,D.length,'Kim javobgar?'); }
       else setTimeout(show,900);
     });});
@@ -1021,30 +1021,30 @@ code{color:var(--accent)}
     <div><span class="e">🏦</span><b>银行</b>混合模式：账户数据放在私有部分，手机应用服务放在公有部分。</div>
   </div>
   <div class="w-match" data-title="术语与定义"><script type="application/json">
-  [["IaaS","虚拟服务器和磁盘租"],["PaaS","为开发人员准备的平台"],["SaaS","在浏览器中订阅预装应用程序"],["TCO","全年总持有价值"],["SLA","服务级别协议"],["Elastiklik","根据上传速度快速更改资源"]]
+  [["IaaS","租用虚拟服务器和磁盘"],["PaaS","面向开发者的现成平台"],["SaaS","订阅浏览器中的现成软件"],["TCO","整个使用周期的总拥有成本"],["SLA","服务级别协议"],["Elastiklik","根据负载快速调整资源"]]
   </script></div>
   <div class="w-tf" data-title="对还是错？"><script type="application/json">
-  [{"s":"在SaaS模式下，管理用户权限是提供商的责任.","a":false,"e":"如何授权谁，总是取决于客户."},
-   {"s":"一个私有云只限于一个组织.","a":true,"e":"它可以在组织的内部或提供商中独立存在."},
-   {"s":"在PaaS中，客户端需要自行更新操作系统.","a":false,"e":"PaaS’da OT va platformani provayder boshqaradi; mijoz — ilova va ma’lumot."},
-   {"s":"供应商锁定 （Vendor lock-in） 更换提供商可能很困难且昂贵.","a":true,"e":"要求您能够以标准格式导出，以便获得优势."},
-   {"s":"测量服务是计算的使用量，并按此付费.","a":true,"e":"这就是支付-随着-你去的原则的基础."}]
+  [{"s":"在SaaS模式中，用户权限管理由服务商负责。","a":false,"e":"给谁什么权限永远是客户的事。"},
+   {"s":"私有云只供一个组织专用。","a":true,"e":"它可以位于该组织自己的建筑内，也可以在服务商处单独部署。"},
+   {"s":"在PaaS中，客户必须自己更新操作系统。","a":false,"e":"在PaaS中，操作系统和平台由服务商管理；客户管应用和数据。"},
+   {"s":"“供应商锁定”（vendor lock-in）指更换服务商变得困难且昂贵的风险。","a":true,"e":"为避免这一点，应要求能以标准格式导出数据。"},
+   {"s":"可计量服务指对使用量进行计量并据此付费。","a":true,"e":"这是“按使用付费”（pay-as-you-go）原则的基础。"}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="总测验" data-sub="考核">
   <h2>总测验</h2>
   <div class="w-quiz" data-title="第5讲总测验"><script type="application/json">
-  [{"q":"什么是云计算的最准确描述？","o":["在互联网上按需求和使用量获取计算资源的模型","仅存储在文件中的模式","企业内部的局部网络","仅提供电子邮件服务"],"a":0,"e":"根据NIST的定义，网络是按需量化的服务."},
-   {"q":"根据NIST，以下哪些是云的主要特征？","o":["Tezkor elastiklik","强制连接","一次性付款","只有一个用户"],"a":0,"e":"五个特点：自助服务，广泛的网络接入，资源充裕，快速弹性和可扩展的服务."},
-   {"q":"云计算如何改变企业的成本结构？","o":["将资本支出 （CAPEX） 转换为运营成本 （OPEX）","将所有成本归零","将OPEX转换为CAPEX","取消税收"],"a":0,"e":"而不是购买设备，而是支付一个月的订阅费或租金."},
-   {"q":"客户端只能管理应用程序的代码和数据，而提供商则在操作系统和MBBT上.这是什么模式？","o":["PaaS","IaaS","SaaS","On-premise"],"a":0,"e":"平台作为服务 （PaaS）."},
-   {"q":"微软365或谷歌工作空间是哪个服务模式的例子？","o":["SaaS","IaaS","PaaS","Xususiy bulut"],"a":0,"e":"订阅即可的办公软件"},
-   {"q":"隐私数据在私有部分被处理，而高峰值信息则在公共部分.这是哪种配置模式？","o":["Gibrid bulut","Jamoaviy bulut","Ommaviy bulut","Xususiy bulut"],"a":0,"e":"私有云与公共云的融合是一种混合体."},
-   {"q":"客户在一个共同责任模式中是什么样的？","o":["帐户，密码，访问权限和个人信息","数据中心的安全性","替换服务器上的磁盘","Zaxira generatorlarga"],"a":0,"e":"Mijoz — «bulutdagi» xavfsizlik; provayder — «bulutning» xavfsizligi."},
-   {"q":"什么是最有效的第一步来抵御云计算入侵？","o":["启用双步身份验证","调低显示器的亮度","使用大写文件名称","提高网速"],"a":0,"e":"2FA 会保护您的帐户，即使密码被盗."},
-   {"q":"在线会计 （SaaS） 与本地应用程序的最大优势是什么？","o":["无需安装，可随时访问并自动更新","完全不需要互联网","数据只能存储在一个计算机上","永远不会要求赎金"],"a":0,"e":"无需安装，远程，提供商更新."},
-   {"q":"什么是SLA协议？","o":["服务质量和可用性 ，以及故障时的责任","员工的工作时间","Soliq stavkalarini","Kompyuter rangini"],"a":0,"e":"服务水平协议 （Service Level Agreement） 是一项关于服务级别的协议."}]
+  [{"q":"对云计算最准确的描述是哪一项？","o":["通过互联网按需、按用量获取计算资源的模式","只把文件存在U盘里的方法","企业内部的局域网","仅仅是电子邮件服务"],"a":0,"e":"NIST定义的实质是通过网络按需提供、可计量的服务。"},
+   {"q":"下列哪一项是NIST所定义的云的基本特征之一？","o":["快速弹性伸缩","必须用电缆连接","一次性付费","只限一个用户"],"a":0,"e":"5个特征：按需自助服务、广泛的网络访问、资源池化、快速弹性、可计量服务。"},
+   {"q":"迁移上云会怎样改变企业的支出结构？","o":["把资本支出（CAPEX）变为运营支出（OPEX）","使所有支出降为零","把OPEX变为CAPEX","取消税收"],"a":0,"e":"不再购买设备，而是按月支付订阅费或租金。"},
+   {"q":"客户只管理应用代码和数据，操作系统和DBMS由服务商负责。这是哪种模式？","o":["PaaS","IaaS","SaaS","On-premise"],"a":0,"e":"平台即服务——PaaS。"},
+   {"q":"Microsoft 365或Google Workspace是哪种服务模式的例子？","o":["SaaS","IaaS","PaaS","私有云"],"a":0,"e":"按订阅使用现成办公软件——SaaS。"},
+   {"q":"机密数据在私有部分处理，负载高峰在公有部分处理。这是哪种部署模式？","o":["混合云","社区云","公有云","私有云"],"a":0,"e":"私有云与公有云的集成——混合云。"},
+   {"q":"在责任共担模型中，客户负责什么？","o":["账户、密码、访问权限和自己的数据","数据中心的安保","更换服务器中的磁盘","Zaxira generatorlarga"],"a":0,"e":"客户负责“云中”的安全；服务商负责“云本身”的安全。"},
+   {"q":"防止云账户被盗用，最有效的首要措施是什么？","o":["启用双重身份验证","调低显示器亮度","用大写字母给文件命名","提高网速"],"a":0,"e":"即使密码被盗，双重验证（2FA）也能保护账户。"},
+   {"q":"在线会计（SaaS）相对本地软件的主要优势是什么？","o":["无需安装、随处访问、自动更新","完全不需要互联网","数据只保存在一台计算机上","永远不用付费"],"a":0,"e":"SaaS的主要便利：免安装、可远程使用、由服务商更新。"},
+   {"q":"SLA文件规定什么？","o":["服务质量与可用性水平，以及发生故障时的义务","员工的工作时间","Soliq stavkalarini","电脑的颜色"],"a":0,"e":"Service Level Agreement——服务级别协议。"}]
   </script></div>
 </section>
 
@@ -1075,7 +1075,7 @@ code{color:var(--accent)}
     <li>创新部分：“企业迁移至云基础设施的模型”，包括现状、所选模式（服务 + 部署）、阶段、假定的 TCO 计算（按课上计算器的逻辑）、安全计划。</li>
   </ol>
   <div class="w-variant" data-title="个人任务"><script type="application/json">
-  ["安第的一家15名员工的批发贸易公司 （仓库，3名会计师）.","在南曼的工厂 （40名员工，订单通过电报）.","费尔干的私人诊所 （病人卡，队列系统）.","塔什干的IT初创公司 （8名程序员，开发移动应用）.","这是一家安第的家庭餐厅和配送服务.","微型金融机构 （处理客户的信用信息）.","外包会计师事务所 （对20家客户企业进行账目）.","私立学校 （学生评价，与家长的联系）.","酒店 （预订系统，季节性加载）.","农业集团 （棉花和园艺，田间报告）.","在线服装商店 （通过市场和自己的网站进行销售）.","物流公司 （20辆货车，行驶证）."]
+  ["安集延一家有15名员工的批发贸易公司（仓库、3名会计）。","纳曼干的一家缝纫车间（40名工人，订单通过Telegram接收）。","费尔干纳的一家私立诊所（病历、排号系统）。","塔什干的一家IT初创公司（8名开发者，开发手机应用）。","安集延的一家家庭餐馆及外卖服务。","小额信贷机构（处理客户信贷数据）。","会计外包公司（为20家客户企业记账）。","私立学校（学生成绩、与家长联系）。","酒店（预订系统、季节性负载）。","农业产业集群（棉花与果树种植、田间报表）。","网上服装店（通过电商平台和自有网站销售）。","物流公司（20辆货车、运输单据）。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（自主作业）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1274,7 +1274,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1288,7 +1288,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1420,7 +1420,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

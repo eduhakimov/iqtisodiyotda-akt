@@ -659,14 +659,14 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"Shaxsiylashtirish (personalization)","d":"Tailoring a service, offering or content to each user's data and behavior."},
-   {"t":"Recommender system (also known as","d":"A system that automatically suggests a product, movie, service or content that might be of interest to the user."},
-   {"t":"Kollaborativ filtrlash","d":"Make recommendations based on users with similar tastes (or products they've chosen together): people like you got this too."},
-   {"t":"Filtering based on content","d":"Recommend products based on how well their features (category, brand, tags) match the user's interests."},
-   {"t":"Kosinus o‘xshashlik","d":"The cosine of the angle between two vectors: about 1 very similar, 0 no common. Used for comparing user ratings vector"},
-   {"t":"Problem with cold start","d":"The difficulty of making a recommendation due to the lack of information about a new user or product."},
-   {"t":"Niyat (intent)","d":"The purpose of the user message in a chatbot is to: block the card, know the balance, talk to an operator."},
-   {"t":"Rozilik (consent)","d":"A user's informed and free consent to the use of personal data for a specific purpose, which must be withdrawable."}
+   {"t":"Personalisation","d":"Adapting a service, offer or content to each user’s data and behaviour."},
+   {"t":"Recommender system","d":"A system that automatically suggests products, films, services or content a user may find interesting."},
+   {"t":"Collaborative filtering","d":"Recommending on the basis of users with similar tastes (or products chosen together): “people like you also bought this”."},
+   {"t":"Content-based filtering","d":"Recommending according to how well a product’s features (category, brand, tags) match the user’s interests."},
+   {"t":"Cosine similarity","d":"The cosine of the angle between two vectors: close to 1 means very similar, 0 means nothing in common. Used to compare users’ rating vectors."},
+   {"t":"Cold start problem","d":"The difficulty of recommending because there is no information about a new user or new product."},
+   {"t":"Niyat (intent)","d":"The purpose of a user’s message to a chatbot: “block the card”, “check the balance”, “talk to an operator”."},
+   {"t":"Consent","d":"A user’s informed and free permission for their personal data to be used for a particular purpose. It must also be possible to withdraw it."}
   ]
   </script></div>
 </section>
@@ -699,10 +699,10 @@ code{color:var(--accent)}
     <figcaption><b>Figure 12.1.</b> The personalisation cycle: data → profile → model → offer → reaction</figcaption>
   </figure>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"Collaborative filtering can make recommendations without reading the product description.","a":true,"e":"It only uses similarity in user behavior (prices, purchases)."},
-   {"s":"Collaborative filtering provides the most accurate recommendation to a newly signed-up client.","a":false,"e":"It doesn't have a history -- it's just a cold start problem."},
-   {"s":"Segmentation Giving each customer a completely individualized offer.","a":false,"e":"Segmentatsiyada taklif guruhga beriladi; individual shaxsiylashtirish — keyingi darajalar."},
-   {"s":"When the cosine is equal to 1, the two vectors have the same direction.","a":true,"e":"So the ratings are profile proportional."}]
+  [{"s":"Collaborative filtering can recommend without reading the product description.","a":true,"e":"It uses similarity only in users’ behaviour (ratings, purchases)."},
+   {"s":"Collaborative filtering gives a newly registered customer the most accurate recommendations.","a":false,"e":"They have no history: this is the cold start problem."},
+   {"s":"Segmentation means giving each customer a completely individual offer.","a":false,"e":"In segmentation the offer is made to a group; individual personalisation is at the next levels."},
+   {"s":"If cosine similarity equals 1, the two vectors point in the same direction.","a":true,"e":"That is, the rating “profiles” are proportional."}]
   </script></div>
 </section>
 
@@ -740,11 +740,11 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a12-rc'); if(!w) return;
-    var IT=['👟 Krossovka','🎧 Quloqchin','📚 Kitob','🍳 Tova','⌚ Fitnes-soat','🎒 Ryukzak'];
+    var IT=['👟 Krossovka','🎧 Headphones','📚 Kitob','🍳 Tova','⌚ Fitnes-soat','🎒 Ryukzak'];
     var U=[['Aziz',[5,4,0,1,0,2]],['Dilnoza',[4,0,0,1,5,4]],['Kamola',[1,2,5,5,0,1]],['Jasur',[5,5,1,0,4,0]]];
     var me=[5,0,0,1,0,0];
     var th=w.querySelector('.a12-h'),tb=w.querySelector('.a12-b'),out=w.querySelector('.a12-out');
-    th.innerHTML='<tr><th>Xaridor</th>'+IT.map(function(t){return '<th>'+t+'</th>';}).join('')+'<th>O‘xshashlik</th></tr>';
+    th.innerHTML='<tr><th>Xaridor</th>'+IT.map(function(t){return '<th>'+t+'</th>';}).join('')+'<th>Similarity</th></tr>';
     function cos(a,b){var d=0,x=0,y=0;for(var i=0;i<a.length;i++){d+=a[i]*b[i];x+=a[i]*a[i];y+=b[i]*b[i];}return (x&&y)?d/Math.sqrt(x*y):0;}
     function stars(v,i){var s='';for(var k=1;k<=5;k++)s+='<span data-i="'+i+'" data-k="'+k+'" class="'+(k<=v?'on':'')+'">★</span>';return '<span class="a12-s">'+s+'</span>';}
     function draw(){
@@ -754,11 +754,11 @@ code{color:var(--accent)}
       h+='<tr class="me"><td><b>Siz</b></td>'+me.map(function(v,i){return '<td>'+stars(v,i)+(pred[i]!==null&&pred[i]!==undefined?'<br><span class="a12-pr">≈'+pred[i].toFixed(1)+'</span>':'')+'</td>';}).join('')+'<td>—</td></tr>';
       tb.innerHTML=h;
       var rated=me.filter(function(v){return v;}).length;
-      if(!rated){out.innerHTML='❄ <b>Cold start:</b> If you haven\'t rated anything yet, the system won\'t be able to match you with anyone else.';return;}
+      if(!rated){out.innerHTML='❄ <b>Cold start:</b> you have not rated anything yet, so the system cannot compare you with anyone. In this case the “most popular products” are usually shown.';return;}
       var best=-1;pred.forEach(function(p,i){if(p!==null&&p!==undefined&&(best<0||p>pred[best]))best=i;});
       var top=0;sims.forEach(function(s,j){if(s>sims[top])top=j;});
-      if(best<0){out.innerHTML='You\'ve rated all the products, or similar customers haven\'t rated them Need a new product to recommend.';return;}
-      out.innerHTML=(pred[best]>=3.5?'✅ <b>Tavsiya: '+IT[best]+'</b> (bashorat ≈ '+pred[best].toFixed(1)+' ball).':'🤔 Highest predicted '+IT[best]+' (≈ '+pred[best].toFixed(1)+'), but it\'s less than 3.5: the system doesn\'t recommend anything.')+'<br>Why? The customer who looks most like you is <b>'+U[top][0]+'</b> (o‘xshashlik '+sims[top].toFixed(2)+'). Tizim sizga o‘xshash odamlar yuqori baholagan mahsulotlarni taklif qiladi.<br><span style="color:var(--text-2)">Tajriba: 📚 Kitob va 🍳 Tovaga 5 ball qo‘ying — eng o‘xshash xaridor Kamolaga almashadi; qolgan mahsulotlar bashorati qanday o‘zgarganini kuzating. Keyin ⌚ Fitnes-soatga 1 ball qo‘ying — tavsiya natijasi ham o‘zgaradi.</span>';
+      if(best<0){out.innerHTML='You have rated all the products, or similar buyers have given no information about them: a new product is needed for a recommendation.';return;}
+      out.innerHTML=(pred[best]>=3.5?'✅ <b>Tavsiya: '+IT[best]+'</b> (bashorat ≈ '+pred[best].toFixed(1)+' ball).':'🤔 Highest prediction: '+IT[best]+' (≈ '+pred[best].toFixed(1)+'), but it is below 3.5, so the system recommends nothing.')+'<br>Why? The buyer most similar to you is <b>'+U[top][0]+'</b> (similarity '+sims[top].toFixed(2)+'). The system offers products that people like you rated highly.<br><span style="color:var(--text-2)">Experiment: give 📚 Book and 🍳 Frying pan 5 points: the most similar buyer changes to Kamola; watch how the predictions for the other products changed. Then give ⌚ Fitness watch 1 point: the recommendation changes too.</span>';
     }
     tb.addEventListener('click',function(e){var s=e.target.closest('span[data-k]');if(!s)return;var i=+s.dataset.i,k=+s.dataset.k;me[i]=(me[i]===k?0:k);draw();});
     draw();
@@ -819,12 +819,12 @@ print("O‘xshashlik:", round(cos, 2))
   <script>
   (function(){
     var w=document.getElementById('a12-bt'); if(!w) return;
-    var I=[['Balans',['balans','qoldi','qancha pul','hisobim','qoldiq'],'Your current balance is displayed on the home page of the app.'],
-      ['Kartani bloklash',['blok','bloklang','yo‘qotdim','yo‘qoldi','o‘g‘irla','karta'],'For security reasons, I suggest that we temporarily block your card.'],
-      ['Kredit',['kredit','qarz','foiz','muddatli','ipoteka'],'Kredit shartlari haqida umumiy ma’lumot beraman; aniq qaror va hisob-kitobni kredit mutaxassisi tasdiqlaydi.'],
-      ['Kommunal to‘lov',['gaz','svet','elektr','suv','kommunal','to‘lov'],'I\'m going to open up the utility bill, which service would you choose?'],
-      ['Operator',['operator','inson','xodim','shikoyat','gaplashmoqchi'],'I\'ll put you through to the operator...']];
-    var RISK=['firibgar','o‘g‘irlandi','o‘g‘irla','shikoyat','aldab'];
+    var I=[['Balans',['balans','qoldi','how much money','hisobim','qoldiq'],'Your current balance is shown on the app’s home page. Shall I show you?'],
+      ['Block the card',['blok','bloklang','lost','missing','stole','karta'],'For security, I suggest blocking your card temporarily. Do you confirm? (Confirmation by SMS code)'],
+      ['Kredit',['kredit','qarz','foiz','muddatli','ipoteka'],'I give general information about loan terms; a credit officer confirms the exact decision and calculation.'],
+      ['Utility payment',['gaz','svet','elektr','suv','kommunal','pay'],'Opening the utility payments section. Which service would you like?'],
+      ['Operator',['operator','inson','xodim','shikoyat','gaplashmoqchi'],'Connecting you to an operator…']];
+    var RISK=['firibgar','was stolen','stole','shikoyat','aldab'];
     var q=w.querySelector('.a12-q'),bars=w.querySelector('.a12-bars'),chat=w.querySelector('.a12-chat');
     function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
     function run(txt){
@@ -834,9 +834,9 @@ print("O‘xshashlik:", round(cos, 2))
       var conf=tot?sc[best]/tot:0, risk=RISK.some(function(r){return t.indexOf(r)>=0;});
       bars.innerHTML=I.map(function(it,i){var p=tot?sc[i]/tot*100:0;return '<div class="a12-row"><span>'+it[0]+'</span><span class="b"><span style="width:'+p+'%"></span></span><b style="font-family:var(--f-mono)">'+Math.round(p)+'%</b></div>';}).join('');
       var ans;
-      if(!tot)ans='I\'m sorry, I didn\'t understand your question (trust 0%). I help with banking services. Can I connect to the operator? <i>[Qoida: tushunilmagan so‘rov — to‘qib javob bermaslik]</i>';
-      else if(risk)ans='This is a delicate situation. '+(sc[1]?'First of all, I suggest that you block your card immediately. ':'')+'You can <b>operator of the security department</b> Don\'t tell anyone your SMS code or credit card details. <i>[Qoida: firibgarlik — inson nazorati]</i>';
-      else if(conf<0.6)ans='Your question may be related to several topics (see '+Math.round(conf*100)+'%). Specify or connect to an operator? <i>[Qoida: ishonch &lt; 60% ask or forward to person]</i>';
+      if(!tot)ans='Sorry, I did not understand your question (confidence 0%). I help with banking services. Shall I connect you to an operator? <i>[Rule: for an unclear request, do not invent an answer]</i>';
+      else if(risk)ans='⚠ This is a sensitive situation. '+(sc[1]?'First I suggest blocking your card immediately. ':'')+'I am connecting you to a <b>security department operator</b>. Do not tell anyone SMS codes or card details. <i>[Rule: fraud means human oversight]</i>';
+      else if(conf<0.6)ans='Your question may relate to several topics (confidence '+Math.round(conf*100)+'%). Can you clarify, or shall I connect you to an operator? <i>[Rule: confidence &lt; 60%: ask or hand over to a human]</i>';
       else ans=I[best][2]+' <i>[Niyat: '+I[best][0]+', ishonch '+Math.round(conf*100)+'%]</i>';
       chat.insertAdjacentHTML('beforeend','<div class="a12-msg u">'+esc(txt)+'</div><div class="a12-msg b">'+ans+'</div>');
       while(chat.children.length>9)chat.removeChild(chat.children[1]);
@@ -864,10 +864,10 @@ print("O‘xshashlik:", round(cos, 2))
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Say the result in advance"><script type="application/json">
-  [{"t":"Ortogonal vektorlar","task":"<p>Buyer A: [5, 0, 0], and buyer B: [0, 4, 3].</p>","predict":{"q":"What's the cosine of similarity?","o":["0","1","0,5","−1"],"a":0},"result":"0.","why":"Skalyar ko‘paytma 5·0 + 0·4 + 0·3 = 0. Umumiylik yo‘q — tizim bu ikki xaridorni o‘xshash deb hisoblamaydi.","more":"This makes it difficult to recommend for users who have very little (or no) knowledge."},
-   {"t":"Proporsional baholar","task":"<p>A: [2, 4, 2], B: [1, 2, 1].</p>","predict":{"q":"Kosinus o‘xshashlik?","o":["1","0,5","2","0"],"a":0},"result":"1.","why":"B exactly half of A: the direction is the same, only \"rigidity\" is different. cosine compares taste profiles rather than differences in rating scales.","more":"In some systems , the user ' s average price is subtracted from prices for this reason (centralization)."},
-   {"t":"Yangi mahsulot","task":"<p>A new smartphone has been added to the store that no one has evaluated yet.</p>","predict":{"q":"What method can recommend it immediately?","o":["Content-based (by type, brand, features)","Collaborative filtering only","Hech qaysi","Random selection only"],"a":0},"result":"It's a content-based approach.","why":"Collaborative filtering requires pricing the new product doesn't have it (cold start). The content method compares product features to consumer interests.","more":"In practice, hybrid systems are used that combine both."},
-   {"t":"Chatbot and unknown query","task":"<p>Customer: \"My card doesn't work, payment failed\". The bot gave 45% confidence in the intention to block the card and 35% confidence in the utility bill.</p>","predict":{"q":"To‘g‘ri harakat?","o":["Block the card immediately","Asking a question or connecting to an operator","Open the utility bill page","Javob bermaslik"],"a":1},"result":"To clarify or to translate.","why":"Confidence below 60% Wrong action (unnecessary card blocking) will result in a loss to the customer.","more":"In low confidence, is the responsible AI sign for saying \"I don't know, please clarify\"."}]
+  [{"t":"Orthogonal vectors","task":"<p>Buyer A: [5, 0, 0], buyer B: [0, 4, 3]. They have not rated any product in common.</p>","predict":{"q":"What is the cosine similarity?","o":["0","1","0,5","−1"],"a":0},"result":"0.","why":"Dot product 5·0 + 0·4 + 0·3 = 0. Nothing in common: the system does not treat these two buyers as similar.","more":"That is why it is hard to recommend to users with very little (sparse) data."},
+   {"t":"Proportional ratings","task":"<p>A: [2, 4, 2], B: [1, 2, 1].</p>","predict":{"q":"Cosine similarity?","o":["1","0,5","2","0"],"a":0},"result":"1.","why":"B is exactly half of A: the direction is the same, only the “strictness” differs. Cosine compares taste profiles, not differences in rating scale.","more":"For this reason some systems subtract the user’s average rating from the ratings (centring)."},
+   {"t":"New product","task":"<p>A new smartphone that no one has rated yet was added to the shop.</p>","predict":{"q":"Which method can recommend it straight away?","o":["Content-based (by category, brand, features)","Collaborative filtering only","None of them","Random choice only"],"a":0},"result":"The content-based method.","why":"Collaborative filtering needs ratings, and a new product has none (cold start). The content method compares product features with the buyer’s interests.","more":"In practice hybrid systems combining both are used."},
+   {"t":"A chatbot and an unclear question","task":"<p>Customer: “My card is not working, the payment did not go through.” The bot gave 45% confidence to the intent “Block the card” and 35% to “Utility payment”.</p>","predict":{"q":"The right action?","o":["Block the card at once","Ask a clarifying question or connect to an operator","Open the utility payment page","Give no answer"],"a":1},"result":"Clarify or hand over to a human.","why":"Confidence is below 60%: a wrong action (needlessly blocking the card) would harm the customer.","more":"Saying “I don’t know, please clarify” at low confidence is a sign of responsible AI."}]
   </script></div>
 </section>
 
@@ -876,18 +876,18 @@ print("O‘xshashlik:", round(cos, 2))
   <p class="lead-p">7 tasks arranged from easy to hard. In Python tasks, write <code>input()</code> without any prompt text.</p>
 
   <div class="w-match" data-title="1. Service and intelligent technology" data-desc="Match each personal service with the main AI technology used in it."><script type="application/json">
-  [["You can like it block in the online store","Recommended system (collaborative filtering)"],["24/7 helper in the bank app","Chatbots / LLMs that detect intent"],["Stop a suspicious card transaction","Anomaly detection model"],["Personal playlist of music app","Recommendation based on content and behavior"],["Adjusting the difficulty of exercises in a language learning app","Adaptive learning algorithm"]]
+  [["The “You may like” block in an online shop","Recommender system (collaborative filtering)"],["A 24/7 assistant in a bank app","Intent-detecting chatbot / LLM"],["Stopping a suspicious card transaction","Anomaly detection model"],["A personal playlist in a music app","Recommendation based on content and behaviour"],["Adjusting exercise difficulty in a language learning app","Adaptive learning algorithm"]]
   </script></div>
 
   <div class="w-order" data-title="2. Stages of a personalisation project" data-desc="Put in order the stages of introducing personal cashback offers in a bank app."><script type="application/json">
-  ["Determining the business purpose and profit for the customer","Establish consent and confidentiality rules","Collect and clean data","Training the model and testing fairness","Small group A/B testing","Explaining why this proposal?","Monitoring of results and complaints"]
+  ["Define the business goal and the benefit to the customer","Set consent and privacy rules","Collect and clean the data","Train the model and test fairness","A/B test on a small group","Roll out with a “Why this offer?” explanation","Monitor results and complaints"]
   </script></div>
 
   <div class="w-quiz" data-title="3. Recommendation methods"><script type="application/json">
-  [{"q":"Whoever got this product also got the following What's the method?","o":["Kollaborativ filtrlash","Filtering based on content","Rule-based segmentation","Ommaviy reklama"],"a":0,"e":"Based on other user behavior."},
-   {"q":"When does a cold start problem occur?","o":["No new user or product information","When the server is overheated","When trade decreases in winter","When there are too many values"],"a":0,"e":"You can't calculate similarity without history."},
-   {"q":"What do you do to reduce the filter bubble?","o":["Diversity and new categories will be added to recommendations","Display only the most clicked content","Hide user settings","Number of recommendations will be increased"],"a":0,"e":"Diversity is a balancing act."},
-   {"q":"When should a chatbot forward the conversation to an operator?","o":["If trust is low or the topic is sensitive , such as fraud","Hech qachon","Only if the client says hello","After each message"],"a":0,"e":"The rule of human control."}]
+  [{"q":"“Those who bought this product also bought the following”: which method?","o":["Collaborative filtering","Content-based filtering","Rule-based segmentation","Mass advertising"],"a":0,"e":"It is based on the behaviour of other users."},
+   {"q":"When does the cold start problem arise?","o":["When there is no information about a new user or product","When a server overheats","When sales fall in winter","When there are very many ratings"],"a":0,"e":"Similarity cannot be calculated without history."},
+   {"q":"What is done to reduce the filter bubble?","o":["Variety and new categories are added to recommendations","Only the most clicked content is shown","User settings are hidden","The number of recommendations is increased"],"a":0,"e":"Variety is a tool of balance."},
+   {"q":"In which case should a chatbot hand the conversation to an operator?","o":["If confidence is low or the topic is sensitive, such as fraud","Never","Only if the customer says hello","After every message"],"a":0,"e":"The human oversight rule."}]
   </script></div>
 
   <div class="w-py" id="py-2" data-title="4. Cosine similarity" data-desc="Ratings separated by spaces are entered on two lines (integers of the same length). Print the cosine similarity to 2 decimal places ({x:.2f} in an f-string). If one of the vectors is all zeros — 0.00." data-stdin="5 0 0 1 0 0\n5 4 0 1 0 2">
@@ -948,10 +948,10 @@ else:
   </script></div>
 
   <div class="w-tf" data-title="7. Ethics and law: true or false?"><script type="application/json">
-  [{"s":"The customer should be able to turn off personalization.","a":true,"e":"The right to withdraw consent is one of the basic principles of data protection."},
-   {"s":"If the reason for the recommendation is explained, then the client's trust in the system usually decreases, so it should be hidden.","a":false,"e":"Transparency builds trust and helps us find errors."},
-   {"s":"Advertising based on health information requires special caution.","a":true,"e":"Health records special (sensitive) category."},
-   {"s":"It is convenient and correct for the client to have a chatbot impersonate as a human operator.","a":false,"e":"The client needs to know that they are interacting with the AI (transparency)."}]
+  [{"s":"A customer must be able to turn personalisation off.","a":true,"e":"The right to withdraw consent is one of the basic principles of data protection."},
+   {"s":"Explaining why something is recommended usually lowers customer trust in the system, so it should be hidden.","a":false,"e":"Transparency increases trust and helps to find errors."},
+   {"s":"Showing advertising based on health data requires special care.","a":true,"e":"Health data is a special (sensitive) category."},
+   {"s":"It is convenient and right for a chatbot to introduce itself to a customer as a human operator.","a":false,"e":"The customer must know they are talking to AI (transparency)."}]
   </script></div>
 </section>
 
@@ -1022,11 +1022,11 @@ else:
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"A = [1, 0], B = [1, 1]. Kosinus o‘xshashlik taxminan qancha?","o":["0,71","1","0","0,5"],"a":0,"e":"1 / (1 · √2) ≈ 0,71."},
-   {"q":"The bank uses the principle of offering a deposit when you get paid.","o":["Rule-based personalization","Generativ SI-yordamchi","Ommaviy xizmat","Kollaborativ filtrlash"],"a":0,"e":"The other case rule."},
-   {"q":"What is a hybrid recommendation system?","o":["A system that combines collaborative and content-based approaches","A system where only humans recommend","A system running on two servers","Advertising only system"],"a":0,"e":"Each one's weakness is covered by the other."},
-   {"q":"What's the best thing to do with a 40% trust in chatbots?","o":["Asking a question or connecting to an operator","Immediately take action on the most likely intent","Suhbatni yopish","Give a random answer"],"a":0,"e":"Low trust Human oversight."},
-   {"q":"What practices in personalization pose the greatest ethical risk?","o":["Hidden pricing by ability to pay","Why is this recommended? button","Whether to turn off personalization","Adding variety to recommendations"],"a":0,"e":"Hidden price discrimination breaks trust and can be unfair."}]
+  [{"q":"A = [1, 0], B = [1, 1]. Roughly what is the cosine similarity?","o":["0,71","1","0","0,5"],"a":0,"e":"1 / (1 · √2) ≈ 0,71."},
+   {"q":"A bank uses the rule “when the monthly salary arrives, offer a deposit”. Which level is this?","o":["Rule-based personalisation","Generative AI assistant","Mass service","Collaborative filtering"],"a":0,"e":"An “if–then” rule."},
+   {"q":"What is a hybrid recommender system?","o":["A system combining collaborative and content-based methods","A system where only people recommend","A system running on two servers","A system made up only of advertising"],"a":0,"e":"Each one covers the other’s weak side."},
+   {"q":"If the chatbot’s confidence is 40%, what is the most correct action?","o":["Ask a clarifying question or connect to an operator","Act at once on the most likely intent","Close the conversation","Give a random answer"],"a":0,"e":"Low confidence means human oversight."},
+   {"q":"Which personalisation practice creates the greatest ethical risk?","o":["Setting hidden prices according to ability to pay","A “Why this recommendation?” button","The option to turn personalisation off","Adding variety to recommendations"],"a":0,"e":"Hidden price discrimination destroys trust and can be unfair."}]
   </script></div>
 </section>
 
@@ -1054,7 +1054,7 @@ else:
     <li>Assess the service against the responsible personalisation checklist (7 items) and propose at least 3 improvements.</li>
   </ol>
   <div class="w-variant" data-title="Individual task: personal service"><script type="application/json">
-  ["Personal cash and savings tips in the bank app.","Product recommendations and personalized discounts in the online store.","In the taxi app, you can choose a route, price and driver.","Personalized recommendations on the music and video service.","Adaptive exercises in a language learning app.","Enrollment and reminders at the outpatient clinic.","Personal rate recommendation at the mobile operator.","Proactive services on the portal of public services.","The cost of an individual policy at the insurance company.","An exercise and nutrition plan in a fitness app.","Book recommendations and reading plans at the bookstore.","AI-advisory service for students of the university."]
+  ["Personal cashback and saving tips in a bank app.","Product recommendations and personal discounts in an online shop.","Route, price and driver selection in a taxi app.","Personal recommendations in a music and video service.","Adaptive exercises in a language learning app.","Booking appointments and reminders at a polyclinic.","A personal tariff recommendation from a mobile operator.","Proactive services on the public services portal.","A personal policy price at an insurance company.","A training and nutrition plan in a fitness app.","Book recommendations and a reading plan in a bookshop.","A university’s AI adviser service for students."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1286,7 +1286,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1397,7 +1397,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -621,7 +621,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/iqtisodiyotda-akt/1_Maruza_darslari/03_Tarmoqli_texnologiyalari_va_Internet_xizmatlari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/iqtisodiyotda-akt/en/1_Maruza_darslari/03_Tarmoqli_texnologiyalari_va_Internet_xizmatlari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/iqtisodiyotda-akt/ru/1_Maruza_darslari/03_Tarmoqli_texnologiyalari_va_Internet_xizmatlari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/iqtisodiyotda-akt/zh/1_Maruza_darslari/03_Tarmoqli_texnologiyalari_va_Internet_xizmatlari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/iqtisodiyotda-akt/1_Maruza_darslari/03_Tarmoqli_texnologiyalari_va_Internet_xizmatlari.html">
 </head>
 <body data-prog="iakt">
-<script type="application/json" id="lesson-meta">{"id": "M03", "kind": "maruza", "num": 3, "prog": "iakt", "title": "网络技术与互联网服务", "lead": "你在支付应用中点下“支付”——一两秒后银行扣款，卖家收到通知，你收到短信。在这几秒里，你的请求经过了几十台设备和多个网络。本课中，你将了解计算机网络是如何构成的、在经济各领域如何应用，以及如何安全高效地使用互联网服务。", "duration": "2 个学时（80 分钟）", "goals": ["解释计算机网络、节点、协议、IP 地址、DNS、路由器和交换机等概念", "按规模（PAN、LAN、MAN、WAN）、拓扑结构、体系结构和传输介质对网络分类", "从成本（电缆数量）和可靠性两方面比较各种拓扑结构", "举出网络技术在银行、商贸、税务、政务服务等领域应用的实例", "说出主要的互联网服务及其使用的协议（HTTP/HTTPS、SMTP、IMAP、DNS）", "分析 URL 地址、识别可疑链接并使用搜索运算符"], "plan": ["计算机网络的概念与类型", "网络技术在国民经济各部门和领域中的应用", "使用互联网服务"], "file": "03_Tarmoqli_texnologiyalari_va_Internet_xizmatlari.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M03", "kind": "maruza", "num": 3, "prog": "iakt", "title": "网络技术与互联网服务", "lead": "你在支付应用中点下“支付”——一两秒后银行扣款，卖家收到通知，你收到短信。在这几秒里，你的请求经过了几十台设备和多个网络。本课中，你将了解计算机网络是如何构成的、在经济各领域如何应用，以及如何安全高效地使用互联网服务。", "duration": "2课时（80分钟）", "goals": ["解释计算机网络、节点、协议、IP 地址、DNS、路由器和交换机等概念", "按规模（PAN、LAN、MAN、WAN）、拓扑结构、体系结构和传输介质对网络分类", "从成本（电缆数量）和可靠性两方面比较各种拓扑结构", "举出网络技术在银行、商贸、税务、政务服务等领域应用的实例", "说出主要的互联网服务及其使用的协议（HTTP/HTTPS、SMTP、IMAP、DNS）", "分析 URL 地址、识别可疑链接并使用搜索运算符"], "plan": ["计算机网络的概念与类型", "网络技术在国民经济各部门和领域中的应用", "使用互联网服务"], "file": "03_Tarmoqli_texnologiyalari_va_Internet_xizmatlari.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">₿</span><span>经济学中的信息通信技术与系统</span></a>
@@ -660,16 +660,16 @@ code{color:var(--accent)}
   <p class="lead-p">先自己回想这个术语的含义，再点击卡片核对。</p>
   <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
-   {"t":"Kompyuter tarmog‘i","d":"通过通信道连接的计算机和设备集，以便共享信息和资源."},
-   {"t":"Tugun (node)","d":"任何连接到网络的设备：计算机，服务器，打印机，POS终端，智能手机，路由器."},
-   {"t":"Protokol","d":"设备交换信息的规则集：TCP/IP，HTTP，SMTP，DNS."},
-   {"t":"IP-manzil","d":"Tarmoqdagi qurilmaning raqamli manzili. IPv4 ko‘rinishi: <code>192.168.1.15</code> (4 ta son, har biri 0–255)."},
-   {"t":"DNS","d":"Domain Name System — domen nomini (bank.uz) IP-manzilga aylantiruvchi xizmat, Internetning «telefon kitobchasi»."},
-   {"t":"Kommutator (switch)","d":"在本地网络中连接设备并将数据传输到所需的设备."},
-   {"t":"Marshrutizator (router)","d":"连接多个网络并选择包最合适的路径 （例如，办公网络互联网）."},
-   {"t":"Topologiya","d":"网络节点和连接线的布局图：链条，星号，环形，全联网 （mesh）."},
-   {"t":"Provayder (ISP)","d":"互联网服务提供商 （ISP） 是一个组织或公司，将用户接入互联网."},
-   {"t":"O‘tkazuvchanlik (bandwidth)","d":"Kanal orqali vaqt birligida uzatiladigan ma’lumot hajmi: Mbit/s, Gbit/s. 1 bayt = 8 bit!"}
+   {"t":"计算机网络","d":"通过通信信道连接、用于交换数据和共享资源的计算机与设备的集合。"},
+   {"t":"Tugun (node)","d":"接入网络的任何设备：计算机、服务器、打印机、POS终端、智能手机、路由器。"},
+   {"t":"Protokol","d":"设备之间交换数据所依据的约定规则：TCP/IP、HTTP、SMTP、DNS。"},
+   {"t":"IP-manzil","d":"设备在网络中的数字地址。IPv4形式如 <code>192.168.1.15</code>（4个数字，每个为0–255）。"},
+   {"t":"DNS","d":"Domain Name System——把域名（bank.uz）转换为IP地址的服务，相当于互联网的“电话簿”。"},
+   {"t":"交换机（switch）","d":"在局域网内连接各设备，并把数据转发给目标设备的设备。"},
+   {"t":"Marshrutizator (router)","d":"连接不同网络并为数据包选择最佳路径的设备（例如办公网络 ↔ 互联网）。"},
+   {"t":"Topologiya","d":"网络节点与通信线路的布局方式：总线型、星型、环型、全连接（mesh）。"},
+   {"t":"互联网服务提供商（ISP）","d":"Internet Service Provider——为单位和居民接入互联网的公司。"},
+   {"t":"带宽（bandwidth）","d":"单位时间内通过信道传输的数据量：Mbit/s、Gbit/s。1字节 = 8位！"}
   ]
   </script></div>
 </section>
@@ -742,10 +742,10 @@ code{color:var(--accent)}
     }
     function draw(){
       var g=build(), h='', i;
-      if(g.t==='bus') h+='<text x="280" y="160" text-anchor="middle" font-size="12" style="fill:var(--text-2)">跨越主线缆段</text>';
-      g.E.forEach(function(e,k){ var a=g.P[e[0]], b=g.P[e[1]], br=bE[g.t+k]; h+='<line class="m03-e" data-k="'+k+'" x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'" stroke-width="'+(g.t==='bus'?7:4)+'" stroke-linecap="round" style="stroke:'+(br?'var(--bad)':'var(--accent)')+';opacity:'+(br?.9:.75)+'" '+(br?'stroke-dasharray="6 6"':'')+'><title>Kabel: bosib uzish/ulash</title></line>'; });
-      g.P.forEach(function(p,k){ var dn=bN[g.t+k]; if(p.sw) h+='<g class="m03-n" data-n="'+k+'"><rect x="'+(p.x-34)+'" y="'+(p.y-18)+'" width="68" height="36" rx="8" style="fill:'+(dn?'rgba(251,113,133,.35)':'var(--surface-2)')+';stroke:'+(dn?'var(--bad)':'var(--accent-2)')+'" stroke-width="2"/><text x="'+p.x+'" y="'+(p.y+5)+'" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--text)">'+(dn?'✕ switch':'switch')+'</text><title>切换：打印/启动</title></g>';
-        else h+='<g class="m03-n" data-n="'+k+'"><circle cx="'+p.x+'" cy="'+p.y+'" r="20" style="fill:'+(dn?'rgba(251,113,133,.35)':'var(--surface)')+';stroke:'+(dn?'var(--bad)':'var(--accent)')+'" stroke-width="2"/><text x="'+p.x+'" y="'+(p.y+5)+'" text-anchor="middle" font-size="14">'+(dn?'✕':'🖥')+'</text><text x="'+p.x+'" y="'+(p.y+36)+'" text-anchor="middle" font-size="11" style="fill:var(--text-2)">PC'+(k+1)+'</text><title>计算机：打印/启动</title></g>'; });
+      if(g.t==='bus') h+='<text x="280" y="160" text-anchor="middle" font-size="12" style="fill:var(--text-2)">点击主干电缆的各段将其断开</text>';
+      g.E.forEach(function(e,k){ var a=g.P[e[0]], b=g.P[e[1]], br=bE[g.t+k]; h+='<line class="m03-e" data-k="'+k+'" x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'" stroke-width="'+(g.t==='bus'?7:4)+'" stroke-linecap="round" style="stroke:'+(br?'var(--bad)':'var(--accent)')+';opacity:'+(br?.9:.75)+'" '+(br?'stroke-dasharray="6 6"':'')+'><title>电缆：点击断开/连接</title></line>'; });
+      g.P.forEach(function(p,k){ var dn=bN[g.t+k]; if(p.sw) h+='<g class="m03-n" data-n="'+k+'"><rect x="'+(p.x-34)+'" y="'+(p.y-18)+'" width="68" height="36" rx="8" style="fill:'+(dn?'rgba(251,113,133,.35)':'var(--surface-2)')+';stroke:'+(dn?'var(--bad)':'var(--accent-2)')+'" stroke-width="2"/><text x="'+p.x+'" y="'+(p.y+5)+'" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--text)">'+(dn?'✕ switch':'switch')+'</text><title>交换机：点击关闭/开启</title></g>';
+        else h+='<g class="m03-n" data-n="'+k+'"><circle cx="'+p.x+'" cy="'+p.y+'" r="20" style="fill:'+(dn?'rgba(251,113,133,.35)':'var(--surface)')+';stroke:'+(dn?'var(--bad)':'var(--accent)')+'" stroke-width="2"/><text x="'+p.x+'" y="'+(p.y+5)+'" text-anchor="middle" font-size="14">'+(dn?'✕':'🖥')+'</text><text x="'+p.x+'" y="'+(p.y+36)+'" text-anchor="middle" font-size="11" style="fill:var(--text-2)">PC'+(k+1)+'</text><title>计算机：点击关闭/开启</title></g>'; });
       svg.innerHTML=h;
       var adj={}; for(i=0;i<g.P.length;i++) adj[i]=[];
       g.E.forEach(function(e,k){ if(bE[g.t+k]||bN[g.t+e[0]]||bN[g.t+e[1]]) return; adj[e[0]].push(e[1]); adj[e[1]].push(e[0]); });
@@ -756,11 +756,11 @@ code{color:var(--accent)}
       w.querySelector('.m03-kc').textContent=kc+(g.t==='bus'?' segment':'')+(g.t==='mesh'?' = n(n−1)/2':'');
       w.querySelector('.m03-kp').textContent=ok+' / '+tot;
       var brk=Object.keys(bE).filter(function(k){ return bE[k]&&k.indexOf(g.t)===0; }).length+Object.keys(bN).filter(function(k){ return bN[k]&&k.indexOf(g.t)===0; }).length;
-      var X={star:'Arzon va oson kengaytiriladi; bitta kabel uzilsa faqat bitta kompyuter uziladi. Lekin switch ishdan chiqsa — butun tarmoq to‘xtaydi (yagona nosozlik nuqtasi). Ofislarda eng ko‘p ishlatiladi.',
-             bus:'最少的电缆，但如果一段高速公路断开，网络就会被分割成两部分.',
-             ring:'每台电脑都有两条路径：一条是网络不会断开，另一条则会断开.',
-             mesh:'Eng ishonchli: ko‘p uzilishga chidaydi. Lekin kabel soni n(n−1)/2 — tez o‘sadi. Bank va provayderlarning magistral tarmoqlarida qisman qo‘llanadi.'};
-      w.querySelector('.m03-kx').textContent=(brk?(ok===tot?'✅ 不管有什么障碍，大家都能保持联系. ':'⚠ '+(tot-ok)+' 这对夫妇失去了联系. ')+'':'点击电缆或设备. ')+X[g.t];
+      var X={star:'价格低、易扩展；一根电缆断开只影响一台计算机。但交换机一旦故障，整个网络就会瘫痪（单点故障）。办公室里最常用。',
+             bus:'用线最少，但主干的某一段断开，网络就会分成两半。如今主要是历史上的拓扑结构。',
+             ring:'每台计算机有两条通路：一处断开不会让网络中断，第二处断开就会。',
+             mesh:'最可靠：能承受多处断线。但电缆数为 n(n−1)/2，增长很快。银行和运营商的骨干网部分采用。'};
+      w.querySelector('.m03-kx').textContent=(brk?(ok===tot?'✅ 尽管有故障，所有节点仍保持连通。 ':'⚠ '+(tot-ok)+' 对节点失去了连接。 ')+'':'请点击电缆或设备。 ')+X[g.t];
     }
     svg.addEventListener('click',function(e){ var t=T.value, l=e.target.closest('.m03-e'), n=e.target.closest('.m03-n'); if(l){ var k=t+l.getAttribute('data-k'); bE[k]=!bE[k]; } else if(n){ var m=t+n.getAttribute('data-n'); bN[m]=!bN[m]; } else return; draw(); });
     T.addEventListener('change',draw);
@@ -770,9 +770,9 @@ code{color:var(--accent)}
   })();
   </script>
   <div class="w-trials" data-title="模拟器实验：先做预测"><script type="application/json">
-  [{"t":"Yulduzning yuragi","task":"<p>在星拓中 ，中心 <b>开关：</b>按一下\"开始\".</p>","predict":{"q":"有多少对 （6台计算机） 保持联系 ？","o":["15 / 15","10 / 15","0 / 15","5 / 15"],"a":2},"result":"<b>0 / 15</b> 整个网络停机了.","why":"所有的路由都通过交换机.所以重要办公室会设置备用交换机或第二通道."},
-   {"t":"循环中的一个断路","task":"<p>选择一个圈子 <b>一个</b> 在电缆上按一下.</p>","predict":{"q":"Natija?","o":["让所有人保持联系","网络将被分成两部分","Hamma uziladi","只有 1 台电脑会关机"],"a":0},"result":"15 / 15 — hamma aloqada.","why":"每个电脑都有两条路径，所以我们将第二根线缆连接到网络."},
-   {"t":"网的价格是多少？","task":"<p>选择\"完全连接\"，并将计算机数量增加到9.</p>","predict":{"q":"Kabellar soni?","o":["9","18","36","81"],"a":2},"result":"<b>36</b> = 9·8/2","why":"Har bir juftlik alohida kabel: n(n−1)/2. 100 ta kompyuter uchun 4950 ta kabel — shuning uchun to‘liq mesh faqat bir necha muhim tugun orasida quriladi."}]
+  [{"t":"星型网络的心脏","task":"<p>在“星型”拓扑中点击中心的<b>交换机</b>。</p>","predict":{"q":"还有多少对节点能通信（6台计算机）？","o":["15 / 15","10 / 15","0 / 15","5 / 15"],"a":2},"result":"<b>0 / 15</b>——整个网络瘫痪。","why":"所有通路都经过交换机。因此重要的办公室会配备备用交换机或第二条连接线路。"},
+   {"t":"环网中的一处断线","task":"<p>选择“环型”，然后点击<b>一根</b>电缆。</p>","predict":{"q":"Natija?","o":["所有节点仍然连通","网络分成两半","全部断开","只有1台计算机断开"],"a":0},"result":"15 / 15——全部已连通。","why":"在环网中，每台计算机两侧都有通路。现在再断开第二根电缆——网络就会分成两半。"},
+   {"t":"全连接网络的代价有多大？","task":"<p>选择“全连接”，并把计算机数量增加到9台。</p>","predict":{"q":"电缆数量是多少？","o":["9","18","36","81"],"a":2},"result":"<b>36</b> = 9·8/2","why":"每对节点单独一根电缆：n(n−1)/2。100台计算机需要4950根，因此全连接只建在少数几个重要节点之间。"}]
   </script></div>
 
   <h3>TCP/IP：网络的“语言”</h3>
@@ -824,28 +824,28 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m03-pay'); if(!w) return;
-    var N=[['📱','Ilova',20],['📶','Wi‑Fi / 4G',115],['🌐','Provayder',210],['📖','DNS',305],['🔀','Internet',400],['🖧','To‘lov servisi',495],['🏦','Protsessing + bank',600]];
+    var N=[['📱','应用',20],['📶','Wi‑Fi / 4G',115],['🌐','服务商',210],['📖','DNS',305],['🔀','Internet',400],['🖧','支付服务',495],['🏦','Protsessing + bank',600]];
     var S=[
-      [0,'<b>1. 附录</b> 你扫描一个QR码，然后点击"支付". 应用程序会创建一个查询：金额，卖家ID和你的信用卡. <b>一个代币</b> （而不是卡号本身）'],
-      [3,'<b>2. 它们的DNA.</b> 应用程序知道付款服务器的域名，但不知道IP地址.DNS服务器将名称转换为IP地址 - 就像从电话簿中查找号码一样.'],
-      [1,'<b>3. 输入网络.</b> 请求被分成小组，通过Wi-Fi路由器或移动运营商的基站发送. 这里使用的是无线电波和电缆 （频道/物理层）.'],
-      [2,'<b>4. 提供者</b> 互联网服务提供商 （ISP） 将数据包发送到外部网络.'],
-      [4,'<b>5. 互联网</b> 路由器根据IP地址将每个数据包发送到下一个接口.这些数据包可能来自不同的路径，而TCP会在该地址按顺序收集它们.'],
-      [5,'<b>6. 支付服务.</b> 查询时间 <b>HTTPS</b> 服务器检查请求并将其传送给卡系统.'],
-      [6,'<b>7. 处理和银行.</b> 卡片处理中心将请求发送给您的银行，然后他们会检查您的账户和支付额度. <b>授权使用</b> （允许或拒绝）.'],
-      [0,'<b>答案：没有.</b> 成功的答案会反过来：应用程序中的支票，经销商的验证，给你发短信或即时通讯. 通常只需要一到两秒钟. ✅']
+      [0,'<b>1. 应用。</b>你扫描二维码并点击“支付”。应用生成请求：金额、商户标识和你银行卡的<b>令牌</b>（不是卡号本身）。'],
+      [3,'<b>2. DNS。</b>应用知道支付服务器的域名，却不知道它的IP地址。DNS服务器把域名转换为IP地址——就像在电话簿里查号码。'],
+      [1,'<b>3. 接入网。</b>请求被分成数据包，经Wi‑Fi路由器或移动运营商的基站发出。这里靠无线电波和电缆工作（链路层/物理层）。'],
+      [2,'<b>4. 运营商。</b>互联网服务提供商（ISP）通过自己的网络把数据包送到外部互联网。'],
+      [4,'<b>5. 互联网。</b>路由器按IP地址把每个数据包转发到下一个节点。数据包可能走不同路径——到达目的地后由TCP按顺序重组。'],
+      [5,'<b>6. 支付服务。</b>请求通过<b>HTTPS</b>（TLS加密）送达：途中截获的人无法读懂。服务器核验请求后转交给银行卡系统。'],
+      [6,'<b>7. 处理中心与银行。</b>银行卡处理中心把请求发给发卡银行。银行检查余额和限额，并对交易进行<b>授权</b>（批准或拒绝）。'],
+      [0,'<b>8. 回应。</b>“支付成功”的回复原路返回：应用里出现凭据，商户收到确认，你收到短信或推送通知。整个过程通常只需一两秒。✅']
     ];
     var h='';
     for(var i=0;i<N.length-1;i++) h+='<line class="m03-ar" data-a="'+i+'" x1="'+(N[i][2]+84)+'" y1="85" x2="'+(N[i+1][2]+4)+'" y2="85" stroke-width="3" style="stroke:var(--accent)" marker-end="url(#m03-ah)"/>';
     N.forEach(function(n,i){ h+='<g class="m03-nd" data-i="'+i+'"><rect x="'+n[2]+'" y="50" width="84" height="70" rx="12" style="fill:var(--surface);stroke:var(--line-2)" stroke-width="1.5"/><text x="'+(n[2]+42)+'" y="82" text-anchor="middle" font-size="22">'+n[0]+'</text><text x="'+(n[2]+42)+'" y="106" text-anchor="middle" font-size="11" style="fill:var(--text)">'+n[1]+'</text></g>'; });
-    w.querySelector('svg').innerHTML='<defs><marker id="m03-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--accent)"/></marker></defs>'+h+'<text x="350" y="150" text-anchor="middle" font-size="12" style="fill:var(--text-2)">so‘rov →  · ·  ← javob</text>';
+    w.querySelector('svg').innerHTML='<defs><marker id="m03-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--accent)"/></marker></defs>'+h+'<text x="350" y="150" text-anchor="middle" font-size="12" style="fill:var(--text-2)">请求 →  · ·  ← 回应</text>';
     var k=0, tm=null;
     function show(){ var s=S[k]; w.querySelector('.m03-st').innerHTML=s[1]; w.querySelector('.m03-c').textContent=(k+1)+' / '+S.length;
       Array.prototype.forEach.call(w.querySelectorAll('.m03-nd'),function(g){ g.classList.toggle('on',+g.getAttribute('data-i')===s[0]); });
       var reach=[0,0,1,2,3,4,5,6][k]; Array.prototype.forEach.call(w.querySelectorAll('.m03-ar'),function(a){ a.classList.toggle('on',k>=2&&k<7&&+a.getAttribute('data-a')<reach||k===7); }); }
     w.querySelector('.m03-nx').addEventListener('click',function(){ if(k<S.length-1){ k++; show(); } });
     w.querySelector('.m03-pv').addEventListener('click',function(){ if(k>0){ k--; show(); } });
-    w.querySelector('.m03-au').addEventListener('click',function(){ if(tm){ clearInterval(tm); tm=null; this.textContent='▶▶ 自动'; return; } var b=this; b.textContent='⏸ To‘xtatish'; k=0; show(); tm=setInterval(function(){ if(k>=S.length-1){ clearInterval(tm); tm=null; b.textContent='▶▶ 自动'; return; } k++; show(); },2600); });
+    w.querySelector('.m03-au').addEventListener('click',function(){ if(tm){ clearInterval(tm); tm=null; this.textContent='▶▶ 自动'; return; } var b=this; b.textContent='⏸ 停止'; k=0; show(); tm=setInterval(function(){ if(k>=S.length-1){ clearInterval(tm); tm=null; b.textContent='▶▶ 自动'; return; } k++; show(); },2600); });
     show();
   })();
   </script>
@@ -859,7 +859,7 @@ code{color:var(--accent)}
     <li><b>物联网（IoT）</b>：传感器和设备之间以及与服务器自动交换数据：仓库温度、灌溉、计量表。</li>
   </ul>
   <div class="w-match" data-title="场景与技术"><script type="application/json">
-  [["会计师必须在家里安全地连接到企业服务器上的1C数据库","VPN"],["仓库的冷却器温度应自动发送到服务器","物联网 （IoT）"],["经销商需要查看其订单的状态","Extranet"],["一个办公室需要连接12台计算机和打印机","LAN （恒星拓）"],["需要将14个地区的分支机构与总部联系起来","Korporativ WAN"]]
+  [["会计需要在家中安全地连接到企业服务器上的1C数据库","VPN"],["仓库冷柜的温度需要自动发送到服务器","物联网（IoT）"],["经销商需要查看自己订单的状态","Extranet"],["需要把同一办公室的12台计算机和打印机连接起来","局域网LAN（星型拓扑）"],["需要把各州的14家分行与总部连接起来","Korporativ WAN"]]
   </script></div>
 </section>
 
@@ -912,19 +912,19 @@ code{color:var(--accent)}
     function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
     function go(){
       var s=I.value.trim(), p=w.querySelector('.m03-p'), m=w.querySelector('.m03-w'), u, W=[];
-      try{ u=new URL(s); }catch(e){ p.innerHTML='<span>错误发生</span><span>这不是完整的URL. 它必须以协议开始： <code>https://</code></span>'; m.innerHTML=''; return; }
+      try{ u=new URL(s); }catch(e){ p.innerHTML='<span>错误</span><span>这不是完整的URL。它必须以协议开头：<code>https://</code></span>'; m.innerHTML=''; return; }
       var host=u.hostname, isIP=/^[0-9.]+$/.test(host), parts=isIP?[host]:host.split('.'), tld=parts.length>1?parts[parts.length-1]:'', reg=parts.length>1?parts.slice(-2).join('.'):host;
       var q=[]; u.searchParams.forEach(function(v,k){ q.push(esc(k)+' = '+esc(v)); });
-      var rows=[['Protokol',u.protocol.replace(':','')],['Foydalanuvchi qismi',u.username?u.username+'@':'—'],['主机 （全域）',host],['Asosiy domen',reg],['顶级域名',tld?'.'+tld:'—'],['Port',u.port||(u.protocol==='https:'?'443 (standart)':u.protocol==='http:'?'80 (standart)':'—')],['Yo‘l (path)',u.pathname],['So‘rov parametrlari',q.length?q.join('<br>'):'—'],['Fragment (#)',u.hash||'—']];
-      p.innerHTML=rows.map(function(r){ return '<span>'+r[0]+'</span><span><code>'+(r[0]==='So‘rov parametrlari'?r[1]:esc(r[1]))+'</code></span>'; }).join('');
-      if(u.protocol==='http:') W.push(['b','HTTP  不加密的连接. 在此类页面上永远不要输入您的密码或信用卡信息.']);
-      if(u.protocol==='https:') W.push(['g','连接是通过 HTTPS 加密的. 但这并不能保证网站的真实性：骗子也会使用 HTTPS！']);
-      if(u.username) W.push(['b','@符号之前的部分 （'+esc(u.username)+'） 只是一个用户名.浏览器实际上是指向 （'+esc(host)+'这是一种古典的欺骗方式.']);
-      if(isIP) W.push(['b','作为域名，IP地址的官方银行或商店网站不会出现这种情况.']);
-      if(parts.length>=4) W.push(['b','这个域有很多部分. 主域 最后两个部分：'+esc(reg)+'». «'+esc(parts.slice(0,-2).join('.'))+'只有下腹部，任何人都可以使用它.']);
-      if(host.indexOf('xn--')>=0) W.push(['b','Punycode （xn--） 可能是其他类似拉丁字母的字母.']);
-      if(/login|verify|tasdiq|karta|parol/i.test(u.pathname+host)&&parts.length>=3&&tld!=='uz') W.push(['b','登录/验证/卡片字在地址中，异域区域是鱼符号.']);
-      if(W.length===1&&u.protocol==='https:') W.push(['g','没有发现任何可疑的标志. 不管怎样，请单独对域名进行字母化检查，并打开链接而不是从邮件中输入.']);
+      var rows=[['Protokol',u.protocol.replace(':','')],['用户名部分',u.username?u.username+'@':'—'],['主机名（完整域名）',host],['主域名',reg],['顶级域名（TLD）',tld?'.'+tld:'—'],['Port',u.port||(u.protocol==='https:'?'443（默认）':u.protocol==='http:'?'80（默认）':'—')],['路径（path）',u.pathname],['查询参数',q.length?q.join('<br>'):'—'],['Fragment (#)',u.hash||'—']];
+      p.innerHTML=rows.map(function(r){ return '<span>'+r[0]+'</span><span><code>'+(r[0]==='查询参数'?r[1]:esc(r[1]))+'</code></span>'; }).join('');
+      if(u.protocol==='http:') W.push(['b','HTTP是未加密的连接。切勿在这样的页面上输入密码或银行卡信息。']);
+      if(u.protocol==='https:') W.push(['g','HTTPS表示连接已加密。但这并不保证网站“可信”：骗子也会用HTTPS！']);
+      if(u.username) W.push(['b','“@”符号之前的部分（'+esc(u.username)+'）只是“用户名”。浏览器实际访问的是“@”之后的地址（'+esc(host)+'）。这是经典的欺骗手法！']);
+      if(isIP) W.push(['b','用IP地址代替域名——正规银行或商店的网站不会是这样。']);
+      if(parts.length>=4) W.push(['b','域名的层级过多。主域名是最后两部分：“'+esc(reg)+'». «'+esc(parts.slice(0,-2).join('.'))+'”只是子域名，任何人都可以随意设置。']);
+      if(host.indexOf('xn--')>=0) W.push(['b','Punycode（xn--）——可能是其他字母表中形似拉丁字母的字符。']);
+      if(/login|verify|tasdiq|karta|parol/i.test(u.pathname+host)&&parts.length>=3&&tld!=='uz') W.push(['b','地址中出现“login/确认/银行卡”等字样且域名后缀陌生——这是网络钓鱼的典型特征。']);
+      if(W.length===1&&u.protocol==='https:') W.push(['g','未发现明显可疑特征。但仍要逐字核对域名，并自己输入网址打开，不要点消息里的链接。']);
       m.innerHTML=W.map(function(x){ return '<li class="'+x[0]+'">'+x[1]+'</li>'; }).join('');
     }
     I.addEventListener('input',go);
@@ -945,9 +945,9 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout tip"><span class="ct">信息卫生</span><p>统计数据和法规文件要从一手来源获取：法律查<b>lex.uz</b>，政府决定查<b>gov.uz</b>，官方统计查国家统计机关网站。不要把社交网络上的“截图”当作来源。</p></div>
   <div class="w-quiz" data-title="互联网服务：快速测验"><script type="application/json">
-  [{"q":"电子邮件 <b>发送</b> 什么协议会被使用？","o":["SMTP","IMAP","HTTP","DNS"],"a":0,"e":"SMTP — Simple Mail Transfer Protocol; IMAP/POP3 — qabul qilish uchun."},
-   {"q":"Faqat lex.uz saytidan «elektron tijorat» haqida qidirish uchun so‘rov qaysi?","o":["<code>elektron tijorat site:lex.uz</code>","<code>elektron tijorat filetype:lex.uz</code>","<code>\"lex.uz\" -elektron</code>","<code>elektron OR lex.uz</code>"],"a":0,"e":"site： 将搜索限制为一个网站."},
-   {"q":"<code>https://example.uz@203.0.113.7/pay</code> havolasi aslida qayerga olib boradi?","o":["203.0.113.7 manzilidagi serverga","example.uz saytiga","没有任何地方错误","Bank ilovasiga"],"a":0,"e":"«@» dan oldingi qism foydalanuvchi nomi sifatida qaraladi; haqiqiy xost — «@» dan keyingi qism."}]
+  [{"q":"<b>发送</b>电子邮件使用哪种协议？","o":["SMTP","IMAP","HTTP","DNS"],"a":0,"e":"SMTP即Simple Mail Transfer Protocol；IMAP/POP3用于接收。"},
+   {"q":"只在lex.uz网站上搜索“电子商务”，应使用哪个查询语句？","o":["<code>elektron tijorat site:lex.uz</code>","<code>elektron tijorat filetype:lex.uz</code>","<code>\"lex.uz\" -elektron</code>","<code>elektron OR lex.uz</code>"],"a":0,"e":"site: 运算符把搜索限定在一个网站内。"},
+   {"q":"链接 <code>https://example.uz@203.0.113.7/pay</code> 实际指向哪里？","o":["203.0.113.7 manzilidagi serverga","example.uz saytiga","哪里也到不了——这是错误","Bank ilovasiga"],"a":0,"e":"“@”之前的部分被当作用户名；真正的主机是“@”之后的部分。"}]
   </script></div>
 </section>
 
@@ -979,23 +979,23 @@ code{color:var(--accent)}
     <div><span class="e">🎓</span><b>大学 Wi‑Fi</b>校园局域网：你、图书馆服务器和电子成绩册都在同一个网络中。</div>
   </div>
   <div class="w-match" data-title="概念与定义"><script type="application/json">
-  [["LAN","建筑物或办公室内的局部网络"],["WAN","城市和国家范围内的广泛区域网络"],["DNS","将域名转换为IP地址"],["Router","连接多个网络并选择数据包路径"],["Intranet","仅供企业员工使用"],["HTTPS","浏览器与网站之间的加密连接"]]
+  [["LAN","建筑物或办公室内部的局域网"],["WAN","跨城市、跨国家的广域网"],["DNS","把域名转换为IP地址"],["路由器","连接不同网络并选择数据包的路径"],["Intranet","仅供企业员工使用的内部网络"],["HTTPS","浏览器与网站之间的加密通信"]]
   </script></div>
 </section>
 
 <section class="sec" data-toc="总测验" data-sub="考核">
   <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 3 结业测试"><script type="application/json">
-  [{"q":"银行分支机构的计算机网络是什么类型？","o":["LAN","WAN","PAN","MAN"],"a":0,"e":"一个内部网络一个局部网络."},
-   {"q":"连接银行14个省分行和总部的网络...","o":["WAN","LAN","PAN","Intranet emas"],"a":0,"e":"广域网是WAN."},
-   {"q":"在哪个拓中，如果一个中心设备故障了，整个网络就会停止？","o":["Yulduz","环形","To‘liq bog‘langan","Hech birida"],"a":0,"e":"星球上的所有通信都通过中央开关."},
-   {"q":"连接 8 台计算机在一个完整的网格拓中需要多少电缆？","o":["28","8","16","64"],"a":0,"e":"n(n−1)/2 = 8·7/2 = 28."},
-   {"q":"将域名转换为IP地址的服务？","o":["DNS","SMTP","FTP","VPN"],"a":0,"e":"域名系统"},
-   {"q":"如何确保员工从家中安全地连接到企业网络？","o":["VPN","FTP","Bluetooth","POP3"],"a":0,"e":"通过VPN创建一个加密的道."},
-   {"q":"公司网络部分向供应商开放...","o":["Extranet","Intranet","Internet","PAN"],"a":0,"e":"外网 对外部合作伙伴进行可控访问."},
-   {"q":"在100 Mbps的速度下，一个50 MB文件在理想情况下需要多少秒钟才能被加载？","o":["4 s","0,5 s","50 s","8 s"],"a":0,"e":"50 MB × 8 = 400 Mbit; 400 / 100 = 4 s."},
-   {"q":"在TCP/IP模型中，IP协议在哪个层？","o":["网络 （互联网） 层","Amaliy qatlam","Transport qatlami","Fizik qatlam"],"a":0,"e":"它可以提供IP地址和路由."},
-   {"q":"<code>http://bank.uz.karta-tasdiq.example/login</code> havolasining asosiy domeni qaysi?","o":["karta-tasdiq.example","bank.uz","bank.uz.karta-tasdiq","login"],"a":0,"e":"Asosiy domen — oxirgi ikki qism. «bank.uz» bu yerda shunchaki subdomen."}]
+  [{"q":"银行分行大楼内的计算机网络属于哪种类型？","o":["LAN","WAN","PAN","MAN"],"a":0,"e":"一栋建筑内的网络是局域网。"},
+   {"q":"把银行14家州分行与总部连接起来的网络是……","o":["WAN","LAN","PAN","不是内联网"],"a":0,"e":"覆盖大范围地域的网络是广域网WAN。"},
+   {"q":"哪种拓扑中，中心设备一旦故障，整个网络就会瘫痪？","o":["星形","环形","全互联","都不是"],"a":0,"e":"星型网络中所有通信都经过中心交换机。"},
+   {"q":"用全连接（mesh）拓扑连接8台计算机需要多少根电缆？","o":["28","8","16","64"],"a":0,"e":"n(n−1)/2 = 8·7/2 = 28."},
+   {"q":"哪种服务把域名转换为IP地址？","o":["DNS","SMTP","FTP","VPN"],"a":0,"e":"Domain Name System。"},
+   {"q":"员工要在家中安全地接入企业网络，应使用什么？","o":["VPN","FTP","Bluetooth","POP3"],"a":0,"e":"VPN建立加密隧道。"},
+   {"q":"企业网络中部分向供应商开放的部分是……","o":["Extranet","Intranet","Internet","PAN"],"a":0,"e":"外联网（extranet）是为外部合作伙伴提供的受控访问。"},
+   {"q":"在100 Mbit/s的速度下，理想状态下下载一个50 MB的文件大约需要几秒？","o":["4 s","0,5 s","50 s","8 s"],"a":0,"e":"50 MB × 8 = 400 Mbit; 400 / 100 = 4 s."},
+   {"q":"在TCP/IP模型中，IP协议位于哪一层？","o":["网络层（internet层）","应用层","Transport qatlami","物理层"],"a":0,"e":"IP负责寻址和路由。"},
+   {"q":"链接 <code>http://bank.uz.karta-tasdiq.example/login</code> 的主域名是哪个？","o":["karta-tasdiq.example","bank.uz","bank.uz.karta-tasdiq","login"],"a":0,"e":"主域名是最后两段。这里的“bank.uz”只是一个子域名。"}]
   </script></div>
 </section>
 
@@ -1020,7 +1020,7 @@ code{color:var(--accent)}
   <p>课程大纲中的自主学习任务（6 学时）：<b>“研究计算机网络在经济中的应用。任务：1. 比较 LAN、MAN、WAN 和互联网的概念。2. 用示意图展示计算机网络的主要组成部分。3. 至少列出 10 种互联网服务。4. 把它们在经济中的应用填入表格。5. 为所选企业设计‘互联网基础设施’模型。6. 至少指出 5 种网络安全威胁并写出预防措施。”</b></p>
   <p>第 5 项请按所选题目确定企业。模型中应体现：楼宇和分支机构、局域网拓扑、接入互联网的方式、Wi‑Fi（员工与访客分开）、服务器或云服务、VPN、备用通信线路、安全设施。</p>
   <div class="w-variant" data-title="个人任务：企业"><script type="application/json">
-  ["商业银行的城市分行 （15个工作位，2台ATM）.","连锁超市 （3家商店，中央仓库）.","私人诊所 （注册室，10个医生病房，实验室）.","一家物流公司 （办公室，仓库和25辆卡车）.","酒店 （40间客房，餐厅，接待室）","大学 （5 个计算机课堂，图书馆和行政）.","裁工厂 （生产车间，仓库和销售部门）.","一个IT外包创业公司 （20名员工，混合模式）.","保险公司 （总办公室和4个地区代表处）.","农场 （温室，冷藏仓库，办公室）.","汽车沙龙和服务中心 （展厅，车间，仓库）.","在线商店 （办公室，呼叫中心，配送服务）."]
+  ["商业银行的市级分行（15个工位、2台自动取款机）。","连锁超市（3家门店、1个中央仓库）。","私立诊所（挂号处、10间诊室、化验室）。","物流公司（办公室、仓库、25辆货车）。","酒店（40间客房、餐厅、前台）。","学院（5间机房、图书馆、行政部门）。","服装厂（生产车间、仓库、销售部）。","IT外包初创公司（20名员工，混合办公）。","保险公司（总部和4个州级代表处）。","农场（温室、冷库、办公室）。","汽车经销与维修中心（展厅、车间、仓库）。","网店（办公室、呼叫中心、配送服务）。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1217,7 +1217,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1231,7 +1231,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1252,7 +1252,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','记住快捷键');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' 或 ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1363,7 +1363,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -659,14 +659,14 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"Axborot oqimi","d":"In a process, information is passed from who to whom in what form and when: order → warehouse → cash register → accounting."},
-   {"t":"Biznes-jarayon","d":"The sequence of actions that lead to a result: purchase, production, sale, accounting."},
-   {"t":"Raqamli yetuklik","d":"The extent to which an organization uses digital technologies: accounting, data, communication, commerce, payments, security."},
-   {"t":"Share of non-cash payments","d":"The percentage of the sum of non-cash payments in total receipts is a simple indicator of payment numbering."},
-   {"t":"ROI (return on investment)","d":"The investment profitability is: <code>(foyda − xarajat) / xarajat × 100%</code>."},
-   {"t":"Payback time","d":"The number of months it takes to return the investment for savings or additional earnings."},
-   {"t":"Pilot loyiha","d":"Testing the new solution on a small scale first (one branch, one process)."},
-   {"t":"Raqamli tafovut","d":"Differences in digital access and skills among the population or workforce."}
+   {"t":"Information flow","d":"How information passes through a process: from whom to whom, in what form and when: order → warehouse → cash desk → accounting."},
+   {"t":"Biznes-jarayon","d":"A sequence of actions that leads to a result: purchasing, production, sales, reporting."},
+   {"t":"Digital maturity","d":"How far an organisation uses digital technologies: in accounting, data, communication, sales, payments and security."},
+   {"t":"Share of non-cash payments","d":"Non-cash payments as a percentage of total revenue: a simple indicator of how digital payments are."},
+   {"t":"ROI (Return on Investment)","d":"Return on investment: <code>(profit − cost) / cost × 100%</code>."},
+   {"t":"Payback period","d":"In how many months the investment is returned through money saved or additionally earned."},
+   {"t":"Pilot project","d":"Trying out a new solution on a small scale first (one branch, one process)."},
+   {"t":"Digital divide","d":"The gap among the population or staff in access to digital tools and the skills to use them."}
   ]
   </script></div>
 </section>
@@ -689,10 +689,10 @@ code{color:var(--accent)}
     <tr><td>Effect-to-price ratio</td><td>effect score / price</td><td>“With a limited budget, what do we take first?”</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"The cashier and his rules of procedure are also part of the information system.","a":true,"e":"People and processes are integral components of the system."},
-   {"s":"If the ROI is negative, then the investment has not paid off in that time period.","a":true,"e":"The return is less than the cost."},
-   {"s":"Digital transformation is just scanning paper documents.","a":false,"e":"Scanning is digitization, and transformation is changing business models."},
-   {"s":"It's best to start digitizing without security measures, and you can add them later.","a":false,"e":"Every new online channel is a new threat, and protection must be built into the plan from scratch."}]
+  [{"s":"The cashier and their work rules are also part of the information system.","a":true,"e":"People and processes are full-fledged components of the system."},
+   {"s":"If ROI is negative, the investment has not paid off in that period.","a":true,"e":"The profit obtained is less than the money spent."},
+   {"s":"Digital transformation just means scanning paper documents.","a":false,"e":"Scanning is digitisation. Transformation changes the business model."},
+   {"s":"It is acceptable to start digitalisation without security measures and add them later.","a":false,"e":"Every new online channel is a new risk. Protection is built into the plan from the start."}]
   </script></div>
 </section>
 
@@ -745,15 +745,15 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('a01-audit'); if(!w) return;
     var A=[
-      ['Hisob-kitob',['notebook and calculator','simple spreadsheet','table + formulas, regularly','accounting / cash program','integrated system (ERP)']],
-      ['Ma’lumotlar',['almost no entry','tartibsiz fayllar','customer and goods in a single table','database and CRM','used for analysis and forecasting']],
-      ['Connection and network',['faqat telefon','mobil Internet','Wi-Fi in the office, mail, messenger','LAN + cloud collaboration','VPN, backup channel, branch network']],
-      ['Savdo kanallari',['faqat oflayn','announcement in social networks','Order via Telegram-bot or site','marketplays / online shop','multi-channel (omnichannel) trading']],
-      ['To‘lovlar',['faqat naqd','ba’zan karta','card and QR payment','mainly cashless, online-cash','fully digital, automatic counting']],
-      ['Xavfsizlik',['himoya yo‘q','oddiy parollar','antivirus, separate accounts','2FA, backup, staff trained','security policy and regular audit']]
+      ['Hisob-kitob',['notebook and calculator','a simple spreadsheet','spreadsheet + formulas, used regularly','accounting/point-of-sale software','integrated system (ERP)']],
+      ['Data',['almost no records','disorganised files','customers and goods in a single table','database / CRM','used for analysis and forecasting']],
+      ['Communication and networking',['phone only','mobil Internet','office Wi‑Fi, email, messenger','LAN + cloud collaboration','VPN, backup link, branch network']],
+      ['Savdo kanallari',['offline only','announcements on social media','orders via a Telegram bot or website','marketplace / online store','omnichannel sales']],
+      ['Payments',['cash only','sometimes cards','card and QR payments','mostly cashless, online cash register','fully digital, automatic accounting']],
+      ['Security',['no protection','simple passwords','antivirus, separate accounts','2FA, backups, trained staff','security policy and regular audits']]
     ];
-    var TIP=['Start by converting the calculation to a spreadsheet: daily trading schedule with SUM, AVERAGE, IF (topic 2).','Manage customers and goods in a single table or database All subsequent analysis will rely on this (topic 4).','Establish teamwork with a stable Internet and cloud-based documents (topics 3 and 5).','Start small: Sell a pilot on a Telegram bot or marketplace (Table 6).','Introduce QR and card payments It reduces the time and errors of handling cash (topic 6).','Protection first: separate accounts, strong passwords, two-factor authentication and backups (topic 7).'];
-    var L=['Analog','Boshlang‘ich','Rivojlanayotgan','Ilg‘or','Raqamli yetakchi'];
+    var TIP=['Start by moving your calculations to a spreadsheet: a daily sales table with SUM, AVERAGE and IF (Topic 2).','Keep customers and goods in a single table or database: all further analysis relies on it (Topic 4).','Set up teamwork with a stable Internet connection and cloud documents (Topics 3 and 5).','Start with a small step: a pilot of sales through a Telegram bot or a marketplace (Topic 6).','Introduce QR and card payments: less time spent on cash and fewer mistakes (Topic 6).','Protection first: separate accounts, strong passwords, two-factor authentication, backups (Topic 7).'];
+    var L=['Analog','Beginner','Rivojlanayotgan','Advanced','Digital leader'];
     var v=[1,1,1,1,1,1], sl=w.querySelector('.a01-sl');
     A.forEach(function(a,i){ var d=document.createElement('div'); d.className='a01-s'; d.innerHTML='<div class="a01-h"><b>'+a[0]+'</b><span class="a01-n" style="font-family:var(--f-mono)">1</span></div><input type="range" min="0" max="4" step="1" value="1" data-i="'+i+'" aria-label="'+a[0]+'"><small></small>'; sl.appendChild(d); });
     function draw(){
@@ -768,8 +768,8 @@ code{color:var(--accent)}
       var avg=v.reduce(function(s,x){return s+x;},0)/n, lv=Math.min(4,Math.floor(avg+0.25));
       w.querySelector('.a01-lv').textContent=L[lv]+' ('+avg.toFixed(1).replace('.',',')+' / 4)';
       var mn=Math.min.apply(null,v), wi=v.indexOf(mn), sec=v[5];
-      var tip=(sec<2&&(v[3]>=2||v[4]>=2))?'Online commerce or payments are advanced, but security is low This is the biggest risk. '+TIP[5]:'Weakest direction <b>'+A[wi][0]+'</b>. '+TIP[wi];
-      if(mn>=3) tip='The next step is Responsible testing of data analysis and artificial intelligence tools (topics 8-14).';
+      var tip=(sec<2&&(v[3]>=2||v[4]>=2))?'⚠ Online sales or payments are developed, but security is low: this is the biggest risk. '+TIP[5]:'Weakest area: <b>'+A[wi][0]+'</b>. '+TIP[wi];
+      if(mn>=3) tip='All areas are at a high level. The next step is to analyse data and try AI tools responsibly (Topics 8–14).';
       w.querySelector('.a01-tip').innerHTML=tip;
       Array.prototype.forEach.call(sl.children,function(d,i){ d.querySelector('.a01-n').textContent=v[i]; d.querySelector('small').textContent=A[i][1][v[i]]; d.querySelector('input').value=v[i]; });
     }
@@ -781,9 +781,9 @@ code{color:var(--accent)}
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Say the result in advance"><script type="application/json">
-  [{"t":"Xavfli nomutanosiblik","task":"<p>Select the Marketplays seller profile on your radar, and then <b>Security and Safety</b>Let's say you want to reduce the number by 1.</p>","predict":{"q":"What is the recommendation about?","o":["Hisob-kitobga","Security with warning","Savdo kanallariga","Tavsiya o‘zgarmaydi"],"a":1},"result":"A security advisory marked appears.","why":"In a place where online commerce and payments are thriving, if the security is weak, an account can be stolen or fraud can bring an entire business to a standstill."},
-   {"t":"Naqdsiz ulush","task":"<p>The daily income is 300,000 soums in cash and 200,000 soums without cash.</p>","predict":{"q":"What's the percentage of cashless?","o":["66,7%","40%","20%","50%"],"a":1},"result":"40%","why":"200 / (300 + 200) × 100% = 40%. Maxraj — jami tushum, naqd summa emas!"},
-   {"t":"ROI belgisi","task":"<p>20 million soums were spent on the program, 18 million soums of additional profit came in one year.</p>","predict":{"q":"ROI over the course of a year?","o":["+10%","−10%","90%","−2%"],"a":1},"result":"−10%","why":"(18 − 20) / 20 × 100% = −10%. Bir yilda o‘zini oqlamadi, lekin ikkinchi yilda foyda davom etsa — oqlaydi. Shuning uchun qoplash muddatini ham hisoblaymiz."}]
+  [{"t":"Dangerous imbalance","task":"<p>Choose the “Marketplace seller” profile on the radar, then lower <b>Security</b> to 1.</p>","predict":{"q":"What will the recommendation focus on?","o":["Hisob-kitobga","On security, with a warning","Savdo kanallariga","The recommendation stays the same"],"a":1},"result":"A security recommendation marked with ⚠ appears.","why":"Where online sales and payments are developed but protection is weak, account theft or fraud can halt the whole business."},
+   {"t":"Non-cash share","task":"<p>Daily revenue: 300 thousand soum in cash, 200 thousand soum non-cash.</p>","predict":{"q":"What percentage is non-cash?","o":["66,7%","40%","20%","50%"],"a":1},"result":"40%","why":"200 / (300 + 200) × 100% = 40%. The denominator is total revenue, not the cash amount!"},
+   {"t":"The ROI sign","task":"<p>20 million soum was spent on software, and it brought 18 million soum of extra profit in a year.</p>","predict":{"q":"ROI for one year?","o":["+10%","−10%","90%","−2%"],"a":1},"result":"−10%","why":"(18 − 20) / 20 × 100% = −10%. It did not pay off within a year, but if the profit continues in the second year, it will. That is why we also calculate the payback period."}]
   </script></div>
 </section>
 
@@ -792,23 +792,23 @@ code{color:var(--accent)}
   <p class="lead-p">8 tasks: the first 4 are classification and analysis, the rest are economic calculations in Python (<b>🧪 Check</b> marks them with tests). In the code, write <code>input()</code> without a prompt message.</p>
 
   <div class="w-match" data-title="1. Process and ICT tool"><script type="application/json">
-  [["Rapid preparation of the monthly trade report","Excel / Google Sheets is used to create"],["Storing customer and order history","The database / CRM"],["Branches working together on the same document","Cloud-based collaboration service"],["Accepting cash from the buyer","QR-payment and POS terminal"],["Submission of tax report without going to the office","Electronic tax services"],["Receiving orders day and night","Telegram bot or online shop"]]
+  [["Preparing the monthly sales report quickly","Spreadsheet (Excel / Google Sheets)"],["Storing customer and order history","Database / CRM"],["Branches working together on one document","Cloud collaboration service"],["Accepting cashless payment from a buyer","QR payment and POS terminal"],["Filing a tax return without visiting the tax office","Electronic tax services"],["Accepting orders around the clock","Telegram bot or online store"]]
   </script></div>
 
   <div class="w-match" data-title="2. Part of an information system and an example"><script type="application/json">
-  [["Apparat ta’minot","POS-terminal and shtrix code scanner"],["Dasturiy ta’minot","Cash and accounting program"],["Ma’lumotlar bazasi","Table of goods and prices"],["Telekommunikatsiya","Store Wi-Fi and Internet channel"],["Odamlar","Cashier, storekeeper and accountant"],["Jarayonlar","«Har kuni 21:00 da kassa yopiladi va hisobot yuboriladi» qoidasi"]]
+  [["Hardware","POS terminal and barcode scanner"],["Software","Point-of-sale and accounting software"],["Database","Table of goods and prices"],["Telekommunikatsiya","Shop Wi‑Fi and Internet connection"],["People","Cashier, storekeeper, accountant"],["Jarayonlar","The rule “Every day at 21:00 the till is closed and a report is sent”"]]
   </script></div>
 
   <div class="w-quiz" data-title="3. Which level?"><script type="application/json">
-  [{"q":"The library moved the paper folder to an Excel spreadsheet.","o":["Raqamlashtirish","Raqamlashuv","Raqamli transformatsiya","Hech biri"],"a":0,"e":"But the form of information has become digital."},
-   {"q":"The cashier automatically records the sale, reduces the balance and sends a report at the end of the day.","o":["Raqamlashuv","Raqamlashtirish","Raqamli transformatsiya","Hech biri"],"a":0,"e":"The existing process is automated."},
-   {"q":"The bookstore stopped selling books and became a monthly subscription-based audiobook platform.","o":["Raqamli transformatsiya","Raqamlashuv","Raqamlashtirish","Hech biri"],"a":0,"e":"The business model has changed, the revenue stream has changed."},
-   {"q":"The hospital replaced the paper queue with an electronic one, and it's exactly the same process.","o":["Raqamlashuv","Raqamli transformatsiya","Raqamlashtirish","Hech biri"],"a":0,"e":"The process is preserved, but it's automated with a digital tool."},
-   {"q":"The insurance company scanned the old policies and created a PDF archive.","o":["Raqamlashtirish","Raqamlashuv","Raqamli transformatsiya","Hech biri"],"a":0,"e":"Only the form has changed."}]
+  [{"q":"A library moved its paper card catalogue into an Excel table.","o":["Raqamlashtirish","Raqamlashuv","Digital transformation","Hech biri"],"a":0,"e":"Only the form of the information became digital."},
+   {"q":"The shop till records each sale automatically, reduces the stock and sends a report at the end of the day.","o":["Raqamlashuv","Raqamlashtirish","Digital transformation","Hech biri"],"a":0,"e":"An existing process was automated."},
+   {"q":"A bookshop stopped selling books and became an audiobook platform with a monthly subscription.","o":["Digital transformation","Raqamlashuv","Raqamlashtirish","Hech biri"],"a":0,"e":"The business model and the source of income changed."},
+   {"q":"A hospital replaced its paper queue with an electronic queue system, while the process stayed the same.","o":["Raqamlashuv","Digital transformation","Raqamlashtirish","Hech biri"],"a":0,"e":"The process was kept but automated with a digital tool."},
+   {"q":"An insurance company scanned its old policies and created a PDF archive.","o":["Raqamlashtirish","Raqamlashuv","Digital transformation","Hech biri"],"a":0,"e":"Only the form changed."}]
   </script></div>
 
   <div class="w-order" data-title="4. Stages of a digitalisation project" data-desc="Put the digitalisation project of a small business in the correct order."><script type="application/json">
-  ["Analysis of current processes and pain points","Determine the target and measurable metrics (time, error, revenue)","Choosing a Solution and Comparing the Risks to Prices","Pilot project in one process","Training and Full Implementation of Staff","Evaluation and correction of the result by indicators"]
+  ["Analyse current processes and their “pain points”","Set the goal and measurable indicators (time, errors, revenue)","Select solution options and compare cost, benefit and risk","Run a pilot project on one process","Train the staff and roll out fully","Evaluate the result against the indicators and adjust"]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="5. Share of cashless payments" data-desc="The day’s cash and cashless takings (whole soum) are entered on two lines. Print them as “Naqdsiz ulush: X%” (1 decimal place). If both are 0, print “Ma’lumot yo‘q”." data-stdin="300000\n200000">
@@ -863,11 +863,11 @@ else:
   </script></div>
 
   <div class="w-tf" data-title="8. Myth or fact?"><script type="application/json">
-  [{"s":"Digitalization is only good for large companies, not small businesses.","a":false,"e":"Cheap tools such as electronic spreadsheets, QR-payments and Telegram bots will give quick results to small businesses."},
-   {"s":"When implementing a new program, the cost of training staff should also be considered.","a":true,"e":"Even the best software won't work with an untrained employee."},
-   {"s":"An AI forecast works accurately even without a database.","a":false,"e":"SI tarixiy ma’lumotga tayanadi; ma’lumot yo‘q yoki iflos bo‘lsa, prognoz ham noto‘g‘ri."},
-   {"s":"The pilot project reduces the risk: error is detected on a small scale.","a":true,"e":"Test a branch or process first then expand."},
-   {"s":"As the share of non-cash payments increases, there is less transparency for businesses.","a":false,"e":"Instead, each cashless payment leaves a digital footprint the account becomes more transparent."}]
+  [{"s":"Digitalisation benefits only large companies; small businesses do not need it.","a":false,"e":"Inexpensive tools such as spreadsheets, QR payments and Telegram bots bring quick results to small businesses too."},
+   {"s":"When new software is introduced, the cost of training staff must also be counted.","a":true,"e":"With untrained staff, even the best software brings no benefit."},
+   {"s":"AI forecasting works accurately even without a database.","a":false,"e":"AI relies on historical data; if the data is missing or dirty, the forecast is wrong too."},
+   {"s":"A pilot project reduces risk: mistakes are found on a small scale.","a":true,"e":"Test in one branch or process first, then expand."},
+   {"s":"As the share of non-cash payments rises, a business’s accounts become less transparent.","a":false,"e":"On the contrary, every cashless payment leaves a digital trace, so the accounts become more transparent."}]
   </script></div>
 </section>
 
@@ -934,11 +934,11 @@ print(f"Jami: {jami} mln, qoldiq: {qoldiq} mln")
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"Where do you start your digitization project?","o":["Analysis of processes and problems","Buy the most expensive program","From installing the SI module","From site design"],"a":0,"e":"First the process, then the technology."},
-   {"q":"600,000 in cash, 400,000 without cash.","o":["40%","66,7%","60%","150%"],"a":0,"e":"400 / 1000 × 100% = 40%."},
-   {"q":"The investment is 10 million, the marginal return for one year is 12 million ROI?","o":["20%","120%","−20%","2%"],"a":0,"e":"(12 − 10) / 10 × 100% = 20%."},
-   {"q":"The investment is 7 million, the monthly savings are 2 million.","o":["4 oy","3 oy","3,5 oy","14 oy"],"a":0,"e":"7 / 2 = 3,5 → yuqoriga yaxlitlab 4 to‘liq oy."},
-   {"q":"«Kassir har kuni 21:00 da kassani yopib, hisobot yuboradi» — bu axborot tizimining qaysi qismi?","o":["Jarayonlar (qoidalar)","Apparat","Ma’lumotlar bazasi","Telekommunikatsiya"],"a":0,"e":"Who, when and what to do is a procedure."}]
+  [{"q":"What should a digitalisation project start with?","o":["With analysing processes and problems","With buying the most expensive software","With installing an AI module","With designing the website"],"a":0,"e":"Process first, technology second."},
+   {"q":"600 thousand soum in cash, 400 thousand non-cash. Non-cash share?","o":["40%","66,7%","60%","150%"],"a":0,"e":"400 / 1000 × 100% = 40%."},
+   {"q":"Investment of 10 million, extra profit of 12 million in one year. ROI?","o":["20%","120%","−20%","2%"],"a":0,"e":"(12 − 10) / 10 × 100% = 20%."},
+   {"q":"Investment of 7 million, monthly saving of 2 million. Payback period?","o":["4 oy","3 oy","3,5 oy","14 oy"],"a":0,"e":"7 / 2 = 3.5 → rounded up to 4 full months."},
+   {"q":"“Every day at 21:00 the cashier closes the till and sends a report”: which part of the information system is this?","o":["Processes (rules)","Hardware","Database","Telekommunikatsiya"],"a":0,"e":"Who must do what and when is a process (procedure)."}]
   </script></div>
 </section>
 
@@ -961,7 +961,7 @@ print(f"Jami: {jami} mln, qoldiq: {qoldiq} mln")
   <p>The independent work assignment from the course syllabus (6 hours): <b>“Explain the role of ICT in economic processes and analyse it using real examples: • a 5–7 page analytical report; • 1 infographic on the topic ‘ICT and the digital economy’; • a presentation of 8–10 slides.”</b></p>
   <p>Practical class variant: analyse the digital service in your variant through the eyes of a “customer” and a “business”: which process it has changed, what information flows it has, what benefit it brings to the user and the economy, and what risks there are. Use today’s “Digital maturity radar” and the format of Table 1.2.</p>
   <div class="w-variant" data-title="Individual assignment: a digital service"><script type="application/json">
-  ["The mobile banking app.","Marketplays (online shopping area).","The app for calling a taxi.","The single interactive portal of public services.","An online check-out and an electronic check.","The electronic invoicing system.","A food delivery service.","An online education platform.","There's an electronic queue at the hospital.","The utility bill app.","An online insurance policy service.","Selling air and rail tickets online."]
+  ["Mobile banking app.","Marketplace (online trading platform).","Taxi-hailing app.","Single interactive public services portal.","Online cash register and electronic receipt.","Electronic invoicing system.","Food delivery service.","Online learning platform.","Electronic queue at a hospital.","Utility payments app.","Online insurance policy service.","Online sale of air and rail tickets."]
   </script></div>
   <div class="table-wrap"><div class="cap">Evaluation criteria</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1303,7 +1303,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -659,14 +659,14 @@ code{color:var(--accent)}
   <h2>Ключевые понятия</h2>
   <div class="w-flip" data-title="8 терминов"><script type="application/json">
   [
-   {"t":"SELECT … FROM …","d":"Выбор данных из таблицы: <code>SELECT nomi, narx FROM Mahsulotlar</code> Укажите название и цену в таблице продуктов."},
-   {"t":"WHERE","d":"Qatorlarni shart bo‘yicha filtrlash: <code>WHERE narx &gt; 20000 AND toifa = 'Ichimliklar'</code>. Excel’dagi filtrning SQL’dagi ko‘rinishi."},
-   {"t":"ORDER BY / LIMIT","d":"Отсортировка (ASC увеличение, DESC уменьшение) и ограничение количества строк в результате: TOP-3."},
-   {"t":"Agregat funksiya","d":"Вычисляет одно из нескольких уровней: COUNT (количество), SUM (совокупность), AVG (средняя величина), MIN, MAX как в Excel SUM/AVERAGE."},
-   {"t":"GROUP BY","d":"Разделяя строки на группы, вычислите агрегат для каждой группы: продажа по каждой категории Как в SQL Pivot Table."},
-   {"t":"JOIN","d":"Ikki jadvalni bog‘lovchi maydon (FK = PK) bo‘yicha birlashtirish: buyurtma + mijoz ismi."},
-   {"t":"LEFT JOIN","d":"Chap jadvalning <b>barcha</b> qatorlari qoladi; o‘ng jadvalda mos yozuv bo‘lmasa — NULL. «Hali xarid qilmagan mijozlar»ni topishda kerak."},
-   {"t":"INSERT / UPDATE","d":"Добавить новую запись и изменить существующую . Если вы забыли WHERE в UPDATE <b>Всего</b> строки изменяются!"}
+   {"t":"SELECT … FROM …","d":"Выбор данных из таблицы: <code>SELECT nomi, narx FROM Mahsulotlar</code> — «покажи название и цену из таблицы Mahsulotlar»."},
+   {"t":"WHERE","d":"Фильтрация строк по условию: <code>WHERE narx &gt; 20000 AND toifa = 'Ichimliklar'</code>. Это фильтр Excel в виде SQL."},
+   {"t":"ORDER BY / LIMIT","d":"Сортировка (ASC — по возрастанию, DESC — по убыванию) и ограничение числа строк результата: «ТОП-3»."},
+   {"t":"Агрегатная функция","d":"Вычисляет одно значение по многим строкам: COUNT (количество), SUM (сумма), AVG (среднее), MIN, MAX — как SUM/AVERAGE в Excel."},
+   {"t":"GROUP BY","d":"Разбиение строк на группы и вычисление агрегата для каждой: продажи по категориям — аналог Pivot Table в SQL."},
+   {"t":"JOIN","d":"Объединение двух таблиц по связующему полю (FK = PK): заказ + имя клиента."},
+   {"t":"LEFT JOIN","d":"Сохраняются <b>все</b> строки левой таблицы; если в правой нет соответствия — NULL. Нужно для поиска «клиентов, ещё не делавших покупок»."},
+   {"t":"INSERT / UPDATE","d":"Добавление новой записи и изменение существующей. Забудете WHERE в UPDATE — изменятся <b>все</b> строки!"}
   ]
   </script></div>
 </section>
@@ -775,10 +775,10 @@ SELECT * FROM Buyurtmalar;
     w.querySelector('.a04e-chk').addEventListener('click',function(){
       var ok=0, maslahat='';
       btns.forEach(function(b){ var t=b.dataset.r===b.dataset.a; if(t) ok++; b.classList.toggle('ok',t); b.classList.toggle('no',!t);
-        if(!t && !maslahat){ if(b.dataset.a==='PKFK') maslahat='Первичный ключ состоит из двух столбцов (композитного ключа), каждый из которых также содержит ссылку на другую таблицу.'; else if(b.dataset.a==='FK') maslahat='Колонки, заканчивающиеся на _id и указывающие на другое имя таблицы, обычно являются внешним ключом.'; else if(b.dataset.a==='PK') maslahat='Первичный ключ id в каждой основной таблице.'; else maslahat='Обычные столбцы данных (цена, дата, имя...) не являются ключевыми они могут повторяться.'; } });
+        if(!t && !maslahat){ if(b.dataset.a==='PKFK') maslahat='В BuyurtmaTarkibi первичный ключ состоит из двух столбцов (составной ключ), и каждый из них также ссылается на другую таблицу.'; else if(b.dataset.a==='FK') maslahat='Столбцы, оканчивающиеся на «_id» и указывающие на имя другой таблицы, — обычно внешние ключи.'; else if(b.dataset.a==='PK') maslahat='В каждой основной таблице «id» — первичный ключ.'; else maslahat='Обычные столбцы с данными (цена, дата, имя…) не являются ключами — значения в них могут повторяться.'; } });
       var r=w.querySelector('.a04e-res'); r.style.borderColor=ok===btns.length?'var(--ok)':'var(--bad)';
-      r.innerHTML=ok===btns.length?'🎉 <b>Mukammal!</b> '+ok+' / '+btns.length+' Вы спроектировали 6 таблиц, 6 ПК и 5 ФК с привязанными базами данных.':'To‘g‘ri: <b>'+ok+' / '+btns.length+'</b>. Qizil belgili ustunlarni qayta ko‘ring. 💡 '+maslahat;
-      if(window.KG) window.KG.setScore('a04-er',ok,btns.length,'Kalitlar ustaxonasi');
+      r.innerHTML=ok===btns.length?'🎉 <b>Mukammal!</b> '+ok+' / '+btns.length+' столбцов верны. Вы спроектировали базу из 6 таблиц, 6 PK и 5 связей по FK.':'Верно: <b>'+ok+' / '+btns.length+'</b>. Пересмотрите столбцы, отмеченные красным. 💡 '+maslahat;
+      if(window.KG) window.KG.setScore('a04-er',ok,btns.length,'Мастерская ключей');
     });
     w.querySelector('.a04e-rst').addEventListener('click',function(){ btns.forEach(function(b){ b.dataset.r=''; var s=b.querySelector('span'); s.className=''; s.textContent='—'; b.classList.remove('ok','no'); }); });
   })();
@@ -853,11 +853,11 @@ ORDER BY qoldiq;
   (function(){
     var w=document.getElementById('a04-qb'); if(!w) return;
     function q(s){return w.querySelector(s);}
-    var D=[[1,'Choy (ko‘k), 100 g','Ichimliklar',18000,120],[2,'Qahva, 250 g','Ichimliklar',65000,40],[3,'Mineral suv, 1 l','Ichimliklar',5000,300],[4,'Guruch, 1 kg','Oziq-ovqat',22000,200],[5,'Un, 2 kg','Oziq-ovqat',19000,150],[6,'Paxta yog‘i, 1 l','Oziq-ovqat',24000,90],[7,'Shokolad','Shirinliklar',15000,80],[8,'Pishiriq to‘plami','Shirinliklar',42000,25],[9,'Порошок для стирки','Maishiy kimyo',56000,35],[10,'Средство для мытья посуды','Maishiy kimyo',17000,60]];
+    var D=[[1,'Чай (зелёный), 100 г','Ichimliklar',18000,120],[2,'Кофе, 250 г','Ichimliklar',65000,40],[3,'Mineral suv, 1 l','Ichimliklar',5000,300],[4,'Рис, 1 кг','Oziq-ovqat',22000,200],[5,'Un, 2 kg','Oziq-ovqat',19000,150],[6,'Хлопковое масло, 1 л','Oziq-ovqat',24000,90],[7,'Shokolad','Shirinliklar',15000,80],[8,'Набор печенья','Shirinliklar',42000,25],[9,'Стиральный порошок','Maishiy kimyo',56000,35],[10,'Средство для мытья посуды','Maishiy kimyo',17000,60]];
     var C=['id','nomi','toifa','narx','qoldiq'];
-    var M=[{t:'<b>Миссия 1.</b> Стоимость <b>дешевле 20 000 сумов</b> продукции , предназначенной <b>наименование и цена</b>Вытащите.',cfg:{cols:['nomi','narx'],wf:'narx',wo:'<',wv:'20000',of:'',lim:''},ord:false},
-           {t:'<b>Миссия 2.</b> Максимально <b>дорогостоящих 3 шт .</b> наименование и цена продукции (начиная с самой дорогой).',cfg:{cols:['nomi','narx'],wf:'',of:'narx',od:'DESC',lim:'3'},ord:true},
-           {t:'<b>Миссия 3.</b> <b>Пищевые продукты</b> наименование и остаток товаров категории <b>остаточная убыль</b> tartibida.',cfg:{cols:['nomi','qoldiq'],wf:'toifa',wo:'=',wv:'Oziq-ovqat',of:'qoldiq',od:'DESC',lim:''},ord:true}];
+    var M=[{t:'<b>Миссия 1.</b> Выведите только <b>название и цену</b> товаров <b>дешевле 20 000 сумов</b>.',cfg:{cols:['nomi','narx'],wf:'narx',wo:'<',wv:'20000',of:'',lim:''},ord:false},
+           {t:'<b>Миссия 2.</b> Название и цена <b>3 самых дорогих</b> товаров (начиная с самого дорогого).',cfg:{cols:['nomi','narx'],wf:'',of:'narx',od:'DESC',lim:'3'},ord:true},
+           {t:'<b>Миссия 3.</b> Название и остаток товаров категории <b>Oziq-ovqat</b> в порядке <b>убывания остатка</b>.',cfg:{cols:['nomi','qoldiq'],wf:'toifa',wo:'=',wv:'Oziq-ovqat',of:'qoldiq',od:'DESC',lim:''},ord:true}];
     var cur=0, done={};
     var cb=q('.a04q-cols'); C.forEach(function(c){ var l=document.createElement('label'); l.innerHTML='<input type="checkbox" value="'+c+'"'+(c==='nomi'?' checked':'')+'> '+c; cb.appendChild(l); });
     function cfg(){ return {cols:[].slice.call(w.querySelectorAll('.a04q-cols input:checked')).map(function(i){return i.value;}),wf:q('.a04q-wf').value,wo:q('.a04q-wo').value,wv:q('.a04q-wv').value.trim(),of:q('.a04q-of').value,od:q('.a04q-od').value,lim:q('.a04q-lim').value}; }
@@ -879,7 +879,7 @@ ORDER BY qoldiq;
     function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
     function draw(){
       var c=cfg(), r=run(c); q('.a04q-sql').textContent=sql(c);
-      q('.a04q-out').innerHTML='<table><thead><tr>'+r.cols.map(function(x){return '<th>'+x+'</th>';}).join('')+'</tr></thead><tbody>'+(r.rows.length?r.rows.map(function(row){return '<tr>'+row.map(function(v){return '<td>'+esc(v)+'</td>';}).join('')+'</tr>';}).join(''):'<tr><td colspan="'+r.cols.length+'">(0 ta qator)</td></tr>')+'</tbody></table><small style="color:var(--muted)">'+r.rows.length+' строк</small>';
+      q('.a04q-out').innerHTML='<table><thead><tr>'+r.cols.map(function(x){return '<th>'+x+'</th>';}).join('')+'</tr></thead><tbody>'+(r.rows.length?r.rows.map(function(row){return '<tr>'+row.map(function(v){return '<td>'+esc(v)+'</td>';}).join('')+'</tr>';}).join(''):'<tr><td colspan="'+r.cols.length+'">(строк: 0)</td></tr>')+'</tbody></table><small style="color:var(--muted)">'+r.rows.length+' строк</small>';
     }
     function setM(i){ cur=i; q('.a04q-task').innerHTML=M[i].t; w.querySelectorAll('.a04q-m button').forEach(function(b){b.classList.toggle('on',+b.dataset.m===i);}); q('.a04q-res').textContent=''; }
     w.querySelectorAll('.a04q-m button').forEach(function(b){ b.addEventListener('click',function(){ setM(+b.dataset.m); }); });
@@ -889,9 +889,9 @@ ORDER BY qoldiq;
       if(ok){ var ci=e.cols.map(function(x){return a.cols.indexOf(x);}); var A=a.rows.map(function(r){return JSON.stringify(ci.map(function(i){return r[i];}));}), E=e.rows.map(function(r){return JSON.stringify(r);});
         if(!m.ord){A.sort();E.sort();} ok=A.length===E.length && A.every(function(x,i){return x===E[i];}); }
       var r=q('.a04q-res');
-      if(ok){ done[cur]=1; w.querySelector('.a04q-m button[data-m="'+cur+'"]').classList.add('done'); r.innerHTML='✅ <b>Именно так!</b> Копируйте текст SQL в свою папку .'; r.style.color='var(--ok)'; }
-      else { r.innerHTML='Результат отличается от ожидаемого. Проверьте столбцы, условия, порядок и LIMIT.'; r.style.color='var(--bad)'; }
-      if(window.KG) window.KG.setScore('a04-qb',Object.keys(done).length,3,'Конструктор визуального запроса');
+      if(ok){ done[cur]=1; w.querySelector('.a04q-m button[data-m="'+cur+'"]').classList.add('done'); r.innerHTML='✅ <b>Верно!</b> Перепишите текст SQL в свою тетрадь.'; r.style.color='var(--ok)'; }
+      else { r.innerHTML='❌ Результат отличается от ожидаемого. Проверьте столбцы, условие, порядок и LIMIT.'; r.style.color='var(--bad)'; }
+      if(window.KG) window.KG.setScore('a04-qb',Object.keys(done).length,3,'Визуальный конструктор запросов');
     });
     setM(0); draw();
   })();
@@ -951,10 +951,10 @@ ORDER BY oy;
   <h3>Эксперименты: сначала прогноз, затем проверка</h3>
   <p>Выполните каждый запрос в окне «Лаборатория» ниже и проверьте свой прогноз.</p>
   <div class="w-trials" data-title="Предскажите результат SQL"><script type="application/json">
-  [{"t":"Katta-kichik harf","task":"<pre class=\"code\">SELECT COUNT(*) FROM Mahsulotlar\nWHERE toifa = 'ichimliklar';</pre>","predict":{"q":"Natija qanday?","o":["3","0","Ошибка","1"],"a":1},"result":"<code>0</code>","why":"Bazada «Ichimliklar» katta harf bilan yozilgan. SQLite’da <code>=</code> matnlarni harfma-harf solishtiradi, shuning uchun hech bir qator mos kelmadi.","more":"Xavfsiz usul: <code>WHERE lower(toifa) = 'ichimliklar'</code>."},
-   {"t":"Разделение целых чисел","task":"<pre class=\"code\">SELECT 7 / 2, 7 / 2.0;</pre>","predict":{"q":"Что будет в двух столбцах?","o":["3.5 va 3.5","3 va 3.5","3 va 3","Ошибка"],"a":1},"result":"<code>3 | 3.5</code>","why":"В SQLite, деление двух целых чисел дает целое число (отбрасывается дробная часть).","more":"Foiz va o‘rtacha hisoblashda buni unutmang: <code>summa * 100.0 / jami</code>."},
-   {"t":"COUNT(*) va COUNT(ustun)","task":"<pre class=\"code\">SELECT COUNT(*), COUNT(t.id)\nFROM Buyurtmalar b\nLEFT JOIN Tolovlar t ON t.buyurtma_id = b.id;</pre>","predict":{"q":"Natija qanday?","o":["12 va 12","12 va 11","11 va 11","11 va 12"],"a":1},"result":"<code>12 | 11</code>","why":"12-buyurtma hali to‘lanmagan: LEFT JOIN uni saqlab qoladi, lekin <code>t.id</code> NULL bo‘ladi. <code>COUNT(*)</code> barcha qatorlarni, <code>COUNT(ustun)</code> esa faqat NULL bo‘lmaganlarini sanaydi.","more":"To‘lanmagan buyurtmalarni topish: <code>WHERE t.id IS NULL</code>."},
-   {"t":"Сравнение с NULL","task":"<pre class=\"code\">SELECT b.id FROM Buyurtmalar b\nLEFT JOIN Tolovlar t ON t.buyurtma_id = b.id\nWHERE t.summa = NULL;</pre>","predict":{"q":"Сколько строк будет выведено?","o":["1 ta (12-buyurtma)","0 ta","12 ta","Ошибка"],"a":1},"result":"<i>0 ta qator</i>","why":"NULL — «noma’lum» qiymat; u bilan <code>=</code> taqqoslash hech qachon rost bo‘lmaydi. NULL ni faqat <code>IS NULL</code> / <code>IS NOT NULL</code> bilan tekshirish mumkin.","more":"To‘g‘risi: <code>WHERE t.summa IS NULL</code> → 12."}]
+  [{"t":"Регистр букв","task":"<pre class=\"code\">SELECT COUNT(*) FROM Mahsulotlar\nWHERE toifa = 'ichimliklar';</pre>","predict":{"q":"Natija qanday?","o":["3","0","Ошибка","1"],"a":1},"result":"<code>0</code>","why":"В базе «Ichimliklar» написано с большой буквы. В SQLite <code>=</code> сравнивает тексты посимвольно, поэтому ни одна строка не подошла.","more":"Надёжный способ: <code>WHERE lower(toifa) = 'ichimliklar'</code>."},
+   {"t":"Деление целых чисел","task":"<pre class=\"code\">SELECT 7 / 2, 7 / 2.0;</pre>","predict":{"q":"Что получится в двух столбцах?","o":["3.5 и 3.5","3 и 3.5","3 и 3","Ошибка"],"a":1},"result":"<code>3 | 3.5</code>","why":"В SQLite деление двух целых чисел даёт целый результат (дробная часть отбрасывается). Если одно из них дробное — результат тоже дробный.","more":"Не забывайте об этом при расчёте процентов и средних: <code>summa * 100.0 / jami</code>."},
+   {"t":"COUNT(*) и COUNT(столбец)","task":"<pre class=\"code\">SELECT COUNT(*), COUNT(t.id)\nFROM Buyurtmalar b\nLEFT JOIN Tolovlar t ON t.buyurtma_id = b.id;</pre>","predict":{"q":"Natija qanday?","o":["12 и 12","12 и 11","11 и 11","11 и 12"],"a":1},"result":"<code>12 | 11</code>","why":"Заказ 12 ещё не оплачен: LEFT JOIN сохраняет его, но <code>t.id</code> равен NULL. <code>COUNT(*)</code> считает все строки, а <code>COUNT(столбец)</code> — только не равные NULL.","more":"Поиск неоплаченных заказов: <code>WHERE t.id IS NULL</code>."},
+   {"t":"Сравнение с NULL","task":"<pre class=\"code\">SELECT b.id FROM Buyurtmalar b\nLEFT JOIN Tolovlar t ON t.buyurtma_id = b.id\nWHERE t.summa = NULL;</pre>","predict":{"q":"Сколько строк будет выведено?","o":["1 (заказ 12)","0 ta","12 ta","Ошибка"],"a":1},"result":"<i>0 строк</i>","why":"NULL — «неизвестное» значение; сравнение с ним через <code>=</code> никогда не бывает истинным. NULL проверяют только через <code>IS NULL</code> / <code>IS NOT NULL</code>.","more":"Правильно: <code>WHERE t.summa IS NULL</code> → 12."}]
   </script></div>
   <div class="w-sql" data-title="Лаборатория: база «Baraka Market»" data-desc="Выполняйте здесь запросы из пробных заданий. Кнопка «📋 Таблицы» показывает все таблицы и столбцы." data-rows="5">
   <script type="text/plain" class="baza">
@@ -1361,11 +1361,11 @@ GROUP BY p.id ORDER BY foyda DESC LIMIT 3;
 <section class="sec" data-toc="Закрепление" data-sub="Упражнения">
   <h2>Закрепление</h2>
   <div class="w-quiz" data-title="5 вопросов"><script type="application/json">
-  [{"q":"Каким запросом можно определить количество клиентов в каждом городе?","o":["<code>SELECT shahar, COUNT(*) FROM Mijozlar GROUP BY shahar;</code>","<code>SELECT COUNT(shahar) FROM Mijozlar;</code>","<code>SELECT shahar FROM Mijozlar ORDER BY shahar;</code>","<code>SELECT * FROM Mijozlar WHERE COUNT(*) &gt; 0;</code>"],"a":0,"e":"Группирующий столбец + агрегатная функция."},
-   {"q":"В таблице заказов <code>mijoz_id</code> Какой ключ для столбца?","o":["Внешний ключ (FK)","Первичный ключ (PK)","Kompozit kalit","Kalit emas"],"a":0,"e":"Это ссылка на PK в таблице Клиентов."},
-   {"q":"<code>UPDATE Mahsulotlar SET qoldiq = 0;</code> bajarilsa nima bo‘ladi?","o":["Остаток всех продуктов равен 0","Изменить только первый продукт","Xato chiqadi","Ничего не изменится"],"a":0,"e":"Вне WHERE влияет на все строки."},
-   {"q":"Какое ключевое слово используется для фильтрации групп по результатам агрегата?","o":["HAVING","WHERE","ORDER BY","LIMIT"],"a":0,"e":"WHERE отфильтровывает строки до группировки, HAVING - после."},
-   {"q":"Какие объединения необходимо сделать, чтобы сохранить в списке клиентов даже тех, у кого нет заказов?","o":["<code>Mijozlar LEFT JOIN Buyurtmalar</code>","<code>Mijozlar JOIN Buyurtmalar</code>","<code>Buyurtmalar JOIN Mijozlar</code>","GROUP BY"],"a":0,"e":"LEFT JOIN сохраняет все строки левой таблицы."}]
+  [{"q":"Каким запросом находят «число клиентов по каждому городу»?","o":["<code>SELECT shahar, COUNT(*) FROM Mijozlar GROUP BY shahar;</code>","<code>SELECT COUNT(shahar) FROM Mijozlar;</code>","<code>SELECT shahar FROM Mijozlar ORDER BY shahar;</code>","<code>SELECT * FROM Mijozlar WHERE COUNT(*) &gt; 0;</code>"],"a":0,"e":"Столбец группировки + агрегатная функция."},
+   {"q":"Каким ключом является столбец <code>mijoz_id</code> в таблице Buyurtmalar?","o":["Внешний ключ (FK)","Первичный ключ (PK)","Kompozit kalit","Не является ключом"],"a":0,"e":"Он ссылается на PK таблицы Mijozlar."},
+   {"q":"Что произойдёт при выполнении <code>UPDATE Mahsulotlar SET qoldiq = 0;</code>?","o":["Остаток всех товаров станет равен 0","Изменится только первый товар","Возникнет ошибка","Ничего не изменится"],"a":0,"e":"WHERE нет — затрагиваются все строки."},
+   {"q":"Какое ключевое слово фильтрует группы по результату агрегата?","o":["HAVING","WHERE","ORDER BY","LIMIT"],"a":0,"e":"WHERE фильтрует строки до группировки, HAVING — группы после неё."},
+   {"q":"Какое соединение нужно, чтобы в списке остались и клиенты без заказов?","o":["<code>Mijozlar LEFT JOIN Buyurtmalar</code>","<code>Mijozlar JOIN Buyurtmalar</code>","<code>Buyurtmalar JOIN Mijozlar</code>","GROUP BY"],"a":0,"e":"LEFT JOIN сохраняет все строки левой таблицы."}]
   </script></div>
 </section>
 
@@ -1395,7 +1395,7 @@ GROUP BY p.id ORDER BY foyda DESC LIMIT 3;
     <li>Сдайте ER-диаграмму, SQL-скрипт (файл .sql) и отчёт в одной папке.</li>
   </ol>
   <div class="w-variant" data-title="Индивидуальное задание: 5 бизнес-вопросов"><script type="application/json">
-  ["Oziq-ovqat do‘koni: TOP-5 sotilgan mahsulot; har bir kassir tushumi; to‘lanmagan buyurtmalar; Asaka mijozlari; oylik tushum.","Dorixona: retseptli dorilar ro‘yxati; muddati 3 oy ichida tugaydigan dorilar; har bir farmatsevt savdosi; eng faol mijoz; toifalar bo‘yicha o‘rtacha narx.","Kitob do‘koni: har bir janr bo‘yicha sotuv; omborda 5 tadan kam qolgan kitoblar; eng ko‘p kitob olgan mijoz; mualliflar bo‘yicha tushum; oktyabr buyurtmalari.","Maishiy texnika do‘koni: kafolati tugagan mahsulotlar; brendlar bo‘yicha tushum; nasiya (bo‘lib to‘lash) buyurtmalari; sotuvchi reytingi; eng qimmat 3 mahsulot.","Kiyim butigi: o‘lchamlar bo‘yicha qoldiq; mavsumiy chegirmadagi tovarlar; qaytarilgan buyurtmalar; har bir oy tushumi; hali xarid qilmagan mijozlar.","Qurilish mollari do‘koni: yetkazib berilmagan buyurtmalar; tonna/qop bo‘yicha eng ko‘p sotilgan material; ulgurji mijozlar tushumi; ta’minotchilar ro‘yxati; to‘lov usullari ulushi.","Mebel sexi: buyurtma bo‘yicha tayyorlanayotgan mahsulotlar; material sarfi; har bir usta ishlab chiqargan mahsulot; avans to‘langan buyurtmalar; eng foydali mahsulot.","Avtoehtiyot qismlar do‘koni: model bo‘yicha mos qismlar; kam qolgan qismlar; eng ko‘p qaytadigan mijozlar; tushum bo‘yicha TOP-3 toifa; har bir hafta savdosi.","Telefon do‘koni: IMEI bo‘yicha sotilgan qurilma tarixi; brendlar bo‘yicha sotuv; aksessuarlar ulushi; nasiya to‘lovlari qarzdorligi; sotuvchilar reytingi.","Gul do‘koni: bayram kunlari savdosi; kuryerlar bo‘yicha yetkazishlar soni; buyurtma o‘rtacha summasi; eng mashhur guldasta; bekor qilingan buyurtmalar.","Kanselyariya do‘koni: maktablarga ulgurji sotuv; sentyabr oyidagi TOP-10 tovar; har bir mijoz qarzi; chegirmali tovarlar; toifalar bo‘yicha marja.","Telegram-do‘kon (hunarmandchilik): har bir usta tushumi; viloyatlar bo‘yicha buyurtmalar; onlayn to‘lov ulushi; hali to‘lanmagan buyurtmalar; eng ko‘p sotilgan buyum."]
+  ["Продуктовый магазин: ТОП-5 продаваемых товаров; выручка по кассирам; неоплаченные заказы; клиенты из Асаки; месячная выручка.","Аптека: список рецептурных лекарств; лекарства со сроком годности, истекающим в течение 3 месяцев; продажи по фармацевтам; самый активный клиент; средняя цена по категориям.","Книжный магазин: продажи по жанрам; книги, которых на складе меньше 5; клиент, купивший больше всего книг; выручка по авторам; заказы за октябрь.","Магазин бытовой техники: товары с истёкшей гарантией; выручка по брендам; заказы в рассрочку (частями); рейтинг продавцов; 3 самых дорогих товара.","Бутик одежды: остатки по размерам; товары с сезонной скидкой; возвращённые заказы; выручка по месяцам; клиенты, ещё не делавшие покупок.","Магазин стройматериалов: недоставленные заказы; самый продаваемый материал в тоннах/мешках; выручка от оптовых клиентов; список поставщиков; доли способов оплаты.","Мебельный цех: изделия, изготавливаемые по заказам; расход материалов; изделия каждого мастера; заказы с внесённым авансом; самое прибыльное изделие.","Магазин автозапчастей: подходящие запчасти по моделям; заканчивающиеся запчасти; самые частые постоянные клиенты; ТОП-3 категорий по выручке; продажи по неделям.","Магазин телефонов: история проданного устройства по IMEI; продажи по брендам; доля аксессуаров; задолженность по рассрочке; рейтинг продавцов.","Цветочный магазин: продажи в праздничные дни; число доставок по курьерам; средняя сумма заказа; самый популярный букет; отменённые заказы.","Магазин канцтоваров: оптовые продажи школам; ТОП-10 товаров сентября; долг каждого клиента; товары со скидкой; маржа по категориям.","Telegram-магазин (ремесленные изделия): выручка каждого мастера; заказы по областям; доля онлайн-оплаты; ещё не оплаченные заказы; самое продаваемое изделие."]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
@@ -1738,7 +1738,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

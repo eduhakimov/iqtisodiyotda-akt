@@ -685,16 +685,16 @@ code{color:var(--accent)}
   <p class="lead-p">Сначала попробуйте сами вспомнить значение термина, а затем нажмите на карточку и проверьте себя.</p>
   <div class="w-flip" data-title="10 основных терминов"><script type="application/json">
   [
-   {"t":"Электронная таблица","d":"Программное обеспечение, которое сохраняет данные в ячейках из строк и столбцов и вычисляет формулы на них: Excel, Google Sheets, LibreOffice Calc."},
-   {"t":"Книга работ","d":"Файл электронной таблицы (например, .xlsx). Состоит из нескольких листов."},
-   {"t":"Varaq (worksheet)","d":"Одна табличная страница в тетради: Январь, Февраль, Отчет."},
-   {"t":"Клетка и адрес","d":"Пересечение столбцов и строк. Буква адресного столбца + номер строки: <code>B3</code>."},
-   {"t":"Diapazon (range)","d":"Kataklar to‘plami: <code>A2:A10</code> — A2 dan A10 gacha, <code>B2:D5</code> — to‘rtburchak blok."},
-   {"t":"Formula","d":"<code>=</code> belgisi bilan boshlanadigan ifoda: <code>=B2*C2</code>. Natija avtomatik qayta hisoblanadi."},
+   {"t":"Электронная таблица (spreadsheet)","d":"Программа, хранящая данные в ячейках из строк и столбцов и выполняющая над ними расчёты с помощью формул: Excel, Google Sheets, LibreOffice Calc."},
+   {"t":"Рабочая книга (workbook)","d":"Файл электронной таблицы (например, .xlsx). Состоит из нескольких листов."},
+   {"t":"Лист (worksheet)","d":"Одна табличная страница в книге: «Январь», «Февраль», «Отчёт»."},
+   {"t":"Ячейка (cell) и адрес","d":"Пересечение столбца и строки. Адрес — буква столбца + номер строки: <code>B3</code>."},
+   {"t":"Диапазон (range)","d":"Набор ячеек: <code>A2:A10</code> — от A2 до A10, <code>B2:D5</code> — прямоугольный блок."},
+   {"t":"Formula","d":"Выражение, начинающееся со знака <code>=</code>: <code>=B2*C2</code>. Результат пересчитывается автоматически."},
    {"t":"Funksiya","d":"Tayyor formula: <code>=SUM(D2:D9)</code>, <code>=IF(E2&gt;0,\"Foyda\",\"Zarar\")</code>."},
-   {"t":"Nisbiy murojaat","d":"<code>B2</code> также удаляет адрес при копировании формулы (B3, B4...)"},
-   {"t":"Absolyut murojaat","d":"<code>$B$1</code> — nusxalanganda o‘zgarmaydi. Kurs, stavka, foiz kabi yagona qiymatlar uchun. F4 tugmasi bilan qo‘yiladi."},
-   {"t":"Общая таблица (Pivot Table)","d":"Средство для обобщения, которое группирует большую таблицу с несколькими движениями мышей и получает среднее значение."}
+   {"t":"Относительная ссылка","d":"<code>B2</code> — при копировании формулы адрес тоже смещается (B3, B4…)."},
+   {"t":"Абсолютная ссылка","d":"<code>$B$1</code> — при копировании не меняется. Для единственных значений вроде курса, ставки, процента. Ставится клавишей F4."},
+   {"t":"Сводная таблица (Pivot Table)","d":"Инструмент обобщения, который несколькими движениями мыши группирует большую таблицу, суммирует и вычисляет средние."}
   ]
   </script></div>
 </section>
@@ -920,7 +920,7 @@ code{color:var(--accent)}
     for(var c=0;c<NC;c++) h+='<th'+(cfg.w&&cfg.w[CL(c)]?' style="min-width:'+cfg.w[CL(c)]+'px"':'')+'>'+CL(c)+'</th>';
     h+='</tr></thead><tbody>';
     for(var r=0;r<NR;r++){ h+='<tr><th class="ss-c0">'+(r+1)+'</th>'; for(c=0;c<NC;c++) h+='<td data-r="'+RF(c,r)+'"></td>'; h+='</tr>'; }
-    h+='</tbody></table></div><div class="ss-tools"><button type="button" class="btn sm ss-fd" title="Excel’dagi to‘ldirish markerini ikki marta bosishga o‘xshaydi">Заполнение вниз</button><button type="button" class="btn sm ss-fr">➡ Заполнение справа</button><button type="button" class="btn sm ss-sf">ƒ Показать формулы</button><button type="button" class="btn sm ss-rs">Оригинальное состояние</button>'+(cfg.task?'<button type="button" class="btn sm primary ss-ck">🧪 Tekshirish</button><button type="button" class="btn sm ss-yc">💡 Maslahat</button>':'')+'</div><div class="ss-msg"></div>'+(cfg.chart?'<div class="ss-ch"></div>':'');
+    h+='</tbody></table></div><div class="ss-tools"><button type="button" class="btn sm ss-fd" title="Excel’dagi to‘ldirish markerini ikki marta bosishga o‘xshaydi">⬇ Заполнить вниз</button><button type="button" class="btn sm ss-fr">➡ Заполнить вправо</button><button type="button" class="btn sm ss-sf">ƒ Показать формулы</button><button type="button" class="btn sm ss-rs">↺ Исходное состояние</button>'+(cfg.task?'<button type="button" class="btn sm primary ss-ck">🧪 Проверить</button><button type="button" class="btn sm ss-yc">💡 Подсказка</button>':'')+'</div><div class="ss-msg"></div>'+(cfg.chart?'<div class="ss-ch"></div>':'');
     root.innerHTML=h; root.classList.add('ss');
     var inp=root.querySelector('.ss-in'), nm=root.querySelector('.ss-name'), msg=root.querySelector('.ss-msg');
     function say(t,cls){ msg.innerHTML=t; msg.className='ss-msg'+(cls?' '+cls:''); }
@@ -947,15 +947,15 @@ code{color:var(--accent)}
     inp.addEventListener('blur',commit);
     function fill(dr){
       commit(); var p=PR(sel), src=raw[sel]||'', n=0, r, c, t;
-      if(!src){ say('Выберите ячейку , в которой вы хотите сначала заполнить формулу или значение .','bad'); return; }
+      if(!src){ say('Сначала выберите ячейку для заполнения (в ней должна быть формула или значение).','bad'); return; }
       if(dr){ var adj=p.c>0?p.c-1:p.c+1; for(r=p.r+1;r<NR;r++){ t=RF(p.c,r); if(lock[t]||!(raw[RF(adj,r)]||'')) break; raw[t]=src.charAt(0)==='='?shiftF(src,r-p.r,0):src; n++; } }
       else { for(c=p.c+1;c<NC;c++){ t=RF(c,p.r); if(lock[t]||!(raw[RF(c,0)]||'')) break; raw[t]=src.charAt(0)==='='?shiftF(src,0,c-p.c):src; n++; } }
       save(); render();
-      say(n?('✓ '+n+' ƒ Нажмите на кнопку Показать формулы и посмотрите, как перемещаются адреса.'):(dr?'Не заполнено: в соседней колонке слева нет информации по последующим строкам.':'Ошибка заполнения: отсутствует столбец с заголовком справа.'),n?'ok':'bad');
+      say(n?('✓ '+n+' яч. заполнено. Нажмите «ƒ Показать формулы» и посмотрите, как сместились адреса.'):(dr?'Не заполнено: в соседнем столбце слева нет данных в следующих строках.':'Не заполнено: справа нет столбца с заголовком.'),n?'ok':'bad');
     }
     root.querySelector('.ss-fd').addEventListener('click',function(){ fill(1); });
     root.querySelector('.ss-fr').addEventListener('click',function(){ fill(0); });
-    root.querySelector('.ss-sf').addEventListener('click',function(){ showF=!showF; this.textContent=showF?'123 Qiymatlarni ko‘rsatish':'ƒ Formulalarni ko‘rsatish'; render(); });
+    root.querySelector('.ss-sf').addEventListener('click',function(){ showF=!showF; this.textContent=showF?'123 Показать значения':'ƒ Показать формулы'; render(); });
     root.querySelector('.ss-rs').addEventListener('click',function(){ reset(); save(); select(sel); say('Таблица возвращена в исходное состояние.',''); });
     function chart(B){
       var ch=cfg.chart, box=root.querySelector('.ss-ch'), a=ch.lab.split(':'), A=PR(a[0]), Z=PR(a[1]), labs=[], ser=[], r;
@@ -972,7 +972,7 @@ code{color:var(--accent)}
       });
       labs.forEach(function(l,i){ s+='<text x="'+(L+gw*i+gw/2)+'" y="'+(H-24)+'" font-size="11" text-anchor="middle" fill="currentColor">'+String(l).slice(0,12)+'</text>'; });
       (ch.names||[]).forEach(function(nm2,si){ s+='<rect x="'+(L+si*140)+'" y="'+(H-12)+'" width="10" height="10" fill="'+cols[si%3]+'"/><text x="'+(L+14+si*140)+'" y="'+(H-3)+'" font-size="11" fill="currentColor">'+nm2+'</text>'; });
-      box.innerHTML=s+'</svg><div class="row" style="margin-top:6px"><button type="button" class="btn sm ss-ct">'+(ctype==='bar'?'📈 Chiziqli diagramma':'📊 Ustunli diagramma')+'</button></div>';
+      box.innerHTML=s+'</svg><div class="row" style="margin-top:6px"><button type="button" class="btn sm ss-ct">'+(ctype==='bar'?'📈 График':'📊 Гистограмма')+'</button></div>';
       box.querySelector('.ss-ct').addEventListener('click',function(){ ctype=ctype==='bar'?'line':'bar'; render(); });
     }
     if(cfg.task){
@@ -982,16 +982,16 @@ code{color:var(--accent)}
         var Bs=Book(sol), Bu=Book(raw), ok=0, rep=[];
         T.targets.forEach(function(t){
           var s=raw[t]||'', e=Bs.val(t), u=Bu.val(t), good;
-          if(s.charAt(0)!=='='){ rep.push('✕ '+t+': formula emas'+(s?' (qiymat qo‘lda yozilgan)':' (bo‘sh)')); return; }
+          if(s.charAt(0)!=='='){ rep.push('✕ '+t+': это не формула'+(s?' (значение введено вручную)':' (пусто)')); return; }
           if(typeof e==='number') good=typeof u==='number'&&Math.abs(u-e)<=1e-6*Math.max(1,Math.abs(e));
           else good=Bu.txt(u).trim().toLowerCase()===Bs.txt(e).trim().toLowerCase();
-          if(!good){ rep.push('✕ '+t+': natija '+escH(fmt(u))+', другое ожидаемое значение'); return; }
+          if(!good){ rep.push('✕ '+t+': результат '+escH(fmt(u))+', ожидалось другое значение'); return; }
           var bad=(T.need||[]).filter(function(q){ return q.cells.indexOf(t)>=0 && !q.re.test(s); });
           if(bad.length){ rep.push('✕ '+t+': '+bad[0].msg); return; }
           ok++;
         });
         var all=ok===T.targets.length;
-        say((all?'✅ Barakalla! Barcha '+ok+' каждая ячейка правильная.'+(T.xp?' <span class="xp">+'+T.xp+' XP</span>':''):'Natija: '+ok+' / '+T.targets.length+' to‘g‘ri.')+(rep.length?'<br>'+rep.slice(0,6).join('<br>')+(rep.length>6?'<br>… yana '+(rep.length-6)+' ta':''):''),all?'ok':'bad');
+        say((all?'✅ Молодец! Все '+ok+' яч. верно.'+(T.xp?' <span class="xp">+'+T.xp+' XP</span>':''):'Natija: '+ok+' / '+T.targets.length+' верно.')+(rep.length?'<br>'+rep.slice(0,6).join('<br>')+(rep.length>6?'<br>… ещё '+(rep.length-6)+' ta':''):''),all?'ok':'bad');
       });
       root.querySelector('.ss-yc').addEventListener('click',function(){ say('💡 '+T.yechim,''); });
     }
@@ -1000,7 +1000,7 @@ code{color:var(--accent)}
   }
   window.IA_SHEET=SHEET;
   var r=document.getElementById('m02-s1'); if(!r) return;
-  SHEET(r,{cols:5,rows:6,store:'m02-s1',w:{A:110},lock:{A1:1,B1:1,C1:1,D1:1,A6:1},data:{A1:'Продукт',B1:'Miqdor (kg)',C1:'Narx (so‘m)',D1:'Tushum',A2:'Olma',B2:120,C2:9000,D2:'=B2*C2',A3:'Uzum',B3:80,C3:15000,A4:'Anor',B4:45,C4:22000,A5:'Nok',B5:60,C5:12000,A6:'Jami'}});
+  SHEET(r,{cols:5,rows:6,store:'m02-s1',w:{A:110},lock:{A1:1,B1:1,C1:1,D1:1,A6:1},data:{A1:'Продукт',B1:'Количество (кг)',C1:'Цена (сум)',D1:'Tushum',A2:'Olma',B2:120,C2:9000,D2:'=B2*C2',A3:'Uzum',B3:80,C3:15000,A4:'Anor',B4:45,C4:22000,A5:'Nok',B5:60,C5:12000,A6:'Jami'}});
   })();
   </script>
 
@@ -1017,7 +1017,7 @@ code{color:var(--accent)}
   <div id="m02-s2"></div>
   <script>
   (function(){ var r=document.getElementById('m02-s2'); if(!r||!window.IA_SHEET) return;
-  IA_SHEET(r,{cols:4,rows:6,store:'m02-s2',w:{A:110,C:150,D:150},lock:{A1:1,A2:1,B2:1,C2:1,D2:1},data:{A1:'Chegirma:',B1:'10%',A2:'Продукт',B2:'Narx',C2:'Nisbiy: =B3*(1-B1)',D2:'Absolyut: $B$1',A3:'Telefon',B3:2400000,C3:'=B3*(1-B1)',D3:'=B3*(1-$B$1)',A4:'Quloqchin',B4:350000,A5:'Zaryadlovchi',B5:120000,A6:'G‘ilof',B6:60000}});
+  IA_SHEET(r,{cols:4,rows:6,store:'m02-s2',w:{A:110,C:150,D:150},lock:{A1:1,A2:1,B2:1,C2:1,D2:1},data:{A1:'Скидка:',B1:'10%',A2:'Продукт',B2:'Narx',C2:'Nisbiy: =B3*(1-B1)',D2:'Absolyut: $B$1',A3:'Telefon',B3:2400000,C3:'=B3*(1-B1)',D3:'=B3*(1-$B$1)',A4:'Наушники',B4:350000,A5:'Zaryadlovchi',B5:120000,A6:'Чехол',B6:60000}});
   })();
   </script>
   <div class="callout warn"><span class="ct">Что произошло?</span><p>В столбце C при опускании формулы сместилась и ссылка <code>B1</code>, превратившись в <code>B2</code> (текст «Цена»), <code>B3</code>, <code>B4</code> — в результате появились ошибка <b>#VALUE!</b> и совершенно неверные числа. А в столбце D всё верно, потому что <code>$B$1</code> закреплена. Правило: ссылка на <b>единственный общий параметр</b> (курс, ставка, процент налога, план) — всегда абсолютная.</p></div>
@@ -1034,10 +1034,10 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-trials" data-title="Сделайте прогноз: формулы"><script type="application/json">
-  [{"t":"Ustuvorlik","task":"<p>Yuqoridagi birinchi jadvalning bo‘sh katagiga (masalan, E2) yozing: <code>=2+3*4</code></p>","predict":{"q":"Natija qancha?","o":["20","14","24","9"],"a":1},"result":"<code>14</code>","why":"Avval ko‘paytirish: 3*4=12, keyin 2+12=14. Qavs qo‘ysangiz <code>=(2+3)*4</code> → 20."},
-   {"t":"Foiz belgisi","task":"<p>Yozing: <code>=200*15%</code></p>","predict":{"q":"Natija?","o":["3000","30","0,15","Ошибка"],"a":1},"result":"<code>30</code>","why":"<code>15%</code> — bu 0,15. 200 × 0,15 = 30. Iqtisodiy hisoblarda juda qulay."},
-   {"t":"Noma’lum funksiya","task":"<p>Yozing: <code>=SUMM(B2:B5)</code></p>","predict":{"q":"Nima chiqadi?","o":["305","#NAME?","#VALUE!","0"],"a":1},"result":"<code>#NAME?</code>","why":"Функция SUMM не существует. Если Excel видит неизвестное имя, он выдаст #NAME?"},
-   {"t":"Арифметика с текстом","task":"<p>Yozing: <code>=A2*2</code> (A2 da «Olma» matni)</p>","predict":{"q":"Natija?","o":["OlmaOlma","0","#VALUE!","#REF!"],"a":2},"result":"<code>#VALUE!</code>","why":"Matnni songa ko‘paytirib bo‘lmaydi. Matnlarni ulash uchun <code>&amp;</code> ishlatiladi: <code>=A2&amp;\" sotildi\"</code>."}]
+  [{"t":"Приоритет","task":"<p>Введите в пустую ячейку первой таблицы выше (например, E2): <code>=2+3*4</code></p>","predict":{"q":"Какой результат?","o":["20","14","24","9"],"a":1},"result":"<code>14</code>","why":"Сначала умножение: 3*4=12, затем 2+12=14. Если поставить скобки <code>=(2+3)*4</code> → 20."},
+   {"t":"Знак процента","task":"<p>Введите: <code>=200*15%</code></p>","predict":{"q":"Natija?","o":["3000","30","0,15","Ошибка"],"a":1},"result":"<code>30</code>","why":"<code>15%</code> — bu 0,15. 200 × 0,15 = 30. Iqtisodiy hisoblarda juda qulay."},
+   {"t":"Неизвестная функция","task":"<p>Введите: <code>=SUMM(B2:B5)</code></p>","predict":{"q":"Что выведет?","o":["305","#NAME?","#VALUE!","0"],"a":1},"result":"<code>#NAME?</code>","why":"Функции SUMM не существует. Встретив неизвестное имя, Excel выдаёт #NAME?. Правильно — SUM."},
+   {"t":"Арифметика с текстом","task":"<p>Введите: <code>=A2*2</code> (в A2 текст «Olma»)</p>","predict":{"q":"Natija?","o":["OlmaOlma","0","#VALUE!","#REF!"],"a":2},"result":"<code>#VALUE!</code>","why":"Текст нельзя умножить на число. Для соединения текстов используется <code>&amp;</code>: <code>=A2&amp;\" sotildi\"</code>."}]
   </script></div>
 </section>
 
@@ -1091,8 +1091,8 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m02-lab'); if(!w) return;
-    var H=['Oy','Регион','Продукт','Miqdor','Tushum'];
-    var D=[['Yanvar','Andijon','Un',120,36],['Yanvar','Farg‘ona','Shakar',80,28],['Yanvar','Namangan','Choy',40,24],['Fevral','Andijon','Shakar',95,33.25],['Fevral','Farg‘ona','Un',150,45],['Fevral','Namangan','Un',70,21],['Mart','Andijon','Choy',55,33],['Mart','Farg‘ona','Choy',30,18],['Mart','Namangan','Shakar',110,38.5],['Aprel','Andijon','Un',130,39],['Aprel','Farg‘ona','Shakar',60,21],['Aprel','Namangan','Choy',45,27]];
+    var H=['Oy','Регион','Продукт','Количество','Tushum'];
+    var D=[['Yanvar','Andijon','Un',120,36],['Yanvar','Фергана','Shakar',80,28],['Yanvar','Namangan','Choy',40,24],['Fevral','Andijon','Shakar',95,33.25],['Fevral','Фергана','Un',150,45],['Fevral','Namangan','Un',70,21],['Mart','Andijon','Choy',55,33],['Mart','Фергана','Choy',30,18],['Mart','Namangan','Shakar',110,38.5],['Aprel','Andijon','Un',130,39],['Aprel','Фергана','Shakar',60,21],['Aprel','Namangan','Choy',45,27]];
     var OY=['Yanvar','Fevral','Mart','Aprel'], sc=-1, sd=1;
     function f(x){ return (Math.round(x*100)/100).toString().replace('.',','); }
     function uniq(i){ var o=[]; D.forEach(function(r){ if(o.indexOf(r[i])<0) o.push(r[i]); }); return i===0?OY:o.sort(); }
@@ -1106,7 +1106,7 @@ code{color:var(--accent)}
       Array.prototype.forEach.call(hr.children,function(t,i){ t.textContent=H[i]+(i===sc?(sd>0?' ▲':' ▼'):''); });
       w.querySelector('tbody').innerHTML=rows.map(function(r){ return '<tr>'+r.map(function(v,i){ var c=i>=3?'n':''; if(i===4) c+=v>=th?' hi':(v<th/2?' lo':''); return '<td class="'+c+'">'+(i>=3?f(v):v)+'</td>'; }).join('')+'</tr>'; }).join('');
       var s=rows.reduce(function(a,r){ return a+r[4]; },0);
-      w.querySelector('.m02-sum').innerHTML='Ko‘rinayotgan yozuvlar: <b>'+rows.length+'</b> / '+D.length+' · tushum yig‘indisi: <b>'+f(s)+'</b> mln so‘m'+(rows.length<D.length?' <span style="color:var(--text-2)">(Excel’da bu <code>=SUBTOTAL(9; E2:E13)</code> — faqat filtrdan o‘tgan qatorlarni qo‘shadi)</span>':'');
+      w.querySelector('.m02-sum').innerHTML='Показано записей: <b>'+rows.length+'</b> / '+D.length+' · сумма выручки: <b>'+f(s)+'</b> млн сум'+(rows.length<D.length?' <span style="color:var(--text-2)">(в Excel это <code>=SUBTOTAL(9; E2:E13)</code> — складываются только строки, прошедшие фильтр)</span>':'');
       pivot();
     }
     function pivot(){
@@ -1142,7 +1142,7 @@ code{color:var(--accent)}
   <div id="m02-s3"></div>
   <script>
   (function(){ var r=document.getElementById('m02-s3'); if(!r||!window.IA_SHEET) return;
-  IA_SHEET(r,{cols:7,rows:9,store:'m02-s3',w:{A:90,B:80,E:90,F:110,G:110},lock:{A1:1,B1:1,C1:1,E1:1,F1:1,G1:1},data:{A1:'Регион',B1:'Продукт',C1:'Tushum',A2:'Andijon',B2:'Un',C2:36,A3:'Farg‘ona',B3:'Shakar',C3:28,A4:'Namangan',B4:'Choy',C4:24,A5:'Andijon',B5:'Shakar',C5:33.25,A6:'Farg‘ona',B6:'Un',C6:45,A7:'Namangan',B7:'Un',C7:21,A8:'Andijon',B8:'Choy',C8:33,A9:'Farg‘ona',B9:'Choy',C9:18,E1:'Регион',F1:'Jami tushum',G1:'Bitimlar soni',E2:'Andijon',F2:'=SUMIF($A$2:$A$9,E2,$C$2:$C$9)',G2:'=COUNTIF($A$2:$A$9,E2)',E3:'Farg‘ona',E4:'Namangan',E6:'"Un" jami:',F6:'=SUMIF(B2:B9,"Un",C2:C9)',E7:'30 dan katta:',F7:'=COUNTIF(C2:C9,">30")'}});
+  IA_SHEET(r,{cols:7,rows:9,store:'m02-s3',w:{A:90,B:80,E:90,F:110,G:110},lock:{A1:1,B1:1,C1:1,E1:1,F1:1,G1:1},data:{A1:'Регион',B1:'Продукт',C1:'Tushum',A2:'Andijon',B2:'Un',C2:36,A3:'Фергана',B3:'Shakar',C3:28,A4:'Namangan',B4:'Choy',C4:24,A5:'Andijon',B5:'Shakar',C5:33.25,A6:'Фергана',B6:'Un',C6:45,A7:'Namangan',B7:'Un',C7:21,A8:'Andijon',B8:'Choy',C8:33,A9:'Фергана',B9:'Choy',C9:18,E1:'Регион',F1:'Jami tushum',G1:'Число сделок',E2:'Andijon',F2:'=SUMIF($A$2:$A$9,E2,$C$2:$C$9)',G2:'=COUNTIF($A$2:$A$9,E2)',E3:'Фергана',E4:'Namangan',E6:'"Un" jami:',F6:'=SUMIF(B2:B9,"Un",C2:C9)',E7:'Больше 30:',F7:'=COUNTIF(C2:C9,">30")'}});
   })();
   </script>
 
@@ -1151,7 +1151,7 @@ code{color:var(--accent)}
   <div id="m02-s4"></div>
   <script>
   (function(){ var r=document.getElementById('m02-s4'); if(!r||!window.IA_SHEET) return;
-  IA_SHEET(r,{cols:7,rows:6,store:'m02-s4',w:{C:110,D:110,G:110},lock:{A1:1,B1:1,C1:1,D1:1,F1:1,G1:1,F2:1,G2:1,F3:1,G3:1,F4:1,G4:1,F5:1,G5:1},data:{A1:'Kod',B1:'Miqdor',C1:'Narx',D1:'Summa',A2:'T-2',B2:3,C2:'=VLOOKUP(A2,$F$2:$G$5,2,FALSE)',D2:'=B2*C2',A3:'T-4',B3:1,A4:'T-1',B4:10,A5:'T-3',B5:2,F1:'Kod',G1:'Narx (so‘m)',F2:'T-1',G2:6500,F3:'T-2',G3:14000,F4:'T-3',G4:32000,F5:'T-4',G5:89000}});
+  IA_SHEET(r,{cols:7,rows:6,store:'m02-s4',w:{C:110,D:110,G:110},lock:{A1:1,B1:1,C1:1,D1:1,F1:1,G1:1,F2:1,G2:1,F3:1,G3:1,F4:1,G4:1,F5:1,G5:1},data:{A1:'Kod',B1:'Количество',C1:'Narx',D1:'Summa',A2:'T-2',B2:3,C2:'=VLOOKUP(A2,$F$2:$G$5,2,FALSE)',D2:'=B2*C2',A3:'T-4',B3:1,A4:'T-1',B4:10,A5:'T-3',B5:2,F1:'Kod',G1:'Цена (сум)',F2:'T-1',G2:6500,F3:'T-2',G3:14000,F4:'T-3',G4:32000,F5:'T-4',G5:89000}});
   })();
   </script>
 
@@ -1163,10 +1163,10 @@ code{color:var(--accent)}
     <li><b>Закрепление заголовка (View → Freeze Panes)</b> — при прокрутке длинной таблицы вниз строка заголовка остаётся на виду.</li>
   </ul>
   <div class="w-order" data-title="Порядок создания диаграммы" data-desc="Расставьте шаги создания диаграммы динамики продаж в Excel в правильном порядке."><script type="application/json">
-  ["Отмечать месяцы и столбцы выручки (с заголовками)","Открыть ленту вставки","Выбор типа диаграммы (линейная для динамики )","Запись заголовка и стрелки диаграммы","Настроить цвет, информационные ярлыки и надпись"]
+  ["Выделить столбцы месяцев и выручки (вместе с заголовками)","Открыть ленту Insert (Вставка)","Выбрать тип диаграммы (для динамики — график)","Написать название диаграммы и подписи осей","Настроить цвет, подписи данных и легенду"]
   </script></div>
   <div class="w-match" data-title="Задача и инструмент"><script type="application/json">
-  [["Показать суммарную выручку по каждому региону в одной таблице","Общая таблица (Pivot Table)"],["Показывать только строки Андижан","Filtr (AutoFilter)"],["Окрасить результаты ниже плана красным","Shartli formatlash"],["Получение цены по товарному коду из другой таблицы","VLOOKUP / XLOOKUP"],["Объединение трехмесячных листов в один отчет","Konsolidatsiya"],["Всегда показывать заголовок в длинной таблице","Freeze Panes (утратить)"]]
+  [["Увидеть общую выручку по каждому региону в одной таблице","Сводная таблица (Pivot Table)"],["Показать только строки «Andijon»","Фильтр (AutoFilter)"],["Окрасить результаты ниже плана в красный цвет","Условное форматирование"],["Получить цену из другой таблицы по коду товара","VLOOKUP / XLOOKUP"],["Объединить листы за три месяца в один отчёт","Konsolidatsiya"],["Сделать так, чтобы заголовок длинной таблицы был виден всегда","Freeze Panes (закрепление областей)"]]
   </script></div>
 </section>
 
@@ -1215,7 +1215,7 @@ code{color:var(--accent)}
       w.querySelector('.m02-dv').textContent=d;
       w.querySelector('.m02-r').innerHTML=a.map(function(x,i){ return '<div class="'+(i===6?'d':'')+'" style="height:'+(x/80*150+2)+'px"><span>'+f(x)+'</span></div>'; }).join('');
       w.querySelector('.m02-av').textContent=f(av); w.querySelector('.m02-me').textContent=f(me);
-      w.querySelector('.m02-t').textContent=av>me*1.5?'O‘rtacha maosh '+f(av)+' Но 6 из 7 получают меньше, чем это! Один большой показатель (выходный показатель) убрал среднее значение, а медиана осталась неизменной.':'Отношение к средней и медиане хорошо отражает обычную заработную плату.';
+      w.querySelector('.m02-t').textContent=av>me*1.5?'Средняя зарплата '+f(av)+' млн — но 6 человек из 7 получают меньше! Одно большое значение (выброс) потянуло среднее вверх, а медиана не изменилась.':'Значения близки друг к другу — и среднее, и медиана хорошо показывают «типичную» зарплату.';
     }
     sl.addEventListener('input',upd); upd();
   })();
@@ -1227,7 +1227,7 @@ code{color:var(--accent)}
   <div id="m02-s5"></div>
   <script>
   (function(){ var r=document.getElementById('m02-s5'); if(!r||!window.IA_SHEET) return;
-  IA_SHEET(r,{cols:6,rows:8,store:'m02-s5',w:{A:80,B:110,C:100,E:130,F:110},lock:{A1:1,B1:1,C1:1,E1:1,F1:1,E2:1,E3:1,E4:1,E5:1,E6:1,E7:1,E8:1},data:{A1:'Oy',B1:'Reklama (mln)',C1:'Sotuv (mln)',A2:'Yanvar',B2:2,C2:40,A3:'Fevral',B3:3,C3:46,A4:'Mart',B4:2.5,C4:43,A5:'Aprel',B5:4,C5:55,A6:'May',B6:5,C6:62,A7:'Iyun',B7:4.5,C7:58,E1:'Ko‘rsatkich',F1:'Qiymat',E2:'O‘rtacha sotuv',F2:'=AVERAGE(C2:C7)',E3:'Mediana',F3:'=MEDIAN(C2:C7)',E4:'Std. chetlanish',F4:'=ROUND(STDEV(C2:C7),2)',E5:'Eng yuqori',F5:'=MAX(C2:C7)',E6:'Eng past',F6:'=MIN(C2:C7)',E7:'Korrelyatsiya',F7:'=ROUND(CORREL(B2:B7,C2:C7),3)',E8:'Reklama ulushi',F8:'=ROUND(SUM(B2:B7)/SUM(C2:C7)*100,1)&"%"'},chart:{lab:'A2:A7',val:['C2:C7'],names:['Продажи (млн сум)'],title:'Sotuv dinamikasi',type:'line'}});
+  IA_SHEET(r,{cols:6,rows:8,store:'m02-s5',w:{A:80,B:110,C:100,E:130,F:110},lock:{A1:1,B1:1,C1:1,E1:1,F1:1,E2:1,E3:1,E4:1,E5:1,E6:1,E7:1,E8:1},data:{A1:'Oy',B1:'Реклама (млн)',C1:'Sotuv (mln)',A2:'Yanvar',B2:2,C2:40,A3:'Fevral',B3:3,C3:46,A4:'Mart',B4:2.5,C4:43,A5:'Aprel',B5:4,C5:55,A6:'May',B6:5,C6:62,A7:'Iyun',B7:4.5,C7:58,E1:'Показатель',F1:'Qiymat',E2:'Средние продажи',F2:'=AVERAGE(C2:C7)',E3:'Mediana',F3:'=MEDIAN(C2:C7)',E4:'Станд. отклонение',F4:'=ROUND(STDEV(C2:C7),2)',E5:'Eng yuqori',F5:'=MAX(C2:C7)',E6:'Eng past',F6:'=MIN(C2:C7)',E7:'Korrelyatsiya',F7:'=ROUND(CORREL(B2:B7,C2:C7),3)',E8:'Доля рекламы',F8:'=ROUND(SUM(B2:B7)/SUM(C2:C7)*100,1)&"%"'},chart:{lab:'A2:A7',val:['C2:C7'],names:['Продажи (млн сум)'],title:'Sotuv dinamikasi',type:'line'}});
   })();
   </script>
   <div class="callout warn"><span class="ct">Корреляция ≠ причина</span><p>CORREL ≈ 0,998 говорит, что «реклама и продажи росли вместе», но не доказывает, что «реклама увеличила продажи». Возможно, и то и другое выросло из-за весеннего сезона. Чтобы установить причинно-следственную связь, нужен эксперимент или более глубокий анализ.</p></div>
@@ -1275,10 +1275,10 @@ print("7-oy prognozi:", round(a + b * 7, 1), "mln so‘m")
     <tr><td>Analysis ToolPak (Data Analysis)</td><td>Надстройка Excel: описательная статистика, гистограмма, регрессия, корреляционная матрица — в одном окне</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="Быстрая проверка: тема 2.3"><script type="application/json">
-  [{"s":"Одно очень большое значение сильно влияет на среднюю величину (AVERAGE), а медиана - мало.","a":true,"e":"Медиана смотрит только на середину упорядоченного ряда, поэтому она устойчива к отклонениям."},
-   {"s":"CORREL = 0,95 bo‘lsa, birinchi ko‘rsatkich ikkinchisining sababi ekanligi isbotlangan bo‘ladi.","a":false,"e":"Korrelyatsiya faqat birga o‘zgarishni ko‘rsatadi; sabab-oqibat alohida isbot talab qiladi."},
-   {"s":"Чем больше стандартное отклонение, тем стабильнее показатель.","a":false,"e":"Наоборот: большое отклонение значения более распространены, чем среднее значение, то есть неустойчивы."},
-   {"s":"Валидация данных помогает предотвратить ввод неверных данных.","a":true,"e":"Например, столбец Hudud может выбирать только значение из списка."}]
+  [{"s":"Одно очень большое значение сильно меняет среднее (AVERAGE), а медиану — мало.","a":true,"e":"Медиана смотрит только на середину упорядоченного ряда, поэтому устойчива к выбросам."},
+   {"s":"Если CORREL = 0,95, значит доказано, что первый показатель является причиной второго.","a":false,"e":"Корреляция показывает лишь совместное изменение; причинность требует отдельного доказательства."},
+   {"s":"Чем больше стандартное отклонение, тем стабильнее показатель.","a":false,"e":"Наоборот: большое отклонение означает, что значения сильно разбросаны вокруг среднего, то есть нестабильны."},
+   {"s":"Data Validation помогает предотвратить ввод неверных данных.","a":true,"e":"Например, в столбце «Регион» разрешается выбирать только значение из списка."}]
   </script></div>
 
   <h3>Упражнение: темп роста от месяца к месяцу</h3>
@@ -1326,23 +1326,23 @@ for i in range(1, len(sotuv)):
     <div><span class="e">🎓</span><b>Бюджет стипендии</b>Контролируйте ежемесячные расходы с помощью SUM и диаграммы.</div>
   </div>
   <div class="w-match" data-title="Функция и задача"><script type="application/json">
-  [["=SUM(D2:D20)","Jami tushum"],["=AVERAGE(D2:D20)","O‘rtacha tushum"],["=IF(F2&gt;=0;\"Foyda\";\"Zarar\")","Определение состояния результата"],["=COUNTIF(A2:A20;\"Andijon\")","Количество сделок в Андижане"],["=VLOOKUP(A2;$F$2:$G$9;2;FALSE)","Найти цену по коду"],["=CORREL(B2:B7;C2:C7)","Связь рекламы и торговли"]]
+  [["=SUM(D2:D20)","Jami tushum"],["=AVERAGE(D2:D20)","Средняя выручка"],["=IF(F2&gt;=0;\"Foyda\";\"Zarar\")","Определение статуса результата"],["=COUNTIF(A2:A20;\"Andijon\")","Число сделок в Андижане"],["=VLOOKUP(A2;$F$2:$G$9;2;FALSE)","Поиск цены по коду"],["=CORREL(B2:B7;C2:C7)","Связь рекламы и продаж"]]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Итоговый тест" data-sub="Контроль">
   <h2>Итоговый тест</h2>
   <div class="w-quiz" data-title="Итоговый тест по лекции 2"><script type="application/json">
-  [{"q":"Каким знаком начинается формула в электронной таблице?","o":["=","#","$","@"],"a":0,"e":"Знак равенства говорит программе, что это выражение, которое рассчитывается."},
-   {"q":"<code>=2+3*4</code> natijasi?","o":["14","20","24","9"],"a":0,"e":"Умножение выполняется перед сложением."},
-   {"q":"<code>=C3*$B$1</code> formulasi C4 ga nusxalansa qanday bo‘ladi?","o":["=C4*$B$1","=C4*$B$2","=C3*$B$1","=D3*$B$1"],"a":0,"e":"Nisbiy C3 → C4, absolyut $B$1 o‘zgarmaydi."},
-   {"q":"<code>B$1</code> qanday murojaat?","o":["Смешивание: строка свернута","Absolyut","Nisbiy","Смешивание: колонка свернутая"],"a":0,"e":"$ belgisi satr raqami oldida — satr qotirilgan, ustun siljiydi."},
-   {"q":"В ячейке <code>#DIV/0!</code> Почему?","o":["Деление на ноль","Функция не корректна","Ustun tor","Искомое значение не найдено"],"a":0,"e":"Разделитель пустой или равен нулю."},
-   {"q":"Какая функция может быть использована для вычисления суммарной прибыли по каждому региону в одной формуле?","o":["SUMIF","COUNTIF","VLOOKUP","MAX"],"a":0,"e":"SUMIF суммируется по критерию (территории)."},
-   {"q":"Какую ошибку сообщает VLOOKUP, когда не может найти запрошенный код?","o":["#N/A","#REF!","#NAME?","#VALUE!"],"a":0,"e":"Недоступно значение отсутствует."},
-   {"q":"Какой инструмент поможет вам быстро составить большую таблицу по регионам и месяцам?","o":["Общая таблица (Pivot Table)","Shartli formatlash","Find &amp; Replace","Freeze Panes"],"a":0,"e":"Pivot Table является основным средством обобщения."},
-   {"q":"Есть одно очень большое значение в диапазоне зарплат. Какой показатель лучше всего отражает обычную зарплату?","o":["MEDIAN","AVERAGE","MAX","SUM"],"a":0,"e":"Медиана устойчива к отклонениям."},
-   {"q":"<code>CORREL</code> и получится -0,9...","o":["Сильная обратная зависимость: когда один растет, другой имеет тенденцию к снижению.","Bog‘liqlik yo‘q","Сильная вертикальная зависимость","Ошибка счета"],"a":0,"e":"Korrelyatsiya −1 dan +1 gacha; −0,9 — kuchli teskari chiziqli bog‘liqlik."}]
+  [{"q":"С какого знака начинается формула в электронной таблице?","o":["=","#","$","@"],"a":0,"e":"Знак равенства сообщает программе: «это вычисляемое выражение»."},
+   {"q":"<code>=2+3*4</code> natijasi?","o":["14","20","24","9"],"a":0,"e":"Умножение выполняется раньше сложения."},
+   {"q":"Какой станет формула <code>=C3*$B$1</code>, если скопировать её в C4?","o":["=C4*$B$1","=C4*$B$2","=C3*$B$1","=D3*$B$1"],"a":0,"e":"Относительная C3 → C4, абсолютная $B$1 не меняется."},
+   {"q":"Какой тип ссылки <code>B$1</code>?","o":["Смешанная: закреплена строка","Absolyut","Относительный","Смешанная: закреплён столбец"],"a":0,"e":"Знак $ стоит перед номером строки — строка закреплена, столбец смещается."},
+   {"q":"В ячейке появилось <code>#DIV/0!</code>. В чём причина?","o":["Деление на ноль","Ошибка в имени функции","Столбец узкий","Искомое значение не найдено"],"a":0,"e":"Ячейка-делитель пуста или равна нулю."},
+   {"q":"Какая функция подходит, чтобы одной формулой посчитать общую выручку по каждому региону?","o":["SUMIF","COUNTIF","VLOOKUP","MAX"],"a":0,"e":"SUMIF суммирует по условию (региону)."},
+   {"q":"Какую ошибку выдаёт VLOOKUP, если не находит искомый код?","o":["#N/A","#REF!","#NAME?","#VALUE!"],"a":0,"e":"Not Available — значение отсутствует."},
+   {"q":"Каким инструментом удобно мгновенно свести большую таблицу в разрезе регионов и месяцев?","o":["Сводная таблица (Pivot Table)","Условное форматирование","Find &amp; Replace","Freeze Panes"],"a":0,"e":"Pivot Table — главный инструмент обобщения."},
+   {"q":"В ряду зарплат есть одно очень большое значение. Какой показатель лучше отражает «типичную» зарплату?","o":["MEDIAN","AVERAGE","MAX","SUM"],"a":0,"e":"Медиана устойчива к выбросам."},
+   {"q":"Если результат <code>CORREL</code> равен −0,9…","o":["Сильная обратная связь: при росте одного другое склонно уменьшаться","Связи нет","Сильная прямая связь","В расчёте есть ошибка"],"a":0,"e":"Корреляция меняется от −1 до +1; −0,9 — сильная обратная линейная связь."}]
   </script></div>
 </section>
 
@@ -1372,7 +1372,7 @@ for i in range(1, len(sotuv)):
     <li>Pivot Table: выручка в разрезе товар × месяц; линейная диаграмма: выручка по месяцам.</li>
   </ol>
   <div class="w-variant" data-title="Индивидуальное задание: условное предприятие"><script type="application/json">
-  ["Пекарня: хлеб, колбаса, пирог.","Магазин одежды: рубашки, брюки, куртки.","Аптека: витамины, гигиенические средства, медицинские маски.","Кафе: еда, лакомства, напитки.","Магазин строительных материалов: цемент, краска, кирпич.","Автозапчасти: масло, фильтр, шины.","Книжный магазин: учебники, художественная литература, канцелярия.","Мебельный цех: стол, стул, шкаф.","Молочные продукты: молоко, творог, сыр.","Бытовая техника: пылесос, чайник, салфетка.","Фрукты и овощи: яблоки, картофель, помидоры.","Цветочный магазин: лилии, лола, букеты."]
+  ["Пекарня: хлеб, самса, торты.","Магазин одежды: рубашки, брюки, куртки.","Аптека: витамины, средства гигиены, медицинские маски.","Кафе: плов, лагман, напитки.","Магазин стройматериалов: цемент, краска, кирпич.","Автозапчасти: масло, фильтры, шины.","Книжный магазин: учебники, художественная литература, канцтовары.","Мебельный цех: столы, стулья, шкафы.","Молочные продукты: молоко, катык, сыр.","Бытовая техника: пылесосы, чайники, утюги.","Оптовая торговля фруктами и овощами: яблоки, картофель, помидоры.","Цветочный магазин: розы, тюльпаны, букеты."]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценки</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
@@ -1717,7 +1717,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Опыты</span><span class="w-title">'+esc(w.dataset.title||'Попробуйте и объясните')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, потом откройте <b>пояснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
+  desc.innerHTML=w.dataset.desc||'Выполните каждый опыт в программе: сначала <b>предскажите</b> результат, затем <b>понаблюдайте</b>, после этого откройте <b>объяснение</b> и запишите свой вывод. Все отметки сохраняются в этом браузере.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Развернуть все</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

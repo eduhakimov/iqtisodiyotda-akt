@@ -660,16 +660,16 @@ code{color:var(--accent)}
   <p class="lead-p">First try to recall the meaning of the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"AI governance","d":"The set of rules, processes, roles and controls that guide the development and application of AI systems."},
-   {"t":"Algorithmic bias is","d":"The systematic unfairness of the AI to certain groups, often due to imbalances in training data."},
-   {"t":"Shaffoflik (transparency)","d":"It's about giving the user a clear idea of what data is being used, and why it's working."},
-   {"t":"Tushuntiriluvchanlik (explainability)","d":"Being able to explain in a human-readable way what factors influenced an AI decision."},
-   {"t":"Hisobdorlik (accountability)","d":"Whether a specific person or organization is responsible for the outcome of an AI, and whether there is a mechanism to redress damages."},
-   {"t":"Human oversight","d":"The ability of a human to check, modify or stop the performance of an AI in important decisions (human-in-the-loop)."},
-   {"t":"Xavf matritsasi","d":"A means of prioritizing hazards by arranging them in a table according to their likelihood and severity."},
-   {"t":"Deepfake","d":"A fake video, sound or image created by an AI that makes a real person appear to say something they didn't say."},
-   {"t":"Soft law","d":"Non-binding but guiding norms: recommendations, principles, codes of ethics (such as those recommended by UNESCO)."},
-   {"t":"Responsible AI","d":"An approach to developing and deploying AI that is safe, fair, transparent, respectful of privacy, and under human control."}
+   {"t":"AI governance","d":"A set of rules, processes, roles and control mechanisms that guide the development and use of AI systems."},
+   {"t":"Algorithmic bias","d":"An AI system systematically giving unfair results for certain groups. It often stems from imbalance in the training data."},
+   {"t":"Transparency (transparency)","d":"Openly informing the user that AI is being used, and what data and purpose it works with."},
+   {"t":"Explainability","d":"Being able to explain, in a form a person can understand, which factors led to an AI decision."},
+   {"t":"Accountability","d":"A specific person or organisation being responsible for an AI result, and a mechanism existing for remedying harm."},
+   {"t":"Human oversight","d":"The ability of a person to check, change or stop an AI result in important decisions (“human-in-the-loop”)."},
+   {"t":"Xavf matritsasi","d":"A tool for placing risks in a table by likelihood and impact to determine their priority."},
+   {"t":"Deepfake","d":"A fake video, voice or image created with AI that shows a real person saying something they never said."},
+   {"t":"Soft law","d":"Norms that guide but are not binding: recommendations, principles, codes of ethics (for example, the UNESCO Recommendation)."},
+   {"t":"Responsible AI","d":"An approach to developing and using AI that is safe, fair, transparent, respects privacy and is under human oversight."}
   ]
   </script></div>
 </section>
@@ -739,15 +739,15 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m11-rm'); if(!w) return;
-    var R=[['T','Discrimination (by areas)',3,4],['M','Delete the data from client',2,5],['D','Model wear (drift)',4,3],['G','Chatbot gallyutsinatsiyasi',3,2],['P','Prompt injection attack',2,3],['N','Automatically rejected without human supervision',3,5]];
+    var R=[['T','Bias (across regions)',3,4],['M','Leak of customer data',2,5],['D','Model drift',4,3],['G','Chatbot gallyutsinatsiyasi',3,2],['P','Prompt injection attack',2,3],['N','Automatic refusal without human oversight',3,5]];
     var tb=w.querySelector('.m11-tb'), svg=w.querySelector('.m11-svg'), pr=w.querySelector('.m11-prio');
     function opt(v){var s='';for(var i=1;i<=5;i++)s+='<option'+(i===v?' selected':'')+'>'+i+'</option>';return s;}
-    R.forEach(function(r,i){var tr=document.createElement('tr');tr.innerHTML='<td><b>'+r[0]+'</b> '+r[1]+'</td><td><select data-i="'+i+'" data-k="2" aria-label="ehtimollik">'+opt(r[2])+'</select></td><td><select data-i="'+i+'" data-k="3" aria-label="ta’sir">'+opt(r[3])+'</select></td><td><span class="m11-sc"></span></td>';tb.appendChild(tr);});
+    R.forEach(function(r,i){var tr=document.createElement('tr');tr.innerHTML='<td><b>'+r[0]+'</b> '+r[1]+'</td><td><select data-i="'+i+'" data-k="2" aria-label="likelihood">'+opt(r[2])+'</select></td><td><select data-i="'+i+'" data-k="3" aria-label="impact">'+opt(r[3])+'</select></td><td><span class="m11-sc"></span></td>';tb.appendChild(tr);});
     function lv(s){return s>=15?3:s>=8?2:1;}
     function draw(){
       var ns='http://www.w3.org/2000/svg', h='';
       for(var y=0;y<5;y++)for(var x=0;x<5;x++){var s=(x+1)*(5-y),c=lv(s)===3?'rgba(251,113,133,.35)':lv(s)===2?'rgba(251,191,36,.30)':'rgba(52,211,153,.25)';h+='<rect x="'+(40+x*50)+'" y="'+(10+y*50)+'" width="48" height="48" rx="6" style="fill:'+c+'"/>';}
-      h+='<text x="165" y="292" text-anchor="middle" style="fill:var(--text-2)" font-size="12">Ehtimollik →</text><text x="14" y="135" text-anchor="middle" transform="rotate(-90 14 135)" style="fill:var(--text-2)" font-size="12">Ta’sir →</text>';
+      h+='<text x="165" y="292" text-anchor="middle" style="fill:var(--text-2)" font-size="12">Likelihood →</text><text x="14" y="135" text-anchor="middle" transform="rotate(-90 14 135)" style="fill:var(--text-2)" font-size="12">Impact →</text>';
       for(var i=1;i<=5;i++){h+='<text x="'+(64+(i-1)*50)+'" y="275" text-anchor="middle" style="fill:var(--muted)" font-size="11">'+i+'</text><text x="32" y="'+(38+(5-i)*50)+'" text-anchor="middle" style="fill:var(--muted)" font-size="11">'+i+'</text>';}
       var cnt={};
       R.forEach(function(r){var k=r[2]+'_'+r[3];cnt[k]=(cnt[k]||0)+1;var n=cnt[k]-1;var cx=40+(r[2]-1)*50+14+(n%2)*20, cy=10+(5-r[3])*50+16+Math.floor(n/2)*18;h+='<circle cx="'+cx+'" cy="'+cy+'" r="9" style="fill:var(--surface);stroke:var(--text)" stroke-width="1.5"/><text x="'+cx+'" y="'+(cy+4)+'" text-anchor="middle" font-size="10" font-weight="700" style="fill:var(--text)">'+r[0]+'</text>';});
@@ -756,7 +756,7 @@ code{color:var(--accent)}
       R.forEach(function(r,i){var s=r[2]*r[3],e=rows[i].querySelector('.m11-sc');e.textContent=s;e.className='m11-sc lv'+lv(s);});
       var srt=R.slice().sort(function(a,b){return b[2]*b[3]-a[2]*a[3];});
       var top=srt.filter(function(r){return r[2]*r[3]>=15;});
-      pr.innerHTML='<b>Ustuvorlik tartibi:</b> '+srt.map(function(r){return r[0]+' ('+r[2]*r[3]+')';}).join(' → ')+'<br>'+(top.length?'🔴 <b>Yuqori xavf ('+top.length+' ta):</b> '+top.map(function(r){return r[1];}).join('; ')+' Measures are mandatory before the introduction (human verification, testing, encryption).':'There\'s no high-risk level, but make sure your estimates are based on real evidence!')+'<br><span style="color:var(--text-2)">Grade: 17 low , 814 medium , 1525 high 🔴 (conditional scale).</span>';
+      pr.innerHTML='<b>Priority order:</b> '+srt.map(function(r){return r[0]+' ('+r[2]*r[3]+')';}).join(' → ')+'<br>'+(top.length?'🔴 <b>Yuqori xavf ('+top.length+' ta):</b> '+top.map(function(r){return r[1];}).join('; ')+' — measures are mandatory before rollout (human review, testing, encryption).':'🟢 No high-level risk. But check that your ratings are based on real evidence!')+'<br><span style="color:var(--text-2)">Level: 1–7 low 🟢, 8–14 medium 🟡, 15–25 high 🔴 (a notional scale).</span>';
     }
     tb.addEventListener('change',function(e){var s=e.target;if(!s.dataset)return;R[+s.dataset.i][+s.dataset.k]=+s.value;draw();});
     draw();
@@ -794,20 +794,20 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m11-tier'); if(!w) return;
-    var L=['⛔ Taqiq','🔴 Yuqori','🟡 Cheklangan','🟢 Minimal'];
-    var C=[['The bank assesses the creditworthiness of an individual with SI',1,'The availability of credit has a significant impact on the life of an individual high risk: human oversight and documentation is mandatory.'],
-      ['Advisory chatbot for the online store',2,'The key requirement is transparency: the client must know that they are talking to an AI.'],
-      ['Spam filter in email',3,'The human rights impact is small minimal risk.'],
-      ['Scoring citizens on social behavior and restricting services',0,'Social ranking is a prohibited practice that violates human dignity.'],
-      ['Automatically sorting resumes in the HR section',1,'Recruitment high-risk: there is a high probability of bias, the candidate\'s fate will be decided.'],
-      ['A celebrity video created by an AI in a commercial (deepfake)',2,'Content must be clearly identified as being created by an AI (transparency), and use without a person\'s consent violates other laws.'],
-      ['Model for forecasting the inventory of goods in warehouses',3,'Internal business optimization is minimal risk.'],
-      ['Collecting facial images from social networks to build a database of face recognition',0,'The list of prohibited practices is Massive breaches of privacy.']];
+    var L=['⛔ Ban','🔴 High','🟡 Restricted','🟢 Minimal'];
+    var C=[['A bank uses AI to assess an individual’s creditworthiness',1,'Access to credit seriously affects a person’s life — high risk: human oversight and documentation are mandatory.'],
+      ['An advisory chatbot on an online shop’s website',2,'The main requirement is transparency: the customer must know they are talking to AI.'],
+      ['A spam filter in e-mail',3,'Little effect on human rights — minimal risk.'],
+      ['Scoring citizens by social behaviour and restricting their access to services',0,'Social scoring is contrary to human dignity — a prohibited practice.'],
+      ['Automatic screening of CVs in the HR department',1,'Hiring is high risk: bias is very likely and a candidate’s future is decided.'],
+      ['An AI-generated video of a celebrity in advertising (deepfake)',2,'Content must be clearly labelled as AI-generated (transparency). Using it without the person’s consent also breaks other laws.'],
+      ['A model forecasting warehouse stock',3,'Internal business optimisation — minimal risk.'],
+      ['Indiscriminately collecting face images from social networks to build a face recognition database',0,'It is on the list of prohibited practices — a mass violation of privacy.']];
     var list=w.querySelector('.m11-list'), ch=[];
     function build(){list.innerHTML='';ch=C.map(function(){return -1;});w.querySelector('.m11-res').textContent='';
       C.forEach(function(c,i){var d=document.createElement('div');d.className='m11-c';var b='';L.forEach(function(l,j){b+='<button type="button" data-i="'+i+'" data-j="'+j+'">'+l+'</button>';});d.innerHTML='<span>'+c[0]+'</span><span class="m11-b">'+b+'</span><span class="m11-e"></span>';list.appendChild(d);});}
     list.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var i=+b.dataset.i;ch[i]=+b.dataset.j;var bs=list.children[i].querySelectorAll('button');for(var k=0;k<bs.length;k++)bs[k].className=(k===ch[i]?'on':'');list.children[i].classList.remove('ok','no');});
-    w.querySelector('.m11-chk').addEventListener('click',function(){var ok=0;C.forEach(function(c,i){var d=list.children[i];d.classList.remove('ok','no');if(ch[i]<0)return;var g=ch[i]===c[1];if(g)ok++;d.classList.add(g?'ok':'no');d.querySelector('.m11-e').textContent=(g?'✓ ':'✕ To‘g‘risi: '+L[c[1]]+'. ')+c[2];});w.querySelector('.m11-res').textContent='Natija: '+ok+' / '+C.length+(ok===C.length?' — a’lo! 🎉':'');});
+    w.querySelector('.m11-chk').addEventListener('click',function(){var ok=0;C.forEach(function(c,i){var d=list.children[i];d.classList.remove('ok','no');if(ch[i]<0)return;var g=ch[i]===c[1];if(g)ok++;d.classList.add(g?'ok':'no');d.querySelector('.m11-e').textContent=(g?'✓ ':'✕ Correct: '+L[c[1]]+'. ')+c[2];});w.querySelector('.m11-res').textContent='Natija: '+ok+' / '+C.length+(ok===C.length?' — excellent! 🎉':'');});
     w.querySelector('.m11-rs').addEventListener('click',build);
     build();
   })();
@@ -878,42 +878,42 @@ code{color:var(--accent)}
     var w=document.getElementById('m11-dl'); if(!w) return;
     var P=['Adolat','Maxfiylik','Shaffoflik','Human oversight','Samaradorlik','Xavfsizlik'];
     var D=[
-      {t:'1. Tezkor kredit',q:'The scoring model solves the problem in one minute, but you can\'t explain what it does - and to put it simply, the explanatory model is a little less precise.',v:[
-        ['Using a complex model precision is more important',{Samaradorlik:1,Shaffoflik:-1,Adolat:-1}],
-        ['I choose a model that\'s understandable, and I tell the client why they were rejected.',{Shaffoflik:1,Adolat:1,Samaradorlik:-1}],
-        ['Complex model + borderline cases are seen by a specialist and the reasons are explained separately',{Samaradorlik:1,'Human oversight':1,Shaffoflik:1}]],
-       e:'Many international recommendations are used in decisions affecting human life . <b>explanation and human supervision</b> Option 3 is a compromise, but it\'s going to cost more.'},
-      {t:'2. Xodimlar chatlari',q:'The company wants to use AI to monitor all corporate chats of employees so that internal data is not leaked.',v:[
-        ['Full tracking of all messages',{Xavfsizlik:1,Maxfiylik:-1,Shaffoflik:-1}],
-        ['I just automatically check for leaks of confidential files, and alert my staff in advance.',{Xavfsizlik:1,Maxfiylik:1,Shaffoflik:1}],
-        ['No follow-up',{Maxfiylik:1,Xavfsizlik:-1}]],
-       e:'<b>Proportionality</b> The principle is that the least amount of intervention necessary to achieve a goal will be selected, and people will be informed about it.'},
-      {t:'3 Chatbots and humans',q:'The bank is going to replace the call center with a fully AI voice bot that speaks like a human.',v:[
-        ['Let the bot introduce itself as a human customers will feel at ease',{Samaradorlik:1,Shaffoflik:-1}],
-        ['The bot says , " I \' m an AI assistant , " and can connect to the operator at any time .',{Shaffoflik:1,'Human oversight':1}],
-        ['I don \' t use the bot at all',{Samaradorlik:-1}]],
-       e:'In many contexts , the user is interacting with an AI <b>need to know</b>. Operator switching is a practical form of human control.'},
-      {t:'4 . Discount for information',q:'The online store is offering customers a 10% discount for analyzing their geolocation and contact lists.',v:[
-        ['Yes, we ask for consent the buyer chooses',{Samaradorlik:1,Maxfiylik:-1}],
-        ['We only use the purchase history, we don\'t ask for a contact list',{Maxfiylik:1,Samaradorlik:1}],
-        ['We collect without asking permission stated in the Terms of Use',{Samaradorlik:1,Maxfiylik:-1,Shaffoflik:-1}]],
-       e:'<b>Minimizing data</b>: only information necessary for the purpose is collected. Contact lists third party data, without their consent.'},
-      {t:'5 . Fairness and accuracy',q:'The overall accuracy of the model is 90%, but there are twice as many errors in one area.',v:[
-        ['I \'ll leave the 90% model .',{Samaradorlik:1,Adolat:-1}],
-        ['Even if the correction is 88%, distribute errors evenly between groups',{Adolat:1,Samaradorlik:-1}],
-        ['I\'ll leave the model, but a specialist will see applications in that area manually.',{Adolat:1,'Human oversight':1,Samaradorlik:-1}]],
-       e:'It\'s the classic compromise between clarity and fairness. <b>leave unknown</b> The worst way: the decision needs to be documented and substantiated.'},
-      {t:'6.Student and AI',q:'The university is going to test the students\' work with an AI detector and automatically give zero points for those who are found to have written "AI".',v:[
-        ['Yes, automatically zero',{Samaradorlik:1,Adolat:-1,'Human oversight':-1}],
-        ['Detektor faqat signal beradi; o‘qituvchi talaba bilan suhbatlashib qaror qiladi',{Adolat:1,'Human oversight':1}],
-        ['No detector is used, the rules for using AI are clearly stated in advance',{Shaffoflik:1,Adolat:1}]],
-       e:'AI detectors can make mistakes, and basing a serious decision like punishment on an automated signal alone <b>justice and human control</b>It\'s the opposite.'}
+      {t:'1. Instant loan',q:'A scoring model decides an application in 1 minute. But the model’s decisions cannot be explained. A simpler, explainable model is slightly less accurate.',v:[
+        ['I use the complex model — accuracy matters more',{Samaradorlik:1,Shaffoflik:-1,Adolat:-1}],
+        ['I choose the explainable model and tell the customer the reasons for refusal',{Shaffoflik:1,Adolat:1,Samaradorlik:-1}],
+        ['Complex model + a specialist reviews borderline cases and reasons are explained by a separate method',{Samaradorlik:1,'Human oversight':1,Shaffoflik:1}]],
+       e:'Many international recommendations require <b>explanation and human oversight</b> in decisions affecting people’s lives. Option 3 shows a compromise, but it requires extra cost.'},
+      {t:'2. Employees’ chats',q:'To stop internal information leaking, a company wants to monitor all employees’ corporate chats with AI.',v:[
+        ['I monitor all messages fully',{Xavfsizlik:1,Maxfiylik:-1,Shaffoflik:-1}],
+        ['I only check automatically whether confidential files are sent outside, and warn employees in advance',{Xavfsizlik:1,Maxfiylik:1,Shaffoflik:1}],
+        ['I do no monitoring at all',{Maxfiylik:1,Xavfsizlik:-1}]],
+       e:'The <b>proportionality</b> principle: choose the least intrusion needed to reach the goal and inform people about it.'},
+      {t:'3. Chatbot and human',q:'A bank wants to replace its call centre completely with an AI voice bot. The bot speaks like a human.',v:[
+        ['Let the bot introduce itself as a human — customers will feel at ease',{Samaradorlik:1,Shaffoflik:-1}],
+        ['At the start the bot says “I am an AI assistant” and the customer can be connected to an operator at any time',{Shaffoflik:1,'Human oversight':1}],
+        ['I do not use a bot at all',{Samaradorlik:-1}]],
+       e:'Under many norms the user <b>must know</b> they are talking to AI. The option to switch to an operator is a practical form of human oversight.'},
+      {t:'4. A discount for data',q:'An online shop wants to analyse buyers’ geolocation and contact lists in exchange for a 10% discount.',v:[
+        ['Yes, we ask for consent — the buyer chooses',{Samaradorlik:1,Maxfiylik:-1}],
+        ['We use only purchase history and do not ask for contact lists',{Maxfiylik:1,Samaradorlik:1}],
+        ['We collect without asking — it is written in the terms of use',{Samaradorlik:1,Maxfiylik:-1,Shaffoflik:-1}]],
+       e:'<b>Data minimisation</b>: only the data needed for the purpose are collected. A contact list is third parties’ data, and they have not consented.'},
+      {t:'5. Fairness and accuracy',q:'A model’s overall accuracy is 90%, but errors are twice as frequent in one region. Fixing it lowers overall accuracy to 88%.',v:[
+        ['I keep the 90% model',{Samaradorlik:1,Adolat:-1}],
+        ['I fix it — even at 88%, errors should be spread evenly between groups',{Adolat:1,Samaradorlik:-1}],
+        ['I keep the model, but a specialist manually reviews applications from that region',{Adolat:1,'Human oversight':1,Samaradorlik:-1}]],
+       e:'This is the classic “accuracy versus fairness” trade-off. The right answer depends on context, but <b>leaving it unknown</b> is the worst option: the decision must be documented and justified.'},
+      {t:'6. Students and AI',q:'A university wants to check students’ work with an AI detector and automatically give zero to those found to have been “written by AI”.',v:[
+        ['Yes, an automatic zero',{Samaradorlik:1,Adolat:-1,'Human oversight':-1}],
+        ['The detector only signals; the teacher talks to the student and decides',{Adolat:1,'Human oversight':1}],
+        ['No detector is used; rules on using AI are announced clearly in advance',{Shaffoflik:1,Adolat:1}]],
+       e:'AI detectors can make mistakes. Basing a decision as serious as punishment only on an automatic signal is against <b>fairness and human oversight</b>.'}
     ];
     var cards=w.querySelector('.m11-cards'), pb=w.querySelector('.m11-pbars'), V=D.map(function(){return -1;});
     D.forEach(function(d,i){var c=document.createElement('div');c.className='m11-card';var b='';d.v.forEach(function(v,j){b+='<button type="button" data-i="'+i+'" data-j="'+j+'">'+String.fromCharCode(65+j)+') '+v[0]+'</button>';});c.innerHTML='<h5>'+d.t+'</h5><div>'+d.q+'</div><div class="m11-v">'+b+'</div><div class="m11-an"></div>';cards.appendChild(c);});
     function prof(){var s={};P.forEach(function(p){s[p]=0;});V.forEach(function(v,i){if(v<0)return;var m=D[i].v[v][1];for(var k in m)s[k]+=m[k];});
       var h='';P.forEach(function(p){var x=s[p],wd=Math.min(50,Math.abs(x)*12);h+='<div class="m11-pr"><span>'+p+'</span><span class="b"><span style="'+(x>=0?'left:50%;width:'+wd+'%;background:var(--ok)':'left:'+(50-wd)+'%;width:'+wd+'%;background:var(--bad)')+'"></span></span><b style="font-family:var(--f-mono)">'+(x>0?'+':'')+x+'</b></div>';});
-      var n=V.filter(function(v){return v>=0;}).length;pb.innerHTML=h+'<div style="margin-top:6px;color:var(--text-2);font-size:.88rem">Voted cards: '+n+' / '+D.length+'. Bu baholash emas, balki tanlovlaringiz qaysi qadriyatlarga tayanishini ko‘rsatuvchi ko‘zgu.</div>';}
+      var n=V.filter(function(v){return v>=0;}).length;pb.innerHTML=h+'<div style="margin-top:6px;color:var(--text-2);font-size:.88rem">Cards voted on: '+n+' / '+D.length+'. Bu baholash emas, balki tanlovlaringiz qaysi qadriyatlarga tayanishini ko‘rsatuvchi ko‘zgu.</div>';}
     cards.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var i=+b.dataset.i,j=+b.dataset.j;V[i]=j;var c=cards.children[i],bs=c.querySelectorAll('button');for(var k=0;k<bs.length;k++)bs[k].className=(k===j?'on':'');
       var m=D[i].v[j][1],t='';for(var key in m)t+='<span class="tg '+(m[key]>0?'p':'m')+'">'+(m[key]>0?'▲ ':'▼ ')+key+'</span>';var an=c.querySelector('.m11-an');an.innerHTML='Tanlovingiz: '+t+'<br>'+D[i].e;an.classList.add('show');prof();});
     prof();
@@ -933,7 +933,7 @@ code{color:var(--accent)}
   <div class="callout tip"><span class="ct">A practical conclusion for an economist</span><p>Before starting an AI project, ask three questions: 1) <b>What data</b> is used and is there a legal basis (consent) for it? 2) Does the result affect <b>a person’s life</b> (credit, job, education) — if so, where is human oversight? 3) If there is a mistake, <b>who is responsible</b> and where can the customer complain?</p></div>
 
   <div class="w-match" data-title="Document or principle — what is it about?"><script type="application/json">
-  [["UNESCO Tavsiyasi (2021)","Global soft law on AI ethics"],["AI Act (European Union) and the","Mandatory regulation of AI according to the level of risk"],["ISO/IEC 42001","Standard for the management system of AI in an organization"],["NIST AI RMF","Govern, Map, Measure and Manage functions"],["Law on Personal Data","Rules for collecting and protecting personal data"]]
+  [["UNESCO Tavsiyasi (2021)","A global soft-law document on AI ethics"],["AI Act (European Union)","A binding regulation that governs AI according to the level of risk"],["ISO/IEC 42001","A standard for an AI management system in an organisation"],["NIST AI RMF","The Govern, Map, Measure, Manage functions"],["Law on Personal Data","Rules for collecting and protecting personal data"]]
   </script></div>
 </section>
 
@@ -978,37 +978,37 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m11-pol'); if(!w) return;
     var B=[
-      ['Aim and scope','This policy defines the rules for using AI tools (text, image, analytical generators) by employees of LLC "Vadiy Savdo" and applies to all departments.','govern'],
-      ['List of authorized tools','Faqat IT bo‘limi tomonidan tasdiqlangan SI vositalaridan foydalaniladi; yangi vosita ulashdan oldin xavfsizlik tekshiruvidan o‘tadi.','govern'],
-      ['Denial of confidential data','Customers\' personal data, trade secrets, passwords and internal financial reports are not included in public AI services.','data'],
-      ['Obligation to check the result','Any text, number or conclusion generated by an AI is not to be censored. It is prohibited from being sent out without verification by the appropriate official or used as a basis for a decision.','human'],
-      ['High-risk decisions','Ishga qabul, xodim bahosi, kredit va mijozga rad javobi kabi qarorlarni SI mustaqil qabul qilmaydi; yakuniy qaror mas’ul xodimda.','human'],
-      ['Shaffoflik','Mijoz SI chatboti bilan muloqot qilsa, bu haqda ogohlantiriladi; SI yaratgan reklama tasvirlari belgilanadi.','trans'],
-      ['Adolat tekshiruvi','AI systems that affect customers or employees are tested for performance differences across groups at least once a year.','fair'],
-      ['Responsible person and events','AI Responsible Head of the Information Security Department, who is notified within 24 hours of any errors or breaches related to AI.','govern'],
-      ['Xodimlarni o‘qitish','All employees will take a short course on AI literacy and safe use.','govern'],
-      ['Intellektual mulk','SI natijalarida boshqalarning mualliflik huquqi buzilmasligi tekshiriladi; manbalar ko‘rsatiladi.','trans']
+      ['Aim and scope','This policy sets the rules for the use of AI tools (text, image and analysis generators) by employees of “Vodiy Savdo” LLC and applies to all departments.','govern'],
+      ['List of permitted tools','Only AI tools approved by the IT department are used; a new tool undergoes a security check before being connected.','govern'],
+      ['Ban on confidential data','Customers’ personal data, trade secrets, passwords and internal financial reports are not entered into public AI services.','data'],
+      ['Duty to verify results','Any text, figure or conclusion created by AI is a draft. Sending it outside or basing a decision on it without review by the relevant employee is prohibited.','human'],
+      ['High-risk decisions','AI does not independently make decisions such as hiring, staff appraisal, credit or refusing a customer; the final decision rests with the responsible employee.','human'],
+      ['Shaffoflik','When a customer communicates with an AI chatbot, they are warned about it; AI-generated advertising images are labelled.','trans'],
+      ['Fairness check','AI systems that affect customers or employees are checked at least once a year for differences in results between groups.','fair'],
+      ['Responsible person and incidents','The person responsible for AI is the head of the information security department. AI-related errors or leaks are reported to them within 24 hours.','govern'],
+      ['Staff training','All employees take a short course in AI literacy and safe use.','govern'],
+      ['Intellectual property','AI results are checked to ensure they do not infringe others’ copyright; sources are cited.','trans']
     ];
-    var K={govern:'Boshqaruv',data:'Maxfiylik',human:'Human oversight',trans:'Shaffoflik',fair:'Adolat'};
+    var K={govern:'Control',data:'Maxfiylik',human:'Human oversight',trans:'Shaffoflik',fair:'Adolat'};
     var g=w.querySelector('.m11-g'), doc=w.querySelector('.m11-doc'), cov=w.querySelector('.m11-cov');
     B.forEach(function(b,i){var l=document.createElement('label');l.innerHTML='<input type="checkbox" data-i="'+i+'"'+(i<2?' checked':'')+'><span>'+b[0]+'</span>';g.appendChild(l);});
-    function upd(){var t='MAS’ULIYATLI SI FOYDALANISH SIYOSATI (qoralama)\n«Vodiy Savdo» MCHJ\n\n',n=0,c={};
+    function upd(){var t='RESPONSIBLE AI USE POLICY (draft)\n“Vodiy Savdo” LLC\n\n',n=0,c={};
       B.forEach(function(b,i){if(g.querySelector('input[data-i="'+i+'"]').checked){n++;t+=n+'. '+b[0]+'. '+b[1]+'\n\n';c[b[2]]=1;}});
-      if(!n)t+='(bandlarni tanlang)';doc.textContent=t;
+      if(!n)t+='(select the items)';doc.textContent=t;
       var miss=Object.keys(K).filter(function(k){return !c[k];}).map(function(k){return K[k];});
-      cov.innerHTML=miss.length?'Principles not covered: '+miss.join(', '):'✅ All the main principles are covered ('+n+' ta band).';cov.style.color=miss.length?'var(--warn)':'var(--ok)';}
+      cov.innerHTML=miss.length?'⚠ Principles not covered: '+miss.join(', '):'✅ All the main principles are covered ('+n+' clause(s)).';cov.style.color=miss.length?'var(--warn)':'var(--ok)';}
     g.addEventListener('change',upd);upd();
   })();
   </script>
 
   <div class="w-order" data-title="Stages of a responsible AI project" data-desc="Put the steps in the correct order."><script type="application/json">
-  ["Responsible person and register of SI","Impact assessment in advance","Verify and protect data","Tests of accuracy and fairness","Documentation (model of the passport)","Implementation with human supervision","Monitoring and incident response"]
+  ["Responsible person and AI register","Impact assessment in advance","Data checking and protection","Accuracy and fairness testing","Documentation (model card)","Rollout with human oversight","Monitoring and incident response"]
   </script></div>
 
   <div class="w-trials" data-title="Situations: which measure is right?"><script type="application/json">
-  [{"t":"Accountant and reporting","task":"<p>The accountant uploaded the full Excel file (with customer names and accounts) to a public AI chat for analysis of annual financial statements.</p>","predict":{"q":"Which principle was violated first?","o":["Shaffoflik","Privacy and data minimization","Barqarorlik","Hech qaysi"],"a":1},"result":"Maxfiylik buzildi.","why":"Data sent to a public server is out of the organization's control, and we don't need customer names or account numbers for analysis.","more":"Chora: a political ban, an anonymizer, and a proven corporate tool."},
-   {"t":"Adolat ko‘rsatkichi","task":"<p>Recruitment model: 50% of male candidates and 30% of female candidates are moved to the next stage.</p>","predict":{"q":"What's the ratio, and what does it mean?","o":["0,6 signal of need for in-depth investigation","1,67 — hammasi joyida","0,2 — model ideal","Hisoblab bo‘lmaydi"],"a":0},"result":"30 / 50 = 0,6 &lt; 0,8.","why":"A ratio of less than 0.8 by the four-out-of-five rule is a likely bias signal.","more":"This rule is an initial screening tool, not a final judgment."},
-   {"t":"Ovoz klonlash","task":"<p>The accountant was called by the \"director\" and ordered to urgently transfer money to an unknown account.</p>","predict":{"q":"The best course of action?","o":["Immediate transfer Director ' s voice-over","Verify through another channel (return call to specified number, written confirmation)","Ask for advice from the AI panel","Turn off the phone and don't tell anyone"],"a":1},"result":"Second channel authentication.","why":"Voice cloning technologies are available. Two-factor authentication for payments is the most reliable protection.","more":"Such a procedure should be written in advance in the company's policy."}]
+  [{"t":"The accountant and the report","task":"<p>To have the annual financial report analysed, an accountant uploaded the full Excel file (with customer names and account numbers) to a public AI chat.</p>","predict":{"q":"Which principle was violated first of all?","o":["Shaffoflik","Confidentiality and data minimisation","Barqarorlik","None of them"],"a":1},"result":"Confidentiality was violated.","why":"Data sent to a public service leave the organisation’s control. Customer names and account numbers were not even needed for the analysis.","more":"Measures: a ban in the policy, anonymisation, an approved corporate tool."},
+   {"t":"Fairness indicator","task":"<p>A hiring model: 50% of male candidates and 30% of female candidates were passed to the next stage.</p>","predict":{"q":"What is the ratio of the shares and what does it mean?","o":["0.6 — a signal that a closer check is needed","1.67 — everything is fine","0,2 — model ideal","It cannot be computed"],"a":0},"result":"30 / 50 = 0,6 &lt; 0,8.","why":"Under the “four-fifths” rule, a ratio below 0.8 signals possible bias. The cause (data, features, skill differences) is analysed separately.","more":"This rule is an initial screening tool, not a final verdict."},
+   {"t":"Voice cloning","task":"<p>A “director” phoned the accountant and urgently ordered a money transfer to an unknown account. The voice was very similar.</p>","predict":{"q":"What is the right action?","o":["Transfer at once — it is the director’s voice after all","Verify through another channel (call back a known number, written confirmation)","Ask an AI chat for advice","Switch off the phone and tell no one"],"a":1},"result":"Confirm through a second channel.","why":"Voice-cloning technology exists. A two-step confirmation procedure for payments is the most reliable protection.","more":"Such a procedure should be written into company policy in advance."}]
   </script></div>
 </section>
 
@@ -1039,27 +1039,27 @@ code{color:var(--accent)}
     <div><span class="e">📞</span><b>Voice fraud</b>Confirm payments through a second channel.</div>
   </div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
-  [{"s":"The EU's AI Act regulation takes a risk-based approach.","a":true,"e":"There are four levels of risk: prohibited, high, limited, minimal."},
-   {"s":"The UNESCO Recommendation on the Ethics of AI is a binding law for all states.","a":false,"e":"Bu — yumshoq huquq (tavsiya) hujjati; davlatlar uni o‘z qonunchiligida aks ettiradi."},
-   {"s":"A spam filter is typically a high-risk AI system.","a":false,"e":"The human rights impact is small minimal risk."},
-   {"s":"Comparing model outcomes across groups is a simple way to determine bias.","a":true,"e":"For example, the approval rate."},
-   {"s":"Human-in-the-loop Every major decision is validated by a human being.","a":true,"e":"The ultimate level of human control."}]
+  [{"s":"The European Union’s AI Act applies a risk-based approach.","a":true,"e":"Four levels: prohibited, high, limited, minimal risk."},
+   {"s":"UNESCO’s Recommendation on the Ethics of AI is a binding law for all states.","a":false,"e":"It is a soft-law document (a recommendation); states reflect it in their own legislation."},
+   {"s":"A spam filter is usually considered a high-risk AI system.","a":false,"e":"Little effect on human rights — minimal risk."},
+   {"s":"Comparing model results across groups is a simple way to detect bias.","a":true,"e":"For example, the ratio of approval rates."},
+   {"s":"Human-in-the-loop means a person confirms every important decision.","a":true,"e":"The strictest level of human oversight."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 11"><script type="application/json">
-  [{"q":"What is AI governance?","o":["rules, roles, processes and controls throughout the life cycle of an AI.","Code that only programmers can write","Tax rates for SI only","Only purchase of computer equipment"],"a":0,"e":"Governance is a set of technical, organizational and legal aspects."},
-   {"q":"What is the most common source of algorithmic bias?","o":["Discrepancies and historical inequities in training data","The speed of the computer processor","Internet tezligi","Programming language selection"],"a":0,"e":"The model replicates patterns in the data."},
-   {"q":"The approval rate for group A is 50%, and the approval rate for group B is 35%.","o":["0,7","1,43","0,15","0,35"],"a":0,"e":"35 / 50 = 0,7 — 0,8 dan past, tekshiruv signali."},
-   {"q":"How is the risk level determined in a hazard matrix?","o":["Ehtimollik × ta’sir","Xarajat + foyda","Number of employees ÷ number of customers","Only by force of impact"],"a":0,"e":"A two-dimensional estimate shows the priority."},
-   {"q":"Under the AI Act, what is an individual's creditworthiness?","o":["Yuqori xavf","Minimal xavf","Taqiqlangan","Xavf yo‘q"],"a":0,"e":"Significant impact on human life high risk."},
-   {"q":"What is the basic requirement for chatbots?","o":["Whether the user knows that he is interacting with an AI (transparency)","Chatbotni taqiqlash","Notary certification of each answer","Whether the chatbot identifies itself as a human"],"a":0,"e":"Restricted risk obligation to be transparent."},
-   {"q":"What are the four functions of NIST AI RMF?","o":["Govern, Map, Measure and Manage","Plan, Do, Check and Act","Input, Process, Output and Storage","Collect, Clean, Train and Deploy"],"a":0,"e":"Manage, map, measure and take action."},
-   {"q":"Which of the following is an example of a soft law?","o":["Recommendation on the ethics of AI by UNESCO","Jinoyat kodeksi","Soliq kodeksi","Law on the State Budget"],"a":0,"e":"Recommendations are not mandatory, but they're a guideline."},
-   {"q":"What does the principle of data minimization require?","o":["Gathering the minimum data needed for a goal","Compressing and archiving data","Delete the data","Save data only on paper"],"a":0,"e":"Unnecessary information unnecessary risk."},
-   {"q":"What happens when it's implemented in a responsible AI project?","o":["Monitoring and responding to incidents","None Project is over","Delete the model documents","Abolish human control"],"a":0,"e":"The model is obsolete, the errors will continue."}]
+  [{"q":"What does AI governance include?","o":["Rules, roles, processes and control mechanisms throughout the AI life cycle","Only the code that programmers write","Only tax rates for AI","Only the purchase of computer equipment"],"a":0,"e":"Governance is a set of technical, organisational and legal aspects."},
+   {"q":"What is the most common source of algorithmic bias?","o":["Imbalance and historical injustice in the training data","The speed of the computer processor","Internet speed","The choice of programming language"],"a":0,"e":"The model repeats the patterns in the data."},
+   {"q":"The approval rate is 50% in group A and 35% in group B. What is the ratio?","o":["0,7","1,43","0,15","0,35"],"a":0,"e":"35 / 50 = 0.7 — below 0.8, a signal to check."},
+   {"q":"How is the risk level determined in a risk matrix?","o":["Likelihood × impact","Cost + profit","Number of employees ÷ number of customers","By impact strength only"],"a":0,"e":"A two-dimensional assessment shows the priority."},
+   {"q":"Under the AI Act, which level does assessing an individual’s creditworthiness belong to?","o":["High risk","Minimal xavf","Prohibited","No risk"],"a":0,"e":"A significant effect on a person’s life — high risk."},
+   {"q":"What is the main requirement for chatbots?","o":["The user knows they are talking to AI (transparency)","Chatbotni taqiqlash","A notary certifies every answer","The chatbot introduces itself as a human"],"a":0,"e":"Limited risk — a transparency obligation."},
+   {"q":"What are the four functions of the NIST AI RMF?","o":["Govern, Map, Measure, Manage","Plan, Do, Check, Act","Input, Process, Output, Storage","Collect, Clean, Train, Deploy"],"a":0,"e":"Govern, map, measure, take action."},
+   {"q":"Which of the following is an example of soft law?","o":["UNESCO’s Recommendation on the Ethics of AI","Jinoyat kodeksi","Soliq kodeksi","The law on the state budget"],"a":0,"e":"Recommendations are not binding, but they guide."},
+   {"q":"What does the “data minimisation” principle require?","o":["Collecting the least data needed for the purpose","Compressing and archiving data","Deleting the data","Keeping data only on paper"],"a":0,"e":"Unnecessary data means unnecessary risk."},
+   {"q":"What is done in a responsible AI project after deployment?","o":["Monitoring and responding to incidents","Nothing — the project is over","Deleting the model documentation","Abolishing human oversight"],"a":0,"e":"A model ages and errors appear later too — monitoring is continuous."}]
   </script></div>
 </section>
 
@@ -1088,7 +1088,7 @@ code{color:var(--accent)}
     <li>Choose at least one ethical dilemma and justify your solution with arguments from both sides.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment: a fictitious company"><script type="application/json">
-  ["A microfinance organization: AI-based credit scoring and chatbots to customers.","An online store: a system of recommendation and dynamic pricing.","Private clinic: check-in boxes and analysis of medical records.","Recruitment agency: sorting resumes and analyzing interview records.","Insurance company: detecting fraud and assessing damages.","Private university: student work testing and an AI tutor.","Logistics company: tracking drivers and optimizing routes.","Telecom operator: assessing the likelihood of customers leaving and personalizing offers.","Center of public services: automatic redirection of appeals.","Advertising agency: An advertising campaign with images and videos generated by AI.","Farmer farm: crop forecast based on drone and sensor data.","Bank: SI-assistant (RAG) for staff on internal documents ."]
+  ["Microfinance organisation: AI-based credit scoring and a chatbot for customers.","Online shop: a recommendation system and dynamic pricing.","Private clinic: an appointment-booking chatbot and analysis of medical records.","Recruitment agency: screening CVs and analysing interview recordings.","Insurance company: detecting fraud and assessing the amount of damage.","Private university: checking students’ work and an AI tutor.","Logistics company: monitoring drivers and optimising routes.","Telecom operator: rating customers by likelihood of leaving and personal offers.","Government services centre: automatic routing of enquiries.","Advertising agency: a campaign with AI-generated images and videos.","Farm: yield forecasting from drone and sensor data.","Bank: an AI assistant for employees based on internal documents (RAG)."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1432,7 +1432,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

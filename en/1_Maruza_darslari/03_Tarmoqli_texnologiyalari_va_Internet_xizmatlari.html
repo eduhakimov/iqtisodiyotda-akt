@@ -660,16 +660,16 @@ code{color:var(--accent)}
   <p class="lead-p">First try to recall the meaning of the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"Kompyuter tarmog‘i","d":"A collection of computers and devices connected through communication channels to share information and access shared resources."},
-   {"t":"Tugun (node)","d":"Any device that is connected to a network: computer, server, printer, POS-terminal, smartphone, router."},
-   {"t":"Protokol","d":"The set of rules agreed upon by devices for exchanging data: TCP/IP, HTTP, SMTP, DNS."},
-   {"t":"IP-manzil","d":"Tarmoqdagi qurilmaning raqamli manzili. IPv4 ko‘rinishi: <code>192.168.1.15</code> (4 ta son, har biri 0–255)."},
-   {"t":"DNS","d":"Domain Name System — domen nomini (bank.uz) IP-manzilga aylantiruvchi xizmat, Internetning «telefon kitobchasi»."},
-   {"t":"Kommutator (switch)","d":"A device that connects devices within a local area network and routes data to the desired device."},
-   {"t":"Marshrutizator (router)","d":"A device that connects different networks and selects the most appropriate path for packets (e.g., office network Internet)."},
-   {"t":"Topologiya","d":"Schematic of network nodes and communication lines: chain, star, ring, mesh."},
-   {"t":"Provayder (ISP)","d":"An Internet Service Provider is an organization or company that connects people to the internet."},
-   {"t":"O‘tkazuvchanlik (bandwidth)","d":"Kanal orqali vaqt birligida uzatiladigan ma’lumot hajmi: Mbit/s, Gbit/s. 1 bayt = 8 bit!"}
+   {"t":"Computer network","d":"A set of computers and devices connected by communication channels to exchange data and share resources."},
+   {"t":"Tugun (node)","d":"Any device connected to a network: computer, server, printer, POS terminal, smartphone, router."},
+   {"t":"Protokol","d":"A set of agreed rules by which devices exchange data: TCP/IP, HTTP, SMTP, DNS."},
+   {"t":"IP-manzil","d":"The numeric address of a device on a network. In IPv4 it looks like <code>192.168.1.15</code> (4 numbers, each 0–255)."},
+   {"t":"DNS","d":"Domain Name System — a service that turns a domain name (bank.uz) into an IP address, the “phone book” of the Internet."},
+   {"t":"Switch","d":"A device that connects devices within a local network and forwards data to the right one."},
+   {"t":"Marshrutizator (router)","d":"A device that connects different networks and chooses the best path for packets (for example, office network ↔ Internet)."},
+   {"t":"Topologiya","d":"The layout of network nodes and communication links: bus, star, ring, fully connected (mesh)."},
+   {"t":"Internet service provider (ISP)","d":"Internet Service Provider — a company that connects organisations and households to the Internet."},
+   {"t":"Bandwidth (bandwidth)","d":"The amount of data sent over a channel per unit of time: Mbit/s, Gbit/s. 1 byte = 8 bits!"}
   ]
   </script></div>
 </section>
@@ -742,10 +742,10 @@ code{color:var(--accent)}
     }
     function draw(){
       var g=build(), h='', i;
-      if(g.t==='bus') h+='<text x="280" y="160" text-anchor="middle" font-size="12" style="fill:var(--text-2)">Stretch over the main cable segments</text>';
-      g.E.forEach(function(e,k){ var a=g.P[e[0]], b=g.P[e[1]], br=bE[g.t+k]; h+='<line class="m03-e" data-k="'+k+'" x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'" stroke-width="'+(g.t==='bus'?7:4)+'" stroke-linecap="round" style="stroke:'+(br?'var(--bad)':'var(--accent)')+';opacity:'+(br?.9:.75)+'" '+(br?'stroke-dasharray="6 6"':'')+'><title>Kabel: bosib uzish/ulash</title></line>'; });
-      g.P.forEach(function(p,k){ var dn=bN[g.t+k]; if(p.sw) h+='<g class="m03-n" data-n="'+k+'"><rect x="'+(p.x-34)+'" y="'+(p.y-18)+'" width="68" height="36" rx="8" style="fill:'+(dn?'rgba(251,113,133,.35)':'var(--surface-2)')+';stroke:'+(dn?'var(--bad)':'var(--accent-2)')+'" stroke-width="2"/><text x="'+p.x+'" y="'+(p.y+5)+'" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--text)">'+(dn?'✕ switch':'switch')+'</text><title>Switching: print/write</title></g>';
-        else h+='<g class="m03-n" data-n="'+k+'"><circle cx="'+p.x+'" cy="'+p.y+'" r="20" style="fill:'+(dn?'rgba(251,113,133,.35)':'var(--surface)')+';stroke:'+(dn?'var(--bad)':'var(--accent)')+'" stroke-width="2"/><text x="'+p.x+'" y="'+(p.y+5)+'" text-anchor="middle" font-size="14">'+(dn?'✕':'🖥')+'</text><text x="'+p.x+'" y="'+(p.y+36)+'" text-anchor="middle" font-size="11" style="fill:var(--text-2)">PC'+(k+1)+'</text><title>Computer: printing / writing</title></g>'; });
+      if(g.t==='bus') h+='<text x="280" y="160" text-anchor="middle" font-size="12" style="fill:var(--text-2)">Click the segments of the backbone cable to cut them</text>';
+      g.E.forEach(function(e,k){ var a=g.P[e[0]], b=g.P[e[1]], br=bE[g.t+k]; h+='<line class="m03-e" data-k="'+k+'" x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'" stroke-width="'+(g.t==='bus'?7:4)+'" stroke-linecap="round" style="stroke:'+(br?'var(--bad)':'var(--accent)')+';opacity:'+(br?.9:.75)+'" '+(br?'stroke-dasharray="6 6"':'')+'><title>Cable: click to cut/connect</title></line>'; });
+      g.P.forEach(function(p,k){ var dn=bN[g.t+k]; if(p.sw) h+='<g class="m03-n" data-n="'+k+'"><rect x="'+(p.x-34)+'" y="'+(p.y-18)+'" width="68" height="36" rx="8" style="fill:'+(dn?'rgba(251,113,133,.35)':'var(--surface-2)')+';stroke:'+(dn?'var(--bad)':'var(--accent-2)')+'" stroke-width="2"/><text x="'+p.x+'" y="'+(p.y+5)+'" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--text)">'+(dn?'✕ switch':'switch')+'</text><title>Switch: click to turn off/on</title></g>';
+        else h+='<g class="m03-n" data-n="'+k+'"><circle cx="'+p.x+'" cy="'+p.y+'" r="20" style="fill:'+(dn?'rgba(251,113,133,.35)':'var(--surface)')+';stroke:'+(dn?'var(--bad)':'var(--accent)')+'" stroke-width="2"/><text x="'+p.x+'" y="'+(p.y+5)+'" text-anchor="middle" font-size="14">'+(dn?'✕':'🖥')+'</text><text x="'+p.x+'" y="'+(p.y+36)+'" text-anchor="middle" font-size="11" style="fill:var(--text-2)">PC'+(k+1)+'</text><title>Computer: click to turn off/on</title></g>'; });
       svg.innerHTML=h;
       var adj={}; for(i=0;i<g.P.length;i++) adj[i]=[];
       g.E.forEach(function(e,k){ if(bE[g.t+k]||bN[g.t+e[0]]||bN[g.t+e[1]]) return; adj[e[0]].push(e[1]); adj[e[1]].push(e[0]); });
@@ -756,11 +756,11 @@ code{color:var(--accent)}
       w.querySelector('.m03-kc').textContent=kc+(g.t==='bus'?' segment':'')+(g.t==='mesh'?' = n(n−1)/2':'');
       w.querySelector('.m03-kp').textContent=ok+' / '+tot;
       var brk=Object.keys(bE).filter(function(k){ return bE[k]&&k.indexOf(g.t)===0; }).length+Object.keys(bN).filter(function(k){ return bN[k]&&k.indexOf(g.t)===0; }).length;
-      var X={star:'Arzon va oson kengaytiriladi; bitta kabel uzilsa faqat bitta kompyuter uziladi. Lekin switch ishdan chiqsa — butun tarmoq to‘xtaydi (yagona nosozlik nuqtasi). Ofislarda eng ko‘p ishlatiladi.',
-             bus:'It\'s the smallest cable, but if you cut off one segment of a highway, it splits the network in two.',
-             ring:'Every computer has two paths: one that doesn\'t shut down the network, and one that does.',
-             mesh:'Eng ishonchli: ko‘p uzilishga chidaydi. Lekin kabel soni n(n−1)/2 — tez o‘sadi. Bank va provayderlarning magistral tarmoqlarida qisman qo‘llanadi.'};
-      w.querySelector('.m03-kx').textContent=(brk?(ok===tot?'✅ Everyone is connected despite their disability. ':'⚠ '+(tot-ok)+' The couple lost contact. ')+'':'Tap the cable or device. ')+X[g.t];
+      var X={star:'Cheap and easy to expand; if one cable breaks, only one computer is disconnected. But if the switch fails, the whole network stops (a single point of failure). The most widely used in offices.',
+             bus:'Uses the least cable, but if one segment of the backbone breaks, the network splits in two. Today it is mainly a historical topology.',
+             ring:'Every computer has two paths: one break does not stop the network, but a second one does.',
+             mesh:'The most reliable: it survives many breaks. But the number of cables is n(n−1)/2 and grows fast. Partly used in the backbone networks of banks and providers.'};
+      w.querySelector('.m03-kx').textContent=(brk?(ok===tot?'✅ Despite the fault, everyone is still connected. ':'⚠ '+(tot-ok)+' pair(s) lost the connection. ')+'':'Click a cable or a device. ')+X[g.t];
     }
     svg.addEventListener('click',function(e){ var t=T.value, l=e.target.closest('.m03-e'), n=e.target.closest('.m03-n'); if(l){ var k=t+l.getAttribute('data-k'); bE[k]=!bE[k]; } else if(n){ var m=t+n.getAttribute('data-n'); bN[m]=!bN[m]; } else return; draw(); });
     T.addEventListener('change',draw);
@@ -770,9 +770,9 @@ code{color:var(--accent)}
   })();
   </script>
   <div class="w-trials" data-title="Experiment in the simulator: make a prediction"><script type="application/json">
-  [{"t":"Yulduzning yuragi","task":"<p>In the topology of Yulduz <b>switch</b>You can click on it.</p>","predict":{"q":"How many pairs will stay in touch (6 computers)?","o":["15 / 15","10 / 15","0 / 15","5 / 15"],"a":2},"result":"<b>0 / 15</b> The entire network crashed.","why":"All routes go through the switch, so important offices have a back-up switch or secondary route."},
-   {"t":"One break in the loop","task":"<p>Select a circle and <b>one</b> Push the cable.</p>","predict":{"q":"Natija?","o":["Everybody stays in touch","Split the network in half","Hamma uziladi","Disconnect only 1 computer"],"a":0},"result":"15 / 15 — hamma aloqada.","why":"Now the second cable splits into two along that line."},
-   {"t":"How much does the mesh cost?","task":"<p>Select Fully Connected and increase the number of computers by 9.</p>","predict":{"q":"Kabellar soni?","o":["9","18","36","81"],"a":2},"result":"<b>36</b> = 9·8/2","why":"Har bir juftlik alohida kabel: n(n−1)/2. 100 ta kompyuter uchun 4950 ta kabel — shuning uchun to‘liq mesh faqat bir necha muhim tugun orasida quriladi."}]
+  [{"t":"The heart of the star","task":"<p>In the “star” topology, click the <b>switch</b> in the centre.</p>","predict":{"q":"How many pairs stay connected (6 computers)?","o":["15 / 15","10 / 15","0 / 15","5 / 15"],"a":2},"result":"<b>0 / 15</b> — the whole network stopped.","why":"All paths go through the switch. That is why important offices keep a spare switch or a second connection path."},
+   {"t":"One break in a ring","task":"<p>Choose “Ring” and click <b>one</b> cable.</p>","predict":{"q":"Natija?","o":["Everyone stays connected","The network splits in two","Everyone is disconnected","Only 1 computer is disconnected"],"a":0},"result":"15 / 15 — everyone is connected.","why":"In a ring every computer has a path from two sides. Now cut a second cable too — the network splits in two."},
+   {"t":"What does a mesh cost?","task":"<p>Choose “Fully connected” and increase the number of computers to 9.</p>","predict":{"q":"Number of cables?","o":["9","18","36","81"],"a":2},"result":"<b>36</b> = 9·8/2","why":"A separate cable for each pair: n(n−1)/2. For 100 computers that is 4950 cables, so a full mesh is built only between a few important nodes."}]
   </script></div>
 
   <h3>TCP/IP: the “language” of the network</h3>
@@ -824,28 +824,28 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m03-pay'); if(!w) return;
-    var N=[['📱','Ilova',20],['📶','Wi‑Fi / 4G',115],['🌐','Provayder',210],['📖','DNS',305],['🔀','Internet',400],['🖧','To‘lov servisi',495],['🏦','Protsessing + bank',600]];
+    var N=[['📱','App',20],['📶','Wi‑Fi / 4G',115],['🌐','Provider',210],['📖','DNS',305],['🔀','Internet',400],['🖧','Payment service',495],['🏦','Protsessing + bank',600]];
     var S=[
-      [0,'<b>1. Ilova.</b> You scan the QR code and click Payment. The app generates a query: amount, vendor ID, and your card number. <b>the token</b> (not the card number itself).'],
-      [3,'<b>The second is DNA.</b> The application knows the domain name of the billing server, but not its IP address. The DNS server converts the name to an IP address much like finding a number in a phone book.'],
-      [1,'<b>3. the input network.</b> The request is split into packets and sent through a Wi-Fi router or mobile carrier base station, where radio waves and cable are used (channel/physical layer).'],
-      [2,'<b>4. the Provider.</b> An Internet service provider (ISP) sends packets over its network to the external Internet.'],
-      [4,'<b>5. the Internet.</b> Routers forward each packet to the next button by IP address. Packets can go from different paths TCP collects them in order at the destination.'],
-      [5,'<b>6 A payment service.</b> The Question <b>HTTPS</b> The server verifies the request and passes it on to the card system.'],
-      [6,'<b>7 Processing and banking.</b> A card processing center sends a request to the bank that issued your card, which checks the balance and limits of the transaction. <b>authorization</b> (granting or refusing permission).'],
-      [0,'<b>The answer is 8.</b> The successful response comes back the other way: a check in an app, confirmation from a vendor, or you get a text message or push notification - all usually within a second or two. ✅']
+      [0,'<b>1. The app.</b> You scan the QR code and tap “Pay”. The app prepares a request: the amount, the seller’s identifier and the <b>token</b> of your card (not the card number itself).'],
+      [3,'<b>2. DNS.</b> The app knows the domain name of the payment server but not its IP address. The DNS server turns the name into an IP address — like finding a number in a phone book.'],
+      [1,'<b>3. Access network.</b> The request is split into packets and sent via a Wi‑Fi router or a mobile operator’s base station. Radio waves and cables work here (link/physical layer).'],
+      [2,'<b>4. Provider.</b> The Internet service provider (ISP) sends the packets through its network out to the Internet.'],
+      [4,'<b>5. Internet.</b> Routers pass each packet to the next node by its IP address. Packets may take different routes — at the destination TCP puts them back in order.'],
+      [5,'<b>6. Payment service.</b> The request arrives over <b>HTTPS</b> (TLS encryption): anyone who intercepts it on the way cannot read it. The server checks the request and passes it to the card system.'],
+      [6,'<b>7. Processing and bank.</b> The card processing centre sends the request to the bank that issued your card. The bank checks the balance and limits and performs <b>authorisation</b> of the transaction (approves or declines it).'],
+      [0,'<b>8. Response.</b> The “Successful” reply travels back the same way: a receipt in the app, confirmation for the seller, an SMS or push notification for you. All this usually takes a second or two. ✅']
     ];
     var h='';
     for(var i=0;i<N.length-1;i++) h+='<line class="m03-ar" data-a="'+i+'" x1="'+(N[i][2]+84)+'" y1="85" x2="'+(N[i+1][2]+4)+'" y2="85" stroke-width="3" style="stroke:var(--accent)" marker-end="url(#m03-ah)"/>';
     N.forEach(function(n,i){ h+='<g class="m03-nd" data-i="'+i+'"><rect x="'+n[2]+'" y="50" width="84" height="70" rx="12" style="fill:var(--surface);stroke:var(--line-2)" stroke-width="1.5"/><text x="'+(n[2]+42)+'" y="82" text-anchor="middle" font-size="22">'+n[0]+'</text><text x="'+(n[2]+42)+'" y="106" text-anchor="middle" font-size="11" style="fill:var(--text)">'+n[1]+'</text></g>'; });
-    w.querySelector('svg').innerHTML='<defs><marker id="m03-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--accent)"/></marker></defs>'+h+'<text x="350" y="150" text-anchor="middle" font-size="12" style="fill:var(--text-2)">so‘rov →  · ·  ← javob</text>';
+    w.querySelector('svg').innerHTML='<defs><marker id="m03-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--accent)"/></marker></defs>'+h+'<text x="350" y="150" text-anchor="middle" font-size="12" style="fill:var(--text-2)">request →  · ·  ← response</text>';
     var k=0, tm=null;
     function show(){ var s=S[k]; w.querySelector('.m03-st').innerHTML=s[1]; w.querySelector('.m03-c').textContent=(k+1)+' / '+S.length;
       Array.prototype.forEach.call(w.querySelectorAll('.m03-nd'),function(g){ g.classList.toggle('on',+g.getAttribute('data-i')===s[0]); });
       var reach=[0,0,1,2,3,4,5,6][k]; Array.prototype.forEach.call(w.querySelectorAll('.m03-ar'),function(a){ a.classList.toggle('on',k>=2&&k<7&&+a.getAttribute('data-a')<reach||k===7); }); }
     w.querySelector('.m03-nx').addEventListener('click',function(){ if(k<S.length-1){ k++; show(); } });
     w.querySelector('.m03-pv').addEventListener('click',function(){ if(k>0){ k--; show(); } });
-    w.querySelector('.m03-au').addEventListener('click',function(){ if(tm){ clearInterval(tm); tm=null; this.textContent='▶▶ Automatic'; return; } var b=this; b.textContent='⏸ To‘xtatish'; k=0; show(); tm=setInterval(function(){ if(k>=S.length-1){ clearInterval(tm); tm=null; b.textContent='▶▶ Automatic'; return; } k++; show(); },2600); });
+    w.querySelector('.m03-au').addEventListener('click',function(){ if(tm){ clearInterval(tm); tm=null; this.textContent='▶▶ Automatic'; return; } var b=this; b.textContent='⏸ Stop'; k=0; show(); tm=setInterval(function(){ if(k>=S.length-1){ clearInterval(tm); tm=null; b.textContent='▶▶ Automatic'; return; } k++; show(); },2600); });
     show();
   })();
   </script>
@@ -859,7 +859,7 @@ code{color:var(--accent)}
     <li><b>Internet of Things (IoT)</b>: sensors and devices exchange data automatically with each other and with a server: warehouse temperature, irrigation, meters.</li>
   </ul>
   <div class="w-match" data-title="Situation and technology"><script type="application/json">
-  [["The accountant should be able to securely connect from home to the 1C database on the enterprise server","VPN"],["The temperature of the refrigerator in the warehouse should be sent automatically to the server","Internet of Things (IoT)"],["Dealers should see the status of their orders","Extranet"],["12 computers and printers need to be connected in one office","LAN (topology of the star)"],["14 branches in the regions to be linked with headquarters","Korporativ WAN"]]
+  [["An accountant needs to connect securely from home to the 1C database on the company server","VPN"],["The temperature of the warehouse refrigerator must be sent to the server automatically","Internet of Things (IoT)"],["Dealers need to see the status of their orders","Extranet"],["12 computers and a printer in one office need to be connected","LAN (star topology)"],["14 branches in the regions need to be connected with the head office","Korporativ WAN"]]
   </script></div>
 </section>
 
@@ -912,19 +912,19 @@ code{color:var(--accent)}
     function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
     function go(){
       var s=I.value.trim(), p=w.querySelector('.m03-p'), m=w.querySelector('.m03-w'), u, W=[];
-      try{ u=new URL(s); }catch(e){ p.innerHTML='<span>The error</span><span>This is not a complete URL.It must start with protocol: <code>https://</code></span>'; m.innerHTML=''; return; }
+      try{ u=new URL(s); }catch(e){ p.innerHTML='<span>Error</span><span>This is not a complete URL. It must start with a protocol: <code>https://</code></span>'; m.innerHTML=''; return; }
       var host=u.hostname, isIP=/^[0-9.]+$/.test(host), parts=isIP?[host]:host.split('.'), tld=parts.length>1?parts[parts.length-1]:'', reg=parts.length>1?parts.slice(-2).join('.'):host;
       var q=[]; u.searchParams.forEach(function(v,k){ q.push(esc(k)+' = '+esc(v)); });
-      var rows=[['Protokol',u.protocol.replace(':','')],['Foydalanuvchi qismi',u.username?u.username+'@':'—'],['Host (full domain)',host],['Asosiy domen',reg],['The top level domain (TLD)',tld?'.'+tld:'—'],['Port',u.port||(u.protocol==='https:'?'443 (standart)':u.protocol==='http:'?'80 (standart)':'—')],['Yo‘l (path)',u.pathname],['So‘rov parametrlari',q.length?q.join('<br>'):'—'],['Fragment (#)',u.hash||'—']];
-      p.innerHTML=rows.map(function(r){ return '<span>'+r[0]+'</span><span><code>'+(r[0]==='So‘rov parametrlari'?r[1]:esc(r[1]))+'</code></span>'; }).join('');
-      if(u.protocol==='http:') W.push(['b','HTTP Unencrypted connection. Never enter your password or credit card details on such a page.']);
-      if(u.protocol==='https:') W.push(['g','The HTTPS connection is encrypted, but it doesn\'t guarantee the authenticity of your site: fraudsters use HTTPS too!']);
-      if(u.username) W.push(['b','The part before the sign @ ('+esc(u.username)+') is just a username. The browser actually sends ('+esc(host)+'That\'s a classic trick!']);
-      if(isIP) W.push(['b','An IP address official bank or store site instead of a domain doesn\'t look like this.']);
-      if(parts.length>=4) W.push(['b','The domain is very multi-part. The main domain the last two parts:'+esc(reg)+'». «'+esc(parts.slice(0,-2).join('.'))+'It\'s just the subdomain, which anyone can put on.']);
-      if(host.indexOf('xn--')>=0) W.push(['b','Punycode (xn--) may have other alphabetic letters that are similar to the Latin alphabet.']);
-      if(/login|verify|tasdiq|karta|parol/i.test(u.pathname+host)&&parts.length>=3&&tld!=='uz') W.push(['b','The words login/confirmation/card in the address and a foreign domain zone are typical of phishing.']);
-      if(W.length===1&&u.protocol==='https:') W.push(['g','The same thing: check the domain name alphabetically and open the link by typing it yourself instead of from a message.']);
+      var rows=[['Protokol',u.protocol.replace(':','')],['The user part',u.username?u.username+'@':'—'],['Host (full domain)',host],['Main domain',reg],['Top level (TLD)',tld?'.'+tld:'—'],['Port',u.port||(u.protocol==='https:'?'443 (default)':u.protocol==='http:'?'80 (default)':'—')],['Path',u.pathname],['Query parameters',q.length?q.join('<br>'):'—'],['Fragment (#)',u.hash||'—']];
+      p.innerHTML=rows.map(function(r){ return '<span>'+r[0]+'</span><span><code>'+(r[0]==='Query parameters'?r[1]:esc(r[1]))+'</code></span>'; }).join('');
+      if(u.protocol==='http:') W.push(['b','HTTP — an unencrypted connection. Never enter a password or card details on such a page.']);
+      if(u.protocol==='https:') W.push(['g','HTTPS — the connection is encrypted. But this does not guarantee the site is “honest”: fraudsters use HTTPS too!']);
+      if(u.username) W.push(['b','The part before the “@” sign ('+esc(u.username)+') is just a “user name”. In fact the browser goes to the address after the “@” ('+esc(host)+'). A classic trick!']);
+      if(isIP) W.push(['b','An IP address instead of a domain — official bank or shop websites do not look like this.']);
+      if(parts.length>=4) W.push(['b','The domain has too many parts. The main domain is the last two parts: “'+esc(reg)+'». «'+esc(parts.slice(0,-2).join('.'))+'” is only a subdomain, and anyone can set it.']);
+      if(host.indexOf('xn--')>=0) W.push(['b','Punycode (xn--) — these may be letters of another alphabet that look like Latin ones.']);
+      if(/login|verify|tasdiq|karta|parol/i.test(u.pathname+host)&&parts.length>=3&&tld!=='uz') W.push(['b','The words “login/confirm/card” in the address and an unfamiliar domain zone are typical signs of phishing.']);
+      if(W.length===1&&u.protocol==='https:') W.push(['g','No serious suspicious sign was found. Still, check the domain name letter by letter and open the link by typing it yourself, not from a message.']);
       m.innerHTML=W.map(function(x){ return '<li class="'+x[0]+'">'+x[1]+'</li>'; }).join('');
     }
     I.addEventListener('input',go);
@@ -945,9 +945,9 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout tip"><span class="ct">Information hygiene</span><p>Take statistics and regulatory documents from primary sources: laws from <b>lex.uz</b>, government decisions from <b>gov.uz</b>, official statistics from the website of the state statistics body. Do not treat a “screenshot” on social media as a source.</p></div>
   <div class="w-quiz" data-title="Internet services: quick test"><script type="application/json">
-  [{"q":"E-mail from <b>to send</b> What protocol will be used for this?","o":["SMTP","IMAP","HTTP","DNS"],"a":0,"e":"SMTP — Simple Mail Transfer Protocol; IMAP/POP3 — qabul qilish uchun."},
-   {"q":"Faqat lex.uz saytidan «elektron tijorat» haqida qidirish uchun so‘rov qaysi?","o":["<code>elektron tijorat site:lex.uz</code>","<code>elektron tijorat filetype:lex.uz</code>","<code>\"lex.uz\" -elektron</code>","<code>elektron OR lex.uz</code>"],"a":0,"e":"site: restricts the search to a single site."},
-   {"q":"<code>https://example.uz@203.0.113.7/pay</code> havolasi aslida qayerga olib boradi?","o":["203.0.113.7 manzilidagi serverga","example.uz saytiga","Nowhere error","Bank ilovasiga"],"a":0,"e":"«@» dan oldingi qism foydalanuvchi nomi sifatida qaraladi; haqiqiy xost — «@» dan keyingi qism."}]
+  [{"q":"Which protocol is used to <b>send</b> an e-mail?","o":["SMTP","IMAP","HTTP","DNS"],"a":0,"e":"SMTP — Simple Mail Transfer Protocol; IMAP/POP3 are for receiving."},
+   {"q":"Which query searches for “electronic commerce” only on the lex.uz website?","o":["<code>elektron tijorat site:lex.uz</code>","<code>elektron tijorat filetype:lex.uz</code>","<code>\"lex.uz\" -elektron</code>","<code>elektron OR lex.uz</code>"],"a":0,"e":"The site: operator limits the search to one website."},
+   {"q":"Where does the link <code>https://example.uz@203.0.113.7/pay</code> actually lead?","o":["203.0.113.7 manzilidagi serverga","example.uz saytiga","Nowhere — it is an error","Bank ilovasiga"],"a":0,"e":"The part before “@” is treated as a user name; the real host is the part after “@”."}]
   </script></div>
 </section>
 
@@ -979,23 +979,23 @@ code{color:var(--accent)}
     <div><span class="e">🎓</span><b>University Wi‑Fi</b>Campus LAN: you, the library server and the electronic gradebook are on one network.</div>
   </div>
   <div class="w-match" data-title="Concept and definition"><script type="application/json">
-  [["LAN","Local network inside a building or office"],["WAN","Broad regional network across cities and countries"],["DNS","Converts domain name to IP address"],["Router","Connects multiple networks and selects a packet path"],["Intranet","Only for employees of the enterprise"],["HTTPS","Encrypted connection between the browser and site"]]
+  [["LAN","A local network inside a building or office"],["WAN","A wide area network across cities and countries"],["DNS","Turns a domain name into an IP address"],["Router","Connects different networks and chooses the packet route"],["Intranet","An internal network for company employees only"],["HTTPS","An encrypted connection between a browser and a website"]]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 3"><script type="application/json">
-  [{"q":"What type of computer network is in the bank branch building?","o":["LAN","WAN","PAN","MAN"],"a":0,"e":"A network within a building is a local area network."},
-   {"q":"The network connecting 14 regional branches of the bank with its head office...","o":["WAN","LAN","PAN","Intranet emas"],"a":0,"e":"A wide area network WAN."},
-   {"q":"In which topology does a central unit fail, and the entire network fails?","o":["Yulduz","Ring","To‘liq bog‘langan","Hech birida"],"a":0,"e":"All communication on the star is through a central switch."},
-   {"q":"How many cables do you need to connect 8 computers in a fully meshed topology?","o":["28","8","16","64"],"a":0,"e":"n(n−1)/2 = 8·7/2 = 28."},
-   {"q":"A service that converts a domain name to an IP address?","o":["DNS","SMTP","FTP","VPN"],"a":0,"e":"Domain name system."},
-   {"q":"What is used to secure the employee's connection from home to the enterprise network?","o":["VPN","FTP","Bluetooth","POP3"],"a":0,"e":"A VPN creates an encrypted tunnel."},
-   {"q":"The part of the corporate network that is partially open to suppliers...","o":["Extranet","Intranet","Internet","PAN"],"a":0,"e":"Extranet Controlled access for outside partners."},
-   {"q":"At 100 Mbit/s, how many seconds would it take to load a 50 MB file ideally?","o":["4 s","0,5 s","50 s","8 s"],"a":0,"e":"50 MB × 8 = 400 Mbit; 400 / 100 = 4 s."},
-   {"q":"In the TCP/IP model, which layer is the IP protocol?","o":["The network (internet) layer","Amaliy qatlam","Transport qatlami","Fizik qatlam"],"a":0,"e":"IP addresses and routing."},
-   {"q":"<code>http://bank.uz.karta-tasdiq.example/login</code> havolasining asosiy domeni qaysi?","o":["karta-tasdiq.example","bank.uz","bank.uz.karta-tasdiq","login"],"a":0,"e":"Asosiy domen — oxirgi ikki qism. «bank.uz» bu yerda shunchaki subdomen."}]
+  [{"q":"Which type is the network of computers in a bank branch building?","o":["LAN","WAN","PAN","MAN"],"a":0,"e":"A network inside one building is a local network."},
+   {"q":"The network connecting a bank’s 14 regional branches with its head office is…","o":["WAN","LAN","PAN","Not an intranet"],"a":0,"e":"A network covering a large area is a WAN."},
+   {"q":"In which topology does the whole network stop if the central device fails?","o":["Star","Ring","Full mesh","None of them"],"a":0,"e":"In a star all communication goes through the central switch."},
+   {"q":"How many cables are needed to connect 8 computers in a fully connected (mesh) topology?","o":["28","8","16","64"],"a":0,"e":"n(n−1)/2 = 8·7/2 = 28."},
+   {"q":"Which service turns a domain name into an IP address?","o":["DNS","SMTP","FTP","VPN"],"a":0,"e":"Domain Name System."},
+   {"q":"What is used so that an employee can connect securely to the company network from home?","o":["VPN","FTP","Bluetooth","POP3"],"a":0,"e":"VPN creates an encrypted tunnel."},
+   {"q":"The part of a corporate network partly opened to suppliers is…","o":["Extranet","Intranet","Internet","PAN"],"a":0,"e":"An extranet is controlled access for external partners."},
+   {"q":"In ideal conditions, roughly how many seconds does it take to download a 50 MB file at 100 Mbit/s?","o":["4 s","0,5 s","50 s","8 s"],"a":0,"e":"50 MB × 8 = 400 Mbit; 400 / 100 = 4 s."},
+   {"q":"In the TCP/IP model, at which layer is the IP protocol?","o":["Network (internet) layer","Application layer","Transport qatlami","Physical layer"],"a":0,"e":"IP is responsible for addressing and routing."},
+   {"q":"What is the main domain of the link <code>http://bank.uz.karta-tasdiq.example/login</code>?","o":["karta-tasdiq.example","bank.uz","bank.uz.karta-tasdiq","login"],"a":0,"e":"The main domain is the last two parts. Here «bank.uz» is just a subdomain."}]
   </script></div>
 </section>
 
@@ -1020,7 +1020,7 @@ code{color:var(--accent)}
   <p>The independent work assignment from the course syllabus (6 hours): <b>“Study the use of computer networks in the economy. Task: 1. Compare the concepts of LAN, MAN, WAN and the Internet. 2. Show the main components of computer networks as a diagram. 3. Identify at least 10 types of Internet services. 4. Put their uses in the economy into a table. 5. Develop an ‘Internet infrastructure’ model for a chosen company. 6. Identify at least 5 network security threats and write down measures to prevent them.”</b></p>
   <p>For item 5, take your company according to your variant. The model should show: buildings and branches, LAN topology, the method of connecting to the Internet, Wi‑Fi (separate for staff and guests), servers or cloud services, VPN, a backup communication channel and security tools.</p>
   <div class="w-variant" data-title="Individual assignment: a company"><script type="application/json">
-  ["City branch of a commercial bank (15 workplaces, 2 ATMs).","A chain of supermarkets (3 shops, a central warehouse).","Private clinic (registry, 10 rooms of doctors, laboratory)","A logistics company (office, warehouse and 25 trucks).","The hotel has 40 rooms, a restaurant and reception.","The college has 5 computer classes, a library and administration.","Sewing factory (manufacturing workshop, warehouse, sales department).","IT outsourcing startup (20 employees, hybrid mode of work).","Insurance company (head office and 4 regional offices).","A farmer's farm (hot shops, cold storage, office).","A car showroom and service center (exhibition hall, workshop, warehouse).","Online shop (office, call-center, delivery service) is also available."]
+  ["A city branch of a commercial bank (15 workstations, 2 ATMs).","A supermarket chain (3 stores, a central warehouse).","A private clinic (reception, 10 doctors’ rooms, a laboratory).","A logistics company (office, warehouse, 25 trucks).","A hotel (40 rooms, restaurant, reception).","A college (5 computer classrooms, library, administration).","A garment factory (production workshop, warehouse, sales department).","An IT outsourcing startup (20 employees, hybrid work).","An insurance company (head office and 4 regional representative offices).","A farm (greenhouses, refrigerated warehouse, office).","A car dealership and service centre (showroom, workshop, warehouse).","An online shop (office, call centre, delivery service)."]
   </script></div>
   <div class="table-wrap"><div class="cap">Evaluation criteria</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1252,7 +1252,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1363,7 +1363,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

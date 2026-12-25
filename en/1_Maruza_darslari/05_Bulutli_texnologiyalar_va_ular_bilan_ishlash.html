@@ -660,16 +660,16 @@ code{color:var(--accent)}
   <p class="lead-p">First try to recall the meaning of the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"Cloud technologies (cloud computing) are being developed .","d":"A model in which computing resources (servers, memory, network, applications) are provided on-demand over the Internet based on usage."},
-   {"t":"Cloud provider","d":"A company that owns data centers and leases their resources to customers as a service."},
-   {"t":"Data center","d":"It's a dedicated building that houses thousands of servers, storage systems, backup power and cooling systems."},
-   {"t":"IaaS (Infrastructure as a Service)","d":"Infratuzilma xizmat sifatida: virtual serverlar, disklar, tarmoq ijaraga olinadi; OT va dasturlarni mijoz o‘zi boshqaradi."},
-   {"t":"PaaS (Platform as a Service)","d":"Platform as a service: an environment ready for developers (OT, database, launch tools) application code and data clients only."},
-   {"t":"SaaS (Software as a Service)","d":"Software as a service: use of the ready-made application on a subscription basis via browser or mobile app (Google Docs, Microsoft 365, online accounting)."},
-   {"t":"Virtualizatsiya","d":"A technology for running multiple independent virtual machines on a single physical server."},
-   {"t":"CAPEX and OPEX","d":"CAPEX capital expenditure (a one-time purchase of a device), OPEX operational expenditure (monthly rent, subscription) and the cloud converts CAPEX into OPEX."},
-   {"t":"Masshtablanuvchanlik (scalability)","d":"The ability to rapidly increase resources when the load increases and decrease them when it decreases."},
-   {"t":"Shared responsibility model","d":"Cloud security is shared between the provider and customer: the provider cloud's security, the customer cloud data and access rights."}
+   {"t":"Cloud computing","d":"A model in which computing resources (servers, storage, network, software) are provided over the Internet on demand and according to the amount used."},
+   {"t":"Cloud provider","d":"A company that owns data centres and rents out its resources to clients as a service."},
+   {"t":"Data center","d":"A special building housing thousands of servers, storage systems, backup power and cooling systems."},
+   {"t":"IaaS (Infrastructure as a Service)","d":"Infrastructure as a service: virtual servers, disks and network are rented; the client manages the OS and software."},
+   {"t":"PaaS (Platform as a Service)","d":"Platform as a service: a ready environment for developers (OS, database, deployment tools) — only the application code and data belong to the client."},
+   {"t":"SaaS (Software as a Service)","d":"Software as a service: using a ready application through a browser or mobile app by subscription (Google Docs, Microsoft 365, online accounting)."},
+   {"t":"Virtualizatsiya","d":"The technology of running several independent “virtual machines” on one physical server. The technical basis of the cloud."},
+   {"t":"CAPEX and OPEX","d":"CAPEX is capital expenditure (a one-off purchase of equipment), OPEX is operating expenditure (monthly rent, subscription). The cloud turns CAPEX into OPEX."},
+   {"t":"Scalability","d":"The ability to quickly add resources when the load grows and reduce them when it falls."},
+   {"t":"Shared responsibility model","d":"Cloud security is divided between the provider and the client: the provider handles security “of the cloud”, the client the security of data and access rights “in the cloud”."}
   ]
   </script></div>
 </section>
@@ -764,18 +764,18 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m05-tco'); if(!w) return;
     function q(s){return w.querySelector(s);}
-    function f(x){return x.toLocaleString('ru-RU',{maximumFractionDigits:1})+' mln so‘m';}
+    function f(x){return x.toLocaleString('ru-RU',{maximumFractionDigits:1})+' million soum';}
     function upd(){
       var u=+q('[data-i=u]').value, m=+q('[data-i=m]').value, p=+q('[data-i=p]').value;
       q('[data-o=u]').textContent=u; q('[data-o=m]').textContent=m; q('[data-o=p]').textContent=p;
       var srv=Math.ceil(u*p/25), capex=srv*60+40, opex=(9+srv*0.5)*m, A=capex+opex;
       var peakMonths=Math.round(m/12*2), B=u*0.35*m+u*0.35*(p-1)*peakMonths;
-      q('[data-o=a]').textContent=f(A); q('[data-o=a2]').textContent='CAPEX '+f(capex)+' (darhol) + OPEX '+f(opex)+' · '+srv+' ta server';
-      q('[data-o=b]').textContent=f(B); q('[data-o=b2]').textContent='CAPEX 0 + OPEX '+f(B)+' · first monthly payment ≈ '+f(u*0.35);
+      q('[data-o=a]').textContent=f(A); q('[data-o=a2]').textContent='CAPEX '+f(capex)+' (immediately) + OPEX '+f(opex)+' · '+srv+' server(s)';
+      q('[data-o=b]').textContent=f(B); q('[data-o=b2]').textContent='CAPEX 0 + OPEX '+f(B)+' · first month’s payment ≈ '+f(u*0.35);
       var mx=Math.max(A,B); q('[data-b=a]').style.width=(A/mx*100)+'%'; q('[data-b=b]').style.width=(B/mx*100)+'%';
       var v=q('[data-o=v]');
-      if(B<A) v.innerHTML='✅ <b>The cloud is more useful</b>: difference '+f(A-B)+'. Ayniqsa boshlang‘ich '+f(capex)+' So, you can use that capital to do other things (marketing, merchandise). '+p+'Because × is a variable, its servers are idle for most of the year.';
-      else v.innerHTML='⚖ <b>Own server room is cheaper</b>: difference '+f(B-A)+'. Bu katta, barqaror yuklama va uzoq muddatda kuzatiladi. Lekin hisobga oling: boshida '+f(capex)+' You have to pay, the hardware is obsolete, security and backups are on your shoulders.';
+      if(B<A) v.innerHTML='✅ <b>The cloud is more profitable</b>: difference '+f(A-B)+'. In particular, the initial '+f(capex)+' of capital can be directed elsewhere (marketing, goods). Since the peak is '+p+'×, your own servers would stand idle for most of the year.';
+      else v.innerHTML='⚖ <b>Your own server room turned out cheaper</b>: difference '+f(B-A)+'. This happens with a large, steady load over a long period. But bear in mind: at the start you have to pay '+f(capex)+' , the equipment ages, and security and backups are your responsibility too.';
     }
     w.querySelectorAll('input').forEach(function(i){i.addEventListener('input',upd);});
     upd();
@@ -784,10 +784,10 @@ code{color:var(--accent)}
   <div class="callout tip"><span class="ct">Experiment</span><p>Set employees to 20 and the peak to 3×: the cloud is far more advantageous. Now set employees to 300, the period to 84 months and the peak to 1×: how did the result change? Conclusion: <b>the cloud suits a small, variable business; a large, stable load needs careful calculation</b>.</p></div>
 
   <div class="w-tf" data-title="Quick check: topic 5.1"><script type="application/json">
-  [{"s":"In cloud computing, resources are delivered over the Internet on demand.","a":true,"e":"This is the basic idea of the NIST definition."},
-   {"s":"Going to the cloud turns an enterprise's capital expenditures into operational costs.","a":true,"e":"Instead of purchasing the equipment (CAPEX), a monthly subscription or lease (OPEX) is paid."},
-   {"s":"The cloud is always the most cost-effective option for any enterprise.","a":false,"e":"It can be cheaper to build your own infrastructure on a stable, large load. The decision is based on TCO calculation."},
-   {"s":"Active elasticity The ability to rapidly increase and decrease resources.","a":true,"e":"For example, the number of servers is temporarily increased during pre-holiday sales."}]
+  [{"s":"In cloud computing, resources are provided over the Internet on demand.","a":true,"e":"This is the main idea of the NIST definition."},
+   {"s":"Moving to the cloud turns a company’s capital expenditure into operating expenditure.","a":true,"e":"Instead of buying equipment (CAPEX), you pay a monthly subscription or rent (OPEX)."},
+   {"s":"The cloud is always the cheapest option for any company.","a":false,"e":"With a steady, large load, your own infrastructure may be cheaper. The decision is based on a TCO calculation."},
+   {"s":"“Rapid elasticity” is the ability to add and reduce resources quickly.","a":true,"e":"For example, during the pre-holiday sales peak the number of servers is temporarily increased."}]
   </script></div>
 </section>
 
@@ -824,12 +824,12 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m05-stack'); if(!w) return;
-    var L=['Data and user rights','Ilova (dastur)','The launch environment, UNFCCC','Operatsion tizim','Virtualizatsiya','Servers and disks','Network, building, electricity and cooling'];
+    var L=['Data and user rights','Application (program)','Runtime environment, DBMS','Operating system','Virtualizatsiya','Servers and disks','Network, building, power, cooling'];
     var chegara=[7,4,2,1];
-    var iz=['It\'s all up to you: you buy the equipment, the room, electricity, cooling, security -- it\'s all yours.',
-      'The provider provides the hardware and virtualization, so you install the OS, update it, configure the software and the database -- like a bank or an IT department of a large corporation.',
-      'The provider also handles the OT and MBBT (updates, backups). You just write your application and manage your data. Convenient for startup developers.',
-      'You\'re just using the software, but be careful about what your data is and who you give permissions to. <b>It \' s always your responsibility</b> Even with SaaS!'];
+    var iz=['Everything is on you: you buy the equipment; the room, power, cooling and security are all yours. Maximum control, maximum cost and responsibility.',
+      'The provider supplies the “hardware” and virtualisation. You install and update the OS and configure software and the database. Suits the IT department of a bank or large company.',
+      'The provider also manages the OS and DBMS (updates, backups). You only write your application and manage your data. Convenient for startup developers.',
+      'You simply use the software. But note: your data and who you gave which rights to are <b>always your responsibility</b> — even with SaaS!'];
     var st=w.querySelector('.m05-st');
     function show(m){
       w.querySelectorAll('.m05-tabs button').forEach(function(b){b.classList.toggle('on',+b.dataset.m===m);});
@@ -852,13 +852,13 @@ code{color:var(--accent)}
   </div>
 
   <div class="w-match" data-title="Business case and deployment model"><script type="application/json">
-  [["Students start-up: fast and cheap website needed","Ommaviy bulut"],["Bank: customers ' account data must be strictly controlled","Xususiy bulut"],["Retail network expands: inside the cash base, online store at peak load","Gibrid bulut"],["Several universities will jointly run a common electronic library system","Jamoaviy bulut"]]
+  [["A student startup: needs a fast and cheap website","Public cloud"],["A bank: customers’ account data must be under strict control","Private cloud"],["A retail chain: the till database stays in-house, the online shop scales up at peak load","Hybrid cloud"],["Several universities jointly run a shared electronic library system","Community cloud"]]
   </script></div>
 
   <div class="w-quiz" data-title="Which service model?"><script type="application/json">
-  [{"q":"A small cafe owner subscribed to a browser-based online bookkeeping service for billing.","o":["SaaS","IaaS","PaaS","On-premise"],"a":0,"e":"Ready-made software based on subscription SaaS."},
-   {"q":"The bank's IT department leased virtual servers from the provider and installed their own OT and software on them.","o":["IaaS","SaaS","PaaS","Jamoaviy bulut"],"a":0,"e":"The infrastructure is leased, and the IT and software are managed by the customer IaaS."},
-   {"q":"Startap dasturchilari faqat ilova kodini yuklaydi; server, OT va ma’lumotlar bazasini yangilash provayder ishi. Bu qaysi model?","o":["PaaS","IaaS","SaaS","Xususiy bulut"],"a":0,"e":"Running only your own application on a ready platform PaaS."}]
+  [{"q":"A small café owner subscribed to a ready-made online accounting service that runs in the browser. Which model is this?","o":["SaaS","IaaS","PaaS","On-premise"],"a":0,"e":"Ready-made software by subscription is SaaS."},
+   {"q":"A bank’s IT department rented virtual servers from a provider and installed its own OS and software on them. Which model is this?","o":["IaaS","SaaS","PaaS","Community cloud"],"a":0,"e":"Infrastructure is rented, while the client manages the OS and software — IaaS."},
+   {"q":"Startup developers upload only the application code; updating the server, OS and database is the provider’s job. Which model is this?","o":["PaaS","IaaS","SaaS","Private cloud"],"a":0,"e":"Running only your own application on a ready platform is PaaS."}]
   </script></div>
 </section>
 
@@ -897,13 +897,13 @@ code{color:var(--accent)}
   <h3>Ways of introducing it: step by step</h3>
   <p>A company moves to the cloud not all at once but in stages. Restore the correct order:</p>
   <div class="w-order" data-title="Stages of moving accounting to the cloud" data-desc="Put the steps in logical order."><script type="application/json">
-  ["Analysis of the current state: which applications, how much data, who is using it","Determining the requirements: law, safety, budget (TCO)","Selecting a model and provider (SaaS / IaaS, public / hybrid), studying the contract","Backup and test data migration (pilot)","Training staff and configuring access rights","Complete migration, parallel tracking of the old system, and then shutdown"]
+  ["Analyse the current situation: which programs, how much data, who uses them","Define the requirements: legislation, security, budget (TCO)","Choose the model and provider (SaaS / IaaS, public / hybrid) and study the contract","Back up the data and run a trial migration (pilot)","Train staff and configure access rights","Migrate fully, monitor the old system in parallel, then switch it off"]
   </script></div>
 
   <div class="w-tf" data-title="Quick check: Topic 5.3"><script type="application/json">
-  [{"s":"Reporting through a taxpayer's personal account is similar to the principle of SaaS: there is no software installed, it runs via the browser.","a":true,"e":"The service is on a central server, where the user only uses the browser and API."},
-   {"s":"If a bank uses the cloud, it can put all of its customer data in any public cloud, and there's no law against that.","a":false,"e":"Bank sohasi qat’iy tartibga solinadi; shaxsga doir ma’lumotlar uchun qonun talablari bor. Ko‘pincha gibrid yoki xususiy yechim tanlanadi."},
-   {"s":"The cloud enables one accountant to remotely maintain the accounts of multiple firms.","a":true,"e":"Because the data is in the cloud, location doesn't matter that's what outsourcing accounting is based on."}]
+  [{"s":"Filing reports through the taxpayer’s personal account is close to the SaaS principle: no software is installed, you work in a browser.","a":true,"e":"The service runs on a central server; the user needs only a browser and an electronic digital signature."},
+   {"s":"If a bank uses the cloud, it can place all customer data in any public cloud, and the law does not interfere.","a":false,"e":"Banking is strictly regulated; there are legal requirements for personal data. A hybrid or private solution is often chosen."},
+   {"s":"The cloud lets one accountant keep the books of several firms remotely.","a":true,"e":"Because the data are in the cloud, location does not matter — outsourced accounting relies on this."}]
   </script></div>
 </section>
 
@@ -959,22 +959,22 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m05-who'); if(!w) return;
-    var D=[["No unauthorized access to the data center building","p","Physical security is always a provider's job."],
-      ["The accountant ' s password is now 12345678","m","Passwords and accounts Customer responsibility."],
-      ["Replace hard disk on servers when it fails","p","The provider is responsible for the equipment."],
-      ["Block the account of a cashier who has left work","m","User management is a client thing."],
-      ["Installing security updates for the online accounting software","p","In SaaS, the software is updated by the provider."],
-      ["Sharing a salary schedule in the mode of \" anyone with an air conditioner \"","m","Sharing settings Customer decision."],
-      ["Enable two-factor authentication","m","The provider provides the capability, but it's up to the customer to enable it."],
-      ["Start of backup generators in case of power failure","p","The availability of infrastructure is the provider's responsibility."]];
+    var D=[["Keeping strangers out of the data centre building","p","Physical security is always the provider’s job."],
+      ["The accountant’s password remaining “12345678”","m","Passwords and accounts are the client’s responsibility."],
+      ["Replacing a broken hard disk in the servers","p","Equipment is the provider’s responsibility."],
+      ["Blocking the account of a cashier who has left the job","m","Managing users is the client’s job."],
+      ["Installing security updates of the online accounting program","p","With SaaS the provider updates the software."],
+      ["Sharing the salary table as “anyone with the link”","m","Sharing settings are the client’s decision."],
+      ["Turning on two-factor authentication","m","The provider offers the option, but turning it on is the client’s job."],
+      ["Backup generators starting when the power goes out","p","Availability of the infrastructure is the provider’s responsibility."]];
     var i=0, ok=0, done=false, lock=false;
-    function show(){ w.querySelector('.m05-n').textContent=(i+1)+' / '+D.length+' · to‘g‘ri: '+ok; w.querySelector('.m05-q').textContent=D[i][0]; w.querySelector('.m05-p i').style.width=(i/D.length*100)+'%'; lock=false; }
+    function show(){ w.querySelector('.m05-n').textContent=(i+1)+' / '+D.length+' · correct: '+ok; w.querySelector('.m05-q').textContent=D[i][0]; w.querySelector('.m05-p i').style.width=(i/D.length*100)+'%'; lock=false; }
     w.querySelectorAll('[data-a]').forEach(function(b){ b.addEventListener('click',function(){
       if(done||lock) return; lock=true; var r=b.dataset.a===D[i][1]; if(r) ok++;
-      w.querySelector('.m05-f').innerHTML=(r?'✅ To‘g‘ri. ':'❌ Yo‘q. ')+D[i][2];
+      w.querySelector('.m05-f').innerHTML=(r?'✅ Correct. ':'❌ No. ')+D[i][2];
       i++;
-      if(i>=D.length){ done=true; w.querySelector('.m05-p i').style.width='100%'; w.querySelector('.m05-n').textContent='Yakun: '+ok+' / '+D.length;
-        w.querySelector('.m05-q').innerHTML='🎯 Natija: <b>'+ok+' / '+D.length+'</b>. Xulosa: SaaS’da ham <b>parollar, huquqlar va ulashish</b> — korxonaning o‘z mas’uliyati.';
+      if(i>=D.length){ done=true; w.querySelector('.m05-p i').style.width='100%'; w.querySelector('.m05-n').textContent='Total: '+ok+' / '+D.length;
+        w.querySelector('.m05-q').innerHTML='🎯 Result: <b>'+ok+' / '+D.length+'</b>. Conclusion: even with SaaS, <b>passwords, rights and sharing</b> are the company’s own responsibility.';
         if(window.KG&&window.KG.setScore) window.KG.setScore('m05-who',ok,D.length,'Kim javobgar?'); }
       else setTimeout(show,900);
     });});
@@ -1021,30 +1021,30 @@ code{color:var(--accent)}
     <div><span class="e">🏦</span><b>Bank</b>Hybrid: account data in the private part, mobile app services in the public part.</div>
   </div>
   <div class="w-match" data-title="Term and definition"><script type="application/json">
-  [["IaaS","Lease of virtual servers and disks"],["PaaS","Platform ready for developers"],["SaaS","Subscribe to a browser-based application"],["TCO","Total ownership value over the entire term"],["SLA","Service level agreement"],["Elastiklik","Quickly change the resource depending on loading"]]
+  [["IaaS","Renting virtual servers and disks"],["PaaS","A ready platform for developers"],["SaaS","Subscription to ready software in the browser"],["TCO","Total cost of ownership over the whole period"],["SLA","Service level agreement"],["Elastiklik","Quickly changing resources according to load"]]
   </script></div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
-  [{"s":"In the SaaS model, user rights management is a provider's responsibility.","a":false,"e":"It's always up to the customer what rights they give who."},
-   {"s":"A private cloud is reserved for only one organization.","a":true,"e":"It can be on the organization's premises or separately at a provider."},
-   {"s":"In PaaS, the client needs to update the operating system itself.","a":false,"e":"PaaS’da OT va platformani provayder boshqaradi; mijoz — ilova va ma’lumot."},
-   {"s":"Vendor lock-in Switching providers can be difficult and expensive.","a":true,"e":"To get ahead, require the ability to export in standard formats."},
-   {"s":"The service to be measured is calculated as the volume of use and paid accordingly.","a":true,"e":"This is the basis of pay-as-you-go."}]
+  [{"s":"In the SaaS model, managing user rights is the provider’s responsibility.","a":false,"e":"Deciding who gets which rights is always the client’s job."},
+   {"s":"A private cloud is dedicated to one organisation only.","a":true,"e":"It may be in the organisation’s own building or set apart at a provider."},
+   {"s":"With PaaS the client has to update the operating system themselves.","a":false,"e":"With PaaS the provider manages the OS and platform; the client manages the application and data."},
+   {"s":"“Vendor lock-in” is the risk that changing provider becomes difficult and expensive.","a":true,"e":"To prevent it, require the ability to export in standard formats."},
+   {"s":"Measured service means that usage is metered and paid for accordingly.","a":true,"e":"This is the basis of the “pay-as-you-go” principle."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test on Lecture 5"><script type="application/json">
-  [{"q":"What's the most accurate description of cloud computing?","o":["A model of on-demand and usage-based access to computing resources over the Internet","Save files in the folder mode only","Local network within the enterprise","E-mail service only"],"a":0,"e":"The essence of the NIST definition is service that can be scaled over a network, on-demand."},
-   {"q":"Which of the following is a key characteristic of cloud computing according to NIST?","o":["Tezkor elastiklik","Mandatory cable connection","One-off fee","Only one user"],"a":0,"e":"The five features are self-service, broadband access, resource savings, rapid resilience, and scalable service."},
-   {"q":"How will moving to the cloud change an enterprise's cost structure?","o":["Converts capital expenditures (CAPEX) into operating expenses (OPEX)","Reduces all costs to zero","Converts OPEX to CAPEX","Abolishes taxes"],"a":0,"e":"Instead of buying the equipment, you pay for a monthly subscription or rent."},
-   {"q":"The client manages only the application code and data, with OT and MBBT in the provider.","o":["PaaS","IaaS","SaaS","On-premise"],"a":0,"e":"Platform as a service PaaS."},
-   {"q":"Which service model is Microsoft 365 or Google Workspace an example of?","o":["SaaS","IaaS","PaaS","Xususiy bulut"],"a":0,"e":"Ready-to-use office software based on subscription SaaS."},
-   {"q":"What is this deployment model, where confidential data is processed in the private part and peak load in the public part?","o":["Gibrid bulut","Jamoaviy bulut","Ommaviy bulut","Xususiy bulut"],"a":0,"e":"Private and public cloud integration is a hybrid."},
-   {"q":"In a shared responsibility model, what does the customer answer for?","o":["Accounts, passwords, access rights and their data","Protecting the data center","Overwrite disks on servers","Zaxira generatorlarga"],"a":0,"e":"Mijoz — «bulutdagi» xavfsizlik; provayder — «bulutning» xavfsizligi."},
-   {"q":"What's the most effective first step against taking over a cloud account?","o":["Enable two-factor authentication","Reducing the brightness of the monitor","Name the file with a capital letter","Increasing internet speed"],"a":0,"e":"2FA protects your account even if the password is stolen."},
-   {"q":"What are the main advantages of online accounting over on-premises software?","o":["No need to install, log in from anywhere and update automatically","No need for Internet at all","The data is stored on only one computer","It will never require a ransom"],"a":0,"e":"The main advantages of SaaS are that it can be updated remotely, without installation, by the provider."},
-   {"q":"What does the SLA document define?","o":["Quality and availability of the service , as well as liabilities in case of failure","Working hours of employees","Soliq stavkalarini","Kompyuter rangini"],"a":0,"e":"Service Level Agreement service level agreement."}]
+  [{"q":"Which is the most accurate description of cloud computing?","o":["A model of getting computing resources over the Internet on demand and according to usage","A way of storing files only on a flash drive","A local network inside a company","Only an e-mail service"],"a":0,"e":"The essence of the NIST definition is a measured service, on demand, over a network."},
+   {"q":"Which of the following is one of the essential characteristics of the cloud according to NIST?","o":["Rapid elasticity","A mandatory cable connection","A one-off payment","Only one user"],"a":0,"e":"5 characteristics: self-service, broad network access, resource pooling, rapid elasticity, measured service."},
+   {"q":"How does moving to the cloud change the structure of a company’s costs?","o":["It turns capital expenditure (CAPEX) into operating expenditure (OPEX)","It reduces all costs to zero","It turns OPEX into CAPEX","It abolishes taxes"],"a":0,"e":"Instead of buying equipment, you pay a monthly subscription or rent."},
+   {"q":"The client manages only the application code and data; the OS and DBMS are with the provider. Which model is this?","o":["PaaS","IaaS","SaaS","On-premise"],"a":0,"e":"Platform as a service — PaaS."},
+   {"q":"Which service model is Microsoft 365 or Google Workspace an example of?","o":["SaaS","IaaS","PaaS","Private cloud"],"a":0,"e":"Ready office software by subscription — SaaS."},
+   {"q":"Confidential data are processed in the private part and load peaks in the public part. Which deployment model is this?","o":["Hybrid cloud","Community cloud","Public cloud","Private cloud"],"a":0,"e":"Integration of private and public clouds is hybrid."},
+   {"q":"What is the client responsible for in the shared responsibility model?","o":["Accounts, passwords, access rights and their own data","Guarding the data centre","Replacing disks in the servers","Zaxira generatorlarga"],"a":0,"e":"The client handles security “in the cloud”; the provider, security “of the cloud”."},
+   {"q":"Which is the most effective first measure against a takeover of a cloud account?","o":["Turning on two-factor authentication","Lowering the monitor brightness","Naming files in capital letters","Increasing internet speed"],"a":0,"e":"2FA protects the account even if the password is stolen."},
+   {"q":"What is the main advantage of online accounting (SaaS) over a locally installed program?","o":["No installation needed, access from anywhere and automatic updates","The Internet is not needed at all","The data stay on only one computer","It never requires payment"],"a":0,"e":"The main conveniences of SaaS: no installation, remote access, updates by the provider."},
+   {"q":"What does an SLA document define?","o":["The quality and availability level of the service and the obligations in case of failures","Employees’ working hours","Soliq stavkalarini","The computer’s colour"],"a":0,"e":"Service Level Agreement — an agreement on the level of service."}]
   </script></div>
 </section>
 
@@ -1075,7 +1075,7 @@ code{color:var(--accent)}
     <li>Creative part: “A model for moving a company to cloud infrastructure”: the current state, the chosen model (service + deployment), stages, a notional TCO calculation (following the logic of the calculator in the lesson), a security plan.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["A wholesale trading firm in Andijan with 15 employees (a warehouse, 3 accountants).","A sewing workshop in Namangan (40 workers, orders come via Telegram).","Private clinic in Fergana (patient card, system of queues).","An IT-startup in Tashkent (with 8 programmers and a mobile app).","Family restaurant and delivery service in Andijan.","A microfinance organization (which works with customer credit information).","An outsourcing accounting firm (which maintains the accounts of 20 client enterprises).","Private school (student grades, contact with parents).","The hotel (reservation system, seasonal loading).","Cluster of agriculture (cotton and horticulture, field reports).","Online clothing store (marketplays and sales through its own site).","A logistics company (20 trucks, travel documents)."]
+  ["A wholesale trading firm with 15 employees in Andijan (warehouse, 3 accountants).","A garment workshop in Namangan (40 workers, orders come via Telegram).","A private clinic in Fergana (patient records, queue system).","An IT startup in Tashkent (8 developers, building a mobile app).","A family restaurant and delivery service in Andijan.","A microfinance organisation (works with customers’ loan data).","An outsourced accounting firm (keeps the books of 20 client companies).","A private school (pupils’ grades, communication with parents).","A hotel (booking system, seasonal load).","An agricultural cluster (cotton and horticulture, field reports).","An online clothing shop (sales through marketplaces and its own site).","A logistics company (20 trucks, waybills)."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (independent work)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1420,7 +1420,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

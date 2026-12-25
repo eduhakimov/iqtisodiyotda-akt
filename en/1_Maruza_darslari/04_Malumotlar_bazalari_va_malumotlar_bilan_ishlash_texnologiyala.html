@@ -660,16 +660,16 @@ code{color:var(--accent)}
   <p class="lead-p">First try to recall the meaning of the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"This is the database.","d":"A database is a collection of data that's linked, organized and stored on a computer for a specific industry, such as a store's customer, product or order database."},
-   {"t":"MBBT (DBMS, СУБД)","d":"The database management system Software to create, populate, query, protect and restore a database: PostgreSQL, MySQL, SQLite, MS SQL Server, Oracle, MS Access. It is also used in the development of databases such as Microsoft Word, Microsoft Office 365 or Microsoft Excel."},
-   {"t":"The table (relation)","d":"In a relational database, data about objects of the same type are represented by rows and columns."},
-   {"t":"Record, row","d":"A single row in a table is all the information about one object: one product, one customer, one order."},
-   {"t":"Field (field, column)","d":"The column in the table has one property of the object: price, city, date. Each field has a type: number, text, date."},
-   {"t":"Primary Key (PK)","d":"A field that uniquely identifies each entry. cannot be duplicated or empty: client_id, STIR, passport number."},
-   {"t":"Foreign Key (FK)","d":"Boshqa jadvalning birlamchi kalitiga ishora qiluvchi maydon. U jadvallarni bog‘laydi: Buyurtmalar.mijoz_id → Mijozlar.id."},
-   {"t":"SQL","d":"Structured Query Language is the standard language for working with relational databases: SELECT, INSERT, UPDATE, DELETE, CREATE ..."},
-   {"t":"Tranzaksiya (transaction)","d":"It's a set of operations that follow the \"all or nothing\" principle, such as transferring money from one account to another."},
-   {"t":"Ma’lumotlar modeli","d":"Ways to organize data and represent the relationships between them: hierarchical, networked, relational, object-oriented, NoSQL."}
+   {"t":"Database (DB)","d":"A collection of interrelated, organised data about a particular field, stored on a computer. For example: a shop’s database of customers, products and orders."},
+   {"t":"DBMS","d":"Database management system — software for creating, filling, querying, protecting and restoring a database: PostgreSQL, MySQL, SQLite, MS SQL Server, Oracle, MS Access."},
+   {"t":"Table (relation)","d":"In a relational database, data about objects of one kind: it consists of rows and columns. For example, the “Products” table."},
+   {"t":"Record (row)","d":"One row in a table — complete information about one object: one product, one customer, one order."},
+   {"t":"Field (column)","d":"A column in a table — one property of an object: “price”, “city”, “date”. Each field has a type: number, text, date."},
+   {"t":"Primary key (PK)","d":"A field that uniquely identifies each record. It is never repeated and never empty: customer_id, taxpayer number, passport number."},
+   {"t":"Foreign key (FK)","d":"A field that points to the primary key of another table. It links tables: Buyurtmalar.mijoz_id → Mijozlar.id."},
+   {"t":"SQL","d":"Structured Query Language — the standard language for working with relational databases: SELECT, INSERT, UPDATE, DELETE, CREATE …"},
+   {"t":"Tranzaksiya (transaction)","d":"A group of operations performed on the “all or nothing” principle. For example, a money transfer: debiting one account and crediting another."},
+   {"t":"Data models","d":"A way of organising data and expressing the links between them: hierarchical, network, relational, object-oriented, NoSQL."}
   ]
   </script></div>
 </section>
@@ -736,13 +736,13 @@ code{color:var(--accent)}
       st.flat=st.xar.map(function(x){ var c=st.mij.filter(function(m){return m.id===x.m;})[0]; return {ism:c.ism,tel:c.tel,mah:x.mah,sum:x.sum}; });
     }
     function rA(){
-      var h='<table><thead><tr><th>The Client</th><th>Telephone number</th><th>The product</th><th>The sum</th></tr></thead><tbody>';
+      var h='<table><thead><tr><th>Customer</th><th>Phone</th><th>Product</th><th>Amount</th></tr></thead><tbody>';
       st.flat.forEach(function(r){ h+='<tr><td>'+r.ism+'</td><td class="'+(r.cls||'')+'">'+r.tel+'</td><td class="'+(r.mcls||'')+'">'+r.mah+'</td><td class="'+(r.mcls||'')+'">'+r.sum+'</td></tr>'; });
       if(st.newA) h+='<tr><td class="hl">Sevara</td><td class="hl">99 000-11-22</td><td class="bad">???</td><td class="bad">???</td></tr>';
       return h+'</tbody></table>';
     }
     function rB(){
-      var h='<div class="m04a-sub">Customers (PK: id)</div><table><thead><tr><th>and id</th><th>name</th><th>the telephone</th></tr></thead><tbody>';
+      var h='<div class="m04a-sub">Mijozlar (PK: id)</div><table><thead><tr><th>id</th><th>ism</th><th>telefon</th></tr></thead><tbody>';
       st.mij.forEach(function(m){ h+='<tr><td>'+m.id+'</td><td>'+m.ism+'</td><td class="'+(m.cls||'')+'">'+m.tel+'</td></tr>'; });
       if(st.newB) h+='<tr><td class="hl">4</td><td class="hl">Sevara</td><td class="hl">99 000-11-22</td></tr>';
       h+='</tbody></table><div class="m04a-sub">Xaridlar (FK: mijoz_id → Mijozlar.id)</div><table><thead><tr><th>mijoz_id</th><th>mahsulot</th><th>summa</th></tr></thead><tbody>';
@@ -755,19 +755,19 @@ code{color:var(--accent)}
       if(a==='upd'){
         st.flat[0].tel='90 999-00-00'; st.flat[0].cls='hl'; st.flat[2].cls='bad'; st.flat[4].cls='bad';
         st.mij[0].tel='90 999-00-00'; st.mij[0].cls='hl';
-        draw('<b>This is a refresh anomaly.</b> In Table A , Aziz appears in 3 rows: The cashier changed the phone on only one row Now we have Aziz \' s name in the database <b>two types of phone</b> So if you have a cell phone, which one is it? <b>only in one place</b> You can change it once, and all your purchases will automatically be referenced to the new information.','bad');
+        draw('<b>Update anomaly.</b> In table A, Aziz appears in 3 rows: the cashier changed the phone number in only one of them — now the database holds <b>two different phone numbers</b> for Aziz, so which one is correct? In database B the phone is stored <b>in only one place</b> (in the Mijozlar table); changing it once is enough, and all purchases automatically “point” to the new data.','bad');
       } else if(a==='del'){
         st.flat.splice(3,1); st.xar[3].gone=true;
-        draw('<b>The shutdown anomaly.</b> Delete the only purchase made by Jasur in Table A with him <b>Jasur and his phone disappeared</b>You can\'t text him about the promotion anymore, but the purchase record has been deleted in database B and he is now stored in a table called "Customers".','bad');
+        draw('<b>Deletion anomaly.</b> In table A, Jasur’s only purchase was deleted — and with it <b>Jasur himself and his phone number disappeared too</b>, so you can no longer send him an SMS about a promotion. In database B only the purchase record was deleted; the customer remains in the “Mijozlar” table.','bad');
       } else if(a==='ins'){
         st.newA=true; st.newB=true;
-        draw('<b>This is an addition anomaly.</b> Sevara has signed up, but hasn\'t made any purchases yet. You don\'t have to fill in the Product and Summary boxes blank or with a false value to write it on table A. The reports are broken. In database B, the customer is added freely to a separate table.','bad');
+        draw('<b>Insertion anomaly.</b> Sevara registered but has not bought anything yet. To enter her into table A, you are forced to fill the “Product” and “Amount” cells with empty or fake values — reports get spoiled. In database B the customer is simply added to a separate table.','bad');
       }
       tried[a]=1; var n=Object.keys(tried).length;
-      if(n===3 && window.KG){ window.KG.setScore('m04-anom',3,3,'Anomaliyalar laboratoriyasi'); window.KG.toast('You\'ve seen all three anomalies!'); }
+      if(n===3 && window.KG){ window.KG.setScore('m04-anom',3,3,'Anomaly lab'); window.KG.toast('🎉 You have seen all three anomalies!'); }
     }
     w.querySelectorAll('.m04a-b').forEach(function(b){ b.addEventListener('click',function(){ act(b.dataset.a); }); });
-    w.querySelector('.m04a-r').addEventListener('click',function(){ init(); draw('In Table A, this is the initial state where Aziz repeated three times. <b>excess</b> The redundancy sign.',''); });
+    w.querySelector('.m04a-r').addEventListener('click',function(){ init(); draw('Initial state. In table A, Aziz is repeated 3 times — a sign of <b>redundancy</b>.',''); });
     init(); draw();
   })();
   </script>
@@ -851,7 +851,7 @@ code{color:var(--accent)}
   </div>
 
   <div class="w-match" data-title="Task and suitable model"><script type="application/json">
-  [["Bank accounts and money transfers (strict integrity)","Relyatsion model"],["Structure tree of the enterprise","Ierarxik model"],["Finding a fraud scheme from the chain of who transferred money to whom","The graph (NoSQL) model"],["Catalogue of product cards with different characteristics","Document-oriented (NoSQL) model"],["A single product is delivered by multiple suppliers (the 1960s-70s system)","Tarmoq modeli"]]
+  [["Bank accounts and money transfers (strict integrity)","Relational model"],["The tree of a company’s organisational structure","Ierarxik model"],["Finding a fraud scheme in the chain of “who transferred money to whom”","Graph (NoSQL) model"],["A catalogue of product cards with differing properties","Document-oriented (NoSQL) model"],["One product is supplied by several suppliers (a system of the 1960s–70s)","Network model"]]
   </script></div>
 
   <h3>The “anatomy” of a relational database</h3>
@@ -888,7 +888,7 @@ code{color:var(--accent)}
   <div class="callout info"><span class="ct">Normalisation in brief</span><p><b>Normalisation</b> is the process of freeing tables from repetition and anomalies. <b>1NF:</b> each cell holds one value (not “Tea, Coffee”). <b>2NF:</b> each field depends on the whole key. <b>3NF:</b> fields depend only on the key, not on each other (for example, “customer’s city” belongs in the customers table, not the orders table). Variant B of the simulator above is exactly a normalised database.</p></div>
 
   <div class="w-order" data-title="Put the design stages in order" data-desc="A database is being built for a small furniture workshop. Put the stages in the correct sequence."><script type="application/json">
-  ["Interview with the head of a shop and an accountant: what reports are needed","ER-chart: Customer, Product, Material and the nature of the order","Tables, PK/FK and normalization","Selecting the MBBT, specifying field types and indices","Test queries by entering sample data"]
+  ["Talking with the workshop head and the accountant: which reports are needed","ER diagram: the entities Customer, Product, Material, Order","Tables, PK/FK and normalisation","Choosing the DBMS and defining field types and indexes","Entering sample data and testing queries"]
   </script></div>
 
   <h3>Your first SQL query</h3>
@@ -914,11 +914,11 @@ SELECT nomi, narx FROM Mahsulotlar WHERE toifa = 'Ichimliklar';
   </script></div>
 
   <div class="w-tf" data-title="Quick check: Topic 4.1"><script type="application/json">
-  [{"s":"A primary key value can be duplicated in a table if the names are different.","a":false,"e":"A PK is never duplicated and will not be NULL that record's passport."},
-   {"s":"Tashqi kalit 1:N bog‘lanishda «ko‘p» tomondagi jadvalda joylashadi.","a":true,"e":"Masalan, Buyurtmalar.mijoz_id — bitta mijozning ko‘p buyurtmasi bor."},
-   {"s":"M:N bog‘lanishni to‘g‘ridan-to‘g‘ri ikki jadval bilan ifodalash mumkin, uchinchi jadval kerak emas.","a":false,"e":"Relyatsion modelda M:N bog‘lovchi (oraliq) jadval orqali ikki dona 1:N ga ajratiladi."},
-   {"s":"The relational model was proposed by Edgar Codd in 1970.","a":true,"e":"Codd worked at IBM and described the relational model theory in a paper."},
-   {"s":"The conceptual model is dependent on the specific database (e.g., MySQL).","a":false,"e":"The conceptual (ER) model is independent of the UNFCCC."}]
+  [{"s":"A primary key value may repeat in a table if the names are different.","a":false,"e":"A PK is never repeated and is never empty (NULL) — it is the record’s “passport”."},
+   {"s":"In a 1:N relationship the foreign key is placed in the table on the “many” side.","a":true,"e":"For example, Buyurtmalar.mijoz_id — one customer has many orders."},
+   {"s":"An M:N relationship can be expressed directly with two tables; no third table is needed.","a":false,"e":"In the relational model, M:N is split into two 1:N relationships through a junction (intermediate) table."},
+   {"s":"The relational model was proposed by Edgar Codd in 1970.","a":true,"e":"Codd worked at IBM and set out the theory of the relational model in his paper."},
+   {"s":"A conceptual model depends on a specific DBMS (for example, MySQL).","a":false,"e":"The conceptual (ER) model is independent of the DBMS. The DBMS is chosen during physical design."}]
   </script></div>
 </section>
 
@@ -1043,30 +1043,30 @@ INSERT INTO Xodimlar VALUES (4, 'Sardor', 'Sotuvchi', -5000);
     }
     function msg(t,c){ var m=q('.m04t-msg'); m.className='m04t-msg '+(c||''); m.innerHTML=t; }
     function flash(c){ var b=q(c); b.classList.add('flash'); setTimeout(function(){b.classList.remove('flash');},600); }
-    function reset(){ A=5000000; B=1000000; step=0; log=[mode()==='tx'?'-- Mode: with transaction':'-- Mode: no transaction (each command is written instantly)']; draw(); msg('1-qadamdan boshlang.',''); }
-    function mark(k){ seen[k]=1; if(seen.noCrash && seen.txCrash && window.KG){ window.KG.setScore('m04-acid',1,1,'Tranzaksiya simulyatori'); } }
+    function reset(){ A=5000000; B=1000000; step=0; log=[mode()==='tx'?'-- Mode: with a transaction':'-- Mode: without a transaction (every command is written immediately)']; draw(); msg('Start from step 1.',''); }
+    function mark(k){ seen[k]=1; if(seen.noCrash && seen.txCrash && window.KG){ window.KG.setScore('m04-acid',1,1,'Transaction simulator'); } }
     q('.m04t-1').addEventListener('click',function(){
       if(mode()==='tx') log.push('BEGIN TRANSACTION;');
       log.push("UPDATE Hisoblar SET qoldiq = qoldiq - 2000000 WHERE nomi = 'Do‘kon';");
       A-=2000000; step=1; flash('.m04t-a'); draw();
-      msg(mode()==='tx'?'The money is gone, but it\'s still <b>not approved</b> (NO COMMIT) This is an isolated state that other users cannot see .':'Money from store account <b>immediately and irrevocably</b> So the total is now 4 million , and that\'s in a state of equilibrium.','');
+      msg(mode()==='tx'?'The money has been debited but is still <b>not confirmed</b> (no COMMIT). Other users do not see this intermediate state (isolation).':'The money has been debited from the shop’s account <b>immediately and irreversibly</b>. The total is now 4 million — the system is in an “intermediate” state.','');
     });
     q('.m04t-2').addEventListener('click',function(){
       log.push("UPDATE Hisoblar SET qoldiq = qoldiq + 2000000 WHERE nomi = 'Ta’minotchi';");
       B+=2000000; flash('.m04t-b');
-      if(mode()==='tx') log.push('COMMIT;  -- ikkala o‘zgarish birga, abadiy saqlandi ✅');
-      step=2; draw(); msg('✅ The transaction was successful, and the total amount of money is now back at 6,000,000 consistent with base.','ok');
+      if(mode()==='tx') log.push('COMMIT;  -- both changes saved together, permanently ✅');
+      step=2; draw(); msg('✅ The transfer succeeded. The total is 6 000 000 again — the database is in a consistent state.','ok');
     });
     q('.m04t-x').addEventListener('click',function(){
-      log.push('⚡⚡⚡ SERVER O‘CHDI ⚡⚡⚡');
+      log.push('⚡⚡⚡ SERVER WENT DOWN ⚡⚡⚡');
       if(mode()==='tx'){
-        log.push('-- restart: No COMMIT transaction found in the log');
-        log.push('ROLLBACK;  -- yarim bajarilgan o‘zgarish bekor qilindi');
+        log.push('-- restart: a transaction without COMMIT was found in the log');
+        log.push('ROLLBACK;  -- the half-done change was cancelled');
         A=5000000; step=2; draw(); flash('.m04t-a');
-        msg('🛡 <b>Nuclear power worked.</b> The UNO detected and reversed an unfinished transaction through the log: cash on hand, a total of 6,000,000.','ok'); mark('txCrash');
+        msg('🛡 <b>Atomicity worked.</b> Using the log, the DBMS detected the unfinished transaction and cancelled it: the money is in place, 6 000 000 in total. The customer simply sends the transfer again.','ok'); mark('txCrash');
       } else {
         step=2; draw();
-        msg('💸 <b>2,000,000 soums went up in the air!</b> It\'s a huge dispute and lawsuit in real banking, which is why financial systems only work with transactions.','bad'); mark('noCrash');
+        msg('💸 <b>2 000 000 soum “vanished into thin air”!</b> Debited from the shop, never reached the supplier; the total is 4 million. In a real bank this means a major scandal and a court case. That is why financial systems work only with transactions.','bad'); mark('noCrash');
       }
     });
     q('.m04t-r').addEventListener('click',reset);
@@ -1090,10 +1090,10 @@ INSERT INTO Xodimlar VALUES (4, 'Sardor', 'Sotuvchi', -5000);
   <p>In the ANSI/SPARC architecture a database is viewed at three levels: <b>external</b> (each user sees the “view” they need: the cashier sees prices, the director sees the report), <b>conceptual</b> (the single logical structure of the whole database) and <b>internal</b> (physical storage on disk). Thanks to this separation, even if you change how data is stored on disk, applications and reports keep working unchanged: this is <b>data independence</b>.</p>
 
   <div class="w-quiz" data-title="Can you recognise the task?"><script type="application/json">
-  [{"q":"The cashier can't open the payroll.","o":["Security and access rights management","Backup","Detecting data (DDL)","Normallashtirish"],"a":0,"e":"The rights are controlled by DCL commands (GRANT/REVOKE)."},
-   {"q":"Ikki xaridor omborda qolgan oxirgi bitta mahsulotni bir soniyada buyurtma qildi; faqat biriga sotildi. Qaysi vazifa?","o":["Control of parallel access (isolated)","Ma’lumotlar lug‘ati","Eksport","DDL"],"a":0,"e":"The UNO queues transactions through a blocking mechanism."},
-   {"q":"<code>ALTER TABLE Mijozlar ADD email TEXT;</code> qaysi guruhga kiradi?","o":["DDL","DML","DCL","TCL"],"a":0,"e":"Changing the configuration of data acquisition language."},
-   {"q":"The server is at the confirmed payments location after being restarted. What letter of ACID is that?","o":["D — Durability","A — Atomicity","I — Isolation","C — Consistency"],"a":0,"e":"Stability: The COMMIT result is maintained after a failure."}]
+  [{"q":"A cashier cannot open the salary table. Which function of the DBMS is this?","o":["Managing security and access rights","Backup","Data definition (DDL)","Normallashtirish"],"a":0,"e":"Rights are managed with DCL commands (GRANT/REVOKE)."},
+   {"q":"Two buyers ordered the last item left in the warehouse in the same second; it was sold to only one. Which function is this?","o":["Concurrent access control (isolation)","Data dictionary","Export","DDL"],"a":0,"e":"Through locking, the DBMS puts the transactions in a queue."},
+   {"q":"Which group does <code>ALTER TABLE Mijozlar ADD email TEXT;</code> belong to?","o":["DDL","DML","DCL","TCL"],"a":0,"e":"Changing the structure — data definition language."},
+   {"q":"After the server restarted, the confirmed payments are still there. Which letter of ACID is this?","o":["D — Durability","A — Atomicity","I — Isolation","C — Consistency"],"a":0,"e":"Durability: a committed result survives even after a failure."}]
   </script></div>
 </section>
 
@@ -1126,28 +1126,28 @@ INSERT INTO Xodimlar VALUES (4, 'Sardor', 'Sotuvchi', -5000);
     <div><span class="e">🧾</span><b>Tax return</b>A company’s STIR is a natural primary key; declarations, invoices and payments are linked through it.</div>
   </div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
-  [{"s":"SQLite is a database management system.","a":true,"e":"SQLite is an embedded relational database."},
-   {"s":"Even if the record to which an external key refers does not exist, UNIX will always accept it.","a":false,"e":"When the FK constraint is enabled, link integrity violations are not allowed."},
-   {"s":"Normalization reduces the number of data duplicates.","a":true,"e":"Every fact is stored in one place, and anomalies disappear."},
-   {"s":"The ROLLBACK command confirms changes to a transaction.","a":false,"e":"Tasdiqlash — COMMIT; ROLLBACK esa bekor qiladi."},
-   {"s":"In a hierarchical model, each node has only one ota.","a":true,"e":"When multiple fathers are needed, the network model is used."},
-   {"s":"Graph databases are useful for data with a large number of interconnections (a chain of transactions).","a":true,"e":"Fraud detection, social media are classic areas of the graph model."}]
+  [{"s":"SQLite is a database management system.","a":true,"e":"SQLite is an embedded relational DBMS."},
+   {"s":"The DBMS always accepts a foreign key even if the record it refers to does not exist.","a":false,"e":"If the FK constraint is enabled, referential integrity cannot be violated."},
+   {"s":"Normalisation reduces data duplication.","a":true,"e":"Each fact is stored in one place — anomalies disappear."},
+   {"s":"The ROLLBACK command confirms the changes of a transaction.","a":false,"e":"Confirming is COMMIT; ROLLBACK cancels."},
+   {"s":"In the hierarchical model each node has only one “parent”.","a":true,"e":"When several parents were needed, the network model was used."},
+   {"s":"Graph databases suit data with many interconnections (chains of money transfers).","a":true,"e":"Fraud detection and social networks are classic areas for the graph model."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 4"><script type="application/json">
-  [{"q":"A database management system (DBMS) is a ...","o":["software for creating, maintaining, protecting and restoring the database","The set of all tables in the database","A program that opens Excel files only","hard disk of the computer"],"a":0,"e":"Baza — ma’lumotlar; MBBT — ular ustidan boshqaruv."},
-   {"q":"On one large table, there are three customer phone numbers and only one has been changed.","o":["Yangilash anomaliyasi","O‘chirish anomaliyasi","Qo‘shish anomaliyasi","Izolyatsiya"],"a":0,"e":"The problem arises when a fact is updated in multiple locations at the same time."},
-   {"q":"In a relational model, how is data stored?","o":["Key-linked tables","Faqat daraxt","JSON-hujjatlar","Key pair"],"a":0,"e":"Relyatsiya — jadval; bog‘lanish — PK/FK."},
-   {"q":"Which of the following is most likely to be a primary key?","o":["STIR number of the enterprise","Mijoz ismi","Mahsulot narxi","Buyurtma sanasi"],"a":0,"e":"STIR noyob va o‘zgarmas; ism, narx, sana takrorlanadi."},
-   {"q":"Many products in one order, one product in many orders.","o":["M:N — bog‘lovchi jadval orqali","1:1 — bitta jadval","1:N — FK mahsulotda","Bog‘lab bo‘lmaydi"],"a":0,"e":"M:N uchinchi jadval (BuyurtmaTarkibi) bilan ikki dona 1:N ga ajratiladi."},
-   {"q":"What stage of the design process does an ER diagram represent?","o":["Konseptual","Fizik","Ekspluatatsiya","Zaxiralash"],"a":0,"e":"A conceptual model represents the essences and connections independently of a GCD."},
-   {"q":"<code>GRANT SELECT ON Narxlar TO kassir;</code> buyrug‘i qaysi guruhga kiradi?","o":["DCL","DDL","DML","TCL"],"a":0,"e":"Giving and receiving permissions Data Control Language."},
-   {"q":"Pul o‘tkazmasining yarmi bajarilib server o‘chdi; qayta yonganda o‘zgarish bekor qilindi. Bu ACID ning qaysi xususiyati?","o":["Atomicity (bo‘linmaslik)","Durability","Isolation","Normallashtirish"],"a":0,"e":"Either everything or nothing."},
-   {"q":"What is the MBBT that's widely used within mobile apps, and doesn't require a separate server?","o":["SQLite","Oracle Database","MS SQL Server","Neo4j"],"a":0,"e":"SQLite embedded MBBT, works as a single file view."},
-   {"q":"What model is typically chosen for bank accounts, and why?","o":["Relational for strict integrity and ACID transactions","Graph because it is the most recent","Hierarchical because the tree is fast","Key because it ' s simple"],"a":0,"e":"In finance, consistency and transactions are at the forefront."}]
+  [{"q":"A database management system (DBMS) is …","o":["software for creating, maintaining, protecting and restoring a database","the set of all tables in the database","a program that only opens Excel files","the computer’s hard disk"],"a":0,"e":"The database is the data; the DBMS is what manages them."},
+   {"q":"In one large table the customer’s phone is written in 3 places and only one was changed. What anomaly is this?","o":["Update anomaly","Deletion anomaly","Insertion anomaly","Izolyatsiya"],"a":0,"e":"If one fact is stored in several places, the problem of updating them in sync arises."},
+   {"q":"In what form is data stored in the relational model?","o":["Tables linked to each other by keys","Only a tree","JSON-hujjatlar","Key–value pairs"],"a":0,"e":"A relation is a table; a relationship is PK/FK."},
+   {"q":"Which of the following is the most suitable primary key?","o":["The company’s taxpayer number","Customer name","Product price","Order date"],"a":0,"e":"The taxpayer number is unique and never changes; names, prices and dates repeat."},
+   {"q":"“One order contains many products, one product appears in many orders.” Relationship type and solution?","o":["M:N — through a junction table","1:1 — one table","1:N — FK mahsulotda","They cannot be linked"],"a":0,"e":"M:N is split into two 1:N relationships by a third table (BuyurtmaTarkibi)."},
+   {"q":"Which design stage is the ER diagram typical of?","o":["Konseptual","Physical","Ekspluatatsiya","Zaxiralash"],"a":0,"e":"The conceptual model describes entities and relationships independently of the DBMS."},
+   {"q":"Which group does the command <code>GRANT SELECT ON Narxlar TO kassir;</code> belong to?","o":["DCL","DDL","DML","TCL"],"a":0,"e":"Granting and revoking rights is Data Control Language."},
+   {"q":"The server went down with a money transfer half done; on restart the change was cancelled. Which ACID property is this?","o":["Atomicity (indivisibility)","Durability","Isolation","Normallashtirish"],"a":0,"e":"Either everything or nothing."},
+   {"q":"Which DBMS is widely used inside mobile apps and needs no separate server?","o":["SQLite","Oracle Database","MS SQL Server","Neo4j"],"a":0,"e":"SQLite is an embedded DBMS that works as a single file."},
+   {"q":"Which model is usually chosen for bank accounts and why?","o":["Relational — for strict integrity and ACID transactions","Graph — because it is the newest","Hierarchical — because a tree is fast","Key–value — because it is simple"],"a":0,"e":"In finance, consistency and transactions come first."}]
   </script></div>
 </section>
 
@@ -1179,7 +1179,7 @@ INSERT INTO Xodimlar VALUES (4, 'Sardor', 'Sotuvchi', -5000);
     <li>For your variant, show one example of an Excel table “with anomalies” side by side with its normalised form.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment: type of company"><script type="application/json">
-  ["A grocery store (mahalla supermarket) additional table: Suppliers.","Dorixona — qo‘shimcha jadval: Retseptlar (dori — retsept M:N).","Kitob do‘koni — qo‘shimcha jadval: Mualliflar (kitob — muallif M:N).","Maishiy texnika do‘koni — qo‘shimcha jadval: Kafolat talonlari (1:1).","Clothing boutique additional table: Sizes and colors.","A building supply store Additional table: Delivery.","Mebel sexi do‘koni — qo‘shimcha jadval: Materiallar (mahsulot — material M:N).","Avtoehtiyot qismlari do‘koni — qo‘shimcha jadval: Avtomobil modellari (mos kelish M:N).","Phone and accessory store additional table: IMEI-serial numbers.","Flower and gift shop Additional table: Couriers.","Chancery and educational tool store Additional table: Wholesale customers (schools).","Online craft shop (Telegram-shop) additional table: Masters (sellers)."]
+  ["Grocery store (neighbourhood supermarket) — extra table: Suppliers.","Pharmacy — extra table: Prescriptions (medicine — prescription M:N).","Bookshop — extra table: Authors (book — author M:N).","Household appliance store — extra table: Warranty cards (1:1).","Clothing boutique — extra table: Sizes and colours.","Building supplies shop — extra table: Deliveries.","Furniture workshop shop — extra table: Materials (product — material M:N).","Car parts shop — extra table: Car models (compatibility M:N).","Phone and accessories shop — extra table: IMEI serial numbers.","Flower and gift shop — extra table: Couriers.","Stationery and school supplies shop — extra table: Wholesale customers (schools).","Online handicraft shop (Telegram shop) — extra table: Artisans (sellers)."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1523,7 +1523,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

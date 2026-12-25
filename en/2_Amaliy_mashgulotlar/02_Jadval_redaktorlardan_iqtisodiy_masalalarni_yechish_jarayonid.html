@@ -686,14 +686,14 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"Tushum (revenue)","d":"Proceeds from the sale: <code>miqdor × narx</code>."},
-   {"t":"Xarajat (cost)","d":"The money spent on producing or buying and selling a product."},
-   {"t":"Foyda (profit)","d":"<code>tushum − xarajat</code>. Negative is loss."},
-   {"t":"Rentabellik","d":"Share of profit in revenue: <code>foyda / tushum × 100%</code>It shows you how much profit you're going to make for every 100 bucks that you sell."},
-   {"t":"Filler handle is used","d":"The little square in the corner of a cell, which dragging or double-clicking copies the formula to adjacent cells."},
-   {"t":"Absolyut murojaat","d":"<code>$B$1</code> — nusxalanganda o‘zgarmaydigan manzil. F4 tugmasi bilan qo‘yiladi."},
-   {"t":"Aralash murojaat","d":"<code>$A3</code> yoki <code>B$2</code> — faqat ustun yoki faqat satr qotirilgan. Matritsa jadvallar uchun."},
-   {"t":"Mezon (criteria)","d":"SUMIF/COUNTIF dagi shart: <code>\"Andijon\"</code>, <code>\"&gt;30\"</code>, <code>E2</code>."}
+   {"t":"Tushum (revenue)","d":"Money received from sales: <code>quantity × price</code>."},
+   {"t":"Cost","d":"Money spent on producing or buying a product and selling it."},
+   {"t":"Foyda (profit)","d":"<code>revenue − costs</code>. If negative, it is a loss."},
+   {"t":"Rentabellik","d":"Profit as a share of revenue: <code>profit / revenue × 100%</code>. It shows how much profit remains from every 100 soum of sales."},
+   {"t":"Fill handle","d":"The small square at the corner of a cell. Dragging or double-clicking it copies the formula to neighbouring cells."},
+   {"t":"Absolute reference","d":"<code>$B$1</code> is an address that does not change when copied. It is set with the F4 key."},
+   {"t":"Mixed reference","d":"<code>$A3</code> or <code>B$2</code>: only the column or only the row is locked. Used for matrix tables."},
+   {"t":"Criterion","d":"The criterion in SUMIF/COUNTIF: <code>\"Andijon\"</code>, <code>\"&gt;30\"</code>, <code>E2</code>."}
   ]
   </script></div>
 </section>
@@ -713,10 +713,10 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout tip"><span class="ct">Working with Mini-Excel</span><p>Click a cell → type in the <b>fx</b> bar above → <b>Enter</b> (moves down) or <b>Tab</b> (moves right). <b>⬇ Fill down</b> copies the formula down to the rows that have data in the column to the left. The <b>ƒ</b> button shows all formulas. Your work is saved in this browser; <b>↺ Original state</b> starts from scratch.</p></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"<code>=B5*$B$1</code> pastga nusxalansa, <code>=B6*$B$1</code> bo‘ladi.","a":true,"e":"Nisbiy B5 siljiydi, absolyut $B$1 joyida qoladi."},
-   {"s":"<code>=IF(C2&gt;=B2;Bajarildi;Bajarilmadi)</code> to‘g‘ri yozilgan.","a":false,"e":"Matn qiymatlari qo‘shtirnoqda bo‘lishi shart: <code>\"Bajarildi\"</code>. Aks holda #NAME? chiqadi."},
-   {"s":"Rentabellik = foyda / xarajat × 100%.","a":false,"e":"In this lesson , we ' ll calculate the return on investment in relation to revenue: profit / revenue × 100% (return on sales)."},
-   {"s":"<code>=SUMIF(A2:A11;\"Andijon\";C2:C11)</code> faqat A ustunida «Andijon» turgan qatorlarning C qiymatlarini qo‘shadi.","a":true,"e":"Argument 1 where to look, argument 2 what, and argument 3 what to add."}]
+  [{"s":"If <code>=B5*$B$1</code> is copied down, it becomes <code>=B6*$B$1</code>.","a":true,"e":"The relative B5 shifts, while the absolute $B$1 stays in place."},
+   {"s":"<code>=IF(C2&gt;=B2;Bajarildi;Bajarilmadi)</code> is written correctly.","a":false,"e":"Text values must be in double quotes: <code>\"Bajarildi\"</code>. Otherwise #NAME? appears."},
+   {"s":"Profitability = profit / costs × 100%.","a":false,"e":"In this lesson we calculate profitability relative to revenue: profit / revenue × 100% (return on sales)."},
+   {"s":"<code>=SUMIF(A2:A11;\"Andijon\";C2:C11)</code> adds up the C values only of the rows that have “Andijon” in column A.","a":true,"e":"Argument 1 is where to search, argument 2 is what to search for, argument 3 is what to add up."}]
   </script></div>
 </section>
 
@@ -901,7 +901,7 @@ code{color:var(--accent)}
     for(var c=0;c<NC;c++) h+='<th'+(cfg.w&&cfg.w[CL(c)]?' style="min-width:'+cfg.w[CL(c)]+'px"':'')+'>'+CL(c)+'</th>';
     h+='</tr></thead><tbody>';
     for(var r=0;r<NR;r++){ h+='<tr><th class="ss-c0">'+(r+1)+'</th>'; for(c=0;c<NC;c++) h+='<td data-r="'+RF(c,r)+'"></td>'; h+='</tr>'; }
-    h+='</tbody></table></div><div class="ss-tools"><button type="button" class="btn sm ss-fd" title="Excel’dagi to‘ldirish markerini ikki marta bosishga o‘xshaydi">Fill to the bottom</button><button type="button" class="btn sm ss-fr">➡ Fill to the right</button><button type="button" class="btn sm ss-sf">ƒ Show formulas</button><button type="button" class="btn sm ss-rs">Original state</button>'+(cfg.task?'<button type="button" class="btn sm primary ss-ck">🧪 Tekshirish</button><button type="button" class="btn sm ss-yc">💡 Maslahat</button>':'')+'</div><div class="ss-msg"></div>'+(cfg.chart?'<div class="ss-ch"></div>':'');
+    h+='</tbody></table></div><div class="ss-tools"><button type="button" class="btn sm ss-fd" title="Excel’dagi to‘ldirish markerini ikki marta bosishga o‘xshaydi">⬇ Fill down</button><button type="button" class="btn sm ss-fr">➡ Fill right</button><button type="button" class="btn sm ss-sf">ƒ Show formulas</button><button type="button" class="btn sm ss-rs">↺ Original state</button>'+(cfg.task?'<button type="button" class="btn sm primary ss-ck">🧪 Check</button><button type="button" class="btn sm ss-yc">💡 Hint</button>':'')+'</div><div class="ss-msg"></div>'+(cfg.chart?'<div class="ss-ch"></div>':'');
     root.innerHTML=h; root.classList.add('ss');
     var inp=root.querySelector('.ss-in'), nm=root.querySelector('.ss-name'), msg=root.querySelector('.ss-msg');
     function say(t,cls){ msg.innerHTML=t; msg.className='ss-msg'+(cls?' '+cls:''); }
@@ -928,15 +928,15 @@ code{color:var(--accent)}
     inp.addEventListener('blur',commit);
     function fill(dr){
       commit(); var p=PR(sel), src=raw[sel]||'', n=0, r, c, t;
-      if(!src){ say('Select the cell to be filled first (whether it contains a formula or a value).','bad'); return; }
+      if(!src){ say('First select the cell to fill from (it must contain a formula or a value).','bad'); return; }
       if(dr){ var adj=p.c>0?p.c-1:p.c+1; for(r=p.r+1;r<NR;r++){ t=RF(p.c,r); if(lock[t]||!(raw[RF(adj,r)]||'')) break; raw[t]=src.charAt(0)==='='?shiftF(src,r-p.r,0):src; n++; } }
       else { for(c=p.c+1;c<NC;c++){ t=RF(c,p.r); if(lock[t]||!(raw[RF(c,0)]||'')) break; raw[t]=src.charAt(0)==='='?shiftF(src,0,c-p.c):src; n++; } }
       save(); render();
-      say(n?('✓ '+n+' ƒ Click Show Formulas to see how the addresses move.'):(dr?'Missing: The next column on the left contains no data in subsequent rows.':'Missed: there is no column with a title on the right side.'),n?'ok':'bad');
+      say(n?('✓ '+n+' cell(s) filled. Click “ƒ Show formulas” and watch how the addresses have shifted.'):(dr?'Not filled: the adjacent column on the left has no data in the following rows.':'Not filled: there is no column with a header on the right.'),n?'ok':'bad');
     }
     root.querySelector('.ss-fd').addEventListener('click',function(){ fill(1); });
     root.querySelector('.ss-fr').addEventListener('click',function(){ fill(0); });
-    root.querySelector('.ss-sf').addEventListener('click',function(){ showF=!showF; this.textContent=showF?'123 Qiymatlarni ko‘rsatish':'ƒ Formulalarni ko‘rsatish'; render(); });
+    root.querySelector('.ss-sf').addEventListener('click',function(){ showF=!showF; this.textContent=showF?'123 Show values':'ƒ Show formulas'; render(); });
     root.querySelector('.ss-rs').addEventListener('click',function(){ reset(); save(); select(sel); say('The table has been restored to its original position.',''); });
     function chart(B){
       var ch=cfg.chart, box=root.querySelector('.ss-ch'), a=ch.lab.split(':'), A=PR(a[0]), Z=PR(a[1]), labs=[], ser=[], r;
@@ -953,7 +953,7 @@ code{color:var(--accent)}
       });
       labs.forEach(function(l,i){ s+='<text x="'+(L+gw*i+gw/2)+'" y="'+(H-24)+'" font-size="11" text-anchor="middle" fill="currentColor">'+String(l).slice(0,12)+'</text>'; });
       (ch.names||[]).forEach(function(nm2,si){ s+='<rect x="'+(L+si*140)+'" y="'+(H-12)+'" width="10" height="10" fill="'+cols[si%3]+'"/><text x="'+(L+14+si*140)+'" y="'+(H-3)+'" font-size="11" fill="currentColor">'+nm2+'</text>'; });
-      box.innerHTML=s+'</svg><div class="row" style="margin-top:6px"><button type="button" class="btn sm ss-ct">'+(ctype==='bar'?'📈 Chiziqli diagramma':'📊 Ustunli diagramma')+'</button></div>';
+      box.innerHTML=s+'</svg><div class="row" style="margin-top:6px"><button type="button" class="btn sm ss-ct">'+(ctype==='bar'?'📈 Line chart':'📊 Column chart')+'</button></div>';
       box.querySelector('.ss-ct').addEventListener('click',function(){ ctype=ctype==='bar'?'line':'bar'; render(); });
     }
     if(cfg.task){
@@ -963,16 +963,16 @@ code{color:var(--accent)}
         var Bs=Book(sol), Bu=Book(raw), ok=0, rep=[];
         T.targets.forEach(function(t){
           var s=raw[t]||'', e=Bs.val(t), u=Bu.val(t), good;
-          if(s.charAt(0)!=='='){ rep.push('✕ '+t+': formula emas'+(s?' (qiymat qo‘lda yozilgan)':' (bo‘sh)')); return; }
+          if(s.charAt(0)!=='='){ rep.push('✕ '+t+': not a formula'+(s?' (the value is typed by hand)':' (empty)')); return; }
           if(typeof e==='number') good=typeof u==='number'&&Math.abs(u-e)<=1e-6*Math.max(1,Math.abs(e));
           else good=Bu.txt(u).trim().toLowerCase()===Bs.txt(e).trim().toLowerCase();
-          if(!good){ rep.push('✕ '+t+': natija '+escH(fmt(u))+', other expected value'); return; }
+          if(!good){ rep.push('✕ '+t+': result '+escH(fmt(u))+', a different value was expected'); return; }
           var bad=(T.need||[]).filter(function(q){ return q.cells.indexOf(t)>=0 && !q.re.test(s); });
           if(bad.length){ rep.push('✕ '+t+': '+bad[0].msg); return; }
           ok++;
         });
         var all=ok===T.targets.length;
-        say((all?'✅ Barakalla! Barcha '+ok+' every cell is correct.'+(T.xp?' <span class="xp">+'+T.xp+' XP</span>':''):'Natija: '+ok+' / '+T.targets.length+' to‘g‘ri.')+(rep.length?'<br>'+rep.slice(0,6).join('<br>')+(rep.length>6?'<br>… yana '+(rep.length-6)+' ta':''):''),all?'ok':'bad');
+        say((all?'✅ Well done! All '+ok+' cell(s) correct.'+(T.xp?' <span class="xp">+'+T.xp+' XP</span>':''):'Natija: '+ok+' / '+T.targets.length+' correct.')+(rep.length?'<br>'+rep.slice(0,6).join('<br>')+(rep.length>6?'<br>… and '+(rep.length-6)+' ta':''):''),all?'ok':'bad');
       });
       root.querySelector('.ss-yc').addEventListener('click',function(){ say('💡 '+T.yechim,''); });
     }
@@ -983,20 +983,20 @@ code{color:var(--accent)}
   window.IA_RG=function(col,a,b){ var o=[]; for(var i=a;i<=b;i++) o.push(col+i); return o; };
   var r=document.getElementById('a02-s0'); if(!r) return;
   var L={}; ['A1','B1','C1','D1','E1','F1','G1'].forEach(function(k){ L[k]=1; });
-  SHEET(r,{cols:7,rows:7,store:'a02-s0',lock:L,w:{B:100,D:90,E:110,F:110,G:110},data:{A1:'Oy',B1:'Mahsulot',C1:'Miqdor',D1:'Narx',E1:'Tushum',F1:'Xarajat',G1:'Foyda',
+  SHEET(r,{cols:7,rows:7,store:'a02-s0',lock:L,w:{B:100,D:90,E:110,F:110,G:110},data:{A1:'Oy',B1:'Mahsulot',C1:'Quantity',D1:'Narx',E1:'Tushum',F1:'Expense',G1:'Foyda',
     A2:'Yanvar',B2:'Tort',C2:120,D2:85000,F2:6900000, A3:'Yanvar',B3:'Pirojniy',C3:900,D3:9000,F3:5200000, A4:'Fevral',B4:'Tort',C4:150,D4:85000,F4:8400000,
     A5:'Fevral',B5:'Pirojniy',C5:1100,D5:9000,F5:6100000, A6:'Mart',B6:'Tort',C6:135,D6:90000,F6:8000000, A7:'Mart',B7:'Pirojniy',C7:1000,D7:9500,F7:6300000},
-    task:{sol:{E2:'=C2*D2',E3:'=C3*D3',E4:'=C4*D4',E5:'=C5*D5',E6:'=C6*D6',E7:'=C7*D7',G2:'=E2-F2',G3:'=E3-F3',G4:'=E4-F4',G5:'=E5-F5',G6:'=E6-F6',G7:'=E7-F7'},targets:IA_RG('E',2,7).concat(IA_RG('G',2,7)),xp:20,yechim:'E2: <code>=C2*D2</code>, G2: <code>=E2-F2</code>, ikkalasini ham pastga to‘ldiring.'}});
+    task:{sol:{E2:'=C2*D2',E3:'=C3*D3',E4:'=C4*D4',E5:'=C5*D5',E6:'=C6*D6',E7:'=C7*D7',G2:'=E2-F2',G3:'=E3-F3',G4:'=E4-F4',G5:'=E5-F5',G6:'=E6-F6',G7:'=E7-F7'},targets:IA_RG('E',2,7).concat(IA_RG('G',2,7)),xp:20,yechim:'E2: <code>=C2*D2</code>, G2: <code>=E2-F2</code>; fill both down.'}});
   })();
   </script>
   <div class="callout info"><span class="ct">Analysis</span><p>Cakes made more profit over the quarter (11.8 million) than pastries (9.9 million). But if we work out the profit margin, pastries leave ≈ 36 soum of profit from every 100 soum of revenue, while cakes leave ≈ 33.6 soum, so pastries are “more efficient”. Before drawing a conclusion, always look at both the <b>absolute</b> (in soum) and the <b>relative</b> (in per cent) indicators.</p></div>
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Say the result in advance"><script type="application/json">
-  [{"t":"Formula nusxasi","task":"<p>Namunaviy jadvalda E2 da <code>=C2*D2</code>. Uni E5 ga nusxalasak…</p>","predict":{"q":"What's the formula for E5?","o":["=C2*D2","=C5*D5","=C5*D2","=$C$5*$D$5"],"a":1},"result":"<code>=C5*D5</code>","why":"The relative directions are the distance that the formula moves (3 rows)."},
-   {"t":"Absolute column, relative row","task":"<p>B3 da <code>=$A3*B$2</code> formulasi bor. Uni D5 ga nusxalaymiz.</p>","predict":{"q":"D5 dagi formula?","o":["=$A5*D$2","=$A3*D$2","=$C5*D$4","=A5*D2"],"a":0},"result":"<code>=$A5*D$2</code>","why":"$A — ustun qotirilgan, satr 3→5 siljiydi; B$2 — satr qotirilgan, ustun B→D siljiydi."},
-   {"t":"AVERAGE with empty cell","task":"<p>B2:B6 da 10, 20, (bo‘sh), 30, 40. <code>=AVERAGE(B2:B6)</code></p>","predict":{"q":"Natija?","o":["20","25","0","#DIV/0!"],"a":1},"result":"<code>25</code>","why":"AVERAGE bo‘sh kataklarni hisobga olmaydi: (10+20+30+40)/4 = 25. Agar bo‘sh o‘rniga 0 yozilsa, natija 20 bo‘lardi — bu farq hisobotda muhim!"},
-   {"t":"COUNTIF mezoni","task":"<p>C2:C6 da 25, 31, 30, 44, 18. <code>=COUNTIF(C2:C6;\"&gt;30\")</code></p>","predict":{"q":"Natija?","o":["3","2","4","1"],"a":1},"result":"<code>2</code>","why":"Qat’iy katta: 31 va 44. 30 ning o‘zi kirmaydi; uni ham sanash uchun <code>\"&gt;=30\"</code>."}]
+  [{"t":"Copying the formula","task":"<p>Namunaviy jadvalda E2 da <code>=C2*D2</code>. Uni E5 ga nusxalasak…</p>","predict":{"q":"What formula will be in E5?","o":["=C2*D2","=C5*D5","=C5*D2","=$C$5*$D$5"],"a":1},"result":"<code>=C5*D5</code>","why":"Relative addresses shift by the distance the formula moved (3 rows)."},
+   {"t":"Absolute column, relative row","task":"<p>B3 da <code>=$A3*B$2</code> formulasi bor. Uni D5 ga nusxalaymiz.</p>","predict":{"q":"The formula in D5?","o":["=$A5*D$2","=$A3*D$2","=$C5*D$4","=A5*D2"],"a":0},"result":"<code>=$A5*D$2</code>","why":"In $A the column is locked and the row shifts 3→5; in B$2 the row is locked and the column shifts B→D."},
+   {"t":"AVERAGE with an empty cell","task":"<p>B2:B6 holds 10, 20, (empty), 30, 40. <code>=AVERAGE(B2:B6)</code></p>","predict":{"q":"Natija?","o":["20","25","0","#DIV/0!"],"a":1},"result":"<code>25</code>","why":"AVERAGE ignores empty cells: (10+20+30+40)/4 = 25. If 0 were entered instead of the blank, the result would be 20: this difference matters in a report!"},
+   {"t":"COUNTIF criterion","task":"<p>C2:C6 da 25, 31, 30, 44, 18. <code>=COUNTIF(C2:C6;\"&gt;30\")</code></p>","predict":{"q":"Natija?","o":["3","2","4","1"],"a":1},"result":"<code>2</code>","why":"Strictly greater: 31 and 44. 30 itself is not included; to count it too, use <code>\"&gt;=30\"</code>."}]
   </script></div>
 </section>
 
@@ -1011,8 +1011,8 @@ code{color:var(--accent)}
   </div>
   <script>
   (function(){ var r=document.getElementById('a02-t1'); if(!r||!window.IA_SHEET) return;
-  IA_SHEET(r,{cols:5,rows:6,store:'a02-t1',lock:{A1:1,B1:1,C1:1,D1:1,E1:1},w:{A:120,E:120},data:{A1:'Filial',B1:'Tushum',C1:'Xarajat',D1:'Foyda',E1:'Rentabellik %',A2:'Andijon',B2:48,C2:39.5,A3:'Asaka',B3:31,C3:27.2,A4:'Xonobod',B4:22.5,C4:23.1,A5:'Shahrixon',B5:27.8,C5:22,A6:'Qo‘rg‘ontepa',B6:19.4,C6:17.9},
-    task:{sol:(function(){ var s={}; for(var i=2;i<=6;i++){ s['D'+i]='=B'+i+'-C'+i; s['E'+i]='=ROUND(D'+i+'/B'+i+'*100,1)'; } return s; })(),targets:IA_RG('D',2,6).concat(IA_RG('E',2,6)),need:[{cells:IA_RG('E',2,6),re:/ROUND\(/,msg:'Round with the function ROUND'}],xp:15,yechim:'D2: <code>=B2-C2</code>; E2: <code>=ROUND(D2/B2*100;1)</code>. Ikkalasini pastga to‘ldiring. Xonobod filiali zararda (−0,6 mln).'}});
+  IA_SHEET(r,{cols:5,rows:6,store:'a02-t1',lock:{A1:1,B1:1,C1:1,D1:1,E1:1},w:{A:120,E:120},data:{A1:'Filial',B1:'Tushum',C1:'Expense',D1:'Foyda',E1:'Profitability %',A2:'Andijon',B2:48,C2:39.5,A3:'Asaka',B3:31,C3:27.2,A4:'Xonobod',B4:22.5,C4:23.1,A5:'Shahrixon',B5:27.8,C5:22,A6:'Kurgantepa',B6:19.4,C6:17.9},
+    task:{sol:(function(){ var s={}; for(var i=2;i<=6;i++){ s['D'+i]='=B'+i+'-C'+i; s['E'+i]='=ROUND(D'+i+'/B'+i+'*100,1)'; } return s; })(),targets:IA_RG('D',2,6).concat(IA_RG('E',2,6)),need:[{cells:IA_RG('E',2,6),re:/ROUND\(/,msg:'Round with the ROUND function'}],xp:15,yechim:'D2: <code>=B2-C2</code>; E2: <code>=ROUND(D2/B2*100;1)</code>. Ikkalasini pastga to‘ldiring. Xonobod filiali zararda (−0,6 mln).'}});
   })();
   </script>
 
@@ -1023,7 +1023,7 @@ code{color:var(--accent)}
   </div>
   <script>
   (function(){ var r=document.getElementById('a02-t2'); if(!r||!window.IA_SHEET) return;
-  IA_SHEET(r,{cols:5,rows:9,store:'a02-t2',lock:{A1:1,B1:1,D1:1,E1:1,D2:1,D3:1,D4:1,D5:1,D6:1},w:{A:90,D:150,E:110},data:{A1:'Oy',B1:'Sotuv',A2:'Mart',B2:42,A3:'Aprel',B3:38,A4:'May',B4:51,A5:'Iyun',B5:47,A6:'Iyul',B6:55,A7:'Avgust',B7:60,A8:'Sentabr',B8:58,A9:'Oktabr',B9:63,D1:'Ko‘rsatkich',E1:'Qiymat',D2:'Jami',D3:'O‘rtacha',D4:'Eng yuqori',D5:'Eng past',D6:'Tebranish oralig‘i'},
+  IA_SHEET(r,{cols:5,rows:9,store:'a02-t2',lock:{A1:1,B1:1,D1:1,E1:1,D2:1,D3:1,D4:1,D5:1,D6:1},w:{A:90,D:150,E:110},data:{A1:'Oy',B1:'Sotuv',A2:'Mart',B2:42,A3:'Aprel',B3:38,A4:'May',B4:51,A5:'Iyun',B5:47,A6:'Iyul',B6:55,A7:'Avgust',B7:60,A8:'Sentabr',B8:58,A9:'October',B9:63,D1:'Characteristic',E1:'Qiymat',D2:'Total',D3:'Moderately often',D4:'Eng yuqori',D5:'Eng past',D6:'Range of variation'},
     task:{sol:{E2:'=SUM(B2:B9)',E3:'=AVERAGE(B2:B9)',E4:'=MAX(B2:B9)',E5:'=MIN(B2:B9)',E6:'=E4-E5'},targets:['E2','E3','E4','E5','E6'],need:[{cells:['E2'],re:/SUM\(/,msg:'Use the SUM function'},{cells:['E3'],re:/AVERAGE\(/,msg:'Use the AVERAGE function'},{cells:['E4'],re:/MAX\(/,msg:'Use the MAX function'},{cells:['E5'],re:/MIN\(/,msg:'Use the MIN function'},{cells:['E6'],re:/E4/,msg:'Refer to cells E4 and E5'}],xp:15,yechim:'<code>=SUM(B2:B9)</code>, <code>=AVERAGE(B2:B9)</code>, <code>=MAX(B2:B9)</code>, <code>=MIN(B2:B9)</code>, <code>=E4-E5</code>.'}});
   })();
   </script>
@@ -1035,7 +1035,7 @@ code{color:var(--accent)}
   </div>
   <script>
   (function(){ var r=document.getElementById('a02-t3'); if(!r||!window.IA_SHEET) return;
-  IA_SHEET(r,{cols:6,rows:6,store:'a02-t3',lock:{A1:1,B1:1,C1:1,D1:1,E1:1,F1:1},w:{A:100,D:110,E:130},data:{A1:'Menejer',B1:'Reja',C1:'Fakt',D1:'Bajarilish %',E1:'Status',F1:'Bonus',A2:'Aziz',B2:50,C2:56,A3:'Malika',B3:45,C3:44,A4:'Jasur',B4:60,C4:60,A5:'Nilufar',B5:40,C5:47,A6:'Sardor',B6:55,C6:49},
+  IA_SHEET(r,{cols:6,rows:6,store:'a02-t3',lock:{A1:1,B1:1,C1:1,D1:1,E1:1,F1:1},w:{A:100,D:110,E:130},data:{A1:'Menejer',B1:'Plan',C1:'Actual',D1:'Completion %',E1:'Status',F1:'Bonus',A2:'Aziz',B2:50,C2:56,A3:'Malika',B3:45,C3:44,A4:'Jasur',B4:60,C4:60,A5:'Nilufar',B5:40,C5:47,A6:'Sardor',B6:55,C6:49},
     task:{sol:(function(){ var s={}; for(var i=2;i<=6;i++){ s['D'+i]='=ROUND(C'+i+'/B'+i+'*100,0)'; s['E'+i]='=IF(C'+i+'>=B'+i+',"Bajarildi","Bajarilmadi")'; s['F'+i]='=IF(C'+i+'>=B'+i+',C'+i+'*5%,0)'; } return s; })(),targets:IA_RG('D',2,6).concat(IA_RG('E',2,6),IA_RG('F',2,6)),need:[{cells:IA_RG('E',2,6).concat(IA_RG('F',2,6)),re:/IF\(/,msg:'Use the IF function'}],xp:20,yechim:'D2: <code>=ROUND(C2/B2*100;0)</code>; E2: <code>=IF(C2&gt;=B2;"Bajarildi";"Bajarilmadi")</code>; F2: <code>=IF(C2&gt;=B2;C2*5%;0)</code>. Jasur 100% bajargan — «&gt;=» tufayli u ham bonus oladi.'}});
   })();
   </script>
@@ -1047,8 +1047,8 @@ code{color:var(--accent)}
   </div>
   <script>
   (function(){ var r=document.getElementById('a02-t4'); if(!r||!window.IA_SHEET) return;
-  IA_SHEET(r,{cols:4,rows:9,store:'a02-t4',lock:{A1:1,A2:1,A4:1,B4:1,C4:1,D4:1},w:{A:150,C:130,D:130},data:{A1:'Course (conditional), soums',B1:12500,A2:'Ustama',B2:'25%',A4:'Tovar',B4:'Narx (USD)',C4:'Tannarx (so‘m)',D4:'Sotish narxi',A5:'Planshet',B5:180,A6:'Smart-soat',B6:45,A7:'Router',B7:32,A8:'Kolonka',B8:24,A9:'SSD 1 TB',B9:70},
-    task:{sol:(function(){ var s={}; for(var i=5;i<=9;i++){ s['C'+i]='=B'+i+'*$B$1'; s['D'+i]='=C'+i+'*(1+$B$2)'; } return s; })(),targets:IA_RG('C',5,9).concat(IA_RG('D',5,9)),need:[{cells:IA_RG('C',5,9),re:/\$B\$1/,msg:'kursga absolyut murojaat qiling: $B$1'},{cells:IA_RG('D',5,9),re:/\$B\$2/,msg:'ustamaga absolyut murojaat qiling: $B$2'}],xp:20,yechim:'C5: <code>=B5*$B$1</code>; D5: <code>=C5*(1+$B$2)</code>. Ikkalasini pastga to‘ldiring.'}});
+  IA_SHEET(r,{cols:4,rows:9,store:'a02-t4',lock:{A1:1,A2:1,A4:1,B4:1,C4:1,D4:1},w:{A:150,C:130,D:130},data:{A1:'Rate (hypothetical), soum',B1:12500,A2:'Ustama',B2:'25%',A4:'Tovar',B4:'Narx (USD)',C4:'Cost price (soum)',D4:'Selling price',A5:'Planshet',B5:180,A6:'Smart-soat',B6:45,A7:'Router',B7:32,A8:'Kolonka',B8:24,A9:'SSD 1 TB',B9:70},
+    task:{sol:(function(){ var s={}; for(var i=5;i<=9;i++){ s['C'+i]='=B'+i+'*$B$1'; s['D'+i]='=C'+i+'*(1+$B$2)'; } return s; })(),targets:IA_RG('C',5,9).concat(IA_RG('D',5,9)),need:[{cells:IA_RG('C',5,9),re:/\$B\$1/,msg:'use an absolute reference to the rate: $B$1'},{cells:IA_RG('D',5,9),re:/\$B\$2/,msg:'use an absolute reference to the markup: $B$2'}],xp:20,yechim:'C5: <code>=B5*$B$1</code>; D5: <code>=C5*(1+$B$2)</code>. Fill both down.'}});
   })();
   </script>
 
@@ -1059,7 +1059,7 @@ code{color:var(--accent)}
   </div>
   <script>
   (function(){ var r=document.getElementById('a02-t5'); if(!r||!window.IA_SHEET) return;
-  IA_SHEET(r,{cols:7,rows:11,store:'a02-t5',lock:{A1:1,B1:1,C1:1,E1:1,F1:1,G1:1,E2:1,E3:1,E4:1,E7:1},w:{A:90,E:130,F:110,G:110},data:{A1:'Hudud',B1:'Mahsulot',C1:'Tushum',A2:'Andijon',B2:'Choy',C2:24,A3:'Namangan',B3:'Un',C3:36,A4:'Farg‘ona',B4:'Shakar',C4:28,A5:'Andijon',B5:'Un',C5:45,A6:'Farg‘ona',B6:'Choy',C6:33,A7:'Namangan',B7:'Shakar',C7:21,A8:'Andijon',B8:'Shakar',C8:31.5,A9:'Farg‘ona',B9:'Un',C9:39,A10:'Namangan',B10:'Choy',C10:27,A11:'Andijon',B11:'Choy',C11:18,E1:'Hudud',F1:'Tushum',G1:'Bitimlar',E2:'Andijon',E3:'Namangan',E4:'Farg‘ona',E6:'Choy',E7:'30 dan katta:'},
+  IA_SHEET(r,{cols:7,rows:11,store:'a02-t5',lock:{A1:1,B1:1,C1:1,E1:1,F1:1,G1:1,E2:1,E3:1,E4:1,E7:1},w:{A:90,E:130,F:110,G:110},data:{A1:'Hudud',B1:'Mahsulot',C1:'Tushum',A2:'Andijon',B2:'Choy',C2:24,A3:'Namangan',B3:'Un',C3:36,A4:'Fergana',B4:'Shakar',C4:28,A5:'Andijon',B5:'Un',C5:45,A6:'Fergana',B6:'Choy',C6:33,A7:'Namangan',B7:'Shakar',C7:21,A8:'Andijon',B8:'Shakar',C8:31.5,A9:'Fergana',B9:'Un',C9:39,A10:'Namangan',B10:'Choy',C10:27,A11:'Andijon',B11:'Choy',C11:18,E1:'Hudud',F1:'Tushum',G1:'Bitimlar',E2:'Andijon',E3:'Namangan',E4:'Fergana',E6:'Choy',E7:'Greater than 30:'},
     task:{sol:{F2:'=SUMIF($A$2:$A$11,E2,$C$2:$C$11)',F3:'=SUMIF($A$2:$A$11,E3,$C$2:$C$11)',F4:'=SUMIF($A$2:$A$11,E4,$C$2:$C$11)',G2:'=COUNTIF($A$2:$A$11,E2)',G3:'=COUNTIF($A$2:$A$11,E3)',G4:'=COUNTIF($A$2:$A$11,E4)',F6:'=SUMIF(B2:B11,E6,C2:C11)',F7:'=COUNTIF(C2:C11,">30")'},targets:['F2','F3','F4','G2','G3','G4','F6','F7'],need:[{cells:['F2','F3','F4','F6'],re:/SUMIF\(/,msg:'Use the SUMIF function'},{cells:['G2','G3','G4','F7'],re:/COUNTIF\(/,msg:'Use the COUNTIF function'}],xp:25,yechim:'F2: <code>=SUMIF($A$2:$A$11;E2;$C$2:$C$11)</code>, G2: <code>=COUNTIF($A$2:$A$11;E2)</code> → pastga; F6: <code>=SUMIF(B2:B11;E6;C2:C11)</code>; F7: <code>=COUNTIF(C2:C11;"&gt;30")</code>. E6 ga «Un» yozib, F6 qanday o‘zgarishini ko‘ring.'}});
   })();
   </script>
@@ -1072,7 +1072,7 @@ code{color:var(--accent)}
   <script>
   (function(){ var r=document.getElementById('a02-t6'); if(!r||!window.IA_SHEET) return;
   var L={A1:1,B1:1,C1:1,D1:1,F1:1,G1:1,A6:1}; for(var i=2;i<=6;i++){ L['F'+i]=1; L['G'+i]=1; }
-  IA_SHEET(r,{cols:7,rows:6,store:'a02-t6',lock:L,w:{C:110,D:120,G:110},data:{A1:'Kod',B1:'Miqdor',C1:'Narx',D1:'Summa',A2:'K-03',B2:12,A3:'K-01',B3:40,A4:'K-05',B4:5,A5:'K-02',B5:20,A6:'Jami',F1:'Kod',G1:'Narx (so‘m)',F2:'K-01',G2:4800,F3:'K-02',G3:12500,F4:'K-03',G4:27000,F5:'K-04',G5:64000,F6:'K-05',G6:118000},
+  IA_SHEET(r,{cols:7,rows:6,store:'a02-t6',lock:L,w:{C:110,D:120,G:110},data:{A1:'Kod',B1:'Quantity',C1:'Narx',D1:'Summa',A2:'K-03',B2:12,A3:'K-01',B3:40,A4:'K-05',B4:5,A5:'K-02',B5:20,A6:'Total',F1:'Kod',G1:'Price (soum)',F2:'K-01',G2:4800,F3:'K-02',G3:12500,F4:'K-03',G4:27000,F5:'K-04',G5:64000,F6:'K-05',G6:118000},
     task:{sol:{C2:'=VLOOKUP(A2,$F$2:$G$6,2,FALSE)',C3:'=VLOOKUP(A3,$F$2:$G$6,2,FALSE)',C4:'=VLOOKUP(A4,$F$2:$G$6,2,FALSE)',C5:'=VLOOKUP(A5,$F$2:$G$6,2,FALSE)',D2:'=B2*C2',D3:'=B3*C3',D4:'=B4*C4',D5:'=B5*C5',D6:'=SUM(D2:D5)'},targets:['C2','C3','C4','C5','D2','D3','D4','D5','D6'],need:[{cells:['C2','C3','C4','C5'],re:/VLOOKUP\(/,msg:'Use the VLOOKUP function'},{cells:['D6'],re:/SUM\(/,msg:'Use the SUM function'}],xp:25,yechim:'C2: <code>=VLOOKUP(A2;$F$2:$G$6;2;FALSE)</code>, D2: <code>=B2*C2</code> → ikkalasini pastga; D6: <code>=SUM(D2:D5)</code>.'}});
   })();
   </script>
@@ -1084,8 +1084,8 @@ code{color:var(--accent)}
   </div>
   <script>
   (function(){ var r=document.getElementById('a02-t7'); if(!r||!window.IA_SHEET) return;
-  IA_SHEET(r,{cols:4,rows:6,store:'a02-t7',lock:{A1:1,B1:1,C1:1,D1:1,A2:1,B2:1,C2:1,D2:1,A3:1,A4:1,A5:1,A6:1},w:{A:130,B:100,C:100,D:100},data:{A1:'Summa \\ stavka',B1:'1-variant',C1:'2-variant',D1:'3-variant',A2:'Stavka →',B2:'18%',C2:'22%',D2:'26%',A3:10,A4:20,A5:50,A6:100},
-    task:{sol:(function(){ var s={}; ['B','C','D'].forEach(function(c){ for(var i=3;i<=6;i++) s[c+i]='=$A'+i+'*'+c+'$2'; }); return s; })(),targets:IA_RG('B',3,6).concat(IA_RG('C',3,6),IA_RG('D',3,6)),need:[{cells:IA_RG('B',3,6).concat(IA_RG('C',3,6),IA_RG('D',3,6)),re:/\$A\d/,msg:'summa ustunini qotiring: $A3'},{cells:IA_RG('B',3,6).concat(IA_RG('C',3,6),IA_RG('D',3,6)),re:/[B-D]\$2/,msg:'stavka satrini qotiring: B$2'}],xp:25,yechim:'B3: <code>=$A3*B$2</code> → ➡ O‘ngga to‘ldirish, so‘ng B3, C3, D3 ni navbat bilan ⬇ Pastga to‘ldirish.'}});
+  IA_SHEET(r,{cols:4,rows:6,store:'a02-t7',lock:{A1:1,B1:1,C1:1,D1:1,A2:1,B2:1,C2:1,D2:1,A3:1,A4:1,A5:1,A6:1},w:{A:130,B:100,C:100,D:100},data:{A1:'Amount \\ rate',B1:'1-variant',C1:'2-variant',D1:'3-variant',A2:'Rate →',B2:'18%',C2:'22%',D2:'26%',A3:10,A4:20,A5:50,A6:100},
+    task:{sol:(function(){ var s={}; ['B','C','D'].forEach(function(c){ for(var i=3;i<=6;i++) s[c+i]='=$A'+i+'*'+c+'$2'; }); return s; })(),targets:IA_RG('B',3,6).concat(IA_RG('C',3,6),IA_RG('D',3,6)),need:[{cells:IA_RG('B',3,6).concat(IA_RG('C',3,6),IA_RG('D',3,6)),re:/\$A\d/,msg:'lock the amount column: $A3'},{cells:IA_RG('B',3,6).concat(IA_RG('C',3,6),IA_RG('D',3,6)),re:/[B-D]\$2/,msg:'lock the rate row: B$2'}],xp:25,yechim:'B3: <code>=$A3*B$2</code> → ➡ Fill right, then ⬇ Fill down from B3, C3 and D3 in turn.'}});
   })();
   </script>
 
@@ -1137,9 +1137,9 @@ print("Rejadan yuqori oylar:", sum(1 for x in sotuv if x > reja))
   var L={A1:1,B1:1,C1:1,D1:1,E1:1,F1:1,A8:1,A9:1,A10:1,B9:1,C9:1,B10:1,C10:1};
   var s={B8:'=SUM(B2:B7)',C8:'=SUM(C2:C7)',D8:'=SUM(D2:D7)',E8:'=ROUND(D8/B8*100,1)',D9:'=MAX(D2:D7)',D10:'=COUNTIF(F2:F7,"Zarar")'};
   for(var i=2;i<=7;i++){ s['D'+i]='=B'+i+'-C'+i; s['E'+i]='=ROUND(D'+i+'/B'+i+'*100,1)'; s['F'+i]='=IF(D'+i+'>0,"Foyda","Zarar")'; }
-  IA_SHEET(r,{cols:6,rows:10,store:'a02-boss',lock:L,w:{A:130,E:120,F:90},data:{A1:'Oy',B1:'Tushum',C1:'Xarajat',D1:'Foyda',E1:'Rentabellik %',F1:'Status',A2:'Iyul',B2:64,C2:51,A3:'Avgust',B3:58,C3:49,A4:'Sentabr',B4:49,C4:52,A5:'Oktabr',B5:70,C5:55,A6:'Noyabr',B6:75,C6:58,A7:'Dekabr',B7:88,C7:67,A8:'Jami',A9:'Best month',A10:'Zararli oylar'},
-    chart:{lab:'A2:A7',val:['B2:B7','D2:D7'],names:['Tushum','Foyda'],title:'Revenue and profit, million soums'},
-    task:{sol:s,targets:IA_RG('D',2,7).concat(IA_RG('E',2,7),IA_RG('F',2,7),['B8','C8','D8','E8','D9','D10']),need:[{cells:IA_RG('E',2,7).concat(['E8']),re:/ROUND\(/,msg:'Round with round'},{cells:IA_RG('F',2,7),re:/IF\(/,msg:'Use the IF function'},{cells:['B8','C8','D8'],re:/SUM\(/,msg:'Use the SUM function'},{cells:['D9'],re:/MAX\(/,msg:'Use the MAX function'},{cells:['D10'],re:/COUNTIF\(/,msg:'Use the COUNTIF function'}],xp:60,yechim:'D2 <code>=B2-C2</code>, E2 <code>=ROUND(D2/B2*100;1)</code>, F2 <code>=IF(D2&gt;0;"Foyda";"Zarar")</code> → pastga; B8 <code>=SUM(B2:B7)</code> → o‘ngga (C8, D8), E8 ni alohida yozing; D9 <code>=MAX(D2:D7)</code>; D10 <code>=COUNTIF(F2:F7;"Zarar")</code>.'}});
+  IA_SHEET(r,{cols:6,rows:10,store:'a02-boss',lock:L,w:{A:130,E:120,F:90},data:{A1:'Oy',B1:'Tushum',C1:'Expense',D1:'Foyda',E1:'Profitability %',F1:'Status',A2:'Iyul',B2:64,C2:51,A3:'Avgust',B3:58,C3:49,A4:'Sentabr',B4:49,C4:52,A5:'October',B5:70,C5:55,A6:'November',B6:75,C6:58,A7:'December',B7:88,C7:67,A8:'Total',A9:'Best month',A10:'Loss-making months'},
+    chart:{lab:'A2:A7',val:['B2:B7','D2:D7'],names:['Tushum','Foyda'],title:'Revenue and profit, million soum'},
+    task:{sol:s,targets:IA_RG('D',2,7).concat(IA_RG('E',2,7),IA_RG('F',2,7),['B8','C8','D8','E8','D9','D10']),need:[{cells:IA_RG('E',2,7).concat(['E8']),re:/ROUND\(/,msg:'Round with ROUND'},{cells:IA_RG('F',2,7),re:/IF\(/,msg:'Use the IF function'},{cells:['B8','C8','D8'],re:/SUM\(/,msg:'Use the SUM function'},{cells:['D9'],re:/MAX\(/,msg:'Use the MAX function'},{cells:['D10'],re:/COUNTIF\(/,msg:'Use the COUNTIF function'}],xp:60,yechim:'D2 <code>=B2-C2</code>, E2 <code>=ROUND(D2/B2*100;1)</code>, F2 <code>=IF(D2&gt;0;"Foyda";"Zarar")</code> → down; B8 <code>=SUM(B2:B7)</code> → right (C8, D8), enter E8 separately; D9 <code>=MAX(D2:D7)</code>; D10 <code>=COUNTIF(F2:F7;"Zarar")</code>.'}});
   })();
   </script>
   <p>After the report, write 3 conclusions (in your notebook): which month made a loss and what might be the reason? How did the profit margin change towards the end of the year? In which month did revenue grow faster than profit?</p>
@@ -1148,10 +1148,10 @@ print("Rejadan yuqori oylar:", sum(1 for x in sotuv if x > reja))
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"The course is in cell B1. the Tannarx formula will be copied down. what's the correct entry?","o":["<code>=B5*$B$1</code>","<code>=B5*B1</code>","<code>=$B$5*B1</code>","<code>=B5*B$5</code>"],"a":0,"e":"Har bir tovarning narxi (B5) siljishi, kurs ($B$1) esa qotirilgan bo‘lishi kerak."},
-   {"q":"Which condition is correct? Actually less than planned Done.","o":["<code>C2&gt;=B2</code>","<code>C2&gt;B2</code>","<code>C2&lt;=B2</code>","<code>C2=B2</code>"],"a":0,"e":"Less than or equal to at least"},
-   {"q":"<code>=SUMIF(A2:A11;\"Andijon\";C2:C11)</code> nimani hisoblaydi?","o":["The sum of the values of C in Andijan rows","The number of words in Andijan","Total sum of column C","Number of rows in Andijan"],"a":0,"e":"The condition is in column A, summed from column C."},
-   {"q":"<code>=$A3*B$2</code> o‘ngga bir katak nusxalansa?","o":["<code>=$A3*C$2</code>","<code>=$B3*C$2</code>","<code>=$A3*B$2</code>","<code>=$A4*C$3</code>"],"a":0,"e":"$A — ustun qotirilgan; B$2 da ustun B→C siljiydi, satr 2 qotirilgan."},
+  [{"q":"The rate is in cell B1. The cost price formula is copied down. Which is the correct notation?","o":["<code>=B5*$B$1</code>","<code>=B5*B1</code>","<code>=$B$5*B1</code>","<code>=B5*B$5</code>"],"a":0,"e":"Each product’s price (B5) must shift, while the rate ($B$1) must stay locked."},
+   {"q":"“If the actual is not less than the plan, Done”. Which condition is correct?","o":["<code>C2&gt;=B2</code>","<code>C2&gt;B2</code>","<code>C2&lt;=B2</code>","<code>C2=B2</code>"],"a":0,"e":"“Not less than” means equal or greater."},
+   {"q":"<code>=SUMIF(A2:A11;\"Andijon\";C2:C11)</code> nimani hisoblaydi?","o":["The sum of the C values in the Andijon rows","The number of occurrences of the word Andijon","The total sum of column C","The number of Andijon rows"],"a":0,"e":"The condition is in column A, the sum comes from column C."},
+   {"q":"If <code>=$A3*B$2</code> is copied one cell to the right?","o":["<code>=$A3*C$2</code>","<code>=$B3*C$2</code>","<code>=$A3*B$2</code>","<code>=$A4*C$3</code>"],"a":0,"e":"In $A the column is locked; in B$2 the column shifts B→C and row 2 is locked."},
    {"q":"Rentabellik: tushum 48, foyda 8,5. <code>=ROUND(8.5/48*100;1)</code> = ?","o":["17,7","17,71","0,18","18"],"a":0,"e":"8,5/48 = 0,17708… × 100 = 17,708… → 1 xonagacha 17,7."}]
   </script></div>
 </section>
@@ -1175,7 +1175,7 @@ print("Rejadan yuqori oylar:", sum(1 for x in sotuv if x > reja))
   <p>The independent work assignment from the course syllabus (6 hours): <b>“In Excel, create a table of monthly sales data for a fictitious company consisting of the following columns: Month Product Quantity sold Unit price Total revenue Cost Profit Task: Enter at least 30 records. Calculate revenue, cost and profit with formulas. Use the SUM, AVERAGE, MAX, MIN and IF functions. Sort and filter the data. Summarise it with a Pivot Table. Create a chart of sales over time. Write 5 economic conclusions based on the results.”</b></p>
   <p>Additional requirements for the practical class variant: add “Status” (IF) and “Profit margin %” (ROUND) columns to the table; use at least one SUMIF and one COUNTIF; put the cost rate in a separate cell and refer to it absolutely. Submit the file under the name <code>Familiya_variant.xlsx</code>.</p>
   <div class="w-variant" data-title="Individual assignment: a fictitious company"><script type="application/json">
-  ["The phone accessory store: the case, the charger, the headset.","Sports equipment: heeled shoes, crossbows and dumbbells.","A toy store: a constructor, a doll, and a board game.","The beauty shop: creams, shampoos and perfumes.","Household items: dishes, blankets and towels.","Tea and coffee shop: blue tea, black tea, coffee.","The shoe store: tuff, crossover, and etiquette.","The computer equipment: the laptop, the mouse, the monitor.","A confectionery shop: a biscuit, cake and candy.","Fish products: frozen fish, canned fish, smoked fish.","Honey and dried fruits: honey, millet, oregano.","The fabric shop: atlas, adras, cotton cloth."]
+  ["Phone accessory shop: cases, chargers, earphones.","Sports goods: balls, trainers, dumbbells.","Toy shop: building sets, dolls, board games.","Cosmetics shop: cream, shampoo, perfume.","Household goods: tableware, bed linen, towels.","Tea and coffee shop: green tea, black tea, coffee.","Footwear shop: shoes, trainers, boots.","Computer hardware: laptops, mice, monitors.","Confectionery workshop: biscuits, cakes, sweets.","Fish products: frozen fish, canned fish, smoked fish.","Honey and dried fruit: honey, raisins, dried apricots.","Fabric shop: atlas silk, adras, cotton fabric."]
   </script></div>
   <div class="table-wrap"><div class="cap">Evaluation criteria</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1408,7 +1408,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1519,7 +1519,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

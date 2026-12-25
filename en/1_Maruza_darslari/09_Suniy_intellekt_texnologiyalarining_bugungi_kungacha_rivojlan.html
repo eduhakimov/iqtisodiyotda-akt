@@ -660,16 +660,16 @@ code{color:var(--accent)}
   <p class="lead-p">First try to recall the meaning of the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"Algoritm","d":"The word algorithm is derived from the Latin form of al-Khwarizmi's name."},
-   {"t":"Sillogizm","d":"Aristotle's form of inference: \"All men are mortal\". Socrates is a man."},
-   {"t":"Bul algebrasi","d":"An algebra that works with only two values (true/false, 1/0) and the operations AND, OR, NOT (J. Boole, 1854) is the basis of all numerical schemes."},
-   {"t":"Tyuring mashinasi","d":"An abstract model of computation proposed by Albert Einstein Thuring in 1936, consisting of a tape, a readout pad, and a table of contents, is considered to be the representation of any algorithm."},
-   {"t":"The architecture of Von Neumann","d":"Computer architecture (1945), in which software and data are stored in a single memory, is the basis for most modern computers."},
-   {"t":"Tranzistor","d":"A semiconductor device that amplifies an electrical signal and acts as a key (1947)."},
-   {"t":"Mur qonuni","d":"G. Moore's observation: the number of transistors in a chip doubles roughly every two years -- not a law of physics, but an industry trend."},
-   {"t":"AI winter","d":"It was a time when funding and interest in AI research declined dramatically, as excessive expectations were not met."},
-   {"t":"Ekspert tizimi","d":"A mentoring program (1970s and 1980s) that preserves the knowledge of a specialist in a particular field as if it were... rules."},
-   {"t":"Hype cycle","d":"A pattern of changing expectations for new technology: the peak of noise → the plateau of frustration → a gradual productivity plateau."}
+   {"t":"Algoritm","d":"A precise, finite sequence of steps to solve a problem. The word comes from the Latinised form of al-Khwarizmi’s name (Algoritmi)."},
+   {"t":"Sillogizm","d":"A form of inference in Aristotle’s logic: “All men are mortal. Socrates is a man. Therefore Socrates is mortal.”"},
+   {"t":"Boolean algebra","d":"An algebra working with only two values (true/false, 1/0) and the AND, OR, NOT operations (G. Boole, 1854). The basis of all digital circuits."},
+   {"t":"Turing machine","d":"An abstract model of computation proposed by A. Turing in 1936: a tape, a read-write head and a table of states. It is believed that any algorithm can be expressed with it."},
+   {"t":"Von Neumann architecture","d":"A computer design in which program and data are stored in one memory (1945). Most of today’s computers follow this principle."},
+   {"t":"Tranzistor","d":"A semiconductor device that amplifies an electrical signal and acts as a switch (1947). Processors consist of billions of transistors."},
+   {"t":"Mur qonuni","d":"G. Moore’s observation: the number of transistors on a chip roughly doubles every two years. It is not a law of physics but an industry trend."},
+   {"t":"AI winter","d":"A period when, after inflated expectations were not met, funding for and interest in AI research fell sharply."},
+   {"t":"Expert system","d":"A program that stores a subject expert’s knowledge as “if… then…” rules and gives advice (1970s–80s)."},
+   {"t":"Hype cycle","d":"A model of how expectations of a new technology change: a peak of hype → disillusionment → a gradual plateau of productivity."}
   ]
   </script></div>
 </section>
@@ -683,7 +683,7 @@ code{color:var(--accent)}
   <table><thead><tr><th>Period</th><th>Thinker</th><th>Idea</th><th>Significance for AI</th></tr></thead><tbody>
     <tr><td>4th century BC</td><td>Aristotle</td><td>Syllogisms — formal patterns of correct reasoning</td><td>Logical inference can be turned into a “mechanical” rule</td></tr>
     <tr><td>IX asr</td><td>Muhammad al-Xorazmiy</td><td>Systematic rules for calculating and solving equations; the book “al-jabr”</td><td>The words “algorithm” and “algebra” are linked to his name and work</td></tr>
-    <tr><td>X–XI asrlar</td><td>Abu Nasr al-Farabi, Ibn Sina</td><td>Commenting on and developing Aristotle’s logic</td><td>Logic was preserved and passed on in the East and the West</td></tr>
+    <tr><td>10th–11th centuries</td><td>Abu Nasr al-Farabi, Ibn Sina</td><td>Commenting on and developing Aristotle’s logic</td><td>Logic was preserved and passed on in the East and the West</td></tr>
     <tr><td>13th century</td><td>Ramon Llull</td><td>Combining concepts with rotating discs to obtain new conclusions</td><td>The dream of “producing” knowledge with a mechanical device</td></tr>
     <tr><td>17th century</td><td>Thomas Hobbes</td><td>“Reason is nothing but reckoning (adding and subtracting)”</td><td>Thinking = computation on symbols</td></tr>
     <tr><td>17th century</td><td>René Descartes</td><td>The view that mind and body are separate; regarding animals as “machines”</td><td>The philosophical ground for the question “Can a machine think?”</td></tr>
@@ -740,17 +740,17 @@ code{color:var(--accent)}
       w.querySelectorAll('.m09-w').forEach(function(p){ p.setAttribute('stroke',col(V[p.dataset.w])); });
       w.querySelectorAll('.m09-t').forEach(function(t){ t.setAttribute('fill',col(S[t.dataset.k])); });
       var l=w.querySelector('.m09-lamp'); l.setAttribute('fill',out?'rgba(52,211,153,.35)':'rgba(111,140,128,.15)'); l.setAttribute('stroke',col(out));
-      w.querySelector('.m09-out').innerHTML='YOKI('+S.k+','+S.g+') = '+or+' · EMAS('+S.q+') = '+nt+' · VA('+S.d+','+or+','+nt+') = <span style="color:'+(out?'var(--ok)':'var(--bad)')+'">'+out+' → '+(out?'Kredit tasdiqlanadi ✅':'Rad etiladi ❌')+'</span>'; }
+      w.querySelector('.m09-out').innerHTML='YOKI('+S.k+','+S.g+') = '+or+' · NOT('+S.q+') = '+nt+' · AND('+S.d+','+or+','+nt+') = <span style="color:'+(out?'var(--ok)':'var(--bad)')+'">'+out+' → '+(out?'The loan is approved ✅':'Declined ❌')+'</span>'; }
     bs.forEach(function(b){ b.addEventListener('click',function(){ var k=b.dataset.k; S[k]=1-S[k]; b.classList.toggle('on',!!S[k]); b.querySelector('b').textContent=S[k]; upd(); }); });
     upd();
   })();
   </script>
 
   <div class="w-tf" data-title="Quick check: Topic 9.1"><script type="application/json">
-  [{"s":"The word \"algorithm\" is related to the Latin form of al-Khwarizmi's name.","a":true,"e":"In the Latin translation it's written Algoritmi."},
-   {"s":"In Boolean algebra, an expression takes three values: true, false and unknown.","a":false,"e":"In classical Boolean algebra , there are only two values: 1 (true) and 0 (false)."},
-   {"s":"Leibniz studied the binary system.","a":true,"e":"U 0 va 1 dan iborat tizim haqida yozgan; bugun barcha kompyuterlar shu tizimda ishlaydi."},
-   {"s":"Shannon Boole showed that algebra can be applied to electric (relay) schemes.","a":true,"e":"In his 1937 work, he linked logic and electronics."}]
+  [{"s":"The word “algorithm” is connected with the Latinised form of al-Khwarizmi’s name.","a":true,"e":"In Latin translations it was written “Algoritmi”."},
+   {"s":"In Boolean algebra a proposition takes three values: true, false, unknown.","a":false,"e":"Classical Boolean algebra has only two values: 1 (true) and 0 (false)."},
+   {"s":"Leibniz studied the binary number system.","a":true,"e":"He wrote about a system of 0 and 1; today all computers work in it."},
+   {"s":"Shannon showed that Boolean algebra can be applied to electrical (relay) circuits.","a":true,"e":"In his 1937 work — the step that linked logic and electronics."}]
   </script></div>
 </section>
 
@@ -792,13 +792,13 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m09-tm'); if(!w) return;
-    var RU=[['q0','0','0','→','q0','search for the end of a number'],['q0','1','1','→','q0','search for the end of a number'],['q0','_','_','←','q1','We\'ve reached the end, we\'re going backwards.'],['q1','1','0','←','q1','1+1=10: 0 yozib, eslab qolamiz'],['q1','0','1','·','STOP','0+1=1: tamom'],['q1','_','1','·','STOP','yangi xona: 1']];
+    var RU=[['q0','0','0','→','q0','looking for the end of the number'],['q0','1','1','→','q0','looking for the end of the number'],['q0','_','_','←','q1','reached the end, going back'],['q1','1','0','←','q1','1+1=10: 0 yozib, eslab qolamiz'],['q1','0','1','·','STOP','0+1=1: tamom'],['q1','_','1','·','STOP','new cell: 1']];
     var rb=w.querySelector('.m09-rules'); RU.forEach(function(r){ var tr=document.createElement('tr'); tr.innerHTML='<td>'+r.join('</td><td>')+'</td>'; rb.appendChild(tr); });
     var T, H, Q, n, tape=w.querySelector('.m09-tape'), st=w.querySelector('.m09-st');
     function load(){ var v=w.querySelector('.m09-in').value.replace(/[^01]/g,'')||'0'; T=['_','_'].concat(v.split('')).concat(['_','_']); H=2; Q='q0'; n=0; draw(-1); }
     function draw(ri){ tape.innerHTML=''; T.forEach(function(c,i){ var d=document.createElement('div'); d.className='m09-c'+(i===H?' h':''); d.textContent=c; tape.appendChild(d); });
       [].forEach.call(rb.children,function(tr,i){ tr.className=i===ri?'on':''; });
-      st.textContent='Holat: '+Q+'   Qadamlar: '+n+(Q==='STOP'?'   ✅ Natija: '+T.join('').replace(/_/g,''):''); }
+      st.textContent='Holat: '+Q+'   Steps: '+n+(Q==='STOP'?'   ✅ Result: '+T.join('').replace(/_/g,''):''); }
     function step(){ if(Q==='STOP') return false; var c=T[H]; for(var i=0;i<RU.length;i++){ var r=RU[i]; if(r[0]===Q&&r[1]===c){ T[H]=r[2]; if(r[3]==='→') H++; else if(r[3]==='←') H--; Q=r[4]; n++;
           if(H<0){ T.unshift('_'); H=0; } if(H>=T.length) T.push('_'); draw(i); return true; } } return false; }
     w.querySelector('.m09-ld').addEventListener('click',load);
@@ -843,14 +843,14 @@ code{color:var(--accent)}
     function fmt(x){ if(x>=1e9) return (x/1e9).toFixed(1)+' mlrd'; if(x>=1e6) return (x/1e6).toFixed(1)+' mln'; if(x>=1e3) return (x/1e3).toFixed(1)+' ming'; return Math.round(x)+''; }
     function upd(){ var y=+sl.value, k=(y-1971)/2, v=2300*Math.pow(2,k); w.querySelector('.m09-y').textContent=y; w.querySelector('.m09-big').textContent='≈ '+fmt(v)+' tranzistor (model)';
       w.querySelector('.m09-bar i').style.width=(Math.log(v/2300)/Math.log(Math.pow(2,25))*100)+'%';
-      w.querySelector('.m09-cmp').innerHTML='The number of doubling: <b>'+k+'</b> → 1971-yilga nisbatan <b>'+fmt(Math.pow(2,k))+'</b> The scale is logarithmic: each equal section of the line times more.'; }
+      w.querySelector('.m09-cmp').innerHTML='Number of doublings: <b>'+k+'</b> → compared with 1971 <b>'+fmt(Math.pow(2,k))+'</b> times. The scale is logarithmic: each equal section of the line is several more “doublings”.'; }
     sl.addEventListener('input',upd); upd();
   })();
   </script>
   <div class="callout tip"><span class="ct">For an economist</span><p>Exponential growth goes against our everyday intuition. Because computing has become cheaper, calculations that once only state laboratories could do are now done by a startup renting cloud capacity by the hour. This is the economic precondition for AI business models to appear.</p></div>
 
   <div class="w-match" data-title="Person and contribution"><script type="application/json">
-  [["Alan Tyuring","Abstract model of computation (1936) and talk game (1950)"],["John von Neumann is","Program and data in a single memory (1945)"],["Ada Lavleys","Algorithm for an analytical machine (1843)"],["Jorj Bul","Mantiq algebrasi (1854)"],["Klod Shennon","Application of Boolean algebra to relay schemes (1937)"],["Kurt Gyodel","To‘liqsizlik teoremalari (1931)"],["Gordon Mur","An observation on the growth of transistors (1965)"]]
+  [["Alan Tyuring","An abstract model of computation (1936) and the “imitation game” (1950)"],["John von Neumann","Program and data in one memory (1945)"],["Ada Lavleys","An algorithm for the Analytical Engine (1843)"],["Jorj Bul","Algebra of logic (1854)"],["Klod Shennon","Applying Boolean algebra to relay circuits (1937)"],["Kurt Gyodel","Incompleteness theorems (1931)"],["Gordon Mur","The observation on the growth in the number of transistors (1965)"]]
   </script></div>
 </section>
 
@@ -919,38 +919,38 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m09-tl'); if(!w) return;
-    var K={f:['Falsafa','#A78BFA'],m:['Matematika','#F59E0B'],h:['Apparat','#60A5FA'],s:['SI','#10B981'],q:['SI qishi','#FB7185']};
-    var E=[["Mil. av. IV asr","f","Aristotel sillogizmlari","Formal forms of correct inference the beginning of the idea to codify thought."],
-      ["IX asr","m","Al-Xorazmiy","The word \"algorithm\" is derived from his name, algebra al-jebr."],
-      ["X–XI asrlar","f","Forobiy and Ibn Sina","Aristotel mantiqini sharhlab rivojlantirishdi; mantiq ilmining saqlanib, Yevropaga uzatilishiga hissa qo‘shishdi."],
-      ["1642","h","Paskal hisoblagichi","A mechanical device that performs addition and division."],
-      ["XVII asr","f","Hobbs and Leibniz","Hobbs: intelligence computation. Leibniz: universal sign language, the idea of \"let's count\" and the binary numeral system."],
-      ["1843","m","Ada Lavleys","Bebbijning Analitik mashinasi uchun algoritm; mashinaning imkoniyatlari va chegaralari haqida mulohazalar."],
-      ["1854","m","Bul algebrasi","The laws of thought: logic is the algebra of 0 and 1."],
-      ["1936","m","Tyuring mashinasi","Hisoblashning abstrakt modeli; algoritm tushunchasiga qat’iy ta’rif."],
-      ["1943","s","Model of an artificial neuron","McCulloch and Pitts described the neuron as a logical element."],
-      ["1945","h","ENIAC and the architecture of von Neumann","Elektron hisoblash; dastur xotirada saqlanadi."],
-      ["1947","h","Tranzistor","Bell Labs’da ixtiro; keyingi barcha elektronikaning asosi."],
-      ["1950","s","Computing machines and intellect","Tyuring article: a simulation game (Tyuring test)."],
+    var K={f:['Falsafa','#A78BFA'],m:['Math','#F59E0B'],h:['Hardware','#60A5FA'],s:['SI','#10B981'],q:['SI qishi','#FB7185']};
+    var E=[["Mil. av. IV asr","f","Aristotel sillogizmlari","Formal patterns of correct inference — the beginning of the idea of “putting thinking into rules”."],
+      ["IX asr","m","Al-Xorazmiy","He systematised the rules of calculation and solving equations. The word “algorithm” comes from his name, “algebra” from his work “al-jabr”."],
+      ["10th–11th centuries","f","Al-Farabi and Ibn Sina","They commented on and developed Aristotle’s logic, helping the science of logic to survive and pass to Europe."],
+      ["1642","h","Pascal’s calculator","A mechanical device that adds and subtracts."],
+      ["XVII asr","f","Hobbes and Leibniz","Hobbes: reason is computation. Leibniz: a universal symbolic language, the idea of “let us calculate”, the binary system."],
+      ["1843","m","Ada Lavleys","An algorithm for Babbage’s Analytical Engine; reflections on the machine’s capabilities and limits."],
+      ["1854","m","Boolean algebra","“The Laws of Thought”: logic is an algebra of 0 and 1."],
+      ["1936","m","Turing machine","An abstract model of computation; a rigorous definition of the concept of algorithm."],
+      ["1943","s","Model of an artificial neuron","McCulloch and Pitts represented the neuron as a logical element."],
+      ["1945","h","ENIAC and the von Neumann architecture","Electronic computing; the program is stored in memory."],
+      ["1947","h","Tranzistor","Invented at Bell Labs; the basis of all later electronics."],
+      ["1950","s","“Computing Machinery and Intelligence”","Turing’s paper: the imitation game (Turing test)."],
       ["1956","s","Dartmut seminari","SI fan sifatida shakllandi; atama 1955-yilgi taklifnomada."],
-      ["1957–1958","s","Perseptron","The artificial learning neuron of F. Rosenblatt."],
-      ["1965","h","Mur kuzatuvi","A steady increase in the number of elements on a microscheme."],
-      ["1960-yillar o‘rtasi","s","ELIZA","J. Weissenbaum's original chatbot used templates to answer questions."],
-      ["1969","s","«Perseptronlar» kitobi","Minsky and Papert showed the boundaries of a one-layer perceptron (XOR)."],
+      ["1957–1958","s","Perseptron","F. Rosenblatt’s learning artificial neuron."],
+      ["1965","h","Mur kuzatuvi","The regular growth in the number of elements on a chip."],
+      ["Mid-1960s","s","ELIZA","J. Weizenbaum’s early conversation program answered on the basis of templates."],
+      ["1969","s","The book “Perceptrons”","Minsky and Papert showed the limits of the single-layer perceptron (XOR)."],
       ["1971","h","Intel 4004","The first commercial microprocessor."],
-      ["1973–1974","q","The first SI winter","The Laythill Report and funding cuts."],
-      ["1980","s","XCON expert system","Used by DEC to build computer configurations on orders A symbol of commercial success for expert systems."],
-      ["1986","s","Backpropagation is","After the work of Rummelhart, Hinton and Williams, multi-layered networking became widespread."],
-      ["1987","q","The second SI winter","LISP-kompyuterlar bozori qulashi; ekspert tizimlarining qimmatligi."],
-      ["1997","s","Deep Blue by Kasparov","An IBM chess computer defeated the world champion in a series of games."],
-      ["2009","s","ImageNet","A dataset of millions of labeled images is the fuel for deep learning."],
-      ["2012","s","AlexNet","The GPU-trained deep network sharply dominated the image recognition test Deep Learning Wave."],
-      ["2016","s","AlphaGo Lee Sedol","Go o‘yinida jahonning eng kuchli o‘yinchilaridan biri 4:1 hisobida yutildi."],
-      ["2017","s","Transformer","Attention Is All You Need article The architecture of large language models."],
-      ["2022","s","ChatGPT","Noyabr oyida ommaga taqdim etildi; generativ SI kundalik vositaga aylandi."]];
+      ["1973–1974","q","The first AI winter","The Lighthill report and funding cuts."],
+      ["1980","s","The XCON expert system","Used at DEC to configure computers for orders — a symbol of the commercial success of expert systems."],
+      ["1986","s","Backpropagation","After the work of Rumelhart, Hinton and Williams, the method of training multi-layer networks spread widely."],
+      ["1987","q","The second AI winter","The collapse of the LISP machine market; the high cost of expert systems."],
+      ["1997","s","Deep Blue — Kasparov","IBM’s chess computer beat the world champion in a series of games."],
+      ["2009","s","ImageNet","A dataset of millions of labelled images — the “fuel” for deep learning."],
+      ["2012","s","AlexNet","A deep network trained on GPUs won an image recognition contest by a wide margin — the deep learning wave."],
+      ["2016","s","AlphaGo — Lee Sedol","One of the world’s strongest Go players was beaten 4:1."],
+      ["2017","s","Transformer","The paper “Attention Is All You Need” — the architecture of large language models."],
+      ["2022","s","ChatGPT","Released to the public in November; generative AI became an everyday tool."]];
     var f=w.querySelector('.m09-f'), L=w.querySelector('.m09-line'), cur='all';
     function bt(k,t){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'+(k===cur?' primary':''); b.textContent=t; b.addEventListener('click',function(){ cur=k; [].forEach.call(f.children,function(x){x.classList.remove('primary');}); b.classList.add('primary'); draw(); }); f.appendChild(b); }
-    bt('all','Hammasi'); Object.keys(K).forEach(function(k){ bt(k,K[k][0]); });
+    bt('all','All of them'); Object.keys(K).forEach(function(k){ bt(k,K[k][0]); });
     function draw(){ L.innerHTML=''; E.forEach(function(e){ if(cur!=='all'&&e[1]!==cur) return; var d=document.createElement('div'); d.className='m09-ev'; d.style.setProperty('--c',K[e[1]][1]);
       d.innerHTML='<b>'+e[0]+'</b>'+e[2]+'<small>'+K[e[1]][0]+'</small><p>'+e[3]+'</p>'; d.addEventListener('click',function(){ d.classList.toggle('on'); }); L.appendChild(d); }); }
     draw();
@@ -958,7 +958,7 @@ code{color:var(--accent)}
   </script>
 
   <div class="w-order" data-title="Put the events in chronological order"><script type="application/json">
-  ["Aristotel sillogizmlari","Calculation rules of Al-Khwarizmi","Find Laws of thought","Tyuring mashinasi","Dartmut seminari","The first SI winter","XCON expert system","Deep Blue beat Kasparov","AlexNet and deep learning wave","ChatGPT released to the public"]
+  ["Aristotel sillogizmlari","Al-Khwarizmi’s rules of calculation","Boole’s “The Laws of Thought”","Turing machine","Dartmut seminari","The first AI winter","The XCON expert system","Deep Blue beat Kasparov","AlexNet and the deep learning wave","ChatGPT released to the public"]
   </script></div>
 </section>
 
@@ -989,27 +989,27 @@ code{color:var(--accent)}
     <div><span class="e">📉</span><b>Investment</b>Hype cycle: companies that invest at the peak of the hype may lose out in the “trough”.</div>
   </div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
-  [{"s":"The Turing machine, built in 1936, was the first electronic computer.","a":false,"e":"Bu abstrakt matematik model; birinchi elektron kompyuterlar 1940-yillarda paydo bo‘lgan."},
-   {"s":"In a Von Neumann architecture, the program and data are stored in a single memory.","a":true,"e":"The principle of a savable program."},
-   {"s":"Expert systems learn from data.","a":false,"e":"They're based on hand-written rules by experts."},
-   {"s":"GPUs played an important role in the 2012 Deep Learning breakthrough.","a":true,"e":"AlexNet is trained in graphics processors."},
-   {"s":"The root cause of AI winters is unrealistic expectations.","a":true,"e":"The gap between promise and performance has led to funding cuts."}]
+  [{"s":"The Turing machine was the first electronic computer, built in 1936.","a":false,"e":"It is an abstract mathematical model; the first electronic computers appeared in the 1940s."},
+   {"s":"In the von Neumann architecture, program and data are stored in one memory.","a":true,"e":"The “stored program” principle."},
+   {"s":"Expert systems learn from data on their own.","a":false,"e":"They rely on rules written by hand by experts."},
+   {"s":"GPUs played an important role in the deep learning breakthrough of 2012.","a":true,"e":"AlexNet was trained on graphics processors."},
+   {"s":"The main cause of the AI winters was inflated expectations that were not met.","a":true,"e":"The gap between promises and results led to funding cuts."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 9"><script type="application/json">
-  [{"q":"Whose name is the word “algorithm” linked to?","o":["Muhammad al-Xorazmiy","Aristotel","Ibn Sino","Leybnits"],"a":0,"e":"It's Latin for \"algorithm\"."},
-   {"q":"The scientist who turned logic into the algebra of 0s and 1s?","o":["Jorj Bul","Alan Tyuring","Blez Paskal","Gordon Mur"],"a":0,"e":"«Fikrlash qonunlari», 1854."},
-   {"q":"Whose idea was it that intelligence is computation?","o":["Tomas Hobbs","Rene Dekart","Ada Lavleys","Jon Makkarti"],"a":0,"e":"English philosopher of the 17th century."},
-   {"q":"What is a touring car?","o":["Abstract model of the calculus: a ribbon, an easel, and a table of contents","A World War II encryption device","The first personal computer","Neural network type"],"a":0,"e":"The theoretical model of 1936."},
-   {"q":"What was the main idea behind architecture by von Neumann?","o":["The application and data are stored in a single memory","A separate computer for each application","Analogue only","Kompyuter dasturlanmaydi"],"a":0,"e":"The principle of a savable program."},
-   {"q":"What was the first commercial microprocessor?","o":["Intel 4004 (1971)","ENIAC (1945)","Deep Blue (1997)","AlexNet (2012)"],"a":0,"e":"Taxminan 2300 tranzistor."},
-   {"q":"One of the factors that caused the first SI winter?","o":["Laythill report and funding cuts","The appearance of ChatGPT","GPU arzonlashuvi","The Birth of the Internet"],"a":0,"e":"The 1973 report and the results fall short of expectations."},
-   {"q":"What is the main weakness of expert systems?","o":["Manually writing and updating rules is expensive, the system mort","They require a lot of information","They only work with images","They won ' t work without the Internet"],"a":0,"e":"Learning by hand Barrier to learning."},
-   {"q":"What triggered the wave of deep learning in the 2010s?","o":["Algorithms + big data and GPU computing power","New programming language only","Only state financing","New computer mouse only"],"a":0,"e":"All three engines went into full throttle at the same time."},
-   {"q":"What is an example from the history of AI for a haphazardly cycled gratification network?","o":["SI qishlari","Dartmut seminari","Transformer maqolasi","ImageNet yaratilishi"],"a":0,"e":"Loss of interest and investment before expectations are met."}]
+  [{"q":"Whose name is the word “algorithm” linked to?","o":["Muhammad al-Xorazmiy","Aristotel","Ibn Sino","Leybnits"],"a":0,"e":"Through the Latin form “Algoritmi”."},
+   {"q":"Which scholar turned logic into an algebra of 0 and 1?","o":["Jorj Bul","Alan Tyuring","Blez Paskal","Gordon Mur"],"a":0,"e":"«Fikrlash qonunlari», 1854."},
+   {"q":"Whose idea is “reason is computation”?","o":["Tomas Hobbs","Rene Dekart","Ada Lavleys","Jon Makkarti"],"a":0,"e":"A 17th-century English philosopher."},
+   {"q":"What is a Turing machine?","o":["An abstract model of computation: tape, head, table of states","A cipher device of the Second World War","The first personal computer","A type of neural network"],"a":0,"e":"A theoretical model of 1936."},
+   {"q":"What is the main idea of the von Neumann architecture?","o":["Program and data are stored in one memory","A separate computer for each program","Analog computation only","The computer is not programmed"],"a":0,"e":"The “stored program” principle."},
+   {"q":"Which was the first commercial microprocessor?","o":["Intel 4004 (1971)","ENIAC (1945)","Deep Blue (1997)","AlexNet (2012)"],"a":0,"e":"About 2,300 transistors."},
+   {"q":"One of the factors that caused the first “AI winter”?","o":["The Lighthill report and funding cuts","The appearance of ChatGPT","GPU arzonlashuvi","The appearance of the Internet"],"a":0,"e":"The 1973 report and results lagging behind expectations."},
+   {"q":"What is the main weakness of expert systems?","o":["Writing and updating rules by hand is expensive, and the system is “brittle”","They require a very large amount of data","They work only with images","They do not work without the Internet"],"a":0,"e":"Entering knowledge by hand is the “knowledge acquisition bottleneck”."},
+   {"q":"Which trio powered the deep learning wave of the 2010s?","o":["Algorithms + big data + GPU computing power","Only a new programming language","Only government funding","Only a new computer mouse"],"a":0,"e":"Three engines reached a sufficient level at the same time."},
+   {"q":"A fitting example from AI history of the hype cycle’s “trough of disillusionment”?","o":["SI qishlari","Dartmut seminari","Transformer maqolasi","ImageNet yaratilishi"],"a":0,"e":"The fall in interest and investment after expectations were not met."}]
   </script></div>
 </section>
 
@@ -1038,7 +1038,7 @@ code{color:var(--accent)}
     <li>Write a 5-page explanatory report from the “lens” in your variant. Check every date and fact against a reliable source; do not invent numbers you do not know.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment: the report’s lens"><script type="application/json">
-  ["In terms of impact on the banking and financial sector","From the point of view of device development (computing power)","The legacy of the scholars of the East (al-Khwarizmi, Forobiy, Ibn Sino) and modern AI","AI winters: causes and economic lessons","Switching from expert systems to machine learning","The growth of the role of data (from databases to the Internet)","History of neural networks: 1943 to the present","In terms of impact on sales and marketing","Impact on public administration and tax system","Impact on the labor market: which professions have changed how","How games (chess, go) played a role in the development of AI","From the perspective of a vicious cycle: hype and real results"]
+  ["From the point of view of the impact on banking and finance","From the point of view of hardware (computing power) development","The heritage of Eastern scholars (al-Khwarizmi, al-Farabi, Ibn Sina) and modern AI","AI winters: causes and economic lessons","The move from expert systems to machine learning","The growing role of data (from databases to the Internet)","The history of neural networks: from 1943 to today","From the point of view of the impact on sales and marketing","Impact on public administration and the tax system","Impact on the labour market: which professions changed and how","What role games (chess, Go) played in the development of AI","Through the hype cycle: hype and real results"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1382,7 +1382,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

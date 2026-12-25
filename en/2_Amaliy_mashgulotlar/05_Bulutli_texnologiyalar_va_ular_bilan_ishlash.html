@@ -659,14 +659,14 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"The cloud storage","d":"A service that saves files on the provider's server and allows you to open and share them from any device (Google Drive, OneDrive, Yandex Disk, Dropbox)."},
-   {"t":"Sinxronlash (sync)","d":"Automatically synchronize the folder on your PC and the copy in the cloud. Note: Deleting is also synchronized!"},
-   {"t":"Ulashish (sharing)","d":"Give access to a file to other users with certain permissions: to a specific person or through a link."},
-   {"t":"Access right (role)","d":"Owner, editor, commenter, viewer each allows different actions."},
-   {"t":"Principle of least privilege","d":"Each user is given the minimum permissions needed to do their job. Don't edit if you can see it."},
-   {"t":"Version history","d":"Save and restore a document to its previous state if necessary. Saves you from accidental deletion or incorrect editing."},
-   {"t":"3-2-1 qoidasi","d":"Backup strategy: at least 3 copies of data, on 2 different types of storage, 1 of which is off-site."},
-   {"t":"Two-factor authentication (2FA)","d":"Secondary authentication (SMS-code, authenticator attachment) in addition to the password. The account remains protected even if the password is stolen."}
+   {"t":"Cloud storage","d":"A service for keeping files on a provider’s server, opening them from any device and sharing them (Google Drive, OneDrive, Yandex Disk, Dropbox)."},
+   {"t":"Sinxronlash (sync)","d":"Automatically keeping the folder on the computer and its copy in the cloud identical. Note: deletion is synchronised too!"},
+   {"t":"Sharing","d":"Giving other users access to a file with a certain permission: to a specific person or via a link."},
+   {"t":"Access permission (role)","d":"Owner, editor, commenter and viewer: each allows different actions."},
+   {"t":"Principle of least privilege","d":"Each user is given the smallest permission needed to do their job. If viewing is enough, do not grant editing."},
+   {"t":"Version history","d":"The ability to keep earlier states of a document and restore them if needed. It saves you from accidental deletion and bad edits."},
+   {"t":"The 3-2-1 rule","d":"A backup strategy: at least 3 copies of the data, on 2 different types of storage, with 1 of them in another place (offsite)."},
+   {"t":"Two-factor authentication (2FA)","d":"A second confirmation besides the password (SMS code, authenticator app). The account stays protected even if the password is stolen."}
   ]
   </script></div>
 </section>
@@ -689,10 +689,10 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout note"><span class="ct">Note</span><p>Menu names differ slightly between services (for example, “Access rights”, “Доступ”, “Share”), but the logic of roles is almost the same. Even as interfaces get updated, the <b>principle</b> does not change.</p></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"A commenter can change the text of a document.","a":false,"e":"Izohlovchi faqat izoh va takliflar qoldiradi; matnni o‘zgartirish — muharrir huquqi."},
-   {"s":"A synchronized folder also deletes a file from the computer to the cloud.","a":true,"e":"Sync is not a backup. Delete will also be moved (usually temporarily stored in Savat)."},
-   {"s":"You should only give edit privileges to the auditor who needs to review the report.","a":false,"e":"Minimum rights: view or comment."},
-   {"s":"With 2FA enabled, an account cannot be accessed by a stranger who only knows the password.","a":true,"e":"The second factor (code, attachment verification) is also needed."}]
+  [{"s":"A commenter can change the text of a document.","a":false,"e":"A commenter only leaves comments and suggestions; changing the text is an editor’s permission."},
+   {"s":"A file deleted from the computer in a synced folder is also deleted from the cloud.","a":true,"e":"Sync is not a backup. Deletion is copied too (the file usually stays in the “Trash” for a while)."},
+   {"s":"It is right to give editor permission to an auditor who only needs to review a report.","a":false,"e":"Least privilege: viewing or commenting is enough."},
+   {"s":"A stranger who knows only the password cannot get into an account with 2FA enabled.","a":true,"e":"The second factor (a code or approval in an app) is also required."}]
   </script></div>
 </section>
 
@@ -757,15 +757,15 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('a05-share'); if(!w) return;
     var D=[
-      {t:'2026-11_Buxgalteriya_Maosh.xlsx',s:'To whom: director (only acquaintance)',r:'v',h:'p',e:'Salary Confidential information.'},
-      {t:'Savdo_Narxlar_2026.xlsx',s:'To whom: 4 sales managers (updates the prices)',r:'e',h:'p',e:'Managers should update the price, but only to specific people.'},
-      {t:'Shartnoma_loyihasi_Hamkor.docx',s:'To whom: partner firm lawyer (writes his proposal, we change the text)',r:'c',h:'p',e:'Let the outside lawyer leave a quote, but don\'t change the text Commentator.'},
-      {t:'Kompaniya_Ichki_Tartib_Qoidalari.pdf',s:'To whom: all 12 employees (should be identified)',r:'v',h:'o',e:'Everyone should read it, no one should edit it inside the organization, just to see.'},
-      {t:'Mahsulot_katalogi_rasmlar.pdf',s:'To whom: any buyer (announced on the website and Telegram-channel)',r:'v',h:'a',e:'It\'s safe to view mass-marketing material through the link, as there is no confidential information.'},
-      {t:'Ombor_Qoldiq_Hisobi.xlsx',s:'To whom: 3 warehousemen (insert the balance every day)',r:'e',h:'p',e:'The archivists, the editors, only report to specific people.'}];
+      {t:'2026-11_Buxgalteriya_Maosh.xlsx',s:'To: the director (will only read it)',r:'v',h:'p',e:'Salaries are confidential information. Only a specific person, and only view permission.'},
+      {t:'Savdo_Narxlar_2026.xlsx',s:'To: 4 sales managers (they keep prices updated)',r:'e',h:'p',e:'The managers need to update prices: editor, but only for specific people.'},
+      {t:'Shartnoma_loyihasi_Hamkor.docx',s:'To: a partner firm’s lawyer (writes their suggestions; we change the text)',r:'c',h:'p',e:'Let the outside lawyer leave suggestions but not change the text: commenter.'},
+      {t:'Kompaniya_Ichki_Tartib_Qoidalari.pdf',s:'To: all 12 employees (they need to read it)',r:'v',h:'o',e:'Everyone must read it and no one should change it: within the organisation, view only.'},
+      {t:'Mahsulot_katalogi_rasmlar.pdf',s:'To: any buyer (published on the website and in the Telegram channel)',r:'v',h:'a',e:'Public advertising material: view by link is safe because there is no confidential information.'},
+      {t:'Ombor_Qoldiq_Hisobi.xlsx',s:'To: 3 storekeepers (enter stock levels every day)',r:'e',h:'p',e:'The storekeepers enter data: editor, only for specific people.'}];
     var ROL={v:0,c:1,e:2}, HAV={p:0,o:1,a:2};
     var i=0, ok=0, sel1=w.querySelector('#a05-rol'), sel2=w.querySelector('#a05-hav');
-    function show(){ var d=D[i]; w.querySelector('.a05-t').textContent=d.t; w.querySelector('.a05-s').textContent=d.s; w.querySelector('.a05-n').textContent='Vaziyat '+(i+1)+' / '+D.length+' · to‘g‘ri: '+ok;
+    function show(){ var d=D[i]; w.querySelector('.a05-t').textContent=d.t; w.querySelector('.a05-s').textContent=d.s; w.querySelector('.a05-n').textContent='Vaziyat '+(i+1)+' / '+D.length+' · correct: '+ok;
       sel1.value='e'; sel2.value='a'; w.querySelector('.a05-go').disabled=false; w.querySelector('.a05-next').disabled=true; w.querySelector('.a05-f').textContent='Choose a role and method, then press “Confirm”.'; w.querySelector('.a05-risk i').style.width='0'; }
     w.querySelector('.a05-go').addEventListener('click',function(){
       var d=D[i], r=sel1.value, h=sel2.value;
@@ -773,12 +773,12 @@ code{color:var(--accent)}
       var risk=Math.min(100,ortiq*35+(h==='a'&&d.h!=='a'?30:0));
       var bar=w.querySelector('.a05-risk i'); bar.style.width=Math.max(risk,6)+'%'; bar.style.background=risk>=50?'var(--bad)':risk>0?'var(--warn)':'var(--ok)';
       var f=w.querySelector('.a05-f'), good=(r===d.r&&h===d.h);
-      if(good){ ok++; f.innerHTML='✅ <b>To‘g‘ri!</b> '+d.e; }
-      else if(ortiq>0) f.innerHTML='⚠ <b>Excess rights Risk '+risk+'%.</b> '+d.e;
-      else if(kam) f.innerHTML='🔒 <b>Not Enough Rights</b> the employee is unable to perform his work. '+d.e;
+      if(good){ ok++; f.innerHTML='✅ <b>Correct!</b> '+d.e; }
+      else if(ortiq>0) f.innerHTML='⚠ <b>Excess permission is a risk '+risk+'%.</b> '+d.e;
+      else if(kam) f.innerHTML='🔒 <b>Not enough permission</b>: the employee cannot do their job. '+d.e;
       w.querySelector('.a05-go').disabled=true;
       if(i<D.length-1) w.querySelector('.a05-next').disabled=false;
-      else { w.querySelector('.a05-n').textContent='Yakun: '+ok+' / '+D.length; f.innerHTML+='<br><b>🎯 Natija: '+ok+' / '+D.length+'.</b> Qoidani eslang: kimga? qanday huquq? qancha muddat?'; if(window.KG&&window.KG.setScore) window.KG.setScore('a05-share',ok,D.length,'Ulashish simulyatori'); }
+      else { w.querySelector('.a05-n').textContent='Total: '+ok+' / '+D.length; f.innerHTML+='<br><b>🎯 Result: '+ok+' / '+D.length+'.</b> Remember the rule: to whom? which permission? for how long?'; if(window.KG&&window.KG.setScore) window.KG.setScore('a05-share',ok,D.length,'Sharing simulator'); }
     });
     w.querySelector('.a05-next').addEventListener('click',function(){ i++; show(); });
     show();
@@ -838,18 +838,18 @@ code{color:var(--accent)}
       var n=s.length, turlar={}, boshqa=0, ver=0;
       s.forEach(function(k){turlar[O[k].tur]=1; if(O[k].joy==='boshqa') boshqa++; if(O[k].ver) ver++;});
       var t=Object.keys(turlar).length;
-      var K=[['3 nusxa',n>=3],['2 xil saqlovchi',t>=2],['1 at another location',boshqa>=1]];
+      var K=[['3 copies',n>=3],['2 xil saqlovchi',t>=2],['1 of them in another place',boshqa>=1]];
       w.querySelector('.a05-k').innerHTML=K.map(function(k){return '<span class="'+(k[1]?'ok':'no')+'">'+(k[1]?'✓ ':'✕ ')+k[0]+'</span>';}).join('');
       var ofisdan=s.some(function(k){return O[k].joy==='boshqa';});
       var verOk=s.some(function(k){return O[k].ver;});
       var nosoz=n>=2;
-      var T=[['Computer disk is corrupted',nosoz,'You need at least one extra copy.'],
-        ['🔥 Office fire or theft',ofisdan,'I need an out-of-office copy (home or cloud).'],
-        ['Payment-virus has encrypted files',verOk&&(s.indexOf('cloudbak')>=0||s.indexOf('usbhome')>=0||s.indexOf('usb')>=0),'Uzilgan yoki versiyali nusxa kerak; oddiy sinxronlash shifrlangan fayllarni ham ko‘chiradi.'],
-        ['User deleted the required file',verOk,'You need a backup that keeps versions/history.']];
-      w.querySelector('.a05-th').innerHTML=T.map(function(x){return '<div class="'+(x[1]?'ok':'no')+'"><b>'+x[0]+'</b><br>'+(x[1]?'✅ Himoyalangan':'❌ Himoya yo‘q: '+x[2])+'</div>';}).join('');
+      var T=[['💥 The computer’s disk failed',nosoz,'At least one additional copy is needed.'],
+        ['🔥 Fire or theft at the office',ofisdan,'A copy outside the office is needed (home or cloud).'],
+        ['🦠 Ransomware encrypted the files',verOk&&(s.indexOf('cloudbak')>=0||s.indexOf('usbhome')>=0||s.indexOf('usb')>=0),'A disconnected or versioned copy is needed; plain sync copies the encrypted files too.'],
+        ['🗑 An employee deleted a needed file',verOk,'A backup that keeps versions/history is needed.']];
+      w.querySelector('.a05-th').innerHTML=T.map(function(x){return '<div class="'+(x[1]?'ok':'no')+'"><b>'+x[0]+'</b><br>'+(x[1]?'✅ Protected':'❌ Not protected: '+x[2])+'</div>';}).join('');
       var all=K.every(function(k){return k[1];})&&T.every(function(x){return x[1];});
-      if(all&&!done){ done=true; if(window.KG){ window.KG.setScore('a05-bak',1,1,'3-2-1 zaxira rejasi'); window.KG.toast('The backup plan is fully compliant with the 3-2-1 rule!'); } }
+      if(all&&!done){ done=true; if(window.KG){ window.KG.setScore('a05-bak',1,1,'3-2-1 backup plan'); window.KG.toast('🎉 The backup plan fully meets the 3-2-1 rule!'); } }
     }
     w.querySelectorAll('input').forEach(function(x){x.addEventListener('change',upd);});
     upd();
@@ -859,10 +859,10 @@ code{color:var(--accent)}
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Say the result in advance"><script type="application/json">
-  [{"t":"Legacy of folder rights","task":"<p><code>02_Buxgalteriya</code> papkasi buxgalterga <b>muharrir</b> sifatida ulashilgan. Siz shu papka ichida yangi <code>Hisobot.xlsx</code> faylini yaratdingiz va uni alohida ulashmadingiz.</p>","predict":{"q":"Can the accountant see the new file?","o":["Yes, spreads to files within folder rights","No, each file must be shared separately","Only see the next day","Owner only"],"a":0},"result":"Yes The accountant can view and edit the file.","why":"On cloud-based disks, the privilege granted to a folder usually inherits all of the files and folders within it.","more":"So think twice before you put a private file in the common folder."},
-   {"t":"Havola rejimi","task":"<p>The file \"Anyone with a link\" is in the \"student\" mode.</p>","predict":{"q":"Who can see the file?","o":["Everyone who received the link, even if they are not registered","Only employees of the organization","Hech kim","Faqat egasi"],"a":0},"result":"Anyone who knows the story can see it.","why":"In this mode, the link is a specific quality.","more":"Yechim: maxfiy fayllarni faqat aniq odamlarga ulashing; ommaviy havolani o‘chiring yoki muddat belgilang."},
-   {"t":"Sinxronlashdagi o‘chirish","task":"<p>Synchronized on the computer <code>04_Ombor</code> The storage manager accidentally deleted 20 files from the folder.</p>","predict":{"q":"What happens in the cloud?","o":["Delete files from the cloud (temporarily put in trash)","Everything stays in place on the cloud","The cloud blocks the shutdown","The files will be duplicated"],"a":0},"result":"Files are deleted in the cloud, too, and then they're put into a bin.","why":"Synchronization puts both sides in the same state and switching off.","more":"Most services keep deleted files in the recycle bin for a period of time Restore quickly, and run independent backups."},
-   {"t":"Izohlovchi huquqi","task":"<p>Contract to a partner lawyer <b>the commentator</b> He wants to change the amount in the contract.</p>","predict":{"q":"What can he do?","o":["Faqat izoh yoki taklif qoldiradi; summa o‘zgarmaydi","Changes the sum directly","Faylni o‘chiradi","Share a file with others"],"a":0},"result":"They can only leave comments/suggestions.","why":"Izohlovchi rolida matnni bevosita tahrirlash huquqi yo‘q; taklifni egasi yoki muharrir qabul qiladi.","more":"That's the most important part of working with external partners."}]
+  [{"t":"Inheritance of folder permissions","task":"<p><code>02_Buxgalteriya</code> folder is shared with the accountant as <b>editor</b>. You created a new file, <code>Hisobot.xlsx</code>, inside this folder and did not share it separately.</p>","predict":{"q":"Can the accountant see the new file?","o":["Yes, the folder permission also applies to the files inside","No, each file must be shared separately","Only the next day","Only the owner can see it"],"a":0},"result":"Yes, the accountant can see and edit the file.","why":"In cloud storage, a permission given to a folder is usually inherited by all files and folders inside it.","more":"So think before putting a confidential file into a “shared” folder."},
+   {"t":"Link sharing mode","task":"<p>The file is in “Anyone with the link can view” mode. The link accidentally ended up in a public Telegram channel.</p>","predict":{"q":"Who can see the file?","o":["Anyone who gets the link, even without registering","Only the organisation’s employees","Nobody","Only the owner"],"a":0},"result":"Anyone who knows the link can see it.","why":"In this mode the link is a kind of “key”. Whoever gets it gets in.","more":"The solution: share confidential files only with specific people; turn off the public link or set an expiry date."},
+   {"t":"Deletion during sync","task":"<p>A storekeeper accidentally deleted 20 files from the synced <code>04_Ombor</code> folder on the computer.</p>","predict":{"q":"What happens in the cloud?","o":["The files are deleted from the cloud too (they go to the trash for a while)","Everything stays in place in the cloud","The cloud blocks the deletion","The files are kept as two copies"],"a":0},"result":"The files are deleted in the cloud too and go to the trash.","why":"Sync brings both sides to the same state, including deletion.","more":"In most services deleted files stay in the trash for a certain period: restore them quickly, and keep an independent backup."},
+   {"t":"Commenter access","task":"<p>A contract was shared with a partner lawyer as <b>commenter</b>. They want to change the amount in the contract.</p>","predict":{"q":"What can they do?","o":["Only leave a comment or suggestion; the amount stays unchanged","Change the amount directly","Delete the file","Share the file with others"],"a":0},"result":"They can only leave a comment or suggestion.","why":"The commenter role has no right to edit the text directly; the owner or an editor accepts a suggestion.","more":"This is the most suitable role when working with outside partners."}]
   </script></div>
 </section>
 
@@ -871,30 +871,30 @@ code{color:var(--accent)}
   <p class="lead-p">7 tasks ordered from easy to hard. In each the result is checked automatically. Do the last task on a real cloud drive and tick off what you have done.</p>
 
   <div class="w-match" data-title="1. Need and type of cloud service" data-desc="Match each business need with a suitable type of service."><script type="application/json">
-  [["Whether employees can save files and open them from any device","Bulutli disk"],["Multiple people filling in the report table at once","On-line table (collaborative editing)"],["Remote weekly meeting","Videokonferensiya xizmati"],["Maintaining the history of customers and transactions","Bulutli CRM"],["Calculation and reporting in the browser","Onlayn-buxgalteriya (SaaS)"],["Restore data even if the computer crashes","Cloud-based backup service"]]
+  [["Employees saving files and opening them from any device","Cloud drive"],["Several people filling in a report spreadsheet at the same time","Online spreadsheet (collaborative editing)"],["Holding the weekly meeting remotely","Video conferencing service"],["Keeping the history of customers and deals","Cloud CRM"],["Doing accounts and reports in the browser","Online accounting (SaaS)"],["Restoring data even if a computer breaks down","Cloud backup service"]]
   </script></div>
 
   <div class="w-quiz" data-title="2. Choose the right permission" data-desc="In each situation choose the answer that follows the principle of least privilege."><script type="application/json">
-  [{"q":"The trainee only needs to see and learn the layouts of banners in the marketing folder.","o":["O‘quvchi","Editor","Egasi","Anyone with the link — editor"],"a":0,"e":"You just have to look."},
-   {"q":"The auditor examines the annual report and writes his or her questions on the edge of the document.","o":["Izohlovchi","Editor","Egasi","O‘quvchi"],"a":0,"e":"Savol yozish — izoh; matnni o‘zgartirmaydi."},
-   {"q":"The chief accountant is going to fill out a new monthly report file.","o":["Editor","O‘quvchi","Izohlovchi","Not allowed"],"a":0,"e":"File completion Right to edit"},
-   {"q":"The employee is fired, what about his rights?","o":["Delete immediately, transfer ownership to the company account","Left as a reader","Nothing to do","The right of ownership is granted"],"a":0,"e":"The rights are immediately terminated upon resignation the insider threat is prevented."}]
+  [{"q":"An intern needs only to view and study the banner layouts in the marketing folder.","o":["Viewer","Editor","Owner","Anyone with the link — editor"],"a":0,"e":"Viewing is enough."},
+   {"q":"An auditor checks the annual report and writes questions in the margin of the document.","o":["Izohlovchi","Editor","Owner","Viewer"],"a":0,"e":"Writing a question is commenting; it does not change the text."},
+   {"q":"The chief accountant keeps filling in the new monthly report file.","o":["Editor","Viewer","Izohlovchi","No permission at all"],"a":0,"e":"Filling in a file requires editing permission."},
+   {"q":"An employee has left the company. What is done with their permissions?","o":["They are revoked at once, and file ownership is transferred to a company account","They are left as a viewer","Nothing is done","They are given ownership"],"a":0,"e":"When someone leaves, permissions are revoked immediately, which prevents insider threats."}]
   </script></div>
 
   <div class="w-order" data-title="3. The order of sharing a file safely" data-desc="Put the steps in the correct order."><script type="application/json">
-  ["Determine if the file contains confidential information","Determine who to share with (list of specific people)","Select the least sufficient role for each","Sharing to specific emails, leaving the link mode limited","Set a time limit for access if needed","Preview permissions at the end of a job and delete unnecessary ones"]
+  ["Determine whether the file contains confidential information","Determine who it should be shared with (a list of specific people)","Choose the lowest sufficient role for each","Share with specific email addresses and keep link access “restricted”","Set an access expiry date if needed","When the work is done, review permissions and remove unnecessary ones"]
   </script></div>
 
   <div class="w-tf" data-title="4. Cloud hygiene: true or false?"><script type="application/json">
-  [{"s":"An encrypted connection (https) is important when accessing a cloud drive on public Wi-Fi.","a":true,"e":"Logins and data may be intercepted when the connection is not encrypted."},
-   {"s":"Keeping company files in an employee's personal account is a good practice.","a":false,"e":"When an employee leaves, the files go with him."},
-   {"s":"Using the same password for cloud storage, email and social media is dangerous.","a":true,"e":"If one site goes down, all the other accounts go down."},
-   {"s":"Files in Savat are stored forever.","a":false,"e":"Usually completely deleted after a certain period of time The duration depends on the service."},
-   {"s":"Regularly review the list of attached files Security measure.","a":true,"e":"This reduces the risk of \"mis-setting\"."}]
+  [{"s":"When accessing cloud storage over public Wi-Fi, an encrypted connection (https) is important.","a":true,"e":"Over an unencrypted connection, your login and data may be intercepted."},
+   {"s":"Keeping company files in an employee’s personal account is good practice.","a":false,"e":"If the employee leaves, the files go with them. Files must be in a company account."},
+   {"s":"Using one password for cloud storage, email and social media is dangerous.","a":true,"e":"If one site is breached, the other accounts are opened up too."},
+   {"s":"Files in the “Trash” are kept forever.","a":false,"e":"They are usually deleted permanently after a certain period, which depends on the service."},
+   {"s":"Regularly reviewing the list of shared files is a security measure.","a":true,"e":"It reduces the risk of “misconfiguration”."}]
   </script></div>
 
   <div class="w-match" data-title="5. Cloud service and model" data-desc="Match each service with its model."><script type="application/json">
-  [["Monthly subscription to the online bookkeeping in the browser","SaaS"],["Lease a virtual server, install the OT ourselves","IaaS"],["We upload the application code, and the platform is managed by the provider.","PaaS"],["1C database on your own binomial server","On-premise (not in the cloud)"]]
+  [["A monthly subscription to online accounting in the browser","SaaS"],["Renting a virtual server and installing the OS ourselves","IaaS"],["We upload the application code; the provider manages the platform","PaaS"],["A 1C database on a server in our own building","On-premise (not cloud)"]]
   </script></div>
 
   <h3>6. Choosing a SaaS set for a small firm</h3>
@@ -916,19 +916,19 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('a05-saas'); if(!w) return;
     var Q=[
-      {n:'Files and documents',o:[['Each employee uses a personal free account',0,'Files are scattered throughout the staff, disappear when they leave'],['Office SaaS suite with company account (mail + disk + documents)',1200,''],['We can buy our own server',0,'It \' s not SaaS and requires a lot of CAPEX']],a:1},
-      {n:'🧮 Buxgalteriya',o:[['Online accounting (SaaS), banking and tax services',600,''],['Qog‘oz daftar',0,'No remote work and automation'],['Database on one computer, without backup',0,'The database will be lost if the computer crashes']],a:0},
-      {n:'Working with clients',o:[['CRM in the cloud (transactions, customer history)',700,''],['Personal Telegram correspondence of managers',0,'When the manager leaves , customer history also goes'],['The most expensive corporate ERP system',4000,'Surplus and over budget for a 12-person firm']],a:0},
-      {n:'💾 Zaxira',o:[['Synchronization only',0,'Synchronization is not a backup'],['Cloud backup service + monthly external drive (3-2-1)',300,''],['No backup required',0,'Data loss risk is very high']],a:1},
-      {n:'🔐 Kirish xavfsizligi',o:[['One common password for all',0,'It\'s not clear who did what, it\'s just one click.'],['Separate account for everyone + mandatory 2FA + roles',0,''],['Paste the password on the monitor',0,'Physical release']],a:1}];
+      {n:'📁 Files and documents',o:[['Each employee uses their own free account',0,'Files are scattered among employees and lost when they leave'],['An office SaaS suite with company accounts (email + drive + documents)',1200,''],['We buy our own server',0,'This is not SaaS and requires a large CAPEX']],a:1},
+      {n:'🧮 Buxgalteriya',o:[['Online accounting (SaaS) that can connect to bank and tax services',600,''],['Paper notebook',0,'No remote work and no automation'],['A database on one computer, with no backup',0,'If the computer breaks, the database is lost']],a:0},
+      {n:'🤝 Working with customers',o:[['Cloud CRM (deals, customer history)',700,''],['Managers’ personal Telegram chats',0,'If a manager leaves, the customer history goes too'],['The most expensive corporate ERP system',4000,'Excessive for a 12-person firm and over budget']],a:0},
+      {n:'💾 Zaxira',o:[['Sync alone is enough',0,'Sync is not a backup'],['Cloud backup service + monthly external drive (3-2-1)',300,''],['No backup is needed at all',0,'Very high risk of data loss']],a:1},
+      {n:'🔐 Access security',o:[['One shared password for everyone',0,'No one knows who did what; one leak exposes everything'],['A separate account for each + mandatory 2FA + roles',0,''],['Sticking the password on the monitor',0,'Physical leakage']],a:1}];
     var box=w.querySelector('.a05-qs');
     box.innerHTML=Q.map(function(q,i){return '<div class="a05-q"><b>'+q.n+'</b><select data-i="'+i+'"><option value="">— tanlang —</option>'+q.o.map(function(o,j){return '<option value="'+j+'">'+o[0]+(o[1]?' ('+o[1]+')':'')+'</option>';}).join('')+'</select></div>';}).join('');
     w.querySelector('.a05-chk').addEventListener('click',function(){
       var sum=0, ok=0, msg=[];
-      Q.forEach(function(q,i){ var v=w.querySelector('select[data-i="'+i+'"]').value; if(v===''){msg.push('⬜ '+q.n+': tanlanmagan'); return;} var o=q.o[+v]; sum+=o[1]; if(+v===q.a){ok++;} else msg.push('❌ '+q.n+': '+o[2]); });
+      Q.forEach(function(q,i){ var v=w.querySelector('select[data-i="'+i+'"]').value; if(v===''){msg.push('⬜ '+q.n+': not selected'); return;} var o=q.o[+v]; sum+=o[1]; if(+v===q.a){ok++;} else msg.push('❌ '+q.n+': '+o[2]); });
       var byud=sum<=3000;
       var r=w.querySelector('.a05-res');
-      r.innerHTML='<div class="a05-sum">Oylik xarajat: '+sum.toLocaleString('ru-RU')+' ming so‘m '+(byud?'✅':'⚠ byudjetdan oshdi')+'</div>To‘g‘ri tanlovlar: <b>'+ok+' / '+Q.length+'</b>'+(msg.length?'<br>'+msg.join('<br>'):'<br>A great package: affordable, data is company-owned, there\'s backup and 2FA.');
+      r.innerHTML='<div class="a05-sum">Monthly cost: '+sum.toLocaleString('ru-RU')+' thousand soum '+(byud?'✅':'⚠ over budget')+'</div>Correct choices: <b>'+ok+' / '+Q.length+'</b>'+(msg.length?'<br>'+msg.join('<br>'):'<br>🎉 A great set: it fits the budget, the data belongs to the company, and there is backup and 2FA. One-off CAPEX is zero.');
       if(window.KG&&window.KG.setScore) window.KG.setScore('a05-saas',(ok===Q.length&&byud)?Q.length:ok,Q.length,'SaaS konstruktor');
     });
   })();
@@ -1018,13 +1018,13 @@ code{color:var(--accent)}
       w.querySelectorAll('input').forEach(function(x){x.addEventListener('change',upd);});
       w.querySelector('.a05-def').addEventListener('click',function(){
         var r=calc(), v=w.querySelector('.a05-v'), e=[];
-        if(!r.p) e.push('No primary platform selected.');
-        if(r.c>10) e.push('One-time expense '+r.c+' million director limit 10 million Review components that require large CAPEX.');
-        if(r.o>4) e.push('Oylik xarajat '+r.o+' million limit of 4 million');
-        if(r.s<80) e.push('Xavfsizlik bali '+r.s+' What\'s a "free" but not an important step?');
-        if(!r.buh) e.push('A firm that has not selected a tool for bookkeeping cannot be left without reporting.');
-        if(e.length){ v.innerHTML='❌ <b>The director returned the plan:</b><br>'+e.join('<br>'); if(window.KG) window.KG.setScore('a05-boss',0,1,'Move to the cloud'); }
-        else { v.innerHTML='🏆 <b>The plan is approved!</b> CAPEX '+r.c+' mln, oyiga '+r.o+' mln, xavfsizlik '+r.s+'. Kapital tejaldi, xarajat oylik va bashorat qilinadigan, xavfsizlik — umumiy mas’uliyat modeliga mos. +50 XP'; if(window.KG){ window.KG.setScore('a05-boss',1,1,'Move to the cloud'); window.KG.toast('Boss level defeated!'); } }
+        if(!r.p) e.push('No main platform has been chosen.');
+        if(r.c>10) e.push('One-off cost '+r.c+' million, but the director’s limit is 10 million. Reconsider the components that need a large CAPEX.');
+        if(r.o>4) e.push('Monthly cost '+r.o+' million; the limit is 4 million.');
+        if(r.s<80) e.push('Security score '+r.s+' , but at least 80 is needed. Which “free” but important measure was not chosen?');
+        if(!r.buh) e.push('No tool for bookkeeping has been chosen: the firm cannot be left without reporting.');
+        if(e.length){ v.innerHTML='❌ <b>The director sent the plan back:</b><br>'+e.join('<br>'); if(window.KG) window.KG.setScore('a05-boss',0,1,'Boss: moving to the cloud'); }
+        else { v.innerHTML='🏆 <b>The plan is approved!</b> CAPEX '+r.c+' million, per month '+r.o+' million, security '+r.s+'. Capital is saved, costs are monthly and predictable, and security matches the shared responsibility model. +50 XP'; if(window.KG){ window.KG.setScore('a05-boss',1,1,'Boss: moving to the cloud'); window.KG.toast('🏆 Boss level beaten!'); } }
       });
       upd();
     })();
@@ -1036,11 +1036,11 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"A partner at a law firm should only write their proposal into the contract.","o":["Izohlovchi","Editor","Egasi","Anyone with the link — editor"],"a":0,"e":"Takliflar — izoh; matn o‘zgarmaydi."},
-   {"q":"What does the “1” in the 3-2-1 rule mean?","o":["At least one copy is stored elsewhere (outside the office)","Only one copy is sufficient","Backup once a day","Bitta parol"],"a":0,"e":"3 copies, 2 different storage devices, one offsite."},
-   {"q":"Why can't synchronization replace the backup?","o":["Deleting and encrypting (virus) also move to the cloud","Synchronization too slow","Sinxronlash pullik","Synchronize for image only"],"a":0,"e":"Synchronization makes both sides the same error."},
-   {"q":"Which security principle does version history support?","o":["Capacity (and availability through recovery)","Faqat maxfiylik","Hech qaysi","Faqat tezlik"],"a":0,"e":"It shows who, when and what changed it, and restores the status quo."},
-   {"q":"What's the biggest economic benefit of going to the cloud for a small business?","o":["Predicted monthly payment in lieu of a large one-time capital expenditure","Exemption from taxes","Loss of Internet connection","Loss of need for staff"],"a":0,"e":"CAPEX → OPEX."}]
+  [{"q":"A partner firm’s lawyer only needs to write suggestions on a contract. Which role is right?","o":["Izohlovchi","Editor","Owner","Anyone with the link — editor"],"a":0,"e":"Suggestions are comments; the text does not change."},
+   {"q":"What does the “1” in the 3-2-1 rule mean?","o":["At least one copy is kept in another place (outside the office)","One copy alone is enough","A backup once a day","Bitta parol"],"a":0,"e":"3 copies, 2 types of storage, 1 offsite."},
+   {"q":"Why can sync not replace a backup?","o":["Deletion and encryption (by a virus) are also carried over to the cloud","Sync is very slow","Sync costs money","Sync is only for pictures"],"a":0,"e":"Sync makes both sides identical, mistakes included."},
+   {"q":"Which security principle does version history support?","o":["Integrity (and availability through restoring)","Confidentiality only","None of them","Speed only"],"a":0,"e":"You can see who changed what and when, and the earlier state can be restored."},
+   {"q":"The main economic advantage of moving to the cloud for a small firm?","o":["A predictable monthly fee instead of a large one-off capital expense","Being exempt from taxes","No more need for the Internet","No more need for employees"],"a":0,"e":"CAPEX → OPEX."}]
   </script></div>
 </section>
 
@@ -1070,7 +1070,7 @@ code{color:var(--accent)}
     <li>“A model for moving the company to cloud infrastructure”: a 5–6 stage plan (analysis → selection → pilot → training → migration → monitoring).</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment"><script type="application/json">
-  ["Shop of construction materials (8 employees, 2 branches: Andijan and Asaka).","Rehearsal center (10 teachers, 300 students, online classes)","Car service (6 masters, the history of customers' cars).","Pharmacy network (3 pharmacies, accounting for the remainder).","Translation bureau (remote translators, client documents are confidential).","A furniture manufacturing shop (design drawings, orders).","Tourist agency (branding, passport details of clients).","Publishing and printing company (large size maquette files).","Farmer's farm (field reports, submitted by phone).","A beauty salon (client subscription schedule, ordered through Instagram).","Kichik bank filiali ofisi (faqat ichki hujjatlar; mijoz hisoblari asosiy bank tizimida).","IT-education courses in Andijan (course materials, video lessons)"]
+  ["A building materials shop (8 employees, 2 branches: Andijan and Asaka).","A tutoring centre (10 teachers, 300 pupils, online lessons).","A car service (6 mechanics, history of customers’ cars).","A pharmacy chain (3 pharmacies, stock records).","A translation agency (remote translators, client documents are confidential).","A furniture-making workshop (design drawings, orders).","A travel agency (bookings, customers’ passport details).","A publishing and printing company (large layout files).","A farm (field reports, entered by phone).","A beauty salon (customer booking schedule, orders via Instagram).","A small bank branch office (internal documents only; customer accounts are in the bank’s main system).","IT training courses in Andijan (course materials, video lessons)."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (independent work)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1415,7 +1415,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

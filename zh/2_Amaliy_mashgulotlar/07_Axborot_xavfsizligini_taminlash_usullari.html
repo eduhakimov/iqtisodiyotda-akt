@@ -621,7 +621,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/iqtisodiyotda-akt/2_Amaliy_mashgulotlar/07_Axborot_xavfsizligini_taminlash_usullari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/iqtisodiyotda-akt/en/2_Amaliy_mashgulotlar/07_Axborot_xavfsizligini_taminlash_usullari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/iqtisodiyotda-akt/ru/2_Amaliy_mashgulotlar/07_Axborot_xavfsizligini_taminlash_usullari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/iqtisodiyotda-akt/zh/2_Amaliy_mashgulotlar/07_Axborot_xavfsizligini_taminlash_usullari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/iqtisodiyotda-akt/2_Amaliy_mashgulotlar/07_Axborot_xavfsizligini_taminlash_usullari.html">
 </head>
 <body data-prog="iakt">
-<script type="application/json" id="lesson-meta">{"id": "A07", "kind": "amaliy", "num": 7, "prog": "iakt", "title": "信息安全保障方法", "lead": "在讲座中你学习了信息安全理论。今天在“网络安全部”值班：识破假短信和假邮件，给员工分配访问权限，用小程序的形式编写密码策略和可疑支付监控。最后是一个关于<b>欺诈监控</b>的 boss level。", "duration": "2 个学时（80 分钟）", "goals": ["依据7个特征识别钓鱼信息和虚假链接", "依据“最小必要权限”和职责分离原则编制访问权限矩阵", "为企业制定密码策略，并将其表达为自动检查规则", "按正确顺序执行安全事件响应的各个步骤", "基于简单规则编制筛查可疑交易的监控算法", "审查自己的数字卫生习惯并改正不足"], "plan": ["信息安全保障方法"], "file": "07_Axborot_xavfsizligini_taminlash_usullari.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A07", "kind": "amaliy", "num": 7, "prog": "iakt", "title": "信息安全保障方法", "lead": "在讲座中你学习了信息安全理论。今天在“网络安全部”值班：识破假短信和假邮件，给员工分配访问权限，用小程序的形式编写密码策略和可疑支付监控。最后是一个关于<b>欺诈监控</b>的 boss level。", "duration": "2课时（80分钟）", "goals": ["依据7个特征识别钓鱼信息和虚假链接", "依据“最小必要权限”和职责分离原则编制访问权限矩阵", "为企业制定密码策略，并将其表达为自动检查规则", "按正确顺序执行安全事件响应的各个步骤", "基于简单规则编制筛查可疑交易的监控算法", "审查自己的数字卫生习惯并改正不足"], "plan": ["信息安全保障方法"], "file": "07_Axborot_xavfsizligini_taminlash_usullari.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">₿</span><span>经济学中的信息通信技术与系统</span></a>
@@ -659,14 +659,14 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
-   {"t":"Ijtimoiy muhandislik","d":"不是技术，而是人：利用信任，恐惧，贪或冲动获取信息."},
-   {"t":"Smishing / vishing","d":"通过短信捕鱼 （smishing） 和电话鱼 （vishing，银行员工叫）."},
-   {"t":"Domen","d":"Sayt manzilining asosiy qismi. <code>pay.example.uz/kirish</code> da domen — <code>example.uz</code>. U o‘ngdan chapga o‘qiladi."},
-   {"t":"访问权限矩阵","d":"表格：行有职位，列有资源，单元是否允许."},
-   {"t":"Vazifalarni ajratish","d":"两个人分别做重要的事：一个人准备赎罪，另一个人证实.一个人不能自己准备和证实."},
-   {"t":"Parol siyosati","d":"企业密码的强制性要求：长度，字符类型，不重复，2FA."},
-   {"t":"事件响应","d":"在发生安全事件时，预先准备好的一系列步骤."},
-   {"t":"欺诈监控 （欺诈监测）","d":"根据规则或模式自动检查付款，并阻止异常交易."}
+   {"t":"社会工程学攻击","d":"“攻破”的不是设备而是人：利用信任、恐惧、贪心或匆忙来套取信息。"},
+   {"t":"Smishing / vishing","d":"短信钓鱼（smishing）和电话钓鱼（vishing，“银行员工”来电）。"},
+   {"t":"领域","d":"网址的主体部分。在 <code>pay.example.uz/kirish</code> 中域名是 <code>example.uz</code>。它要从右往左读。"},
+   {"t":"访问权限矩阵","d":"一张表格：行是岗位，列是资源，单元格表示是否有权限。"},
+   {"t":"职责分离","d":"把重要操作分给两个人：一人编制付款，另一人审批。任何人都不能自己编制又自己审批。"},
+   {"t":"密码策略","d":"企业对密码的强制要求：长度、字符类型、不重复使用、双重验证。"},
+   {"t":"事件响应（incident response）","d":"发生安全事件时执行的、事先准备好的一系列步骤。"},
+   {"t":"欺诈监控（fraud monitoring）","d":"依据规则或模型自动检查支付，拦截异常交易。"}
   ]
   </script></div>
 </section>
@@ -683,10 +683,10 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout warn"><span class="ct">网络钓鱼的7个特征</span><p>1）催促（“2小时内！”）；2）恐吓（“你的账户已被冻结”）；3）好得离谱的优惠（“你中了一部iPhone”）；4）索要验证码、密码、卡号或CVV；5）相似但无关的域名或短链接；6）没有具体称呼且有拼写错误；7）意料之外的文件（.apk、.exe、«Hujjat.pdf.exe»）。</p></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
-  [{"s":"<code>https://click.uz.akciya-2026.com</code> manzili Click’ning rasmiy sayti.","a":false,"e":"Domen o‘ngdan o‘qiladi: bu <b>akciya-2026.com</b> sayti, «click.uz» uning boshidagi oddiy qism."},
-   {"s":"银行员工可能会通过电话向您询问\"保护卡\"的短信代码.","a":false,"e":"银行官员从来不会问密码，因为这是欺诈的最明显标志."},
-   {"s":"通过HTTPS的锁定标志可以保证网站不会被骗取.","a":false,"e":"HTTPS 仅意味着连接是加密的.欺诈者也可以获得虚假网站的证书，请检查域名."},
-   {"s":"一个员工准备付款，另一个员工批准，这降低了内部欺诈的风险.","a":true,"e":"这就是分工原理."}]
+  [{"s":"<code>https://click.uz.akciya-2026.com</code> 是 Click 的官方网站。","a":false,"e":"域名从右往左读：这是 <b>akciya-2026.com</b> 网站，“click.uz”只是它开头的普通部分。"},
+   {"s":"银行员工为了“保护”你的卡，可能在电话里索要短信验证码。","a":false,"e":"正规银行员工绝不会索要验证码。索要验证码是最明显的诈骗信号。"},
+   {"s":"小锁图标（HTTPS）保证该网站不是骗子网站。","a":false,"e":"HTTPS 只表示连接经过加密。骗子也能给假网站申请证书——要核对域名。"},
+   {"s":"一名员工编制付款、另一名审批，可降低内部舞弊风险。","a":true,"e":"这就是职责分离原则。"}]
   </script></div>
 </section>
 
@@ -737,23 +737,23 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('a07-ph'); if(!w) return;
     var M=[
-      {f:["SMS","+998 9X XXX XX XX"],t:"Tabriklaymiz! Siz «Yil xaridori» aksiyasida 5 000 000 so‘m yutdingiz. Pulni olish uchun karta raqami, amal qilish muddati va SMS-kodni yuboring: <u>t.me/yutuq_bonus_uz</u>",p:1,r:["意想不到的成功 非常好的报价","请求卡的信息和SMS码","个人号码和未知 Telegram 通道"]},
-      {f:["SMS","Bank alfa-nomi"],t:"卡 *4417：购买85000苏姆，KAFE NAVROZ. 余额： 1 240 300苏姆.",p:0,r:["没有查询，没有链接","您的购买简单通知","如果有疑问 ，请在官方应用程序中查看历史记录"]},
-      {f:["E-pochta","buxgalteriya@savdo-p1us.uz"],t:"你好！ 总监今天要求向供应商紧急转移4800万苏姆. 新的道具附上了. 请不要打电话，我在会议中.",p:1,r:["域名 商店<b>1</b>us  l 的位置是 1 （相似域）","紧急，大笔资金，新的道具","不要打电话 逃避确认 （欺诈主管）"]},
-      {f:["E-pochta","noreply@my.gov.uz"],t:"Arizangiz №… ko‘rib chiqildi. Natija bilan shaxsiy kabinetingizda tanishishingiz mumkin. Portalga o‘zingiz kiring: my.gov.uz",p:0,r:["没有请求任何数据或代码","不需要点击链接 可以自动访问网站","如果您真的是申请者 预期消息"]},
-      {f:["Telegram","@ 使用者_ 支持_ 正式24"],t:"Hurmatli sotuvchi! Do‘koningiz qoidabuzarlik uchun yopilmoqda. Apellyatsiya uchun ilovani o‘rnating: <u>Uzum_Seller_Update.apk</u>",p:1,r:["官方支持无法从个人 Telegram 帐户发送 .apk","恐吓： 您的商店正在关闭","未知 .apk 可能是木马"]},
-      {f:["E-pochta","dekanat@adu.uz"],t:"亲爱的学生们！ 一年级中考时间表已在大学网站上发布. 如果您有任何问题，请联系院长.",p:0,r:["没有请求，没有可疑文件或链接","预期的内容，将其转移到官方来源","如果有疑问 ，请自行访问网站"]},
-      {f:["Qo‘ng‘iroq","银行安全服务"],t:"您的信用卡收到了可疑的转账.请输入已送到手机上的密码来取消，否则将失去资金.",p:1,r:["查询代码 银行从来没有","Qo‘rquv + shoshilish","正确的举动：放下手指，通过官方号码打电话给银行"]},
-      {f:["E-pochta","hr@savdo-plus.uz (ichki)"],t:"Hamkasblar, ertaga soat 10:00 da yangi xodimlar uchun kiberxavfsizlik treningi bo‘ladi. Majlislar zali, 2-qavat. Ro‘yxatdan o‘tish shart emas.",p:0,r:["内在，预期内容","没有请求链接，文件或数据"]},
-      {f:["SMS","SOLIQ-INFO"],t:"Sizda 1 250 000 so‘m soliq qarzi bor! Bugun to‘lanmasa, jarima 200%. Tez to‘lash: <u>soliq-tolov.uz.pay-online.top</u>",p:1,r:["Domen aslida <b>pay-online.top</b>","恐吓和凌，高额罚款","Soliq qarzini rasmiy kabinet (soliq.uz) orqali o‘zingiz tekshiring"]},
-      {f:["E-pochta","invoice@xizmat-cloud.com"],t:"Hurmatli mijoz, oylik obuna uchun hisob-faktura ilova qilindi: <u>Hisob_faktura_noyabr.pdf.exe</u>. Ochish uchun makroslarni yoqing.",p:1,r:["两个扩展名： .pdf<b>.exe</b> 是程序，而不是文档","启动宏  恶意代码的经典方法","你有没有订阅过这样的服务？"]}
+      {f:["SMS","+998 9X XXX XX XX"],t:"恭喜！您在“年度顾客”活动中赢得 5,000,000 苏姆。领奖请发送卡号、有效期和短信验证码：<u>t.me/yutuq_bonus_uz</u>",p:1,r:["意外“中奖”——好得不像真的","索要银行卡信息和短信验证码","私人号码和陌生的 Telegram 频道"]},
+      {f:["SMS","Bank alfa-nomi"],t:"卡 *4417：消费 85,000 苏姆，“KAFE NAVRO‘Z”。余额：1,240,300 苏姆。",p:0,r:["不索要任何东西，没有链接","关于你本人消费的常规通知","有疑问就到官方应用中查看记录"]},
+      {f:["E-pochta","buxgalteriya@savdo-p1us.uz"],t:"您好！经理要求今天紧急给供应商转账 4800万苏姆。新的收款信息见附件。请不要打电话，我在开会。",p:1,r:["域名“savdo-p<b>1</b>us”——用“1”代替“l”（仿冒域名）","紧急、大额、新收款信息","“不要打电话”——逃避核实（冒充领导诈骗）"]},
+      {f:["E-pochta","noreply@my.gov.uz"],t:"您的申请 №… 已审核完毕。可在个人账户中查看结果。请自行登录门户：my.gov.uz",p:0,r:["不索要任何信息或验证码","无需点击链接——你自己登录门户","如果你确实提交过申请，这就是意料之中的消息"]},
+      {f:["Telegram","@Uzum_Support_Official24"],t:"尊敬的商家！您的店铺因违规即将关闭。申诉请安装应用：<u>Uzum_Seller_Update.apk</u>",p:1,r:["官方客服不会用个人 Telegram 账号发送 .apk","恐吓：“您的店铺即将关闭”","来路不明的 .apk 可能是恶意程序（木马）"]},
+      {f:["E-pochta","dekanat@adu.uz"],t:"各位同学！一年级期中考核时间表已发布在大学网站上。如有问题，请联系系办公室。",p:0,r:["不索要任何东西，没有文件或可疑链接","内容在意料之中，并指向官方来源","有疑问就自己打开网站"]},
+      {f:["来电","“银行安全部门”"],t:"“您的卡正在发生一笔可疑转账。要取消，请马上说出手机收到的验证码，否则钱就没了。”",p:1,r:["索要验证码——银行绝不会问","恐惧 + 催促","正确做法：挂断电话，自己拨打银行官方号码"]},
+      {f:["E-pochta","hr@savdo-plus.uz（内部）"],t:"各位同事，明天 10:00 为新员工举办网络安全培训。地点：2 楼会议厅。无需报名。",p:0,r:["内部的、意料之中的内容","不涉及任何链接、文件或信息索取"]},
+      {f:["SMS","SOLIQ-INFO"],t:"您欠税 1,250,000 苏姆！今天不缴纳将罚款 200%。快速缴费：<u>soliq-tolov.uz.pay-online.top</u>",p:1,r:["域名实际上是 <b>pay-online.top</b>","恐吓加“今天”的催逼、夸大的罚款","通过官方账户（soliq.uz）自行核查欠税"]},
+      {f:["E-pochta","invoice@xizmat-cloud.com"],t:"尊敬的客户，附件为月度订阅发票：<u>Hisob_faktura_noyabr.pdf.exe</u>。请启用宏后打开。",p:1,r:["双重扩展名：.pdf<b>.exe</b>——是程序，不是文档","“启用宏”是让恶意代码运行的经典手法","你订过这项服务吗？发票来得意外"]}
     ];
     var i=0, got=0, ans=[], fr=w.querySelector('.a07-from'), tx=w.querySelector('.a07-txt'), ex=w.querySelector('.a07-ex'), nx=w.querySelector('.a07-nx'), bs=w.querySelectorAll('.a07-bs button'), sc=w.querySelector('.a07-sc'), pr=w.querySelector('.a07-prog i');
     function show(){ pr.style.width=(i/M.length*100)+'%'; sc.textContent='Ball: '+got+' / '+M.length; ex.className='a07-ex';
-      if(i>=M.length){ fr.innerHTML='<span>Smena yakuni</span>'; tx.innerHTML='Natija: <b>'+got+' / '+M.length+'</b> — '+(got>=9?'🏆 Xavfsizlik chempioni!':got>=7?'👍很好的探测器，但一个错误也会让企业付出巨大的代价.':'再阅读"7种鱼的标志"，然后再试一次.'); nx.disabled=true; for(var k=0;k<bs.length;k++) bs[k].disabled=true; return; }
+      if(i>=M.length){ fr.innerHTML='<span>本班结束</span>'; tx.innerHTML='结果：<b>'+got+' / '+M.length+'</b> — '+(got>=9?'🏆 安全冠军！':got>=7?'👍 识别力不错，但哪怕一个失误也可能让企业付出高昂代价。':'⚠ 请重读“钓鱼的 7 个特征”，然后再试一次。'); nx.disabled=true; for(var k=0;k<bs.length;k++) bs[k].disabled=true; return; }
       var m=M[i]; fr.innerHTML='<span>'+(i+1)+'/'+M.length+'</span><span>'+m.f[0]+'</span><span>'+m.f[1]+'</span>'; tx.innerHTML=m.t; nx.disabled=true; for(var k2=0;k2<bs.length;k2++) bs[k2].disabled=false; }
     for(var k=0;k<bs.length;k++) bs[k].addEventListener('click',function(){ var m=M[i]; if(!m||ans[i]!=null) return; var ok=+this.dataset.v===m.p; ans[i]=ok; if(ok) got++;
-      ex.className='a07-ex '+(ok?'ok':'no'); ex.innerHTML=(ok?'✅ <b>To‘g‘ri!</b> ':'❌ <b>Xato.</b> ')+'Bu xabar — <b>'+(m.p?'firibgarlik':'xavfsiz')+'</b>.<ul>'+m.r.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';
+      ex.className='a07-ex '+(ok?'ok':'no'); ex.innerHTML=(ok?'✅ <b>正确！</b> ':'❌ <b>错误。</b> ')+'Bu xabar — <b>'+(m.p?'firibgarlik':'xavfsiz')+'</b>.<ul>'+m.r.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';
       for(var j=0;j<bs.length;j++) bs[j].disabled=true; nx.disabled=false; sc.textContent='Ball: '+got+' / '+M.length; });
     nx.addEventListener('click',function(){ i++; show(); });
     w.querySelector('.a07-rs').addEventListener('click',function(){ i=0; got=0; ans=[]; show(); });
@@ -807,8 +807,8 @@ code{color:var(--accent)}
     w.querySelector('.a07-chk').addEventListener('click',function(){ var extra=0, miss=0, sod=[], tds=tb.querySelectorAll('td.x');
       for(var k=0;k<tds.length;k++){ var a=+tds[k].dataset.i,b=+tds[k].dataset.j; tds[k].classList.remove('bad','miss'); if(S[a][b]&&!OK[a][b]){extra++;tds[k].classList.add('bad');} if(!S[a][b]&&OK[a][b]){miss++;tds[k].classList.add('miss');} }
       R.forEach(function(r,i){ if(S[i][4]&&S[i][5]) sod.push(r); });
-      if(!extra&&!miss){ out.innerHTML='✅ <b>这很完美！</b> 每个职位只有必要的权利，并有准备 （会计） 和确认 （主管） 的支付. +20 XP'; return; }
-      out.innerHTML='红线 <b>过多的权限</b> ('+extra+' ） 的黄点 <b>缺少的权利</b> ('+miss+' ta).'+(sod.length?'<br>错误的分类： <b>'+sod.join(', ')+'</b> 他可以提供赎金，也能证明他是有救赎的.':'')+'<br>阅读说明书：在每一个 ✔ 的位置，请问"这个任务是从哪里来的？"'; });
+      if(!extra&&!miss){ out.innerHTML='✅ <b>完美！</b>每个岗位只有必要的权限，编制付款（会计）与审批（经理）已经分离。+20 XP'; return; }
+      out.innerHTML='红色线条——<b>多余权限</b>（'+extra+' 个），黄色虚线——<b>缺少的权限</b>（'+miss+' ta).'+(sod.length?'<br>⚠ 违反职责分离：<b>'+sod.join(', ')+'</b> 可以自己编制付款又自己审批！':'')+'<br>请重读工作说明：对每个 ✔ 问一句“它来自哪项职责？”'; });
     w.querySelector('.a07-clr').addEventListener('click',function(){ S=R.map(function(){return [0,0,0,0,0,0];}); var tds=tb.querySelectorAll('td.x'); for(var k=0;k<tds.length;k++){ tds[k].className='x'; tds[k].textContent='·'; } out.textContent='点击单元格即可授予（✔）或取消权限。'; });
   })();
   </script>
@@ -838,10 +838,10 @@ else:
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="链接与信息判断"><script type="application/json">
-  [{"t":"域从右读取","task":"<p>Havola: <code>https://bank.uz.kartani-tasdiqlash.com/login</code></p>","predict":{"q":"这个链接属于哪个域？","o":["bank.uz","kartani-tasdiqlash.com","login","uz"],"a":1},"result":"<code>kartani-tasdiqlash.com</code>","why":"Domen — <code>/</code> belgisigacha bo‘lgan qismning <b>oxirgi ikki bo‘lagi</b>: <code>kartani-tasdiqlash.com</code>. «bank.uz» bu yerda shunchaki subdomen nomi, uni istalgan kishi yozishi mumkin.","more":"规则：从右到左，第一个位置 <code>/</code> 让我们从第3章开始."},
-   {"t":"Qulf belgisi","task":"<p>伪造的\"纳税费用\"网站已通过浏览器锁定 （HTTPS） 来打开.</p>","predict":{"q":"这表示什么？","o":["Sayt rasmiy","只有加密的网站连接","网站已经检查过病毒","经国家批准"],"a":1},"result":"只有已加密的连接","why":"虽然HTTPS意味着没有人能听到你在说话，但它也不能保证你是和谁交谈的.","more":"通过域名和官方来源 （例如银行应用程序） 来验证信任."},
-   {"t":"Fayl kengaytmasi","task":"<p>Xatga <code>Shartnoma_2026.docx.exe</code> fayli ilova qilingan, belgisi Word hujjatiga o‘xshaydi.</p>","predict":{"q":"如果打开了，会发生什么？","o":["打开 Word 文档","启动应用程序","Hech narsa","Fayl o‘chadi"],"a":1},"result":"启动程序 （. exe）","why":"文件类型 <b>最后一个</b> 标签可以随时被替换，这是一种古老的特洛伊木马传播方式.","more":"在 Windows 中，请打开\"显示文件扩展名\"."},
-   {"t":"代表领导的信","task":"<p>总监的邮件：\"现在把2000万苏姆转到新账户，我在会议中，不要打电话.</p>","predict":{"q":"会计师应该做什么？","o":["立即转让  主任命令","通过回复邮件请求确认","通过其他道 （电话 ，亲自） 向董事确认","删除邮件"],"a":2},"result":"通过其他道进行验证","why":"如果邮件被破坏了，那么回复邮件就会传递给骗子. <b>独立频道</b> 通过检查.","more":"这种方法被称为商业电子邮件妥协 （BEC）."}]
+  [{"t":"域名要从右往左读","task":"<p>链接：<code>https://bank.uz.kartani-tasdiqlash.com/login</code></p>","predict":{"q":"这个链接属于哪个域名？","o":["bank.uz","kartani-tasdiqlash.com","login","uz"],"a":1},"result":"<code>kartani-tasdiqlash.com</code>","why":"域名是 <code>/</code> 之前部分的<b>最后两段</b>：<code>kartani-tasdiqlash.com</code>。这里的“bank.uz”只是子域名，任何人都能这样写。","more":"规则：从第一个 <code>/</code> 开始，从右往左读网址。"},
+   {"t":"锁形图标","task":"<p>一个假冒的“缴税”网站在浏览器中打开时带有小锁图标（HTTPS）。</p>","predict":{"q":"这表示什么？","o":["网站是官方的","只说明与网站的连接经过加密","网站已通过病毒检测","已获得政府认证"],"a":1},"result":"只是连接被加密","why":"HTTPS 的意思是“没人能偷听你们的通话”，但不保证“你在和谁通话”。骗子同样能申请免费证书。","more":"是否可信，要看域名和官方渠道（例如银行应用）。"},
+   {"t":"Fayl kengaytmasi","task":"<p>邮件附件是 <code>Shartnoma_2026.docx.exe</code> 文件，图标看起来像 Word 文档。</p>","predict":{"q":"打开它会发生什么？","o":["打开一个 Word 文档","启动一个程序","什么都没有","文件被删除"],"a":1},"result":"启动一个程序（.exe）","why":"文件类型由<b>最后一个</b>扩展名决定。图标可以随意更换——这是传播木马的老手法。","more":"请在 Windows 中开启“显示文件扩展名”。"},
+   {"t":"冒充领导的邮件","task":"<p>来自经理邮箱：“现在就把 2000万苏姆转到新账户，我在开会，别打电话。”</p>","predict":{"q":"会计应该怎么做？","o":["立刻转账——这是经理的指示","回复邮件请求确认","通过其他渠道（电话、当面）请经理确认","删除邮件"],"a":2},"result":"通过其他渠道核实","why":"如果邮箱被盗，回信会直接发给骗子本人。涉及钱款的异常要求，要通过<b>独立渠道</b>核实。","more":"这种手法英文称为“Business Email Compromise”（BEC，商业邮件诈骗）。"}]
   </script></div>
 </section>
 
@@ -850,19 +850,19 @@ else:
   <p class="lead-p">7道任务，由易到难。测验组件自动检查；编程题请点击🧪 检查按钮（<code>input()</code>中不写提示文字）。</p>
 
   <div class="w-match" data-title="1. 威胁与防护措施"><script type="application/json">
-  [["员工将密码写在贴纸上并粘贴到显示器上","密码策略和密码管理器"],["勒索软件已经加密了文件","从线下备份恢复"],["通过邮件更改了供应商的要求","通过电话重新确认"],["已离职员工的账户正在运行","当日封锁帐户"],["在公开Wi-Fi上登录银行客户端","仅使用VPN和可靠网络"],["已知应用程序漏洞","定期更新 （补丁）"],["Parol o‘g‘irlandi","两步验证"],["Noutbuk yo‘qoldi","完全加密盘"]]
+  [["员工把密码写在便签上贴在显示器上","密码策略和密码管理器"],["勒索软件加密了文件","从离线备份恢复"],["供应商收款信息在邮件中“变更”了","电话再次核实"],["离职员工的账户仍在使用","当天停用账户"],["在开放 Wi-Fi 下登录网银客户端","使用 VPN，且只用可信网络"],["软件中的已知漏洞","定期更新（打补丁）"],["密码被盗","两步验证"],["笔记本电脑丢失","全盘加密"]]
   </script></div>
 
   <div class="w-quiz" data-title="2. 链接侦探"><script type="application/json">
-  [{"q":"Qaysi manzil haqiqatan <code>soliq.uz</code> saytiga tegishli?","o":["<code>https://my.soliq.uz/kabinet</code>","<code>https://soliq.uz.tolov-info.net</code>","<code>https://soliq-uz.com</code>","<code>https://soIiq.uz</code> (katta «I»)"],"a":0,"e":"<code>my.soliq.uz</code> — soliq.uz ning subdomeni. Qolganlari: begona domen, defisli o‘xshash nom va «l» o‘rniga «I»."},
-   {"q":"<code>https://www.example-bank.uz@login-secure.top/</code> havolasi qaysi saytni ochadi?","o":["login-secure.top","example-bank.uz","www.example-bank.uz","没有错误的地址"],"a":0,"e":"Manzildagi <code>@</code> belgisidan oldingi qism «foydalanuvchi nomi» deb qabul qilinadi; brauzer <code>@</code> dan keyingi saytga boradi."},
-   {"q":"Qisqartirilgan havola (bit.ly/…) kelganda eng to‘g‘ri harakat?","o":["在不点击官方网站时自动搜索","如果页面漂亮，请按下继续","向朋友发送链接","如果安装了防病毒软件 ，请轻松点击"],"a":0,"e":"短链接隐藏了位置. 在重要操作中，您可以自动搜索或使用官方应用程序来查找位置."},
-   {"q":"哪个文件应用程序最危险？","o":["<code>Akt_sverka.xlsx.exe</code>","<code>Akt_sverka.xlsx</code>","<code>Akt_sverka.pdf</code>","<code>Rasm.jpg</code>"],"a":0,"e":"最后一个扩展名是 .exe ，它就是该程序的运行源."},
-   {"q":"银行打电话给\"安全部门\"，要求提供密码.你会怎么做？","o":["我打电话给银行通过官方号码.","我会说出代码，他们从银行.","让我说出一半的代码","我会问他的名字，然后告诉你."],"a":0,"e":"密码是隐藏的，也可能伪造了呼叫者号码."}]
+  [{"q":"哪个地址确实属于 <code>soliq.uz</code> 网站？","o":["<code>https://my.soliq.uz/kabinet</code>","<code>https://soliq.uz.tolov-info.net</code>","<code>https://soliq-uz.com</code>","<code>https://soIiq.uz</code>（大写“I”）"],"a":0,"e":"<code>my.soliq.uz</code> 是 soliq.uz 的子域名。其他分别是：陌生域名、带连字符的仿冒名称、用“I”代替“l”。"},
+   {"q":"链接 <code>https://www.example-bank.uz@login-secure.top/</code> 打开的是哪个网站？","o":["login-secure.top","example-bank.uz","www.example-bank.uz","哪个都不是——地址有误"],"a":0,"e":"网址中 <code>@</code> 之前的部分被当作“用户名”；浏览器访问的是 <code>@</code> 之后的网站。"},
+   {"q":"收到短链接（bit.ly/…）时最正确的做法是什么？","o":["不点击，自己搜索并打开官方网站","点开，页面好看就继续","把链接转给朋友问问","装了杀毒软件就放心点"],"a":0,"e":"短链接隐藏了真实地址。重要操作要自己输入网址或使用官方应用。"},
+   {"q":"哪个附件最危险？","o":["<code>Akt_sverka.xlsx.exe</code>","<code>Akt_sverka.xlsx</code>","<code>Akt_sverka.pdf</code>","<code>Rasm.jpg</code>"],"a":0,"e":"最后一个扩展名是 .exe——这是可运行的程序。"},
+   {"q":"银行“安全部门”来电索要验证码。你怎么办？","o":["挂断电话，自己拨打银行官方号码","告诉他们验证码——他们是银行的","告诉一半验证码","先问对方姓名再告诉"],"a":0,"e":"验证码不告诉任何人。来电号码也可能是伪造的。"}]
   </script></div>
 
   <div class="w-order" data-title="3. 勒索软件事件：应对顺序" data-desc="早上发现会计电脑上的所有文件都被加密，并被勒索赎金。请将应对行动按正确顺序排列。"><script type="application/json">
-  ["立即断开受损计算机的网络 （隔离）","报告事件给负责人和管理人员","查找受感染的系统和数据","删除恶意软件，恢复系统清洁状态","从线下备份恢复数据","分析原因并更新安全政策"]
+  ["立即断开受感染计算机的网络（隔离）","向负责人和管理层报告事件","查明哪些系统和数据受到影响","清除恶意软件，使系统恢复干净状态","从离线备份恢复数据","分析原因并更新安全策略"]
   </script></div>
 
   <div class="w-py" id="py-2" data-title="4. 密码策略检查器" data-desc="输入一个密码。检查顺序：1）长度小于12 → «Rad: kamida 12 belgi»；2）没有数字 → «Rad: raqam yo‘q»；3）没有大写字母 → «Rad: katta harf yo‘q»；4）没有小写字母 → «Rad: kichik harf yo‘q»；否则 → «Qabul qilindi»。" data-stdin="Aziz2007">
@@ -940,9 +940,9 @@ else:
   </script></div>
 
   <div class="w-quiz" data-title="7. 依据风险矩阵作决策"><script type="application/json">
-  [{"q":"风险A：概率4，影响2.风险B：概率2，影响5.哪一个更高？","o":["B (10 ball)","A (8 ball)","Teng","Aniqlab bo‘lmaydi"],"a":0,"e":"A = 4 × 2 = 8, B = 2 × 5 = 10."},
-   {"q":"公司把火灾的风险交给了保险公司.","o":["O‘tkazish","Kamaytirish","Qochish","Qabul qilish"],"a":0,"e":"财务后果已经转移到另一方 （保险人）."},
-   {"q":"风险值是2 （概率1，影响2），保护成本太高了.","o":["有意识地接受风险","将整个预算用于这个风险","Korxonani yopish","什么都不写"],"a":0,"e":"对于一个小风险，如果保护的成本超过了损害，那么它在经济上是正确的但决策被记录下来."}]
+  [{"q":"风险 A：可能性 4，影响 2。风险 B：可能性 2，影响 5。哪个更高？","o":["B (10 ball)","A (8 ball)","相等","无法确定"],"a":0,"e":"A = 4 × 2 = 8, B = 2 × 5 = 10."},
+   {"q":"企业把火灾风险交给了保险公司。这属于哪种风险管理方式？","o":["转移","降低","Qochish","接受"],"a":0,"e":"财务后果转移给了另一方（保险公司）。"},
+   {"q":"风险分值 2（可能性 1、影响 2），防护成本很高。合理的决定是？","o":["有意识地接受风险","把全部预算花在这项风险上","关闭企业","什么都不记录"],"a":0,"e":"如果防范小风险的成本超过损失，接受它在经济上是合理的——但决定要记录在案。"}]
   </script></div>
 </section>
 
@@ -1042,11 +1042,11 @@ print("Jami shubhali:", jami)
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"什么是\"鱼\"最明显的标志？","o":["请求SMS码或密码","邮件是否包含表情符号","消息已晚到","邮件是用乌兹别克语写的"],"a":0,"e":"官方机构永远不会要求你提供密码."},
-   {"q":"<code>https://uzum.uz.sotuvchi-yordam.org</code> qaysi domen?","o":["sotuvchi-yordam.org","uzum.uz","uz.sotuvchi","yordam.org.uz"],"a":0,"e":"Domen o‘ngdan o‘qiladi: oxirgi ikki bo‘lak — sotuvchi-yordam.org."},
-   {"q":"什么是分工原则的一个例子？","o":["会计师准备付款，主任批准","总监可以访问所有系统","临时管理员权限","所有人都使用相同的通用密码"],"a":0,"e":"重要的工作分为两个人."},
-   {"q":"发现勒索软件的第一步是什么？","o":["关闭计算机","To‘lovni to‘lash","手动查看文件","在不告诉别人的情况下对计算机进行格式化"],"a":0,"e":"Avval izolyatsiya — virus tarqalmasin; keyin xabar, tahlil, tiklash."},
-   {"q":"监控规则： sum &gt; 3乘以以前的平均值. 客户之前支付了100，000和200，000美元，哪个数字令人怀疑？","o":["450 001","450 000","300 000","150 000"],"a":0,"e":"O‘rtacha = 150 000; 3 × 150 000 = 450 000; qat’iy katta bo‘lishi kerak → 450 001."}]
+  [{"q":"钓鱼最明显的特征是什么？","o":["索要短信验证码或密码","消息里有表情符号","消息是晚上收到的","消息是用乌兹别克语写的"],"a":0,"e":"正规机构绝不会索要验证码和密码。"},
+   {"q":"<code>https://uzum.uz.sotuvchi-yordam.org</code> 的域名是什么？","o":["sotuvchi-yordam.org","uzum.uz","uz.sotuvchi","yordam.org.uz"],"a":0,"e":"域名从右往左读：最后两段是 sotuvchi-yordam.org。"},
+   {"q":"哪个是职责分离原则的例子？","o":["会计编制付款，经理审批","经理能进入所有系统","临时给实习生管理员权限","所有人共用一个密码"],"a":0,"e":"重要操作分给了两个人。"},
+   {"q":"发现勒索软件后第一步做什么？","o":["断开计算机的网络","支付赎金","手动打开文件查看","不告诉任何人就格式化电脑"],"a":0,"e":"先隔离，防止病毒扩散；然后报告、分析、恢复。"},
+   {"q":"监控规则：“金额 &gt; 3 × 以往平均值”。客户此前支付过 100,000 和 200,000。哪个金额可疑？","o":["450 001","450 000","300 000","150 000"],"a":0,"e":"平均值 = 150,000；3 × 150,000 = 450,000；必须严格大于 → 450,001。"}]
   </script></div>
 </section>
 
@@ -1074,7 +1074,7 @@ print("Jami shubhali:", jami)
     <li>针对题目中事件的“事件响应”计划：步骤、负责人、时限。</li>
   </ol>
   <div class="w-variant" data-title="个人任务：企业与事件"><script type="application/json">
-  ["在线服装商店的Instagram账号被盗","微型金融机构的客户数据库上线","私营诊所勒索软件加密了患者档案","DDoS攻击物流公司的驾驶员应用程序","餐厅网络  在POS柜台输出错误的金额","审计公司员工在陌生的计算机上留下了ERI密钥","超市忠诚卡的积分被骗子破解","已退休的IT初创公司继续登录云账户","旅游机构客户在代理机构发送虚假支付链接","生产企业会计师收到来自主管的紧急付款信","学习中心在 Telegram 群组上发布了 .apk 课程表","农业合作社  通过开放式Wi-Fi登录银行客户后的可疑付款"]
+  ["服装网店——Instagram 账号被盗","小额贷款机构——客户数据库泄露到网上","私立诊所——勒索软件加密了患者档案","物流公司——司机应用遭受 DDoS 攻击","连锁餐厅——POS 收银机记录金额出错","审计公司——员工把电子签名密钥留在别人的电脑上","超市——骗子盗用会员卡积分","IT 初创公司——离职开发人员仍在登录云账户","旅行社——有人冒用旅行社名义向客户发送假付款链接","生产企业——会计收到一封“以经理名义”发来的紧急付款邮件","培训中心——Telegram 群里散发名为“课程表”的 .apk","农业合作社——用开放 Wi-Fi 登录网银后出现可疑付款"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1272,7 +1272,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1286,7 +1286,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1307,7 +1307,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','记住快捷键');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>全部快捷键</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>操作</th><th>按键</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' 或 ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1418,7 +1418,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

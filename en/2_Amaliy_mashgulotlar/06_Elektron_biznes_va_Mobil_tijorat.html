@@ -659,14 +659,14 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"Economics of the unit","d":"A method of calculating the revenue and costs of a business per unit (per order or customer) that answers the question, \"Is there profit in one sale?\""},
-   {"t":"Sales funnel","d":"The step-by-step action of a potential customer: viewed → clicked → logged in → added to cart → paid."},
-   {"t":"Average check (AOV)","d":"Average amount of one order: revenue ÷ number of orders."},
-   {"t":"Marja","d":"Tushumdan tovar tannarxi va o‘zgaruvchan xarajatlar ayirilgandan keyin qoladigan ulush (foizda). Bitta buyurtmadan yalpi foyda = chek × marja."},
-   {"t":"CAC","d":"Customer Acquisition Cost The cost of acquiring one new customer: marketing costs ÷ new customers."},
-   {"t":"LTV","d":"Lifetime Value the total gross profit that a customer brings in during their business relationship: average check × margin × number of purchases."},
-   {"t":"The break-even point","d":"Daromad xarajatlarni aynan qoplaydigan sotuv hajmi: foyda = 0. Undan ko‘p sotilsa — foyda, kam bo‘lsa — zarar."},
-   {"t":"MVP","d":"Minimum Viable Product The simplest version that works to test an idea in the market (e.g., Telegram-bot instead of a website)."}
+   {"t":"Unit economics","d":"A way of calculating a business’s revenue and costs per unit (one order or one customer). It answers the question “Is there a profit on one sale?”"},
+   {"t":"Sales funnel","d":"A potential customer’s step-by-step journey: saw → clicked → visited the site → added to cart → paid. Some customers “drop out” at each step."},
+   {"t":"Average order value (AOV)","d":"The average amount of one order: revenue ÷ number of orders."},
+   {"t":"Marja","d":"The share (in percent) left after the cost of goods and variable costs are deducted from revenue. Gross profit per order = order value × margin."},
+   {"t":"CAC","d":"Customer Acquisition Cost: the price of attracting one new customer: marketing spend ÷ new customers."},
+   {"t":"LTV","d":"Lifetime Value: the total gross profit a customer brings over the whole relationship with the business: average order value × margin × number of purchases."},
+   {"t":"Break-even point","d":"The sales volume at which income exactly covers costs: profit = 0. Selling more gives a profit, selling less a loss."},
+   {"t":"MVP","d":"Minimum Viable Product: the simplest working version for testing an idea on the market (for example, a Telegram bot instead of a website)."}
   ]
   </script></div>
 </section>
@@ -687,10 +687,10 @@ code{color:var(--accent)}
   </tbody></table></div>
   <div class="callout note"><span class="ct">The practitioners' rule</span><p>In startup practice, <b>LTV/CAC ≥ 3</b> is often cited as a healthy ratio: a customer should bring at least three times more profit than it costs to acquire them. This is not a law but a benchmark; it varies by industry and stage. We will use this benchmark in today's tasks.</p></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"When there's more understanding, the business is definitely better.","a":false,"e":"The revenue is subtracted from the cost of production, marketing and fixed costs."},
-   {"s":"LTV = 90 000 so‘m, CAC = 120 000 so‘m bo‘lsa, har bir yangi mijoz zarar keltiradi.","a":true,"e":"It's more important to get a client than it is to make money."},
-   {"s":"When conversion goes from 2% to 4%, orders double on that traffic.","a":true,"e":"Buyurtmalar = tashriflar × CR; CR ikki barobar → buyurtmalar ikki barobar."},
-   {"s":"The break-even point is the point at which revenue becomes zero.","a":false,"e":"The point at which the profit is zero: income exactly covers expenses."}]
+  [{"s":"If revenue is large, the business is certainly profitable.","a":false,"e":"Cost of goods, marketing and fixed costs are deducted from revenue. You can make a loss even with large revenue."},
+   {"s":"If LTV = 90,000 soum and CAC = 120,000 soum, every new customer brings a loss.","a":true,"e":"Finding a customer costs more than the profit they bring."},
+   {"s":"If conversion rises from 2% to 4%, orders double with the same traffic.","a":true,"e":"Orders = visits × CR; double the CR, double the orders."},
+   {"s":"The break-even point is the point where revenue equals zero.","a":false,"e":"It is the point where profit equals zero: income exactly covers costs."}]
   </script></div>
 </section>
 
@@ -778,19 +778,19 @@ code{color:var(--accent)}
       w.querySelector('.o-ord').textContent=n(ord); w.querySelector('.o-rev').textContent=n(rev); w.querySelector('.o-gp').textContent=n(gp); w.querySelector('.o-cac').textContent=n(cac); w.querySelector('.o-ltv').textContent=n(ltv);
       w.querySelector('.o-rat').textContent=isFinite(rat)?rat.toFixed(2):'∞'; w.querySelector('.o-rat').style.color=rat>=3?'var(--ok)':'var(--bad)';
       w.querySelector('.o-romi').textContent=mk?romi.toFixed(0)+'%':'—'; w.querySelector('.o-be').textContent=isFinite(be)?Math.ceil(be)+' buyurtma':'—';
-      var pl=w.querySelector('.a06-pl'); pl.textContent=(pr>=0?'📈 Oylik foyda: +':'📉 Oylik zarar: ')+n(pr)+' so‘m'; pl.style.borderColor=pr>=0?'var(--ok)':'var(--bad)'; pl.style.color=pr>=0?'var(--ok)':'var(--bad)';
+      var pl=w.querySelector('.a06-pl'); pl.textContent=(pr>=0?'📈 Monthly profit: +':'📉 Monthly loss: ')+n(pr)+' soum'; pl.style.borderColor=pr>=0?'var(--ok)':'var(--bad)'; pl.style.color=pr>=0?'var(--ok)':'var(--bad)';
       var cv=w.querySelector('canvas'), c=cv.getContext('2d'), W=cv.width, H=cv.height; c.clearRect(0,0,W,H);
       var maxO=Math.max(ord*2,Math.ceil(isFinite(be)?be*1.3:10),10), maxY=Math.max(maxO*gpo,mk+fx)*1.05||1;
       function X(o){ return 30+o/maxO*(W-40); } function Y(v){ return H-18-v/maxY*(H-30); }
       var css=getComputedStyle(w); c.font='11px sans-serif';
       c.strokeStyle=css.getPropertyValue('--bad')||'#c00'; c.lineWidth=2; c.beginPath(); c.moveTo(X(0),Y(mk+fx)); c.lineTo(X(maxO),Y(mk+fx)); c.stroke();
       c.strokeStyle=css.getPropertyValue('--ok')||'#090'; c.beginPath(); c.moveTo(X(0),Y(0)); c.lineTo(X(maxO),Y(maxO*gpo)); c.stroke();
-      c.fillStyle=css.getPropertyValue('--text')||'#000'; c.fillText('yalpi foyda',X(maxO)-70,Y(maxO*gpo)+14); c.fillText('expenses (advertising and permanent)',X(0)+4,Y(mk+fx)-5);
+      c.fillStyle=css.getPropertyValue('--text')||'#000'; c.fillText('yalpi foyda',X(maxO)-70,Y(maxO*gpo)+14); c.fillText('costs (advertising + fixed)',X(0)+4,Y(mk+fx)-5);
       c.fillStyle=css.getPropertyValue('--accent')||'#080'; c.beginPath(); c.arc(X(ord),Y(gp),5,0,7); c.fill(); c.fillText('siz: '+ord,X(ord)+6,Y(gp)-6);
       var m={1:pr>0&&mk<=6000000&&chk<=200000, 2:rat>=3&&ord>=150, 3:be<=150&&pr>=2000000&&fx>=3000000};
-      [1,2,3].forEach(function(k){ if(m[k]&&!done[k]){ done[k]=1; if(window.KG) window.KG.toast('✅ Missiya '+k+' bajarildi!'); } w.querySelector('[data-m="'+k+'"]').classList.toggle('ok',!!done[k]); });
+      [1,2,3].forEach(function(k){ if(m[k]&&!done[k]){ done[k]=1; if(window.KG) window.KG.toast('✅ Missiya '+k+' completed!'); } w.querySelector('[data-m="'+k+'"]').classList.toggle('ok',!!done[k]); });
       try{ localStorage.setItem('ia26:a06-ue',JSON.stringify(done)); }catch(e){}
-      if(window.KG) window.KG.setScore('a06-ue',Object.keys(done).length,3,'The startup simulator: missions');
+      if(window.KG) window.KG.setScore('a06-ue',Object.keys(done).length,3,'Startup simulator: missions');
     }
     w.querySelectorAll('input').forEach(function(i){ i.addEventListener('input',upd); });
     w.querySelector('.a06-rs').addEventListener('click',function(){ Object.keys(D).forEach(function(k){ w.querySelector('.i-'+k).value=D[k]; }); upd(); });
@@ -810,10 +810,10 @@ code{color:var(--accent)}
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Say the result in advance"><script type="application/json">
-  [{"t":"Double the conversion","task":"<p>In the simulator, go back to baseline and increase conversion from 1.5% to 3.0%.</p>","predict":{"q":"How does the CAC change?","o":["Decreases by half","Increases by two","O‘zgarmaydi","Nolga tushadi"],"a":0},"result":"CAC 50 000 → 25 000 so‘m","why":"The budget is double the number of customers half the cost per customer.","more":"That's why UX is the low-cost engine of marketing."},
-   {"t":"Takroriy xaridlar","task":"<p>Increase the number of purchases from 2 to 4 in your initial state.</p>","predict":{"q":"Nima o‘zgaradi?","o":["LTV and LTV/CAC increase, monthly profit (in the simulator) remains unchanged","Monthly profit will double","CAC kamayadi","Hech narsa"],"a":0},"result":"LTV 90 000 → 180 000; LTV/CAC 1,8 → 3,6; oylik foyda o‘zgarmadi","why":"Recurring purchases increase future profits this doesn't show up in the P&L of the month yet, but the investment to attract a customer is worth it.","more":"Investors therefore ask for LTV/CAC in addition to the monthly profit."},
-   {"t":"Margin and safety","task":"<p>Increase the margin from 30% to 40% as a starting point.</p>","predict":{"q":"How does the invulnerability point change?","o":["Kamayadi (taxminan 223 → 167)","Oshadi","O‘zgarmaydi","Increases by two"],"a":0},"result":"≈ 223 → 167 buyurtma","why":"As each order generates more gross profit, fewer orders are needed to cover costs: 10 million ÷ 45,000 and 10 million ÷ 60,000.","more":"Increasing the margin by 1 point is often cheaper than doubling advertising."},
-   {"t":"QR ssenariysi","task":"<p>The small store introduced QR-pay, which resulted in fewer customers queuing up.</p>","predict":{"q":"Which indicator is affected first?","o":["Conversion (do not discard the map)","Doimiy xarajatlar","Tovar tannarxi","Ijara"],"a":0},"result":"Konversiya oshadi","why":"The easier it is to pay the ransom, the less likely it is that we will abandon the basket.","more":"Every extra square in the checkout phase also reduces conversion in online stores."}]
+  [{"t":"Double the conversion","task":"<p>Reset the simulator to the initial state and raise conversion from 1.5% to 3.0%.</p>","predict":{"q":"How does CAC change?","o":["It halves","It doubles","Does not change","It drops to zero"],"a":0},"result":"CAC 50,000 → 25,000 soum","why":"The budget is the same and there are twice as many customers, so the cost per customer halves.","more":"That is why an easy-to-use site/app (UX) is a cheap “engine” of marketing."},
+   {"t":"Repeat purchases","task":"<p>In the initial state, raise the number of purchases from 2 to 4.</p>","predict":{"q":"What changes?","o":["LTV and LTV/CAC rise; monthly profit (in the simulator) stays the same","Monthly profit doubles","CAC decreases","Nothing"],"a":0},"result":"LTV 90,000 → 180,000; LTV/CAC 1.8 → 3.6; monthly profit unchanged","why":"Repeat purchases raise future profit: it is not yet visible in this month’s P&L, but the investment in acquiring the customer pays off.","more":"That is why investors ask about LTV/CAC as well as monthly profit."},
+   {"t":"Margin and break-even","task":"<p>In the initial state, raise the margin from 30% to 40%.</p>","predict":{"q":"How does the break-even point change?","o":["It falls (roughly 223 → 167)","It goes up","Does not change","It doubles"],"a":0},"result":"≈ 223 → 167 buyurtma","why":"If each order gives more gross profit, fewer orders are needed to cover costs: 10 million ÷ 45,000 and 10 million ÷ 60,000.","more":"Raising the margin by 1 point is often cheaper than doubling advertising."},
+   {"t":"QR ssenariysi","task":"<p>A small shop introduced QR payment, so buyers now spend less time in the queue.</p>","predict":{"q":"Which indicator does it affect first of all?","o":["Conversion (not abandoning the purchase)","Fixed costs","Tovar tannarxi","Ijara"],"a":0},"result":"Conversion rises","why":"The easier the payment, the less “cart abandonment”.","more":"In online shops too, every extra field at the payment step lowers conversion."}]
   </script></div>
 </section>
 
@@ -823,7 +823,7 @@ code{color:var(--accent)}
 
   <h3>1. Case → model</h3>
   <div class="w-match" data-title="1. Match each business case with its model"><script type="application/json">
-  [["Farmers ' cooperative sells vegetables to restaurants via online portal","B2B"],["The bookstore will sell books to students in an online store","B2C"],["Student sells old laptop to another student on ads site","C2C"],["Photographer sells his photos to companies for advertising","C2B"],["IT-company wins software tender for the ministry","B2G"],["Citizen received a reference through the state portal","G2C"]]
+  [["A farmers’ cooperative sells vegetables wholesale to restaurants through an online portal","B2B"],["A bookshop sells books to readers in its online store","B2C"],["A student sold their old laptop to another student on a classifieds site","C2C"],["A photographer sells their photos to companies for advertising","C2B"],["An IT company won a tender to supply software to a ministry","B2G"],["A citizen obtained a certificate through the government portal","G2C"]]
   </script></div>
 
   <h3>2–6. Calculation tasks</h3>
@@ -850,13 +850,13 @@ code{color:var(--accent)}
     function sc(){ var k=Object.keys(st).filter(function(x){return st[x];}).length; if(window.KG) window.KG.setScore('a06-calc',k,ts.length,'Hisob-kitob topshiriqlari'); try{ localStorage.setItem('ia26:a06-calc',JSON.stringify(st)); }catch(e){} }
     ts.forEach(function(t,i){
       var inp=t.querySelector('input'), r=t.querySelector('.a06-r');
-      if(st[i]){ t.classList.add('ok'); r.innerHTML='✅ Bajarilgan'; }
+      if(st[i]){ t.classList.add('ok'); r.innerHTML='✅ Done'; }
       function chk(){
         var v=parseFloat(inp.value.replace(/\s/g,'').replace(',','.')), a=+t.dataset.ans, tol=+t.dataset.tol;
         if(isNaN(v)){ r.textContent='Enter a number'; return; }
         var ok=Math.abs(v-a)<=tol+1e-9; st[i]=ok;
         t.classList.toggle('ok',ok); t.classList.toggle('no',!ok);
-        r.innerHTML=ok?'✅ To‘g‘ri! +10 XP':'❌ Hali emas. Formulani 6.1-jadvaldan tekshiring'+(i===4?' (reklama ham har oy to‘lanadi; javobni butun songa yaxlitlang)':'')+'.';
+        r.innerHTML=ok?'✅ Correct! +10 XP':'❌ Not yet. Check the formula in Table 6.1'+(i===4?' (advertising is also paid every month; round the answer to a whole number)':'')+'.';
         sc();
       }
       t.querySelector('button').addEventListener('click',chk); inp.addEventListener('keydown',function(e){ if(e.key==='Enter') chk(); });
@@ -867,7 +867,7 @@ code{color:var(--accent)}
 
   <h3>7. Order of launching an e-business</h3>
   <div class="w-order" data-title="7. Put the project stages in order" data-desc="Arrange the stages, from the e-business idea to accepting payments, in a logical order."><script type="application/json">
-  ["Identifying problems and target customers","Choosing a business model and an income model","Calculate the unit economy (CAC, LTV)","Creating an MVP (such as a Telegram bot)","Connection of the payment gateway and trial fee","Launch advertising campaign","Improve product by measuring metrics"]
+  ["Identify the problem and the target customers","Choose the business model and revenue model","Calculate unit economics (CAC, LTV)","Build an MVP (for example, a Telegram bot)","Connect a payment gateway and make a test payment","Launch an advertising campaign","Measure the metrics and improve the product"]
   </script></div>
 
   <h3>8. Fraud detector: payment security</h3>
@@ -890,22 +890,22 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('a06-fish'); if(!w) return;
     var M=[
-      ['SMS · unknown number','Hurmatli mijoz! Kartangiz xavfsizlik maqsadida bloklandi. Blokdan chiqarish uchun havolaga kiring va karta ma’lumotlarini kiriting: bank-uz-secure.top',1,'The bank doesn\'t ask you to enter your card details into a foreign link to restore the card, nor does it own the domain fishing.'],
-      ['Banking application · push','Your card has been debited with 46,000 soums. Recipient: Bahor Cafe. Balance: 312,400 soums.',0,'It\'s a simple note that says you just paid at the coffee shop, no references, no questions.'],
-      ['Telegram · Buyer of the OLX','Send me your card number, expiration date and the code that will be sent to you in a text message.',1,'The only thing you need to do is get a card number, and then it asks for the expiration date and an SMS code Attempts to WITCH your card.'],
-      ['Call · Bank security service','We\'re receiving a suspicious transaction from your card.',1,'If in doubt, hang up the phone and call the official number of your bank yourself.'],
-      ['SMS · short bank number','Verification code: 482913. Payment of 185,000 soums in the online store. Do not tell anyone about the code!',0,'If you\'re paying this exact amount right now, it\'s a standard 3-D Secure code -- just enter the code on the payment page.'],
-      ['Instagram · direct','Congratulations! You\'ve won an iPhone in a contest Pay 99,000 soums for delivery, otherwise the prize will go to another participant.',1,'Payment for a win and rush is a classic fraud scheme.'],
-      ['The official Marketplays app','Your order has arrived at the delivery point No. 58213.',0,'The order you placed, the message in the official app, doesn\'t ask for anything.'],
-      ['Telegram channel · Crypto Trading PRO','Our robot gives a guaranteed return of 5% per day! Minimum deposit is 1,000,000. Transfer to our card number.',1,'Guaranteed high returns and money transfers to a personal card sign of fraud Real trading through a licensed broker, earnings are not guaranteed.']
+      ['SMS · unknown number','Dear customer! Your card has been blocked for security reasons. To unblock it, follow the link and enter your card details: bank-uz-secure.top',1,'A bank does not ask you to enter card details on a stranger’s link to restore a card. The domain is not the bank’s either: this is phishing.'],
+      ['Bank app · push','46,000 soum was debited from your card. Recipient: “Bahor” café. Balance: 312,400 soum.',0,'An ordinary notice confirming that you have just paid at a café. No link, nothing is asked of you.'],
+      ['Telegram · “OLX buyer”','I’ll take your item! I’ll transfer the money right away. Send your card number, expiry date and the SMS code you are about to get.',1,'To RECEIVE money, the card number alone is enough. Asking for the expiry date and SMS code is an attempt to TAKE money from your card.'],
+      ['Call · “Bank security service”','A suspicious transaction is happening on your card. To cancel it, tell me the code sent to your phone.',1,'A bank employee never asks for a code. If in doubt, end the call and ring the bank’s official number yourself.'],
+      ['SMS · bank short number','Confirmation code: 482913. Payment of 185,000 soum in an online shop. Do not tell the code to anyone!',0,'If you yourself are paying exactly this amount right now, this is a normal 3-D Secure code. Enter it only on the payment page.'],
+      ['Instagram · direct','Congratulations! You have won an iPhone in a contest 🎉 Pay 99,000 soum for delivery, otherwise the prize goes to another participant.',1,'A payment to receive a “prize” plus pressure to hurry is a classic fraud scheme.'],
+      ['The marketplace’s official app','Your order No. 58213 has arrived at the pickup point. Storage period: 5 days.',0,'It is your own order, a message inside the official app, and nothing is asked of you.'],
+      ['Telegram channel · “Crypto Trading PRO”','Our robot gives a guaranteed return of 5% a day! Minimum deposit: 1,000,000 soum. Transfer it to our card number.',1,'A guaranteed high return and a transfer to a personal card are signs of fraud. Real trading goes through a licensed broker, and returns are not guaranteed.']
     ];
     var i=0, ok=0, from=w.querySelector('.a06-from'), msg=w.querySelector('.a06-msg'), ex=w.querySelector('.a06-e'), nx=w.querySelector('.a06-n'), bs=w.querySelectorAll('.a06-b button');
-    function show(){ from.textContent=M[i][0]; msg.textContent=M[i][1]; ex.textContent=''; nx.disabled=true; bs.forEach(function(b){ b.disabled=false; b.classList.remove('primary'); }); w.querySelector('.a06-c').textContent=(i+1)+' / '+M.length+' · to‘g‘ri: '+ok; }
+    function show(){ from.textContent=M[i][0]; msg.textContent=M[i][1]; ex.textContent=''; nx.disabled=true; bs.forEach(function(b){ b.disabled=false; b.classList.remove('primary'); }); w.querySelector('.a06-c').textContent=(i+1)+' / '+M.length+' · correct: '+ok; }
     bs.forEach(function(b){ b.addEventListener('click',function(){
       var r=+b.dataset.v===M[i][2]; if(r) ok++; bs.forEach(function(x){ x.disabled=true; }); b.classList.add('primary');
-      ex.innerHTML=(r?'✅ <b>To‘g‘ri.</b> ':'❌ <b>Noto‘g‘ri.</b> ')+M[i][3]; nx.disabled=false;
-      w.querySelector('.a06-c').textContent=(i+1)+' / '+M.length+' · to‘g‘ri: '+ok;
-      if(i===M.length-1){ nx.textContent='↻ Start over'; if(window.KG) window.KG.setScore('a06-fish',ok,M.length,'Firibgarlik detektori'); }
+      ex.innerHTML=(r?'✅ <b>Correct.</b> ':'❌ <b>Wrong.</b> ')+M[i][3]; nx.disabled=false;
+      w.querySelector('.a06-c').textContent=(i+1)+' / '+M.length+' · correct: '+ok;
+      if(i===M.length-1){ nx.textContent='↻ Start over'; if(window.KG) window.KG.setScore('a06-fish',ok,M.length,'Fraud detector'); }
     }); });
     nx.addEventListener('click',function(){ if(i===M.length-1){ i=0; ok=0; nx.textContent='Next message →'; } else i++; show(); });
     show();
@@ -913,10 +913,10 @@ code{color:var(--accent)}
   </script>
 
   <div class="w-quiz" data-title="Additional: internet service cases"><script type="application/json">
-  [{"q":"A company accountant transferred the salaries of 40 employees to their cards without going to a bank.","o":["Internet banking (for legal entities)","Internet-treyding","Internet-sug‘urta","Mobil o‘yin"],"a":0,"e":"A payroll project is a typical function of Internet banking for legal entities."},
-   {"q":"The store spent 3 million soums on advertising and made a gross profit of 2.4 million soums.","o":["−20%","20%","80%","−80%"],"a":0,"e":"(2,4 − 3) ÷ 3 × 100% = −20%: reklama o‘zini oqlamadi."},
-   {"q":"What is the cheapest MVP mobile channel for a startup?","o":["Telegram-bot","Own operating system","A dedicated processing center","Televizion reklama"],"a":0,"e":"The bot requires no application installation and is quick to start."},
-   {"q":"How should an online store handle card information?","o":["Through the payment gateway (bank / payment organization) page","Storing the card number and code in its database","Requesting a card image by Telegram","Write to Excel"],"a":0,"e":"Karta ma’lumotlari to‘lov xizmatining himoyalangan sahifasida kiritiladi; do‘kon ularni saqlamaydi."}]
+  [{"q":"A company accountant transferred the salaries of 40 employees to their cards without going to the bank. Which service is this?","o":["Internet banking (for legal entities)","Internet-treyding","Internet insurance","Mobile game"],"a":0,"e":"A payroll project is a typical function of Internet banking for legal entities."},
+   {"q":"A shop spent 3 million soum on advertising and got 2.4 million soum of gross profit from it. ROMI?","o":["−20%","20%","80%","−80%"],"a":0,"e":"(2.4 − 3) ÷ 3 × 100% = −20%: the advertising did not pay off."},
+   {"q":"Which is the cheapest MVP mobile channel for a startup?","o":["Telegram-bot","Its own operating system","A separate processing centre","Television advertising"],"a":0,"e":"A bot needs no app installation and can be launched quickly."},
+   {"q":"How should an online shop correctly accept card details?","o":["Through the page of a payment gateway (bank/payment provider)","By storing card numbers and codes in its own database","By asking for a photo of the card via Telegram","By writing them into an Excel file"],"a":0,"e":"Card details are entered on the payment service’s protected page; the shop does not store them."}]
   </script></div>
 
   <h3>Mobile app concept: checklist</h3>
@@ -967,7 +967,7 @@ code{color:var(--accent)}
         <div class="a06-cell"><b>4. Electronic payment</b><label class="ck"><input type="checkbox" value="karta"> Bank card / payment gateway</label><label class="ck"><input type="checkbox" value="ilova"> Payment apps</label><label class="ck"><input type="checkbox" value="qr"> QR payment</label><label class="ck"><input type="checkbox" value="otkazma"> Bank transfer (account)</label><label class="ck"><input type="checkbox" value="naqd"> Payment on delivery</label></div>
         <div class="a06-cell"><b>5. Marketing channels</b><label class="ck"><input type="checkbox" class="mk" value="smm"> SMM (Telegram, Instagram)</label><label class="ck"><input type="checkbox" class="mk" value="seo"> SEO</label><label class="ck"><input type="checkbox" class="mk" value="target"> Targeted / contextual advertising</label><label class="ck"><input type="checkbox" class="mk" value="bloger"> Bloggers</label><label class="ck"><input type="checkbox" class="mk" value="crm"> Follow-up messages via bot/e-mail</label></div>
         <div class="a06-cell"><b>6. Platform concept</b><select class="c-pl"><option value="">— choose —</option><option value="Telegram-bot (MVP)">Telegram bot (MVP)</option><option value="Veb-sayt">Website</option><option value="Mobil ilova">Mobile app</option><option value="Veb-sayt + mobil ilova">Website + mobile app</option></select></div>
-        <div class="a06-cell"><b>7. Revenue model</b><select class="c-rev"><option value="">— choose —</option><option>Chakana ustama</option><option>Komissiya</option><option value="Obuna">Subscription</option><option value="Reklama">Advertising</option><option>Freemium</option></select></div>
+        <div class="a06-cell"><b>7. Revenue model</b><select class="c-rev"><option value="">— choose —</option><option value="Chakana ustama">Retail markup</option><option>Komissiya</option><option value="Obuna">Subscription</option><option value="Reklama">Advertising</option><option>Freemium</option></select></div>
         <div class="a06-cell"><b>8. Key figures (hypothetical)</b>
           <label class="ck">Average order value, soum <input type="number" class="c-chk" min="0" placeholder="120000"></label>
           <label class="ck">Margin, % <input type="number" class="c-mr" min="0" max="100" placeholder="35"></label>
@@ -986,19 +986,19 @@ code{color:var(--accent)}
         var mod=v('c-mod'), seg=v('c-seg'), pl=v('c-pl'), rev=v('c-rev'), pay=ch('.a06-cell:nth-child(4) input'), mk=ch('input.mk');
         var chk=+v('c-chk'), mr=+v('c-mr'), rp=+v('c-rp'), cac=+v('c-cac'), ltv=chk*mr/100*rp;
         var R=[
-          [v('c-name').length>=2 && v('c-val').length>=40, 'Name and value proposition clearly written (at least 40 characters)', 'Write a larger value proposition: problem + solution + why you.'],
-          [!!mod && !!seg && !!pl && !!rev, 'Model, customers, platform and revenue model selected', 'Fill in all the selection fields.'],
-          [pay.length>=2, 'There are at least 2 different payment methods', 'One payment method reduces conversion Select at least 2'],
-          [mk.length>=2, 'At least 2 marketing channels', 'It\'s dangerous to be stuck on one channel pick at least two.'],
-          [!((mod==='C2C'||mod.indexOf('Marketpleys')===0) && rev==='Chakana ustama'), 'Income model matches business model', 'The intermediary platform does not sell the product itself: commission, subscription or advertising is more appropriate.'],
-          [!((mod==='B2B'||seg.indexOf('Korxonalar')===0) && pay.indexOf('otkazma')<0), 'Bank transfer accounted for B2B customers', 'Companies usually pay by bank transfer on an invoice basis add it.'],
-          [chk>0 && mr>0 && mr<=100 && rp>=1 && cac>0, 'The main numbers are filled in and logical', 'Enter the check, margin (0100%), number of purchases and CAC.'],
-          [cac>0 && ltv/cac>=3, 'LTV/CAC = '+(cac>0?(ltv/cac).toFixed(2):'—')+' (mo‘ljal ≥ 3)', 'LTV/CAC = '+(cac>0?(ltv/cac).toFixed(2):'—')+'. Takroriy xarid, marja yoki konversiyani oshirib, CAC ni kamaytiring.']
+          [v('c-name').length>=2 && v('c-val').length>=40, 'The name and value proposition are stated clearly (at least 40 characters)', 'Describe the value proposition more fully: problem + solution + why you.'],
+          [!!mod && !!seg && !!pl && !!rev, 'Model, customers, platform and revenue model are selected', 'Fill in all the selection fields.'],
+          [pay.length>=2, 'There are at least 2 payment methods', 'A single payment method lowers conversion: choose at least 2.'],
+          [mk.length>=2, 'At least 2 marketing channels', 'Depending on one channel is risky: choose at least 2.'],
+          [!((mod==='C2C'||mod.indexOf('Marketpleys')===0) && rev==='Retail markup'), 'The revenue model fits the business model', 'An intermediary platform does not sell goods itself: commission, subscription or advertising fits better.'],
+          [!((mod==='B2B'||seg.indexOf('Korxonalar')===0) && pay.indexOf('otkazma')<0), 'Bank transfer is included for B2B customers', 'Companies usually pay by bank transfer against an invoice: add it.'],
+          [chk>0 && mr>0 && mr<=100 && rp>=1 && cac>0, 'The key figures are filled in and make sense', 'Enter the order value, margin (0–100%), number of purchases and CAC.'],
+          [cac>0 && ltv/cac>=3, 'LTV/CAC = '+(cac>0?(ltv/cac).toFixed(2):'—')+' (target ≥ 3)', 'LTV/CAC = '+(cac>0?(ltv/cac).toFixed(2):'—')+'. Raise repeat purchases, margin or conversion and lower CAC.']
         ];
         var ok=R.filter(function(r){return r[0];}).length;
         w.querySelector('.a06-res').innerHTML=R.map(function(r){ return '<div class="'+(r[0]?'ok':'no')+'">'+(r[0]?'✓ '+r[1]:'✕ '+r[2])+'</div>'; }).join('');
-        w.querySelector('.a06-sum').textContent='Investor bahosi: '+ok+' / 8'+(ok===8?' — investitsiya olindi! 💰':'');
-        if(window.KG){ window.KG.setScore('a06-cv',ok,8,'Boss: e-business project'); if(ok===8) window.KG.toast('Boss level defeated!'); }
+        w.querySelector('.a06-sum').textContent='Investor’s score: '+ok+' / 8'+(ok===8?' — investitsiya olindi! 💰':'');
+        if(window.KG){ window.KG.setScore('a06-cv',ok,8,'Boss: an e-business project'); if(ok===8) window.KG.toast('💰 Boss level beaten!'); }
       });
     })();
     </script>
@@ -1008,11 +1008,11 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"6,000 visits, conversion is 2.5%.","o":["150","240","15","2 400"],"a":0,"e":"6 000 × 0,025 = 150."},
-   {"q":"The average check is $80,000, the margin is 25%, and the customer makes 5 purchases.","o":["100 000 so‘m","400 000 so‘m","20 000 so‘m","80 000 so‘m"],"a":0,"e":"80 000 × 0,25 × 5 = 100 000."},
-   {"q":"LTV = 100 000, CAC = 50 000. Amaliyotdagi mo‘ljal bo‘yicha xulosa?","o":["Ratio 2 below target (3), CAC should be reduced or LTV increased","Very good, we don't have to do anything.","Business will definitely close","CAC needs to be increased"],"a":0,"e":"There's a profit per customer, but the reserve is small."},
-   {"q":"What is the best revenue model for Marketplays?","o":["Commission from each sale","Chakana ustama","Faqat xayriya","Davlat subsidiyasi"],"a":0,"e":"The intermediary platform doesn't buy the product itself."},
-   {"q":"Customer: \"Send me the expiration date and code of your card to make a withdrawal\".","o":["Fraud All you need is a card number to withdraw money","Oddiy talab","Bank security rule","3-D Secure is checked"],"a":0,"e":"The code and the deadline are needed to withdraw money from a card."}]
+  [{"q":"6,000 visits, 2.5% conversion. How many orders?","o":["150","240","15","2 400"],"a":0,"e":"6 000 × 0,025 = 150."},
+   {"q":"Average order value 80,000, margin 25%, the customer buys 5 times. LTV?","o":["100 000 soum","400 000 soum","20 000 soum","80 000 soum"],"a":0,"e":"80 000 × 0,25 × 5 = 100 000."},
+   {"q":"LTV = 100,000, CAC = 50,000. Conclusion by the practical benchmark?","o":["A ratio of 2 is below the target (3): CAC should be lowered or LTV raised","Excellent, nothing needs to be done","The business will certainly close","CAC should be increased"],"a":0,"e":"There is a profit on each customer, but the safety margin is small."},
+   {"q":"Which revenue model suits a marketplace platform best?","o":["A commission on each sale","Retail markup","Donations only","State subsidy"],"a":0,"e":"An intermediary platform does not buy the goods itself."},
+   {"q":"A buyer says: “To transfer the money, send your card’s expiry date and the SMS code.” This is…","o":["Fraud: the card number alone is enough to receive money","Ordinary demand","A bank security rule","A 3-D Secure check"],"a":0,"e":"The code and expiry date are needed to take money from a card."}]
   </script></div>
 </section>
 
@@ -1043,7 +1043,7 @@ code{color:var(--accent)}
     <li><b>Revenue model</b> and unit economics: order value, margin, CAC, LTV, LTV/CAC, break-even point (in an Excel table).</li>
   </ol>
   <div class="w-variant" data-title="Individual task (project idea)"><script type="application/json">
-  ["Regional online store of atlas and address products (B2C)","Used textbooks and equipment platform for students (C2C)","Portal for wholesale delivery of vegetables from farmers to restaurants and cafes (B2B)","Mobile application connecting teachers and students (commission model)","Online queuing and payment service to autoservices","Platform for delivering home-cooked meals","Unified subscription-abonement application for sports halls","Service of finding construction and repair craftsmen (C2B / B2C)","Telegram-bot for exchanging and selling books","Guest house and local tourism booking platform","Express delivery of flowers and gifts throughout the city","QR-payment and loyalty program service for small shops (B2B, subscription)"]
+  ["An online shop for the region’s atlas silk and adras products (B2C)","A platform for used textbooks and equipment for students (C2C)","A portal for wholesale vegetable delivery from farmers to restaurants and cafés (B2B)","A mobile app connecting tutors and pupils (commission model)","An online booking and payment service for car repair shops","A platform delivering dishes made by home cooks","A single subscription app for gyms","A service for finding builders and repair workers (C2B/B2C)","A Telegram bot for swapping and selling books","A booking platform for guest houses and local tourism","A fast city-wide flower and gift delivery service","A QR payment and loyalty programme service for small shops (B2B, subscription)"]
   </script></div>
   <div class="table-wrap"><div class="cap">Evaluation criteria</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1276,7 +1276,7 @@ $$('.w-kbd').forEach(function(w){
   var data=readJSON(w); if(!data||data.length<2) return; var id=shell(w,'Trenajyor','Memorize the keyboard shortcuts');
   var box=el('div'); w.appendChild(box); var right=0, total=0, streak=0, best=0, pool=[];
   var stats=el('div','kt-stats'); w.appendChild(stats);
-  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' yoki ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
+  var tbl=el('details','acc','<summary>All keyboard shortcuts</summary><div class="acc-body"><div class="table-wrap" style="margin:6px 0"><table><thead><tr><th>Action</th><th>Key</th></tr></thead><tbody>'+data.map(function(d){return '<tr><td>'+d.d+'</td><td>'+d.k.split(' / ').map(function(k){return k.split('+').map(function(x){return '<kbd>'+esc(x)+'</kbd>';}).join('+');}).join(' or ')+'</td></tr>';}).join('')+'</tbody></table></div></div>');
   w.appendChild(tbl);
   function next(){ if(!pool.length) pool=shuffle(data.map(function(d,i){return i;})); var i=pool.pop(); var d=data[i];
     var others=shuffle(data.filter(function(x,j){return j!==i && x.k!==d.k;})).slice(0,3).map(function(x){return x.k;}); var opts=shuffle([d.k].concat(others));
@@ -1387,7 +1387,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

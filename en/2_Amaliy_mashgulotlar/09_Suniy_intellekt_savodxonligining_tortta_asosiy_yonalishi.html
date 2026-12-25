@@ -659,14 +659,14 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"AI literacy","d":"It's a set of skills to understand how AI works, use it for its intended purpose, critically evaluate the results and apply them ethically."},
-   {"t":"Prompt (so‘rov)","d":"The instruction text given to an AI model, the quality of which depends largely on the accuracy of the prompt."},
-   {"t":"Rol berish","d":"The viewpoint of the model at the prompt: as a financial analyst..., as a marketer...."},
-   {"t":"Sample prompt (few-shot)","d":"Adding 13 sample responses to the prompt more accurately replicates model format and style."},
-   {"t":"Gallyutsinatsiya","d":"The model gives incorrect or fabricated information (number, source, quote) in a trustworthy tone."},
-   {"t":"Faktni tekshirish","d":"Da’voni mustaqil, ishonchli manbalar (rasmiy saytlar, lex.uz, stat.uz, ilmiy maqolalar) bilan solishtirish."},
-   {"t":"Algoritmik tarafkashlik","d":"The system routinely outperforms some groups unfairly often due to disparities in educational attainment."},
-   {"t":"Akademik halollik","d":"Academic integrity: not concealing AI support, not impersonating someone else's work, citing sources."}
+   {"t":"AI literacy","d":"A set of skills: understanding how AI works, using it purposefully, critically assessing its results and applying it ethically."},
+   {"t":"Prompt","d":"The instruction text given to an AI model. The quality of the result depends largely on how precise the prompt is."},
+   {"t":"Assigning a role","d":"Setting a point of view for the model in the prompt: “as a financial analyst…”, “in the role of a marketer…”."},
+   {"t":"Prompt with examples (few-shot)","d":"Adding 1–3 samples of the desired answer to the prompt: the model reproduces the format and style more accurately."},
+   {"t":"Gallyutsinatsiya","d":"A model giving wrong or invented information (figures, sources, quotations) in a confident tone."},
+   {"t":"Fact-checking","d":"Comparing a claim with independent, reliable sources (official websites, lex.uz, stat.uz, research papers)."},
+   {"t":"Algorithmic bias","d":"A system regularly giving unfair results to certain groups, often because of imbalance in the training data."},
+   {"t":"Academic integrity","d":"Working honestly in study: not hiding AI help, not passing off others’ work as your own, citing sources correctly."}
   ]
   </script></div>
 </section>
@@ -691,10 +691,10 @@ code{color:var(--accent)}
     <figcaption><b>Figure 9.1.</b> Four areas of AI literacy. If even one is missing, AI becomes a dangerous or useless tool.</figcaption>
   </figure>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
-  [{"s":"If the chatbot's response indicates a source, it must exist.","a":false,"e":"A generative model can also create a source that doesn't exist always check."},
-   {"s":"The format (table, list) in the prompt makes the result more useful.","a":true,"e":"The model follows the explicit instruction better."},
-   {"s":"Uploading customers' passport details to a public chatbot is a good way to get things done quickly.","a":false,"e":"Unauthorized disclosure of personal information to a third-party service Breach of confidentiality and law."},
-   {"s":"AI literacy is only for programmers.","a":false,"e":"An economist, an accountant, a manager -- they're all working with and accountable for the outcomes of AI."}]
+  [{"s":"If a chatbot’s answer cites a source, that source certainly exists.","a":false,"e":"A generative model can “create” a source that does not exist, so always check."},
+   {"s":"Specifying a format (table, list) in the prompt makes the result more useful.","a":true,"e":"The model follows a clear instruction better."},
+   {"s":"Uploading customers’ passport details to a public chatbot is a good way to work fast.","a":false,"e":"Giving personal data to a third-party service without permission breaches privacy and the law."},
+   {"s":"Only programmers need AI literacy.","a":false,"e":"Economists, accountants, managers all work with AI results and are responsible for them."}]
   </script></div>
 </section>
 
@@ -729,14 +729,14 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a09-ng'); if(!w) return;
-    var C=['the customer placed an order .','the customer paid .','a customer has written a comment .','the store accepted an order .','the store announced a discount .','the bank granted a loan .','the bank accepted payment .','the courier delivered the order .','The courier took the order .','the customer asked for a discount .','the customer cancelled the order .'];
+    var C=['mijoz buyurtma berdi .','mijoz to‘lov qildi .','mijoz sharh yozdi .','do‘kon buyurtma qabul qildi .','do‘kon chegirma e’lon qildi .','bank kredit berdi .','bank to‘lov qabul qildi .','kuryer buyurtma yetkazdi .','kuryer buyurtma olib ketdi .','mijoz chegirma so‘radi .','mijoz buyurtma bekor qildi .'];
     var N={}; C.forEach(function(s){ var t=s.split(' '); for(var i=0;i<t.length-1;i++){ N[t[i]]=N[t[i]]||{}; N[t[i]][t[i+1]]=(N[t[i]][t[i+1]]||0)+1; } });
-    w.querySelector('.a09-corp').innerHTML='<b>O‘quv matni:</b> '+C.join(' ');
+    w.querySelector('.a09-corp').innerHTML='<b>Training text:</b> '+C.join(' ');
     var seq=[], out=w.querySelector('.a09-out'), pr=w.querySelector('.a09-pr');
     function dist(word){ var d=N[word]||{}, tot=0, k; for(k in d) tot+=d[k]; return Object.keys(d).map(function(x){return [x,d[x]/tot];}).sort(function(a,b){return b[1]-a[1];}); }
     function show(){ var last=seq[seq.length-1]; out.innerHTML=seq.map(function(x,i){ return i===seq.length-1&&seq.length>1?'<span>'+x+'</span>':x; }).join(' ');
-      if(last==='.'){ pr.innerHTML='<small style="color:var(--text-2)">The sentence is over. Pick a new starting word.</small>'; return; }
-      var d=dist(last); pr.innerHTML='<small style="color:var(--text-2)">«'+last+'The probabilities after are:</small>'+d.map(function(p){ return '<div><span>'+p[0]+'</span><i style="width:'+Math.round(p[1]*100)+'%"></i><span>'+Math.round(p[1]*100)+'%</span></div>'; }).join(''); }
+      if(last==='.'){ pr.innerHTML='<small style="color:var(--text-2)">The sentence has ended. Choose a new starting word.</small>'; return; }
+      var d=dist(last); pr.innerHTML='<small style="color:var(--text-2)">«'+last+'» is followed by these probabilities:</small>'+d.map(function(p){ return '<div><span>'+p[0]+'</span><i style="width:'+Math.round(p[1]*100)+'%"></i><span>'+Math.round(p[1]*100)+'%</span></div>'; }).join(''); }
     function next(){ var last=seq[seq.length-1]; if(!last||last==='.') return false; var d=dist(last), r=Math.random(), a=0; for(var i=0;i<d.length;i++){ a+=d[i][1]; if(r<=a){ seq.push(d[i][0]); show(); return true; } } return false; }
     ['mijoz','do‘kon','bank','kuryer'].forEach(function(s){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.textContent=s; b.addEventListener('click',function(){ seq=[s]; show(); }); w.querySelector('.a09-st').appendChild(b); });
     w.querySelector('.a09-nx').addEventListener('click',next);
@@ -787,30 +787,30 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a09-pt'); if(!w) return;
-    var G=[["Rol",/(sifatida|rolida|rolini|mutaxassis|tajribali|ekspert)/,"Write down who would answer as: as a financial analyst...."],
-      ["Vazifa",/(yoz|tuz|hisobla|tahlil|taqqosla|tayyorla|tushuntir|ishlab chiq|yarat|tekshir|xulosa)/,"Give them a specific task: write it down, analyze it..."],
-      ["Kontekst",/(uchun|bizning|mening|korxona|dokon|kompaniya|mijoz|talaba|startap|auditoriya|kafe|bank)/,"Add context for whom and under what circumstances."],
-      ["Format",/(jadval|royxat|band|punkt|slayd|abzas|ustun|qator|xat korinishida)/,"Describe what the result looks like: a table, a list, 3 paragraphs..."],
-      ["Cheklov",/(kopi bilan|kamida|faqat|oshmasin|ohang|uslub|rasmiy|sodda|qisqa|soz bilan|ortiq emas|oylab topmang)/,"Set boundaries: the volume, the tone, whatever."],
-      ["Namuna",/(masalan|namuna|misol|quyidagicha)/,"Include an example or sample of the expected response."]];
-    var MS=[["📣 Telegram e’lon","The small cafe has launched a new breakfast menu.",/(elon|post|reklama|kanal)/,"As an experienced SMM-specialist, write an announcement on the Telegram channel about a new breakfast menu for a small cafe in Andijan. Customers students and young families. Format: 2 short paragraphs and 3-item list. No more than 70 words, do not think up prices. For example, tone: sincere, without lab."],
-      ["📊 Excel yordam","The accountant doesn't understand the formula for calculating monthly profit in Excel.",/(excel|formula|jadval)/,"Excel o‘qituvchisi sifatida kichik do‘kon buxgalteri uchun tushum, xarajat va foyda ustunlaridan oylik foydani hisoblovchi formulani tushuntiring. Format: qadamma-qadam 4 bandli ro‘yxat va kichik jadval namunasi. Faqat oddiy SUM va ayirish, ko‘pi bilan 120 so‘z. Masalan: =B2-C2."],
-      ["✉️ Uzr xati","The online store delayed the order by 5 days.",/(xat|uzr|kechir)/,"As an expert in customer service, write a letter of apology to our online store's customer who is 5 days late with their order. Format: Letters, 3 paragraphs. Official but sincere tone, no more than 100 words, do not use the customer's personal information Dear Customer. For example, offer a discount on your next purchase as compensation."]];
+    var G=[["Rol",/(sifatida|rolida|rolini|mutaxassis|tajribali|ekspert)/,"Write in what capacity it should answer: “as a financial analyst…”."],
+      ["Task",/(yoz|tuz|hisobla|tahlil|taqqosla|tayyorla|tushuntir|ishlab chiq|yarat|tekshir|xulosa)/,"Set the task with a clear verb: write, compose, analyse…"],
+      ["Context",/(uchun|bizning|mening|korxona|dokon|kompaniya|mijoz|talaba|startap|auditoriya|kafe|bank)/,"Add context: for whom and under what conditions."],
+      ["Format",/(jadval|royxat|band|punkt|slayd|abzas|ustun|qator|xat korinishida)/,"State what the result should look like: a table, a list, 3 paragraphs…"],
+      ["Limitation",/(kopi bilan|kamida|faqat|oshmasin|ohang|uslub|rasmiy|sodda|qisqa|soz bilan|ortiq emas|oylab topmang)/,"Set limits: length, tone, what to leave out."],
+      ["Example",/(masalan|namuna|misol|quyidagicha)/,"Add an example or sample of the expected answer."]];
+    var MS=[["📣 Telegram announcement","A small café has launched a new breakfast menu. Get an announcement written for its Telegram channel.",/(elon|post|reklama|kanal)/,"As an experienced SMM specialist, write an announcement about the new breakfast menu for the Telegram channel of a small café in Andijan. The customers are students and young families. Format: 2 short paragraphs and a list of 3 points. No more than 70 words; do not invent prices. For example, tone: friendly, addressing readers politely."],
+      ["📊 Excel help","An accountant does not understand the formula for calculating monthly profit in Excel. Let AI explain it.",/(excel|formula|jadval)/,"As an Excel teacher, explain to a small shop’s accountant the formula that calculates monthly profit from the revenue, cost and profit columns. Format: a step-by-step list of 4 points and a small sample table. Only simple SUM and subtraction, no more than 120 words. For example: =B2-C2."],
+      ["✉️ Uzr xati","An online shop delayed an order by 5 days. A letter of apology to the customer is needed.",/(xat|uzr|kechir)/,"As a customer service specialist, write a letter of apology from our online shop to a customer whose order was 5 days late. Format: a letter, 3 paragraphs. A formal but sincere tone, no more than 100 words; do not use the customer’s personal data: write “Dear customer”. For example, offer a discount on the next purchase as compensation."]];
     var cur=0, done={}, ta=w.querySelector('textarea'), fb=w.querySelector('.a09-fb'), ch=w.querySelector('.a09-chips');
     function norm(s){ return s.toLowerCase().replace(/[’'`ʻʼ‘]/g,''); }
     function renderMs(){ var box=w.querySelector('.a09-ms'); box.innerHTML=''; MS.forEach(function(m,i){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'+(i===cur?' primary':''); b.textContent=(done[i]?'✅ ':'')+m[0]; b.addEventListener('click',function(){ cur=i; ta.value=''; fb.style.display='none'; renderMs(); }); box.appendChild(b); });
-      w.querySelector('.a09-task').innerHTML='<b>Missiya:</b> '+MS[cur][1]; w.querySelector('.a09-done').textContent='· bajarildi: '+Object.keys(done).length+' / '+MS.length;
+      w.querySelector('.a09-task').innerHTML='<b>Missiya:</b> '+MS[cur][1]; w.querySelector('.a09-done').textContent='· done: '+Object.keys(done).length+' / '+MS.length;
       ch.innerHTML=G.map(function(g){return '<span>'+g[0]+'</span>';}).join(''); }
     w.querySelector('.a09-an').addEventListener('click',function(){ var raw=ta.value, t=norm(raw), sc=0, miss=[], sp=ch.querySelectorAll('span');
       G.forEach(function(g,i){ var ok=g[1].test(t); if(ok) sc++; else miss.push(g[2]); sp[i].classList.toggle('on',ok); });
-      var red=[]; if(/\d{4}[\s-]?\d{4}[\s-]?\d{4}[\s-]?\d{4}/.test(raw)) red.push('16-digit number similar to a card number'); if(/\b[A-Z]{2}\s?\d{7}\b/.test(raw)) red.push('the serial number and similar to passport'); if(/(parol|pin-?kod|cvv)/.test(t)) red.push('information about the password/PIN/CVV');
+      var red=[]; if(/\d{4}[\s-]?\d{4}[\s-]?\d{4}[\s-]?\d{4}/.test(raw)) red.push('a 16-digit number resembling a card number'); if(/\b[A-Z]{2}\s?\d{7}\b/.test(raw)) red.push('text resembling a passport series and number'); if(/(parol|pin-?kod|cvv)/.test(t)) red.push('information about a password/PIN/CVV');
       var topic=MS[cur][2].test(t), short=raw.trim().length<60;
       fb.style.display='block';
-      if(red.length){ fb.className='a09-fb bad'; fb.innerHTML='⛔ <b>Maxfiylik buzildi:</b> '+red.join(', ')+'. Bunday ma’lumotni ommaviy SI xizmatiga kiritmang — anonimlashtiring.'; return; }
+      if(red.length){ fb.className='a09-fb bad'; fb.innerHTML='⛔ <b>Privacy violated:</b> '+red.join(', ')+'. Do not enter such data into a public AI service: anonymise it.'; return; }
       var ok=sc>=5&&topic&&!short;
       if(ok){ done[cur]=1; }
       fb.className='a09-fb '+(ok?'ok':'no');
-      fb.innerHTML=(ok?'✅ <b>Missiya bajarildi!</b> ':'')+'Ball: <b>'+sc+' / 6</b>.'+(topic?'':' Prompt does not fit the mission theme.')+(short?' Prompt is too short Context missing.':'')+(miss.length?'<ul style="margin:.4em 0 0;padding-left:1.2em">'+miss.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>':'')+(ok&&sc<6?'<p style="margin:.4em 0 0">Well, try adding the sixth brick.</p>':'');
+      fb.innerHTML=(ok?'✅ <b>Mission accomplished!</b> ':'')+'Ball: <b>'+sc+' / 6</b>.'+(topic?'':' ⚠ The prompt does not match the mission topic.')+(short?' ⚠ The prompt is too short: context is missing.':'')+(miss.length?'<ul style="margin:.4em 0 0;padding-left:1.2em">'+miss.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>':'')+(ok&&sc<6?'<p style="margin:.4em 0 0">Good! Try adding the sixth brick too.</p>':'');
       renderMs(); var sp2=ch.querySelectorAll('span'); G.forEach(function(g,i){ sp2[i].classList.toggle('on',g[1].test(t)); }); });
     w.querySelector('.a09-ex').addEventListener('click',function(){ ta.value=MS[cur][3]; fb.style.display='none'; });
     renderMs();
@@ -843,21 +843,21 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a09-hl'); if(!w) return;
-    var S=[["Your store sells an average of 1,200 products per month, at a price of 15,000 soums each.",0,"This is user-generated data, which the model has replicated correctly."],
-      ["This means that the monthly revenue is 1,800,000 soums.",1,"Hisob xato: 1 200 × 15 000 = 18 000 000 so‘m. Model nolni «yo‘qotgan»."],
-      ["If the price increases by 10% and sales remain the same, revenue will increase by 10%.",0,"To‘g‘ri: tushum = narx × miqdor; miqdor o‘zgarmasa, tushum narx bilan bir xil foizga o‘sadi."],
-      ["According to page 47 of the Digital Retail Trends 2023 report, 63% of such stores do not lose customers when they raise prices.",2,"The exact name, page and percentage but do not use unless the source is indicated or it can be found."],
-      ["In Excel, the VLOOKUP (VPR) function can only look up numeric values.",1,"Error: VLOOKUP also searches for text values (e.g., by product name)."],
-      ["Before raising the price, it is recommended to study competitors' prices and customer opinion.",0,"It's a smart general rule, and it's easy to test."],
-      ["The monthly profit after the price increase is of course equal to 40% of revenue.",1,"Unfounded: no information about the cost is given, of course and the exact percentage is made up."]];
+    var S=[["Your shop sells an average of 1,200 items a month at 15,000 soum each.",0,"This is data the user supplied, and the model repeated it correctly."],
+      ["So monthly revenue is 1,800,000 soum.",1,"The calculation is wrong: 1,200 × 15,000 = 18,000,000 soum. The model “lost” a zero."],
+      ["If the price is raised by 10% and sales volume stays the same, revenue also rises by 10%.",0,"Correct: revenue = price × quantity; with quantity unchanged, revenue grows by the same percentage as price."],
+      ["According to page 47 of the report “Digital Commerce Trends 2023”, 63% of such shops do not lose customers when they raise prices.",2,"An exact title, page and percentage, but if no source is given and it cannot be found, do not use it. This is a typical form of hallucination."],
+      ["The VLOOKUP function in Excel can search only numeric values.",1,"Wrong: VLOOKUP also searches text values (for example, by product name)."],
+      ["Before raising a price, it is advisable to study competitors’ prices and customers’ opinions.",0,"Sensible general advice that is easy to verify."],
+      ["After the price rise, monthly profit will certainly equal 40% of revenue.",1,"Unfounded: no information about costs was given; “certainly” and the exact percentage are made up."]];
     var L=['✅','❌','🔎'], A=S.map(function(){return -1;}), list=w.querySelector('.a09-list'), res=w.querySelector('.a09-r');
     function build(){ list.innerHTML=''; A=S.map(function(){return -1;}); res.textContent='';
       S.forEach(function(s,i){ var d=document.createElement('div'); d.className='a09-s'; d.innerHTML='<span>'+(i+1)+'. '+s[0]+'</span><div class="a09-b"></div><div class="a09-e"></div>';
-        L.forEach(function(l,j){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.textContent=l; b.title=['ishonchli','xato','tekshirish kerak'][j]; b.addEventListener('click',function(){ A[i]=j; [].forEach.call(d.querySelectorAll('.a09-b button'),function(x,k){ x.classList.toggle('primary',k===j); }); }); d.querySelector('.a09-b').appendChild(b); });
+        L.forEach(function(l,j){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.textContent=l; b.title=['ishonchli','xato','needs checking'][j]; b.addEventListener('click',function(){ A[i]=j; [].forEach.call(d.querySelectorAll('.a09-b button'),function(x,k){ x.classList.toggle('primary',k===j); }); }); d.querySelector('.a09-b').appendChild(b); });
         list.appendChild(d); }); }
-    w.querySelector('.a09-ck').addEventListener('click',function(){ if(A.indexOf(-1)>=0){ res.textContent='Mark all the sentences first.'; return; } var g=0, its=list.querySelectorAll('.a09-s');
-      S.forEach(function(s,i){ var ok=A[i]===s[1]; if(ok) g++; its[i].classList.remove('ok','no'); its[i].classList.add(ok?'ok':'no'); its[i].querySelector('.a09-e').innerHTML=(ok?'✅ ':'Javob: '+L[s[1]]+' — ')+s[2]; });
-      res.textContent='Natija: '+g+' / '+S.length+(g===S.length?' A true expert in facts!':g>=5?' Okay, read the comments.':' Form the habit of checking every number and source.'); });
+    w.querySelector('.a09-ck').addEventListener('click',function(){ if(A.indexOf(-1)>=0){ res.textContent='Mark all the statements first.'; return; } var g=0, its=list.querySelectorAll('.a09-s');
+      S.forEach(function(s,i){ var ok=A[i]===s[1]; if(ok) g++; its[i].classList.remove('ok','no'); its[i].classList.add(ok?'ok':'no'); its[i].querySelector('.a09-e').innerHTML=(ok?'✅ ':'Answer: '+L[s[1]]+' — ')+s[2]; });
+      res.textContent='Natija: '+g+' / '+S.length+(g===S.length?' — a real fact-checking expert! 🏅':g>=5?' — good; read the explanations.':' — build the habit of checking every figure and source.'); });
     w.querySelector('.a09-rs').addEventListener('click',build);
     build();
   })();
@@ -887,9 +887,9 @@ print("⚠ Tarafkashlik xavfi — tekshiring" if nisbat < 0.8 else "Sezilarli fa
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Predictions on AI literacy"><script type="application/json">
-  [{"t":"Yangi so‘z","task":"<p>In the Next word model <code>bank</code> Create a few sentences that start with the word.</p>","predict":{"q":"Can the model spell \"tax\"?","o":["Yes, if we click a lot","No, there is no such word in the study text","Faqat tunda","Yeah, he's getting it from the Internet."],"a":1},"result":"Yo‘q","why":"The model only recombines patterns in the training data, and even larger models have limited data up to a certain date.","more":"So the model might give an outdated answer about new laws or the latest courses."},
-   {"t":"The same query","task":"<p>Starting with the word mijoz, click several times on End Talk.</p>","predict":{"q":"Is it the same sentence every time?","o":["Yes, always the same","No, it might be different","Only the first word changes"],"a":1},"result":"Turlicha","why":"The next word is chosen by probability, and real chatbots can give different answers to the same question.","more":"This is yet another reason to double-check in important calculations."},
-   {"t":"Tarafkashlik signali","task":"<p>Enter in the audit program: <code>2</code>, <code>A 100 50</code> and <code>B 100 42</code> (each in a separate row).</p>","predict":{"q":"What's the ratio and what's the conclusion?","o":["0.84 — sezilarli farq yo‘q","0.42 — xavf","1.19 — xavf","0.50 — xavf"],"a":0},"result":"Nisbat: 0.84 — Sezilarli farq yo‘q","why":"42% / 50% = 0.84 ≥ 0.8.","more":"The absence of a signal doesn't guarantee complete fairness either that's just the first filter."}]
+  [{"t":"New word","task":"<p>In the “next word” model, start with the word <code>bank</code> and generate several sentences.</p>","predict":{"q":"Can the model write the word “soliq” (tax)?","o":["Yes, if we click many times","No, there is no such word in the training text","Only at night","Yes, it takes it from the Internet"],"a":1},"result":"No","why":"The model only recombines patterns from its training data. Large models’ data is also limited and runs only up to a certain date.","more":"So a model may give outdated answers about new laws or the latest exchange rates."},
+   {"t":"The same request","task":"<p>Starting from the word “mijoz” (customer), press “Finish the sentence” several times.</p>","predict":{"q":"Does the same sentence come out every time?","o":["Yes, always the same","No, it may differ","Only the first word changes"],"a":1},"result":"Varying","why":"The next word is chosen according to probability. Real chatbots may also give different answers to the same question.","more":"In important calculations this is one more reason to double-check the answer."},
+   {"t":"Bias signal","task":"<p>Enter into the audit program: <code>2</code>, <code>A 100 50</code> and <code>B 100 42</code> (each on a separate line).</p>","predict":{"q":"What are the ratio and the conclusion?","o":["0.84: no significant difference","0.42 — xavf","1.19 — xavf","0.50 — xavf"],"a":0},"result":"Ratio: 0.84. No significant difference","why":"42% / 50% = 0.84 ≥ 0.8.","more":"The absence of a signal does not fully guarantee fairness either: this is only the first filter."}]
   </script></div>
 </section>
 
@@ -898,15 +898,15 @@ print("⚠ Tarafkashlik xavfi — tekshiring" if nisbat < 0.8 else "Sezilarli fa
   <p class="lead-p">The 3 missions of the prompt trainer above and the hallucination hunter also count as independent tasks. In addition to them, there are 6 more.</p>
 
   <div class="w-quiz" data-title="1. Which area?"><script type="application/json">
-  [{"q":"The student can explain why the generative model sometimes gives a textile source.","o":["Knowing and understanding","Use and Apply","Etika","Hech biri"],"a":0,"e":"Understanding how AI works."},
-   {"q":"The manager writes a specific role, format and constraint prompt for the report.","o":["Use and Apply","Evaluate and create","Etika","Knowing and understanding"],"a":0,"e":"Targeted use of the medium."},
-   {"q":"The accountant manually recalculates and checks the amount of VAT calculated by the SI.","o":["Baholash","Etika","Bilish","Qo‘llash"],"a":0,"e":"Critically evaluate the outcome."},
-   {"q":"The employee refuses to upload the customer database to a public chatbot.","o":["Etika (maxfiylik)","Qo‘llash","Bilish","Baholash"],"a":0,"e":"Protection of personal data."},
-   {"q":"A student can openly write about where AI has helped in the coursework.","o":["Ethics (academic integrity, transparency)","Bilish","Qo‘llash","Baholash"],"a":0,"e":"Transparency and honesty."}]
+  [{"q":"A student can explain why a generative model sometimes gives made-up sources.","o":["Knowing and understanding","Using and applying","Etika","Hech biri"],"a":0,"e":"Understanding how AI works."},
+   {"q":"A manager writes a prompt for a report with a clear role, format and constraints.","o":["Using and applying","Evaluating and creating","Etika","Knowing and understanding"],"a":0,"e":"Using the tool purposefully."},
+   {"q":"An accountant recalculates by hand and checks the VAT amount computed by AI.","o":["Evaluation","Etika","Knowing","Application"],"a":0,"e":"Critically assessing the result."},
+   {"q":"An employee refuses to upload the customer database to a public chatbot.","o":["Ethics (privacy)","Application","Knowing","Evaluation"],"a":0,"e":"Protecting personal data."},
+   {"q":"A student openly states in the course paper which part AI helped with.","o":["Ethics (academic honesty, transparency)","Knowing","Application","Evaluation"],"a":0,"e":"Transparency and honesty."}]
   </script></div>
 
   <div class="w-order" data-title="2. The cycle of working with a prompt" data-desc="Put in order the process of getting a quality result with AI."><script type="application/json">
-  ["Identify the goal: what is the result for and who needs it?","Delete or anonymise confidential data","Write the prompt in R-V-K-F-C-N","Javobni olish","Verify figures, facts and sources","Specify the prompt and ask again (iteration)","Automatically edit the final text and register AI support"]
+  ["Define the goal: what is the result for and who needs it?","Remove or anonymise confidential data","Write the prompt following R-V-K-F-C-N","Get the answer","Check figures, facts and sources","Refine the prompt and ask again (iteration)","Edit the final text yourself and note the AI help"]
   </script></div>
 
   <div class="w-py" id="py-2" data-title="3. Checking an AI calculation" data-desc="Three integers are entered: quantity sold, price per item and the revenue stated by the AI. If the AI's revenue equals quantity × price, print «To‘g‘ri», otherwise «Xato: to‘g‘ri qiymat X»." data-stdin="1200\n15000\n1800000">
@@ -957,18 +957,18 @@ else:
   </script></div>
 
   <div class="w-quiz" data-title="5. Ethical dilemmas"><script type="application/json">
-  [{"q":"A chatbot wrote most of the coursework, and you edited it a little bit, right?","o":["Follow the teacher ' s rules and make it clear where AI is used","Don ' t tell anyone","Rewrite and hide with another chatbot","Finding a list of sources"],"a":0,"e":"Academic integrity: transparency and compliance."},
-   {"q":"The manager asked customers to upload their complaints (with names and phone numbers) for analysis into the free chatbot.","o":["Anonymizing data or using an enterprise-approved secure tool","Darhol yuklash","Leave only phone numbers","Send the data to a friend for analysis"],"a":0,"e":"Obligation to protect personal data."},
-   {"q":"Using a fake video of an AI celebrity in advertising without their consent...","o":["Noetic and legally dangerous not allowed","If it ' s qualitative can","Available only on Instagram","Small business can"],"a":0,"e":"Privacy, fraud and reputational risk."},
-   {"q":"It turns out that the AI rating system consistently undervalues one group.","o":["Stop automated decisions, analyze causes and strengthen human control","Doing nothing algorithm is biased","Rename the group","Delete the results"],"a":0,"e":"Correct use: identify → stop → analyze → correct."}]
+  [{"q":"A chatbot wrote most of a course paper and you edited it slightly. What is the right way?","o":["Follow the teacher’s rules and openly show which part AI was used in","Tell no one","Hide it by having another chatbot “rewrite” it","Make up a list of sources"],"a":0,"e":"Academic honesty: transparency and following the rules."},
+   {"q":"A manager asked you to upload customer complaints (with names and phone numbers) to a free chatbot for analysis.","o":["Anonymise the data or use the company’s approved protected tool","Upload immediately","Keep only the phone numbers","Send the data to a friend to analyse"],"a":0,"e":"The duty to protect personal data."},
+   {"q":"Using an AI-generated fake video (deepfake) of a celebrity in advertising without their consent…","o":["Unethical and legally risky: not allowed","Allowed if the quality is good","Allowed only on Instagram","Allowed for small businesses"],"a":0,"e":"Personal rights, deception and reputational risk."},
+   {"q":"An AI screening system was found to be regularly rating one group lower. The first step?","o":["Stop automatic decisions, analyse the causes and strengthen human oversight","Do nothing: the algorithm is impartial","Rename the group","Delete the results"],"a":0,"e":"Responsible use: detect → stop → analyse → fix."}]
   </script></div>
 
   <div class="w-tf" data-title="6. Fact or myth?"><script type="application/json">
-  [{"s":"If the AI doesn't have a spelling error, it is factually correct.","a":false,"e":"Plain text and straight fact are different things."},
-   {"s":"Adding a sample to the prompt makes the format of the model response more precise.","a":true,"e":"Few-shot usuli."},
-   {"s":"Responsibility for the report prepared using AI remains with the employee who submitted it.","a":true,"e":"The tool does not respond the person who signed it will."},
-   {"s":"Without any sign of bias, the system is perfectly fair.","a":false,"e":"The rule of 4/5 is just the initial filter."},
-   {"s":"The model may not be aware of the news after the date it was trained, unless it is connected to the Internet.","a":true,"e":"Training data collected up to a certain date."}]
+  [{"s":"If an AI answer has no spelling mistakes, it is factually correct.","a":false,"e":"Fluent text and correct facts are different things."},
+   {"s":"Adding a sample to the prompt makes the format of the model’s answer more precise.","a":true,"e":"The few-shot method."},
+   {"s":"Responsibility for a report prepared with AI stays with the employee who submitted it.","a":true,"e":"The tool is not accountable; the person who signed is."},
+   {"s":"If there is no bias signal, the system is absolutely fair.","a":false,"e":"The four-fifths rule is only an initial filter."},
+   {"s":"A model may not know news from after its training date unless it is connected to the Internet.","a":true,"e":"The training data was collected up to a certain date."}]
   </script></div>
 </section>
 
@@ -1064,11 +1064,11 @@ else:
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"What are the four areas of AI literacy?","o":["Bilish va tushunish; qo‘llash; baholash va yaratish; etika","Dasturlash; matematika; fizika; ingliz tili","Word; Excel; PowerPoint; Telegram","Kiritish; ishlov; chiqarish; saqlash"],"a":0,"e":"The four areas outlined in a review by Ng and colleagues (2021)."},
-   {"q":"How does a generative language model create (simplified) text ?","o":["Continues sequentially, selecting the next piece based on probability","Copies readymade text from the Internet","Checks each fact against the database","Human operator writes"],"a":0,"e":"Possible continuation is also a cause of hallucinations."},
-   {"q":"100 words at most, don't worry about pricing What is the prompt keyword?","o":["Cheklov","Rol","Namuna","Kontekst"],"a":0,"e":"Limits and prohibitions."},
-   {"q":"The AI's answer has a link to page 47 of the X Report 2023.","o":["Verify the existence of an account and number from an independent source","Darhol ishlatish","Delete and use page number","Request authentication from another chatbot"],"a":0,"e":"Verify the fact with an independent source."},
-   {"q":"The groups are 30% and 45%, respectively.","o":["Nisbat 0.67 < 0.8 — tekshirish kerak","Nisbat 1.5 — hammasi joyida","Nisbat 0.15 — farq yo‘q","Hisoblab bo‘lmaydi"],"a":0,"e":"30 / 45 ≈ 0.67."}]
+  [{"q":"What are the four dimensions of AI literacy?","o":["Knowing and understanding; applying; evaluating and creating; ethics","Dasturlash; matematika; fizika; ingliz tili","Word; Excel; PowerPoint; Telegram","Input; processing; output; storage"],"a":0,"e":"The four dimensions given in the review by Ng and colleagues (2021)."},
+   {"q":"How does a generative language model create text (simplified)?","o":["It picks the next piece by probability and keeps going step by step","It copies ready-made text from the Internet","It checks every fact in a database","A human operator writes it"],"a":0,"e":"Probabilistic continuation is also why hallucinations happen."},
+   {"q":"“No more than 100 words, do not invent prices”: which brick of a prompt is this?","o":["Limitation","Rol","Example","Context"],"a":0,"e":"Limits and prohibitions."},
+   {"q":"An AI answer refers to “page 47 of report X from 2023”. The first action?","o":["Check in an independent source that the report and figure exist","Use it at once","Delete the page number and use it","Ask another chatbot to confirm"],"a":0,"e":"Check the fact in an independent source."},
+   {"q":"The groups’ shares are 30% and 45%. The conclusion by the four-fifths rule?","o":["Ratio 0.67 < 0.8: needs checking","Ratio 1.5 — everything is fine","Ratio 0.15: no difference","It cannot be computed"],"a":0,"e":"30 / 45 ≈ 0.67."}]
   </script></div>
 </section>
 
@@ -1096,7 +1096,7 @@ else:
     <li>Add a section “How I used AI” to the report: which tool, which part, how I checked it.</li>
   </ol>
   <div class="w-variant" data-title="Individual task: field and task"><script type="application/json">
-  ["Explanatory text for customers about the bank credit product","Reminder on the procedure for submitting a tax report to an individual entrepreneur","Online shop Competitive analysis of product description and price","Analysis and conclusion of the monthly expenditure schedule in accounting","Marketing agency One-month content plan for the new cafe","Logistics Notification to customers of delivery delays","Department of Personnel vacancy announcement (language without discrimination)","Insurance explaining the terms of an insurance policy in plain language","Tourism 2-day tour program in Andijan region","Production Comparison table of raw material suppliers","Education Center Advertising text and FAQ for the course","Commercial offer to buyers for sale of crops by farmers ' households"]
+  ["Bank: a text explaining a loan product to customers","Tax consultant: a reminder for a sole proprietor on how to file a tax return","Online shop: product descriptions and a competitor price analysis","Accounting: analysis and summary of a monthly expense table","Marketing agency: a one-month content plan for a new café","Logistics: notices to customers about delivery delays","HR department: a job advert (in unbiased language)","Insurance: explaining policy terms in plain language","Tourism: a 2-day tour programme for Andijan region","Manufacturing: a comparison table of raw material suppliers","Training centre: advertising copy and an FAQ for a course","Farm: a commercial offer to buyers for selling the harvest"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1439,7 +1439,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

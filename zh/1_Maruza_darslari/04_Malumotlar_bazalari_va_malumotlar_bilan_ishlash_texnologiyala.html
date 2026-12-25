@@ -621,7 +621,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/iqtisodiyotda-akt/1_Maruza_darslari/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/iqtisodiyotda-akt/en/1_Maruza_darslari/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/iqtisodiyotda-akt/ru/1_Maruza_darslari/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/iqtisodiyotda-akt/zh/1_Maruza_darslari/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/iqtisodiyotda-akt/1_Maruza_darslari/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html">
 </head>
 <body data-prog="iakt">
-<script type="application/json" id="lesson-meta">{"id": "M04", "kind": "maruza", "num": 4, "prog": "iakt", "title": "数据库与数据处理技术", "lead": "你在 Uzum 上的订单、银行卡余额、图书馆里的书、税务局里的申报表——这些都存放在某个<b>数据库</b>里。本课中，你将通过商业案例和模拟器了解为什么 Excel 表格总有一天会“崩掉”、数据按哪些模型组织，以及数据库管理系统（DBMS）究竟做哪些工作。", "duration": "2 个学时（80 分钟）", "goals": ["用经济实例解释数据库、DBMS、表、记录、字段和键的概念", "指出普通文件/表格与数据库的区别以及数据异常现象", "比较层次、网状、关系和 NoSQL 模型，并按业务需求选择合适的模型", "区分数据库设计的阶段（概念、逻辑、物理）和联系类型（1:1、1:N、M:N）", "解释 DBMS 的主要职能（DDL、DML、查询、完整性、安全、事务、备份）和 ACID 特性", "在浏览器中的 SQLite 里执行自己的第一批 SQL 查询"], "plan": ["数据库及其构建模型", "数据库管理系统的主要功能与特性"], "file": "04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M04", "kind": "maruza", "num": 4, "prog": "iakt", "title": "数据库与数据处理技术", "lead": "你在 Uzum 上的订单、银行卡余额、图书馆里的书、税务局里的申报表——这些都存放在某个<b>数据库</b>里。本课中，你将通过商业案例和模拟器了解为什么 Excel 表格总有一天会“崩掉”、数据按哪些模型组织，以及数据库管理系统（DBMS）究竟做哪些工作。", "duration": "2课时（80分钟）", "goals": ["用经济实例解释数据库、DBMS、表、记录、字段和键的概念", "指出普通文件/表格与数据库的区别以及数据异常现象", "比较层次、网状、关系和 NoSQL 模型，并按业务需求选择合适的模型", "区分数据库设计的阶段（概念、逻辑、物理）和联系类型（1:1、1:N、M:N）", "解释 DBMS 的主要职能（DDL、DML、查询、完整性、安全、事务、备份）和 ACID 特性", "在浏览器中的 SQLite 里执行自己的第一批 SQL 查询"], "plan": ["数据库及其构建模型", "数据库管理系统的主要功能与特性"], "file": "04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">₿</span><span>经济学中的信息通信技术与系统</span></a>
@@ -660,16 +660,16 @@ code{color:var(--accent)}
   <p class="lead-p">先自己回想这个术语的含义，再点击卡片核对。</p>
   <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
-   {"t":"数据库 （数据库）","d":"一个数据库是指一个特定领域的相关，有条理和存储在计算机上的数据集.例如：商店的客户，产品和订单数据库."},
-   {"t":"统计数据库 （DBMS）","d":"数据库管理系统 用于创建，填充，查询，保护和恢复数据库的软件：PostgreSQL，MySQL，SQLite，MS SQL Server，Oracle，MS Access."},
-   {"t":"表 （表，关系）","d":"在关系数据库中，关于同一类型的对象的信息是列和行. 比如表\"产品\"."},
-   {"t":"记录 （行）","d":"一个表中的一行是关于一个对象的完整信息：一个产品，一个客户，一个订单."},
-   {"t":"字段 （字段，列）","d":"表中的列是对象的单个属性： 价格， 城市， 日期.每个字段都有一个类型： 数量，文本，日期."},
-   {"t":"主键 （Primary Key）","d":"唯一识别每个记录的字段. 不可以重复或空：client_id，STIR，护照号码"},
-   {"t":"外钥匙 （FK）","d":"Boshqa jadvalning birlamchi kalitiga ishora qiluvchi maydon. U jadvallarni bog‘laydi: Buyurtmalar.mijoz_id → Mijozlar.id."},
-   {"t":"SQL","d":"结构化查询语言 （Structured Query Language） 是使用关系数据库的标准语言：选择，插入，更新，删除，创建..."},
-   {"t":"Tranzaksiya (transaction)","d":"一个\"或全部，或没有\"的操作群体. 比如一个账户中的钱：从一个帐户中取款到另一个帐户中加值."},
-   {"t":"Ma’lumotlar modeli","d":"组织数据和表达它们之间的联系的方式：层次结构，网络，关系式，面向对象的，NoSQL."}
+   {"t":"数据库（database）","d":"某一领域中相互关联、条理化并存储在计算机中的数据集合。例如：商店的客户、商品和订单数据库。"},
+   {"t":"数据库管理系统（DBMS）","d":"数据库管理系统——用于创建、填充、查询、保护和恢复数据库的软件：PostgreSQL、MySQL、SQLite、MS SQL Server、Oracle、MS Access。"},
+   {"t":"表（table、relation）","d":"关系数据库中关于同一类对象的数据：由行和列组成。例如“商品”表。"},
+   {"t":"记录（record、row）","d":"表中的一行——关于一个对象的完整信息：一件商品、一位客户、一个订单。"},
+   {"t":"字段（field、column）","d":"表中的一列——对象的一个属性：“价格”“城市”“日期”。每个字段都有类型：数字、文本、日期。"},
+   {"t":"主键（Primary Key，PK）","d":"唯一标识每条记录的字段。不重复、不为空：mijoz_id、纳税人识别号、护照号。"},
+   {"t":"外键（Foreign Key，FK）","d":"指向另一张表主键的字段。它把表关联起来：Buyurtmalar.mijoz_id → Mijozlar.id。"},
+   {"t":"SQL","d":"Structured Query Language——操作关系数据库的标准语言：SELECT、INSERT、UPDATE、DELETE、CREATE ……"},
+   {"t":"Tranzaksiya (transaction)","d":"按“要么全做，要么全不做”原则执行的一组操作。例如转账：从一个账户扣款，再记入另一个账户。"},
+   {"t":"数据模型","d":"组织数据并表达数据间联系的方式：层次模型、网状模型、关系模型、面向对象模型、NoSQL。"}
   ]
   </script></div>
 </section>
@@ -736,13 +736,13 @@ code{color:var(--accent)}
       st.flat=st.xar.map(function(x){ var c=st.mij.filter(function(m){return m.id===x.m;})[0]; return {ism:c.ism,tel:c.tel,mah:x.mah,sum:x.sum}; });
     }
     function rA(){
-      var h='<table><thead><tr><th>客户端</th><th>电话号码</th><th>产品 的</th><th>总额</th></tr></thead><tbody>';
+      var h='<table><thead><tr><th>客户</th><th>电话</th><th>商品</th><th>金额</th></tr></thead><tbody>';
       st.flat.forEach(function(r){ h+='<tr><td>'+r.ism+'</td><td class="'+(r.cls||'')+'">'+r.tel+'</td><td class="'+(r.mcls||'')+'">'+r.mah+'</td><td class="'+(r.mcls||'')+'">'+r.sum+'</td></tr>'; });
       if(st.newA) h+='<tr><td class="hl">Sevara</td><td class="hl">99 000-11-22</td><td class="bad">???</td><td class="bad">???</td></tr>';
       return h+'</tbody></table>';
     }
     function rB(){
-      var h='<div class="m04a-sub">客户 （PK： id）</div><table><thead><tr><th>id 是一个</th><th>名字</th><th>电话</th></tr></thead><tbody>';
+      var h='<div class="m04a-sub">Mijozlar (PK: id)</div><table><thead><tr><th>id</th><th>ism</th><th>telefon</th></tr></thead><tbody>';
       st.mij.forEach(function(m){ h+='<tr><td>'+m.id+'</td><td>'+m.ism+'</td><td class="'+(m.cls||'')+'">'+m.tel+'</td></tr>'; });
       if(st.newB) h+='<tr><td class="hl">4</td><td class="hl">Sevara</td><td class="hl">99 000-11-22</td></tr>';
       h+='</tbody></table><div class="m04a-sub">Xaridlar (FK: mijoz_id → Mijozlar.id)</div><table><thead><tr><th>mijoz_id</th><th>mahsulot</th><th>summa</th></tr></thead><tbody>';
@@ -755,19 +755,19 @@ code{color:var(--accent)}
       if(a==='upd'){
         st.flat[0].tel='90 999-00-00'; st.flat[0].cls='hl'; st.flat[2].cls='bad'; st.flat[4].cls='bad';
         st.mij[0].tel='90 999-00-00'; st.mij[0].cls='hl';
-        draw('<b>更新异常</b> 在表A中 ，阿齐兹出现在三行：收银员只在其中一行更换了电话 现在数据库里有阿齐兹的 <b>两种电话</b> 哪一个是正确的？ B 是电话. <b>只有在一个地方</b> 您只需要一次更改，所有购物都会自动引用新信息.','bad');
+        draw('<b>更新异常。</b>在A表中Aziz出现在3行里：收银员只改了其中一行的电话——现在数据库里Aziz有<b>两个不同的电话</b>，哪个是对的？在B数据库中电话<b>只存在一处</b>（Mijozlar表中），改一次即可，所有购买记录自动“指向”新数据。','bad');
       } else if(a==='del'){
         st.flat.splice(3,1); st.xar[3].gone=true;
-        draw('<b>关闭异常</b> 删除了Jasur在表A中的唯一购买 <b>贾苏尔的手机失踪</b>你不能再给他发短信，只能在B数据库中删除购买记录.','bad');
+        draw('<b>删除异常。</b>在A表中删除了Jasur唯一的一笔购买——<b>Jasur本人和他的电话也随之消失</b>，你再也无法给他发促销短信。在B数据库中只删掉了购买记录，客户仍保留在“Mijozlar”表中。','bad');
       } else if(a==='ins'){
         st.newA=true; st.newB=true;
-        draw('<b>这是一个加法异常.</b> Sevara已经注册了，但还没有购买任何东西. 在表A中，你不必填写空白或假值的产品和金额. 报告会被破坏. 在数据库B中，客户可以轻松地加入单独的表.','bad');
+        draw('<b>插入异常。</b>Sevara注册了，但还没买任何东西。要在A表中登记她，只能在“商品”和“金额”单元格里填空值或假值——报表就会出错。在B数据库中，客户可以直接添加到单独的表里。','bad');
       }
       tried[a]=1; var n=Object.keys(tried).length;
-      if(n===3 && window.KG){ window.KG.setScore('m04-anom',3,3,'Anomaliyalar laboratoriyasi'); window.KG.toast('，你看到了这三个异常！'); }
+      if(n===3 && window.KG){ window.KG.setScore('m04-anom',3,3,'异常实验室'); window.KG.toast('🎉 三种异常你都看到了！'); }
     }
     w.querySelectorAll('.m04a-b').forEach(function(b){ b.addEventListener('click',function(){ act(b.dataset.a); }); });
-    w.querySelector('.m04a-r').addEventListener('click',function(){ init(); draw('在表A中， Aziz的初始状态是 <b>过剩的</b> 这是一个冗余符号.',''); });
+    w.querySelector('.m04a-r').addEventListener('click',function(){ init(); draw('初始状态。A表中Aziz重复出现3次——这是<b>冗余</b>（redundancy）的标志。',''); });
     init(); draw();
   })();
   </script>
@@ -851,7 +851,7 @@ code{color:var(--accent)}
   </div>
 
   <div class="w-match" data-title="任务与合适的模型"><script type="application/json">
-  [["银行账户和汇款 （严格完整）","Relyatsion model"],["企业的组织结构树","Ierarxik model"],["通过\"谁向谁转账\"链找出欺诈计划","图表 （NoSQL） 模型"],["各种特性的产品卡片目录","基于文档的 （NoSQL） 模型"],["一个产品由多个供应商提供 （1960年代到70年代的系统）","Tarmoq modeli"]]
+  [["银行账户与转账（严格的完整性）","关系模型"],["企业组织结构树","Ierarxik model"],["从“谁给谁转过钱”的链条中发现欺诈模式","图模型（NoSQL）"],["属性各异的商品卡片目录","面向文档的模型（NoSQL）"],["一种产品由多家供应商供货（20世纪60至70年代的系统）","网状模型"]]
   </script></div>
 
   <h3>关系数据库的“解剖结构”</h3>
@@ -888,7 +888,7 @@ code{color:var(--accent)}
   <div class="callout info"><span class="ct">规范化简介</span><p><b>规范化</b>是消除表中重复与异常的过程。<b>1NF：</b>每个单元格只放一个值（不能是“茶, 咖啡”）。<b>2NF：</b>每个字段都依赖整个键。<b>3NF：</b>字段之间互不依赖，只依赖键（例如“客户所在城市”应放在客户表，而不是订单表）。上面模拟器的 B 方案正是规范化后的数据库。</p></div>
 
   <div class="w-order" data-title="将设计阶段排序" data-desc="正在为一家小型家具作坊创建数据库。请把各阶段按正确顺序排列。"><script type="application/json">
-  ["面谈：需要什么类型的报告","ER图： 订单人，产品，材料和订单的实质","表格，PK/FK 和规范","选择MBBT，确定字段类型和索引","输入样本数据并测试查询"]
+  ["与车间主任和会计交谈：需要哪些报表","ER图：客户、产品、材料、订单等实体","表、PK/FK与规范化","选择DBMS，确定字段类型和索引","录入示例数据并测试查询"]
   </script></div>
 
   <h3>你的第一条 SQL 查询</h3>
@@ -914,11 +914,11 @@ SELECT nomi, narx FROM Mahsulotlar WHERE toifa = 'Ichimliklar';
   </script></div>
 
   <div class="w-tf" data-title="快速检测：主题 4.1"><script type="application/json">
-  [{"s":"主键值可以在表中重复，只要名称不同.","a":false,"e":"PK 永远不会重复，也不可能是空 （NULL）."},
-   {"s":"Tashqi kalit 1:N bog‘lanishda «ko‘p» tomondagi jadvalda joylashadi.","a":true,"e":"Masalan, Buyurtmalar.mijoz_id — bitta mijozning ko‘p buyurtmasi bor."},
-   {"s":"M:N bog‘lanishni to‘g‘ridan-to‘g‘ri ikki jadval bilan ifodalash mumkin, uchinchi jadval kerak emas.","a":false,"e":"Relyatsion modelda M:N bog‘lovchi (oraliq) jadval orqali ikki dona 1:N ga ajratiladi."},
-   {"s":"这种关系模型是由爱德加·科德于1970年提出的.","a":true,"e":"科德曾在IBM工作，并在一篇文章中阐述了关系模型理论."},
-   {"s":"概念模型取决于具体的数据库 （例如，MySQL）.","a":false,"e":"概念 （ER） 模型独立于 MBBT. 在物理设计中选择 MBBT."}]
+  [{"s":"只要姓名不同，主键值在表中就可以重复。","a":false,"e":"主键绝不重复，也不能为空（NULL）——它是记录的“身份证”。"},
+   {"s":"在1:N关系中，外键位于“多”方的表中。","a":true,"e":"例如Buyurtmalar.mijoz_id——一位客户有多个订单。"},
+   {"s":"M:N关系可以直接用两张表表示，不需要第三张表。","a":false,"e":"在关系模型中，M:N要通过连接表（中间表）拆分为两个1:N。"},
+   {"s":"关系模型由埃德加·科德于1970年提出。","a":true,"e":"科德在IBM工作，并在论文中阐述了关系模型理论。"},
+   {"s":"概念模型依赖于具体的DBMS（如MySQL）。","a":false,"e":"概念（ER）模型与DBMS无关。DBMS在物理设计阶段选定。"}]
   </script></div>
 </section>
 
@@ -1043,30 +1043,30 @@ INSERT INTO Xodimlar VALUES (4, 'Sardor', 'Sotuvchi', -5000);
     }
     function msg(t,c){ var m=q('.m04t-msg'); m.className='m04t-msg '+(c||''); m.innerHTML=t; }
     function flash(c){ var b=q(c); b.classList.add('flash'); setTimeout(function(){b.classList.remove('flash');},600); }
-    function reset(){ A=5000000; B=1000000; step=0; log=[mode()==='tx'?'-- 模式：通过交易':'-- 模式：无交易 （每个命令都会立即写入）']; draw(); msg('1-qadamdan boshlang.',''); }
-    function mark(k){ seen[k]=1; if(seen.noCrash && seen.txCrash && window.KG){ window.KG.setScore('m04-acid',1,1,'Tranzaksiya simulyatori'); } }
+    function reset(){ A=5000000; B=1000000; step=0; log=[mode()==='tx'?'-- 模式：使用事务':'-- 模式：不使用事务（每条命令立即写入）']; draw(); msg('请从第1步开始。',''); }
+    function mark(k){ seen[k]=1; if(seen.noCrash && seen.txCrash && window.KG){ window.KG.setScore('m04-acid',1,1,'事务模拟器'); } }
     q('.m04t-1').addEventListener('click',function(){
       if(mode()==='tx') log.push('BEGIN TRANSACTION;');
       log.push("UPDATE Hisoblar SET qoldiq = qoldiq - 2000000 WHERE nomi = 'Do‘kon';");
       A-=2000000; step=1; flash('.m04t-a'); draw();
-      msg(mode()==='tx'?'钱已经出来了，但仍然 <b>没有证实</b> （没有COMMIT）. 其他用户无法看到此间隔状态 （孤立）.':'现金来自商店账户 <b>立即且不可撤销</b> 现在，这笔钱是400万美元.','');
+      msg(mode()==='tx'?'钱已扣除，但还<b>未确认</b>（没有COMMIT）。其他用户看不到这个中间状态（隔离性）。':'钱已从商店账户中<b>立即且不可撤销地</b>扣除。现在资金总额为400万——系统处于“中间”状态。','');
     });
     q('.m04t-2').addEventListener('click',function(){
       log.push("UPDATE Hisoblar SET qoldiq = qoldiq + 2000000 WHERE nomi = 'Ta’minotchi';");
       B+=2000000; flash('.m04t-b');
-      if(mode()==='tx') log.push('COMMIT;  -- ikkala o‘zgarish birga, abadiy saqlandi ✅');
-      step=2; draw(); msg('✅转账成功，总金额再达6000万.','ok');
+      if(mode()==='tx') log.push('COMMIT;  -- 两项更改一起永久保存 ✅');
+      step=2; draw(); msg('✅ 转账成功。资金总额仍为6 000 000——数据库处于一致（consistent）状态。','ok');
     });
     q('.m04t-x').addEventListener('click',function(){
-      log.push('⚡⚡⚡ SERVER O‘CHDI ⚡⚡⚡');
+      log.push('⚡⚡⚡ 服务器宕机 ⚡⚡⚡');
       if(mode()==='tx'){
-        log.push('-- 重启： 在日志中发现非COMMIT交易');
-        log.push('ROLLBACK;  -- yarim bajarilgan o‘zgarish bekor qilindi');
+        log.push('-- 重新启动：日志中发现一个没有COMMIT的事务');
+        log.push('ROLLBACK;  -- 撤销执行了一半的更改');
         A=5000000; step=2; draw(); flash('.m04t-a');
-        msg('🛡 <b>核电已经起作用了.</b> 通过日志，UNWTO发现并取消了一笔未完成的交易：现金到达6000万美元.','ok'); mark('txCrash');
+        msg('🛡 <b>原子性起了作用。</b>DBMS通过日志发现了未完成的事务并将其撤销：钱还在，总额6 000 000。客户重新发起转账即可。','ok'); mark('txCrash');
       } else {
         step=2; draw();
-        msg('💸 <b>两千万苏姆的钱就飞了！</b> 在现实银行里，这是一场巨大的争议和诉讼.所以金融系统只能通过交易来运作.','bad'); mark('noCrash');
+        msg('💸 <b>2 000 000苏姆“凭空蒸发”了！</b>从商店扣除，却没到供应商手中，资金总额只剩400万。在真实的银行里，这是重大事故和诉讼。因此金融系统只用事务运行。','bad'); mark('noCrash');
       }
     });
     q('.m04t-r').addEventListener('click',reset);
@@ -1090,10 +1090,10 @@ INSERT INTO Xodimlar VALUES (4, 'Sardor', 'Sotuvchi', -5000);
   <p>按照 ANSI/SPARC 体系结构，数据库分三个层次看待：<b>外部层</b>（每个用户看到自己需要的“视图”：收银员看价格，经理看报表）、<b>概念层</b>（整个数据库统一的逻辑结构）和<b>内部层</b>（在磁盘上的物理存储）。由于这种分离，即使改变磁盘上的存储方式，应用程序和报表仍照常运行，这就是<b>数据独立性</b>。</p>
 
   <div class="w-quiz" data-title="你能认出这是哪项职能吗？"><script type="application/json">
-  [{"q":"钱柜员无法打开工资表.这是联合国的任务吗？","o":["安全和访问权限管理","备份","数据识别 （DDL）","Normallashtirish"],"a":0,"e":"权限由DCL命令 （GRANT/REVOKE） 来管理."},
-   {"q":"Ikki xaridor omborda qolgan oxirgi bitta mahsulotni bir soniyada buyurtma qildi; faqat biriga sotildi. Qaysi vazifa?","o":["平行访问管理 （隔离）","Ma’lumotlar lug‘ati","Eksport","DDL"],"a":0,"e":"通过封锁机制，该银行将交易排队."},
-   {"q":"<code>ALTER TABLE Mijozlar ADD email TEXT;</code> qaysi guruhga kiradi?","o":["DDL","DML","DCL","TCL"],"a":0,"e":"修改配置，使用数据检索语言."},
-   {"q":"服务器重新启动后，已确认的付款位置. 这是一个ACID字母？","o":["D — Durability","A — Atomicity","I — Isolation","C — Consistency"],"a":0,"e":"稳定性： COMMIT 的结果会在故障后继续存在."}]
+  [{"q":"收银员打不开工资表。这是DBMS的哪项功能？","o":["安全与访问权限管理","备份","数据定义（DDL）","Normallashtirish"],"a":0,"e":"权限由DCL命令（GRANT/REVOKE）管理。"},
+   {"q":"两位买家在同一秒下单购买仓库里最后一件商品，只卖给了一位。这是哪项功能？","o":["并发访问控制（隔离性）","数据字典","导出","DDL"],"a":0,"e":"DBMS通过加锁机制让事务排队执行。"},
+   {"q":"<code>ALTER TABLE Mijozlar ADD email TEXT;</code> 属于哪一类？","o":["DDL","DML","DCL","TCL"],"a":0,"e":"修改结构——属于数据定义语言。"},
+   {"q":"服务器重启后，已确认的付款仍然存在。这对应ACID中的哪个字母？","o":["D — Durability","A — Atomicity","I — Isolation","C — Consistency"],"a":0,"e":"持久性：已COMMIT的结果在发生故障后依然保留。"}]
   </script></div>
 </section>
 
@@ -1126,28 +1126,28 @@ INSERT INTO Xodimlar VALUES (4, 'Sardor', 'Sotuvchi', -5000);
     <div><span class="e">🧾</span><b>纳税申报</b>企业的 STIR 是自然主键，申报表、发票和付款都通过它关联起来。</div>
   </div>
   <div class="w-tf" data-title="对还是错？"><script type="application/json">
-  [{"s":"SQLite 是一个数据库管理系统.","a":true,"e":"SQLite 是一个嵌入式的关系型 MBBT."},
-   {"s":"即使没有外部密钥链接的记录，UNWTO也会接受它.","a":false,"e":"打开FC限制，可以防止链接的完整性被破坏."},
-   {"s":"规范化可以减少数据重复.","a":true,"e":"每一个事实都被存储在一处，任何异常也会消失."},
-   {"s":"ROLLBACK 命令验证了交易中的更改.","a":false,"e":"Tasdiqlash — COMMIT; ROLLBACK esa bekor qiladi."},
-   {"s":"在这个层次模型中，每个节点只有一个.","a":true,"e":"如果需要多个父亲，则使用网络模型."},
-   {"s":"图表数据库适用于具有大量联系的数据 （如交易链）.","a":true,"e":"欺诈探测，社交网络是图形模型中的经典领域."}]
+  [{"s":"SQLite是一种数据库管理系统。","a":true,"e":"SQLite是嵌入式（embedded）关系型DBMS。"},
+   {"s":"即使外键所引用的记录不存在，DBMS也总会接受。","a":false,"e":"启用FK约束后，不允许破坏引用完整性。"},
+   {"s":"规范化能减少数据重复。","a":true,"e":"每个事实只存在一处——异常随之消失。"},
+   {"s":"ROLLBACK命令用于确认事务中的更改。","a":false,"e":"确认用COMMIT；ROLLBACK则是撤销。"},
+   {"s":"在层次模型中，每个节点只有一个“父节点”。","a":true,"e":"需要多个父节点时，就使用网状模型。"},
+   {"s":"图数据库适合关联关系很多的数据（如转账链条）。","a":true,"e":"欺诈识别、社交网络是图模型的经典应用领域。"}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="总测验" data-sub="考核">
   <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 4 结业测试"><script type="application/json">
-  [{"q":"数据库管理系统 （DBMS）  是 ...","o":["创建，维护和恢复数据库的软件","数据库中所有表的集合","仅打开Excel文件的程序","计算机的硬盘"],"a":0,"e":"Baza — ma’lumotlar; MBBT — ular ustidan boshqaruv."},
-   {"q":"在一张大表上，有三位客户的电话号码，只有一个被修改了.","o":["Yangilash anomaliyasi","O‘chirish anomaliyasi","Qo‘shish anomaliyasi","Izolyatsiya"],"a":0,"e":"当一个事实存在多个位置时，它会出现同步更新的问题."},
-   {"q":"在关系模型中，数据的格式是什么？","o":["关键链接的表","Faqat daraxt","JSON-hujjatlar","关键值对"],"a":0,"e":"Relyatsiya — jadval; bog‘lanish — PK/FK."},
-   {"q":"下面哪一个最适合作为初级密钥？","o":["企业的STIR编号","Mijoz ismi","Mahsulot narxi","Buyurtma sanasi"],"a":0,"e":"STIR noyob va o‘zgarmas; ism, narx, sana takrorlanadi."},
-   {"q":"一个订单多产品，一个订购多产品.联系方式和解决方案？","o":["M:N — bog‘lovchi jadval orqali","1:1 — bitta jadval","1:N — FK mahsulotda","Bog‘lab bo‘lmaydi"],"a":0,"e":"M:N uchinchi jadval (BuyurtmaTarkibi) bilan ikki dona 1:N ga ajratiladi."},
-   {"q":"什么阶段的 ER-图是设计的？","o":["Konseptual","Fizik","Ekspluatatsiya","Zaxiralash"],"a":0,"e":"一个概念模型可以独立地表达意义和联系."},
-   {"q":"<code>GRANT SELECT ON Narxlar TO kassir;</code> buyrug‘i qaysi guruhga kiradi?","o":["DCL","DDL","DML","TCL"],"a":0,"e":"授权/获取数据控制语言."},
-   {"q":"Pul o‘tkazmasining yarmi bajarilib server o‘chdi; qayta yonganda o‘zgarish bekor qilindi. Bu ACID ning qaysi xususiyati?","o":["Atomicity (bo‘linmaslik)","Durability","Isolation","Normallashtirish"],"a":0,"e":"要么全部成功，要么全部不成功。"},
-   {"q":"哪个 MBBT 是在移动应用程序中广泛使用，不需要单独的服务器？","o":["SQLite","Oracle Database","MS SQL Server","Neo4j"],"a":0,"e":"SQLite 嵌入式 MBBT，以单个文件的形式运行."},
-   {"q":"银行账户通常选择哪种模式，为什么？","o":["对于关联的固整体和 ACID 的交易","图表是最新的","阶层式，因为树是快速的","关键值是因为它很简单"],"a":0,"e":"在金融领域，一致性和交易是最重要的."}]
+  [{"q":"数据库管理系统（DBMS）是……","o":["用于创建、维护、保护和恢复数据库的软件","数据库中所有表的集合","只能打开Excel文件的程序","计算机的硬盘"],"a":0,"e":"数据库是数据；DBMS负责对其进行管理。"},
+   {"q":"在一张大表中，客户电话写在3个地方，却只改了其中一处。这是什么异常？","o":["更新异常","删除异常","插入异常","Izolyatsiya"],"a":0,"e":"同一事实存放在多处，就会出现同步更新的问题。"},
+   {"q":"关系模型中数据以什么形式存储？","o":["通过键相互关联的表","仅为树形结构","JSON-hujjatlar","键值对"],"a":0,"e":"关系就是表；联系靠PK/FK实现。"},
+   {"q":"下列哪一项最适合作主键？","o":["企业纳税人识别号","客户姓名","商品价格","订单日期"],"a":0,"e":"纳税人识别号唯一且不变；姓名、价格、日期会重复。"},
+   {"q":"“一个订单包含多种商品，一种商品出现在多个订单中。”联系类型及解决办法是什么？","o":["M:N——通过连接表","1:1——一张表","1:N — FK mahsulotda","无法关联"],"a":0,"e":"M:N借助第三张表（BuyurtmaTarkibi）拆分为两个1:N。"},
+   {"q":"ER图是哪个设计阶段的典型产物？","o":["Konseptual","物理","Ekspluatatsiya","Zaxiralash"],"a":0,"e":"概念模型独立于DBMS来表达实体与联系。"},
+   {"q":"命令 <code>GRANT SELECT ON Narxlar TO kassir;</code> 属于哪一类？","o":["DCL","DDL","DML","TCL"],"a":0,"e":"授予/收回权限属于Data Control Language。"},
+   {"q":"转账执行到一半时服务器宕机；重启后该更改被撤销。这是ACID的哪一特性？","o":["Atomicity（原子性）","Durability","Isolation","Normallashtirish"],"a":0,"e":"要么全部成功，要么全部不成功。"},
+   {"q":"哪种DBMS常用于移动应用内部，且不需要单独的服务器？","o":["SQLite","Oracle Database","MS SQL Server","Neo4j"],"a":0,"e":"SQLite是嵌入式DBMS，以单个文件形式运行。"},
+   {"q":"银行账户通常选用哪种模型，为什么？","o":["关系模型——为了严格的完整性和ACID事务","图模型——因为它最新","层次模型——因为树形结构速度快","键值模型——因为它简单"],"a":0,"e":"在金融领域，一致性和事务是首要的。"}]
   </script></div>
 </section>
 
@@ -1179,7 +1179,7 @@ INSERT INTO Xodimlar VALUES (4, 'Sardor', 'Sotuvchi', -5000);
     <li>针对你所选题目，对比展示一张带“异常”的 Excel 表示例及其规范化后的形式。</li>
   </ol>
   <div class="w-variant" data-title="个人任务：企业类型"><script type="application/json">
-  ["食品商店 （社区超市） 附加表：供应商.","Dorixona — qo‘shimcha jadval: Retseptlar (dori — retsept M:N).","Kitob do‘koni — qo‘shimcha jadval: Mualliflar (kitob — muallif M:N).","Maishiy texnika do‘koni — qo‘shimcha jadval: Kafolat talonlari (1:1).","服装专柜附加表：尺寸和颜色.","建材商店附表：交付.","Mebel sexi do‘koni — qo‘shimcha jadval: Materiallar (mahsulot — material M:N).","Avtoehtiyot qismlari do‘koni — qo‘shimcha jadval: Avtomobil modellari (mos kelish M:N).","电话和配件商店附加表：IMEI序号.","花和礼品店 附加表：快递员.","办公室和教材商店 附加表：批发客户 （学校）.","在线手工艺品商店 （Telegram-shop） 附加表：匠人 （卖家）."]
+  ["食品杂货店（社区超市）——附加表：供应商。","药店——附加表：处方（药品与处方为M:N）。","书店——附加表：作者（图书与作者为M:N）。","家电商店——附加表：保修卡（1:1）。","服装精品店——附加表：尺码与颜色。","建材店——附加表：配送。","家具作坊商店——附加表：材料（产品与材料为M:N）。","汽车配件店——附加表：车型（适配关系为M:N）。","手机及配件店——附加表：IMEI序列号。","鲜花礼品店——附加表：快递员。","文具教具店——附加表：批发客户（学校）。","网上手工艺品店（Telegram商店）——附加表：手艺人（卖家）。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1377,7 +1377,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1391,7 +1391,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1523,7 +1523,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

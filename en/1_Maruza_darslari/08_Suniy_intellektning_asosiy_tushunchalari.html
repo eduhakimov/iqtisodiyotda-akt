@@ -660,16 +660,16 @@ code{color:var(--accent)}
   <p class="lead-p">First try to recall the meaning of the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"Artificial intelligence (AI) is a term used to describe","d":"The science and technology of creating computer systems that perform tasks (learning, perception, inference, decision making) that typically require human intelligence."},
-   {"t":"Tyuring testi","d":"The \"talking game\" proposed by Albert Thuring in 1950: can a machine think if the speaker cannot distinguish between a machine and a human via text?"},
-   {"t":"Xitoy xonasi","d":"A thought experiment suggested by J. Searle in 1980 is that the person answering a Chinese question according to the rule book doesn't understand Chinese , so character processing isn't understood."},
-   {"t":"Weak (narrow) AI","d":"Systems that do one or a narrow range of tasks, like translation, facial recognition, credit scoring -- all the real AI systems today fall into this category."},
-   {"t":"Strong AI (also called strong AI)","d":"In Searle's interpretation, this is the philosophical view that a properly programmed computer can actually have intelligence, understanding, consciousness."},
-   {"t":"General AI (AGI)","d":"Istalgan intellektual vazifani inson darajasida o‘rganib bajara oladigan gipotetik tizim. Hozircha mavjud emas; qachon va umuman yaratilishi bahsli."},
-   {"t":"Machine learning","d":"The AI approach is that the system learns rules not from a programmer, but from patterns in data."},
-   {"t":"Deep learning","d":"Machine learning based on multi-layered artificial neural networks has made great strides in processing images, speech and text."},
-   {"t":"Generative AI (also called generative AI)","d":"Models that generate new content text, image, audio, code ."},
-   {"t":"Gallyutsinatsiya","d":"The generative model gives reliable tone but incorrect or fabricated information (not available source, wrong number)."}
+   {"t":"Artificial intelligence (AI)","d":"The science and technology of building computer systems that perform tasks usually requiring human intelligence (learning, perception, reasoning, decision-making)."},
+   {"t":"Turing test","d":"The “imitation game” proposed by A. Turing in 1950: if an interlocutor cannot tell a machine from a human through text, can we consider that the machine “can think”?"},
+   {"t":"Chinese room","d":"A thought experiment proposed by J. Searle in 1980: a person who answers in Chinese by following a rule book does not understand Chinese — so processing symbols is not understanding."},
+   {"t":"Weak (narrow) AI","d":"A system that performs one task or a narrow range of tasks: translation, face recognition, credit scoring. All real AI systems today are of this kind."},
+   {"t":"Strong AI","d":"In Searle’s interpretation: the philosophical view that a correctly programmed computer really has a mind, understanding and consciousness."},
+   {"t":"General AI (AGI)","d":"A hypothetical system able to learn and perform any intellectual task at human level. It does not exist yet; when and whether it will be created is debated."},
+   {"t":"Machine learning","d":"A branch of AI: the system learns rules not from a programmer but from patterns in data."},
+   {"t":"Deep learning","d":"Machine learning based on multi-layer artificial neural networks: it has made great advances with images, speech and text."},
+   {"t":"Generative AI","d":"Models that create new content — text, images, voice, code. For example, chatbots based on large language models."},
+   {"t":"Gallyutsinatsiya","d":"A generative model giving wrong or made-up information in a confident tone (a non-existent source, a wrong figure)."}
   ]
   </script></div>
 </section>
@@ -719,7 +719,7 @@ code{color:var(--accent)}
   <div class="callout info"><span class="ct">In Uzbekistan</span><p>AI has also been raised to the level of state policy: in February 2021 a Presidential resolution was adopted on creating conditions for the rapid introduction of artificial intelligence technologies, and new documents in this area have appeared since. Search <b>lex.uz</b> for “sun’iy intellekt” (artificial intelligence) to find the current texts and cite them as sources in your independent work.</p></div>
 
   <div class="w-match" data-title="Definition and approach"><script type="application/json">
-  [["If you can't tell the difference between a person and a conversation...","Character (Turing test)"],["Science and engineering of intelligent machine design","Muhandislik (Makkarti)"],["Chooses the best course of action to achieve a goal","Ratsional agent"],["Science Rules and logical signs","Simvolik SI"],["Neural networks learn from data","Konneksionizm"],["Machine system that makes predictions, recommendations or decisions","Policy and legal definition"]]
+  [["“If it cannot be told apart from a human in conversation…”","Behaviour (Turing test)"],["“The science and engineering of making intelligent machines”","Engineering (McCarthy)"],["“Chooses the best action to achieve a goal”","Ratsional agent"],["“Knowledge is rules and logical symbols”","Symbolic AI"],["“A network resembling neurons learns from data”","Konneksionizm"],["“A machine system that produces a forecast, recommendation or decision”","Policy and legal definition"]]
   </script></div>
 </section>
 
@@ -761,15 +761,15 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m08-room'); if(!w) return;
-    var Q=[["你好吗？","我很好，谢谢。","Qalaysiz?","Yaxshi, rahmat."],["你叫什么名字？","我叫小明。","Ismingiz nima?","My name is Xiao Min."],["今天天气怎么样？","今天天气很好。","How is the weather today?","The weather is very nice today."],["你会说中文吗？","会，我会说中文。","Can you speak Chinese?","Yes, I can speak Chinese."],["你喜欢茶吗？","我很喜欢茶。","Do you like tea?","I love tea."]];
+    var Q=[["你好吗？","我很好，谢谢。","How are you?","Fine, thank you."],["你叫什么名字？","我叫小明。","What is your name?","My name is Xiao Min."],["今天天气怎么样？","今天天气很好。","What is the weather like today?","The weather is very good today."],["你会说中文吗？","会，我会说中文。","Can you speak Chinese?","Yes, I can speak Chinese."],["你喜欢茶吗？","我很喜欢茶。","Do you like tea?","I like tea very much."]];
     var book=w.querySelector('.m08-book'), slip=w.querySelector('.m08-slip'), log=w.querySelector('.m08-log'), rev=w.querySelector('.m08-rev'), cur=-1, n=0, ok=0;
     var ord=Q.map(function(q,i){return i;}).sort(function(){return Math.random()-.5;});
     ord.forEach(function(i){ var b=document.createElement('button'); b.type='button'; b.innerHTML='<span>'+Q[i][0]+'</span><span>→ '+Q[i][1]+'</span>'; b.dataset.i=i;
-      b.addEventListener('click',function(){ if(cur<0){ log.textContent='First, click on the New Question.'; return; } var right=+this.dataset.i===cur; n++; if(right) ok++;
-        log.textContent='Your answer: '+Q[+this.dataset.i][1]+'\nTashqaridagi kuzatuvchi: '+(right?'Wow! Xena is fluent in Mandarin Chinese!':'Hmm, the answer doesn\'t match the question...')+'\nNatija: '+ok+' / '+n+' to‘g‘ri javob';
-        if(n>=3&&ok>=3) log.textContent+='\n\nSavol: siz hozir xitoy tilini tushundingizmi? Yoki faqat qoidani bajardingizmi?'; cur=-1; }); book.appendChild(b); });
+      b.addEventListener('click',function(){ if(cur<0){ log.textContent='Click “New question” first.'; return; } var right=+this.dataset.i===cur; n++; if(right) ok++;
+        log.textContent='The answer you produced: '+Q[+this.dataset.i][1]+'\nTashqaridagi kuzatuvchi: '+(right?'“Amazing! The room knows Chinese perfectly!” 🤩':'“Hmm, the answer does not fit the question…” 🤨')+'\nResult: '+ok+' / '+n+' correct answer(s)';
+        if(n>=3&&ok>=3) log.textContent+='\n\nQuestion: did you just understand Chinese? Or did you only follow a rule?'; cur=-1; }); book.appendChild(b); });
     w.querySelector('.m08-next').addEventListener('click',function(){ cur=Math.floor(Math.random()*Q.length); slip.textContent=Q[cur][0]; rev.classList.remove('on'); });
-    w.querySelector('.m08-show').addEventListener('click',function(){ w.querySelector('.m08-tr').innerHTML=Q.map(function(q){return '<div>'+q[0]+' — <b>'+q[2]+'</b> → '+q[1]+' — <b>'+q[3]+'</b></div>';}).join('')+'<p style="margin:.6em 0 0">You got it right even without knowing the translation, which is exactly what Searle means when he says that behavior that looks like understanding on the outside does not prove there\'s any understanding inside.</p>'; rev.classList.add('on'); });
+    w.querySelector('.m08-show').addEventListener('click',function(){ w.querySelector('.m08-tr').innerHTML=Q.map(function(q){return '<div>'+q[0]+' — <b>'+q[2]+'</b> → '+q[1]+' — <b>'+q[3]+'</b></div>';}).join('')+'<p style="margin:.6em 0 0">You gave the “right” answer without even knowing the translation. That is exactly Searle’s point: behaviour that looks like understanding from outside does not prove there is understanding inside.</p>'; rev.classList.add('on'); });
   })();
   </script>
 
@@ -800,12 +800,12 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m08-sort'); if(!w) return;
-    var C=['SI emas','Weak (narrow) AI','General AI (AGI)'];
-    var D=[["The SUM formula in Excel calculates the total",0,"Aniq, qat’iy algoritm; o‘rganish, idrok yoki moslashish yo‘q."],["The bank app estimates the credit limit from a customer ' s history (scoring model)",1,"A model learned from data, but with only one task narrow AI."],["The spam filter detects new types of spam",1,"Classification based on machine learning nar SI."],["Chess program defeats world champion",1,"It's stronger than a human at chess, but it doesn't do anything else."],["The chatbot writes reports, translates and codes",1,"It's multifunctional, but most experts still don't consider it to be an A.I.A.: uncertain reasoning, no hallucinations, no independent learning -- and in this case, a weak AI."],["The elevator moves to the desired floor when a button is pressed",0,"Simple automation (strict rules) is not required ."],["It's a system that can learn any new skill and do it on a human level.",2,"Bu — AGI ta’rifi; hozircha mavjud emas."],["The camera recognizes the car number from the photo and writes a fine",1,"Computer vision nar SI."]];
+    var C=['Not AI','Weak (narrow) AI','General AI (AGI)'];
+    var D=[["The SUM formula in Excel calculates a total",0,"A precise, rigid algorithm; no learning, perception or adaptation."],["A bank app estimates a credit limit from the customer’s history (scoring model)",1,"A model learned from data, but for one task only — narrow AI."],["A mail spam filter keeps learning new kinds of spam",1,"Classification based on machine learning — narrow AI."],["A chess program beats the world champion",1,"Stronger than a human at chess but can do nothing else — narrow AI."],["A chatbot writes reports, translates and writes code",1,"It performs many tasks, but most experts do not yet consider it AGI: unreliable reasoning, hallucinations, no independent learning. In this lesson — weak AI."],["A lift goes to the right floor when a button is pressed",0,"Simple automation (fixed rules)."],["A system that learns any new profession on its own and performs it at human level",2,"This is the definition of AGI; it does not exist yet."],["Recognises a car’s number plate from a camera image and issues a fine",1,"Computer vision — narrow AI."]];
     var list=w.querySelector('.m08-list'), res=w.querySelector('.m08-res'), got=0, done=0;
     D.forEach(function(d,i){ var it=document.createElement('div'); it.className='m08-it'; it.innerHTML='<b>'+(i+1)+'. '+d[0]+'</b><div class="m08-ch"></div><div class="m08-e"></div>';
       C.forEach(function(c,j){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.textContent=c; b.addEventListener('click',function(){ if(it.classList.contains('done')) return; var ok=j===d[1]; it.classList.add('done',ok?'ok':'no'); b.classList.add('primary'); done++; if(ok) got++;
-        it.querySelector('.m08-e').innerHTML=(ok?'✅ ':'❌ To‘g‘ri javob: <b>'+C[d[1]]+'</b>. ')+d[2]; res.textContent='Natija: '+got+' / '+done+(done===D.length?(got>=7?' — a’lo!':' Read the footnotes again.'):''); }); it.querySelector('.m08-ch').appendChild(b); });
+        it.querySelector('.m08-e').innerHTML=(ok?'✅ ':'❌ Correct answer: <b>'+C[d[1]]+'</b>. ')+d[2]; res.textContent='Natija: '+got+' / '+done+(done===D.length?(got>=7?' — excellent!':' — reread the explanations.'):''); }); it.querySelector('.m08-ch').appendChild(b); });
       list.appendChild(it); });
   })();
   </script>
@@ -913,7 +913,7 @@ code{color:var(--accent)}
       P.forEach(function(p){ ctx.beginPath(); ctx.arc(p[0]*S,(1-p[1])*S,6,0,7); ctx.fillStyle=p[2]>0?'#10B981':'#FB7185'; ctx.fill(); ctx.lineWidth=1.5; ctx.strokeStyle=pred(p[0],p[1])===p[2]?'#ffffff':'#111827'; ctx.stroke(); });
       ctx.fillStyle='#6F8C80'; ctx.font='11px sans-serif'; ctx.fillText('daromad →',S-70,S-6); ctx.save(); ctx.translate(12,70); ctx.rotate(-Math.PI/2); ctx.fillText('qarz yuki →',0,0); ctx.restore();
       var a=Math.round(acc()*100);
-      st.textContent='Epoxa: '+ep+'   Aniqlik: '+a+'%\nVaznlar: w0='+W[0].toFixed(2)+'  w1='+W[1].toFixed(2)+'  w2='+W[2].toFixed(2)+(ds.value==='xor'&&ep>=10?'\n⚠ XOR: bitta chiziq bilan barcha nuqtalarni ajratib bo‘lmaydi. Murakkabroq model (ko‘p qatlamli tarmoq) kerak.':a===100&&ep>0?'\n✅ Model o‘quv ma’lumotlarini to‘liq ajratdi.':'');
+      st.textContent='Epoxa: '+ep+'   Accuracy: '+a+'%\nWeights: w0='+W[0].toFixed(2)+'  w1='+W[1].toFixed(2)+'  w2='+W[2].toFixed(2)+(ds.value==='xor'&&ep>=10?'\n⚠ XOR: one line cannot separate all the points. A more complex model (a multi-layer network) is needed.':a===100&&ep>0?'\n✅ The model separated the training data completely.':'');
     }
     w.querySelector('.m08-ep').addEventListener('click',epoch);
     w.querySelector('.m08-auto').addEventListener('click',function(){ for(var i=0;i<20;i++) epoch(); });
@@ -927,9 +927,9 @@ code{color:var(--accent)}
   <div class="callout info"><span class="ct">Did you know?</span><p>That a perceptron cannot learn XOR was rigorously shown by M. Minsky and S. Papert in their 1969 book “Perceptrons”. This result was one of the factors behind the decline of interest in neural networks for years. Multilayer networks and methods for training them solved the problem — that story comes in the next lecture, Lecture 9.</p></div>
 
   <div class="w-quiz" data-title="Quick check: topic 8.3"><script type="application/json">
-  [{"q":"Which relationship is correct?","o":["Generative AI deep learning machine learning AI","AI machine learning deep learning","Machine learning and AI are the same thing","Deep learning is not part of AI"],"a":0,"e":"Intra-relationship: each generative model is related to deep learning, and it's related to machine learning."},
-   {"q":"The banking model was only trained on 2019-2021 data and started to fail in the new economic environment.","o":["Change of condition (delete data distribution)","Gallyutsinatsiya","Qora quti","Javobgarlik"],"a":0,"e":"Model eski qonuniyatlarni o‘rgangan; dunyo o‘zgargan."},
-   {"q":"The chatbot has linked to a resource that is not present in the report.","o":["gallyutsinatsiya","tarafkashlik","sharoit o‘zgarishi","It's not overtraining, it is normal."],"a":0,"e":"The generative model creates textured data in a confident tone."}]
+  [{"q":"Which relationship is correct?","o":["Generative AI ⊂ deep learning ⊂ machine learning ⊂ AI","AI ⊂ machine learning ⊂ deep learning","Machine learning and AI are the same thing","Deep learning is not part of AI"],"a":0,"e":"A nested relationship: every generative model belongs to deep learning, which belongs to machine learning."},
+   {"q":"A bank’s model was trained only on 2019–2021 data and began to make mistakes in new economic conditions. Which limitation is this?","o":["Changing conditions (data distribution shift)","Gallyutsinatsiya","Black box","Javobgarlik"],"a":0,"e":"The model learned old patterns; the world has changed."},
+   {"q":"A chatbot cited a non-existent source in a report. This is…","o":["gallyutsinatsiya","tarafkashlik","a change in conditions","not overfitting but a normal state"],"a":0,"e":"A generative model produced made-up information in a confident tone."}]
   </script></div>
 </section>
 
@@ -960,27 +960,27 @@ code{color:var(--accent)}
     <div><span class="e">💬</span><b>Chatbot</b>Generative AI: it writes a draft quickly, but figures and sources must be checked.</div>
   </div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
-  [{"s":"The Turing test proves conclusively that machines can think.","a":false,"e":"U faqat xatti-harakat mezonini taklif qiladi; Serl kabi tanqidchilar taqlid tushunish emasligini ta’kidlaydi."},
-   {"s":"The program that defeated the chess champion is total AI.","a":false,"e":"He only plays chess tor SI."},
-   {"s":"Chinese room is intended to show that the processing of characters by rule does not understand meaning.","a":true,"e":"The syntax ≠ the semantics is Serl's primary indication."},
-   {"s":"Deep learning is a type of machine learning.","a":true,"e":"ML based on multilayer neural networks."},
-   {"s":"An AI model is automatically free of bias in the data.","a":false,"e":"Rather, it can learn and replicate the bias."}]
+  [{"s":"The Turing test strictly proves that a machine can think.","a":false,"e":"It only proposes a behavioural criterion; critics such as Searle stress that imitation is not understanding."},
+   {"s":"A program that beat the chess champion is general AI.","a":false,"e":"It only plays chess — narrow AI."},
+   {"s":"The “Chinese room” aims to show that processing symbols by rules is not understanding meaning.","a":true,"e":"Syntax ≠ semantics is Searle’s main argument."},
+   {"s":"Deep learning is a type of machine learning.","a":true,"e":"ML based on multi-layer neural networks."},
+   {"s":"An AI model is automatically free of the bias in the data.","a":false,"e":"On the contrary, it may learn the bias and reproduce it."}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 8"><script type="application/json">
-  [{"q":"The term \"artificial intelligence\" was coined in connection with what event?","o":["Invitation to the Dartmouth Seminar (1955) and Seminar (1956)","Presentation of the first computer ENIAC","The Birth of the Internet","An article by Thuring in 1936"],"a":0,"e":"J. McCarthy and colleagues used the term in a 1955 invitation, while the seminar took place in 1956."},
-   {"q":"In 1950, what did Thuring propose to replace the question \"Can machines think?\" with?","o":["Simulation game (Round test)","IQ testi","Shaxmat o‘yini","Mantiqiy isbot"],"a":0,"e":"It's a test of whether you can tell the difference between a machine and a person in conversation."},
-   {"q":"In the Russell-Norwich approach, which two axes are AI definitions grouped around?","o":["Thinking/action and being human/rational","Fast/slow and cheap/cheap","Apparat/dastur","Symbolic/statistical and open/closed"],"a":0,"e":"There are four types: thinking like a human being, rational thinking, acting like a human being, and acting rationally."},
-   {"q":"Who defined the difference between \"strong\" and \"weak\" AI in 1980?","o":["Jon Serl","Alan Tyuring","Jon Makkarti","Ada Lavleys"],"a":0,"e":"The brain and software article."},
-   {"q":"What's the main takeaway from this \"Chinese room\" thought experiment?","o":["Don ' t understand the meaning of processing characters by rule","Computers cannot learn Chinese","No translation programs needed","Round test is always true"],"a":0,"e":"The syntax does not support semantics."},
-   {"q":"What are all the real AI systems that we have today?","o":["Weak (narrow) AI","Kuchli SI","General AI (AGI)","Super-intellekt"],"a":0,"e":"Each of them works within the framework of specific tasks."},
-   {"q":"What is an AGI?","o":["A hypothetical system that can study and perform any intellectual task on a human level","Any chatbot that","Faqat robotlar","Rule-based expert system"],"a":0,"e":"Artificial general intelligence has not been invented yet."},
-   {"q":"The direction in which the system finds rules from data, not the programmer?","o":["Machine learning","Klassik dasturlash","Elektron jadval","Ma’lumotlar bazasi"],"a":0,"e":"ML ta’rifi."},
-   {"q":"The scoring, which is trained only on data from urban customers, misjudges rural customers.","o":["Training data is not representative (data dependence, bias)","Kompyuter sekin","The model has a very small screen","Gallyutsinatsiya"],"a":0,"e":"The model doesn't know the rules for a group that it hasn't seen."},
-   {"q":"What problem can't a perceptron solve that separates classes by one straight line?","o":["XOR","Two linearly separable classes","Two groups of income","Distinguishing High and Low Prices"],"a":0,"e":"In the ORM, classes are not linearly separated (Minsky and Papert, 1969)."}]
+  [{"q":"With which event is the appearance of the term “artificial intelligence” connected?","o":["The Dartmouth seminar proposal (1955) and the seminar (1956)","The presentation of the first computer, ENIAC","The appearance of the Internet","Turing’s 1936 paper"],"a":0,"e":"J. McCarthy and colleagues used the term in the 1955 proposal; the seminar took place in 1956."},
+   {"q":"In 1950, what did Turing propose replacing the question “Can machines think?” with?","o":["The imitation game (Turing test)","IQ test","A game of chess","Logical proof"],"a":0,"e":"A test of whether a machine can be told apart from a human in conversation."},
+   {"q":"In the Russell–Norvig approach, along which two axes are definitions of AI grouped?","o":["Thinking/acting and humanlike/rational","Fast/slow and cheap/expensive","Hardware/software","Symbolic/statistical and open/closed"],"a":0,"e":"Four groups: thinking humanly, thinking rationally, acting humanly, acting rationally."},
+   {"q":"Who clearly defined the difference between “strong” and “weak” AI in 1980?","o":["Jon Serl","Alan Tyuring","Jon Makkarti","Ada Lavleys"],"a":0,"e":"The paper “Minds, Brains, and Programs”."},
+   {"q":"What is the main conclusion of the “Chinese room” thought experiment?","o":["Processing symbols by rules is not understanding meaning","Computers cannot learn Chinese","Translation programs are unnecessary","The Turing test is always right"],"a":0,"e":"Syntax does not provide semantics."},
+   {"q":"To which kind do all of today’s real AI systems belong?","o":["Weak (narrow) AI","Strong AI","General AI (AGI)","Super-intellekt"],"a":0,"e":"Each works within a particular set of tasks."},
+   {"q":"What is meant by AGI?","o":["A hypothetical system able to learn and perform any intellectual task at human level","Any chatbot","Only robots","A rule-based expert system"],"a":0,"e":"Artificial general intelligence has not been created yet."},
+   {"q":"Which area has the system itself, not a programmer, find the rules in data?","o":["Machine learning","Classical programming","Spreadsheet","Database"],"a":0,"e":"The definition of ML."},
+   {"q":"A scoring model trained only on city customers’ data is assessing rural customers wrongly. The main reason?","o":["The training data are not representative (data dependence, bias)","Kompyuter sekin","The model has too small a screen","Gallyutsinatsiya"],"a":0,"e":"The model does not know the pattern for a group it has not seen."},
+   {"q":"Which problem cannot be solved by a perceptron that separates classes with a single straight line?","o":["XOR","Two linearly separable classes","Two groups by income","Separating high and low prices"],"a":0,"e":"In XOR the classes are not linearly separable (Minsky and Papert, 1969)."}]
   </script></div>
 </section>
 
@@ -1010,7 +1010,7 @@ code{color:var(--accent)}
     <li>“Can AI fully replace human labour in the economy?” — at least 5 “yes” and 5 “no” arguments, each with evidence; give your own position at the end of the essay.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment: field of analysis"><script type="application/json">
-  ["Commercial bank (retail lending)","Soliq ma’muriyati","The online trading platform (marketplays)","Sug‘urta kompaniyasi","Logistics and freight transport","Agriculture (cotton and grain)","Tourism and hotel business","Accounting and audit services","Agency for labor market and personnel","Center for state services","Retail trade network (supermarket)","Manufacturing company (textile)"]
+  ["Commercial bank (retail lending)","Tax administration","Online trading platform (marketplace)","Insurance company","Logistics and freight transport","Agriculture (cotton and grain growing)","Tourism and hotel business","Accounting and audit services","Labour market and recruitment agency","Government services centre","Retail chain (supermarket)","Manufacturing company (textiles)"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1355,7 +1355,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

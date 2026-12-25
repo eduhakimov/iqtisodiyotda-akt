@@ -660,16 +660,16 @@ code{color:var(--accent)}
   <p class="lead-p">First try to recall the meaning of the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"Large language model (LLM large language model)","d":"It's a neural network trained in an enormous corpus of text, with billions of parameters that work by predicting the next token in the text."},
-   {"t":"Gallyutsinatsiya (hallucination)","d":"A model that creates information (a texture of fact, source, number) in a credible tone but does not correspond to reality."},
-   {"t":"Knowledge cutoff","d":"The last date the model was trained on, and what happens after that is unknown to the model without additional tools."},
-   {"t":"Context window is displayed","d":"The amount of text (in tokens) that the model can see at one time."},
-   {"t":"Scaling laws","d":"The model error is an empirical relationship showing that parameters decrease at a decreasing rate as data and computation volume increase, with the power-law."},
-   {"t":"Calculated (compute, FLOP)","d":"The number of actions required to train a model. FLOP floating point is one action. Training larger models is measured at 10231025 FLOPs."},
-   {"t":"Wall of data (data wall)","d":"Because of the limited availability of high-quality, human-written open source content on the Internet, models can only be scaled up with more data."},
-   {"t":"Interpretatsiya (interpretability)","d":"The ability to understand why a model responds the way it does."},
-   {"t":"Artificial general intelligence (AGI artificial overall intelligence)","d":"There's no single accepted definition of what an artificial intelligence is, but it can learn and perform a wide range of intellectual tasks just like humans."},
-   {"t":"Moravek paradoksi","d":"It's the observation that what is hard for humans (chess, arithmetic) is easy for machines, and what is easy for humans (walking, holding things) is very difficult for machines."}
+   {"t":"Large language model (LLM)","d":"A neural network with billions of parameters trained on a huge text corpus. It works by predicting the next “token” in a text."},
+   {"t":"Gallyutsinatsiya (hallucination)","d":"A model producing information that does not match the truth (a made-up fact, source or figure) in a confident tone."},
+   {"t":"Knowledge cutoff","d":"The last date of the data the model was trained on. Without extra tools the model does not know later events."},
+   {"t":"Context window","d":"The amount of text (in tokens) a model can “see” at once. Anything outside it is not taken into account."},
+   {"t":"Scaling laws","d":"Empirical relationships showing that model error falls by a power law, at a diminishing rate, as parameters, data and compute grow."},
+   {"t":"Compute (FLOP)","d":"The number of operations spent on training a model. A FLOP is one floating-point operation. Training large models is measured at the level of 10²³–10²⁵ FLOP."},
+   {"t":"“Data wall”","d":"The point where models can no longer be scaled up just with more data, because the stock of quality human-written open text on the Internet is limited."},
+   {"t":"Interpretatsiya (interpretability)","d":"The ability to understand why a model answered exactly as it did. Large models are often a “black box”."},
+   {"t":"Artificial general intelligence (AGI)","d":"A hypothetical AI able to learn and perform a wide range of intellectual tasks like a human. There is no single accepted definition."},
+   {"t":"Moravek paradoksi","d":"The observation that things hard for humans (chess, arithmetic) are easy for machines, while things easy for humans (walking, grasping objects) are very hard for machines."}
   ]
   </script></div>
 </section>
@@ -693,9 +693,9 @@ code{color:var(--accent)}
   <div class="callout tip"><span class="ct">Practical rule</span><p>Engineers have found ways to ease these limits in part: <b>retrieval augmentation</b> (RAG: the model draws its answer from a base of trusted documents), <b>external tools</b> (a calculator or program does the arithmetic) and a requirement to <b>cite sources</b>. But they do not reduce errors to zero, so human checking is still necessary for important decisions.</p></div>
 
   <div class="w-trials" data-title="Predict the limit"><script type="application/json">
-  [{"t":"Yangi qonun","task":"<p>The science section asked the model, beginning in 2024, about tax changes that would take effect in 2025 without an internet connection.</p>","predict":{"q":"What's the most likely outcome?","o":["Provides accurate and up-to-date information","Returns or estimates old data","Refuses to reply Always","Avtomatik ravishda lex.uz’dan oladi"],"a":1},"result":"Outdated or Blended Response","why":"The model doesn't know a fact that isn't in the training data, so sometimes it admits to it, and sometimes it invents an answer that seems likely.","more":"Yechim: qidiruv vositasi ulangan tizim yoki rasmiy manbani (lex.uz, soliq.uz) o‘zingiz tekshirish."},
-   {"t":"Manba so‘rash","task":"<p>The student asked the model about the contribution of small business in Uzbekistan with 3 scientific articles, authors and name of journal.</p>","predict":{"q":"What should be considered?","o":["All links must be valid","Some articles or authors may be fabricated Must be verified","Model doesn ' t know articles and writes nothing","Only the journal name may be incorrect"],"a":1},"result":"Must check the links","why":"Bibliographic references The most common location of gallyutsinia. Check each one on Google Scholar or the journal site."},
-   {"t":"Uzun hisob","task":"<p>The model was asked to calculate a 36-month annuity loan schedule, with principal and interest for each month separately (without a calculator).</p>","predict":{"q":"What's the biggest risk?","o":["The table won ' t be pretty","Intermediate calculations may accumulate errors, and the final sum may be incorrect","Model doesn ' t know what a loan is","There is no risk"],"a":1},"result":"Xato to‘planishi","why":"Multi-step exact arithmetic is a weakness of the language model, and it's best to do this with Excel or an application and ask the model to explain the formula."}]
+  [{"t":"A new law","task":"<p>A model with a knowledge cutoff in early 2024, not connected to the Internet, was asked about tax changes that took effect in 2025.</p>","predict":{"q":"What is the most likely outcome?","o":["It gives accurate, up-to-date information","It states old information or guesses and makes things up","It refuses to answer — always","It automatically gets it from lex.uz"],"a":1},"result":"An outdated or made-up answer","why":"The model does not know an event that was not in its training data. Sometimes it admits this, and sometimes it makes up a plausible-looking answer.","more":"Solution: a system connected to a search tool, or checking the official source (lex.uz, soliq.uz) yourself."},
+   {"t":"Asking for a source","task":"<p>A student asked a model for “3 research articles on the share of small business in Uzbekistan, with authors and journal names”.</p>","predict":{"q":"What should you pay attention to?","o":["All the references are certainly real","Some articles or authors may be made up — checking is essential","The model does not know articles and writes nothing","Only the journal name may be wrong"],"a":1},"result":"The references must be checked","why":"Bibliographic references are where hallucination occurs most. Check each one in Google Scholar or on the journal’s site."},
+   {"t":"Long calculation","task":"<p>A model was asked to calculate a 36-month annuity loan schedule, with principal and interest shown separately for each month (without a calculation tool).</p>","predict":{"q":"Which risk is greatest?","o":["The table will not look nice","Errors may build up in intermediate calculations and the final total may be wrong","The model does not know what a loan is","There is no risk"],"a":1},"result":"Error accumulation","why":"Precise multi-step calculation is a weak point of a language model. The right way is to do such work in Excel or a program and ask the model to explain the formula."}]
   </script></div>
 
   <h3>2. Scaling laws: “bigger is better”, but how much better?</h3>
@@ -752,19 +752,19 @@ code{color:var(--accent)}
       document.getElementById("m14-c").textContent=sci(C)+" FLOP";
       document.getElementById("m14-r").textContent=(r<10?r.toFixed(1):Math.round(r)+"").replace(".",",");
       var s='<line x1="50" y1="170" x2="590" y2="170" stroke="currentColor" opacity=".3"/><line x1="50" y1="10" x2="50" y2="170" stroke="currentColor" opacity=".3"/>';
-      s+='<text x="320" y="195" font-size="11" text-anchor="middle" fill="#6F8C80">hisoblash C (FLOP, log shkala: 10^18 … 10^27), N:D = 1:20 optimal yo‘l</text>';
-      s+='<text x="12" y="90" font-size="11" fill="#6F8C80" transform="rotate(-90 12 90)" text-anchor="middle">xato L</text>';
+      s+='<text x="320" y="195" font-size="11" text-anchor="middle" fill="#6F8C80">compute C (FLOP, log scale: 10^18 … 10^27), N:D = 1:20 optimal path</text>';
+      s+='<text x="12" y="90" font-size="11" fill="#6F8C80" transform="rotate(-90 12 90)" text-anchor="middle">error L</text>';
       var pts=[]; for(var e=18;e<=27;e+=0.25){ var c=Math.pow(10,e), Nn=Math.sqrt(c/120), Dd=20*Nn, y=L(Nn,Dd); pts.push([50+(e-18)/9*540, 170-(y-1.69)/(3.6-1.69)*160]); }
       s+='<polyline fill="none" stroke="#10B981" stroke-width="2.5" points="'+pts.map(function(p){return p[0].toFixed(1)+","+Math.max(10,p[1]).toFixed(1);}).join(" ")+'"/>';
-      s+='<line x1="50" y1="170" x2="590" y2="170" stroke="#F59E0B" stroke-dasharray="5 4"/><text x="585" y="164" font-size="10.5" text-anchor="end" fill="#D97706">1,69 — pastki chegara</text>';
-      var ex=Math.log10(C); if(ex>=18&&ex<=27){ var cx=50+(ex-18)/9*540, cy=170-(l-1.69)/(3.6-1.69)*160; cy=Math.max(10,Math.min(170,cy)); s+='<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="6" fill="#EF4444"/><text x="'+(cx+9).toFixed(1)+'" y="'+(cy-8).toFixed(1)+'" font-size="11" fill="#EF4444">sizning model</text>'; }
+      s+='<line x1="50" y1="170" x2="590" y2="170" stroke="#F59E0B" stroke-dasharray="5 4"/><text x="585" y="164" font-size="10.5" text-anchor="end" fill="#D97706">1.69 — the lower bound</text>';
+      var ex=Math.log10(C); if(ex>=18&&ex<=27){ var cx=50+(ex-18)/9*540, cy=170-(l-1.69)/(3.6-1.69)*160; cy=Math.max(10,Math.min(170,cy)); s+='<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="6" fill="#EF4444"/><text x="'+(cx+9).toFixed(1)+'" y="'+(cy-8).toFixed(1)+'" font-size="11" fill="#EF4444">your model</text>'; }
       ch.innerHTML=s;
       var f=[];
-      if(r<10) f.push("Model Less trained: Less information relative to parameters. Training a smaller model with more information is more efficient in this computational budget (Chinchilla's conclusion).");
+      if(r<10) f.push("⚠ The model is “undertrained”: there is little data relative to the parameters. With this compute budget, training a smaller model on more data is more effective (the Chinchilla finding).");
       else if(r<=40) f.push("✅ The token/parameter ratio is close to the optimal range (~20).");
-      else f.push("i The model is trained on more than the optimal proportion of data. This makes training expensive, but using a small model (inference) is an inexpensive commonly used strategy in practice.");
-      if(D>3e14) f.push("Data wall: Epoch AI researchers estimate the stock of high-quality open source human text to be about 300 trillion tokens, more than would require synthetic data and other languages and modalities.");
-      if(C>1e25) f.push("Over 10^25 FLOPs: that's the level of the largest modern models Requires tens of thousands of accelerators, a lot of energy and hundreds of millions of dollars in cost.");
+      else f.push("ℹ The model is trained on more data than the optimal ratio. This makes training more expensive, but running a small model (inference) is cheap — a strategy widely used in practice.");
+      if(D>3e14) f.push("🧱 “Data wall”: Epoch AI researchers estimate the stock of quality open human text at around 300 trillion tokens. For more data than that, synthetic data, other languages and modalities will be needed.");
+      if(C>1e25) f.push("⚡ Compute has exceeded 10^25 FLOP: this is the level of the largest modern models — it requires tens of thousands of accelerators, great energy and costs of hundreds of millions of dollars.");
       var u=document.getElementById("m14-fl"); u.innerHTML=""; f.forEach(function(t){ var li=document.createElement("li"); li.textContent=t; u.appendChild(li); });
     }
     root.querySelectorAll(".m14-pre button").forEach(function(b){ b.onclick=function(){ n.value=b.getAttribute("data-n"); d.value=b.getAttribute("data-d"); draw(); }; });
@@ -793,10 +793,10 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-tf" data-title="Quick check: Topic 14.1"><script type="application/json">
-  [{"s":"The laws of scaling state that the model error decreases in a linear fashion as resources increase.","a":false,"e":"The law of diminishing returns: the rate of decrease slows down decreasing efficiency."},
-   {"s":"The Chinchilla study showed that many large models were trained with little information about the parameters.","a":true,"e":"The optimal ratio is about ~20 tokens per parameter."},
-   {"s":"The search enrichment (RAG) completely eliminates the hallucination.","a":false,"e":"RAG reduces the error, but it doesn't reduce to zero."},
-   {"s":"Energy and chips are important economic barriers to the development of AI.","a":true,"e":"The growth of computing will dramatically increase the demand for energy and equipment."}]
+  [{"s":"According to scaling laws, model error falls along a straight line at a constant rate as resources grow.","a":false,"e":"It is a power law: the rate of decrease slows — diminishing returns."},
+   {"s":"The Chinchilla study showed that many large models were trained on too little data relative to their parameters.","a":true,"e":"The optimal ratio is roughly ~20 tokens per parameter."},
+   {"s":"Retrieval-augmented generation (RAG) completely eliminates hallucination.","a":false,"e":"RAG reduces errors but does not bring them to zero — human checking is needed."},
+   {"s":"Energy and chips are important economic constraints on AI development.","a":true,"e":"The growth of compute sharply raises demand for energy and equipment."}]
   </script></div>
 </section>
 
@@ -830,7 +830,7 @@ code{color:var(--accent)}
     <div class="card"><h4 style="margin-top:0;color:var(--accent)">Moravek paradoksi</h4><p style="margin:0">In the 1980s roboticists (H. Moravec and others) noticed that it is easy to teach a machine chess but very hard to reproduce the walking, grasping and perception of a one-year-old child. So there is a long way between “smart text” and a “smart robot”.</p></div>
   </div>
   <div class="w-match" data-title="The direction and its idea"><script type="application/json">
-  [["Masshtablash gipotezasi","More data and computation leads to more overall capability"],["Neyro-simvolik SI","Neural Networks + Logical Rules"],["SI with body","Intellect is shaped by interaction with the physical world"],["Kuchaytirib o‘qitish","The agent maximizes the reward through trial and error"],["«Xitoy xonasi»","Working with signs is not yet understanding the meaning"],["Moravek paradoksi","Things that are easy for humans to do are hard for machines"]]
+  [["Masshtablash gipotezasi","More data and compute lead to general ability"],["Neuro-symbolic AI","Neural network + logical rules"],["Embodied AI","Intelligence forms through interaction with the physical world"],["Reinforcement learning","An agent maximises reward through trial and error"],["“Chinese room”","Manipulating symbols is not yet understanding meaning"],["Moravek paradoksi","Tasks easy for humans are hard for machines"]]
   </script></div>
 
   <h3>3. Practical barriers</h3>
@@ -914,16 +914,16 @@ code{color:var(--accent)}
   (function(){
     var root=document.getElementById("m14-pt"); if(!root) return;
     var $=function(id){return document.getElementById(id);};
-    var S={agro:["Farmers don't predict yields, disease and water scarcity increase losses.",{llm:1,cv:3,fc:3,agent:1,agi:0},{saas:2,tx:1,b2g:3,free:2},1],
-           bank:["risk assessment is slow and expensive in lending to small entrepreneurs",{llm:2,cv:2,fc:3,agent:2,agi:0},{saas:3,tx:3,b2g:1,free:1},3],
-           savdo:["excess inventory and shortage of goods in stores are observed simultaneously",{llm:2,cv:2,fc:3,agent:2,agi:0},{saas:3,tx:2,b2g:0,free:2},1],
-           log:["idle runs and delays in cargo transportation increase costs",{llm:1,cv:2,fc:3,agent:3,agi:0},{saas:3,tx:3,b2g:1,free:1},1],
-           talim:["Students can't get individual help, and teachers don't have enough time.",{llm:3,cv:1,fc:2,agent:2,agi:0},{saas:2,tx:0,b2g:3,free:3},2],
-           sog:["shortage of specialists for image analysis in polyclinics",{llm:2,cv:3,fc:2,agent:1,agi:0},{saas:2,tx:0,b2g:3,free:0},3]};
-    var T={llm:"responds to auxiliary queries and analyzes documents based on a large language model",cv:"determines the state of computer vision images (pictures, videos, scans)",fc:"a forecasting model predicts future demand or risk from historical data",agent:"AI-agent automates repetitive processes (ordering, scheduling and documentation)",agi:"The product is based on the emergence of General SI in recent years"};
-    var M={own:["information collected with the consent of their clients",90,8],open:["open government data",70,10],iot:["datchets and IoT devices",80,9],bought:["base purchased with unknown source",40,-45]};
-    var R={saas:"monthly subscription (SaaS)",tx:"percent from each transaction",b2g:"davlat buyurtmasi (B2G)",free:"free basic version + paid add-ons (freemium)"};
-    var H={crit:["every important decision is approved by a person",20],sample:["selective testing of results",8],none:["fully automated without human supervision",-25]};
+    var S={agro:["farmers do not know the yield in advance; disease and water shortage increase losses",{llm:1,cv:3,fc:3,agent:1,agi:0},{saas:2,tx:1,b2g:3,free:2},1],
+           bank:["assessing risk when lending to small entrepreneurs is slow and expensive",{llm:2,cv:2,fc:3,agent:2,agi:0},{saas:3,tx:3,b2g:1,free:1},3],
+           savdo:["shops have excess stock and shortages of goods at the same time",{llm:2,cv:2,fc:3,agent:2,agi:0},{saas:3,tx:2,b2g:0,free:2},1],
+           log:["empty runs and delays in freight transport raise costs",{llm:1,cv:2,fc:3,agent:3,agi:0},{saas:3,tx:3,b2g:1,free:1},1],
+           talim:["students cannot get individual help and teachers lack time",{llm:3,cv:1,fc:2,agent:2,agi:0},{saas:2,tx:0,b2g:3,free:3},2],
+           sog:["polyclinics lack specialists to analyse images",{llm:2,cv:3,fc:2,agent:1,agi:0},{saas:2,tx:0,b2g:3,free:0},3]};
+    var T={llm:"an assistant based on a large language model answers queries and analyses documents",cv:"computer vision identifies the situation from images (photos, video, scans)",fc:"a forecasting model predicts future demand or risk from historical data",agent:"an AI agent automates repetitive processes (ordering, planning, document flow)",agi:"the product relies on “general AI” appearing in the coming years"};
+    var M={own:["data collected with the consent of its own customers",90,8],open:["open government data",70,10],iot:["sensors and IoT devices",80,9],bought:["a purchased database of unclear origin",40,-45]};
+    var R={saas:"monthly subscription (SaaS)",tx:"a percentage of each transaction",b2g:"government procurement (B2G)",free:"free basic version + paid extras (freemium)"};
+    var H={crit:["a person confirms every important decision",20],sample:["spot-checking the results",8],none:["fully automatic without human oversight",-25]};
     function draw(){
       var s=$("m14-xs").value,t=$("m14-xt").value,m=$("m14-xm").value,r=$("m14-xr").value,h=$("m14-xh").value, sec=S[s];
       var fit=sec[1][t], rf=sec[2][r], stake=sec[3];
@@ -935,15 +935,15 @@ code{color:var(--accent)}
       [bozor,real,huq,tot].forEach(function(v,i){ $("m14-g"+i).textContent=v+"/100"; $("m14-i"+i).style.width=v+"%"; });
       var nm=$("m14-xs").options[$("m14-xs").selectedIndex].text.replace(/^\S+\s/,"");
       $("m14-out").innerHTML="";
-      [["Muammo",nm+" sohasida "+sec[0]+"."],["Yechim","Bizning yechimda "+T[t]+"."],["Ma’lumot","Model "+M[m][0]+" asosida ishlaydi."],["Daromad",R[r]+"."],["Mas’uliyat",H[h][0]+"."]].forEach(function(p){ var e=document.createElement("p"); var b=document.createElement("b"); b.textContent=p[0]+": "; e.appendChild(b); e.appendChild(document.createTextNode(p[1])); $("m14-out").appendChild(e); });
+      [["Problem",nm+" sohasida "+sec[0]+"."],["Solution","In our solution "+T[t]+"."],["Data","Model "+M[m][0]+" is what it is based on."],["Daromad",R[r]+"."],["Responsibility",H[h][0]+"."]].forEach(function(p){ var e=document.createElement("p"); var b=document.createElement("b"); b.textContent=p[0]+": "; e.appendChild(b); e.appendChild(document.createTextNode(p[1])); $("m14-out").appendChild(e); });
       var vd=$("m14-vd"), q=[];
-      if(t==="agi") q.push("Investor: \"Nobody knows when the DATA is going to be, so where's a plan based on technology that works today?\"");
-      if(fit<=1&&t!=="agi") q.push("Investor: Why this technology?");
-      if(m==="bought") q.push("Lawyer: Was the data collected lawfully? Were the requirements of the Personal Data Act complied with?");
-      if(h==="none"&&stake>=2) q.push("Regulator: Who corrects a decision that affects people when it's wrong?");
-      if(rf===0) q.push("Investor: This revenue model doesn't fit the industry How does a customer pay?");
-      if(!q.length) q.push("Investor: \"What makes you different from your competitors and how do you find the first 100 customers?\"");
-      vd.textContent=tot>=75?"✅ Investors were interested: the idea is realistic and responsible.":tot>=55?"Rework: The idea has strengths, but many questions.":"🔴 Denied: the risk or realism problem is serious.";
+      if(t==="agi") q.push("Investor: “Nobody knows when AGI will appear. Where is the plan based on technology that works today?”");
+      if(fit<=1&&t!=="agi") q.push("Investor: “Why this technology in particular? Is another type of AI not more effective in this field?”");
+      if(m==="bought") q.push("Lawyer: “Were the data collected lawfully? Are the requirements of the law on personal data met?”");
+      if(h==="none"&&stake>=2) q.push("Regulator: “If a decision affecting people is wrong, who corrects it? Where is the human oversight?”");
+      if(rf===0) q.push("Investor: “This revenue model does not fit this field — how will the customer pay?”");
+      if(!q.length) q.push("Investor: “How are you different from competitors and how will you find your first 100 customers?” — a usual question for a good pitch.");
+      vd.textContent=tot>=75?"✅ Investors are interested: the idea is realistic and responsible.":tot>=55?"🟡 Rework it: the idea has strengths, but there are many questions.":"🔴 Rejected: the problem with risks or realism is serious.";
       vd.style.background=tot>=75?"rgba(16,185,129,.14)":tot>=55?"rgba(245,158,11,.14)":"rgba(239,68,68,.12)";
       var u=$("m14-q"); u.innerHTML=""; q.forEach(function(x){ var li=document.createElement("li"); li.textContent=x; u.appendChild(li); });
     }
@@ -953,8 +953,8 @@ code{color:var(--accent)}
   </script>
 
   <div class="w-trials" data-title="Try being the investor"><script type="application/json">
-  [{"t":"«AGI-buxgalter»","task":"<p>Startup: By 2028, there will be an AGI, so we're asking for investment in a fully autonomous system that replaces all accountants now.</p>","predict":{"q":"What's his main weakness?","o":["The business plan is based on an uncertain assumption","No accounting required","The price is too low","There are no vulnerabilities"],"a":0},"result":"Relying on a vague assumption","why":"There is no scientific consensus on the timing of AI. Intelligent design creates value with narrow AI that works today and expands as technology advances."},
-   {"t":"Agro-prognoz","task":"<p>Startap: «Sun’iy yo‘ldosh tasvirlari va ob-havo ma’lumotlari asosida paxta hosildorligini prognoz qiluvchi xizmat; fermerlarga obuna, hokimliklarga tahliliy hisobot».</p>","predict":{"q":"What is technological realism?","o":["Top: narrow AI function, data is available","Bottom: AGI is required","Zero: AI does not work in agriculture","Can only be done with LLM"],"a":0},"result":"Realizm yuqori","why":"Computer vision and predictive modeling are widely used around the world for such tasks, with key questions being data quality, adaptation to local conditions, and farmers' ability to pay."}]
+  [{"t":"«AGI-buxgalter»","task":"<p>Start-up: “AGI will appear by 2028, so we are already asking for investment in a fully autonomous system that replaces all accountants”.</p>","predict":{"q":"What is the main weak point?","o":["The business plan relies on an uncertain assumption","Accounting is not needed","The price is too low","There is no weak point at all"],"a":0},"result":"Relying on an uncertain assumption","why":"There is no scientific consensus on AGI timelines. A sensible plan creates value with narrow AI that works today (document recognition, error detection) and expands as the technology develops."},
+   {"t":"Agro-prognoz","task":"<p>Start-up: “A service forecasting cotton yield from satellite images and weather data; subscriptions for farmers, analytical reports for regional administrations”.</p>","predict":{"q":"How technologically realistic is it?","o":["High: a narrow AI task, data are available","Low: AGI is needed","Zero: AI does not work in agriculture","It can only be done with an LLM"],"a":0},"result":"Realizm yuqori","why":"Computer vision and forecasting models are widely used for such tasks around the world. The main questions are data quality, adaptation to local conditions and farmers’ ability to pay."}]
   </script></div>
 </section>
 
@@ -986,23 +986,23 @@ code{color:var(--accent)}
     <div><span class="e">🏛</span><b>As a civil servant</b>Training people and building digital infrastructure are the key to reaching the top row of the 2035 scenarios.</div>
   </div>
   <div class="w-order" data-title="Stages of scenario analysis" data-desc="Put the stages of preparing a scenario research project in order."><script type="application/json">
-  ["Identify the research question and time horizon (e.g., 2035).","Gathering the main motivating factors","Select the two most important and least obvious factors","Constructing four scenarios on a 2x2 matrix","Write consequences and metrics for each scenario","Recommend measures that are useful in any scenario"]
+  ["Define the research question and time horizon (for example, 2035)","Collect the main driving factors","Choose the two most important and most uncertain factors","Build four scenarios in a 2×2 matrix","Write the consequences and indicators for each scenario","Recommend measures that are useful in any scenario"]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 14"><script type="application/json">
-  [{"q":"Gallyutsinatsiya nima?","o":["Whether the model generates false data in a trusted tone","Slow model running","Whether the context window is full","Whether the model is connected to the Internet"],"a":0,"e":"Facts, sources and figures are the most dangerous frontier."},
-   {"q":"What does Science section mean?","o":["Last date the model was trained","Number of model parameters","Context window size","Model error rate"],"a":0,"e":"What happens after that, the model doesn't know without additional tools."},
-   {"q":"The economic meaning of the laws of scaling is close to what principle?","o":["Decreasing marginal efficiency","Talab qonuni","Quantitative theory of money","Mutlaq ustunlik"],"a":0,"e":"Each additional resource is a lesser improvement over the previous one."},
-   {"q":"What did the Chinchilla Study (2022) conclude?","o":["The parameter and the data must be balanced in a given computation (~20 tokens/parameter)","Just increase the parameters","Unimportant data size","Small models are always bad"],"a":0,"e":"A lot of the big models have been trained with little training."},
-   {"q":"What is an information wall?","o":["Limited supply of high-quality open source content","A firewall in a database","Context window boundary","Physical wall of the data center"],"a":0,"e":"But with more data, the zoom is limited."},
-   {"q":"Which of the following is a resource barrier?","o":["Energy consumption of data centers","Gallyutsinatsiya","Tyuring testi","Neyro-simvolik yondashuv"],"a":0,"e":"Energy, chips and data resource barriers."},
-   {"q":"What's the main difference between AI and pure AI?","o":["Able to learn and perform a wide range of new tasks","Only able to play chess","Tezroq hisoblashi","Internetga ulanganligi"],"a":0,"e":"Generalization and adaptability to new fields are the main criteria."},
-   {"q":"What does John Searle's \"Chinatown\" experiment aim to show?","o":["Working with signs is not about understanding the meaning","The machine cannot learn Chinese","The circuit test is perfect","The AI is making mistakes in translation"],"a":0,"e":"The philosophical argument that syntax is not equal to semantics ."},
-   {"q":"What is the Moravec paradox?","o":["Sensor-motor tasks that are easy for humans are hard for machines","Machines are always smarter than humans","Robotlar arzonlashmoqda","Chess is difficult for the machine"],"a":0,"e":"Walking, grasping, cognition -- these are some of the most challenging things a machine can do."},
-   {"q":"In a 2x2 matrix scenario, which arrow would the country be most likely to form?","o":["Readiness of the institutions (education, law, infrastructure)","The pace of global AI technology development","Both complete","Hech birini"],"a":0,"e":"Texnologiya global omil; institutlar — milliy siyosat sohasi."}]
+  [{"q":"What is hallucination?","o":["A model producing false information in a confident tone","The model working slowly","The context window filling up","The model connecting to the Internet"],"a":0,"e":"Made-up facts, sources and figures are the most dangerous limit."},
+   {"q":"What does “knowledge cutoff” mean?","o":["The last date of the data the model was trained on","The number of model parameters","The size of the context window","The model’s error rate"],"a":0,"e":"Without an extra tool the model does not know later events."},
+   {"q":"Which principle is the economic meaning of scaling laws close to?","o":["Diminishing marginal returns","The law of demand","The quantity theory of money","Absolute advantage"],"a":0,"e":"Each additional resource gives less improvement than the previous one."},
+   {"q":"What did the Chinchilla study (2022) conclude?","o":["For a given compute, parameters and data must be balanced (~20 tokens/parameter)","Just increasing the parameters is enough","The amount of data does not matter","Small models are always bad"],"a":0,"e":"Many large models turned out to have been trained on too little data."},
+   {"q":"What is the “data wall”?","o":["The limited stock of quality open human-written text","A security wall in a database","The limit of the context window","The physical wall of a data centre"],"a":0,"e":"The possibility of scaling up only with more data becomes limited."},
+   {"q":"Which of the following is a resource constraint?","o":["Energy consumption of data centres","Gallyutsinatsiya","Turing test","The neuro-symbolic approach"],"a":0,"e":"Energy, chips and data are resource constraints."},
+   {"q":"What is the main difference between AGI and narrow AI?","o":["The ability to learn and perform a wide range of new tasks","Being able only to play chess","That it calculates faster","That it is connected to the Internet"],"a":0,"e":"Generalising and adapting to new fields is the main criterion."},
+   {"q":"What is John Searle’s “Chinese room” experiment meant to show?","o":["That manipulating symbols is not the same as understanding meaning","That a machine cannot learn the Chinese language","That the Turing test is a flawless test","That AI makes mistakes when translating"],"a":0,"e":"The philosophical argument that syntax is not the same as semantics."},
+   {"q":"What does Moravec’s paradox mean?","o":["Sensorimotor tasks easy for humans are hard for machines","A machine is always more intelligent than a human","Robots are becoming cheaper","Chess is difficult for a machine"],"a":0,"e":"Walking, grasping and perception are among the hardest tasks for a machine."},
+   {"q":"In a 2×2 scenario matrix, which axis can a country itself shape more?","o":["Institutional readiness (education, law, infrastructure)","The pace of global AI technology development","Both of them completely","Neither one"],"a":0,"e":"Technology is a global factor; institutions are a matter of national policy."}]
   </script></div>
 </section>
 
@@ -1032,7 +1032,7 @@ code{color:var(--accent)}
     <li>Prepare a scenario research project “Artificial intelligence in the economy of 2035” for the field in your variant: a 2×2 matrix, the consequences of each scenario, indicators to watch and 3 recommendations that are “useful in any scenario”. Test one startup idea for your field in the pitch builder from the lesson and attach the result.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment: the field for the scenario study"><script type="application/json">
-  ["Banking system and microfinance","Agriculture (cotton and grain)","Export of horticulture and fruits and vegetables","Retail and marketplaces","Logistics and freight transport","To‘qimachilik sanoati","Tourism and hotel business","Soliq ma’muriyati","Oliy ta’lim","Health services","Davlat xizmatlari (my.gov.uz kabi platformalar)","Energy and utilities"]
+  ["Banking system and microfinance","Agriculture (cotton and grain growing)","Horticulture and fruit and vegetable exports","Retail and marketplaces","Logistics and freight transport","Textile industry","Tourism and hotel business","Tax administration","Higher education","Healthcare services","Public services (platforms such as my.gov.uz)","Energy and utility services"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1376,7 +1376,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">Experiments</span><span class="w-title">'+esc(w.dataset.title||'Try it and explain')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'Run each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All your marks are saved in this browser.';
+  desc.innerHTML=w.dataset.desc||'Carry out each experiment in the program: first <b>predict</b> the result, then <b>observe</b>, then open the <b>explanation</b> and write your own conclusion. All marks are saved in this browser.';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">Expand all</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

@@ -621,7 +621,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/iqtisodiyotda-akt/2_Amaliy_mashgulotlar/03_Tarmoqli_texnologiyalari_va_Internet_xizmatlari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/iqtisodiyotda-akt/en/2_Amaliy_mashgulotlar/03_Tarmoqli_texnologiyalari_va_Internet_xizmatlari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/iqtisodiyotda-akt/ru/2_Amaliy_mashgulotlar/03_Tarmoqli_texnologiyalari_va_Internet_xizmatlari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/iqtisodiyotda-akt/zh/2_Amaliy_mashgulotlar/03_Tarmoqli_texnologiyalari_va_Internet_xizmatlari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/iqtisodiyotda-akt/2_Amaliy_mashgulotlar/03_Tarmoqli_texnologiyalari_va_Internet_xizmatlari.html">
 </head>
 <body data-prog="iakt">
-<script type="application/json" id="lesson-meta">{"id": "A03", "kind": "amaliy", "num": 3, "prog": "iakt", "title": "网络技术与互联网服务", "lead": "今天你是办公室的“网络急救员”：用终端命令（ipconfig、ping、nslookup、tracert）检查网络，选择拓扑并计算线缆数量，确定文件上传时间，编写分析 URL 和 IP 地址的程序，并在 boss level 中编制分支机构网络的预算。", "duration": "2 个学时（80 分钟）", "goals": ["通过读取ipconfig、ping、nslookup、tracert命令的结果判断网络故障", "根据实际情况选择网络类型和拓扑，并计算网线数量", "考虑位与字节的区别，计算数据传输时间", "编写小程序，拆分并检查URL和IPv4地址", "将互联网服务与协议对应起来", "编制小型企业网络的设备预算"], "plan": ["网络技术与互联网服务"], "file": "03_Tarmoqli_texnologiyalari_va_Internet_xizmatlari.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A03", "kind": "amaliy", "num": 3, "prog": "iakt", "title": "网络技术与互联网服务", "lead": "今天你是办公室的“网络急救员”：用终端命令（ipconfig、ping、nslookup、tracert）检查网络，选择拓扑并计算线缆数量，确定文件上传时间，编写分析 URL 和 IP 地址的程序，并在 boss level 中编制分支机构网络的预算。", "duration": "2课时（80分钟）", "goals": ["通过读取ipconfig、ping、nslookup、tracert命令的结果判断网络故障", "根据实际情况选择网络类型和拓扑，并计算网线数量", "考虑位与字节的区别，计算数据传输时间", "编写小程序，拆分并检查URL和IPv4地址", "将互联网服务与协议对应起来", "编制小型企业网络的设备预算"], "plan": ["网络技术与互联网服务"], "file": "03_Tarmoqli_texnologiyalari_va_Internet_xizmatlari.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">₿</span><span>经济学中的信息通信技术与系统</span></a>
@@ -659,14 +659,14 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
-   {"t":"ipconfig","d":"Windows 命令：显示计算机的 IP 地址，网络口罩和主门 （在 Linux/macOS 上是 <code>ip addr</code> / <code>ifconfig</code>)."},
-   {"t":"ping","d":"它会发送一个小请求给鱼，然后检查它是否回复了以及时间 （ms） 是多少."},
-   {"t":"nslookup","d":"请求域名的 IP 地址."},
-   {"t":"tracert","d":"显示包到达目的地的路由器 （在Linux上） <code>traceroute</code>)."},
-   {"t":"主网关 （默认网关）","d":"局域网的出口通常是办公室路由器的地址."},
-   {"t":"Xususiy IP-manzil","d":"Faqat lokal tarmoqda ishlatiladigan diapazonlar: 10.x.x.x, 172.16–31.x.x, 192.168.x.x."},
-   {"t":"Kechikish (latency)","d":"一个包的回路时间，毫秒 （ms）. 视频通话和在线支付都很重要."},
-   {"t":"端口 （通用端口）","d":"电缆插座.大多数常见的办公开关是8，16，24或48端口."}
+   {"t":"ipconfig","d":"Windows 命令：显示计算机的 IP 地址、子网掩码和默认网关（Linux/macOS 中为 <code>ip addr</code> / <code>ifconfig</code>）。"},
+   {"t":"ping","d":"向节点发送一个小请求，检查是否收到应答以及耗时多少（毫秒）。"},
+   {"t":"nslookup","d":"向 DNS 查询域名对应的 IP 地址。"},
+   {"t":"tracert","d":"显示数据包到达目标地址途经哪些路由器（Linux 中为 <code>traceroute</code>）。"},
+   {"t":"默认网关（default gateway）","d":"通往局域网外部的出口——通常是办公室路由器的地址。"},
+   {"t":"Xususiy IP-manzil","d":"仅在局域网内使用的地址段：10.x.x.x、172.16–31.x.x、192.168.x.x。"},
+   {"t":"延迟（latency）","d":"数据包往返时间，单位为毫秒（ms）。对视频通话和在线支付很重要。"},
+   {"t":"端口（交换机端口）","d":"插网线的接口。常见的办公交换机有 8、16、24 或 48 个端口。"}
   ]
   </script></div>
 </section>
@@ -684,10 +684,10 @@ code{color:var(--accent)}
   <div class="callout info"><span class="ct">你知道吗？</span><p>IPv4地址由32位组成，理论上共有2<sup>32</sup> ≈ 43亿个地址。由于联网设备数量早已远超此数，于是采用两种办法：办公室内部使用<b>私有地址</b>，由路由器将其“隐藏”在一个公网地址之后（NAT）；以及使用128位的<b>IPv6</b>地址（例如<code>2001:db8::1</code>）。因此，你在ipconfig中看到的<code>192.168.1.37</code>并不是你在互联网上的“外部”地址。</p></div>
   <div class="callout tip"><span class="ct">经济学者须知</span><p>对企业来说，网络是一项<b>基础设施支出</b>。做规划时，预算里除了设备价格，还要列入安装调试、每月网费、备用线路、维护和安全工具。今天的boss level正是这种预算的简化模型。</p></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
-  [{"s":"<code>192.168.5.20</code> — xususiy (lokal) IP-manzil.","a":true,"e":"192.168.x.x diapazoni xususiy tarmoqlar uchun ajratilgan."},
-   {"s":"<code>300.10.1.1</code> — to‘g‘ri IPv4 manzil.","a":false,"e":"每个数字都必须在0255之间，300是不可能的."},
-   {"s":"如果没有ping到门口，问题通常在于本地网络 （电缆，Wi-Fi，路由器）.","a":true,"e":"门是你最接近的路由器，如果你不能到达它，那就意味着你还没有进入互联网."},
-   {"s":"连接10台计算机需要45个电缆.","a":false,"e":"星球上的每台计算机都用一个电缆连接到交换机： 10个."}]
+  [{"s":"<code>192.168.5.20</code> — xususiy (lokal) IP-manzil.","a":true,"e":"192.168.x.x 地址段专供专用网络使用。"},
+   {"s":"<code>300.10.1.1</code> 是正确的 IPv4 地址。","a":false,"e":"每个数字必须在 0–255 之间，不可能是 300。"},
+   {"s":"如果 ping 不通网关，问题多半出在局域网内（网线、Wi‑Fi、路由器）。","a":true,"e":"网关是离你最近的路由器。连它都到不了，说明还远没到达互联网。"},
+   {"s":"用星形拓扑连接 10 台计算机需要 45 根网线。","a":false,"e":"星形结构中每台计算机用一根网线连到交换机：共 10 根。45 根是网状结构的数量。"}]
   </script></div>
 </section>
 
@@ -728,47 +728,47 @@ code{color:var(--accent)}
     var w=document.getElementById('a03-term'); if(!w) return;
     var sc=w.querySelector('.a03-sc'), inp=w.querySelector('input'), KEY='ia26:a03-term';
     var H={'192.168.1.1':{ip:'192.168.1.1',ms:2,hops:[]},'example.uz':{ip:'203.0.113.25',ms:18,hops:['192.168.1.1','10.20.0.1','198.51.100.1','203.0.113.1','203.0.113.25']},'www.example.uz':{ip:'203.0.113.25',ms:18,hops:['192.168.1.1','10.20.0.1','198.51.100.1','203.0.113.1','203.0.113.25']},'bank.example':{ip:'198.51.100.10',ms:24,hops:['192.168.1.1','10.20.0.1','198.51.100.1','198.51.100.10']},'ombor.lan':{ip:'192.168.1.50',down:true,hops:[]},'192.168.1.50':{ip:'192.168.1.50',down:true,hops:[]},'203.0.113.25':{ip:'203.0.113.25',ms:18,hops:['192.168.1.1','10.20.0.1','198.51.100.1','203.0.113.1','203.0.113.25']}};
-    var M=[['ipconfig','查找计算机的IP地址和网关 （ipconfig）'],['pinggw','给主网关发送ping'],['ns','example.uz domenining IP-manzilini DNS’dan so‘rang'],['pingex','example.uz saytiga ping yuboring'],['tr','example.uz gacha marshrutni kuzating (tracert)'],['pingom','ombor.lan serverini tekshiring']];
+    var M=[['ipconfig','查出计算机的 IP 地址和网关（ipconfig）'],['pinggw','向默认网关发送 ping'],['ns','向 DNS 查询域名 example.uz 的 IP 地址'],['pingex','对网站 example.uz 执行 ping'],['tr','跟踪到 example.uz 的路由 (tracert)'],['pingom','检查 ombor.lan 服务器']];
     var done={}; try{ done=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){}
     function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
     function out(t,c){ sc.insertAdjacentHTML('beforeend','<span class="'+(c||'')+'">'+esc(t)+'</span>\n'); sc.scrollTop=sc.scrollHeight; }
     function mark(k){ if(done[k]) return; done[k]=1; try{ localStorage.setItem(KEY,JSON.stringify(done)); }catch(e){} renderM(); }
-    function renderM(){ var n=0; w.querySelector('.a03-m').innerHTML=M.map(function(m,i){ if(done[m[0]]) n++; return '<li class="'+(done[m[0]]?'ok':'')+'">'+(i+1)+'. '+m[1]+'</li>'; }).join(''); w.querySelector('.a03-r').innerHTML=n===M.length?'🏆 Barcha missiyalar bajarildi! Tashxis: Internet va DNS ishlayapti, muammo — ombor.lan serverida. <span class="xp">+30 XP</span>':'Missiyalar: '+n+' / '+M.length; }
+    function renderM(){ var n=0; w.querySelector('.a03-m').innerHTML=M.map(function(m,i){ if(done[m[0]]) n++; return '<li class="'+(done[m[0]]?'ok':'')+'">'+(i+1)+'. '+m[1]+'</li>'; }).join(''); w.querySelector('.a03-r').innerHTML=n===M.length?'🏆 全部任务完成！诊断结果：互联网和 DNS 正常，问题出在 ombor.lan 服务器上。<span class="xp">+30 XP</span>':'任务： '+n+' / '+M.length; }
     function run(cmd){
       var c=cmd.trim(); if(!c) return; out('C:\\> '+c,'p');
       var a=c.split(/\s+/), k=a[0].toLowerCase(), t=(a[1]||'').toLowerCase(), h=H[t];
-      if(k==='help'){ out('Mavjud buyruqlar: ipconfig, ipconfig /all, ping <manzil>, nslookup <domen>, tracert <manzil>, cls\nTanish manzillar: 192.168.1.1, example.uz, bank.example, ombor.lan','c'); return; }
+      if(k==='help'){ out('可用命令：ipconfig、ipconfig /all、ping <manzil>、nslookup <domen>、tracert <manzil>、cls\n已知地址：192.168.1.1、example.uz、bank.example、ombor.lan','c'); return; }
       if(k==='cls'){ sc.innerHTML=''; return; }
-      if(k==='ipconfig'){ out('Windows IP Configuration\n\nWireless LAN adapter Wi-Fi:\n'+(t==='/all'?'   Physical Address. . . . . . . . . : 3C-52-82-1A-7F-09\n   DHCP Enabled. . . . . . . . . . . : Yes\n   DNS Servers . . . . . . . . . . . : 192.168.1.1\n':'')+'   IPv4 Address. . . . . . . . . . . : 192.168.1.37\n   Subnet Mask . . . . . . . . . . . : 255.255.255.0\n   Default Gateway . . . . . . . . . : 192.168.1.1'); out('// IPv4 — sizning lokal (xususiy) manzilingiz; Default Gateway — ofis routeri.','c'); mark('ipconfig'); return; }
+      if(k==='ipconfig'){ out('Windows IP Configuration\n\nWireless LAN adapter Wi-Fi:\n'+(t==='/all'?'   Physical Address. . . . . . . . . : 3C-52-82-1A-7F-09\n   DHCP Enabled. . . . . . . . . . . : Yes\n   DNS Servers . . . . . . . . . . . : 192.168.1.1\n':'')+'   IPv4 Address. . . . . . . . . . . : 192.168.1.37\n   Subnet Mask . . . . . . . . . . . : 255.255.255.0\n   Default Gateway . . . . . . . . . : 192.168.1.1'); out('// IPv4 是你的本地（专用）地址；Default Gateway 是办公室路由器。','c'); mark('ipconfig'); return; }
       if(k==='ping'){
-        if(!t){ out('Foydalanish: ping <manzil>','e'); return; }
-        if(!h){ out('Ping request could not find host '+a[1]+'. Please check the name and try again.','e'); out('// Bunday nom DNS’da topilmadi: nom xato yozilgan bo‘lishi mumkin.','c'); return; }
+        if(!t){ out('用法：ping <manzil>','e'); return; }
+        if(!h){ out('Ping request could not find host '+a[1]+'. Please check the name and try again.','e'); out('// DNS 中找不到这个名称：可能拼写有误。','c'); return; }
         out('Pinging '+a[1]+(h.ip!==t?' ['+h.ip+']':'')+' with 32 bytes of data:');
-        if(h.down){ out('Request timed out.\nRequest timed out.\nRequest timed out.\nRequest timed out.\n\nPing statistics for '+h.ip+':\n    Packets: Sent = 4, Received = 0, Lost = 4 (100% loss),','e'); out('// Javob yo‘q: qurilma o‘chiq, kabel uzilgan yoki u ping’ni bloklaydi.','c'); if(t==='ombor.lan'||t==='192.168.1.50') mark('pingom'); return; }
+        if(h.down){ out('Request timed out.\nRequest timed out.\nRequest timed out.\nRequest timed out.\n\nPing statistics for '+h.ip+':\n    Packets: Sent = 4, Received = 0, Lost = 4 (100% loss),','e'); out('// 没有应答：设备关机、网线断开，或它屏蔽了 ping。','c'); if(t==='ombor.lan'||t==='192.168.1.50') mark('pingom'); return; }
         var s=''; for(var i=0;i<4;i++) s+='Reply from '+h.ip+': bytes=32 time='+(h.ms+[0,1,0,2][i])+'ms TTL='+(h.hops.length?64-h.hops.length+1:64)+'\n';
         out(s+'\nPing statistics for '+h.ip+':\n    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),\nApproximate round trip times in milli-seconds:\n    Minimum = '+h.ms+'ms, Maximum = '+(h.ms+2)+'ms, Average = '+(h.ms+1)+'ms');
-        out('// 4 ta so‘rov — 4 ta javob: aloqa bor. time — kechikish.','c');
+        out('// 4 个请求，4 个应答：网络连通。time 表示时延。','c');
         if(t==='192.168.1.1') mark('pinggw'); if(t==='example.uz'||t==='www.example.uz') mark('pingex'); return; }
-      if(k==='nslookup'){ if(!t){ out('Foydalanish: nslookup <domen>','e'); return; } out('Server:  router.lan\nAddress:  192.168.1.1\n');
+      if(k==='nslookup'){ if(!t){ out('用法：nslookup <domen>','e'); return; } out('Server:  router.lan\nAddress:  192.168.1.1\n');
         if(!h||/^\d/.test(t)){ out('*** router.lan can\'t find '+a[1]+': Non-existent domain','e'); return; }
-        out('Name:    '+a[1]+'\nAddress:  '+h.ip); out('// DNS domen nomini IP-manzilga aylantirdi.','c'); if(t==='example.uz'||t==='www.example.uz') mark('ns'); return; }
+        out('Name:    '+a[1]+'\nAddress:  '+h.ip); out('// DNS 将域名解析成了 IP 地址。','c'); if(t==='example.uz'||t==='www.example.uz') mark('ns'); return; }
       if(k==='tracert'){ if(!h){ out('Unable to resolve target system name '+(a[1]||'')+'.','e'); return; } out('Tracing route to '+a[1]+' ['+h.ip+']\nover a maximum of 30 hops:\n');
-        if(h.down){ out('  1     *        *        *     Request timed out.\n  2     *        *        *     Request timed out.\n  3     *        *        *     Request timed out.','e'); out('// 192.168.1.50 siz bilan bir lokal tarmoqda (192.168.1.x), router kerak emas — lekin u umuman javob bermayapti: server o‘chiq yoki uning kabeli uzilgan.','c'); return; }
-        var r=''; h.hops.forEach(function(x,i){ var m=1+i*4; r+='  '+(i+1)+'    '+m+' ms    '+(m+1)+' ms    '+m+' ms  '+x+'\n'; }); out(r+'\nTrace complete.'); out('// Har bir qator — bitta marshrutizator («hop»). Birinchisi — ofis routeri.','c'); if(t==='example.uz'||t==='www.example.uz') mark('tr'); return; }
-      out('\''+a[0]+'\' is not recognized as an internal or external command.','e'); out('// help — buyruqlar ro‘yxati.','c');
+        if(h.down){ out('  1     *        *        *     Request timed out.\n  2     *        *        *     Request timed out.\n  3     *        *        *     Request timed out.','e'); out('// 192.168.1.50 与你处于同一局域网（192.168.1.x），无需路由器——但它完全没有应答：服务器已关机或网线断开。','c'); return; }
+        var r=''; h.hops.forEach(function(x,i){ var m=1+i*4; r+='  '+(i+1)+'    '+m+' ms    '+(m+1)+' ms    '+m+' ms  '+x+'\n'; }); out(r+'\nTrace complete.'); out('// 每一行是一台路由器（“跳”，hop）。第一台是办公室路由器。','c'); if(t==='example.uz'||t==='www.example.uz') mark('tr'); return; }
+      out('\''+a[0]+'\' is not recognized as an internal or external command.','e'); out('// help — 命令列表。','c');
     }
     function go(){ run(inp.value); inp.value=''; inp.focus(); }
     inp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); go(); } });
     w.querySelector('.a03-in button').addEventListener('click',go);
-    out('终端训练器. help 命令列表','c'); renderM();
+    out('终端模拟器。help — 命令列表。','c'); renderM();
   })();
   </script>
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="先说出结果"><script type="application/json">
-  [{"t":"错误拼写的名称","task":"<p>Terminalda yozing: <code>ping exmaple.uz</code> (harflar almashgan).</p>","predict":{"q":"Nima chiqadi?","o":["4 ta javob","Request timed out","could not find host","Sayt ochiladi"],"a":2},"result":"<code>Ping request could not find host…</code>","why":"这种域名在DNS中不存在. 这个名称没有被转换为IP地址. 网络鱼网站也会使用类似的名称."},
-   {"t":"O‘chiq server","task":"<p><code>tracert ombor.lan</code></p>","predict":{"q":"哪一个节点是答案？","o":["Hech biri","Faqat 192.168.1.1 (router)","Hammasi","Faqat server"],"a":0},"result":"没有任何所有行中的Request timed out.","why":"ombor.lan (192.168.1.50) kompyuteringiz bilan bitta lokal tarmoqda, paket unga router orqali emas, to‘g‘ridan-to‘g‘ri boradi. Shlyuzga ping ishlagani lokal tarmoq sog‘ligini ko‘rsatadi, demak muammo aynan serverda yoki uning kabelida."},
-   {"t":"位和字节","task":"<p>描述 50 Mbps. 我们下载一个 100 MB 的报告文件.</p>","predict":{"q":"在理想情况下，几秒钟？","o":["2 s","16 s","0,5 s","50 s"],"a":1},"result":"16 s","why":"100 MB × 8 = 800 Mbit; 800 / 50 = 16 s. Real hayotda biroz ko‘proq — protokol «xarajatlari» va tarmoq yuklamasi tufayli."}]
+  [{"t":"拼写错误的名称","task":"<p>在终端输入：<code>ping exmaple.uz</code>（字母顺序颠倒）。</p>","predict":{"q":"输出什么？","o":["收到 4 个应答","Request timed out","could not find host","网站会打开"],"a":2},"result":"<code>Ping request could not find host…</code>","why":"DNS 中没有这个域名——名称无法转换为 IP 地址。钓鱼网站使用的正是这类“形似”的名称。"},
+   {"t":"关机的服务器","task":"<p><code>tracert ombor.lan</code></p>","predict":{"q":"哪个节点会应答？","o":["Hech biri","只有 192.168.1.1（路由器）","全部","只有服务器"],"a":0},"result":"一个都不应答——每一行都是“Request timed out”。","why":"ombor.lan（192.168.1.50）与你的计算机处于同一局域网，数据包直接发给它，不经过路由器。ping 网关成功说明局域网正常，因此问题就出在服务器本身或它的网线上。"},
+   {"t":"比特与字节","task":"<p>套餐带宽为 50 Mbit/s。下载一个 100 MB 的报告文件。</p>","predict":{"q":"理想情况下需要多少秒？","o":["2 s","16 s","0,5 s","50 s"],"a":1},"result":"16 s","why":"100 MB × 8 = 800 Mbit；800 / 50 = 16 s。现实中会稍长一些——因为协议“开销”和网络负载。"}]
   </script></div>
 </section>
 
@@ -777,14 +777,14 @@ code{color:var(--accent)}
   <p class="lead-p">共8道任务：分类、排序和4个Python程序（<b>🧪 检查</b>用测试评判）。<code>input()</code>不要写提示文字。</p>
 
   <div class="w-match" data-title="1. 网络类型及实例"><script type="application/json">
-  [["PAN","通过智能手机和蓝牙连接的智能手表"],["LAN","一个办公室20台计算机和打印机"],["MAN","连接全市银行机的光学网络"],["WAN","连接各省分公司与总部的网络"],["Intranet","内部HR门户只有员工可以访问"],["Extranet","经销商可以查看订单的状态"]]
+  [["PAN","通过蓝牙连接的智能手机和智能手表"],["LAN","同一办公室内的 20 台电脑和打印机"],["MAN","连接全市各处自动取款机的光纤网络"],["WAN","连接各州分支机构与总部的网络"],["Intranet","仅供员工访问的内部人事门户"],["Extranet","经销商查看订单状态的门户"]]
   </script></div>
 
   <div class="w-quiz" data-title="2. 选择拓扑结构"><script type="application/json">
-  [{"q":"小办公室：需要12台电脑， 便宜且易于扩展的解决方案.","o":["Yulduz (kommutator)","To‘liq mesh","Halqa","每个单独的互联网"],"a":0,"e":"Eng keng tarqalgan ofis topologiyasi; kabel soni = kompyuterlar soni."},
-   {"q":"支付处理中心的四个主服务器：连接中断不应导致服务停止.","o":["全连接（mesh）","Shina","星，一个交换机","Daisy-chain"],"a":0,"e":"对于较少的重要节点 ，网格可以提高可靠性 （4个节点6个连接）."},
-   {"q":"恒星拓的主要危险是什么？","o":["中央交换机 唯一故障点","有太多电缆","无法连接计算机","速度太低了"],"a":0,"e":"因此，重要办公室会设置备用交换机或第二通道."},
-   {"q":"六个节点的环，有两个线在不同的位置断开了.","o":["网络可以分为两部分","什么都不会改变","仅关闭一个计算机","Tezlik oshadi"],"a":0,"e":"环只能承受一次断裂，而两次断裂则不会."}]
+  [{"q":"小型办公室：12 台电脑，需要便宜且易于扩展的方案。","o":["星形（交换机）","全网状结构","环形","每台各接一条互联网线路"],"a":0,"e":"办公室最常见的拓扑结构；网线数 = 电脑数。"},
+   {"q":"支付处理中心的 4 台主服务器：即使一条链路中断，服务也不能停。","o":["全连接（mesh）","Shina","单交换机星形结构","Daisy-chain"],"a":0,"e":"对少量关键节点，网状结构能提高可靠性（4 个节点——6 条链路）。"},
+   {"q":"星形拓扑的主要风险是什么？","o":["中心交换机是单一故障点","网线用量太多","无法增加电脑","速度非常慢"],"a":0,"e":"因此重要的办公场所会配备备用交换机或第二条链路。"},
+   {"q":"6 个节点的环形网络中，网线有两处断开。结果会怎样？","o":["网络可能分裂成两部分","什么都不会改变","只有一台电脑断开","速度会提高"],"a":0,"e":"环形网络能承受一处断裂，两处则不行。"}]
   </script></div>
 
   <div class="w-py" id="py-1" data-title="3. 文件传输时间" data-desc="输入文件大小（MB）和信道速率（Mbit/s）（可为小数）。输出“Vaqt: X s”（保留1位小数）。公式：大小 × 8 / 速率。" data-stdin="800\n100">
@@ -819,7 +819,7 @@ else:
   </script></div>
 
   <div class="w-order" data-title="5. 打开网站的过程" data-desc="在浏览器中输入https://www.example.uz并按Enter后会经历哪些步骤？请按正确顺序排列。"><script type="application/json">
-  ["Brauzer DNS’dan www.example.uz ning IP-manzilini so‘raydi","与服务器建立 TCP 连接","通过 TLS （HTTPS） 来进行加密的连接","浏览器发送一个 HTTP 请求： GET /","服务器返回 HTML 页面和文件作为响应","浏览器可以染页面"]
+  ["浏览器向 DNS 查询 www.example.uz 的 IP 地址","与服务器建立 TCP 连接","通过 TLS 协商加密通信（HTTPS）","浏览器发送 HTTP 请求：GET /","服务器返回 HTML 页面和文件作为响应","浏览器绘制（渲染）页面"]
   </script></div>
 
   <div class="w-py" id="py-3" data-title="6. URL的组成部分" data-desc="输入完整URL。输出三行：“Protokol: …”、“Domen: …”、“Yo‘l: …”。路径是域名之后、? 和 # 之前的部分；没有路径时输出“/”。" data-stdin="https://www.example.uz/katalog/telefonlar?narx=max">
@@ -864,7 +864,7 @@ else:
   </script></div>
 
   <div class="w-match" data-title="8. 互联网服务与协议"><script type="application/json">
-  [["打开加密的网页","HTTPS"],["发送电子邮件","SMTP"],["在服务器上同步阅读邮件","IMAP"],["将域名转换为 IP 地址","DNS"],["将大型文件上传到服务器","FTP / SFTP"],["在线电话","VoIP"]]
+  [["以加密方式打开网页","HTTPS"],["发送电子邮件","SMTP"],["在服务器上同步阅读邮箱中的邮件","IMAP"],["将域名转换为 IP 地址","DNS"],["向服务器上传大文件","FTP / SFTP"],["通过互联网打电话","VoIP"]]
   </script></div>
 </section>
 
@@ -921,11 +921,11 @@ print(f"Jami: {jami} so‘m")
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"哪个命令将显示计算机的IP地址和网关 （Windows）？","o":["ipconfig","ping","tracert","nslookup"],"a":0,"e":"ipconfig 网络设置"},
-   {"q":"<code>ping ombor.lan</code>: «Lost = 4 (100% loss)». Eng to‘g‘ri xulosa?","o":["服务器没有响应 开放或关闭","DNS ishlamayapti","网速低","Hammasi joyida"],"a":0,"e":"名称已转换为IP （提供了地址），但设备没有回复."},
-   {"q":"理想情况下，在40 Mbps的频道上下载200 MB文件需要多少秒？","o":["40 s","5 s","8 s","25 s"],"a":0,"e":"200 × 8 / 40 = 40 s."},
-   {"q":"哪个地址是私有 （本地）？","o":["172.18.0.9","172.40.0.9","203.0.113.9","8.8.4.4"],"a":0,"e":"172.16.0.0–172.31.255.255 xususiy diapazon."},
-   {"q":"在一个7节点网格拓中，有多少连接线？","o":["21","49","42","7"],"a":0,"e":"7·6/2 = 21."}]
+  [{"q":"哪个命令显示计算机的 IP 地址和网关（Windows）？","o":["ipconfig","ping","tracert","nslookup"],"a":0,"e":"ipconfig——网络配置。"},
+   {"q":"<code>ping ombor.lan</code>：“Lost = 4 (100% loss)”。最正确的结论是？","o":["服务器没有应答——已关机或断开","DNS ishlamayapti","网速低","一切正常"],"a":0,"e":"名称已解析为 IP（地址已显示），但设备没有应答。"},
+   {"q":"理想情况下，在 40 Mbit/s 的线路上下载 200 MB 的文件需要多少秒？","o":["40 s","5 s","8 s","25 s"],"a":0,"e":"200 × 8 / 40 = 40 s."},
+   {"q":"哪个地址是专用（本地）地址？","o":["172.18.0.9","172.40.0.9","203.0.113.9","8.8.4.4"],"a":0,"e":"172.16.0.0–172.31.255.255 是私有地址段。"},
+   {"q":"7 个节点的网状拓扑中有多少条通信链路？","o":["21","49","42","7"],"a":0,"e":"7·6/2 = 21."}]
   </script></div>
 </section>
 
@@ -948,7 +948,7 @@ print(f"Jami: {jami} so‘m")
   <p>课程大纲中的自主学习任务（6 学时）：<b>“研究计算机网络在经济中的应用。任务：1. 比较 LAN、MAN、WAN 和互联网的概念。2. 用示意图展示计算机网络的主要组成部分。3. 至少列出 10 种互联网服务。4. 把它们在经济中的应用填入表格。5. 为所选企业设计‘互联网基础设施’模型。6. 至少指出 5 种网络安全威胁并写出预防措施。”</b></p>
   <p>实践课个人题目：在第5项之外，按照今天boss level的规则为你的企业网络编制一份<b>模拟预算</b>（用Excel，带公式），并对在自己电脑上运行<code>ipconfig</code>、<code>ping</code>、<code>tracert</code>的结果截图进行说明。</p>
   <div class="w-variant" data-title="个人任务：企业"><script type="application/json">
-  ["药房网络 （4个药房，中央仓库）.","餐厅 （大厅，厨房和配送部门）.","汽车站 （收银室，调度处，行政）.","健身俱乐部 （接待室，3个房间，通过移动应用程序注册）","出版社 （编辑部，设计部门，印刷厂）.","建设公司 （办公室和3个建筑场地）","咖啡馆和烤肉店 （5个点）","私立学校 （12 班，计算机室，行政）.","面包厂 （工厂，实验室，销售部门）.","运输公司 （办公室，车库，15辆汽车）","呼叫中心 （40名操作员，班次工作）.","房地产代理 （2个办公室，移动代理）."]
+  ["连锁药房（4 家药房、一个中央仓库）。","餐厅（大堂、厨房、外卖部门）。","长途汽车站（售票厅、调度室、管理部门）。","健身俱乐部（前台、3 个训练厅、通过手机应用预约）。","出版社（编辑部、设计部、印刷厂）。","建筑公司（办公室和 3 个施工现场）。","连锁咖啡烘焙店（5 个门店）。","私立学校（12 个班级、计算机房、行政部门）。","面包厂（车间、化验室、销售部门）。","货运公司（办公室、车库、15 辆车）。","呼叫中心（40 名话务员，轮班工作）。","房地产中介（2 个办公室、外勤经纪人）。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1144,7 +1144,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1158,7 +1158,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1290,7 +1290,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

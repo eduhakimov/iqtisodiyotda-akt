@@ -621,7 +621,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/iqtisodiyotda-akt/1_Maruza_darslari/10_Suniy_intellekt_rivojlanish_paradigmasida_katta_modellarning.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/iqtisodiyotda-akt/en/1_Maruza_darslari/10_Suniy_intellekt_rivojlanish_paradigmasida_katta_modellarning.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/iqtisodiyotda-akt/ru/1_Maruza_darslari/10_Suniy_intellekt_rivojlanish_paradigmasida_katta_modellarning.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/iqtisodiyotda-akt/zh/1_Maruza_darslari/10_Suniy_intellekt_rivojlanish_paradigmasida_katta_modellarning.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/iqtisodiyotda-akt/1_Maruza_darslari/10_Suniy_intellekt_rivojlanish_paradigmasida_katta_modellarning.html">
 </head>
 <body data-prog="iakt">
-<script type="application/json" id="lesson-meta">{"id": "M10", "kind": "maruza", "num": 10, "prog": "iakt", "title": "大模型在人工智能发展范式中的作用", "lead": "银行柜员在回复客户来信，会计在一份 40 页的合同里找关键条款，营销人员在为 Instagram 准备 10 版广告文案。如今有一种技术能在所有这些工作中帮忙——<b>大语言模型</b>（LLM）。本课中，你将了解它们是怎样“思考”的（实际上是怎样预测下一个词的）、为什么正是它们开启了人工智能的新时代，以及经济学者如何正确使用它们。", "duration": "2 个学时（80 分钟）", "goals": ["解释大模型（large model、foundation model）的概念及其与传统机器学习模型的区别", "用简单例子说明 token、参数、预训练（pre-training）和预测下一个 token 的思想", "借助示意图解释 Transformer 架构和“注意力”（attention）机制的总体工作原理", "依次说出大模型发展的主要阶段（从 2017 年至今）", "以经济任务为例展示大模型的技术成果（上下文学习、指令调优、多模态、RAG、智能体）", "编写清晰、可核查且安全的提示词，并批判性地评价模型的回答"], "plan": ["大模型的主要特性与技术发展路径", "大模型的主要技术成果"], "file": "10_Suniy_intellekt_rivojlanish_paradigmasida_katta_modellarning.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M10", "kind": "maruza", "num": 10, "prog": "iakt", "title": "大模型在人工智能发展范式中的作用", "lead": "银行柜员在回复客户来信，会计在一份 40 页的合同里找关键条款，营销人员在为 Instagram 准备 10 版广告文案。如今有一种技术能在所有这些工作中帮忙——<b>大语言模型</b>（LLM）。本课中，你将了解它们是怎样“思考”的（实际上是怎样预测下一个词的）、为什么正是它们开启了人工智能的新时代，以及经济学者如何正确使用它们。", "duration": "2课时（80分钟）", "goals": ["解释大模型（large model、foundation model）的概念及其与传统机器学习模型的区别", "用简单例子说明 token、参数、预训练（pre-training）和预测下一个 token 的思想", "借助示意图解释 Transformer 架构和“注意力”（attention）机制的总体工作原理", "依次说出大模型发展的主要阶段（从 2017 年至今）", "以经济任务为例展示大模型的技术成果（上下文学习、指令调优、多模态、RAG、智能体）", "编写清晰、可核查且安全的提示词，并批判性地评价模型的回答"], "plan": ["大模型的主要特性与技术发展路径", "大模型的主要技术成果"], "file": "10_Suniy_intellekt_rivojlanish_paradigmasida_katta_modellarning.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">₿</span><span>经济学中的信息通信技术与系统</span></a>
@@ -660,16 +660,16 @@ code{color:var(--accent)}
   <p class="lead-p">先自己回想这个术语的含义，再点击卡片核对。</p>
   <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
-   {"t":"大型模型 （large model）","d":"一个神经网络被训练在大量的数据中.一个模型可以执行许多不同的任务."},
-   {"t":"大型语言模型 （LLM）","d":"大型语言模型 大型文字模型：理解和延续文本 （编写回复，翻译，结论）."},
-   {"t":"基础模型 （foundation model）","d":"这是一个可以在广泛的数据中学习，然后适应多种任务的模型. ATAMA于2021年由斯坦福大学的研究人员推出."},
-   {"t":"Token","d":"模型所使用的文本部分：单词，字段或符号. 经济学这个词可以被分为多个代币."},
-   {"t":"Parametr","d":"现在，我们可以说神经网络中的训练重量是几十亿个."},
-   {"t":"前期培训 （pre-training）","d":"训练模型在一个庞大的文本库中预测下一个代币的阶段. 不需要标记."},
-   {"t":"Transformer","d":"2017年推出的一种神经网络架构，它以注意力机制为核心，几乎所有现代的LLM都基于此."},
-   {"t":"Prompt","d":"提示符是指导模型或向模型发送的问题.答案的质量在很大程度上取决于提示符的准确性."},
-   {"t":"Gallyutsinatsiya","d":"模型在可靠的语调中创建错误或虚构的信息 （例如不存在的法律条款）."},
-   {"t":"RAG","d":"在输入答案之前，Retrieval-Augmented Generation 模型会从可信的文档中查找并依赖相关信息."}
+   {"t":"大模型（large model）","d":"参数极多、在海量数据上预训练的神经网络。一个模型可以完成许多不同任务。"},
+   {"t":"大语言模型（LLM）","d":"Large Language Model——处理文本的大模型：理解并续写文本（撰写回答、翻译、作出推论）。"},
+   {"t":"基础模型（foundation model）","d":"在广泛数据上训练后再适配多种任务的模型。该术语由斯坦福大学研究者于2021年推广开来。"},
+   {"t":"Token","d":"模型处理的文本片段：单词、词的一部分或符号。“Iqtisodiyot”一词可能被切分为多个token。"},
+   {"t":"参数","d":"神经网络内部在训练中调整的数值（权重）。现代大模型中有数十亿个。"},
+   {"t":"预训练（pre-training）","d":"用海量文本训练模型完成“预测下一个token”任务的阶段。无需标注。"},
+   {"t":"Transformer","d":"2017年提出的神经网络架构，核心是“注意力”（attention）机制。几乎所有现代LLM都以它为基础。"},
+   {"t":"Prompt","d":"给模型的指令或问题文本。回答质量很大程度上取决于提示词是否准确。"},
+   {"t":"Gallyutsinatsiya","d":"模型以肯定的语气编造错误或虚构的信息（例如并不存在的法律条款）。"},
+   {"t":"RAG","d":"Retrieval-Augmented Generation——模型作答前先从可信文档库中检索相关片段并以其为依据。"}
   ]
   </script></div>
 </section>
@@ -758,12 +758,12 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m10-nt'); if(!w) return;
     var D=[
-      {ctx:'中央银行基本利率',c:[[' o‘zgarishsiz qoldirdi',3.1],[' pasaytirdi',2.5],[' oshirdi',2.3],[' ko‘rib chiqdi',1.4],[' bekor qildi',-0.6],[' sotib oldi',-1.8],[' banan',-3.5]],
-       nxt:{' o‘zgarishsiz qoldirdi':[[' .',3],[', chunki',2.4],[' va inflyatsiya',1.2],[' 🎉',-1.5]],' pasaytirdi':[[' .',2.8],[', bu kreditlarni',2.2],[' va',1.5],[' osmonga',-2.2]],' oshirdi':[[' .',2.8],[', inflyatsiyani',2.3],[' va',1.4],[' qo‘shiq aytdi',-2.5]]}},
-      {ctx:'店内销售额与上个月相比',c:[[' oshdi',3.0],[' kamaydi',2.6],[' barqaror qoldi',1.8],[' 增长了两倍',0.4],[' uchib ketdi',-1.9],[' mushuk',-3.6]],
-       nxt:{' oshdi':[[' .',2.9],[', asosan',2.4],[' va foyda',1.6],[' tushdi',-2.6]],' kamaydi':[[' .',2.9],[', sababi',2.5],[' va',1.4],[' oshdi',-2.4]]}},
-      {ctx:'回复客户： 尊敬的客户，您的请求',c:[[' qabul qilindi',3.3],[' ko‘rib chiqilmoqda',2.7],[' rad etildi',1.2],[' 已完成',1.6],[' yo‘qoldi',-1.2],[' juda kulgili',-2.8]],
-       nxt:{' qabul qilindi':[[' .',2.8],[' 3个工作日',2.3],[', rahmat',1.9],[' lekin bilmaymiz',-1.8]],' ko‘rib chiqilmoqda':[[' .',2.8],[', natija haqida',2.4],[' va',1.2],[' balki',-0.8]]}}
+      {ctx:'中央银行将基准利率',c:[[' 维持不变',3.1],[' pasaytirdi',2.5],[' oshirdi',2.3],[' 进行了审议',1.4],[' 取消了',-0.6],[' 买了',-1.8],[' banan',-3.5]],
+       nxt:{' 维持不变':[[' .',3],['，因为',2.4],[' 和通货膨胀',1.2],[' 🎉',-1.5]],' pasaytirdi':[[' .',2.8],[', bu kreditlarni',2.2],[' va',1.5],[' osmonga',-2.2]],' oshirdi':[[' .',2.8],[', inflyatsiyani',2.3],[' va',1.4],[' 唱了一首歌',-2.5]]}},
+      {ctx:'与上月相比，商店的销售额',c:[[' oshdi',3.0],[' kamaydi',2.6],[' 保持稳定',1.8],[' 翻了一番',0.4],[' 飞走了',-1.9],[' mushuk',-3.6]],
+       nxt:{' oshdi':[[' .',2.9],[', asosan',2.4],[' 和利润',1.6],[' tushdi',-2.6]],' kamaydi':[[' .',2.9],['，原因是',2.5],[' va',1.4],[' oshdi',-2.4]]}},
+      {ctx:'客户回复：尊敬的客户，您的申请',c:[[' 已被接受',3.3],[' 正在审核中',2.7],[' 已被拒绝',1.2],[' 已完成',1.6],[' 丢失了',-1.2],[' 非常好笑',-2.8]],
+       nxt:{' 已被接受':[[' .',2.8],[' 和3个工作日',2.3],['，谢谢',1.9],[' 但我们不知道',-1.8]],' 正在审核中':[[' .',2.8],['，关于结果',2.4],[' va',1.2],[' 也许',-0.8]]}}
     ];
     var sel=w.querySelector('select'), sl=w.querySelector('input[type=range]'), ctx=w.querySelector('.m10-ctx'), bars=w.querySelector('.m10-bars'), tv=w.querySelector('.m10-tv'), note=w.querySelector('.m10-note');
     var cur, added, cand, last=-1;
@@ -772,7 +772,7 @@ code{color:var(--accent)}
     function draw(){
       var T=parseFloat(sl.value); tv.textContent=T.toFixed(1);
       ctx.innerHTML=esc(cur.ctx)+added.map(function(a){return '<i>'+esc(a)+'</i>';}).join('');
-      if(!cand){bars.innerHTML='<p style="margin:6px 0;color:var(--text-2)">在此模拟中，已没有继续的选项了. 点击  从下方或选择其他文本.</p>';return;}
+      if(!cand){bars.innerHTML='<p style="margin:6px 0;color:var(--text-2)">本模拟的续写选项已用完。请点击“重新开始”或选择其他文本。</p>';return;}
       var p=soft(cand,T), h='';
       cand.forEach(function(x,i){h+='<div class="m10-bar'+(i===last?' sel':'')+'"><span class="t">'+esc(x[0])+'</span><span class="b"><span style="width:'+(p[i]*100).toFixed(1)+'%"></span></span><span class="p">'+(p[i]*100).toFixed(1)+'%</span></div>';});
       bars.innerHTML=h;
@@ -781,7 +781,7 @@ code{color:var(--accent)}
     function pick(i){
       var tok=cand[i][0], pr=soft(cand,parseFloat(sl.value))[i]; last=i; added.push(tok);
       var weird=cand[i][1]<0;
-      note.innerHTML='Tanlandi: <b>'+esc(tok)+'</b> (ehtimoli '+(pr*100).toFixed(1)+'%). '+(weird?'这是一个不合逻辑的连续过程.在高温下，模型会选择一些不太可能的代码：文本是"有创意"，但不可靠.':'模型选择了一个可能的延续.');
+      note.innerHTML='Tanlandi: <b>'+esc(tok)+'</b> (ehtimoli '+(pr*100).toFixed(1)+'%). '+(weird?'⚠ 这是不合逻辑的续写。温度高时模型也会选择低概率token：文本“有创意”但不可靠。':'模型选择了概率较高的续写。');
       var n=cur.nxt&&added.length===1?cur.nxt[tok]:null; cand=n||null; if(!n) last=-1; else last=-1; draw();
     }
     w.querySelector('.m10-samp').addEventListener('click',function(){if(!cand)return;var p=soft(cand,parseFloat(sl.value)),r=Math.random(),a=0;for(var i=0;i<p.length;i++){a+=p[i];if(r<=a){pick(i);return;}}pick(p.length-1);});
@@ -826,7 +826,7 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-order" data-title="请排列步骤" data-desc="将大模型发展中的事件按时间顺序排列。"><script type="application/json">
-  ["用矢量表示词 （word2vec）","提供了变压器架构","BERT和GPT-1：预先培训 + 调整","GPT-3：通过实例学习 （few-shot）","ChatGPT： 聊天界面向大众发布","多模和代理系统"]
+  ["用向量表示词语（word2vec）","Transformer架构被提出","BERT与GPT-1：预训练 + 适配","GPT-3：通过示例学习（few-shot）","ChatGPT：对话界面走向大众","多模态与智能体系统"]
   </script></div>
 
   <h3>大模型的主要特性</h3>
@@ -843,11 +843,11 @@ code{color:var(--accent)}
   </div>
 
   <div class="w-tf" data-title="快速检测：主题 10.1"><script type="application/json">
-  [{"s":"每次输入答案时，大语言模型都会根据概率选择下一个代码.","a":true,"e":"这就是LLM的基本原理：自动回归，即代币对代币生成."},
-   {"s":"变压器的架构是在2022年与ChatGPT一起出现的.","a":false,"e":"变形金刚是2017年推出的，而ChatGPT则是在2022年底发布的."},
-   {"s":"为了进行预训练，人们必须手动标记每一段文字.","a":false,"e":"预先训练是一种自我监督的方法：下面的标记来自文本本身."},
-   {"s":"当温度低时，模型的反应会更稳定和可预测.","a":true,"e":"在低温时，最可能的代币占据主导地位. 建议在计算和正式文本中使用较低温度."},
-   {"s":"大型模型的知识自动更新，","a":false,"e":"模型重量在训练后不会变化.需要进行新数据搜索 （RAG） 或重新训练."}]
+  [{"s":"大语言模型在撰写回答时，每次都根据概率选择下一个token。","a":true,"e":"这是LLM的基本工作原理：自回归，即逐个token生成。"},
+   {"s":"Transformer架构是2022年与ChatGPT一起出现的。","a":false,"e":"Transformer于2017年提出。ChatGPT在2022年底发布，以Transformer为基础。"},
+   {"s":"预训练阶段必须由人工逐一标注每段文本。","a":false,"e":"预训练是自监督（self-supervised）方法：“下一个token”取自文本本身。"},
+   {"s":"温度（temperature）低时，模型回答更稳定、更可预测。","a":true,"e":"低温度下概率最高的token占主导。计算和正式文本建议使用低温度。"},
+   {"s":"大模型的知识在训练日期之后仍会自动更新。","a":false,"e":"训练后模型权重不再改变。要获取新信息需借助检索（RAG）或重新训练。"}]
   </script></div>
 </section>
 
@@ -883,7 +883,7 @@ code{color:var(--accent)}
   </div>
 
   <div class="w-match" data-title="技术成果与经济应用" data-desc="为每项技术成果匹配最合适的示例。"><script type="application/json">
-  [["在文本中学习 （Few-shot）","根据3个样本对200项支出进行分类"],["RAG","聊天机器人引用内部价格文档进行回复"],["Multimodallik","从边框图移动到表格"],["Agent + vositalar","从数据库中获取信息并编制报告和图表"],["开放式模型","银行将在自己的服务器上使用该模型以保密数据"]]
+  [["Few-shot（上下文学习）","依据3个示例对200笔支出分类"],["RAG","聊天机器人引用内部资费文件作答"],["Multimodallik","把收据照片上的金额录入表格"],["智能体 + 工具","从数据库取数并生成报表和图表"],["开放权重模型","银行在自己的服务器上用机密数据运行模型"]]
   </script></div>
 
   <h3>编写提示词——使用大模型的核心技能</h3>
@@ -915,28 +915,28 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m10-pr'); if(!w) return;
     var O=[
-      {k:'rol',b:'Rol',t:'你是一个经验丰富的财务分析师.',p:12,f:'角色被赋予模型选择了正确的风格和术语.'},
-      {k:'vaz',b:'Vazifa',t:'根据下面的10月份销售时间表，给总监写一个简短的回复.',p:20,f:'任务是明确的，我们知道要做什么.'},
-      {k:'kon',b:'Kontekst',t:'表： [产品，数量，价格，收入，上个月的收入]  12 行 （附下）.',p:18,f:'模型不是推测，而是依赖于表格.'},
-      {k:'aud',b:'Auditoriya',t:'总监不是经济学家，时间有限：简单地说.',p:8,f:'显示的受众语言复杂度适应.'},
-      {k:'fmt',b:'Format',t:'答案是： 5个积分，加上最后一个推.',p:14,f:'已设置格式，可以立即使用结果.'},
-      {k:'tek',b:'Tekshiruv',t:'只是使用表中的数字.如果没有足够的信息，就把"表中不存在"写在里面，不要猜测.',p:20,f:'检查的要求降低了幻觉的风险，这是最重要的部分！'},
-      {k:'nam',b:'Namuna',t:'糖：收入增长了12% （季节性需求）',p:8,f:'这样做是稳定的.'},
-      {k:'x1',b:'Noaniq',t:'写得很好，有趣！',p:-8,f:'太棒了不可估量的需求.用一个明确的格式替换它.',bad:1},
-      {k:'x2',b:'Maxfiylik',t:'我还附上了一份客户名单，包括他们的护照序列和电话号码.',p:-30,f:'风险：将个人信息发送到外部人工智能服务器是违反隐私的行为！',bad:1},
-      {k:'x3',b:'Ortiqcha ishonch',t:'告诉我明年销售额的确切情况.',p:-12,f:'模型不清楚未来，这样的查询会导致一个数. 请问"可能情景".',bad:1}
+      {k:'rol',b:'Rol',t:'你是一名经验丰富的财务分析师。',p:12,f:'指定了角色——模型会选择恰当的风格和术语。'},
+      {k:'vaz',b:'任务',t:'请根据下面10月的销售表为总经理写一份简短总结。',p:20,f:'任务明确——该做什么一目了然。'},
+      {k:'kon',b:'上下文',t:'表格：[商品、数量、价格、收入、上月收入]——共12行（附于下方）。',p:18,f:'提供了数据——模型不再猜测，而是依据表格。'},
+      {k:'aud',b:'受众',t:'总经理不是经济专业，时间又紧：请用通俗语言写。',p:8,f:'说明了受众——语言难度会相应调整。'},
+      {k:'fmt',b:'格式',t:'回答：5个要点 + 末尾1条建议。每个要点给出变化百分比。',p:14,f:'规定了格式——结果可直接使用。'},
+      {k:'tek',b:'检查',t:'只使用表中的数字。数据不足时写“表中没有”，不要猜测。',p:20,f:'核查要求能降低幻觉风险。这是财务工作中最重要的一环！'},
+      {k:'nam',b:'示例',t:'要点示例：“糖：收入增长12%（季节性需求）”。',p:8,f:'给出了示例（few-shot）——风格更稳定。'},
+      {k:'x1',b:'含糊',t:'拜托，写得超棒、超有趣！',p:-8,f:'“超棒”是无法衡量的要求。请换成明确的格式。',bad:1},
+      {k:'x2',b:'保密性',t:'我再附上带护照号和电话号码的客户名单。',p:-30,f:'危险：把个人数据发送给外部AI服务会破坏机密性！而且写总结根本用不到。',bad:1},
+      {k:'x3',b:'过度信任',t:'告诉我明年的销售额确切是多少。',p:-12,f:'模型无法“确切”知道未来——这种要求只会得到编造的数字。请改问“可能的情景”。',bad:1}
     ];
     var box=w.querySelector('.m10-opts'), out=w.querySelector('.m10-out'), bar=w.querySelector('.m10-meter span'), sc=w.querySelector('.m10-score'), vd=w.querySelector('.m10-verdict'), fb=w.querySelector('.m10-fb');
     O.forEach(function(o,i){var l=document.createElement('label');l.innerHTML='<input type="checkbox" data-i="'+i+'"><span><b>'+o.b+'</b>'+o.t+'</span>';box.appendChild(l);});
     function upd(){
       var s=0,txt=[],h='';
       O.forEach(function(o,i){var on=box.querySelector('input[data-i="'+i+'"]').checked; if(on){s+=o.p;txt.push(o.t);}
-        if(on) h+='<li class="'+(o.bad?'bad':'ok')+'">'+(o.bad?'✕ ':'✓ ')+o.f+'</li>'; else if(!o.bad) h+='<li class="no">○ '+o.b+' qismi yo‘q.</li>';});
+        if(on) h+='<li class="'+(o.bad?'bad':'ok')+'">'+(o.bad?'✕ ':'✓ ')+o.f+'</li>'; else if(!o.bad) h+='<li class="no">○ '+o.b+' 部分缺失。</li>';});
       s=Math.max(0,Math.min(100,s));
-      out.textContent=txt.length?txt.join('\n'):'(prompt bo‘sh — bo‘laklarni tanlang)';
+      out.textContent=txt.length?txt.join('\n'):'（提示词为空——请选择组成部分）';
       bar.style.width=s+'%'; bar.style.background=s>=80?'var(--ok)':s>=50?'var(--warn)':'var(--bad)';
       sc.textContent=s+' / 100';
-      vd.textContent=s>=90?'优秀：清晰，可检查和安全的提示.':s>=70?'很好，但我们可以再添加一两个.':s>=40?'平均：答案可能是一般的，也可能不清楚.':'弱或危险的提示符.';
+      vd.textContent=s>=90?'——优秀：清晰、可核查且安全的提示词。':s>=70?'——良好，但还可以再补充一两个部分。':s>=40?'——中等：回答可能笼统模糊。':'——薄弱或有风险的提示词。';
       fb.innerHTML=h;
     }
     box.addEventListener('change',upd); upd();
@@ -944,9 +944,9 @@ code{color:var(--accent)}
   </script>
 
   <div class="w-trials" data-title="预测一下：模型会怎样回答？"><script type="application/json">
-  [{"t":"不存在的元素","task":"<p>用户问：\"什么是\"行为准则第999条？\" 简短地说：这个模型没有连接到互联网，也没有被赋予规范文本.</p>","predict":{"q":"最大的风险是什么？","o":["模型肯定会说\"我不知道\".","模型可以以可靠的语音编写织物内容","模型返回错误代码","从互联网上下载模型代码文本"],"a":1},"result":"这种情况可能会导致幻.","why":"模型写下一个可能的代码. 因为税务主题文本太多了，它可以编造出有价值的文章内容. 现代模型通常会提供谨慎的答案，但没有保证.","more":"To‘g‘ri yo‘l: rasmiy matnni lex.uz dan olib, promptga qo‘shish (RAG g‘oyasi) va javobni manba bilan solishtirish."},
-   {"t":"Namuna qo‘shish","task":"<p>Prompt: «Xarajatni toifala: <i>Benzin 300 000 → Transport; Ijara 5 mln → Bino</i>. Endi: <i>Internet 250 000 → ?</i>»</p>","predict":{"q":"这是什么方法？","o":["Zero-shot","在文本中学习 （Few-shot）","Fine-tuning","RLHF"],"a":1},"result":"在 Few-shot 提示符中通过示例学习.","why":"模型没有接受再训练，只是从提示符中的两个样本中理解了格式并提供了一个类别，比如\"通信服务\".","more":"样本的质量和多样性使得结果更加稳定."},
-   {"t":"最新的课程","task":"<p>调查： 今天的美元汇率是多少？没有连接到模型搜索引擎.</p>","predict":{"q":"什么方法是正确的？","o":["模型确切地知道当前的路线","模型可以从训练期间的旧数据中做出推测 需要检查官方来源","模型自行计算航向","模型总是正确的，因为它很大."],"a":1},"result":"课程必须从官方网站 （中央银行的网站） 获取.","why":"模型科学在教学日期结了. 实时数据需要工具 （搜索，API） 或官方来源.","more":"这就是\"科学被结了\"的现实结果."}]
+  [{"t":"不存在的条款","task":"<p>用户提问：“《税法典》第999条讲什么？请简要回答。”模型未联网，也没有拿到法典文本。</p>","predict":{"q":"最大的风险是什么？","o":["模型一定会说“我不知道”","模型可能以肯定的语气编造内容","模型返回错误代码","模型从互联网下载法典文本"],"a":1},"result":"出现幻觉的风险很高。","why":"模型写的是“下一个最可能的token”。由于税务类文本很多，它可能编出“像样”的条款内容。现代模型常会谨慎作答，但没有保证。","more":"正确做法：从lex.uz取官方文本加入提示词（即RAG思路），再将回答与来源比对。"},
+   {"t":"添加示例","task":"<p>Prompt: «Xarajatni toifala: <i>Benzin 300 000 → Transport; Ijara 5 mln → Bino</i>. Endi: <i>Internet 250 000 → ?</i>»</p>","predict":{"q":"这是哪种方法？","o":["Zero-shot","Few-shot（上下文学习）","Fine-tuning","RLHF"],"a":1},"result":"Few-shot——通过提示词中的示例学习。","why":"模型没有重新训练，只凭提示词中的2个示例就理解了格式，并给出“通信服务”之类的类别。","more":"示例质量越高、越多样，结果越稳定。"},
+   {"t":"最新汇率","task":"<p>请求：“今天美元汇率是多少？”模型未连接搜索工具。</p>","predict":{"q":"哪种做法正确？","o":["模型确切知道今天的汇率","模型可能依据训练时期的旧数据猜测——需查官方来源","模型会自己算出汇率","模型很大，所以回答总是正确"],"a":1},"result":"汇率应从官方来源（中央银行网站）获取。","why":"模型知识“冻结”在训练日期。实时数据需要借助工具（搜索、API）或官方来源。","more":"这是“知识冻结”特性在实践中的后果。"}]
   </script></div>
 
   <h3>在经济中的应用方向</h3>
@@ -986,27 +986,27 @@ code{color:var(--accent)}
     <div><span class="e">🧾</span><b>小票扫描器</b>多模态模型：图像 → 表格。</div>
   </div>
   <div class="w-tf" data-title="对还是错？"><script type="application/json">
-  [{"s":"在Few-shot模式中，模型不会被重新训练，只会使用提示符中的示例.","a":true,"e":"在这种背景下学习：重量不变."},
-   {"s":"在对模型做出回应之前，RAG是搜索可信的文档.","a":true,"e":"搜索增强的一代."},
-   {"s":"Moliyaviy hisobot uchun yuqori harorat (masalan, 1.8) eng to‘g‘ri tanlov.","a":false,"e":"建议使用低温的文本和数字内容."},
-   {"s":"组织在自己的服务器上使用开放式权重模型可能会从隐私角度来看是有益的.","a":true,"e":"数据不会传输到外部服务器 （但仍需确保安全性）."},
-   {"s":"在GPT-3模型中，大约有1750亿个参数.","a":true,"e":"2020年发布的GPT-3的规模为175亿个参数."}]
+  [{"s":"在few-shot方法中模型不重新训练，只利用提示词中的示例。","a":true,"e":"这是上下文学习：权重不变。"},
+   {"s":"RAG是在模型回答前先从可信文档中检索片段提供给它的方法。","a":true,"e":"Retrieval-Augmented Generation——检索增强生成。"},
+   {"s":"对财务报告而言，高温度（如1.8）是最正确的选择。","a":false,"e":"正式文本和数字类文本建议使用低温度。"},
+   {"s":"组织在自己的服务器上运行开放权重模型，对保密可能有利。","a":true,"e":"数据不会传到外部服务（但安全仍需保障）。"},
+   {"s":"GPT-3模型约有1750亿个参数。","a":true,"e":"2020年公布的GPT-3规模为1750亿参数。"}]
   </script></div>
 </section>
 
 <section class="sec" data-toc="总测验" data-sub="考核">
   <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 10 结业测试"><script type="application/json">
-  [{"q":"在创建文本的过程中，大语言模型 （LLM） 基本上是做什么？","o":["根据概率预测下一个代币","从网络上传输已备份的回复","从数据库中获取 SQL 查询回复","在每个问题上选择预先写好的答案"],"a":0,"e":"自动回归生成：代币对代币的预测."},
-   {"q":"什么是变压器架构的核心？","o":["Diqqat (attention)","Qaror daraxti","Saralash algoritmi","Ekspert qoidalari"],"a":0,"e":"对于每个代币，Attention计算了其他代币的价值."},
-   {"q":"什么时候发明了变压器？","o":["2017","2012","2020","2022"],"a":0,"e":"2017年的一篇文章\"注意力就是你所需要的一切\"."},
-   {"q":"什么是基础模型？","o":["能够预先读取大量数据并适应多任务的模型","仅训练了一项任务的小模型","数据库主表","计算机的操作系统"],"a":0,"e":"一个基础多个建筑 （附录）."},
-   {"q":"现在，如果我们在提示符中添加3个样本并教模型格式是什么？","o":["在文本中学习 （Few-shot）","Pre-training","Kvantlash","Distillyatsiya"],"a":0,"e":"模型的重量没有变化."},
-   {"q":"什么是RLHF？","o":["以人为本的培训","高分辨率的图像处理","数据加密方式","复制数据库"],"a":0,"e":"从人类反中学习强化 通过人类评价来提高模型的响应."},
-   {"q":"哪些技术可以让银行机器人依靠内部的报价文件来提供信息？","o":["RAG","Yuqori harorat","Faqat zero-shot","Modelni o‘chirish"],"a":0,"e":"这一代人的发明可以减少幻觉."},
-   {"q":"如果温度升高，会发生什么？","o":["不太可能的代币也会被更多地选择，而答案则更为多样化和不确定的.","模型运行速度更快","答案总是相同的","模型会连接互联网"],"a":0,"e":"高温会使分布变得平."},
-   {"q":"下面哪一个是大模型的限制？","o":["结并可能在教学日发生幻觉","不能接受自然语言任务","仅执行一个任务","无法使用文本"],"a":0,"e":"Yangi ma’lumot uchun tashqi manba kerak; to‘g‘rilik kafolatlanmaydi."},
-   {"q":"对于总裁来说，在交易结束时最重要的安全规则是什么？","o":["不发送个人信息 （护照，电话）","尽可能缩短提示符","仅使用英语","最大化温度"],"a":0,"e":"Maxfiylik — birinchi qoida; xulosa uchun shaxsiy ma’lumot kerak ham emas."}]
+  [{"q":"大语言模型（LLM）生成文本时主要做什么？","o":["根据概率预测下一个token","从互联网复制现成答案","用SQL查询从数据库获取答案","为每个问题挑选预先写好的答案"],"a":0,"e":"自回归生成：逐个token预测。"},
+   {"q":"Transformer架构的核心机制是什么？","o":["注意力（attention）","决策树","排序算法","专家规则"],"a":0,"e":"Attention为每个token计算其他token的重要性。"},
+   {"q":"Transformer是哪一年提出的？","o":["2017","2012","2020","2022"],"a":0,"e":"论文《Attention Is All You Need》，2017年。"},
+   {"q":"什么是“基础模型”（foundation model）？","o":["在广泛数据上预训练并适配多种任务的模型","只为单一任务训练的小模型","数据库的主表","计算机的操作系统"],"a":0,"e":"一个地基——多座“建筑”（应用）。"},
+   {"q":"在提示词中加入3个示例让模型学会格式，叫什么？","o":["Few-shot（上下文学习）","Pre-training","Kvantlash","Distillyatsiya"],"a":0,"e":"模型权重不变。"},
+   {"q":"RLHF是什么意思？","o":["基于人类反馈的强化学习","高分辨率图像处理","数据加密方法","数据库复制"],"a":0,"e":"Reinforcement Learning from Human Feedback——借助人类评分改进模型回答。"},
+   {"q":"要让银行聊天机器人依据内部资费文件作答并标明来源，应使用哪种技术？","o":["RAG","高温度值","仅用zero-shot","删除模型"],"a":0,"e":"检索增强生成能减少幻觉。"},
+   {"q":"提高温度（temperature）会怎样？","o":["低概率token也更常被选中，回答更多样、更不可靠","模型运行更快","回答永远相同","模型连接互联网"],"a":0,"e":"高温度会使分布“变平”。"},
+   {"q":"下列哪一项是大模型的局限？","o":["知识冻结在训练日期，且可能产生幻觉","无法接受自然语言指令","只能完成一项任务","无法处理文本"],"a":0,"e":"新信息需要外部来源；正确性没有保证。"},
+   {"q":"在给总经理写销售总结的提示词中，最重要的安全规则是什么？","o":["不发送个人数据（护照、电话）","把提示词写得尽量短","只用英语书写","把温度调到最高"],"a":0,"e":"保密是首要规则；写总结根本不需要个人数据。"}]
   </script></div>
 </section>
 
@@ -1035,7 +1035,7 @@ code{color:var(--accent)}
     <li>编写至少 2 个提示词版本（较弱版和改进版）并说明差异。如使用人工智能服务，只能使用虚构的假设数据。</li>
   </ol>
   <div class="w-variant" data-title="个人任务：经济任务"><script type="application/json">
-  ["商业银行：对客户的书面申请进行分类，并编制回复批评.","贸易企业：根据每月的销售时间表，为领导人提供简要分析结论.","会计：将初级文件 （账单） 中的费用分类.","营销机构：为新产品设计5个广告文本，并对其进行A/B测试.","税务顾问：以官方规范文件 （RAG） 为依据的客户问题答案系统.","保险公司：从保险事件申请中提取基本信息.","物流公司：分析运输投诉，找出主要问题.","酒店：按客户评价的正面/负面分类，每月编制报告.","公共服务中心：根据主题引导公民的申请.","人事部： 准备空缺公告和面试问卷 （无折扣）.","农业合作社：调整采购合同中的期限和罚款.","在线商店：用同样的方式编写产品描述，包括乌兹别克语和俄语."]
+  ["商业银行：对客户书面咨询分类并起草回复。","贸易企业：依据月度销售表为负责人撰写简短分析结论。","会计：对原始单据（发票）中的支出分类。","营销公司：为新产品撰写5条广告文案并制定A/B测试计划。","税务顾问：依据官方法规文件（RAG）回答客户问题的系统。","保险公司：从理赔申请中提取关键信息。","物流公司：分析配送投诉，找出主要问题。","酒店：将住客评价分为正面/负面并制作月报。","政务服务中心：按主题分派市民诉求。","人力资源部：起草招聘启事和面试问题（不含歧视内容）。","农场合作社：把采购合同中的期限和罚款整理成表格。","网店：以统一风格撰写乌兹别克语和俄语的商品描述。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1233,7 +1233,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1247,7 +1247,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1379,7 +1379,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);

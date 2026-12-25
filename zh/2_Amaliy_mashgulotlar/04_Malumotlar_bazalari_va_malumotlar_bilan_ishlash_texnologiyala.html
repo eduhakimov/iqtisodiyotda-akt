@@ -621,7 +621,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/iqtisodiyotda-akt/2_Amaliy_mashgulotlar/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/iqtisodiyotda-akt/en/2_Amaliy_mashgulotlar/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/iqtisodiyotda-akt/ru/2_Amaliy_mashgulotlar/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/iqtisodiyotda-akt/zh/2_Amaliy_mashgulotlar/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/iqtisodiyotda-akt/2_Amaliy_mashgulotlar/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html">
 </head>
 <body data-prog="iakt">
-<script type="application/json" id="lesson-meta">{"id": "A04", "kind": "amaliy", "num": 4, "prog": "iakt", "title": "数据库与数据处理技术", "lead": "在讲座中你了解了为什么需要数据库。今天是“创业办公室”的一个工作日：你将使用安集延一家虚构贸易公司“Baraka Market”的数据库。你要确定键、创建表，并用 SQL 查询回答领导的问题：哪种商品快缺货了、哪种支付方式带来的收入更多、哪位客户还没有购买过，以及<b>哪种产品带来的利润最多</b>。", "duration": "2 个学时（80 分钟）", "goals": ["确定贸易企业数据库的表、字段、主键（PK）和外键（FK）", "用CREATE TABLE和INSERT建表并填入示例记录", "用SELECT、WHERE、ORDER BY、LIMIT查询、筛选和排序数据", "用COUNT、SUM、AVG、MIN、MAX和GROUP BY编制经济报表", "用JOIN和LEFT JOIN合并多张表中的数据", "用UPDATE和INSERT安全地修改数据"], "plan": ["数据库与数据处理技术"], "file": "04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A04", "kind": "amaliy", "num": 4, "prog": "iakt", "title": "数据库与数据处理技术", "lead": "在讲座中你了解了为什么需要数据库。今天是“创业办公室”的一个工作日：你将使用安集延一家虚构贸易公司“Baraka Market”的数据库。你要确定键、创建表，并用 SQL 查询回答领导的问题：哪种商品快缺货了、哪种支付方式带来的收入更多、哪位客户还没有购买过，以及<b>哪种产品带来的利润最多</b>。", "duration": "2课时（80分钟）", "goals": ["确定贸易企业数据库的表、字段、主键（PK）和外键（FK）", "用CREATE TABLE和INSERT建表并填入示例记录", "用SELECT、WHERE、ORDER BY、LIMIT查询、筛选和排序数据", "用COUNT、SUM、AVG、MIN、MAX和GROUP BY编制经济报表", "用JOIN和LEFT JOIN合并多张表中的数据", "用UPDATE和INSERT安全地修改数据"], "plan": ["数据库与数据处理技术"], "file": "04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">₿</span><span>经济学中的信息通信技术与系统</span></a>
@@ -659,14 +659,14 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
-   {"t":"SELECT … FROM …","d":"从表中选择数据： <code>SELECT nomi, narx FROM Mahsulotlar</code> 从产品表中列出名称和价格."},
-   {"t":"WHERE","d":"Qatorlarni shart bo‘yicha filtrlash: <code>WHERE narx &gt; 20000 AND toifa = 'Ichimliklar'</code>. Excel’dagi filtrning SQL’dagi ko‘rinishi."},
-   {"t":"ORDER BY / LIMIT","d":"排序 （ASC增加，DESC减少） 并限制结果中的行数：TOP-3."},
-   {"t":"Agregat funksiya","d":"从多个行中计算一个值： COUNT （数量）， SUM （总和）， AVG （平均值）， MIN， MAX  如 Excel 中的 SUM/AVERAGE."},
-   {"t":"GROUP BY","d":"将行列分成组，然后计算每个组的总量：每类别的交易  Pivot Table 在 SQL 中的类似性."},
-   {"t":"JOIN","d":"Ikki jadvalni bog‘lovchi maydon (FK = PK) bo‘yicha birlashtirish: buyurtma + mijoz ismi."},
-   {"t":"LEFT JOIN","d":"Chap jadvalning <b>barcha</b> qatorlari qoladi; o‘ng jadvalda mos yozuv bo‘lmasa — NULL. «Hali xarid qilmagan mijozlar»ni topishda kerak."},
-   {"t":"INSERT / UPDATE","d":"添加新记录并更改现有的记录. 如果您在 UPDATE 中忘记了 WHERE ，则请点击此处： <b>所有的</b> 这样一来，行数就会变化！"}
+   {"t":"SELECT … FROM …","d":"从表中选取数据：<code>SELECT nomi, narx FROM Mahsulotlar</code>——“显示 Mahsulotlar 表中的名称和价格”。"},
+   {"t":"WHERE","d":"按条件筛选行：<code>WHERE narx &gt; 20000 AND toifa = 'Ichimliklar'</code>。相当于 Excel 筛选的 SQL 写法。"},
+   {"t":"ORDER BY / LIMIT","d":"排序（ASC——升序，DESC——降序）并限制结果行数：“TOP-3”。"},
+   {"t":"聚合函数","d":"从多行计算出一个值：COUNT（个数）、SUM（总和）、AVG（平均值）、MIN、MAX——类似 Excel 中的 SUM/AVERAGE。"},
+   {"t":"GROUP BY","d":"把行分组，并为每组计算聚合值：按类别统计销售额——即 Pivot Table 在 SQL 中的对应做法。"},
+   {"t":"JOIN","d":"按关联字段（FK = PK）连接两张表：订单 + 客户姓名。"},
+   {"t":"LEFT JOIN","d":"保留左表的<b>所有</b>行；右表中没有匹配记录时为 NULL。查找“尚未购买过的客户”时需要它。"},
+   {"t":"INSERT / UPDATE","d":"添加新记录和修改已有记录。UPDATE 时忘了写 WHERE，<b>所有</b>行都会被改掉！"}
   ]
   </script></div>
 </section>
@@ -775,10 +775,10 @@ SELECT * FROM Buyurtmalar;
     w.querySelector('.a04e-chk').addEventListener('click',function(){
       var ok=0, maslahat='';
       btns.forEach(function(b){ var t=b.dataset.r===b.dataset.a; if(t) ok++; b.classList.toggle('ok',t); b.classList.toggle('no',!t);
-        if(!t && !maslahat){ if(b.dataset.a==='PKFK') maslahat='在OrderText中，一个初级密钥包含两个列 （复合键），每个列还链接到另一个表.'; else if(b.dataset.a==='FK') maslahat='列以_id结尾，并指向其他表名通常是外部密钥.'; else if(b.dataset.a==='PK') maslahat='在每个主表中，id是初级密钥.'; else maslahat='简单的数据列 （价格，日期，名称...） 不是密钥它们可能会重复.'; } });
+        if(!t && !maslahat){ if(b.dataset.a==='PKFK') maslahat='在 BuyurtmaTarkibi 中，主键由两列组成（复合主键），而且每一列又引用另一张表。'; else if(b.dataset.a==='FK') maslahat='以“_id”结尾并指向另一张表名的列，通常是外键。'; else if(b.dataset.a==='PK') maslahat='每张主表中的“id”都是主键。'; else maslahat='普通数据列（价格、日期、姓名……）不是键——它们的值可以重复。'; } });
       var r=w.querySelector('.a04e-res'); r.style.borderColor=ok===btns.length?'var(--ok)':'var(--bad)';
-      r.innerHTML=ok===btns.length?'🎉 <b>Mukammal!</b> '+ok+' / '+btns.length+' 你设计了一个数据库，包含6个表格，6个PC和5个FC.':'To‘g‘ri: <b>'+ok+' / '+btns.length+'</b>. Qizil belgili ustunlarni qayta ko‘ring. 💡 '+maslahat;
-      if(window.KG) window.KG.setScore('a04-er',ok,btns.length,'Kalitlar ustaxonasi');
+      r.innerHTML=ok===btns.length?'🎉 <b>Mukammal!</b> '+ok+' / '+btns.length+' 列正确。你设计出了一个含 6 张表、6 个 PK 和 5 个 FK 关联的数据库。':'正确：<b>'+ok+' / '+btns.length+'</b>。请重新检查标红的列。💡 '+maslahat;
+      if(window.KG) window.KG.setScore('a04-er',ok,btns.length,'键的工坊');
     });
     w.querySelector('.a04e-rst').addEventListener('click',function(){ btns.forEach(function(b){ b.dataset.r=''; var s=b.querySelector('span'); s.className=''; s.textContent='—'; b.classList.remove('ok','no'); }); });
   })();
@@ -853,11 +853,11 @@ ORDER BY qoldiq;
   (function(){
     var w=document.getElementById('a04-qb'); if(!w) return;
     function q(s){return w.querySelector(s);}
-    var D=[[1,'Choy (ko‘k), 100 g','Ichimliklar',18000,120],[2,'Qahva, 250 g','Ichimliklar',65000,40],[3,'Mineral suv, 1 l','Ichimliklar',5000,300],[4,'Guruch, 1 kg','Oziq-ovqat',22000,200],[5,'Un, 2 kg','Oziq-ovqat',19000,150],[6,'Paxta yog‘i, 1 l','Oziq-ovqat',24000,90],[7,'Shokolad','Shirinliklar',15000,80],[8,'Pishiriq to‘plami','Shirinliklar',42000,25],[9,'洗衣粉','Maishiy kimyo',56000,35],[10,'洗碗机使用','Maishiy kimyo',17000,60]];
+    var D=[[1,'绿茶，100 克','Ichimliklar',18000,120],[2,'咖啡，250 克','Ichimliklar',65000,40],[3,'Mineral suv, 1 l','Ichimliklar',5000,300],[4,'大米，1 千克','Oziq-ovqat',22000,200],[5,'Un, 2 kg','Oziq-ovqat',19000,150],[6,'棉籽油，1 升','Oziq-ovqat',24000,90],[7,'Shokolad','Shirinliklar',15000,80],[8,'点心礼盒','Shirinliklar',42000,25],[9,'洗衣粉','Maishiy kimyo',56000,35],[10,'洗洁精','Maishiy kimyo',17000,60]];
     var C=['id','nomi','toifa','narx','qoldiq'];
-    var M=[{t:'<b>任务一</b> 价格 <b>价格低于2万苏姆</b> 产品只能在 <b>名称和价格</b>让我们看一下它.',cfg:{cols:['nomi','narx'],wf:'narx',wo:'<',wv:'20000',of:'',lim:''},ord:false},
-           {t:'<b>任务2</b> 最多的 <b>3个</b> 产品的名称和价格 （从最贵开始）.',cfg:{cols:['nomi','narx'],wf:'',of:'narx',od:'DESC',lim:'3'},ord:true},
-           {t:'<b>任务3</b> <b>食品类</b> 类别商品的名称和残余， <b>剩余减少</b> 根据规定',cfg:{cols:['nomi','qoldiq'],wf:'toifa',wo:'=',wv:'Oziq-ovqat',of:'qoldiq',od:'DESC',lim:''},ord:true}];
+    var M=[{t:'<b>任务 1。</b>只输出价格<b>低于 20,000 苏姆</b>的商品的<b>名称和价格</b>。',cfg:{cols:['nomi','narx'],wf:'narx',wo:'<',wv:'20000',of:'',lim:''},ord:false},
+           {t:'<b>任务 2。</b>列出<b>最贵的 3 件</b>商品的名称和价格（从最贵的开始）。',cfg:{cols:['nomi','narx'],wf:'',of:'narx',od:'DESC',lim:'3'},ord:true},
+           {t:'<b>任务 3。</b>列出<b>Oziq-ovqat</b>类别商品的名称和库存，按<b>库存从多到少</b>排列。',cfg:{cols:['nomi','qoldiq'],wf:'toifa',wo:'=',wv:'Oziq-ovqat',of:'qoldiq',od:'DESC',lim:''},ord:true}];
     var cur=0, done={};
     var cb=q('.a04q-cols'); C.forEach(function(c){ var l=document.createElement('label'); l.innerHTML='<input type="checkbox" value="'+c+'"'+(c==='nomi'?' checked':'')+'> '+c; cb.appendChild(l); });
     function cfg(){ return {cols:[].slice.call(w.querySelectorAll('.a04q-cols input:checked')).map(function(i){return i.value;}),wf:q('.a04q-wf').value,wo:q('.a04q-wo').value,wv:q('.a04q-wv').value.trim(),of:q('.a04q-of').value,od:q('.a04q-od').value,lim:q('.a04q-lim').value}; }
@@ -879,7 +879,7 @@ ORDER BY qoldiq;
     function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
     function draw(){
       var c=cfg(), r=run(c); q('.a04q-sql').textContent=sql(c);
-      q('.a04q-out').innerHTML='<table><thead><tr>'+r.cols.map(function(x){return '<th>'+x+'</th>';}).join('')+'</tr></thead><tbody>'+(r.rows.length?r.rows.map(function(row){return '<tr>'+row.map(function(v){return '<td>'+esc(v)+'</td>';}).join('')+'</tr>';}).join(''):'<tr><td colspan="'+r.cols.length+'">(0 ta qator)</td></tr>')+'</tbody></table><small style="color:var(--muted)">'+r.rows.length+' 行</small>';
+      q('.a04q-out').innerHTML='<table><thead><tr>'+r.cols.map(function(x){return '<th>'+x+'</th>';}).join('')+'</tr></thead><tbody>'+(r.rows.length?r.rows.map(function(row){return '<tr>'+row.map(function(v){return '<td>'+esc(v)+'</td>';}).join('')+'</tr>';}).join(''):'<tr><td colspan="'+r.cols.length+'">（0 行）</td></tr>')+'</tbody></table><small style="color:var(--muted)">'+r.rows.length+' 行</small>';
     }
     function setM(i){ cur=i; q('.a04q-task').innerHTML=M[i].t; w.querySelectorAll('.a04q-m button').forEach(function(b){b.classList.toggle('on',+b.dataset.m===i);}); q('.a04q-res').textContent=''; }
     w.querySelectorAll('.a04q-m button').forEach(function(b){ b.addEventListener('click',function(){ setM(+b.dataset.m); }); });
@@ -889,9 +889,9 @@ ORDER BY qoldiq;
       if(ok){ var ci=e.cols.map(function(x){return a.cols.indexOf(x);}); var A=a.rows.map(function(r){return JSON.stringify(ci.map(function(i){return r[i];}));}), E=e.rows.map(function(r){return JSON.stringify(r);});
         if(!m.ord){A.sort();E.sort();} ok=A.length===E.length && A.every(function(x,i){return x===E[i];}); }
       var r=q('.a04q-res');
-      if(ok){ done[cur]=1; w.querySelector('.a04q-m button[data-m="'+cur+'"]').classList.add('done'); r.innerHTML='✅ <b>没有错！</b> 将 SQL 文本拷贝到您的文件.'; r.style.color='var(--ok)'; }
-      else { r.innerHTML='结果不同于预期.检查列，条件，顺序和LIMIT.'; r.style.color='var(--bad)'; }
-      if(window.KG) window.KG.setScore('a04-qb',Object.keys(done).length,3,'视觉查询构造器');
+      if(ok){ done[cur]=1; w.querySelector('.a04q-m button[data-m="'+cur+'"]').classList.add('done'); r.innerHTML='✅ <b>正确！</b>请把 SQL 语句抄到笔记本上。'; r.style.color='var(--ok)'; }
+      else { r.innerHTML='❌ 结果与预期不符。请检查列、条件、排序和 LIMIT。'; r.style.color='var(--bad)'; }
+      if(window.KG) window.KG.setScore('a04-qb',Object.keys(done).length,3,'可视化查询构造器');
     });
     setM(0); draw();
   })();
@@ -951,10 +951,10 @@ ORDER BY oy;
   <h3>测试：先预测，再验证</h3>
   <p>在下方的“实验室”窗口中执行每条查询，验证你的预判。</p>
   <div class="w-trials" data-title="预测SQL结果"><script type="application/json">
-  [{"t":"Katta-kichik harf","task":"<pre class=\"code\">SELECT COUNT(*) FROM Mahsulotlar\nWHERE toifa = 'ichimliklar';</pre>","predict":{"q":"Natija qanday?","o":["3","0","错误","1"],"a":1},"result":"<code>0</code>","why":"Bazada «Ichimliklar» katta harf bilan yozilgan. SQLite’da <code>=</code> matnlarni harfma-harf solishtiradi, shuning uchun hech bir qator mos kelmadi.","more":"Xavfsiz usul: <code>WHERE lower(toifa) = 'ichimliklar'</code>."},
-   {"t":"整数的除法","task":"<pre class=\"code\">SELECT 7 / 2, 7 / 2.0;</pre>","predict":{"q":"两个柱子上写的是什么？","o":["3.5 va 3.5","3 va 3.5","3 va 3","错误"],"a":1},"result":"<code>3 | 3.5</code>","why":"在 SQLite 中，分两个整数就得到一个整数 （除以小数）. 如果其中一个是零数，那么  也就是个零数.","more":"Foiz va o‘rtacha hisoblashda buni unutmang: <code>summa * 100.0 / jami</code>."},
-   {"t":"COUNT(*) va COUNT(ustun)","task":"<pre class=\"code\">SELECT COUNT(*), COUNT(t.id)\nFROM Buyurtmalar b\nLEFT JOIN Tolovlar t ON t.buyurtma_id = b.id;</pre>","predict":{"q":"Natija qanday?","o":["12 va 12","12 va 11","11 va 11","11 va 12"],"a":1},"result":"<code>12 | 11</code>","why":"12-buyurtma hali to‘lanmagan: LEFT JOIN uni saqlab qoladi, lekin <code>t.id</code> NULL bo‘ladi. <code>COUNT(*)</code> barcha qatorlarni, <code>COUNT(ustun)</code> esa faqat NULL bo‘lmaganlarini sanaydi.","more":"To‘lanmagan buyurtmalarni topish: <code>WHERE t.id IS NULL</code>."},
-   {"t":"与 NULL 比较","task":"<pre class=\"code\">SELECT b.id FROM Buyurtmalar b\nLEFT JOIN Tolovlar t ON t.buyurtma_id = b.id\nWHERE t.summa = NULL;</pre>","predict":{"q":"会输出几行？","o":["1 ta (12-buyurtma)","0 ta","12 ta","错误"],"a":1},"result":"<i>0 ta qator</i>","why":"NULL — «noma’lum» qiymat; u bilan <code>=</code> taqqoslash hech qachon rost bo‘lmaydi. NULL ni faqat <code>IS NULL</code> / <code>IS NOT NULL</code> bilan tekshirish mumkin.","more":"To‘g‘risi: <code>WHERE t.summa IS NULL</code> → 12."}]
+  [{"t":"大小写","task":"<pre class=\"code\">SELECT COUNT(*) FROM Mahsulotlar\nWHERE toifa = 'ichimliklar';</pre>","predict":{"q":"Natija qanday?","o":["3","0","错误","1"],"a":1},"result":"<code>0</code>","why":"数据库中的“Ichimliklar”首字母是大写的。SQLite 中 <code>=</code> 逐字符比较文本，因此没有任何行匹配。","more":"稳妥的写法：<code>WHERE lower(toifa) = 'ichimliklar'</code>。"},
+   {"t":"整数除法","task":"<pre class=\"code\">SELECT 7 / 2, 7 / 2.0;</pre>","predict":{"q":"两列中会得到什么？","o":["3.5 和 3.5","3 和 3.5","3 和 3","错误"],"a":1},"result":"<code>3 | 3.5</code>","why":"SQLite 中两个整数相除结果仍是整数（小数部分被舍去）。只要其中一个是小数，结果就是小数。","more":"计算百分比和平均值时别忘了这一点：<code>summa * 100.0 / jami</code>。"},
+   {"t":"COUNT(*) 与 COUNT(列)","task":"<pre class=\"code\">SELECT COUNT(*), COUNT(t.id)\nFROM Buyurtmalar b\nLEFT JOIN Tolovlar t ON t.buyurtma_id = b.id;</pre>","predict":{"q":"Natija qanday?","o":["12 和 12","12 和 11","11 和 11","11 和 12"],"a":1},"result":"<code>12 | 11</code>","why":"12 号订单尚未付款：LEFT JOIN 会保留它，但 <code>t.id</code> 为 NULL。<code>COUNT(*)</code> 统计所有行，而 <code>COUNT(列)</code> 只统计非 NULL 的行。","more":"查找未付款订单：<code>WHERE t.id IS NULL</code>。"},
+   {"t":"与 NULL 比较","task":"<pre class=\"code\">SELECT b.id FROM Buyurtmalar b\nLEFT JOIN Tolovlar t ON t.buyurtma_id = b.id\nWHERE t.summa = NULL;</pre>","predict":{"q":"会输出几行？","o":["1 行（12 号订单）","0 ta","12 ta","错误"],"a":1},"result":"<i>0 行</i>","why":"NULL 是“未知”值；用 <code>=</code> 与它比较永远不会为真。只能用 <code>IS NULL</code> / <code>IS NOT NULL</code> 检查 NULL。","more":"正确写法：<code>WHERE t.summa IS NULL</code> → 12。"}]
   </script></div>
   <div class="w-sql" data-title="实验室：“Baraka Market”数据库" data-desc="练习中的查询请在这里执行。“📋 数据表”按钮可显示所有表和列。" data-rows="5">
   <script type="text/plain" class="baza">
@@ -1361,11 +1361,11 @@ GROUP BY p.id ORDER BY foyda DESC LIMIT 3;
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"什么是每个城市的客户数量？","o":["<code>SELECT shahar, COUNT(*) FROM Mijozlar GROUP BY shahar;</code>","<code>SELECT COUNT(shahar) FROM Mijozlar;</code>","<code>SELECT shahar FROM Mijozlar ORDER BY shahar;</code>","<code>SELECT * FROM Mijozlar WHERE COUNT(*) &gt; 0;</code>"],"a":0,"e":"组列 + 总量函数"},
-   {"q":"在订单表中 <code>mijoz_id</code> 什么是关键？","o":["外键（FK）","主键（PK）","Kompozit kalit","Kalit emas"],"a":0,"e":"它会链接到客户表的PK."},
-   {"q":"<code>UPDATE Mahsulotlar SET qoldiq = 0;</code> bajarilsa nima bo‘ladi?","o":["所有产品的余数为0","只有第一个产品才会改变","Xato chiqadi","什么都不会改变"],"a":0,"e":"不存在WHERE的会影响所有行."},
-   {"q":"用什么关键字根据总和结果过组？","o":["HAVING","WHERE","ORDER BY","LIMIT"],"a":0,"e":"在WHERE 分组之前过行，在HAVING 分组后过行."},
-   {"q":"哪个结合可以使没有订单的客户保持在列表中？","o":["<code>Mijozlar LEFT JOIN Buyurtmalar</code>","<code>Mijozlar JOIN Buyurtmalar</code>","<code>Buyurtmalar JOIN Mijozlar</code>","GROUP BY"],"a":0,"e":"LEFT JOIN保留了左边表的所有行."}]
+  [{"q":"“每个城市的客户数量”用哪条查询得到？","o":["<code>SELECT shahar, COUNT(*) FROM Mijozlar GROUP BY shahar;</code>","<code>SELECT COUNT(shahar) FROM Mijozlar;</code>","<code>SELECT shahar FROM Mijozlar ORDER BY shahar;</code>","<code>SELECT * FROM Mijozlar WHERE COUNT(*) &gt; 0;</code>"],"a":0,"e":"分组列 + 聚合函数。"},
+   {"q":"Buyurtmalar 表中的 <code>mijoz_id</code> 列是什么键？","o":["外键（FK）","主键（PK）","Kompozit kalit","不是键"],"a":0,"e":"它引用 Mijozlar 表的主键（PK）。"},
+   {"q":"执行 <code>UPDATE Mahsulotlar SET qoldiq = 0;</code> 会发生什么？","o":["所有商品的库存都变为 0","只有第一件商品被修改","会报错","什么都不会改变"],"a":0,"e":"没有 WHERE——所有行都会受影响。"},
+   {"q":"用哪个关键字按聚合结果筛选分组？","o":["HAVING","WHERE","ORDER BY","LIMIT"],"a":0,"e":"WHERE 在分组前筛选行，HAVING 在分组后筛选组。"},
+   {"q":"要让没有订单的客户也保留在列表中，需要哪种连接？","o":["<code>Mijozlar LEFT JOIN Buyurtmalar</code>","<code>Mijozlar JOIN Buyurtmalar</code>","<code>Buyurtmalar JOIN Mijozlar</code>","GROUP BY"],"a":0,"e":"LEFT JOIN 保留左表的所有行。"}]
   </script></div>
 </section>
 
@@ -1395,7 +1395,7 @@ GROUP BY p.id ORDER BY foyda DESC LIMIT 3;
     <li>将ER图、SQL脚本（.sql文件）和报告放在同一文件夹中提交。</li>
   </ol>
   <div class="w-variant" data-title="个人任务：5个业务问题"><script type="application/json">
-  ["Oziq-ovqat do‘koni: TOP-5 sotilgan mahsulot; har bir kassir tushumi; to‘lanmagan buyurtmalar; Asaka mijozlari; oylik tushum.","Dorixona: retseptli dorilar ro‘yxati; muddati 3 oy ichida tugaydigan dorilar; har bir farmatsevt savdosi; eng faol mijoz; toifalar bo‘yicha o‘rtacha narx.","Kitob do‘koni: har bir janr bo‘yicha sotuv; omborda 5 tadan kam qolgan kitoblar; eng ko‘p kitob olgan mijoz; mualliflar bo‘yicha tushum; oktyabr buyurtmalari.","Maishiy texnika do‘koni: kafolati tugagan mahsulotlar; brendlar bo‘yicha tushum; nasiya (bo‘lib to‘lash) buyurtmalari; sotuvchi reytingi; eng qimmat 3 mahsulot.","Kiyim butigi: o‘lchamlar bo‘yicha qoldiq; mavsumiy chegirmadagi tovarlar; qaytarilgan buyurtmalar; har bir oy tushumi; hali xarid qilmagan mijozlar.","Qurilish mollari do‘koni: yetkazib berilmagan buyurtmalar; tonna/qop bo‘yicha eng ko‘p sotilgan material; ulgurji mijozlar tushumi; ta’minotchilar ro‘yxati; to‘lov usullari ulushi.","Mebel sexi: buyurtma bo‘yicha tayyorlanayotgan mahsulotlar; material sarfi; har bir usta ishlab chiqargan mahsulot; avans to‘langan buyurtmalar; eng foydali mahsulot.","Avtoehtiyot qismlar do‘koni: model bo‘yicha mos qismlar; kam qolgan qismlar; eng ko‘p qaytadigan mijozlar; tushum bo‘yicha TOP-3 toifa; har bir hafta savdosi.","Telefon do‘koni: IMEI bo‘yicha sotilgan qurilma tarixi; brendlar bo‘yicha sotuv; aksessuarlar ulushi; nasiya to‘lovlari qarzdorligi; sotuvchilar reytingi.","Gul do‘koni: bayram kunlari savdosi; kuryerlar bo‘yicha yetkazishlar soni; buyurtma o‘rtacha summasi; eng mashhur guldasta; bekor qilingan buyurtmalar.","Kanselyariya do‘koni: maktablarga ulgurji sotuv; sentyabr oyidagi TOP-10 tovar; har bir mijoz qarzi; chegirmali tovarlar; toifalar bo‘yicha marja.","Telegram-do‘kon (hunarmandchilik): har bir usta tushumi; viloyatlar bo‘yicha buyurtmalar; onlayn to‘lov ulushi; hali to‘lanmagan buyurtmalar; eng ko‘p sotilgan buyum."]
+  ["食品店：销量前 5 的商品；各收银员收入；未付款订单；阿萨卡的客户；月收入。","药房：处方药清单；3 个月内到期的药品；各药剂师销售额；最活跃的客户；各类别平均价格。","书店：各类型图书销量；库存不足 5 本的图书；购书最多的客户；各作者收入；十月订单。","家电商店：保修期已过的产品；各品牌收入；分期付款订单；销售员排名；最贵的 3 件商品。","服装精品店：各尺码库存；换季打折商品；退货订单；每月收入；尚未购买过的客户。","建材店：未送达订单；按吨/袋计销量最高的材料；批发客户收入；供应商清单；各支付方式占比。","家具作坊：按订单正在制作的产品；材料消耗；每位师傅制作的产品；已付预付款的订单；最赚钱的产品。","汽车配件店：按车型匹配的配件；库存紧张的配件；回头次数最多的客户；收入前 3 的类别；每周销售额。","手机店：按 IMEI 查询已售设备记录；各品牌销量；配件占比；分期付款欠款；销售员排名。","花店：节日销售额；各快递员配送次数；订单平均金额；最受欢迎的花束；已取消订单。","文具店：面向学校的批发销售；九月销量前 10 的商品；每位客户的欠款；打折商品；各类别利润率。","Telegram 商店（手工艺品）：每位手艺人的收入；各州订单；在线支付占比；尚未付款的订单；最畅销的物品。"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1592,7 +1592,7 @@ $$('.w-match').forEach(function(w){
 
 /* ---- ORDER ---- */
 $$('.w-order').forEach(function(w){
-  var data=readJSON(w); if(!data) return; var id=shell(w,'排序','排成正确顺序');
+  var data=readJSON(w); if(!data) return; var id=shell(w,'序列','排成正确顺序');
   if(!w.dataset.desc) w.querySelector('.w-head').insertAdjacentElement('afterend',el('p','w-desc','拖动各项或使用 ↑ ↓ 按钮将其排成正确顺序，然后点击“检查”。'));
   var ul=el('ul','ord-list'); w.appendChild(ul);
   var row=el('div','row'); row.style.marginTop='14px'; var chk=el('button','btn primary sm','检查'), rs=el('button','btn sm','↻ 打乱'); chk.type=rs.type='button'; row.appendChild(chk); row.appendChild(rs); w.appendChild(row);
@@ -1606,7 +1606,7 @@ $$('.w-order').forEach(function(w){
   function clr(){ $$('li',ul).forEach(function(l){l.classList.remove('ok','no');}); fb.className='fb'; }
   chk.addEventListener('click',function(){ var got=0; $$('li',ul).forEach(function(l,i){ var ok=+l.dataset.i===i; if(ok)got++; l.classList.toggle('ok',ok); l.classList.toggle('no',!ok); });
     fb.className='fb show '+(got===data.length?'ok':'no'); fb.innerHTML=got===data.length?'<b>顺序正确！</b> 太棒了。':'<b>'+got+' / '+data.length+'</b> 项位置正确。请重新排列标红的项。';
-    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'排序'); });
+    $('.w-score',w).textContent=got+' / '+data.length; setScore(id,got,data.length,w.dataset.title||'序列'); });
   rs.addEventListener('click',build); build();
 });
 
@@ -1738,7 +1738,7 @@ Array.prototype.forEach.call(blocks,function(w,wi){
   head.innerHTML='<span class="w-badge">实验</span><span class="w-title">'+esc(w.dataset.title||'动手试试并解释')+'</span><span class="w-score"></span>';
   w.insertBefore(head,w.firstChild);
   var desc=document.createElement('p'); desc.className='w-desc';
-  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下你自己的结论。所有标记都保存在此浏览器中。';
+  desc.innerHTML=w.dataset.desc||'在程序中完成每个实验：先<b>预测</b>结果，再<b>观察</b>，然后打开<b>解释</b>并写下自己的结论。所有标记都保存在本浏览器中。';
   head.insertAdjacentElement('afterend',desc);
   var sum=document.createElement('div'); sum.className='tr-sum'; sum.innerHTML='<span class="v"></span><div class="bar"><i></i></div><button class="btn sm" type="button">全部展开</button>'; w.appendChild(sum);
   var list=document.createElement('div'); list.className='trials'; w.appendChild(list);
