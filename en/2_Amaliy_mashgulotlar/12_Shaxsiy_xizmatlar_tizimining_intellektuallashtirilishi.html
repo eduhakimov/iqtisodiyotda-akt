@@ -621,7 +621,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/iqtisodiyotda-akt/2_Amaliy_mashgulotlar/12_Shaxsiy_xizmatlar_tizimining_intellektuallashtirilishi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/iqtisodiyotda-akt/en/2_Amaliy_mashgulotlar/12_Shaxsiy_xizmatlar_tizimining_intellektuallashtirilishi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/iqtisodiyotda-akt/ru/2_Amaliy_mashgulotlar/12_Shaxsiy_xizmatlar_tizimining_intellektuallashtirilishi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/iqtisodiyotda-akt/zh/2_Amaliy_mashgulotlar/12_Shaxsiy_xizmatlar_tizimining_intellektuallashtirilishi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/iqtisodiyotda-akt/2_Amaliy_mashgulotlar/12_Shaxsiy_xizmatlar_tizimining_intellektuallashtirilishi.html">
 </head>
 <body data-prog="iakt">
-<script type="application/json" id="lesson-meta">{"id": "A12", "kind": "amaliy", "num": 12, "prog": "iakt", "title": "Making personal service systems intelligent", "lead": "An online store shows exactly the product you need as “You might like”, a bank app offers cashback just before your birthday, a chatbot blocks your card at 2 a.m. This is the <b>intellectualization of personal services</b>. Today we open up such systems: you calculate a <b>recommendation system</b> by hand, test <b>a bank chatbot’s intent detector</b> and set the <b>ethical limits</b> of personalization.", "duration": "2 academic hours (80 minutes)", "goals": ["you can distinguish the levels of intellectualization of personal services (mass → segment → rule-based → SI → generative auxiliary)", "Explain collaborative and content-based recommendation methods, and calculate the similarity in a simple example.", "you can calculate the cosine similarity and Jaccard coefficient in Python", "You can test the logic of detecting intent in a chatbot and transmitting it to an operator, evaluating its limitations.", "You can identify the risks of privacy, consent, filter bubble and price undercutting in personalization and suggest countermeasures."], "plan": ["Making personal service systems intelligent"], "file": "12_Shaxsiy_xizmatlar_tizimining_intellektuallashtirilishi.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A12", "kind": "amaliy", "num": 12, "prog": "iakt", "title": "Making personal service systems intelligent", "lead": "An online store shows exactly the product you need as “You might like”, a bank app offers cashback just before your birthday, a chatbot blocks your card at 2 a.m. This is the <b>intellectualization of personal services</b>. Today we open up such systems: you calculate a <b>recommendation system</b> by hand, test <b>a bank chatbot’s intent detector</b> and set the <b>ethical limits</b> of personalization.", "duration": "2 academic hours (80 minutes)", "goals": ["distinguish between the levels of intelligence in personal services (mass → segment → rule-based → AI → generative assistant)", "explain collaborative and content-based recommendation methods and calculate similarity in a simple example", "calculate cosine similarity and the Jaccard coefficient in Python", "test a chatbot's intent detection and operator hand-over logic and assess its limitations", "identify the risks of personalisation related to privacy, consent, the filter bubble and price discrimination, and propose countermeasures"], "plan": ["Making personal service systems intelligent"], "file": "12_Shaxsiy_xizmatlar_tizimining_intellektuallashtirilishi.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">₿</span><span>Information and Communication Technologies and Systems in Economics</span></a>
@@ -652,8 +652,8 @@ code{color:var(--accent)}
   </div>
   <div class="num">12</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>you can distinguish the levels of intellectualization of personal services (mass → segment → rule-based → SI → generative auxiliary)</li><li>Explain collaborative and content-based recommendation methods, and calculate the similarity in a simple example.</li><li>you can calculate the cosine similarity and Jaccard coefficient in Python</li><li>You can test the logic of detecting intent in a chatbot and transmitting it to an operator, evaluating its limitations.</li><li>You can identify the risks of privacy, consent, filter bubble and price undercutting in personalization and suggest countermeasures.</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Making personal service systems intelligent</li></ol></div></div><div class="pyto"><p>There is no secret formula for a recommendation system The basic idea is very simple: <b>What other people like you liked, you might also like.</b>Today , we 'll prove it with numbers</p></div></section>
-<div class="hook"><b class="q">Does the app know you better than you know yourself?</b><p>You've seen sportswear twice in an online marketplace, and the next day the front page is filled with crossovers. <b>your actions</b> We've seen that personalization saves businesses sales, saves customers time -- but at what point does it go from "caring" to "tracking"?</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>distinguish between the levels of intelligence in personal services (mass → segment → rule-based → AI → generative assistant)</li><li>explain collaborative and content-based recommendation methods and calculate similarity in a simple example</li><li>calculate cosine similarity and the Jaccard coefficient in Python</li><li>test a chatbot's intent detection and operator hand-over logic and assess its limitations</li><li>identify the risks of personalisation related to privacy, consent, the filter bubble and price discrimination, and propose countermeasures</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Making personal service systems intelligent</li></ol></div></div><div class="pyto"><p>A recommender system has no secret formula — the core idea is very simple: <b>“what people like you enjoyed, you may enjoy too”</b>. Today we will prove it with numbers 🪙</p></div></section>
+<div class="hook"><b class="q">Does the app know you better than you do?</b><p>You looked at sportswear twice in the “Bozor24” online shop — the next day the home page was full of trainers. This is not magic: the system compared your <b>actions</b> (views, purchases, ratings) with those of thousands of other buyers. Personalisation brings the business sales and saves the customer time. But at what point does it turn from “care” into “surveillance”? Today we look at both sides.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
@@ -673,30 +673,30 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Theory notes" data-sub="Review">
   <h2>Theory notes</h2>
-  <p>Personal services these include banking, commerce, education, healthcare, transportation, public services and more. <b>to a specific person</b> Their intellectualization has been developed gradually:</p>
-  <div class="table-wrap"><div class="cap">Table 12.1 . Degrees of intellectualization of personal services</div>
-  <table><thead><tr><th>Degree</th><th>How it works</th><th>Example of a bank</th></tr></thead><tbody>
-    <tr><td>0 . The public service</td><td>The same invitation to all</td><td>Same SMS-advertising to all customers</td></tr>
-    <tr><td>1 . Segmentation is</td><td>Customers are grouped</td><td>Special tariffs for students, pensioners and entrepreneurs</td></tr>
-    <tr><td>2 . Rule-based</td><td>If ... there is, invite me</td><td>Deposit offer if monthly salary is received</td></tr>
-    <tr><td>3 AI / machine learning</td><td>Calculates the likelihood for each customer from a model behavior</td><td>Which category of hash offers a more useful model to whom</td></tr>
-    <tr><td>4 . Generative assistant or agent</td><td>Communicates with the client in a natural language and performs tasks</td><td>Analyze my healthcare expenses and make a savings plan In-app AI assistant</td></tr>
+  <p>“Personal services” are services provided to <b>a specific person</b> in areas such as banking, retail, education, healthcare, transport and public services. Making them intelligent has developed step by step:</p>
+  <div class="table-wrap"><div class="cap">Table 12.1. Levels of intelligence in personal services</div>
+  <table><thead><tr><th>Degree</th><th>How it works</th><th>Banking example</th></tr></thead><tbody>
+    <tr><td>0. Mass service</td><td>The same offer for everyone</td><td>The same SMS advert to all customers</td></tr>
+    <tr><td>1. Segmentation</td><td>Customers are divided into groups</td><td>Separate tariffs for students, pensioners, entrepreneurs</td></tr>
+    <tr><td>2. Rule-based</td><td>“If …, then offer”</td><td>When the monthly salary arrives, offer a deposit</td></tr>
+    <tr><td>3. AI / machine learning</td><td>A model calculates a probability for each customer from their behaviour</td><td>The model suggests which cashback category is more useful to whom</td></tr>
+    <tr><td>4. Generative assistant / agent</td><td>Talks to the customer in natural language and carries out the task</td><td>“Analyse my monthly spending and make a savings plan” — an AI assistant inside the app</td></tr>
   </tbody></table></div>
-  <p>Two facts from the history of recommendation systems: Amazon published a paper in 2003 describing collaborative product-to-product filtering, and Netflix hosted the 2006-2009 "Netflix Prize", which awarded $1 million to teams that improved their recommendation algorithm by 10 percent.</p>
+  <p>Two facts from the history of recommender systems: in 2003 Amazon published a paper describing the “item-to-item” collaborative filtering method; and in 2006–2009 Netflix ran the “Netflix Prize” competition, which awarded 1 million dollars to the team that improved its recommendation algorithm by 10%.</p>
   <figure class="fig">
-    <svg viewBox="0 0 760 150" role="img" aria-label="Personalization cycle">
+    <svg viewBox="0 0 760 150" role="img" aria-label="The personalisation cycle">
       <g font-family="Inter, sans-serif" font-size="13" text-anchor="middle">
-        <rect x="10" y="40" width="130" height="64" rx="12" style="fill:var(--surface-2);stroke:var(--accent)" stroke-width="2"/><text x="75" y="68" style="fill:var(--text)" font-weight="700">Data</text><text x="75" y="88" style="fill:var(--text-2)" font-size="11">see, buy, estimate</text>
-        <rect x="165" y="40" width="130" height="64" rx="12" style="fill:var(--surface-2);stroke:var(--accent)" stroke-width="2"/><text x="230" y="68" style="fill:var(--text)" font-weight="700">Profile</text><text x="230" y="88" style="fill:var(--text-2)" font-size="11">vector of interest</text>
-        <rect x="320" y="40" width="130" height="64" rx="12" style="fill:rgba(var(--accent-rgb),.14);stroke:var(--accent)" stroke-width="2"/><text x="385" y="68" style="fill:var(--text)" font-weight="700">Model</text><text x="385" y="88" style="fill:var(--text-2)" font-size="11">the similarity, perhaps</text>
-        <rect x="475" y="40" width="130" height="64" rx="12" style="fill:var(--surface-2);stroke:var(--accent)" stroke-width="2"/><text x="540" y="68" style="fill:var(--text)" font-weight="700">The Offer</text><text x="540" y="88" style="fill:var(--text-2)" font-size="11">recommendation, reply</text>
-        <rect x="630" y="40" width="120" height="64" rx="12" style="fill:var(--surface-2);stroke:var(--accent-2)" stroke-width="2"/><text x="690" y="68" style="fill:var(--text)" font-weight="700">Reaction</text><text x="690" y="88" style="fill:var(--text-2)" font-size="11">clicked / moved</text>
+        <rect x="10" y="40" width="130" height="64" rx="12" style="fill:var(--surface-2);stroke:var(--accent)" stroke-width="2"/><text x="75" y="68" style="fill:var(--text)" font-weight="700">Data</text><text x="75" y="88" style="fill:var(--text-2)" font-size="11">views, purchases, ratings</text>
+        <rect x="165" y="40" width="130" height="64" rx="12" style="fill:var(--surface-2);stroke:var(--accent)" stroke-width="2"/><text x="230" y="68" style="fill:var(--text)" font-weight="700">Profile</text><text x="230" y="88" style="fill:var(--text-2)" font-size="11">interest vector</text>
+        <rect x="320" y="40" width="130" height="64" rx="12" style="fill:rgba(var(--accent-rgb),.14);stroke:var(--accent)" stroke-width="2"/><text x="385" y="68" style="fill:var(--text)" font-weight="700">Model</text><text x="385" y="88" style="fill:var(--text-2)" font-size="11">similarity, probability</text>
+        <rect x="475" y="40" width="130" height="64" rx="12" style="fill:var(--surface-2);stroke:var(--accent)" stroke-width="2"/><text x="540" y="68" style="fill:var(--text)" font-weight="700">Offer</text><text x="540" y="88" style="fill:var(--text-2)" font-size="11">recommendation, answer</text>
+        <rect x="630" y="40" width="120" height="64" rx="12" style="fill:var(--surface-2);stroke:var(--accent-2)" stroke-width="2"/><text x="690" y="68" style="fill:var(--text)" font-weight="700">Reaction</text><text x="690" y="88" style="fill:var(--text-2)" font-size="11">clicked / skipped</text>
         <g style="stroke:var(--muted)" stroke-width="2"><path d="M140 72h22M295 72h22M450 72h22M605 72h22"/></g>
         <path d="M690 104 v26 H75 v-26" style="stroke:var(--accent-2)" stroke-width="2" fill="none" stroke-dasharray="6 5"/>
-        <text x="380" y="145" style="fill:var(--accent-2)" font-size="12">updates the feedback model (within limits of consent and confidentiality)</text>
+        <text x="380" y="145" style="fill:var(--accent-2)" font-size="12">feedback updates the model (within consent and privacy)</text>
       </g>
     </svg>
-    <figcaption><b>Figure 12.1 is shown below.</b> The personalization cycle is data → profile → model → offer → response</figcaption>
+    <figcaption><b>Figure 12.1.</b> The personalisation cycle: data → profile → model → offer → reaction</figcaption>
   </figure>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"Collaborative filtering can make recommendations without reading the product description.","a":true,"e":"It only uses similarity in user behavior (prices, purchases)."},
@@ -706,17 +706,17 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Intellectual services" data-sub="Practical 12">
+<section class="sec" data-toc="Intelligent services" data-sub="Practical 12">
   <h2>Making personal service systems intelligent</h2>
-  <p class="lead-p">Three sample tasks: manually build a recommendation system, test the intent detector of a banking chatbot and responsibly design personal service.</p>
+  <p class="lead-p">Three sample tasks: “building” a recommender system by hand, testing the intent detector of a bank chatbot, and designing a personal service responsibly.</p>
 
-  <h3>Collaborative Recommendation: Market24 store is located in the center of the city .</h3>
-  <p><b>Condition:</b> 4 customers rated 6 products with 15 points (0 unrated). You are the fifth customer. Put your own ratings: the system will find the most similar buyers to you and give a prediction for products that you have not yet rated.</p>
+  <h3>Sample task 1. Collaborative recommendation: the “Bozor24” shop</h3>
+  <p><b>Task:</b> 4 buyers rated 6 products from 1 to 5 (0 — not rated). You are the fifth buyer. Give your own ratings: the system will find the buyers most similar to you and make predictions for the products you have not rated yet.</p>
   <ol class="steps">
-    <li><div class="st-title">Price vector</div><p>Each buyer is a vector of 6 probes, for example Aziz: [5, 4, 0, 1, 0, 2].</p></li>
-    <li><div class="st-title">Similarity</div><p>Cosine similarity for you and each customer: <code>cos = (a·b) / (|a|·|b|)</code>So this is the product of a over b times the corresponding elements, and that's the square root.</p></li>
-    <li><div class="st-title">Prediction</div><p>For the product you didn't rate: The similarity-weighted average of customer scores from those who rated it.</p></li>
-    <li><div class="st-title">Recommendation</div><p>The product with the highest probability and ≥ 3.5 is offered , and <b>explanation of the reason</b> (transparency!)</p></li>
+    <li><div class="st-title">Rating vector</div><p>Each buyer is a vector of 6 numbers. For example, Aziz: [5, 4, 0, 1, 0, 2].</p></li>
+    <li><div class="st-title">Similarity</div><p>Cosine similarity between you and each buyer: <code>cos = (a·b) / (|a|·|b|)</code>. Here a·b is the sum of the products of corresponding elements and |a| is the square root of the sum of squares.</p></li>
+    <li><div class="st-title">Prediction</div><p>For a product you have not rated: the similarity-weighted average of the scores of the buyers who rated it.</p></li>
+    <li><div class="st-title">Recommendation</div><p>The product with the highest prediction that is also ≥ 3.5 is offered and <b>the reason is explained</b> (transparency!).</p></li>
   </ol>
 
   <div class="card" id="a12-rc">
@@ -732,9 +732,9 @@ code{color:var(--accent)}
       #a12-rc .a12-sim{font-family:var(--f-mono)}
       #a12-rc .a12-out{margin-top:10px;padding:12px 14px;border-radius:12px;border:1px dashed var(--accent);font-size:.94rem}
     </style>
-    <h4 style="margin-top:0">Simulator of the recommendation system</h4>
+    <h4 style="margin-top:0">🛍 Recommender system simulator</h4>
     <div class="table-wrap"><table class="a12-t"><thead class="a12-h"></thead><tbody class="a12-b"></tbody></table></div>
-    <p style="font-size:.85rem;color:var(--text-2);margin:6px 0 0">Clicking on the star will give you a score of ; clicking that same star again will remove your score (0).</p>
+    <p style="font-size:.85rem;color:var(--text-2);margin:6px 0 0">Click a star to give a rating; click the same star again to remove the rating (0). The yellow number is the system's prediction.</p>
     <div class="a12-out"></div>
   </div>
   <script>
@@ -765,8 +765,8 @@ code{color:var(--accent)}
   })();
   </script>
 
-  <p>Now we're going to do the same cosine identity in Python, and this code is the basis for our next independent assignment and boss:</p>
-  <div class="w-py" id="py-1" data-title="Cosine similarity: You and Aziz" data-desc="▶ Click Then replace list b with Camila's ratings [1, 2, 5, 5, 0, 1] and compare the results.">
+  <p>Now let us calculate the same cosine similarity in Python. This code is the basis for the following independent tasks and the boss task:</p>
+  <div class="w-py" id="py-1" data-title="Cosine similarity: You and Aziz" data-desc="Click ▶. Then replace list b with Kamola's ratings [1, 2, 5, 5, 0, 1] and compare the result.">
   <script type="text/plain" class="kod">
 import math
 
@@ -781,12 +781,12 @@ print("Skalyar ko‘paytma:", skalyar)
 print("O‘xshashlik:", round(cos, 2))
   </script></div>
 
-  <h3>Sample assignment 2 . Bank chatbot: determination of intent and transmission to the operator</h3>
-  <p><b>Condition:</b> from the message of a subsidiary customer in the application of the conditional Fintech Andijan bank <b>the purpose of</b> The easiest way to do this is to score points for keywords, and if the trust is low or the topic is sensitive (fraud, complaint), you can use a chatbot. <b>to person to operator</b> Write a message or click on ready-made examples.</p>
+  <h3>Sample task 2. A bank chatbot: detecting intent and handing over to an operator</h3>
+  <p><b>Task:</b> the assistant in the app of a hypothetical bank, “Fintex Andijon”, must determine the customer's <b>intent</b> from their message. The simplest method is to add up points by keywords. If confidence is low or the topic is sensitive (fraud, complaint), the conversation is handed over <b>to a human — an operator</b>. Type a message or click the ready examples.</p>
   <ol class="steps">
-    <li><div class="st-title">List of intentions</div><p>Balance, card lock, credit, utility bill, operator -- a set of keywords for each.</p></li>
-    <li><div class="st-title">Score and Trust</div><p>Each matching keyword in the message adds a score to the intent; trust = highest score / total score.</p></li>
-    <li><div class="st-title">Principle of human control</div><p>Confidently &lt; 60% or fraibgar, stolen, beschwerde words to the operator.</p></li>
+    <li><div class="st-title">List of intents</div><p>Balance, card blocking, loan, utility payment, operator. Each has its own set of keywords.</p></li>
+    <li><div class="st-title">Score and confidence</div><p>Each matching keyword in the message adds a point to an intent; confidence = highest score / total score.</p></li>
+    <li><div class="st-title">Human oversight rule</div><p>If confidence &lt; 60% or the words “fraudster”, “stolen” or “complaint” appear — to an operator. Blocking the card, however, is offered at once for safety.</p></li>
   </ol>
 
   <div class="card" id="a12-bt">
@@ -803,18 +803,18 @@ print("O‘xshashlik:", round(cos, 2))
       #a12-bt .a12-msg.u{margin-left:auto;background:rgba(var(--accent-rgb),.18)}
       #a12-bt .a12-msg.b{background:var(--surface);border:1px solid var(--line)}
     </style>
-    <h4 style="margin-top:0">Intent router</h4>
-    <div class="a12-in"><input type="text" class="a12-q" placeholder="For example: I lost my card, block" aria-label="message from the client"><button class="btn sm primary a12-go" type="button">Submit</button></div>
+    <h4 style="margin-top:0">🤖 Intent detector (intent router)</h4>
+    <div class="a12-in"><input type="text" class="a12-q" placeholder="For example: I have lost my card, please block it" aria-label="customer message"><button class="btn sm primary a12-go" type="button">Submit</button></div>
     <div class="a12-ex">
-      <button type="button">How much money is left on my balance sheet?</button>
+      <button type="button">How much money is left on my balance?</button>
       <button type="button">I lost my card, block it quickly</button>
-      <button type="button">I want to pay for gas and sweat</button>
-      <button type="button">What's the interest rate if I get a loan?</button>
-      <button type="button">Money was stolen from my account, the scammer called</button>
-      <button type="button">Hi, how's the weather?</button>
+      <button type="button">I want to pay for gas and electricity</button>
+      <button type="button">If I take a loan, what is the interest rate?</button>
+      <button type="button">Money was stolen from my account, a fraudster called me</button>
+      <button type="button">Hello, what's the weather like?</button>
     </div>
     <div class="a12-bars"></div>
-    <div class="a12-chat"><div class="a12-msg b">Hi, I'm a Fintech Andijan AI assistant. type your question and I will connect you to an operator if needed.</div></div>
+    <div class="a12-chat"><div class="a12-msg b">Hello! I am the “Fintex Andijon” AI assistant. Type your question — if needed, I will connect you to an operator.</div></div>
   </div>
   <script>
   (function(){
@@ -847,20 +847,20 @@ print("O‘xshashlik:", round(cos, 2))
     w.querySelectorAll('.a12-ex button').forEach(function(b){b.addEventListener('click',function(){run(b.textContent);});});
   })();
   </script>
-  <div class="callout info"><span class="ct">In real systems</span><p>Modern chatbots use machine learning or large language models instead of keywords: they understand that "lost on the map" and "my plastic has suddenly disappeared" have the same intent. <b>rules of human control</b> It's hardly left to the discretion of a model.</p></div>
+  <div class="callout info"><span class="ct">In real systems</span><p>Modern chatbots use machine learning or large language models instead of keywords: they understand that “card lost” and “my plastic has vanished somewhere” express the same intent. But <b>human oversight rules</b> (sensitive topics, low confidence, confirmation of money transfers) are still hard-coded — they are not left to the model's decision.</p></div>
 
-  <h3>Model assignment 3 . Responsible personalization</h3>
-  <p><b>Condition:</b> Market24 is considering a new personalized pricing feature: the system displays different prices to each buyer depending on their ability to pay.</p>
+  <h3>Sample task 3. Responsible personalisation</h3>
+  <p><b>Task:</b> “Bozor24” is considering a new “personal price” feature: the system shows each buyer a different price depending on their ability to pay. Assess the project against the checklist below — tick each item as fulfilled.</p>
   <ul class="checklist">
-    <li data-pts="2"><b>Objective and balance:</b> Personalization is also beneficial to the customer; the information collected is proportionate to the purpose.</li>
-    <li data-pts="2"><b>Consistency:</b> The customer knows what data is being used for, and they can turn off personalization.</li>
-    <li data-pts="2"><b>Transparency:</b> Why is this recommended? button explains the reason in plain language.</li>
-    <li data-pts="2"><b>Justice:</b> price or terms do not vary based on protected characteristics (sex, nationality, health) or their implicit representatives.</li>
-    <li data-pts="2"><b>Against the filter bubble:</b> It adds variety to the recommendations, and it also gives the customer something new.</li>
-    <li data-pts="2"><b>Vulnerable groups:</b> Aggressive offers are restricted to users who are debt-prone or underage.</li>
-    <li data-pts="2"><b>Human control and complaint:</b> A customer can appeal an automated decision and seek human review.</li>
+    <li data-pts="2"><b>Purpose and proportionality:</b> personalisation benefits the customer too; the data collected is proportionate to the purpose.</li>
+    <li data-pts="2"><b>Consent:</b> the customer knows which data is used and why, and can switch personalisation off.</li>
+    <li data-pts="2"><b>Transparency:</b> a “Why this recommendation?” button — the reason is explained in plain language.</li>
+    <li data-pts="2"><b>Fairness:</b> prices or terms do not differ by protected characteristics (sex, ethnicity, health) or their hidden proxies.</li>
+    <li data-pts="2"><b>Against the filter bubble:</b> variety is added to recommendations, so the customer also sees “new things”.</li>
+    <li data-pts="2"><b>Vulnerable groups:</b> aggressive offers to debt-prone or underage users are restricted.</li>
+    <li data-pts="2"><b>Human oversight and appeal:</b> the customer can appeal an automated decision and request human review.</li>
   </ul>
-  <div class="callout warn"><span class="ct">Conclusion</span><p>Personalized pricing by ability to pay This is a very controversial practice in many countries from the point of view of consumer rights: it can lead to loss of trust and discrimination. <b>ease of use</b> (Recommendation, reminder, flexible payment plan), not by changing the price.</p></div>
+  <div class="callout warn"><span class="ct">Conclusion</span><p>“A personal price based on ability to pay” is a highly disputed practice from the point of view of consumer rights in many countries: it destroys trust and can lead to discrimination. A safer route to personalisation is <b>convenience</b> (recommendations, reminders, a convenient payment plan), not secretly changing the price.</p></div>
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Say the result in advance"><script type="application/json">
@@ -873,24 +873,24 @@ print("O‘xshashlik:", round(cos, 2))
 
 <section class="sec" data-toc="Independent tasks" data-sub="Practice">
   <h2>Independent tasks</h2>
-  <p class="lead-p">7 tasks in easy → difficult order. <code>input()</code> Write it without the invitation text.</p>
+  <p class="lead-p">7 tasks arranged from easy to hard. In Python tasks, write <code>input()</code> without any prompt text.</p>
 
-  <div class="w-match" data-title="1 . Service and intellectual technology" data-desc="Pair each personal service with the underlying AI technology it uses."><script type="application/json">
+  <div class="w-match" data-title="1. Service and intelligent technology" data-desc="Match each personal service with the main AI technology used in it."><script type="application/json">
   [["You can like it block in the online store","Recommended system (collaborative filtering)"],["24/7 helper in the bank app","Chatbots / LLMs that detect intent"],["Stop a suspicious card transaction","Anomaly detection model"],["Personal playlist of music app","Recommendation based on content and behavior"],["Adjusting the difficulty of exercises in a language learning app","Adaptive learning algorithm"]]
   </script></div>
 
-  <div class="w-order" data-title="2 . Stages of the personalization project" data-desc="Describe the phases of introducing personal cashback offers in a bank application."><script type="application/json">
+  <div class="w-order" data-title="2. Stages of a personalisation project" data-desc="Put in order the stages of introducing personal cashback offers in a bank app."><script type="application/json">
   ["Determining the business purpose and profit for the customer","Establish consent and confidentiality rules","Collect and clean data","Training the model and testing fairness","Small group A/B testing","Explaining why this proposal?","Monitoring of results and complaints"]
   </script></div>
 
-  <div class="w-quiz" data-title="3 . Methods of recommendation"><script type="application/json">
+  <div class="w-quiz" data-title="3. Recommendation methods"><script type="application/json">
   [{"q":"Whoever got this product also got the following What's the method?","o":["Kollaborativ filtrlash","Filtering based on content","Rule-based segmentation","Ommaviy reklama"],"a":0,"e":"Based on other user behavior."},
    {"q":"When does a cold start problem occur?","o":["No new user or product information","When the server is overheated","When trade decreases in winter","When there are too many values"],"a":0,"e":"You can't calculate similarity without history."},
    {"q":"What do you do to reduce the filter bubble?","o":["Diversity and new categories will be added to recommendations","Display only the most clicked content","Hide user settings","Number of recommendations will be increased"],"a":0,"e":"Diversity is a balancing act."},
    {"q":"When should a chatbot forward the conversation to an operator?","o":["If trust is low or the topic is sensitive , such as fraud","Hech qachon","Only if the client says hello","After each message"],"a":0,"e":"The rule of human control."}]
   </script></div>
 
-  <div class="w-py" id="py-2" data-title="4. cosine similarity" data-desc="Enter the values (whole numbers of equal length) separated by a proboscis in two rows. Subtract cosine similarity to 2-square precision (in row f {x: 2f}). If one of the vectors is absolute zero, 0.00." data-stdin="5 0 0 1 0 0\n5 4 0 1 0 2">
+  <div class="w-py" id="py-2" data-title="4. Cosine similarity" data-desc="Ratings separated by spaces are entered on two lines (integers of the same length). Print the cosine similarity to 2 decimal places ({x:.2f} in an f-string). If one of the vectors is all zeros — 0.00." data-stdin="5 0 0 1 0 0\n5 4 0 1 0 2">
   <script type="text/plain" class="kod">
 import math
 a = list(map(int, input().split()))
@@ -909,7 +909,7 @@ cos = s / (na * nb) if na and nb else 0
 print(f"{cos:.2f}")
   </script></div>
 
-  <div class="w-py" id="py-3" data-title="5 . Jacquard coefficient (based on content)" data-desc="The first row is the customer interests, and the second is the product tags (words separated by a problem)." data-stdin="sport musiqa texnika\ntexnika sport simsiz">
+  <div class="w-py" id="py-3" data-title="5. Jaccard coefficient (content-based)" data-desc="Line 1 contains the buyer's interests, line 2 the product tags (words separated by spaces). Jaccard coefficient = number of common tags / number of all distinct tags. Print it to 2 decimal places." data-stdin="sport musiqa texnika\ntexnika sport simsiz">
   <script type="text/plain" class="kod">
 x = set(input().split())
 y = set(input().split())
@@ -923,7 +923,7 @@ j = len(x & y) / len(x | y)
 print(f"{j:.2f}")
   </script></div>
 
-  <div class="w-py" id="py-4" data-title="6 . Top-2 recommendation is" data-desc="First row n, then n rows: Product prediction (product name one word, prediction fractional number). Subtract the top 2 products with a prediction of no less than 3.5 from each other in descending order by probel (if equal to previously inserted). If there is no matching product No recommendation." data-stdin="4\nkrossovka 4.6\nkitob 2.1\nsoat 4.9\nryukzak 3.7">
+  <div class="w-py" id="py-4" data-title="6. Top-2 recommendation" data-desc="Line 1 contains n, then n lines: «mahsulot bashorat» (the product name is one word, the prediction a decimal number). From the products whose prediction is at least 3.5, print the 2 highest in descending order on one line separated by spaces (in case of a tie, the one entered earlier). If there is no suitable product — «Tavsiya yo‘q»." data-stdin="4\nkrossovka 4.6\nkitob 2.1\nsoat 4.9\nryukzak 3.7">
   <script type="text/plain" class="kod">
 n = int(input())
 mahsulotlar = []
@@ -947,7 +947,7 @@ else:
     print("Tavsiya yo‘q")
   </script></div>
 
-  <div class="w-tf" data-title="7. Ethics and the Law: Right?"><script type="application/json">
+  <div class="w-tf" data-title="7. Ethics and law: true or false?"><script type="application/json">
   [{"s":"The customer should be able to turn off personalization.","a":true,"e":"The right to withdraw consent is one of the basic principles of data protection."},
    {"s":"If the reason for the recommendation is explained, then the client's trust in the system usually decreases, so it should be hidden.","a":false,"e":"Transparency builds trust and helps us find errors."},
    {"s":"Advertising based on health information requires special caution.","a":true,"e":"Health records special (sensitive) category."},
@@ -958,25 +958,25 @@ else:
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td>Do not check the denominator for zero in cosine</td><td>ZeroDivisionError (which is new)</td><td><code>if na and nb</code> otherwise 0</td></tr>
-    <tr><td>Understanding an unrated product as 0 points</td><td>Disliked and Unseen are mixed</td><td>Only count the ones that are estimated in the forecast</td></tr>
-    <tr><td>Recommend only popular products</td><td>There's no small brand, there's a one size fits all.</td><td>Personal similarities + diversity</td></tr>
-    <tr><td>Always reply to chatbot command</td><td>Uncomprehended question answered by texture</td><td>Low-confidence specification or operator</td></tr>
-    <tr><td>Collect data without consent</td><td>Legal violation, loss of trust</td><td>Clear, voluntary and revocable consent</td></tr>
-    <tr><td>Hide the reason for recommendation</td><td>The client thinks it ' s manipulation</td><td>Why is this recommended? Explanation</td></tr>
+    <tr><td>Not checking the cosine denominator for zero</td><td>ZeroDivisionError (for a new user)</td><td><code>if na and nb</code> — otherwise 0</td></tr>
+    <tr><td>Treating an unrated product as “0 points”</td><td>“Disliked” and “not seen” get mixed up</td><td>Counting only rated items in the prediction</td></tr>
+    <tr><td>Recommending only popular products</td><td>The same recommendation for everyone; small brands are invisible</td><td>Personal similarity + variety</td></tr>
+    <tr><td>Telling a chatbot “always answer”</td><td>A made-up answer to a question it did not understand</td><td>Ask for clarification or pass to an operator when confidence is low</td></tr>
+    <tr><td>Collecting data without consent</td><td>Breaking the law, loss of trust</td><td>Clear, voluntary, revocable consent</td></tr>
+    <tr><td>Hiding the reason for a recommendation</td><td>The customer thinks it is manipulation</td><td>A “Why this recommendation?” explanation</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="Project">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>Boss level: a collaborative recommendation engine for Bozor24</h3>
-    <p>Number of customers in the first row <code>n</code>. In the second row <b>your</b> Your grades (with problem, 0 not evaluated). <code>n</code> the prices of other buyers in a row (of equal length). <span class="xp">+ 50 of XP</span></p>
+    <h3>Boss level: a collaborative recommendation engine for “Bozor24”</h3>
+    <p>Line 1 contains the number of buyers <code>n</code>. Line 2 contains <b>your</b> ratings (separated by spaces, 0 — not rated). Then <code>n</code> lines with the ratings of the other buyers (same length). The program: <span class="xp">+50 XP</span></p>
     <ol class="num-list">
-      <li>Calculate the cosine similarity with each vector ( 0 for zero).</li>
-      <li>Find the most similar buyer (equal to first) and <code>Eng o‘xshash: k</code> (number starting with k 1)</li>
-      <li>You didn ' t rate (0) and that customer <b>4 or 5</b> the number of products placed in order of increasing (from 1) <code>Tavsiya: 2 5</code> output as; otherwise <code>Tavsiya yo‘q</code>.</li>
-      <li>If all similarities are 0 (i.e., you didn't evaluate anything), only <code>Sovuq start</code> I'm going to say, "Okay.</li>
+      <li>Calculate the cosine similarity with each buyer (0 if a vector is zero).</li>
+      <li>Find the most similar buyer (in case of a tie, the first) and print <code>Eng o‘xshash: k</code> (k is the number in order, starting from 1).</li>
+      <li>Print, in ascending order, the numbers (starting from 1) of the products you have not rated (0) and that buyer rated <b>4 or 5</b>, in the form <code>Tavsiya: 2 5</code>; if there are none — <code>Tavsiya yo‘q</code>.</li>
+      <li>If all similarities are 0 (for example, you have not rated anything), print only <code>Sovuq start</code>.</li>
     </ol>
     <div class="w-py" id="py-5" data-title="Boss: recommendation engine" data-stdin="4\n5 0 0 1 0 0\n5 4 0 1 0 2\n4 0 0 1 5 4\n1 2 5 5 0 1\n5 5 1 0 4 0" data-rows="18">
     <script type="text/plain" class="kod">
@@ -1033,48 +1033,48 @@ else:
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>What are the degrees of intellectualization in private services?</summary><p>Public service → segmentation → rule-based personalization → AI/machine learning → generative helpers and agents.</p></details>
-    <details class="qa"><summary>How does collaborative and content-based filtering differ?</summary><p>Collaborative is based on similar user behavior; content-based compares product features to user interests.</p></details>
-    <details class="qa"><summary>What is cosine identity, and what does it mean?</summary><p>cos = (a·b) / ( Kandigaho kandigaho kandigaho). About 1 of the profiles are similar, 0 have nothing in common.</p></details>
-    <details class="qa"><summary>What's the problem with cold start, and how can you mitigate it?</summary><p>Solutions: popular products, content-driven approach, asking for interests when signing up.</p></details>
-    <details class="qa"><summary>Why do we need intent detection and trust boundaries in a chatbot?</summary><p>Purpose The purpose of the message; in cases where a lower confidence threshold is required, it provides clarification or transmission to an operator instead of incorrect action.</p></details>
-    <details class="qa"><summary>List the main ethical risks of personalization.</summary><p>Breach of confidentiality, data collection without consent, filter bubble, discrimination in pricing and terms, manipulation of vulnerable groups, lack of transparency.</p></details>
-    <details class="qa"><summary>Why is this a recommendation? What principle does the function implement?</summary><p>Transparency and explainability: the client understands the reason for the recommendation, can correct if it is wrong.</p></details>
-    <details class="qa"><summary>Give an example of the personalization of public services.</summary><p>Proactive services: reminding the citizen about expiration of a document, offering him/herself an entitled benefit or privilege within the framework of consent and data protection.</p></details>
+    <details class="qa"><summary>What levels of making personal services intelligent are there?</summary><p>Mass service → segmentation → rule-based personalisation → AI/machine learning → generative assistant and agents.</p></details>
+    <details class="qa"><summary>How do collaborative and content-based filtering differ?</summary><p>Collaborative filtering relies on the behaviour of similar users; content-based filtering compares product features with the user's interests.</p></details>
+    <details class="qa"><summary>How is cosine similarity calculated and what does it show?</summary><p>cos = (a·b) / (|a|·|b|). Close to 1 — the taste profiles are similar; 0 — nothing in common.</p></details>
+    <details class="qa"><summary>What is the cold start problem and how can it be eased?</summary><p>The lack of information about a new user or product. Solutions: popular products, the content-based method, asking about interests at registration.</p></details>
+    <details class="qa"><summary>Why does a chatbot need intent detection and a confidence threshold?</summary><p>The intent is the purpose of the message; the confidence threshold ensures that in low-confidence cases the bot asks for clarification or passes to an operator instead of acting wrongly.</p></details>
+    <details class="qa"><summary>List the main ethical risks of personalisation.</summary><p>Privacy violations, collecting data without consent, the filter bubble, discrimination in prices and terms, manipulation of vulnerable groups, lack of transparency.</p></details>
+    <details class="qa"><summary>Which principle does the “Why this recommendation?” feature implement?</summary><p>Transparency and explainability: the customer understands the reason for the recommendation and can correct it if it is wrong.</p></details>
+    <details class="qa"><summary>Give an example of personalising public services.</summary><p>Proactive services: reminding a citizen that a document is about to expire, offering an allowance or benefit they are entitled to — within consent and data protection.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>Independent educational assignment in the science program (6 hours, 12 weeks): <b>Examine the impact of AI in the following areas: labor market; business; public administration; education; medicine; scientific research; media and communications. For each area, complete a human role model of AI opportunity → expected change → potential risk.</b></p>
-  <p>Within the framework of this practical training , <b>personal services</b> And then you can go deeper and deeper into the process of intellectualization in your service.</p>
+  <p>The independent work assignment in the course syllabus (6 hours, week 12): <b>“Study the impact of AI in the following areas: the labour market; business; public administration; education; medicine; scientific research; media and communication. For each area, fill in the model: AI opportunity → expected change → potential risk → human role.”</b></p>
+  <p>Within this practical class, deepen the model for <b>personal services</b>: analyse how the service in your variant is becoming intelligent.</p>
   <ol class="num-list">
-    <li>For your option service, write an analysis of "where are you now and what's next" on a scale of 5 in Table 12.1.</li>
-    <li>Complete the AI opportunity → expected change → potential risk → human role model for this service.</li>
-    <li>Evaluate the service against the Responsible Personalization Checklist (item 7) and suggest at least 3 improvements.</li>
+    <li>For the service in your variant, write an analysis of “where it is now and what the next step is” across the 5 levels in Table 12.1.</li>
+    <li>Fill in the “AI opportunity → expected change → potential risk → human role” model for this service.</li>
+    <li>Assess the service against the responsible personalisation checklist (7 items) and propose at least 3 improvements.</li>
   </ol>
-  <div class="w-variant" data-title="Individual assignment: personal service"><script type="application/json">
+  <div class="w-variant" data-title="Individual task: personal service"><script type="application/json">
   ["Personal cash and savings tips in the bank app.","Product recommendations and personalized discounts in the online store.","In the taxi app, you can choose a route, price and driver.","Personalized recommendations on the music and video service.","Adaptive exercises in a language learning app.","Enrollment and reminders at the outpatient clinic.","Personal rate recommendation at the mobile operator.","Proactive services on the portal of public services.","The cost of an individual policy at the insurance company.","An exercise and nutrition plan in a fitness app.","Book recommendations and reading plans at the bookstore.","AI-advisory service for students of the university."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
-    <tr><td>Based on the analysis of levels of intellectualization</td><td>1</td></tr>
-    <tr><td>The four-step model is complete and applicable to real life</td><td>2</td></tr>
-    <tr><td>Evaluation of the checklist and suggestions for improvement</td><td>1</td></tr>
-    <tr><td>Sources, formalities and conclusions</td><td>1</td></tr>
+    <tr><td>The analysis by level of intelligence is justified</td><td>1</td></tr>
+    <tr><td>The four-step model is complete and realistic</td><td>2</td></tr>
+    <tr><td>Assessment by the checklist and proposals for improvement</td><td>1</td></tr>
+    <tr><td>Sources, presentation and conclusions</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>Levels</b>Mass → segment → rule → SI → generative auxiliary of the group.</div>
-    <div><b>Collaborative filtering</b>People like you love this Cosine similarity.</div>
-    <div><b>Content-based</b>Product Features Interests; helps with cold start.</div>
-    <div><b>The Chatbot</b>Intent + confidence; low confidence and a sensitive subject to the operator.</div>
-    <div><b>Transparency</b>Why is this a recommendation? A confidence and error correction tool.</div>
-    <div><b>Consistency</b>It's defined, voluntary, and revocable.</div>
-    <div><b>Boundaries</b>There is no hidden price gouging, filter bubble, manipulation of vulnerable groups.</div>
+    <div><b>Levels</b>Mass → segment → rule → AI → generative assistant.</div>
+    <div><b>Collaborative filtering</b>“People like you liked this” — cosine similarity.</div>
+    <div><b>Content-based</b>Product features ↔ interests; helps with cold start.</div>
+    <div><b>Chatbot</b>Intent + confidence; low confidence and sensitive topics go to an operator.</div>
+    <div><b>Transparency</b>“Why this recommendation?” — a tool for trust and for correcting errors.</div>
+    <div><b>Consent</b>Clear, voluntary, revocable.</div>
+    <div><b>Limits</b>No hidden price discrimination, no filter bubble, no manipulation of vulnerable groups.</div>
   </div>
 </section>
 <section class="final" id="natija">

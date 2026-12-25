@@ -621,7 +621,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/iqtisodiyotda-akt/2_Amaliy_mashgulotlar/12_Shaxsiy_xizmatlar_tizimining_intellektuallashtirilishi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/iqtisodiyotda-akt/en/2_Amaliy_mashgulotlar/12_Shaxsiy_xizmatlar_tizimining_intellektuallashtirilishi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/iqtisodiyotda-akt/ru/2_Amaliy_mashgulotlar/12_Shaxsiy_xizmatlar_tizimining_intellektuallashtirilishi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/iqtisodiyotda-akt/zh/2_Amaliy_mashgulotlar/12_Shaxsiy_xizmatlar_tizimining_intellektuallashtirilishi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/iqtisodiyotda-akt/2_Amaliy_mashgulotlar/12_Shaxsiy_xizmatlar_tizimining_intellektuallashtirilishi.html">
 </head>
 <body data-prog="iakt">
-<script type="application/json" id="lesson-meta">{"id": "A12", "kind": "amaliy", "num": 12, "prog": "iakt", "title": "个人服务系统的智能化", "lead": "网上商店在“你可能喜欢”里恰好展示你需要的商品，银行应用在你生日前推送返现优惠，聊天机器人凌晨 2 点帮你冻结银行卡。这就是<b>个人服务的智能化</b>。今天我们打开这类系统的内部：手工计算一个<b>推荐系统</b>，测试<b>银行聊天机器人的意图识别器</b>，并划定个性化的<b>伦理边界</b>。", "duration": "2 个学时（80 分钟）", "goals": ["您可以区分个人服务的智能化级别 （大众 → 分段 → 基于规则的 → SI → 生成式辅助）", "通过一个简单的例子，解释协作和基于内容的推方法.", "你可以在Python中计算小等式和Jacquard系数", "在 chatbot 里面，你可以尝试识别意图并将其传递给运营商的逻辑，然后评估它的限制.", "识别个人化隐私，同意，过漏洞和价格低估的风险并提出应对措施."], "plan": ["个人服务系统的智能化"], "file": "12_Shaxsiy_xizmatlar_tizimining_intellektuallashtirilishi.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A12", "kind": "amaliy", "num": 12, "prog": "iakt", "title": "个人服务系统的智能化", "lead": "网上商店在“你可能喜欢”里恰好展示你需要的商品，银行应用在你生日前推送返现优惠，聊天机器人凌晨 2 点帮你冻结银行卡。这就是<b>个人服务的智能化</b>。今天我们打开这类系统的内部：手工计算一个<b>推荐系统</b>，测试<b>银行聊天机器人的意图识别器</b>，并划定个性化的<b>伦理边界</b>。", "duration": "2 个学时（80 分钟）", "goals": ["区分个人服务智能化的层级（大众化 → 分群 → 基于规则 → AI → 生成式助手）", "解释协同过滤和基于内容的推荐方法，并在简单示例中计算相似度", "用Python计算余弦相似度和杰卡德系数", "测试聊天机器人的意图识别和转人工逻辑，并评估其局限", "识别个性化中的隐私、同意、信息茧房和价格歧视风险，并提出应对措施"], "plan": ["个人服务系统的智能化"], "file": "12_Shaxsiy_xizmatlar_tizimining_intellektuallashtirilishi.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">₿</span><span>经济学中的信息通信技术与系统</span></a>
@@ -646,18 +646,18 @@ code{color:var(--accent)}
   <p class="lead">网上商店在“你可能喜欢”里恰好展示你需要的商品，银行应用在你生日前推送返现优惠，聊天机器人凌晨 2 点帮你冻结银行卡。这就是<b>个人服务的智能化</b>。今天我们打开这类系统的内部：手工计算一个<b>推荐系统</b>，测试<b>银行聊天机器人的意图识别器</b>，并划定个性化的<b>伦理边界</b>。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>实践课 12</b></span>
-    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
+    <span class="chip">⏱ <b>2学时（80分钟）</b></span>
     <span class="chip">📊 <b>商业案例</b> · 模拟器</span>
-    <span class="chip">⚡ 每位客户都是一个独立的世界</span>
+    <span class="chip">⚡ 每位客户都是一个独特的世界</span>
   </div>
   <div class="num">12</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>您可以区分个人服务的智能化级别 （大众 → 分段 → 基于规则的 → SI → 生成式辅助）</li><li>通过一个简单的例子，解释协作和基于内容的推方法.</li><li>你可以在Python中计算小等式和Jacquard系数</li><li>在 chatbot 里面，你可以尝试识别意图并将其传递给运营商的逻辑，然后评估它的限制.</li><li>识别个人化隐私，同意，过漏洞和价格低估的风险并提出应对措施.</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>个人服务系统的智能化</li></ol></div></div><div class="pyto"><p>推系统没有什么神秘的公式 ，其基本理念很简单： <b>像你这样的人喜欢什么，也许你会喜欢的.</b>今天我们将用数字来证明这一点 .</p></div></section>
-<div class="hook"><b class="q">应用程序比你自己更了解你吗？</b><p>你在Market24上看到两件运动服，第二天头版就充满了运动衣. <b>让你的行为</b> 个性化可以为企业节省销售，为客户节省时间. 但是从"关心"到"追踪"的转变点在哪里？ 今天我们看到的是两者.</p></div>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>区分个人服务智能化的层级（大众化 → 分群 → 基于规则 → AI → 生成式助手）</li><li>解释协同过滤和基于内容的推荐方法，并在简单示例中计算相似度</li><li>用Python计算余弦相似度和杰卡德系数</li><li>测试聊天机器人的意图识别和转人工逻辑，并评估其局限</li><li>识别个性化中的隐私、同意、信息茧房和价格歧视风险，并提出应对措施</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>个人服务系统的智能化</li></ol></div></div><div class="pyto"><p>推荐系统没有什么神秘公式——核心思想非常简单：<b>“和你相似的人喜欢的东西，你也可能喜欢”</b>。今天我们用数字来证明它 🪙</p></div></section>
+<div class="hook"><b class="q">应用比你自己更了解你吗？</b><p>你在“Bozor24”网店看了两次运动服，第二天首页就铺满了运动鞋。这不是魔法：系统把你的<b>行为</b>（浏览、购买、评分）与成千上万其他买家作了比较。个性化为企业带来销量，为顾客节省时间。但它到哪一步就从“贴心”变成了“监视”？今天我们两面都看一看。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"Shaxsiylashtirish (personalization)","d":"将服务，产品或内容定制为每个用户的个人数据和行为."},
    {"t":"推系统 （recommender system）","d":"它会自动推用户可能感兴趣的产品，电影，服务或内容."},
@@ -673,30 +673,30 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="理论提示" data-sub="复习">
   <h2>理论提示</h2>
-  <p>个人服务 包括银行，商业，教育，医疗保健，交通和公共服务等领域. <b>对一个特定的人</b> 它们的知识化已逐步发展：</p>
-  <div class="table-wrap"><div class="cap">表12.1 . 个人服务的智能化程度</div>
-  <table><thead><tr><th>度</th><th>如何工作</th><th>在银行</th></tr></thead><tbody>
-    <tr><td>0. 公共服务</td><td>邀请所有人参加</td><td>为所有客户提供相同的SMS广告</td></tr>
-    <tr><td>1. 分段化</td><td>将客户分成组</td><td>学生，养老金领取者和企业家享有特殊的价格</td></tr>
-    <tr><td>2. 基于规则的</td><td>如果有，请邀请我</td><td>如果有月薪 ， 可提供存款</td></tr>
-    <tr><td>3 ，人工智能 / 机器学习</td><td>从模型行为计算每个客户的概率</td><td>模型为谁提供了哪种类型的</td></tr>
-    <tr><td>4. 生成助手 / 代理</td><td>用自然语言与客户沟通，完成任务</td><td>分析我的养老费用并制定节省计划 附带的AI助手</td></tr>
+  <p>“个人服务”是指银行、零售、教育、医疗、交通、政务等领域中面向<b>特定个人</b>提供的服务。其智能化是分阶段发展起来的：</p>
+  <div class="table-wrap"><div class="cap">表12.1 个人服务的智能化层级</div>
+  <table><thead><tr><th>度</th><th>工作原理</th><th>以银行为例</th></tr></thead><tbody>
+    <tr><td>0. 大众化服务</td><td>人人都是同一种优惠</td><td>向所有客户群发同样的短信广告</td></tr>
+    <tr><td>1. 客户分群</td><td>把客户分成若干群体</td><td>为学生、退休人员、创业者分别设计资费</td></tr>
+    <tr><td>2. 基于规则</td><td>“如果……就推荐”</td><td>月工资到账后推荐存款产品</td></tr>
+    <tr><td>3. AI / 机器学习</td><td>模型根据行为为每位客户计算概率</td><td>由模型建议哪类返现对谁更划算</td></tr>
+    <tr><td>4. 生成式助手/智能体</td><td>用自然语言与客户对话并完成任务</td><td>“分析我每月的开支，制订一个省钱计划”——应用内的AI助手</td></tr>
   </tbody></table></div>
-  <p>推系统历史上的两件事：亚马逊在2003年发表了一篇文章，描述了产品对产品的协作过方法. 在2006年至2009年间，Netflix举办了一个大赛，奖励每一个提升10%推算法的人100万美元.</p>
+  <p>推荐系统史上的两个事实：亚马逊公司在2003年发表论文，描述了“物品到物品”协同过滤方法；Netflix则在2006–2009年举办“Netflix Prize”竞赛，向把推荐算法提升10%的团队颁发了100万美元奖金。</p>
   <figure class="fig">
     <svg viewBox="0 0 760 150" role="img" aria-label="个性化循环">
       <g font-family="Inter, sans-serif" font-size="13" text-anchor="middle">
-        <rect x="10" y="40" width="130" height="64" rx="12" style="fill:var(--surface-2);stroke:var(--accent)" stroke-width="2"/><text x="75" y="68" style="fill:var(--text)" font-weight="700">数据</text><text x="75" y="88" style="fill:var(--text-2)" font-size="11">查看，购买和估价</text>
-        <rect x="165" y="40" width="130" height="64" rx="12" style="fill:var(--surface-2);stroke:var(--accent)" stroke-width="2"/><text x="230" y="68" style="fill:var(--text)" font-weight="700">画像</text><text x="230" y="88" style="fill:var(--text-2)" font-size="11">感兴趣的向量</text>
-        <rect x="320" y="40" width="130" height="64" rx="12" style="fill:rgba(var(--accent-rgb),.14);stroke:var(--accent)" stroke-width="2"/><text x="385" y="68" style="fill:var(--text)" font-weight="700">模型</text><text x="385" y="88" style="fill:var(--text-2)" font-size="11">这种相似之处可能</text>
-        <rect x="475" y="40" width="130" height="64" rx="12" style="fill:var(--surface-2);stroke:var(--accent)" stroke-width="2"/><text x="540" y="68" style="fill:var(--text)" font-weight="700">报价</text><text x="540" y="88" style="fill:var(--text-2)" font-size="11">建议，答复</text>
-        <rect x="630" y="40" width="120" height="64" rx="12" style="fill:var(--surface-2);stroke:var(--accent-2)" stroke-width="2"/><text x="690" y="68" style="fill:var(--text)" font-weight="700">反应</text><text x="690" y="88" style="fill:var(--text-2)" font-size="11">点击 / 转移</text>
+        <rect x="10" y="40" width="130" height="64" rx="12" style="fill:var(--surface-2);stroke:var(--accent)" stroke-width="2"/><text x="75" y="68" style="fill:var(--text)" font-weight="700">数据</text><text x="75" y="88" style="fill:var(--text-2)" font-size="11">浏览、购买、评分</text>
+        <rect x="165" y="40" width="130" height="64" rx="12" style="fill:var(--surface-2);stroke:var(--accent)" stroke-width="2"/><text x="230" y="68" style="fill:var(--text)" font-weight="700">画像</text><text x="230" y="88" style="fill:var(--text-2)" font-size="11">兴趣向量</text>
+        <rect x="320" y="40" width="130" height="64" rx="12" style="fill:rgba(var(--accent-rgb),.14);stroke:var(--accent)" stroke-width="2"/><text x="385" y="68" style="fill:var(--text)" font-weight="700">模型</text><text x="385" y="88" style="fill:var(--text-2)" font-size="11">相似度、概率</text>
+        <rect x="475" y="40" width="130" height="64" rx="12" style="fill:var(--surface-2);stroke:var(--accent)" stroke-width="2"/><text x="540" y="68" style="fill:var(--text)" font-weight="700">推送</text><text x="540" y="88" style="fill:var(--text-2)" font-size="11">推荐、回答</text>
+        <rect x="630" y="40" width="120" height="64" rx="12" style="fill:var(--surface-2);stroke:var(--accent-2)" stroke-width="2"/><text x="690" y="68" style="fill:var(--text)" font-weight="700">反应</text><text x="690" y="88" style="fill:var(--text-2)" font-size="11">点击/略过</text>
         <g style="stroke:var(--muted)" stroke-width="2"><path d="M140 72h22M295 72h22M450 72h22M605 72h22"/></g>
         <path d="M690 104 v26 H75 v-26" style="stroke:var(--accent-2)" stroke-width="2" fill="none" stroke-dasharray="6 5"/>
-        <text x="380" y="145" style="fill:var(--accent-2)" font-size="12">更新反模型 （在同意和保密范围内）</text>
+        <text x="380" y="145" style="fill:var(--accent-2)" font-size="12">反馈更新模型（在用户同意和隐私保护范围内）</text>
       </g>
     </svg>
-    <figcaption><b>图 12.1 这里</b> 个性化循环：数据 → 个人资料 → 模型 → 提议 → 回应</figcaption>
+    <figcaption><b>图12.1.</b>个性化循环：数据 → 画像 → 模型 → 推送 → 反应</figcaption>
   </figure>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
   [{"s":"协同过可以在没有阅读产品说明书的情况下提供建议.","a":true,"e":"它只使用用户行为 （价格，购买） 的相似性."},
@@ -706,17 +706,17 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="知识服务" data-sub="实践课 12">
+<section class="sec" data-toc="智能服务" data-sub="实践课 12">
   <h2>个人服务系统的智能化</h2>
-  <p class="lead-p">三个示例任务：手动构建推系统，测试银行聊天机器人的意图识别工具以及负责任地设计个人服务.</p>
+  <p class="lead-p">三道示范任务：手工“搭建”推荐系统、测试银行聊天机器人的意图识别器、负责任地设计个人服务。</p>
 
-  <h3>样本任务 1.协作推： Bozor24店</h3>
-  <p><b>条件：</b> 4个消费者给6种产品15的评分 （0 未评价）. 你是第五个消费者. 把自己的评价：系统会找到最像你的人，并为你尚未评估的产品做出预测.</p>
+  <h3>示范任务 1. 协同过滤推荐：“Bozor24”网店</h3>
+  <p><b>题目：</b>4位买家给6件商品打了1–5分（0表示未评分）。你是第五位买家。打出你自己的评分：系统会找出与你最相似的买家，并为你尚未评分的商品给出预测。</p>
   <ol class="steps">
-    <li><div class="st-title">价格向量</div><p>每个客户是6个子的矢量.例如，Aziz： [5， 4， 0， 1， 0， 2].</p></li>
-    <li><div class="st-title">一致性</div><p>对于你和每个买家来说 ，这是一个直角相似度： <code>cos = (a·b) / (|a|·|b|)</code>这里是 a·b 对应元素的倍数和a 的平方根.</p></li>
-    <li><div class="st-title">预测</div><p>对于你没有评价的产品，这是那些评价该产品的消费者平均分数.</p></li>
-    <li><div class="st-title">建议</div><p>提供具有最高预测值≥3.5的产品 <b>解释原因</b> （透明度！）</p></li>
+    <li><div class="st-title">评分向量</div><p>每位买家是一个由6个数组成的向量。例如Aziz：[5, 4, 0, 1, 0, 2]。</p></li>
+    <li><div class="st-title">相似度</div><p>你与每位买家的余弦相似度：<code>cos = (a·b) / (|a|·|b|)</code>。其中a·b是对应元素乘积之和，|a|是平方和的平方根。</p></li>
+    <li><div class="st-title">预测</div><p>对你未评分的商品：取评过分的买家分数按相似度加权的平均值。</p></li>
+    <li><div class="st-title">建议</div><p>推荐预测值最高且≥ 3.5的商品，并<b>说明理由</b>（透明！）。</p></li>
   </ol>
 
   <div class="card" id="a12-rc">
@@ -732,9 +732,9 @@ code{color:var(--accent)}
       #a12-rc .a12-sim{font-family:var(--f-mono)}
       #a12-rc .a12-out{margin-top:10px;padding:12px 14px;border-radius:12px;border:1px dashed var(--accent);font-size:.94rem}
     </style>
-    <h4 style="margin-top:0">推系统模拟器</h4>
+    <h4 style="margin-top:0">🛍 推荐系统模拟器</h4>
     <div class="table-wrap"><table class="a12-t"><thead class="a12-h"></thead><tbody class="a12-b"></tbody></table></div>
-    <p style="font-size:.85rem;color:var(--text-2);margin:6px 0 0">点击星号会给你一个值，再点击星号就会取下你的值 （0）.黄色数字是系统预测.</p>
+    <p style="font-size:.85rem;color:var(--text-2);margin:6px 0 0">点击星星即可评分；再次点击同一颗星则取消评分（0）。黄色数字是系统的预测值。</p>
     <div class="a12-out"></div>
   </div>
   <script>
@@ -765,8 +765,8 @@ code{color:var(--accent)}
   })();
   </script>
 
-  <p>现在，我们将在Python中计算相同的正弦方程. 这个代码是下一个独立任务和boss的基础：</p>
-  <div class="w-py" id="py-1" data-title="偶数相似性：你和阿齐兹" data-desc="▶ 按一下. 然后将b列表替换为卡莫拉的评分[1，2，5，5，0，1]，并比较结果.">
+  <p>现在用Python计算同样的余弦相似度。这段代码是后面自主练习和终极挑战的基础：</p>
+  <div class="w-py" id="py-1" data-title="余弦相似度：你和Aziz" data-desc="点击▶。然后把列表b换成Kamola的评分[1, 2, 5, 5, 0, 1]，比较结果。">
   <script type="text/plain" class="kod">
 import math
 
@@ -781,12 +781,12 @@ print("Skalyar ko‘paytma:", skalyar)
 print("O‘xshashlik:", round(cos, 2))
   </script></div>
 
-  <h3>样本任务 2 . 银行聊天室：确定意向并传送给运营商</h3>
-  <p><b>条件：</b> 附带条件的"Fintech Andijon "银行副客户信息 ， <b>根据</b> 最简单的方法是通过关键词获得分数. 如果信任度低或话题敏感 （欺诈，投诉）， <b>人 ， 操作员</b> 给我们发短信或点击预备好的例子.</p>
+  <h3>示范任务 2. 银行聊天机器人：识别意图与转人工</h3>
+  <p><b>题目：</b>虚构银行“Fintex Andijon”应用里的助手要从客户消息中判断其<b>意图</b>。最简单的方法是按关键词累加分数。如果置信度低或话题敏感（欺诈、投诉），对话就转给<b>人——人工客服</b>。请输入消息或点击现成示例。</p>
   <ol class="steps">
-    <li><div class="st-title">意图列表</div><p>账户余额，卡片封锁，信用卡，公用事业费，电话服务员. 每一个都包含一组密码.</p></li>
-    <li><div class="st-title">评分与信任</div><p>每个相关的关键字在邮件中都会给出一个意图;信任 = 最高分/总分.</p></li>
-    <li><div class="st-title">人类监控原则</div><p>值得信赖 &lt; 60%的卡片被封锁，或者是"骗取"， "盗窃"，或是"投诉".</p></li>
+    <li><div class="st-title">意图清单</div><p>余额、冻结银行卡、贷款、缴纳水电费、人工客服。每一项都有一组关键词。</p></li>
+    <li><div class="st-title">得分与置信度</div><p>消息中每个匹配的关键词给相应意图加分；置信度 = 最高分 / 总分。</p></li>
+    <li><div class="st-title">人工监督规则</div><p>置信度&lt; 60%，或出现“骗子”“被盗”“投诉”等词时——转人工。而冻结银行卡出于安全考虑会立即提供。</p></li>
   </ol>
 
   <div class="card" id="a12-bt">
@@ -803,18 +803,18 @@ print("O‘xshashlik:", round(cos, 2))
       #a12-bt .a12-msg.u{margin-left:auto;background:rgba(var(--accent-rgb),.18)}
       #a12-bt .a12-msg.b{background:var(--surface);border:1px solid var(--line)}
     </style>
-    <h4 style="margin-top:0">目的路由器</h4>
-    <div class="a12-in"><input type="text" class="a12-q" placeholder="例如：我丢了我的卡，请禁止" aria-label="客户报告"><button class="btn sm primary a12-go" type="button">提交</button></div>
+    <h4 style="margin-top:0">🤖 意图识别器（intent router）</h4>
+    <div class="a12-in"><input type="text" class="a12-q" placeholder="例如：我的卡丢了，请冻结" aria-label="客户消息"><button class="btn sm primary a12-go" type="button">提交</button></div>
     <div class="a12-ex">
-      <button type="button">我有多少钱在我的账户？</button>
-      <button type="button">我失去了我的卡，请快速阻止</button>
-      <button type="button">我想要支付煤气和套房费用</button>
-      <button type="button">如果我贷款，我的利率是多少？</button>
-      <button type="button">我的账户被盗，骗子打电话</button>
-      <button type="button">你好，天气如何？</button>
+      <button type="button">我的余额还有多少钱？</button>
+      <button type="button">我的卡丢了，快帮我冻结</button>
+      <button type="button">我想缴燃气费和电费</button>
+      <button type="button">如果贷款，利率是多少？</button>
+      <button type="button">我账户里的钱被盗了，有骗子给我打过电话</button>
+      <button type="button">你好，天气怎么样？</button>
     </div>
     <div class="a12-bars"></div>
-    <div class="a12-chat"><div class="a12-msg b">您好！我是Fintech Andijon人工智能助理. 请输入问题，如果需要的话，我会把你连接到电话主机上.</div></div>
+    <div class="a12-chat"><div class="a12-msg b">您好！我是“Fintex Andijon”的AI助手。请输入您的问题——如有需要，我会为您转接人工客服。</div></div>
   </div>
   <script>
   (function(){
@@ -847,20 +847,20 @@ print("O‘xshashlik:", round(cos, 2))
     w.querySelectorAll('.a12-ex button').forEach(function(b){b.addEventListener('click',function(){run(b.textContent);});});
   })();
   </script>
-  <div class="callout info"><span class="ct">在真实系统中</span><p>现代聊天机器人使用机器学习或大型语言模型来代替关键字：它们会发现"失踪在地图上"和"我的子突然消失了"是相同的意图. <b>人类监控规则</b> 这种模式不仅仅是被严格编程，而且不会让你做出决定.</p></div>
+  <div class="callout info"><span class="ct">在真实系统中</span><p>现代聊天机器人用机器学习或大语言模型取代关键词：它们能明白“卡丢了”和“我那张卡不知道哪去了”是同一个意图。但<b>人工监督规则</b>（敏感话题、低置信度、转账确认）仍然要用代码硬性规定——不交给模型决定。</p></div>
 
-  <h3>范例任务 3 . 负责任的个性化</h3>
-  <p><b>条件：</b> Market24正在考虑一种新的"个性化定价功能"：根据每个买家的支付能力，该系统将为每位买家提供不同的价格.通过以下清单来评估项目.</p>
+  <h3>示范任务 3. 负责任的个性化</h3>
+  <p><b>题目：</b>“Bozor24”正在考虑推出“个性化定价”新功能：系统按每位买家的支付能力显示不同价格。请按下面的检查清单评估该项目——把已落实的条目逐一勾选。</p>
   <ul class="checklist">
-    <li data-pts="2"><b>目标和平衡：</b> 个性化对客户来说也很有用;收集到的信息与目的相称.</li>
-    <li data-pts="2"><b>满意度：</b> 客户可以知道哪些数据将被用于什么目的，并且可以关闭个性化.</li>
-    <li data-pts="2"><b>透明度：</b> 为什么推？按的原因在简单的语言中解释.</li>
-    <li data-pts="2"><b>正义：</b> 价格或条件不会因受保护的特征 （如性别，国籍，健康状况） 或其隐藏代表而有所差异.</li>
-    <li data-pts="2"><b>过器气囊的反：</b> 客户也会看到更多的创新.</li>
-    <li data-pts="2"><b>弱势群体：</b> 限制对容易负债或未成年用户的攻击性报价.</li>
-    <li data-pts="2"><b>人的监督和投诉：</b> 客户可以反驳自动决定并要求人为审查.</li>
+    <li data-pts="2"><b>目的与相称性：</b>个性化对客户同样有益；收集的数据与目的相称。</li>
+    <li data-pts="2"><b>同意：</b>客户知道哪些数据用于何种目的，并可以关闭个性化功能。</li>
+    <li data-pts="2"><b>透明：</b>提供“为什么推荐这个？”按钮——用浅显的语言说明理由。</li>
+    <li data-pts="2"><b>公平：</b>价格或条件不因受保护特征（性别、民族、健康）或其隐性代理变量而有别。</li>
+    <li data-pts="2"><b>防止信息茧房：</b>在推荐中加入多样性，让客户也能看到“新东西”。</li>
+    <li data-pts="2"><b>弱势群体：</b>限制向易负债或未成年用户进行激进推销。</li>
+    <li data-pts="2"><b>人工监督与申诉：</b>客户可以对自动决定提出申诉，并要求人工复核。</li>
   </ul>
-  <div class="callout warn"><span class="ct">小结</span><p>个性化价格根据支付能力 在许多国家，这是一个非常有争议的消费者权利实践：它可能会导致信任和歧视. <b>便利性</b> 没有隐蔽的价格变化.</p></div>
+  <div class="callout warn"><span class="ct">小结</span><p>“按支付能力定价”在许多国家从消费者权益角度看都是极具争议的做法：它会破坏信任，并可能导致歧视。更稳妥的个性化之路是提供<b>便利</b>（推荐、提醒、方便的付款计划），而不是暗中改价。</p></div>
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="先说出结果"><script type="application/json">
@@ -873,24 +873,24 @@ print("O‘xshashlik:", round(cos, 2))
 
 <section class="sec" data-toc="自主任务" data-sub="实践">
   <h2>自主任务</h2>
-  <p class="lead-p">七个任务，顺序是轻易→难度. 在 Python 中 <code>input()</code> 没有邀请文本.</p>
+  <p class="lead-p">7道任务，由易到难。Python题中<code>input()</code>不写提示文字。</p>
 
-  <div class="w-match" data-title="1. 服务和智能技术" data-desc="让每个个人服务与它所使用的基本人工智能技术相结合."><script type="application/json">
+  <div class="w-match" data-title="1. 服务与智能技术" data-desc="将每项个人服务与其使用的主要AI技术配对。"><script type="application/json">
   [["在网上商店的 您可能喜欢块","推系统 （协作过）"],["在银行应用程序中24 / 7助手","聊天机器人 / LLM"],["阻止可疑卡交易","异常检测模型"],["音乐应用程序的个人播放列表","基于内容和行为的建议"],["在语言学习应用程序中调整练习难度","适应式学习算法"]]
   </script></div>
 
-  <div class="w-order" data-title="2.个性化项目的阶段" data-desc="在银行应用程序中，列出个人提款的推广步骤."><script type="application/json">
+  <div class="w-order" data-title="2. 个性化项目的阶段" data-desc="请将在银行应用中推出个性化返现优惠的各阶段按顺序排列。"><script type="application/json">
   ["确定业务目标和客户的利","确定同意和隐私规则","收集和清除数据","模型训练和正义测试","小组A/B测试","为什么这是一项建议？","结果和投诉监测"]
   </script></div>
 
-  <div class="w-quiz" data-title="3. 推方法"><script type="application/json">
+  <div class="w-quiz" data-title="3. 推荐方法"><script type="application/json">
   [{"q":"谁买了这个产品，他们也买了下面的东西.","o":["Kollaborativ filtrlash","基于内容的过","基于规则的细分","Ommaviy reklama"],"a":0,"e":"基于其他用户的行为."},
    {"q":"什么时候会出现冷启动问题？","o":["没有新用户或产品信息","如果服务器过热","在冬季的贸易减少","当价值太多时"],"a":0,"e":"没有历史，你就无法计算相似性."},
    {"q":"如何降低过气泡的压力？","o":["建议将增加多样性和新类别","仅显示最常被点击的内容","隐藏用户设置","建议数量增加"],"a":0,"e":"多样性是一种平衡."},
    {"q":"什么时候聊天机器人需要将对话传递给交谈者？","o":["如果信任较低或涉及欺诈等敏感主题","Hech qachon","只有当客户表示好时","在每封邮件后"],"a":0,"e":"人类的控制原则."}]
   </script></div>
 
-  <div class="w-py" id="py-2" data-title="4. 小数相似性" data-desc="输入两个行以分隔的值 （相同长度的整数）. 将二次精确度取出因子相似性 （在f 行 {x： 2f} 中）. 如果其中一个向量是完全零，则 0.00." data-stdin="5 0 0 1 0 0\n5 4 0 1 0 2">
+  <div class="w-py" id="py-2" data-title="4. 余弦相似度" data-desc="分两行输入用空格分隔的评分（长度相同的整数列）。输出余弦相似度，保留2位小数（在f字符串中用{x:.2f}）。如果某个向量全为零，输出0.00。" data-stdin="5 0 0 1 0 0\n5 4 0 1 0 2">
   <script type="text/plain" class="kod">
 import math
 a = list(map(int, input().split()))
@@ -909,7 +909,7 @@ cos = s / (na * nb) if na and nb else 0
 print(f"{cos:.2f}")
   </script></div>
 
-  <div class="w-py" id="py-3" data-title="5. 基于内容的Jackar系数" data-desc="一行是消费者的兴趣，第二行是产品标签 （用问题划分的单词）.Jacquard系数 = 标签总数 / 所有不同类型的标签.在精确度为2房间时取出" data-stdin="sport musiqa texnika\ntexnika sport simsiz">
+  <div class="w-py" id="py-3" data-title="5. 杰卡德系数（基于内容）" data-desc="第1行是买家兴趣，第2行是商品标签（用空格分隔的词）。杰卡德系数 = 共有标签数 / 所有不同标签数。保留2位小数输出。" data-stdin="sport musiqa texnika\ntexnika sport simsiz">
   <script type="text/plain" class="kod">
 x = set(input().split())
 y = set(input().split())
@@ -923,7 +923,7 @@ j = len(x & y) / len(x | y)
 print(f"{j:.2f}")
   </script></div>
 
-  <div class="w-py" id="py-4" data-title="6. 顶级二级推" data-desc="在第一个行中，有n行，然后是n行： 产品预测 （产品名字一词，预测小数）.从不低于3.5的产品中，以减法顺序将前2个最多的一行取出 （如果等于之前输入的）. 如果没有匹配的产品，则 无建议." data-stdin="4\nkrossovka 4.6\nkitob 2.1\nsoat 4.9\nryukzak 3.7">
+  <div class="w-py" id="py-4" data-title="6. 前2名推荐" data-desc="第1行是n，之后n行：«mahsulot bashorat»（商品名为一个单词，预测值为小数）。从预测值不低于3.5的商品中，按降序输出最高的2个，在一行内用空格分隔（并列时取先输入者）。如果没有符合的商品，输出«Tavsiya yo‘q»。" data-stdin="4\nkrossovka 4.6\nkitob 2.1\nsoat 4.9\nryukzak 3.7">
   <script type="text/plain" class="kod">
 n = int(input())
 mahsulotlar = []
@@ -947,7 +947,7 @@ else:
     print("Tavsiya yo‘q")
   </script></div>
 
-  <div class="w-tf" data-title="7. 伦理和法律：对吗？"><script type="application/json">
+  <div class="w-tf" data-title="7. 伦理与法律：对不对？"><script type="application/json">
   [{"s":"客户应该有权选择关闭个性化.","a":true,"e":"撤销同意权是数据保护的基本原则之一."},
    {"s":"如果推的原因被解释，客户对系统的信任通常会下降，所以你必须隐藏它.","a":false,"e":"透明度可以提高信任度，帮助我们发现错误."},
    {"s":"基于健康信息的广告需要特别谨慎.","a":true,"e":"医疗资料特别 （敏感） 的类别."},
@@ -958,27 +958,27 @@ else:
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
   <div class="table-wrap"><table><thead><tr><th>错误</th><th>后果</th><th>正确答案</th></tr></thead><tbody>
-    <tr><td>在小数中不检查分母为零</td><td>ZeroDivisionError （新的用户）</td><td><code>if na and nb</code> 否则为0</td></tr>
-    <tr><td>认为未评价的产品是0分</td><td>不喜欢和没有看到混在一起</td><td>在预测中只考虑被评估的</td></tr>
-    <tr><td>仅推流行的产品</td><td>没有小品牌，每个人都有相同的建议.</td><td>个人的共同点 + 多样性</td></tr>
-    <tr><td>命令总是回复聊天机器人</td><td>解答未理解的问题</td><td>低置信度精确化或操作</td></tr>
-    <tr><td>没有同意的情况下收集数据</td><td>违反法律，失去信任</td><td>明确的，自愿的，可以撤回的同意</td></tr>
-    <tr><td>隐藏推的原因</td><td>认为客户是操纵</td><td>为什么建议这样做？</td></tr>
+    <tr><td>计算余弦时不检查分母是否为零</td><td>出现ZeroDivisionError（新用户时）</td><td><code>if na and nb</code>——否则取0</td></tr>
+    <tr><td>把未评分商品当作“0分”</td><td>“不喜欢”和“没看过”混为一谈</td><td>预测时只计入已评分的数据</td></tr>
+    <tr><td>只推荐热门商品</td><td>人人推荐一样，小品牌得不到曝光</td><td>个人相似度 + 多样性</td></tr>
+    <tr><td>给聊天机器人下达“必须回答”的指令</td><td>对没听懂的问题编造答案</td><td>置信度低时追问澄清或转人工</td></tr>
+    <tr><td>未经同意收集数据</td><td>违法、失去信任</td><td>明确、自愿、可撤回的同意</td></tr>
+    <tr><td>隐瞒推荐理由</td><td>客户认为受到操纵</td><td>提供“为什么推荐这个？”的解释</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="项目">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>主管级别： 市场24 的协作推引擎</h3>
-    <p>排在第一排的买家数量 <code>n</code>. 在第二行 <b>您的</b> 您的评分 （有问题， 0 未评估）. 然后 <code>n</code> 包括其他买家的价格 （长度相同）. <span class="xp">+ 50 XP 的时间</span></p>
+    <h3>终极挑战：为“Bozor24”编写协同过滤推荐引擎</h3>
+    <p>第1行是买家人数<code>n</code>。第2行是<b>你的</b>评分（空格分隔，0表示未评分）。之后<code>n</code>行是其他买家的评分（长度相同）。程序需要：<span class="xp">+50 XP</span></p>
     <ol class="num-list">
-      <li>计算与每个客户的等比值 （0为零向量）.</li>
-      <li>找到最相似的买家 （如果是相同的 ，那就是第一个） 和 <code>Eng o‘xshash: k</code> （编号从k  1开始）</li>
-      <li>你没有评价的 （0） 和那个买家 <b>4 或 5</b> 增加产品数量 （从1开始） <code>Tavsiya: 2 5</code> 显示; 如果没有 ，请选择 <code>Tavsiya yo‘q</code>.</li>
-      <li>如果所有相似度都是0 （例如，你没有评价任何东西）， <code>Sovuq start</code> 这样就好了.</li>
+      <li>计算与每位买家的余弦相似度（零向量时记为0）。</li>
+      <li>找出最相似的买家（并列时取第一个），输出<code>Eng o‘xshash: k</code>（k为从1开始的序号）。</li>
+      <li>按升序输出你未评分（0）而该买家打了<b>4分或5分</b>的商品编号（从1开始），格式为<code>Tavsiya: 2 5</code>；如果没有，输出<code>Tavsiya yo‘q</code>。</li>
+      <li>如果所有相似度都为0（例如你什么都没评分），只输出<code>Sovuq start</code>。</li>
     </ol>
-    <div class="w-py" id="py-5" data-title="主管： 推引擎" data-stdin="4\n5 0 0 1 0 0\n5 4 0 1 0 2\n4 0 0 1 5 4\n1 2 5 5 0 1\n5 5 1 0 4 0" data-rows="18">
+    <div class="w-py" id="py-5" data-title="Boss：推荐引擎" data-stdin="4\n5 0 0 1 0 0\n5 4 0 1 0 2\n4 0 0 1 5 4\n1 2 5 5 0 1\n5 5 1 0 4 0" data-rows="18">
     <script type="text/plain" class="kod">
 import math
 n = int(input())
@@ -1021,7 +1021,7 @@ else:
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"A = [1, 0], B = [1, 1]. Kosinus o‘xshashlik taxminan qancha?","o":["0,71","1","0","0,5"],"a":0,"e":"1 / (1 · √2) ≈ 0,71."},
    {"q":"银行在每月的工资中提供存款.这是什么级别？","o":["基于规则的个性化","Generativ SI-yordamchi","Ommaviy xizmat","Kollaborativ filtrlash"],"a":0,"e":"如果规则."},
    {"q":"什么是混合推系统？","o":["结合协作和内容导向的方法","只有人类推的系统","双服务器系统","只有广告的系统"],"a":0,"e":"每个人的弱点都被另一个弥补."},
@@ -1033,48 +1033,48 @@ else:
 <section class="sec" data-toc="复习题" data-sub="问答">
   <h2>复习题</h2>
   <div class="qa-list">
-    <details class="qa"><summary>个人服务的智能化程度有多高？</summary><p>公共服务 → 分类 → 基于规则的个性化 → AI/机器学习 → 生成助手和代理.</p></details>
-    <details class="qa"><summary>基于内容的选与协作式选有什么区别？</summary><p>协作式基于类似用户行为;内容型将产品特征与用户兴趣相匹配.</p></details>
-    <details class="qa"><summary>如何计算小数相似度，它显示了什么？</summary><p>cos = （a·b） / （ Gusaga. jyagab）. 有1  的特征是相似的， 0 没有共同点.</p></details>
-    <details class="qa"><summary>什么是冷启动问题，我们如何缓解？</summary><p>没有新用户或产品信息. 解决方案：流行产品，以内容为基础的方法，在注册时询问兴趣.</p></details>
-    <details class="qa"><summary>为什么聊天机器人需要意图识别和信任边界？</summary><p>意图是消息的目的;在低于可信度值的情况下，它可以确保错误行为被发现或传递给运营商.</p></details>
-    <details class="qa"><summary>个性化的主要伦理风险有哪些？</summary><p>违反隐私，未经同意收集数据，过孔，价格和服务歧视，对弱势群体的操纵，缺乏透明度.</p></details>
-    <details class="qa"><summary>为什么是这样的建议？</summary><p>透明度和可解释性：客户能够理解推的原因，如果错误的话可以纠正.</p></details>
-    <details class="qa"><summary>举一个公共服务个性化的例子.</summary><p>积极服务：提醒公民已过期的证件，自行提供有权享受的福利或优惠同意和数据保护.</p></details>
+    <details class="qa"><summary>个人服务智能化分哪些层级？</summary><p>大众化服务 → 客户分群 → 基于规则的个性化 → AI/机器学习 → 生成式助手与智能体。</p></details>
+    <details class="qa"><summary>协同过滤与基于内容的过滤有何区别？</summary><p>协同过滤依据相似用户的行为；基于内容的过滤把商品特征与用户兴趣作比对。</p></details>
+    <details class="qa"><summary>余弦相似度如何计算？它说明什么？</summary><p>cos = (a·b) / (|a|·|b|)。接近1表示口味画像相似，0表示毫无共同点。</p></details>
+    <details class="qa"><summary>什么是冷启动问题？如何缓解？</summary><p>指缺少新用户或新商品的信息。解决办法：推荐热门商品、采用基于内容的方法、注册时询问兴趣。</p></details>
+    <details class="qa"><summary>聊天机器人为什么需要意图识别和置信度阈值？</summary><p>意图是消息的目的；置信度阈值保证在把握不大时追问澄清或转人工，而不是做出错误操作。</p></details>
+    <details class="qa"><summary>请列举个性化的主要伦理风险。</summary><p>侵犯隐私、未经同意收集数据、信息茧房、价格和条件歧视、操纵弱势群体、缺乏透明度。</p></details>
+    <details class="qa"><summary>“为什么推荐这个？”功能体现了什么原则？</summary><p>透明和可解释：客户明白推荐理由，发现错误时可以纠正。</p></details>
+    <details class="qa"><summary>请举一个政务服务个性化的例子。</summary><p>主动服务：提醒公民证件即将到期，主动告知其有权享受的补助或优惠——在用户同意和数据保护的范围内进行。</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="自主学习" data-sub="任务">
   <h2>自主学习</h2>
-  <p>科目中的自主教学任务 （6小时，12周）： <b>研究人工智能的影响：劳动力市场;商业;政府管理;教育;医疗;科研;媒体和通信. 在每个领域中，填写AI的可能性 →预期变化 →潜在风险 →人类角色模型.</b></p>
-  <p>在这次实习中 ，我们将 <b>个人服务</b> 分析你选择的服务是如何智能化的.</p>
+  <p>课程大纲中的自主学习任务（6学时，第12周）：<b>“从以下方面研究AI的影响：劳动力市场；商业；公共管理；教育；医疗；科学研究；媒体与传播。针对每个方面填写模型：AI带来的机会 → 预期变化 → 潜在风险 → 人的角色。”</b></p>
+  <p>在本次实践课中，请就<b>个人服务</b>深化该模型：分析你所选题目中的服务正在如何智能化。</p>
   <ol class="num-list">
-    <li>根据表12.1中的5个级别，为你选择的服务写下"现在在哪里？</li>
-    <li>为此服务，请填写"人工智能的可能性 → 预期变化 → 潜在风险 → 人类角色"模板.</li>
-    <li>根据负责任的个性化检查表 （7项） 对服务进行评估，并提出至少3种改进.</li>
+    <li>针对题目中的服务，按表12.1的5个层级写出“目前处于何处、下一步是什么”的分析。</li>
+    <li>为该服务填写“AI带来的机会 → 预期变化 → 潜在风险 → 人的角色”模型。</li>
+    <li>按负责任个性化检查清单（7项）评估该服务，并提出至少3项改进建议。</li>
   </ol>
   <div class="w-variant" data-title="个人任务：个人服务"><script type="application/json">
   ["银行应用程序提供个人提款和储蓄建议.","在网上商店推产品和个性化折扣.","在出租车应用程序中，您可以选择路线，价格和司机.","在音乐和视频服务上提供个人推.","在语言学习应用程序中的自适应练习.","在诊所的预约和备忘录.","在移动运营商的个人推费用.","在公共服务门户网站上提供积极的服务.","个人保险的价格.","健身应用程序中的炼和饮食计划.","在书店里，有书籍推和阅读计划.","这是一所大学为学生提供的人工智能咨询服务."]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
-    <tr><td>基于智能化程度的分析</td><td>1</td></tr>
-    <tr><td>四个阶段模型是完整的和切实可行的</td><td>2</td></tr>
-    <tr><td>评估清单和改进建议</td><td>1</td></tr>
-    <tr><td>来源，办理和结论</td><td>1</td></tr>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
+    <tr><td>按智能化层级所作分析有据</td><td>1</td></tr>
+    <tr><td>四步模型完整且符合实际</td><td>2</td></tr>
+    <tr><td>按清单评估并提出改进建议</td><td>1</td></tr>
+    <tr><td>资料来源、格式规范与结论</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="小结" data-sub="总结">
   <h2>小结</h2>
   <div class="takeaways">
-    <div><b>级别：</b>群体 → 分段 → 规则 → SI → 生成辅助.</div>
-    <div><b>协同过</b>像你这样的人喜欢这么说，是正弦相似.</div>
-    <div><b>基于内容的</b>产品特点：兴趣;有助于冷启动.</div>
-    <div><b>聊天机器人</b>意图+信任;低信任和敏感的主题是运算符.</div>
-    <div><b>透明度：</b>为什么建议这样做呢？ 是一种信任和纠错的工具.</div>
-    <div><b>一致性</b>它们是明确的，自愿的，可以撤销的.</div>
-    <div><b>边界</b>没有隐藏的价格低，没有过口，也没有弱势群体操纵.</div>
+    <div><b>层级</b>大众化 → 分群 → 规则 → AI → 生成式助手。</div>
+    <div><b>协同过滤</b>“和你相似的人喜欢它”——余弦相似度。</div>
+    <div><b>基于内容</b>商品特征 ↔ 兴趣；有助于缓解冷启动。</div>
+    <div><b>聊天机器人</b>意图 + 置信度；置信度低和敏感话题转人工。</div>
+    <div><b>透明</b>“为什么推荐这个？”——建立信任、纠正错误的手段。</div>
+    <div><b>同意</b>明确、自愿、可撤回。</div>
+    <div><b>底线</b>杜绝隐性价格歧视、信息茧房和对弱势群体的操纵。</div>
   </div>
 </section>
 <section class="final" id="natija">

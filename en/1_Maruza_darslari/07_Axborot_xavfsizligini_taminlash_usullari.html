@@ -621,7 +621,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/iqtisodiyotda-akt/1_Maruza_darslari/07_Axborot_xavfsizligini_taminlash_usullari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/iqtisodiyotda-akt/en/1_Maruza_darslari/07_Axborot_xavfsizligini_taminlash_usullari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/iqtisodiyotda-akt/ru/1_Maruza_darslari/07_Axborot_xavfsizligini_taminlash_usullari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/iqtisodiyotda-akt/zh/1_Maruza_darslari/07_Axborot_xavfsizligini_taminlash_usullari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/iqtisodiyotda-akt/1_Maruza_darslari/07_Axborot_xavfsizligini_taminlash_usullari.html">
 </head>
 <body data-prog="iakt">
-<script type="application/json" id="lesson-meta">{"id": "M07", "kind": "maruza", "num": 7, "prog": "iakt", "title": "Methods of ensuring information security", "lead": "In the digital economy money is data: an account balance, a card number, an order database, a tax report. If data is stolen, damaged or unavailable, a business loses money, customers and reputation. In this lesson you will try out for yourself the three pillars of information security (confidentiality, integrity, availability), legal, organizational and technical ways of protecting a company, and how <b>cryptography</b> works — encryption, hashing and the electronic digital signature.", "duration": "2 academic hours (80 minutes)", "goals": ["you can explain the concept of information security and its three basic principles (the CIA triad) with real-life examples", "you can classify threats by source and type and choose protective measures against them", "you can distinguish legal, organizational and technical protection methods and build a risk matrix for a small business", "you can apply in practice the rules of strong passwords, two-factor authentication and backups (3-2-1)", "you can compare symmetric and asymmetric encryption and hash functions and say where each is used", "you can explain with a diagram how an electronic digital signature is created and verified"], "plan": ["The concept of information security and why it is needed", "Methods of ensuring information security in the digital economy", "Applying cryptographic methods of information security"], "file": "07_Axborot_xavfsizligini_taminlash_usullari.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M07", "kind": "maruza", "num": 7, "prog": "iakt", "title": "Methods of ensuring information security", "lead": "In the digital economy money is data: an account balance, a card number, an order database, a tax report. If data is stolen, damaged or unavailable, a business loses money, customers and reputation. In this lesson you will try out for yourself the three pillars of information security (confidentiality, integrity, availability), legal, organizational and technical ways of protecting a company, and how <b>cryptography</b> works — encryption, hashing and the electronic digital signature.", "duration": "2 academic hours (80 minutes)", "goals": ["explain the concept of information security and its three basic principles (the CIA triad) with real-life examples", "classify threats by source and type and choose protective measures against them", "distinguish legal, organizational and technical protection methods and build a risk matrix for a small business", "apply in practice the rules of strong passwords, two-factor authentication and backups (3-2-1)", "compare symmetric and asymmetric encryption and hash functions and say where each is used", "explain with a diagram how an electronic digital signature is created and verified"], "plan": ["The concept of information security and why it is needed", "Methods of ensuring information security in the digital economy", "Applying cryptographic methods of information security"], "file": "07_Axborot_xavfsizligini_taminlash_usullari.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">₿</span><span>Information and Communication Technologies and Systems in Economics</span></a>
@@ -648,16 +648,16 @@ code{color:var(--accent)}
     <span class="chip">:ik-kitob: <b>Lecture 7</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">📊 <b>Business cases</b> · simulators</span>
-    <span class="chip">⚡ Money is data</span>
+    <span class="chip">⚡ Money is information</span>
   </div>
   <div class="num">07</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>you can explain the concept of information security and its three basic principles (the CIA triad) with real-life examples</li><li>you can classify threats by source and type and choose protective measures against them</li><li>you can distinguish legal, organizational and technical protection methods and build a risk matrix for a small business</li><li>you can apply in practice the rules of strong passwords, two-factor authentication and backups (3-2-1)</li><li>you can compare symmetric and asymmetric encryption and hash functions and say where each is used</li><li>you can explain with a diagram how an electronic digital signature is created and verified</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The concept of information security and why it is needed</li><li>Methods of ensuring information security in the digital economy</li><li>Applying cryptographic methods of information security</li></ol></div></div><div class="pyto"><p>Hello, I'm your digital finance companion Coin . <b>do not tell anyone the SMS code</b> A real banker would never ask for the code.</p></div></section>
-<div class="hook"><b class="q">How much does one SMS code cost?</b><p>In the evening, you get a message in Telegram: "Congratulations! You've won the scholarship contest. Send your card number and SMS code to receive the money". One minute of carelessness And the money on the card is transferred to another account. It's not you, it's the accountant at that small store who sent your access code to a corporate account -- and today we have a system for preventing this from happening. <b>the security of information</b> We're going to learn.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>explain the concept of information security and its three basic principles (the CIA triad) with real-life examples</li><li>classify threats by source and type and choose protective measures against them</li><li>distinguish legal, organizational and technical protection methods and build a risk matrix for a small business</li><li>apply in practice the rules of strong passwords, two-factor authentication and backups (3-2-1)</li><li>compare symmetric and asymmetric encryption and hash functions and say where each is used</li><li>explain with a diagram how an electronic digital signature is created and verified</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The concept of information security and why it is needed</li><li>Methods of ensuring information security in the digital economy</li><li>Applying cryptographic methods of information security</li></ol></div></div><div class="pyto"><p>Hi, I’m Tanga 🪙, your companion in digital finance. Today’s rule: <b>never tell anyone your SMS code</b> — even if they call “from the bank”. A real bank employee never asks for the code.</p></div></section>
+<div class="hook"><b class="q">What does one SMS code cost?</b><p>In the evening you get a message on Telegram: “Congratulations! You have won a scholarship competition. To receive the money, send your card number and the SMS code”. One careless minute, and the money on the card moves to someone else’s account. Now imagine that this message went not to you but to the accountant of a small shop, and they sent the access code for the company’s bank account… Today we study the system that protects against such situations — <b>information security</b>.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
-  <p class="lead-p">First, try to memorize the meaning of a term and then click on it to check.</p>
+  <p class="lead-p">First try to recall the meaning of the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
    {"t":"Axborot xavfsizligi (information security)","d":"Axborotni ruxsatsiz kirish, o‘zgartirish, yo‘q qilish va ishdan chiqarishdan himoyalangan holat hamda shunga erishish choralari majmui."},
@@ -676,9 +676,9 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="The concept of security" data-sub="Topic 7.1">
   <h2>The concept of information security and why it is needed</h2>
-  <p class="lead-p">In the last lesson, you saw e-payments, online banking and mobile commerce all rely on one thing. <b>trust</b>When a customer makes a transaction, they trust that the amount won't change, my card information won't be stolen, and the app will work when it needs to.</p>
+  <p class="lead-p">In the previous lesson you looked at electronic payments, Internet banking and mobile commerce. All of them rest on one thing: <b>trust</b>. When transferring money, a customer trusts that “the amount will not change, my card data will not be stolen, the app will work when I need it”. The field that secures this trust is information security.</p>
 
-  <div class="callout def"><span class="ct">Definition</span><p><strong>Security of information</strong> the state of protection of information and its processing systems from accidental or deliberate influences that are harmful to the owner and users. In practice, it is measured by three principles: <b>privacy, integrity and availability</b> (in English capital letters <b>The CIA Triad</b>).</p></div>
+  <div class="callout def"><span class="ct">Definition</span><p><strong>Information security</strong> is the state in which information and the systems that process it are protected from accidental or deliberate impacts that harm their owner and users. In practice it is measured by three principles: <b>confidentiality, integrity, availability</b> (from their English initials, the <b>CIA triad</b>).</p></div>
 
   <figure class="fig">
     <svg viewBox="0 0 640 260" role="img" aria-label="CIA triad">
@@ -688,55 +688,55 @@ code{color:var(--accent)}
         <circle cx="320" cy="22" r="16" fill="#10B981"/><text x="320" y="28" font-size="15" fill="#06140F" font-weight="700">C from</text>
         <circle cx="100" cy="232" r="16" fill="#F59E0B"/><text x="100" y="238" font-size="15" fill="#06140F" font-weight="700">I to</text>
         <circle cx="540" cy="232" r="16" fill="#60A5FA"/><text x="540" y="238" font-size="15" fill="#06140F" font-weight="700">The</text>
-        <text x="420" y="40" font-size="14" fill="#10B981" text-anchor="start">Privacy Who can see?</text>
-        <text x="420" y="58" font-size="12" fill="#6F8C80" text-anchor="start">card number, salary and customer base</text>
-        <text x="40" y="200" font-size="14" fill="#F59E0B" text-anchor="start">Kindness is kindness, right?</text>
-        <text x="40" y="218" font-size="12" fill="#6F8C80" text-anchor="start">sum, price and report</text>
-        <text x="600" y="200" font-size="14" fill="#60A5FA" text-anchor="end">Does Availability work?</text>
-        <text x="600" y="218" font-size="12" fill="#6F8C80" text-anchor="end">the app, website, checkout 24/7</text>
+        <text x="420" y="40" font-size="14" fill="#10B981" text-anchor="start">Confidentiality — who can see it?</text>
+        <text x="420" y="58" font-size="12" fill="#6F8C80" text-anchor="start">card number, salary, customer database</text>
+        <text x="40" y="200" font-size="14" fill="#F59E0B" text-anchor="start">Integrity — is it correct?</text>
+        <text x="40" y="218" font-size="12" fill="#6F8C80" text-anchor="start">amount, price, report</text>
+        <text x="600" y="200" font-size="14" fill="#60A5FA" text-anchor="end">Availability — is it working?</text>
+        <text x="600" y="218" font-size="12" fill="#6F8C80" text-anchor="end">app, website, checkout 24/7</text>
         <text x="320" y="160" font-size="20" fill="#10B981" font-weight="700">Trust</text>
-        <text x="320" y="182" font-size="12" fill="#6F8C80">the foundation of digital economy</text>
+        <text x="320" y="182" font-size="12" fill="#6F8C80">the foundation of the digital economy</text>
       </g>
     </svg>
-    <figcaption><b>Figure 7.1 is shown below.</b> The three pillars of information security are the CIA triad, and if you break one of them, trust is lost.</figcaption>
+    <figcaption><b>Figure 7.1.</b> The three pillars of information security — the CIA triad. If even one is broken, trust is lost.</figcaption>
   </figure>
 
-  <div class="table-wrap"><div class="cap">Table 7.1 - Economic consequences of tamil disruption (conditional examples)</div>
+  <div class="table-wrap"><div class="cap">Table 7.1. Economic consequences of violating the principles (hypothetical examples)</div>
   <table><thead><tr><th>Principle</th><th>What's going to break?</th><th>Real-life example</th><th>What does the company lose?</th></tr></thead><tbody>
-    <tr><td><b>Confidentiality</b></td><td>Information becomes publicly available</td><td>Telephone numbers and addresses of online shop customers were leaked</td><td>Customer confidence, penalty and competitive advantage</td></tr>
-    <tr><td><b>Integrity</b></td><td>Changing information without permission</td><td>The fraudster changed the account number of the recipient in the payment instruction</td><td>Direct money, incorrect reporting</td></tr>
-    <tr><td><b>Availability</b></td><td>The information or service will not work</td><td>On the eve of the holiday , the website of the online store was not opened for 5 hours due to an attack</td><td>Sales and advertising expenses in those hours</td></tr>
+    <tr><td><b>Confidentiality</b></td><td>Information is disclosed to outsiders</td><td>The phone numbers and addresses of an online shop’s customers leaked</td><td>Customer trust, fines, an advantage handed to competitors</td></tr>
+    <tr><td><b>Integrity</b></td><td>Information is changed without permission</td><td>A fraudster replaced the recipient’s account number in a payment order</td><td>Money directly, incorrect reporting</td></tr>
+    <tr><td><b>Availability</b></td><td>The information or service stops working</td><td>On the eve of a holiday, an online shop’s website would not open for 5 hours because of an attack</td><td>Sales during those hours, advertising costs</td></tr>
   </tbody></table></div>
 
-  <h3>Why is this important today?</h3>
+  <h3>Why is this issue so important today?</h3>
   <div class="grid c3">
-    <div class="feature"><div class="ic">💳</div><h4>Currency numbered</h4><p>Pay cards, utility bills in apps, QR codes for shopping -- cash has been replaced by notes so stealing a note is stealing money.</p></div>
-    <div class="feature"><div class="ic">🌐</div><h4>Everything is moving</h4><p>Accounting is in the cloud, checkout is connected to the Internet, employees work from home.</p></div>
-    <div class="feature"><div class="ic">⚖️</div><h4>The law requires</h4><p>Every business that collects personal data is obligated to protect it.</p></div>
+    <div class="feature"><div class="ic">💳</div><h4>Money has gone digital</h4><p>Salaries go to cards, utility bills are paid in apps, sales happen through QR codes. Records have replaced cash — so stealing a record is stealing money.</p></div>
+    <div class="feature"><div class="ic">🌐</div><h4>Everything is online</h4><p>Accounting is in the cloud, the checkout is connected to the Internet, employees work from home. Every connection is a new door for an attack.</p></div>
+    <div class="feature"><div class="ic">⚖️</div><h4>The law requires it</h4><p>Every company that collects personal data is obliged to protect it. A breach means fines and liability.</p></div>
   </div>
 
   <h3>Classification of threats</h3>
-  <p>Before planning protection, we must answer the question "Who and what are we protecting ourselves from?" Threats can be classified according to several characteristics:</p>
-  <div class="table-wrap"><div class="cap">Table 7.2 . The main types of information security threats</div>
+  <p>Before planning protection, you need to answer the question “whom and what are we protecting against?”. Threats are classified by several features:</p>
+  <div class="table-wrap"><div class="cap">Table 7.2. Main types of information security threats</div>
   <table><thead><tr><th>Symptom</th><th>Types</th><th>Examples</th></tr></thead><tbody>
-    <tr><td>According to Source</td><td>Natural · man-made · human factor</td><td>Flood; server disk failure; employee error or fraud</td></tr>
-    <tr><td>By Location</td><td>Internal to external</td><td>The outgoing employee copies the database; an external hacker accesses it via a site</td></tr>
-    <tr><td>According to Purpose</td><td>Randomly · intentionally</td><td>Deleting a file by mistake; encrypting it with ransomware</td></tr>
-    <tr><td>According to the impact object</td><td>Confidentiality · integrity · availability</td><td>Data leakage; change of the amount; DDoS attack</td></tr>
+    <tr><td>By source</td><td>Natural · man-made · human factor</td><td>Flood; server disk failure; an employee’s mistake or a fraudster</td></tr>
+    <tr><td>By location</td><td>Internal · external</td><td>A departing employee copies the database; an external hacker gets in through the website</td></tr>
+    <tr><td>By intent</td><td>Accidental · deliberate</td><td>Deleting a file by mistake; encryption by ransomware</td></tr>
+    <tr><td>By target</td><td>Confidentiality · integrity · availability</td><td>Data leak; altering an amount; a DDoS attack</td></tr>
   </tbody></table></div>
 
-  <div class="table-wrap"><div class="cap">Table 7.3 - The most common types of attacks in the economy</div>
-  <table><thead><tr><th>Attack</th><th>Essence</th><th>What is the principle?</th></tr></thead><tbody>
-    <tr><td>Fishing and Social Engineering</td><td>Obtaining information by means of a fake email, phone call or website</td><td>Confidentiality</td></tr>
-    <tr><td>Malware</td><td>A virus, Trojan horse, or spyware sneaks into your computer</td><td>All</td></tr>
-    <tr><td>The ransomware</td><td>It costs money to encrypt and open files</td><td>Availability</td></tr>
-    <tr><td>DDoS</td><td>We've been flooded with thousands of fake queries, we're being shut down.</td><td>Availability</td></tr>
-    <tr><td>Man in the middle (man-in-the-middle)</td><td>Capture and change traffic between two parties on public Wi-Fi</td><td>Privacy and integrity</td></tr>
-    <tr><td>Threat from within</td><td>Authorized employee misuses information</td><td>Privacy and integrity</td></tr>
+  <div class="table-wrap"><div class="cap">Table 7.3. The most common types of attacks in the economy</div>
+  <table><thead><tr><th>Attack</th><th>Essence</th><th>Which principle does it hit?</th></tr></thead><tbody>
+    <tr><td>Phishing and social engineering</td><td>Tricking a person into giving up information with a fake message, call or website</td><td>Confidentiality</td></tr>
+    <tr><td>Malware</td><td>Virus, trojan, spyware — secretly installs itself on a computer</td><td>All</td></tr>
+    <tr><td>Ransomware</td><td>Encrypts files and demands money to unlock them</td><td>Availability</td></tr>
+    <tr><td>DDoS</td><td>“Choking” a website with thousands of fake requests to take it down</td><td>Availability</td></tr>
+    <tr><td>“Man-in-the-middle”</td><td>Intercepting and altering traffic between two parties on open Wi-Fi</td><td>Confidentiality, integrity</td></tr>
+    <tr><td>Insider threat</td><td>An employee with access rights misuses information</td><td>Confidentiality, integrity</td></tr>
   </tbody></table></div>
 
-  <h3>Lab: send the event to triad</h3>
-  <p>Below are eight incidents that occurred at the Savdo-Plus conditional enterprise. <b>which principle has been violated in accordance with</b> The result panel explains your errors.</p>
+  <h3>Lab: place the incident in the triad</h3>
+  <p>Below are 8 incidents at the hypothetical company “Savdo-Plus”. For each one, choose <b>which principle was mainly violated</b>. The results panel explains your mistakes.</p>
   <div class="card" id="m07-cia">
     <style>
       #m07-cia .m07-q{font-weight:600;margin:6px 0 10px;min-height:3em}
@@ -749,11 +749,11 @@ code{color:var(--accent)}
       #m07-cia .m07-bar i.ok{background:var(--ok)}#m07-cia .m07-bar i.no{background:var(--bad)}
       #m07-cia .m07-top{display:flex;justify-content:space-between;font:600 .85rem var(--f-mono);color:var(--text-2)}
     </style>
-    <div class="m07-top"><span>In the case of an incident</span><span class="m07-sc">0 / 8</span></div>
+    <div class="m07-top"><span>🛡 INCIDENT DESK</span><span class="m07-sc">0 / 8</span></div>
     <div class="m07-bar"></div>
     <div class="m07-q"></div>
-    <div class="m07-bs"><button class="btn sm" type="button" data-v="C">Privacy</button><button class="btn sm" type="button" data-v="I">Efficiency</button><button class="btn sm" type="button" data-v="A">Availability</button></div>
-    <div class="m07-fb">Read the story and choose a theme.</div>
+    <div class="m07-bs"><button class="btn sm" type="button" data-v="C">🔒 Confidentiality</button><button class="btn sm" type="button" data-v="I">🧾 Integrity</button><button class="btn sm" type="button" data-v="A">⚡ Availability</button></div>
+    <div class="m07-fb">Read the incident and choose the principle.</div>
     <div class="row" style="margin-top:10px"><button class="btn sm primary m07-nx" type="button" disabled>Next incident →</button><button class="btn sm m07-rs" type="button">↻ Start over</button></div>
   </div>
   <script>
@@ -792,56 +792,56 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Methods of protection" data-sub="Topic 7.2">
   <h2>Methods of ensuring information security in the digital economy</h2>
-  <p class="lead-p">Installing one antivirus doesn't make a business safe, just like a bank isn't secure with only one lock. <b>layer by layer</b> It's an approach that combines law, regulation, people, technology and cryptography. <b>deep defense (defense in depth)</b> It says,</p>
+  <p class="lead-p">Installing one antivirus program does not make a company secure — just as one lock does not make a bank secure. Protection is built <b>layer by layer</b>: law, internal rules, people, technology and cryptography complement each other. This approach is called <b>“defense in depth”</b>.</p>
 
   <figure class="fig">
-    <svg viewBox="0 0 640 250" role="img" aria-label="Deep protective layers">
+    <svg viewBox="0 0 640 250" role="img" aria-label="Layers of defense in depth">
       <g font-family="Inter, sans-serif" text-anchor="middle">
         <rect x="20" y="15" width="600" height="220" rx="22" fill="#10B981" fill-opacity=".07" stroke="#10B981" stroke-opacity=".5"/>
-        <text x="320" y="36" font-size="13" fill="#10B981" font-weight="600">1.Legal: laws, contracts and liability</text>
+        <text x="320" y="36" font-size="13" fill="#10B981" font-weight="600">1. Legal: laws, contracts, liability</text>
         <rect x="60" y="48" width="520" height="177" rx="20" fill="#F59E0B" fill-opacity=".07" stroke="#F59E0B" stroke-opacity=".5"/>
-        <text x="320" y="68" font-size="13" fill="#F59E0B" font-weight="600">2.Organizational: policy, rights, training and oversight</text>
+        <text x="320" y="68" font-size="13" fill="#F59E0B" font-weight="600">2. Organisational: policy, access rights, training, control</text>
         <rect x="100" y="80" width="440" height="135" rx="18" fill="#60A5FA" fill-opacity=".08" stroke="#60A5FA" stroke-opacity=".5"/>
-        <text x="320" y="100" font-size="13" fill="#60A5FA" font-weight="600">3.Technical: cross-network screen, antivirus, update and backup</text>
+        <text x="320" y="100" font-size="13" fill="#60A5FA" font-weight="600">3. Technical: firewall, antivirus, updates, backups</text>
         <rect x="140" y="112" width="360" height="93" rx="16" fill="#A78BFA" fill-opacity=".1" stroke="#A78BFA" stroke-opacity=".6"/>
-        <text x="320" y="132" font-size="13" fill="#A78BFA" font-weight="600">4. cryptographic: encryption, hashing and ERI</text>
+        <text x="320" y="132" font-size="13" fill="#A78BFA" font-weight="600">4. Cryptographic: encryption, hashing, digital signature</text>
         <rect x="230" y="144" width="180" height="50" rx="14" fill="#10B981" fill-opacity=".25" stroke="#10B981"/>
-        <text x="320" y="166" font-size="14" fill="#10B981" font-weight="700">Other information</text>
-        <text x="320" y="184" font-size="11" fill="#6F8C80">customers, money, reporting</text>
+        <text x="320" y="166" font-size="14" fill="#10B981" font-weight="700">💾 Data</text>
+        <text x="320" y="184" font-size="11" fill="#6F8C80">customers, money, reports</text>
       </g>
     </svg>
-    <figcaption><b>Figure 7.2 is shown below.</b> Deep defense: even if an attacker breaks through one layer, the next will stop him.</figcaption>
+    <figcaption><b>Figure 7.2.</b> Defense in depth: even if an attacker breaks through one layer, the next one stops them.</figcaption>
   </figure>
 
   <div class="tabs">
     <div class="tab" data-label="⚖️ Huquqiy">
-      <p>The legal mechanisms state laws and enterprise contracts provide protection. They determine who is liable for what and what action will be taken against the violator. Among the main documents regulating this area in Uzbekistan are: <b>About informatization of the country</b>and <b>About personal data</b>and <b>About cybersecurity</b>and the legislation on electronic digital signature. The current version of documents is always <b>and lex.uz</b> Check with your doctor.</p>
-      <ul><li>With the employee <b>agreement on confidentiality</b> (NDA) to sign.</li><li>Processing of personal data from the customer <b>the consent</b> to receive.</li><li>A contract with a cloud or IT service provider that specifies where data is stored and who's responsible.</li></ul>
+      <p>Legal methods are protection through state laws and company contracts. They define “who is responsible for what” and what measures are taken against violators. In Uzbekistan the main documents regulating this field include the laws <b>“On Informatisation”</b>, <b>“On Personal Data”</b> and <b>“On Cybersecurity”</b>, as well as the legislation on electronic digital signatures. Always check the current version of these documents at <b>lex.uz</b>.</p>
+      <ul><li>Sign a <b>non-disclosure agreement</b> (NDA) with employees.</li><li>Obtain the customer’s <b>consent</b> to process their personal data.</li><li>State in the contract with a cloud or IT service provider where the data is stored and who is responsible.</li></ul>
     </div>
     <div class="tab" data-label="🏢 Tashkiliy">
-      <p>Organizational methods rules and procedures within the enterprise. Even the most expensive security system is powerless against an employee who has written a password on a sticker and pasted it onto a monitor.</p>
-      <ul><li><b>Information security policy</b> It's the foundational document of a company: what we protect, from whom and how.</li><li><b>Principle of the minimum necessary</b> (least privilege): the cashier can't see the accounting database, and the intern can't delete it.</li><li><b>Regular training of employees</b>with email: fishing patterns, password rules, who to report an incident to.</li><li><b>Separate the Tasks</b>A payment is prepared by one employee and validated by another.</li><li>All accounts of the employee who has left <b>the same day</b> close.</li></ul>
+      <p>Organisational methods are the rules and processes inside a company. Even the most expensive protection system is powerless against an employee who “wrote the password on a sticky note and stuck it to the monitor”.</p>
+      <ul><li><b>Information security policy</b> is the company’s main document: what we protect, from whom and how.</li><li><b>The principle of least privilege</b>: a cashier cannot see the accounting database, an intern cannot delete data.</li><li><b>Regular staff training</b>: phishing examples, password rules, whom to notify about an incident.</li><li><b>Separation of duties</b>: one employee prepares a payment, another approves it.</li><li>Close all of a departed employee’s accounts <b>the very same day</b>.</li></ul>
     </div>
     <div class="tab" data-label="🖥 Texnik">
-      <p>Technical (software-hardware) methods computer, network and program level protection.</p>
-      <ul><li><b>Cross-network screen</b> (firewall) Filters incoming and outgoing traffic on the network according to rules.</li><li><b>Antivirus and EDR</b> Detects and stops malware.</li><li><b>Regularly Update</b> not knowing the known vulnerabilities (patch).</li><li><b>Authentication in two steps</b> (2FA) the second factor other than password.</li><li><b>Backup of the file</b> (backup) The 3-2-1 rule.</li><li><b>Journals and monitoring</b> Keeping track of who, when and what is logged in.</li></ul>
+      <p>Technical (hardware and software) methods are protection at the level of computers, networks and programs.</p>
+      <ul><li><b>Firewall</b> — filters incoming and outgoing network traffic according to rules.</li><li><b>Antivirus and EDR</b> — detect and stop malware.</li><li><b>Regular updates</b> — “patching” known vulnerabilities.</li><li><b>Two-factor authentication</b> (2FA) — a second factor besides the password.</li><li><b>Backups</b> — following the 3-2-1 rule.</li><li><b>Logs and monitoring</b> — recording who accessed what and when.</li></ul>
     </div>
     <div class="tab" data-label="🔐 Kriptografik">
-      <p>Cryptographic techniques Protection based on mathematics: data encryption (confidentiality), hash verification (integrity), and electronic digital signature (authorship and integrity).</p>
+      <p>Cryptographic methods are protection based on mathematics: encrypting data (confidentiality), checking with a hash (integrity), the electronic digital signature (authorship and integrity). They are covered in full in the next topic, 7.3.</p>
     </div>
   </div>
 
-  <h3>Authentication: you are you?</h3>
-  <p>There are three types of credentials used to access the system. <b>two-step authentication</b> (2FA) says that even if your password is stolen, the scammer doesn't have your phone.</p>
+  <h3>Authentication: “are you really you?”</h3>
+  <p>Logging in to a system uses three kinds of proof (factors). Combining two different factors is called <b>two-factor authentication</b> (2FA): even if your password is stolen, the fraudster does not have your phone.</p>
   <div class="grid c3">
-    <div class="feature"><div class="ic">🧠</div><h4>What do you know ?</h4><p>Password, PIN code, secret-question answer.</p></div>
-    <div class="feature"><div class="ic">📱</div><h4>What you have</h4><p>The phone (SMS-code, authenticator app), a bank card, a token with the key of ERI.</p></div>
-    <div class="feature"><div class="ic">🖐</div><h4>Who you are</h4><p>Fingerprints, facial expressions and voices are biometric.</p></div>
+    <div class="feature"><div class="ic">🧠</div><h4>Something you know</h4><p>Password, PIN code, secret-question answer.</p></div>
+    <div class="feature"><div class="ic">📱</div><h4>Something you have</h4><p>A phone (SMS code, authenticator app), a bank card, a token holding a digital signature key.</p></div>
+    <div class="feature"><div class="ic">🖐</div><h4>Something you are</h4><p>Fingerprint, face image, voice — biometric factors.</p></div>
   </div>
-  <div class="callout warn"><span class="ct">Attention</span><p>The SMS code is your second key. Anyone who asks for it whether they are a bank employee, courier or user operator wants to access your account. The code is only for the action you initiate and will be entered into an app or website window only.</p></div>
+  <div class="callout warn"><span class="ct">Attention</span><p>The SMS code is your “second key”. Anyone who asks for it — even a “bank employee”, a “courier” or an “Uzum operator” — wants to get into your account. Enter the code only for an action you started yourself, and only in the app or website window.</p></div>
 
-  <h3>Lab: How strong is the password?</h3>
-  <p>The password strength of the <b>length</b> and <b>set of characters</b> The widget is defined by a combination of (uppercase, lowercase, digit, character) and an approximate password. <b>the entropy</b> So let's say an attacker tries 10 billion options per second (offline selection with powerful graphics cards). This learning model, real-time depends on other factors.</p>
+  <h3>Lab: how strong is a password?</h3>
+  <p>The strength of a password is determined by its <b>length</b> and <b>character set</b> (lower/upper-case letters, digits, symbols). The widget calculates the approximate <b>entropy</b> of a password (in bits) and the time an attacker would need to guess it. Assumption: the attacker tries 10 billion options per second (offline guessing with powerful graphics cards). This is a teaching model; the real time also depends on other factors.</p>
   <div class="card" id="m07-pass">
     <style>
       #m07-pass input[type=text]{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);font:600 1.05rem var(--f-mono)}
@@ -853,14 +853,14 @@ code{color:var(--accent)}
       #m07-pass .m07-kpi b{font:700 1.05rem var(--f-mono)}
       #m07-pass ul{margin:10px 0 0;padding-left:1.2em;color:var(--text-2);font-size:.92rem}
     </style>
-    <h4 style="margin-top:0">The password lab <small style="color:var(--text-2);font-weight:400">(password not sent anywhere account in this browser)</small></h4>
+    <h4 style="margin-top:0">🔑 Password lab <small style="color:var(--text-2);font-weight:400">(the password is not sent anywhere — it is calculated in this browser)</small></h4>
     <input type="text" value="andijon2007" aria-label="password" autocomplete="off" spellcheck="false">
-    <div class="row" style="margin-top:8px"><button class="btn sm" type="button" data-p="123456">123456</button><button class="btn sm" type="button" data-p="Aziz2007">Aziz from 2007</button><button class="btn sm" type="button" data-p="Q7#mZ!p2">Q7#mZ!p2 is</button><button class="btn sm" type="button" data-p="choynak-olma-tramvay-2026">choynak-olma-tramvay-2026</button></div>
+    <div class="row" style="margin-top:8px"><button class="btn sm" type="button" data-p="123456">123456</button><button class="btn sm" type="button" data-p="Aziz2007">Aziz2007</button><button class="btn sm" type="button" data-p="Q7#mZ!p2">Q7#mZ!p2</button><button class="btn sm" type="button" data-p="choynak-olma-tramvay-2026">choynak-olma-tramvay-2026</button></div>
     <div class="m07-meter"><i></i></div>
     <div class="m07-verdict" style="font-weight:700"></div>
-    <div class="m07-kpi"><div><small>Length</small><b class="k-len">0</b></div><div><small>Set of characters</small><b class="k-set">0</b></div><div><small>The entropy</small><b class="k-ent">0</b></div><div><small>Selection time *</small><b class="k-time">—</b></div></div>
+    <div class="m07-kpi"><div><small>Length</small><b class="k-len">0</b></div><div><small>Character set</small><b class="k-set">0</b></div><div><small>Entropy</small><b class="k-ent">0</b></div><div><small>Time to guess*</small><b class="k-time">—</b></div></div>
     <ul class="m07-tips"></ul>
-    <p style="font-size:.8rem;color:var(--text-2);margin:.6em 0 0">* Average case: assuming that half of the variants are found when tested. If it's a dictionary word or popular password, time is almost zero.</p>
+    <p style="font-size:.8rem;color:var(--text-2);margin:.6em 0 0">* Average case: the password is assumed to be found after half of the options have been tried. If it is a dictionary word or a popular password, the time is almost zero.</p>
   </div>
   <script>
   (function(){
@@ -897,17 +897,17 @@ code{color:var(--accent)}
   })();
   </script>
 
-  <h3>Backup: the 3-2-1 rule</h3>
-  <p>The most reliable insurance backup against ransomware, disk failure or fire.</p>
+  <h3>Backups: the 3-2-1 rule</h3>
+  <p>The most reliable “insurance” against ransomware, disk failure or fire is a backup. A rule widely used in practice:</p>
   <div class="grid c3">
-    <div class="feature"><div class="ic">3</div><h4>replica</h4><p>Have at least 3 copies of your data: the original and 2 backups.</p></div>
-    <div class="feature"><div class="ic">2</div><h4>different carrier</h4><p>There are at least 2 types of storage: for example, a server disk and an external disk (or cloud).</p></div>
-    <div class="feature"><div class="ic">1</div><h4>tashqarida</h4><p>At least one copy is out of the office or offline: neither virus nor fire can reach it.</p></div>
+    <div class="feature"><div class="ic">3</div><h4>replica</h4><p>Keep at least 3 copies of the data: the original and 2 backups.</p></div>
+    <div class="feature"><div class="ic">2</div><h4>different media</h4><p>At least 2 different kinds of storage: for example, a server disk and an external disk (or the cloud).</p></div>
+    <div class="feature"><div class="ic">1</div><h4>tashqarida</h4><p>At least 1 copy off-site or offline: neither a virus nor a fire can reach it.</p></div>
   </div>
-  <div class="callout tip"><span class="ct">Tip</span><p>Backup only <b>restored</b> It should be a process of trying to restore one file from the backup every quarter.</p></div>
+  <div class="callout tip"><span class="ct">Tip</span><p>A backup is a real backup only if it has been <b>test-restored</b>. Restoring one file from the backup every quarter should become a routine.</p></div>
 
-  <h3>The threat matrix: where do you start?</h3>
-  <p>A small business with a limited budget can't protect everything all at once. <b>the risk</b> is estimated: <code>Xavf = Ehtimollik × Ta’sir</code> The highest scores will be decided first. Slide through the sliders and give your score for Shopping-Plus while the map is updated live.</p>
+  <h3>Risk matrix: which threat should you start with?</h3>
+  <p>A small company has a limited budget — it cannot protect everything at once. So <b>risk</b> is assessed: <code>Xavf = Ehtimollik × Ta’sir</code> (each from 1 to 5). The highest scores are dealt with first. Move the sliders to give your own assessment for “Savdo-Plus” — the map updates live.</p>
   <div class="card" id="m07-risk">
     <style>
       #m07-risk .m07-rg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
@@ -923,8 +923,8 @@ code{color:var(--accent)}
       #m07-risk .m07-map span{width:18px;height:18px;border-radius:50%;background:var(--bg);color:var(--text);display:grid;place-items:center;font-size:.68rem;border:1px solid var(--line-2)}
       #m07-risk .m07-top3{margin-top:10px;font-size:.9rem}
     </style>
-    <h4 style="margin-top:0">Risk matrix Savdo-Plus LLC (conditionally)</h4>
-    <div class="m07-rg"><div class="m07-list"></div><div><div class="m07-map"></div><p style="font-size:.78rem;color:var(--text-2);margin:.4em 0 0">↑ Effect · → Probability. Figures Risks to the left.</p><div class="m07-top3"></div></div></div>
+    <h4 style="margin-top:0">📊 Risk matrix — “Savdo-Plus” LLC (hypothetical)</h4>
+    <div class="m07-rg"><div class="m07-list"></div><div><div class="m07-map"></div><p style="font-size:.78rem;color:var(--text-2);margin:.4em 0 0">↑ Impact · → Likelihood. The numbers are the risks on the left.</p><div class="m07-top3"></div></div></div>
   </div>
   <script>
   (function(){
@@ -947,9 +947,9 @@ code{color:var(--accent)}
     draw();
   })();
   </script>
-  <div class="callout info"><span class="ct">Did you know?</span><p>There are four ways to manage risk: <b>decrease</b> (installation of protection), <b>transferring</b> (insurance, contract with cloud provider), <b>escape</b> (abstinence from hazardous activities) and <b>receiving</b> For an economist, this is a simple cost-benefit analysis.</p></div>
+  <div class="callout info"><span class="ct">Did you know?</span><p>There are four ways to manage risk: <b>reduce</b> it (install protection), <b>transfer</b> it (insurance, a contract with a cloud provider), <b>avoid</b> it (give up the risky activity) and <b>accept</b> it (if the damage is small, consciously put up with it). For an economist this is an ordinary “cost and benefit” analysis.</p></div>
 
-  <div class="w-quiz" data-title="Quick check: subject 7.2"><script type="application/json">
+  <div class="w-quiz" data-title="Quick check: topic 7.2"><script type="application/json">
   [{"q":"Kassir buxgalteriya bazasiga kira olmasligi kerak. Bu qaysi tamoyil?","o":["«Zarur minimum» (least privilege)","3-2-1 qoidasi","Chuqur himoya","Ikki bosqichli autentifikatsiya"],"a":0,"e":"Har bir xodimga faqat ishi uchun zarur huquqlar beriladi."},
    {"q":"Parol + telefonga kelgan kod — bu…","o":["ikki bosqichli autentifikatsiya","shifrlash","zaxira nusxa","tarmoqlararo ekran"],"a":0,"e":"Ikki xil omil: «bilaman» (parol) va «egaman» (telefon)."},
    {"q":"Ehtimolligi 3, ta’siri 5 bo‘lgan xavfning bali nechaga teng?","o":["15","8","2","35"],"a":0,"e":"Xavf = Ehtimollik × Ta’sir = 3 × 5 = 15 (kritik daraja)."},
@@ -959,65 +959,65 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Cryptography" data-sub="Topic 7.3">
   <h2>Applying cryptographic methods of information security</h2>
-  <p class="lead-p">When you pay by clicking, log in to my.gov.uz with E-IMZO or see the HTTPS lock symbol on your browser cryptography is running in the background. <b>Cryptography</b> (Greek κρυφή) The science of protecting information by mathematical means.</p>
+  <p class="lead-p">When you pay in Click, log in to my.gov.uz with E-IMZO or see the padlock in your browser (HTTPS), cryptography is working in the background. <b>Cryptography</b> (Greek for “hidden writing”) is the science of protecting information with mathematical methods.</p>
 
-  <div class="callout def"><span class="ct">Definition</span><p><strong>Encrypted</strong> — <b>open text</b>and (plaintext) <b>the key</b> with <b>encrypted</b>The first rule of modern cryptography is that the algorithm can be publicly known. <b>key only</b> shall be maintained.</p></div>
+  <div class="callout def"><span class="ct">Definition</span><p><strong>Encryption</strong> is turning <b>plaintext</b> into <b>ciphertext</b> with the help of a <b>key</b>. Someone without the key cannot make sense of the ciphertext. The basic rule of modern cryptography: the algorithm may be known to everyone — <b>the secret lies only in the key</b>.</p></div>
 
-  <h3>The four functions of cryptography</h3>
-  <div class="table-wrap"><div class="cap">Table 7.4: What do cryptographic tools provide?</div>
-  <table><thead><tr><th>Task</th><th>Tool</th><th>An example from economics</th></tr></thead><tbody>
-    <tr><td>Confidentiality</td><td>Encryption (symmetric, asymmetric)</td><td>Traffic between the banking application and server, encrypted laptop disk</td></tr>
-    <tr><td>Integrity</td><td>The hash function</td><td>Verify that the downloaded application or report file has not been modified</td></tr>
-    <tr><td>Verify the Author</td><td>Electronic digital signature and certificate</td><td>Signing the tax report, contract with ERI</td></tr>
-    <tr><td>Non-repudiation</td><td>Electronic digital signature</td><td>The director cannot say , " I didn ' t sign this contract . "</td></tr>
+  <h3>The four tasks of cryptography</h3>
+  <div class="table-wrap"><div class="cap">Table 7.4. What do cryptographic tools provide?</div>
+  <table><thead><tr><th>Task</th><th>Tool</th><th>Example from the economy</th></tr></thead><tbody>
+    <tr><td>Confidentiality</td><td>Encryption (symmetric, asymmetric)</td><td>Traffic between a banking app and the server, an encrypted laptop disk</td></tr>
+    <tr><td>Integrity</td><td>Hash function</td><td>Checking that a downloaded program or report file has not been changed</td></tr>
+    <tr><td>Proof of authorship</td><td>Electronic digital signature, certificate</td><td>Signing a tax return or a contract with a digital signature</td></tr>
+    <tr><td>Non-repudiation</td><td>Electronic digital signature</td><td>The director cannot say “I did not sign this contract”</td></tr>
   </tbody></table></div>
 
   <h3>Symmetric and asymmetric encryption</h3>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Symmetrical</h4><p>Encrypt and decrypt <b>one shared key</b>It's fast, it's easy to handle large amounts of data.</p><p style="margin:0"><b>Examples:</b> the ancient Caesar cipher (learning example), DES (standard in 1977, now obsolete), <b>AES</b> (U.S. standard since 2001, the most widely used today).</p></div>
-    <div class="card"><h4 style="margin-top:0;color:var(--accent-2)">Asymmetric (with public key)</h4><p><b>Related key</b>: <b>public key</b> is given to all, <b>private key</b> A message encrypted with a public key can only be opened by a private key, which is slower but solves the problem of sharing keys.</p><p style="margin:0"><b>Examples:</b> The Diffie-Hellman idea (1976), the <b>RSA</b> (1977), algorithms based on elliptic curves.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">🔑 Symmetric</h4><p><b>One shared key</b> for both encrypting and decrypting. It is fast and convenient for large volumes of data. The problem: the key has to be delivered to the other party securely.</p><p style="margin:0"><b>Examples:</b> the ancient Caesar cipher (a teaching example), DES (a standard in 1977, now obsolete), <b>AES</b> (the US standard since 2001, the most widespread today).</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent-2)">🗝 Asymmetric (public-key)</h4><p><b>Two linked keys</b>: the <b>public key</b> is given to everyone, the <b>private (secret) key</b> stays only with its owner. A message encrypted with the public key can be opened only with the private key. It is slower, but it solves the key exchange problem.</p><p style="margin:0"><b>Examples:</b> the Diffie–Hellman idea (1976), <b>RSA</b> (1977), algorithms based on elliptic curves.</p></div>
   </div>
-  <div class="table-wrap"><div class="cap">Table 7.5: Comparison of symmetric and asymmetric encryption</div>
-  <table><thead><tr><th>Criterion</th><th>Symmetric</th><th>Asymmetrically</th></tr></thead><tbody>
-    <tr><td>Number of keys</td><td>1 common</td><td>2 of them: open + closed</td></tr>
-    <tr><td>Speed</td><td>High</td><td>Low (requires many accounts)</td></tr>
-    <tr><td>Deliver the Key</td><td>Problem Requires a private channel</td><td>The public key can be freely distributed</td></tr>
-    <tr><td>The main guide</td><td>Big data, disk, and traffic</td><td>Key exchange, ERI, and certificates</td></tr>
+  <div class="table-wrap"><div class="cap">Table 7.5. Comparing symmetric and asymmetric encryption</div>
+  <table><thead><tr><th>Criterion</th><th>Symmetric</th><th>Asymmetric</th></tr></thead><tbody>
+    <tr><td>Number of keys</td><td>1 shared</td><td>2: public + private</td></tr>
+    <tr><td>Speed</td><td>High</td><td>Low (requires a lot of computation)</td></tr>
+    <tr><td>Key delivery</td><td>A problem — a secret channel is needed</td><td>The public key can be distributed freely</td></tr>
+    <tr><td>Main use</td><td>Large volumes of data, disks, traffic</td><td>Key exchange, digital signatures, certificates</td></tr>
   </tbody></table></div>
-  <div class="callout note"><span class="ct">In practice , both</span><p>HTTPS (the lock sign in the browser) <b>hybrid</b> It works by first using an asymmetric algorithm to match a one-time shared key, and then all traffic is encrypted with that key in a fast symmetrical algorithm.</p></div>
+  <div class="callout note"><span class="ct">In practice the two work together</span><p>HTTPS (the padlock in the browser) works as a <b>hybrid</b> scheme: first a one-time shared key is agreed with an asymmetric algorithm, then all traffic is encrypted with that key using a fast symmetric algorithm. The strengths of both methods are combined.</p></div>
 
-  <h3>The hash function data fingerprint</h3>
-  <p><b>The hash function</b> It is used to compute a fixed-length fingerprint (hash) from data of any length. For example, SHA-256 always produces 256 bits (64 hexadecimal characters). <b>one character</b> if it is changed, the cache will change completely (move effect); you can't restore the original text from the cache. <b>hashed</b> ko‘rinishida saqlaydi.</p>
+  <h3>A hash function is the “fingerprint” of data</h3>
+  <p>A <b>hash function</b> computes a fixed-length “fingerprint” (hash) from data of any length. For example, SHA-256 always gives a 256-bit result (64 hexadecimal characters). It has three important properties: the same input always gives the same hash; if <b>one character</b> of the input changes, the hash changes completely (the “avalanche effect”); the original text cannot be restored from the hash. That is why websites store your password not in plain form but as a <b>hash</b>.</p>
 
   <h3>How does an electronic digital signature (EDS) work?</h3>
   <figure class="fig">
-    <svg viewBox="0 0 660 230" role="img" aria-label="Scheme of the ERI">
+    <svg viewBox="0 0 660 230" role="img" aria-label="Digital signature scheme">
       <defs><marker id="m07ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#10B981"/></marker></defs>
       <g font-family="Inter, sans-serif" font-size="12" text-anchor="middle">
-        <text x="160" y="18" fill="#10B981" font-weight="700" font-size="13">The manufacturer (enterprise)</text>
-        <text x="500" y="18" fill="#60A5FA" font-weight="700" font-size="13">(tax, bank) is the</text>
-        <rect x="20" y="32" width="110" height="46" rx="10" fill="#10B981" fill-opacity=".12" stroke="#10B981"/><text x="75" y="52" fill="currentColor">Document</text><text x="75" y="68" fill="#6F8C80" font-size="10">shartnoma.pdf</text>
-        <rect x="190" y="32" width="110" height="46" rx="10" fill="#F59E0B" fill-opacity=".12" stroke="#F59E0B"/><text x="245" y="52" fill="currentColor">#️ hash</text><text x="245" y="68" fill="#6F8C80" font-size="10">9f3a...c21</text>
-        <rect x="190" y="120" width="110" height="46" rx="10" fill="#A78BFA" fill-opacity=".14" stroke="#A78BFA"/><text x="245" y="140" fill="currentColor">✍ Signed</text><text x="245" y="156" fill="#6F8C80" font-size="10">hash + closed key</text>
-        <rect x="20" y="120" width="110" height="46" rx="10" fill="#FB7185" fill-opacity=".12" stroke="#FB7185"/><text x="75" y="140" fill="currentColor">Closed key</text><text x="75" y="156" fill="#6F8C80" font-size="10">only on the owner</text>
+        <text x="160" y="18" fill="#10B981" font-weight="700" font-size="13">SIGNER (company)</text>
+        <text x="500" y="18" fill="#60A5FA" font-weight="700" font-size="13">VERIFIER (tax office, bank)</text>
+        <rect x="20" y="32" width="110" height="46" rx="10" fill="#10B981" fill-opacity=".12" stroke="#10B981"/><text x="75" y="52" fill="currentColor">📄 Document</text><text x="75" y="68" fill="#6F8C80" font-size="10">shartnoma.pdf</text>
+        <rect x="190" y="32" width="110" height="46" rx="10" fill="#F59E0B" fill-opacity=".12" stroke="#F59E0B"/><text x="245" y="52" fill="currentColor">#️⃣ Hash</text><text x="245" y="68" fill="#6F8C80" font-size="10">9f3a…c21</text>
+        <rect x="190" y="120" width="110" height="46" rx="10" fill="#A78BFA" fill-opacity=".14" stroke="#A78BFA"/><text x="245" y="140" fill="currentColor">✍ Signature</text><text x="245" y="156" fill="#6F8C80" font-size="10">hash + private key</text>
+        <rect x="20" y="120" width="110" height="46" rx="10" fill="#FB7185" fill-opacity=".12" stroke="#FB7185"/><text x="75" y="140" fill="currentColor">🔒 Private key</text><text x="75" y="156" fill="#6F8C80" font-size="10">only the owner has it</text>
         <line x1="130" y1="55" x2="186" y2="55" stroke="#10B981" stroke-width="2" marker-end="url(#m07ar)"/>
         <line x1="245" y1="78" x2="245" y2="116" stroke="#10B981" stroke-width="2" marker-end="url(#m07ar)"/>
         <line x1="130" y1="143" x2="186" y2="143" stroke="#10B981" stroke-width="2" marker-end="url(#m07ar)"/>
-        <line x1="300" y1="100" x2="380" y2="100" stroke="#10B981" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#m07ar)"/><text x="340" y="92" fill="#6F8C80" font-size="10">the document + signature</text>
-        <rect x="390" y="32" width="110" height="46" rx="10" fill="#F59E0B" fill-opacity=".12" stroke="#F59E0B"/><text x="445" y="52" fill="currentColor">#️ Hash A</text><text x="445" y="68" fill="#6F8C80" font-size="10">from the document</text>
-        <rect x="390" y="120" width="110" height="46" rx="10" fill="#F59E0B" fill-opacity=".12" stroke="#F59E0B"/><text x="445" y="140" fill="currentColor">#️ Hesh B</text><text x="445" y="156" fill="#6F8C80" font-size="10">signature + public key</text>
-        <rect x="540" y="76" width="110" height="46" rx="10" fill="#34D399" fill-opacity=".15" stroke="#34D399"/><text x="595" y="96" fill="currentColor">A = B ?</text><text x="595" y="112" fill="#6F8C80" font-size="10">✅ real / fake</text>
+        <line x1="300" y1="100" x2="380" y2="100" stroke="#10B981" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#m07ar)"/><text x="340" y="92" fill="#6F8C80" font-size="10">document + signature</text>
+        <rect x="390" y="32" width="110" height="46" rx="10" fill="#F59E0B" fill-opacity=".12" stroke="#F59E0B"/><text x="445" y="52" fill="currentColor">#️⃣ Hash A</text><text x="445" y="68" fill="#6F8C80" font-size="10">recomputed from the document</text>
+        <rect x="390" y="120" width="110" height="46" rx="10" fill="#F59E0B" fill-opacity=".12" stroke="#F59E0B"/><text x="445" y="140" fill="currentColor">#️⃣ Hash B</text><text x="445" y="156" fill="#6F8C80" font-size="10">signature + public key</text>
+        <rect x="540" y="76" width="110" height="46" rx="10" fill="#34D399" fill-opacity=".15" stroke="#34D399"/><text x="595" y="96" fill="currentColor">A = B ?</text><text x="595" y="112" fill="#6F8C80" font-size="10">✅ genuine / ❌ forged</text>
         <line x1="500" y1="55" x2="536" y2="90" stroke="#10B981" stroke-width="2" marker-end="url(#m07ar)"/>
         <line x1="500" y1="143" x2="536" y2="110" stroke="#10B981" stroke-width="2" marker-end="url(#m07ar)"/>
-        <text x="330" y="205" fill="#6F8C80" font-size="11">If a single digit in the document changes → hash A will change → A ≠ B → signature invalid</text>
+        <text x="330" y="205" fill="#6F8C80" font-size="11">If one digit in the document changes → Hash A changes → A ≠ B → the signature is invalid</text>
       </g>
     </svg>
-    <figcaption><b>Figure 7.3 is shown below.</b> ERI: private key signature, public key verification The identity of the owner of the public key <b>the certificate</b> (and the center that issued it)</figcaption>
+    <figcaption><b>Figure 7.3.</b> Digital signature: signing uses the private key, verification uses the public key. A <b>certificate</b> (and the authority that issued it) confirms who owns the public key.</figcaption>
   </figure>
-  <p>In Uzbekistan , legal and physical persons receive the key of ERI from official centers; <b>E-IMZO is</b> The signed electronic document is equated with the hand-signed paper document in accordance with the procedure established by law. Therefore, the key of ERI is as valuable as the company seal: it can not be given to a stranger, its password cannot be kept open on the computer.</p>
+  <p>In Uzbekistan legal entities and individuals get digital signature keys from official centres; documents are signed with the <b>E-IMZO</b> program on portals such as my.gov.uz and the tax service. A signed electronic document is treated, in the manner established by law, as equal to a paper document with a handwritten signature. So a signature key is as valuable as the company seal: you must not give it to others or keep its password openly on a computer.</p>
 
-  <h3>Laboratory: cryptography workshop</h3>
-  <p>The three experiments: ancient <b>The Caesar cipher</b> And then we're going to break it. <b>hashed</b>the shift effect of , and in lower case <b>RSA signed</b>In real systems, the numbers have hundreds of digits. Here are some small numbers to illustrate this idea.</p>
+  <h3>Lab: cryptography workshop</h3>
+  <p>Three experiments: the ancient <b>Caesar cipher</b> and how to “break” it, the avalanche effect of a <b>hash</b>, and an <b>RSA signature</b> with small numbers. In real systems the numbers have hundreds of digits — small numbers are used here to show the idea.</p>
   <div class="card" id="m07-cr">
     <style>
       #m07-cr .m07-tb{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
@@ -1030,25 +1030,25 @@ code{color:var(--accent)}
       #m07-cr .m07-diff span{color:#FB7185}
       #m07-cr .m07-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media (max-width:640px){#m07-cr .m07-two{grid-template-columns:1fr}}
     </style>
-    <div class="m07-tb"><button class="btn sm primary" type="button" data-t="0">The Caesar cipher</button><button class="btn sm" type="button" data-t="1">#️ The hash (SHA-256)</button><button class="btn sm" type="button" data-t="2">✍ RSA signed</button></div>
+    <div class="m07-tb"><button class="btn sm primary" type="button" data-t="0">🏛 Caesar cipher</button><button class="btn sm" type="button" data-t="1">#️⃣ Hash (SHA-256)</button><button class="btn sm" type="button" data-t="2">✍ RSA signature</button></div>
     <div class="m07-pn on">
-      <label>Plaintext</label><textarea class="c-in">500000 SOM to the account of SAVDO PLUS</textarea>
-      <label>The key (sliding, 125): <b class="c-kv">3</b></label><input type="range" class="c-k" min="1" max="25" value="3" style="width:100%;accent-color:var(--accent)">
+      <label>Plaintext</label><textarea class="c-in">TOLOV 500000 SOM SAVDO PLUS HISOBIGA</textarea>
+      <label>Key (shift, 1–25): <b class="c-kv">3</b></label><input type="range" class="c-k" min="1" max="25" value="3" style="width:100%;accent-color:var(--accent)">
       <div class="m07-out c-out"></div>
-      <div class="row" style="margin-top:8px"><button class="btn sm c-brute" type="button">Try aggressively: try 25 keys</button></div>
+      <div class="row" style="margin-top:8px"><button class="btn sm c-brute" type="button">🔓 Play the attacker: try all 25 keys</button></div>
       <div class="m07-out c-bf" style="display:none;max-height:220px;overflow:auto"></div>
-      <p style="font-size:.85rem;color:var(--text-2)">There are only 25 keys in a Caesar cipher, and the computer can test them all at once.<sup>256</sup> ta: it's not possible to test all the options.</p>
+      <p style="font-size:.85rem;color:var(--text-2)">The Caesar cipher has only 25 keys — a computer tries them all in an instant. Modern AES-256 has 2<sup>256</sup> keys: trying every option is practically impossible.</p>
     </div>
     <div class="m07-pn">
-      <div class="m07-two"><div><label>Document number one</label><input type="text" class="h-a" value="Hisob-faktura: 1000000 so‘m"></div><div><label>Document 2 (change the single character)</label><input type="text" class="h-b" value="Hisob-faktura: 1000001 so‘m"></div></div>
+      <div class="m07-two"><div><label>Document 1</label><input type="text" class="h-a" value="Hisob-faktura: 1000000 so‘m"></div><div><label>Document 2 (change one character)</label><input type="text" class="h-b" value="Hisob-faktura: 1000001 so‘m"></div></div>
       <div class="m07-out h-out"></div>
-      <p style="font-size:.85rem;color:var(--text-2)">The red is the difference sign. a single digit difference in input changes almost all of the hash position, so that the bank or tax system can compare the document's hash and know instantly if it hasn't changed on its way.</p>
+      <p style="font-size:.85rem;color:var(--text-2)">Red marks the characters that differ. A difference of one digit in the input changes almost the whole hash. By comparing document hashes, a bank or tax system instantly knows that a document was not altered on the way.</p>
     </div>
     <div class="m07-pn">
-      <p style="margin-top:0;font-size:.9rem">Reading keys: p = 61, q = 53 → <b>n = 3233</b>; public key <b>(e = 17, n)</b>; closed key <b>(d = 2753, n)</b>. Message Number from 1 to 3232 (e.g., the reduced value of a document's hash or the code for the payment amount).</p>
-      <div class="m07-two"><div><label>Message (s)</label><input type="number" class="r-m" value="1234" min="1" max="3232"></div><div><label>Change the signature (s) and try forging it</label><input type="number" class="r-s" value="" min="0" max="3232"></div></div>
-      <div class="row" style="margin-top:8px"><button class="btn sm primary r-sign" type="button">✍ Sign with private key: s = m<sup>and d</sup> mode n</button><button class="btn sm r-ver" type="button">✅ Verify with public key: s<sup>and e</sup> mode n</button></div>
-      <div class="m07-out r-out">Click on Sign first.</div>
+      <p style="margin-top:0;font-size:.9rem">Teaching keys: p = 61, q = 53 → <b>n = 3233</b>; public key <b>(e = 17, n)</b>; private key <b>(d = 2753, n)</b>. The message is a number from 1 to 3232 (for example, a shortened value of a document hash or the code of a payment amount).</p>
+      <div class="m07-two"><div><label>Message (m)</label><input type="number" class="r-m" value="1234" min="1" max="3232"></div><div><label>Signature (s) — try changing and forging it</label><input type="number" class="r-s" value="" min="0" max="3232"></div></div>
+      <div class="row" style="margin-top:8px"><button class="btn sm primary r-sign" type="button">✍ Sign with the private key: s = m<sup>d</sup> mod n</button><button class="btn sm r-ver" type="button">✅ Verify with the public key: s<sup>e</sup> mod n</button></div>
+      <div class="m07-out r-out">Press “Sign” first.</div>
     </div>
   </div>
   <script>
@@ -1092,7 +1092,7 @@ code{color:var(--accent)}
   })();
   </script>
 
-  <div class="callout info"><span class="ct">Did you know?</span><p>The security of asymmetric cryptography relies on issues that are both easy and very difficult. In RSA, it's easy to multiply two large prime numbers but very hard to factor them without doing so. In our example, 3233 = 61 × 53 can be solved by hand, while in real keys, n is a number with hundreds of decimal places.</p></div>
+  <div class="callout info"><span class="ct">Did you know?</span><p>The security of asymmetric cryptography rests on problems that are “easy one way, very hard the other way”. In RSA it is easy to multiply two large prime numbers, but very hard to find them from the product (factorisation). In our example 3233 = 61 × 53 can be found even by hand, but in real keys n is a number with hundreds of decimal digits.</p></div>
 
   <div class="w-match" data-title="Task and cryptographic tool"><script type="application/json">
   [["Mijoz trafigini o‘g‘irlab o‘qishdan himoyalash","Shifrlash (HTTPS)"],["Fayl yo‘lda o‘zgarmaganini tekshirish","Xesh-funksiya"],["Soliq hisobotini kim yuborganini tasdiqlash","Electronic digital signature"],["Ochiq kalit kimga tegishli ekanini kafolatlash","Sertifikat (tasdiqlovchi markaz)"],["Saytda parolni xavfsiz saqlash","Parolning xeshini saqlash"]]
@@ -1101,30 +1101,30 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes and myths</h2>
-  <div class="table-wrap"><table><thead><tr><th>Myth or error</th><th>Why is it dangerous?</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td>Our small company is not interested in hackers</td><td>Many attacks are automated they don't select a target, they look for vulnerabilities</td><td>Any business needs to be protected; small ones are often easier targets</td></tr>
-    <tr><td>We have an antivirus so we ' re safe</td><td>Antivirus does not support phishing, insider threats, employee error</td><td>Deep protection: organizational + technical + cryptographic</td></tr>
-    <tr><td>One password everywhere</td><td>If one site is deleted, all accounts will be removed</td><td>Passwords for each service, password manager, 2FA</td></tr>
-    <tr><td>Bank employee asked for SMS-code on the phone I said</td><td>Code The key to confirm the transaction</td><td>Don ' t tell anyone the code; call the bank yourself using the official number</td></tr>
-    <tr><td>Backup on the same server</td><td>Removes both Ransomware and Fire</td><td>3-2-1 rule, at least one copy offline</td></tr>
-    <tr><td>hash this is encryption</td><td>Cannot retrieve original data from cache</td><td>Hash is for integrity, encryption is for privacy</td></tr>
-    <tr><td>Provisionally assign the ERI key to a calculator</td><td>Each signature made on his behalf Director ' s signature</td><td>Closed key only in the owner; if necessary , a separate key to an authorized person</td></tr>
+  <div class="table-wrap"><table><thead><tr><th>Myth or mistake</th><th>Why is it dangerous?</th><th>Correct answer</th></tr></thead><tbody>
+    <tr><td>“Our small firm is of no interest to hackers”</td><td>Many attacks are automated — they do not choose targets, they look for weak spots</td><td>Every company must be protected; small ones are often easier targets</td></tr>
+    <tr><td>“We have antivirus, so we are safe”</td><td>Antivirus does not help against phishing, insider threats or employee mistakes</td><td>Defense in depth: organisational + technical + cryptographic</td></tr>
+    <tr><td>One password everywhere</td><td>If one site leaks, all your accounts open up</td><td>A separate password for each service, a password manager, 2FA</td></tr>
+    <tr><td>A “bank employee” asked for the SMS code on the phone — and I told them</td><td>The code is the key that confirms a transaction</td><td>Tell the code to no one; call the bank yourself on its official number</td></tr>
+    <tr><td>The backup is on the same server</td><td>Ransomware or a fire destroys both</td><td>The 3-2-1 rule, at least one copy offline</td></tr>
+    <tr><td>“Hashing is encryption”</td><td>The original data cannot be recovered from a hash</td><td>Hashing is for integrity, encryption is for confidentiality</td></tr>
+    <tr><td>Handing the digital signature key to the accountant “for a while”</td><td>Every signature made in his or her name is the director’s signature</td><td>The private key stays only with its owner; if needed, give an authorised employee a separate key</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="minut"><h4>// REMEMBER IN 1 MINUTE</h4><ol>
-    <li><b>The CIA triad:</b> confidentiality (who sees), integrity (is it true), availability (does it work).</li>
-    <li>A threat becomes an attack through weakness; the source of a threat is nature, technology or humans.</li>
-    <li>Layers of protection: legal → organizational → technical → cryptographic (deep security).</li>
-    <li>Risk = Probability × Effect; 2FA; the reserve is 3-2-1.</li>
-    <li>Symmetric 1 key, fast; asymmetric open + closed key; hash fingerprint; ERI signed with closed key, verified with open key.</li>
+    <li><b>CIA triad:</b> confidentiality (who can see it), integrity (is it correct), availability (is it working).</li>
+    <li>A threat becomes an attack through a vulnerability; the source of a threat is nature, technology or a person.</li>
+    <li>Protection layers: legal → organisational → technical → cryptographic (defense in depth).</li>
+    <li>Risk = Likelihood × Impact; 2FA; backups — 3-2-1.</li>
+    <li>Symmetric — 1 key, fast; asymmetric — public + private key; hash — a fingerprint; digital signature — sign with the private key, verify with the public key.</li>
   </ol></div>
   <div class="hayot">
-    <div><span class="e">💳</span><b>Click or Pay</b>Each transaction is supported by HTTPS encryption, SMS or biometric authentication (2FA), and server-side fraud monitoring.</div>
-    <div><span class="e">🏛</span><b>my.gov.uz is</b>ERI login: the portal verifies your identity using your public key and certificate.</div>
-    <div><span class="e">🛒</span><b>The online store</b>Customer base is privacy, pricing is integrity, and the site is availability -- all three of which are monetized.</div>
+    <div><span class="e">💳</span><b>Click / Payme</b>Every payment involves HTTPS encryption, SMS or biometric confirmation (2FA) and fraud monitoring on the server side.</div>
+    <div><span class="e">🏛</span><b>my.gov.uz</b>Logging in with a digital signature: the portal verifies your identity through your public key and certificate.</div>
+    <div><span class="e">🛒</span><b>Online shop</b>Customer database — confidentiality, prices — integrity, website — availability. All three principles turn into money.</div>
   </div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
   [{"s":"Asimmetrik shifrlashda ochiq kalit bilan shifrlangan xabarni yopiq kalit ochadi.","a":true,"e":"Shuning uchun ochiq kalitni hammaga berish xavfsiz."},
@@ -1154,51 +1154,51 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>What is information security?</summary><p>The state of protection of information and its processing systems from accidental or deliberate harmful effects, and the set of measures to achieve it.</p></details>
-    <details class="qa"><summary>Explain privacy, integrity and availability with economic examples.</summary><p>Privacy customer base and salaries visible only to authorized users; integrity invoice amount unchanged; availability online store and cash register working when needed.</p></details>
-    <details class="qa"><summary>What's the difference between a threat and a weakness?</summary><p>A threat is an event or person that can cause harm; a vulnerability is a flaw in the system.</p></details>
-    <details class="qa"><summary>What are the characteristics of threats?</summary><p>By source (natural, technogenic, human), by location (internal, external), by purpose (accidental, intentional) and by object of influence (confidentiality, integrity, existence).</p></details>
-    <details class="qa"><summary>Give examples of legal, organizational and technical methods of protection.</summary><p>This includes: legal laws, NDA, consent; organizational security policy, rights restriction, training; technical firewall, antivirus, update, 2FA, backup.</p></details>
-    <details class="qa"><summary>Why two-factor authentication?</summary><p>Even if the password is stolen, you can't access your account without a second factor (phone, biometrics).</p></details>
-    <details class="qa"><summary>How does the hazard matrix work, and why is it needed?</summary><p>For each risk, the probability and impact (15) are evaluated, which is multiplied by a risk score.</p></details>
-    <details class="qa"><summary>What's the difference between symmetric and asymmetric encryption?</summary><p>In symmetry, a single shared key is fast, but the problem with delivering the key. In asymmetry, an open and closed pair of keys are slower, easier to exchange, and more convenient for ERI.</p></details>
-    <details class="qa"><summary>What is a hash function, and where is it used?</summary><p>A one-way function that calculates a fixed length "fingerprint" from any data.</p></details>
-    <details class="qa"><summary>How is an electronic digital signature created and verified?</summary><p>A document is considered a hash, and the signature is generated with the private key of the signer. The verifier opens the signature with the public key and compares it to the recalculated hash from the document; if matched, the signature is valid.</p></details>
+    <details class="qa"><summary>What is meant by information security?</summary><p>The state in which information and the systems that process it are protected from accidental or deliberate harmful impacts, and the set of measures to achieve this.</p></details>
+    <details class="qa"><summary>Explain confidentiality, integrity and availability with economic examples.</summary><p>Confidentiality — the customer database and salaries are visible only to authorised people; integrity — the amount on an invoice does not change; availability — the online shop and checkout work when needed.</p></details>
+    <details class="qa"><summary>What is the difference between a threat and a vulnerability?</summary><p>A threat is an event or person that can cause harm; a vulnerability is a weakness in a system. An attack happens when a threat exploits a vulnerability.</p></details>
+    <details class="qa"><summary>By which features are threats classified?</summary><p>By source (natural, man-made, human), location (internal, external), intent (accidental, deliberate) and target (confidentiality, integrity, availability).</p></details>
+    <details class="qa"><summary>Give examples of legal, organisational and technical methods of protection.</summary><p>Legal — laws, NDAs, consent; organisational — security policy, restricting access rights, training; technical — firewall, antivirus, updates, 2FA, backups.</p></details>
+    <details class="qa"><summary>Why is two-factor authentication needed?</summary><p>Even if a password is stolen, the account cannot be accessed without the second factor (phone, biometrics).</p></details>
+    <details class="qa"><summary>How is a risk matrix built and why is it needed?</summary><p>For each risk, likelihood and impact (1–5) are assessed; their product is the risk score. It lets you direct a limited budget to the highest risks.</p></details>
+    <details class="qa"><summary>What is the difference between symmetric and asymmetric encryption?</summary><p>Symmetric uses one shared key; it is fast, but delivering the key is a problem. Asymmetric uses a pair of public and private keys; it is slower but convenient for key exchange and digital signatures.</p></details>
+    <details class="qa"><summary>What is a hash function and where is it used?</summary><p>A one-way function that computes a fixed-length “fingerprint” of any data. It is used to check integrity, store passwords and in digital signatures.</p></details>
+    <details class="qa"><summary>How is an electronic digital signature created and verified?</summary><p>The hash of the document is computed and a signature is formed with the signer’s private key. The verifier opens the signature with the public key and compares it with the hash recomputed from the document; if they match, the signature is genuine.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>The independent educational task in the science program is: <b>Assignment: Describe the concept of information security. Explain the principles of privacy, integrity and availability. Identify at least 10 threats to information security. Define protection measures for each threat. Compare symmetrical and asymmetric encryption. Explain electronic digital signatures and authentication mechanisms. Practical assignment: Develop a draft of the enterprise information security policy.</b> (6 hours)</p>
+  <p>Independent work assignment from the course syllabus: <b>“Task: Explain the concept of information security. Explain the principles of confidentiality, integrity and availability. Identify at least 10 information security threats. Set protection measures for each threat. Compare symmetric and asymmetric encryption. Explain the mechanisms of electronic digital signature and authentication. Practical task: Develop a draft “Company information security policy”.”</b> (6 hours).</p>
   <ol class="num-list">
-    <li>Write a one-page description for your business: what it does, how it handles data (customers, payments, reports), and the IT tools it uses.</li>
-    <li>List at least 10 threats in the table: threat → source → violation principle (C/I/A) → probability → impact → risk score → protection measure.</li>
-    <li>Explain the factors of symmetric and asymmetric encryption, ERI, and authentication on your company's example.</li>
-    <li>Draft enterprise information security policy (35 pages): purpose, scope, roles and responsibilities, password and access rules, backup, incident response procedure, staff training plan.</li>
+    <li>Write a 1-page description of the company in your variant: what it does, what data it works with (customers, payments, reports) and which ICT tools it uses.</li>
+    <li>Put at least 10 threats into a table: threat → source → violated principle (C/I/A) → likelihood → impact → risk score → protection measure.</li>
+    <li>Explain symmetric and asymmetric encryption, digital signatures and authentication factors using your company as an example.</li>
+    <li>A draft “Company information security policy” (3–5 pages): goal, scope, roles and responsibility, password and access rules, backups, incident response procedure, staff training plan.</li>
   </ol>
-  <div class="w-variant" data-title="Individual assignment: type of enterprise"><script type="application/json">
+  <div class="w-variant" data-title="Individual assignment: type of company"><script type="application/json">
   ["Onlayn kiyim do‘koni (Instagram va Telegram orqali savdo, kuryer yetkazib berish)","Mikromoliya tashkiloti (onlayn mikroqarz arizalari)","Xususiy klinika (bemorlar kartasi, onlayn navbat)","Logistika kompaniyasi (yuk kuzatuvi, haydovchilar ilovasi)","Restoran tarmog‘i (POS-kassalar, yetkazib berish xizmati bilan integratsiya)","Audit va buxgalteriya firmasi (mijozlar hisobotlari, ERI kalitlari)","Supermarket (sodiqlik kartalari, ombor hisobi)","IT-startap (bulutda SaaS mahsulot, masofaviy jamoa)","Turistik agentlik (pasport ma’lumotlari, onlayn to‘lov)","Ishlab chiqarish korxonasi (to‘quvchilik, eksport hujjatlari)","Xususiy o‘quv markazi (talabalar bazasi, onlayn darslar, to‘lovlar)","Qishloq xo‘jaligi kooperativi (fermerlar bilan elektron shartnomalar, subsidiya hisoboti)"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
-    <tr><td>Concepts (CIA, threat, vulnerability) are valid and explained in the enterprise example</td><td>1</td></tr>
-    <tr><td>At least 10 threats have been identified, each with a risk score and specific action to take.</td><td>1.5</td></tr>
-    <tr><td>Encryption types, ERI and authentication properly compared</td><td>1</td></tr>
-    <tr><td>The draft security policy is complete, practical and adapted to the enterprise</td><td>1.5</td></tr>
+    <tr><td>The concepts (CIA, threat, vulnerability) are correct and explained with the company as an example</td><td>1</td></tr>
+    <tr><td>At least 10 threats are classified, risk scores are calculated and each has a specific measure</td><td>1.5</td></tr>
+    <tr><td>Types of encryption, digital signatures and authentication are compared correctly</td><td>1</td></tr>
+    <tr><td>The draft security policy is complete, practical and tailored to the company</td><td>1.5</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>Money this information</b>In the digital economy, protecting information is about protecting money and trust.</div>
-    <div><b>The CIA Triad</b>Privacy, integrity, availability -- any one of these can be compromised.</div>
-    <div><b>Threat and vulnerability</b>Threats cannot be eliminated, but weaknesses can be covered up.</div>
-    <div><b>Deep protection</b>The legal, organizational, technical and cryptographic layers complement each other.</div>
-    <div><b>Danger = E × T</b>The budget is spent on the highest risks first.</div>
-    <div><b>Man first line of defense</b>No texting, strong passwords, two-factor authentication, and the ability to recognize phishing.</div>
-    <div><b>Encryption and hashing</b>Symmetric fast, single key; asymmetric open/closed key; hash integrity.</div>
-    <div><b>ERI</b>Signature with private key, verification with public key Seal of electronic document.</div>
+    <div><b>Money is information</b>In the digital economy, protecting information means protecting money and trust.</div>
+    <div><b>CIA triad</b>Confidentiality, integrity, availability — breaking even one causes damage.</div>
+    <div><b>Threat + vulnerability</b>A threat cannot be eliminated, but a vulnerability can be closed.</div>
+    <div><b>Defense in depth</b>Legal, organisational, technical and cryptographic layers complement each other.</div>
+    <div><b>Risk = L × I</b>The budget goes first to the highest risks.</div>
+    <div><b>People are the first line of defence</b>Do not tell anyone your SMS code, use a strong password and 2FA, recognise phishing.</div>
+    <div><b>Encryption and hashing</b>Symmetric — fast, one key; asymmetric — public/private keys; hash — integrity.</div>
+    <div><b>Digital signature</b>Sign with the private key, verify with the public key — the “seal” of an electronic document.</div>
   </div>
 </section>
 <section class="final" id="natija">

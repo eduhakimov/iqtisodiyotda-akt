@@ -621,7 +621,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/iqtisodiyotda-akt/1_Maruza_darslari/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/iqtisodiyotda-akt/en/1_Maruza_darslari/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/iqtisodiyotda-akt/ru/1_Maruza_darslari/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/iqtisodiyotda-akt/zh/1_Maruza_darslari/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/iqtisodiyotda-akt/1_Maruza_darslari/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html">
 </head>
 <body data-prog="iakt">
-<script type="application/json" id="lesson-meta">{"id": "M04", "kind": "maruza", "num": 4, "prog": "iakt", "title": "Databases and data-handling technologies", "lead": "Your order on Uzum, the balance on your bank card, a book in the library, a declaration at the tax office — all of these lie somewhere <b>in a database</b>. In this lesson, through business cases and simulators, you will learn why an Excel spreadsheet “breaks” one day, which models data is organized in, and exactly what a database management system (DBMS) does.", "duration": "2 academic hours (80 minutes)", "goals": ["You can explain the concepts of database, table, record, field, key with economic examples", "You can tell the difference between a simple file/table and a database, showing data anomalies", "You can compare hierarchical, networked, relational and NoSQL models to choose the one that best fits your business task.", "you can distinguish the stages of database design (conceptual, logical, physical) and relationship types (1:1, 1:N, M:N)", "You can explain the basic functions of UNIX (DDL, DML, queries, integrity, security, transaction, backup) and the features of ACID", "You can run your first SQL query in the browser with SQLite"], "plan": ["Databases and their creation models", "The main functions and features of database management systems"], "file": "04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M04", "kind": "maruza", "num": 4, "prog": "iakt", "title": "Databases and data-handling technologies", "lead": "Your order on Uzum, the balance on your bank card, a book in the library, a declaration at the tax office — all of these lie somewhere <b>in a database</b>. In this lesson, through business cases and simulators, you will learn why an Excel spreadsheet “breaks” one day, which models data is organized in, and exactly what a database management system (DBMS) does.", "duration": "2 academic hours (80 minutes)", "goals": ["explain the concepts of database, DBMS, table, record, field and key with economic examples", "show the difference between an ordinary file or spreadsheet and a database, and point out data anomalies", "compare the hierarchical, network, relational and NoSQL models and choose the one that suits a business task", "distinguish the stages of database design (conceptual, logical, physical) and relationship types (1:1, 1:N, M:N)", "explain the main tasks of a DBMS (DDL, DML, queries, integrity, security, transactions, backup) and the ACID properties", "run your first SQL queries in SQLite in the browser"], "plan": ["Databases and the models used to build them", "The main tasks and properties of database management systems"], "file": "04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">₿</span><span>Information and Communication Technologies and Systems in Economics</span></a>
@@ -652,12 +652,12 @@ code{color:var(--accent)}
   </div>
   <div class="num">04</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>You can explain the concepts of database, table, record, field, key with economic examples</li><li>You can tell the difference between a simple file/table and a database, showing data anomalies</li><li>You can compare hierarchical, networked, relational and NoSQL models to choose the one that best fits your business task.</li><li>you can distinguish the stages of database design (conceptual, logical, physical) and relationship types (1:1, 1:N, M:N)</li><li>You can explain the basic functions of UNIX (DDL, DML, queries, integrity, security, transaction, backup) and the features of ACID</li><li>You can run your first SQL query in the browser with SQLite</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Databases and their creation models</li><li>The main functions and features of database management systems</li></ol></div></div><div class="pyto"><p>Hi, I'm Tanga your consultant at the startup office. Today we are playing a game of warehouse manager where you can organize data in an orderly way and find answers to any question within seconds. Feel free to change queries in SQL windows <b>The original query</b> And when you press the button, it puts everything back in place.</p></div></section>
-<div class="hook"><b class="q">Why can't the shopkeeper find an answer to a question that says "Excel has everything"?</b><p>A small grocery store in Andijan keeps track of sales in an Excel file: each purchase is a separate line, the customer's name and phone number are rewritten every time. A year later there are thousands of lines in the file, one customer has three different numbers, two cashiers open the file at the same time, but the change for one of them is gone. The owner asks a simple question: <i>Which customers have not made a purchase in the last 3 months?</i> Banks, tax agencies and marketplaces don't have that problem because they can do the same thing with their data. <b>the database</b> Today we're going to unlock this secret technology.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>explain the concepts of database, DBMS, table, record, field and key with economic examples</li><li>show the difference between an ordinary file or spreadsheet and a database, and point out data anomalies</li><li>compare the hierarchical, network, relational and NoSQL models and choose the one that suits a business task</li><li>distinguish the stages of database design (conceptual, logical, physical) and relationship types (1:1, 1:N, M:N)</li><li>explain the main tasks of a DBMS (DDL, DML, queries, integrity, security, transactions, backup) and the ACID properties</li><li>run your first SQL queries in SQLite in the browser</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Databases and the models used to build them</li><li>The main tasks and properties of database management systems</li></ol></div></div><div class="pyto"><p>Hi! I’m Tanga 🪙, your adviser at the startup office. Today we play the role of “warehouse manager”: if you store data in good order, you can find the answer to any question in a second. Feel free to change the queries in the SQL windows: the <b>↺ Original query</b> button puts everything back.</p></div></section>
+<div class="hook"><b class="q">Why does a shop owner who says “everything is in Excel” fail to find the answer to a question?</b><p>A small grocery shop in Andijan records its sales in an Excel file: every purchase is a separate row, and the customer’s name and phone number are typed again each time. After a year the file holds thousands of rows, one customer’s phone number is written in three different ways, and when two cashiers opened the file at once, one of them lost their changes. The owner asks a simple question: <i>“Which customers have not bought anything in the last 3 months?”</i> Finding the answer takes a whole day. Banks, the tax authority and marketplaces do not face this problem, because they use a <b>database</b> and a system that manages it. Today we will open up exactly this “mysterious” technology.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
-  <p class="lead-p">First, try to memorize the meaning of a term and then click on it to check.</p>
+  <p class="lead-p">First try to recall the meaning of the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
    {"t":"This is the database.","d":"A database is a collection of data that's linked, organized and stored on a computer for a specific industry, such as a store's customer, product or order database."},
@@ -674,27 +674,27 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="MB and models" data-sub="Topic 4.1">
-  <h2>Databases and their creation models</h2>
-  <p class="lead-p">In economics, every decision is based on data: how many goods were sold, which customers are in debt, which branches are losing money.</p>
+<section class="sec" data-toc="Databases and models" data-sub="Topic 4.1">
+  <h2>Databases and the models used to build them</h2>
+  <p class="lead-p">In economics every decision relies on data: how many goods were sold, which customer owes money, which branch is making a loss. The more orderly the data is stored, the faster and more reliable the answer.</p>
 
-  <div class="callout def"><span class="ct">Definition</span><p><strong>Database size (MB) of the file</strong> A collection of data on a specific subject area, organized according to certain rules, interconnected and stored in computer memory. <strong>Subject field</strong> the real-world portion of a database that reflects: store sales, bank accounts, student contingent, taxpayers.</p></div>
+  <div class="callout def"><span class="ct">Definition</span><p>A <strong>database (DB)</strong> is a set of interrelated data about a particular subject area, organised according to certain rules and stored in computer memory. The <strong>subject area</strong> is the part of the real world the database reflects: shop sales, bank accounts, the student body, taxpayers.</p></div>
 
-  <h3>Where is the database in life?</h3>
+  <h3>Where are databases found in everyday life?</h3>
   <div class="grid c3">
-    <div class="feature"><div class="ic">🏦</div><h4>Bank</h4><p>Customers, accounts, cards, every transaction is all in the database. Balance in a mobile app is the result of a query sent to the database.</p></div>
-    <div class="feature"><div class="ic">🛒</div><h4>Marketplays</h4><p>The catalog of products, prices, stock balance, order status in the grape or other online store database tables.</p></div>
-    <div class="feature"><div class="ic">🧾</div><h4>State services</h4><p>The register of taxpayers, applications on my.gov.uz, electronic invoices large government databases.</p></div>
-    <div class="feature"><div class="ic">🎓</div><h4>University</h4><p>Students, groups, subjects, grades, contract payments in the database of information systems such as HEMIS.</p></div>
-    <div class="feature"><div class="ic">📱</div><h4>Your phone number</h4><p>Contacts, message history and many applications store the data in a small database (usually SQLite) inside the phone.</p></div>
-    <div class="feature"><div class="ic">🏭</div><h4>The enterprise</h4><p>The warehouse, staffing, payroll, accounting (e.g., systems like 1C) all built on top of the base.</p></div>
+    <div class="feature"><div class="ic">🏦</div><h4>Bank</h4><p>Customers, account numbers, cards, every transfer: all are in a database. The balance in a mobile app is the result of a query sent to the database.</p></div>
+    <div class="feature"><div class="ic">🛒</div><h4>Marketplace</h4><p>At Uzum or another online shop the product catalogue, prices, warehouse stock and order status are tables in a database.</p></div>
+    <div class="feature"><div class="ic">🧾</div><h4>Government services</h4><p>The register of taxpayers, applications on my.gov.uz and electronic invoices are large government databases.</p></div>
+    <div class="feature"><div class="ic">🎓</div><h4>University</h4><p>Students, groups, subjects, grades and tuition payments are in the database of information systems such as HEMIS.</p></div>
+    <div class="feature"><div class="ic">📱</div><h4>Your phone</h4><p>Contacts, message history and many apps store data in a small database inside the phone (often SQLite).</p></div>
+    <div class="feature"><div class="ic">🏭</div><h4>A company</h4><p>Warehouse, staff, payroll, accounting (for example, systems such as 1C): all are built on top of a database.</p></div>
   </div>
 
-  <h3>Information, information and knowledge</h3>
-  <p>For an economist , the important difference is: <b>information</b> (data) the raw facts (12.09, Aziz, rice, 5 kg, 110 000), <b>and information</b> (information) Recycled, meaningful information ( Rice sales increased by 20% in September), <b>education</b> The database is the first, fundamental link in that chain.</p>
+  <h3>Data, information and knowledge</h3>
+  <p>An important distinction for an economist: <b>data</b> is raw facts (“12.09, Aziz, rice, 5 kg, 110 000”), <b>information</b> is processed, meaningful data (“rice sales rose by 20% in September”), and <b>knowledge</b> is the conclusion and decision drawn from information (“we should order more rice for October”). A database is the first, foundational link of this chain.</p>
 
-  <h3>Why isn't a simple table enough?</h3>
-  <p>Excel is a great spreadsheet, but it <b>long-term, multi-user storage of data</b> If everything is written on one big spreadsheet, the data will be duplicated.<b>excess</b>And you'll see three different kinds of anomalies, so try it out in the simulator below.</p>
+  <h3>Why is an ordinary table not enough? Data anomalies</h3>
+  <p>Excel is an excellent calculation tool, but it was not created to <b>store data for a long time with many users</b>. If everything is written into one big table, data is repeated (<b>redundancy</b>) and three kinds of “anomaly” appear. Try it yourself in the simulator below.</p>
 
   <div class="card" id="m04-anom">
     <style>
@@ -712,18 +712,18 @@ code{color:var(--accent)}
       #m04-anom .m04a-msg.ok{border-color:var(--ok)}
       #m04-anom .m04a-sub{font-size:.78rem;color:var(--text-2);margin:8px 0 4px}
     </style>
-    <h4 style="margin-top:0">Laboratory of Anomalies: Single large table and linked tables</h4>
+    <h4 style="margin-top:0">🧪 Anomaly laboratory: “one big table” versus “linked tables”</h4>
     <div class="row" style="margin-bottom:12px">
-      <button class="btn sm m04a-b" data-a="upd" type="button">Changing your loved one ' s phone number</button>
-      <button class="btn sm m04a-b" data-a="del" type="button">Delete a unique purchase from Brave</button>
-      <button class="btn sm m04a-b" data-a="ins" type="button">New customer (not yet purchased)</button>
+      <button class="btn sm m04a-b" data-a="upd" type="button">✏ Change Aziz’s phone number</button>
+      <button class="btn sm m04a-b" data-a="del" type="button">🗑 Delete Jasur’s only purchase</button>
+      <button class="btn sm m04a-b" data-a="ins" type="button">➕ New customer (no purchases yet)</button>
       <button class="btn sm m04a-r" type="button">↺ Initial state</button>
     </div>
     <div class="m04a-g">
-      <div><p class="m04a-t">A) EXCEL STYLE The table is divided</p><div class="m04a-A"></div></div>
-      <div><p class="m04a-t">B) RELATSION BASIS 2 TABLES that are not connected</p><div class="m04a-B"></div></div>
+      <div><p class="m04a-t">A) EXCEL STYLE: ONE TABLE</p><div class="m04a-A"></div></div>
+      <div><p class="m04a-t">B) RELATIONAL DATABASE: 2 LINKED TABLES</p><div class="m04a-B"></div></div>
     </div>
-    <div class="m04a-msg">Click one of the buttons and compare what happens in two modes.</div>
+    <div class="m04a-msg">Press one of the buttons and compare what happens with the two approaches.</div>
   </div>
   <script>
   (function(){
@@ -772,128 +772,128 @@ code{color:var(--accent)}
   })();
   </script>
 
-  <div class="table-wrap"><div class="cap">Table 4.1 - File / spreadsheet and database</div>
-  <table><thead><tr><th>Criterion</th><th>The Excel spreadsheet file is</th><th>The database is called the DBMS .</th></tr></thead><tbody>
-    <tr><td>Repetition</td><td>Write the same data in multiple locations</td><td>Every fact is in one place, and tables are linked by keys</td></tr>
-    <tr><td>Concurrency</td><td>Usually a single user; copies may be confusing</td><td>Hundreds of users at the same time, no conflicts</td></tr>
-    <tr><td>Size</td><td>There is a limit to the number of rows in a page (Excel has 1 048 576 rows), it slows down for large files</td><td>Quick search with millions and billions of records, indexes</td></tr>
-    <tr><td>Integrity</td><td>You can write text to the price field</td><td>Type, constraint and keys reject invalid data</td></tr>
-    <tr><td>Security</td><td>File or page password</td><td>Individual permissions for each user and table</td></tr>
-    <tr><td>Recover</td><td>If the file is corrupted , everything up to the last copy will be lost</td><td>Journal (log), backup and recovery through transactions</td></tr>
-    <tr><td>Wherever you want</td><td>Quick calculation, analysis and diagrams</td><td>Long term, multi-user account system</td></tr>
+  <div class="table-wrap"><div class="cap">Table 4.1. File/spreadsheet versus database</div>
+  <table><thead><tr><th>Criterion</th><th>Spreadsheet (Excel file)</th><th>Database + DBMS</th></tr></thead><tbody>
+    <tr><td>Repetition</td><td>The same data is written in many places</td><td>Each fact in one place, tables are linked through keys</td></tr>
+    <tr><td>Concurrency</td><td>Usually one user; copies get mixed up</td><td>Hundreds of users at once, without conflicts</td></tr>
+    <tr><td>Size</td><td>The number of rows on a sheet is limited (1,048,576 rows in Excel), large files slow down</td><td>Millions and billions of records, fast search with indexes</td></tr>
+    <tr><td>Integrity</td><td>Text can be typed into a price cell</td><td>Types, constraints and keys reject wrong data</td></tr>
+    <tr><td>Security</td><td>A password for the file or sheet</td><td>Separate permissions for each user and table</td></tr>
+    <tr><td>Recover</td><td>If the file is damaged, everything since the last copy is lost</td><td>Recovery through a journal (log), backups and transactions</td></tr>
+    <tr><td>Where it is convenient</td><td>Quick calculations, analysis, charts</td><td>Long-term, multi-user record-keeping system</td></tr>
   </tbody></table></div>
-  <div class="callout tip"><span class="ct">Conclusion for the economist</span><p>Excel and database are not competitors. <b>team mate</b>In practice, the data is stored in a database and then exported to Excel or a BI dashboard for analysis.</p></div>
+  <div class="callout tip"><span class="ct">Conclusion for an economist</span><p>Excel and databases are not rivals but <b>teammates</b>. In practice data is stored in a database, and the part needed for analysis is exported to Excel or a BI dashboard. Your spreadsheet skills from Lecture 2 will come in handy here too.</p></div>
 
   <h3>Data models</h3>
-  <p><b>The data model</b> A set of rules governing how data is stored in a structured form and how the connections between them are represented. Historically, several models have emerged; each responding to the technical capabilities and business needs of its era.</p>
+  <p>A <b>data model</b> is a set of rules defining the structure in which data is stored and how the relationships between data are expressed. Historically several models appeared; each met the technical possibilities and business needs of its time.</p>
 
   <div class="tabs">
     <div class="tab" data-label="Ierarxik">
-      <p><b>Hierarchical model</b> data <b>tree</b> looks like: each element is only <b>one</b> It's a system that was invented in the 1960s, like IBM's IMS, and it has an organizational structure, a folder of files, a layout of accounts.</p>
-      <figure class="fig"><svg viewBox="0 0 560 190" role="img" aria-label="Scheme of the hierarchical model">
+      <p><b>Hierarchical model</b>: data is shaped like a <b>tree</b>: each element has only <b>one</b> “parent”. It appeared in the 1960s (for example, IBM’s IMS system). Organisational structures, file folders and charts of accounts fit it well.</p>
+      <figure class="fig"><svg viewBox="0 0 560 190" role="img" aria-label="Diagram of the hierarchical model">
         <g font-family="Inter, sans-serif" font-size="13" text-anchor="middle">
-          <rect x="215" y="12" width="130" height="34" rx="9" fill="rgba(16,185,129,.15)" stroke="#10B981"/><text x="280" y="34" fill="currentColor">The enterprise</text>
+          <rect x="215" y="12" width="130" height="34" rx="9" fill="rgba(16,185,129,.15)" stroke="#10B981"/><text x="280" y="34" fill="currentColor">A company</text>
           <line x1="280" y1="46" x2="130" y2="80" stroke="#10B981"/><line x1="280" y1="46" x2="430" y2="80" stroke="#10B981"/>
           <rect x="65" y="80" width="130" height="34" rx="9" fill="rgba(245,158,11,.15)" stroke="#F59E0B"/><text x="130" y="102" fill="currentColor">Sales department</text>
           <rect x="365" y="80" width="130" height="34" rx="9" fill="rgba(245,158,11,.15)" stroke="#F59E0B"/><text x="430" y="102" fill="currentColor">Warehouse</text>
           <line x1="130" y1="114" x2="70" y2="146" stroke="#F59E0B"/><line x1="130" y1="114" x2="190" y2="146" stroke="#F59E0B"/><line x1="430" y1="114" x2="430" y2="146" stroke="#F59E0B"/>
-          <rect x="20" y="146" width="100" height="30" rx="8" fill="none" stroke="currentColor" opacity=".6"/><text x="70" y="166" fill="currentColor">Seller number 1</text>
-          <rect x="140" y="146" width="100" height="30" rx="8" fill="none" stroke="currentColor" opacity=".6"/><text x="190" y="166" fill="currentColor">Seller 2</text>
-          <rect x="380" y="146" width="100" height="30" rx="8" fill="none" stroke="currentColor" opacity=".6"/><text x="430" y="166" fill="currentColor">The Depository</text>
-        </g></svg><figcaption><b>Figure 4.1 is shown below.</b> Hierarchical model: each node has one parent</figcaption></figure>
-      <p><b>Preference:</b> Top-down search is very fast. <b>The disadvantage:</b> It's hard to describe a situation where one employee works in two departments and you have to replicate the data.</p>
+          <rect x="20" y="146" width="100" height="30" rx="8" fill="none" stroke="currentColor" opacity=".6"/><text x="70" y="166" fill="currentColor">Sales assistant 1</text>
+          <rect x="140" y="146" width="100" height="30" rx="8" fill="none" stroke="currentColor" opacity=".6"/><text x="190" y="166" fill="currentColor">Sales assistant 2</text>
+          <rect x="380" y="146" width="100" height="30" rx="8" fill="none" stroke="currentColor" opacity=".6"/><text x="430" y="166" fill="currentColor">Warehouse keeper</text>
+        </g></svg><figcaption><b>Figure 4.1.</b> Hierarchical model: every node has one parent</figcaption></figure>
+      <p><b>Advantage:</b> “top-down” searching is very fast. <b>Disadvantage:</b> a case like “one employee works in two departments” is hard to express, so data has to be duplicated.</p>
     </div>
     <div class="tab" data-label="Tarmoq">
-      <p><b>Network model</b> Extension of the hierarchy: element <b>several</b> A ota can be an arbitrary graph, developed in the 1960s and 1970s based on the CODASYL standard.</p>
-      <figure class="fig"><svg viewBox="0 0 560 170" role="img" aria-label="Schematic of network model">
+      <p><b>Network model</b> is an extension of the hierarchy: an element can have <b>several</b> “parents”, that is, an arbitrary graph. It developed in the 1960s–70s on the basis of the CODASYL standard. It can express “many-to-many” relationships.</p>
+      <figure class="fig"><svg viewBox="0 0 560 170" role="img" aria-label="Diagram of the network model">
         <g font-family="Inter, sans-serif" font-size="13" text-anchor="middle">
           <rect x="40" y="20" width="130" height="34" rx="9" fill="rgba(16,185,129,.15)" stroke="#10B981"/><text x="105" y="42" fill="currentColor">Supplier A</text>
           <rect x="390" y="20" width="130" height="34" rx="9" fill="rgba(16,185,129,.15)" stroke="#10B981"/><text x="455" y="42" fill="currentColor">Supplier B</text>
-          <rect x="40" y="116" width="130" height="34" rx="9" fill="rgba(245,158,11,.15)" stroke="#F59E0B"/><text x="105" y="138" fill="currentColor">Rice and rice</text>
+          <rect x="40" y="116" width="130" height="34" rx="9" fill="rgba(245,158,11,.15)" stroke="#F59E0B"/><text x="105" y="138" fill="currentColor">Rice</text>
           <rect x="215" y="116" width="130" height="34" rx="9" fill="rgba(245,158,11,.15)" stroke="#F59E0B"/><text x="280" y="138" fill="currentColor">Flour</text>
-          <rect x="390" y="116" width="130" height="34" rx="9" fill="rgba(245,158,11,.15)" stroke="#F59E0B"/><text x="455" y="138" fill="currentColor">Fuel and oil</text>
+          <rect x="390" y="116" width="130" height="34" rx="9" fill="rgba(245,158,11,.15)" stroke="#F59E0B"/><text x="455" y="138" fill="currentColor">Oil</text>
           <g stroke="currentColor" opacity=".55"><line x1="105" y1="54" x2="105" y2="116"/><line x1="105" y1="54" x2="280" y2="116"/><line x1="455" y1="54" x2="280" y2="116"/><line x1="455" y1="54" x2="455" y2="116"/></g>
-        </g></svg><figcaption><b>Figure 4.2 is shown below.</b> Network model: Un comes from both providers</figcaption></figure>
-      <p><b>Preference:</b> Complex connections are repetitive. <b>The disadvantage:</b> The structure is complex, the programmer must manually navigate along pointers (ways); it's difficult to change the structure.</p>
+        </g></svg><figcaption><b>Figure 4.2.</b> Network model: “Flour” comes from both suppliers</figcaption></figure>
+      <p><b>Advantage:</b> complex relationships without duplication. <b>Disadvantage:</b> the structure is complex, the programmer has to move manually along pointers (“paths”), and changing the structure is difficult.</p>
     </div>
     <div class="tab" data-label="Relyatsion">
-      <p><b>Relational model</b> data <b>tables and</b> (relations), and tables are <b>keys</b> It was proposed by an IBM employee named E.F. Codd in the 1970s, and it's now the basic model of banking, commerce, accounting, and government today.</p>
-      <figure class="fig"><svg viewBox="0 0 600 190" role="img" aria-label="Scheme of the relational model">
+      <p><b>Relational model</b>: data is in the form of <b>tables</b> (relations), and tables are linked through <b>keys</b>. It was proposed in 1970 by IBM employee Edgar Codd (E. F. Codd). Today it is the main model of banking, trade, accounting and government systems. Its language is SQL.</p>
+      <figure class="fig"><svg viewBox="0 0 600 190" role="img" aria-label="Diagram of the relational model">
         <g font-family="Roboto Mono, monospace" font-size="12">
           <rect x="15" y="20" width="170" height="130" rx="10" fill="rgba(16,185,129,.08)" stroke="#10B981"/>
           <text x="100" y="40" text-anchor="middle" fill="#10B981" font-weight="700">Customers</text>
           <text x="28" y="66" fill="currentColor">🔑 id</text><text x="28" y="88" fill="currentColor">ism</text><text x="28" y="110" fill="currentColor">city</text><text x="28" y="132" fill="currentColor">phone</text>
           <rect x="215" y="20" width="170" height="130" rx="10" fill="rgba(245,158,11,.08)" stroke="#F59E0B"/>
-          <text x="300" y="40" text-anchor="middle" fill="#F59E0B" font-weight="700">Orders received</text>
-          <text x="228" y="66" fill="currentColor">🔑 id</text><text x="228" y="88" fill="currentColor">client_id</text><text x="228" y="110" fill="currentColor">date</text><text x="228" y="132" fill="currentColor">amount</text>
+          <text x="300" y="40" text-anchor="middle" fill="#F59E0B" font-weight="700">Orders</text>
+          <text x="228" y="66" fill="currentColor">🔑 id</text><text x="228" y="88" fill="currentColor">🔗 mijoz_id</text><text x="228" y="110" fill="currentColor">date</text><text x="228" y="132" fill="currentColor">amount</text>
           <rect x="415" y="20" width="170" height="130" rx="10" fill="rgba(96,165,250,.08)" stroke="#60A5FA"/>
           <text x="500" y="40" text-anchor="middle" fill="#60A5FA" font-weight="700">Payments</text>
-          <text x="428" y="66" fill="currentColor">🔑 id</text><text x="428" y="88" fill="currentColor">order_id</text><text x="428" y="110" fill="currentColor">method</text><text x="428" y="132" fill="currentColor">amount</text>
+          <text x="428" y="66" fill="currentColor">🔑 id</text><text x="428" y="88" fill="currentColor">🔗 buyurtma_id</text><text x="428" y="110" fill="currentColor">method</text><text x="428" y="132" fill="currentColor">amount</text>
           <path d="M215 84 C 200 84, 200 62, 185 62" fill="none" stroke="currentColor" opacity=".6"/>
           <path d="M415 84 C 400 84, 400 62, 385 62" fill="none" stroke="currentColor" opacity=".6"/>
-          <text x="200" y="175" text-anchor="middle" fill="currentColor" font-size="11">1 , N:</text><text x="400" y="175" text-anchor="middle" fill="currentColor" font-size="11">1 , N:</text>
-        </g></svg><figcaption><b>Figure 4.3 shows the</b> Relational model: tables are linked by external keys ()</figcaption></figure>
-      <p><b>Preference:</b> simple and understandable (the table is familiar), solid mathematical foundation (set theory), strong query language, integrity control. <b>The disadvantage:</b> Data that is too large, whose structure changes rapidly or which cannot be tabulated (videos, social graphs) can lead to a loss of efficiency.</p>
+          <text x="200" y="175" text-anchor="middle" fill="currentColor" font-size="11">1 : N</text><text x="400" y="175" text-anchor="middle" fill="currentColor" font-size="11">1 : N</text>
+        </g></svg><figcaption><b>Figure 4.3.</b> Relational model: tables are linked through foreign keys (🔗)</figcaption></figure>
+      <p><b>Advantage:</b> simple and clear (everyone knows what a table is), a strict mathematical basis (set theory), a powerful query language, integrity control. <b>Disadvantage:</b> performance may drop with very large data, data whose structure changes quickly or data that “does not fit into a table” (videos, a social network graph).</p>
     </div>
     <div class="tab" data-label="Obyektga yo‘naltirilgan">
-      <p><b>Object-oriented model</b> as in data programming <b>the objects</b> It is useful for complex structured data (engineering projects, multimedia). In practice many systems <b>object-relational</b> Approach (such as adding object-specific capabilities to a PostgreSQL relational database).</p>
+      <p><b>Object-oriented model</b>: data is stored as <b>objects</b>, as in programming: an object’s properties (attributes) and behaviour (methods), inheritance. Convenient for data with a complex structure (engineering designs, multimedia). In practice many systems use an <b>object-relational</b> approach (for example, PostgreSQL adds object features to a relational database).</p>
     </div>
     <div class="tab" data-label="NoSQL">
-      <p><b>NoSQL is</b> (Not only SQL) The most common model family for large and fast-moving data by Internet companies in the 2000s:</p>
+      <p><b>NoSQL</b> (“Not only SQL”) is a family of models that spread widely in the 2000s for the huge and fast-changing data of Internet companies:</p>
       <ul>
-        <li><b>Document-oriented</b> (MongoDB) Each record is a JSON document: the output card can have different properties.</li>
-        <li><b>Key Value</b> (Redis) Very fast cache: basket, session, and the exchange rate.</li>
-        <li><b>Columned</b> It's a huge amount of analytical data, logs.</li>
-        <li><b>The graph</b> (Neo4j) Links are basic: social networking, detecting fraud schemes.</li>
+        <li><b>Document-oriented</b> (MongoDB): each record is a JSON document; product cards may have different properties.</li>
+        <li><b>Key–value</b> (Redis): a very fast cache: shopping cart, session, exchange rate.</li>
+        <li><b>Columnar</b> (Cassandra, ClickHouse): huge volumes of analytical data, logs.</li>
+        <li><b>Graph</b> (Neo4j): relationships are central: social networks, detecting fraud schemes.</li>
       </ul>
-      <p>NoSQL doesn't support a relational database: strict integrity is important for banks and accounting, so they mostly use relational MBBT.</p>
+      <p>NoSQL has not “killed” the relational database: strict integrity matters to banks and accounting, so they mostly use a relational DBMS. In large projects the two work side by side.</p>
     </div>
   </div>
 
-  <div class="w-match" data-title="Task and matching model"><script type="application/json">
+  <div class="w-match" data-title="Task and suitable model"><script type="application/json">
   [["Bank accounts and money transfers (strict integrity)","Relyatsion model"],["Structure tree of the enterprise","Ierarxik model"],["Finding a fraud scheme from the chain of who transferred money to whom","The graph (NoSQL) model"],["Catalogue of product cards with different characteristics","Document-oriented (NoSQL) model"],["A single product is delivered by multiple suppliers (the 1960s-70s system)","Tarmoq modeli"]]
   </script></div>
 
-  <h3>Anatomy of the relational database</h3>
-  <div class="table-wrap"><div class="cap">Table 4.2 . Sample of the table Products (price conditional)</div>
-  <table><thead><tr><th>id 🔑</th><th>name</th><th>category</th><th>price</th><th>qoldiq</th></tr></thead><tbody>
-    <tr><td>1</td><td>Tea (brown), 100 g</td><td>Drinks and drinks</td><td>18 000</td><td>120</td></tr>
-    <tr><td>2</td><td>Coffee, 250 g</td><td>Drinks and drinks</td><td>65 000</td><td>40</td></tr>
-    <tr><td>4</td><td>Rice, 1 kg</td><td>Foodstuffs</td><td>22 000</td><td>200</td></tr>
+  <h3>The “anatomy” of a relational database</h3>
+  <div class="table-wrap"><div class="cap">Table 4.2. A sample “Products” table (prices are fictitious)</div>
+  <table><thead><tr><th>id 🔑</th><th>name</th><th>toifa</th><th>narx</th><th>qoldiq</th></tr></thead><tbody>
+    <tr><td>1</td><td>Tea (green), 100 g</td><td>Drinks</td><td>18 000</td><td>120</td></tr>
+    <tr><td>2</td><td>Coffee, 250 g</td><td>Drinks</td><td>65 000</td><td>40</td></tr>
+    <tr><td>4</td><td>Rice, 1 kg</td><td>Food</td><td>22 000</td><td>200</td></tr>
   </tbody></table></div>
   <ul>
-    <li><b>Table of contents</b> (relation) Products; <b>row</b> (writing, cortège, tuple) one product; <b>column</b> (area, attribute) cost.</li>
-    <li><b>Domain name</b> The set of values that field can accept: price positive number, category one of the allowed list.</li>
-    <li><b>Primary Key</b> id: two products may have the same name, but the id is never duplicated. Examples of natural keys are STIR (taxpayer identification number), JSHSHIR, automobile registration number.</li>
-    <li><b>External Key</b> link to a PC in another table . UNIX won ' t let you place an order with a client that doesn ' t exist <b>reference integrity</b> (referential integrity)</li>
+    <li>The <b>table</b> (relation) is “Products”; a <b>row</b> (record, tuple) is one product; a <b>column</b> (field, attribute) is “price”.</li>
+    <li>A <b>domain</b> is the set of values a field may take: “price” is a positive number, “category” is one from a permitted list.</li>
+    <li><b>Primary key</b> is “id”: two products may have the same name, but an id is never repeated. Examples of natural keys: STIR (taxpayer identification number), JSHSHIR (personal identification number), a car’s state registration number.</li>
+    <li>A <b>foreign key</b> is a “link” to the PK in another table. The DBMS does not allow an order to be recorded for a non-existent customer: this is <b>referential integrity</b>.</li>
   </ul>
 
   <h3>Relationship types</h3>
   <div class="grid c3">
-    <div class="card"><h4 style="margin-top:0">1 : 1</h4><p style="margin:0">One entry in a second table <b>only one</b> the entry matches. For example: <i>Employee Labor contract</i>, <i>The enterprise STIR</i>.</p></div>
-    <div class="card"><h4 style="margin-top:0">1 , N:</h4><p style="margin:0">The most common. <b>more than one</b> order; one order only from a single customer.</p></div>
-    <div class="card"><h4 style="margin-top:0">N: number</h4><p style="margin:0">One order for many products, one product for many orders. <b>linking table</b> should: <i>OrderOrder_id, product_id and quantity</i>.</p></div>
+    <div class="card"><h4 style="margin-top:0">1 : 1</h4><p style="margin:0">One record corresponds to <b>only one</b> record in the second table. For example: <i>Employee — Employment contract</i>, <i>Company — STIR</i>.</p></div>
+    <div class="card"><h4 style="margin-top:0">1 : N</h4><p style="margin:0">The most common. One customer has <b>many</b> orders; one order belongs to only one customer. The FK sits on the “many” side.</p></div>
+    <div class="card"><h4 style="margin-top:0">M : N</h4><p style="margin:0">One order contains many products, one product appears in many orders. A third <b>junction table</b> is needed: <i>BuyurtmaTarkibi(buyurtma_id, mahsulot_id, miqdor)</i>.</p></div>
   </div>
 
   <h3>Stages of creating (designing) a database</h3>
-  <p>The building is drawn before it's built, and sometimes the questions are: "What do we store first?"; "In what tables?"; and finally, "Where in the United Nations with which species and indices?"</p>
+  <p>A drawing is made before a building is built. It is the same with a database: first you answer “what are we storing?”, then “in which tables?”, and finally “in which DBMS, with what types and indexes?”.</p>
   <ol class="steps">
-    <li><div class="st-title">Study the subject area and collect requirements</div><p>Talk to an accountant, a salesman, a manager: what kind of reports are needed, what documents circulate, who needs permission for what.</p></li>
-    <li><div class="st-title">Conceptual model (ER-diagram) of the project</div><p>The entities (Customer, Product, Order), their attributes and connections are plotted.</p></li>
-    <li><div class="st-title">Logical model</div><p>ER-diagram is converted into tables: PK and FK are marked, M:N links are allocated to the connecting table, <b>and normalization</b> And then you lose the duplicates.</p></li>
-    <li><div class="st-title">Physical model</div><p>A specific MBBT is selected, field types (INTEGER, TEXT, DATE), indexes, constraints and memory location are specified; tables are created with SQL.</p></li>
-    <li><div class="st-title">Fill, test and track</div><p>Sample data is entered, queries and reports are tested, user permissions and backups are set.</p></li>
+    <li><div class="st-title">Studying the subject area and gathering requirements</div><p>Talking to the accountant, sales assistant and manager: which reports are needed, which documents circulate, who should have access to what.</p></li>
+    <li><div class="st-title">Conceptual model (ER diagram)</div><p>Entities (Customer, Product, Order), their attributes and relationships are drawn. This stage does not depend on the DBMS: it is a “map on paper”.</p></li>
+    <li><div class="st-title">Logical model</div><p>The ER diagram is turned into tables: PKs and FKs are defined, M:N relationships are split into a junction table, and repetitions are removed through <b>normalisation</b>.</p></li>
+    <li><div class="st-title">Physical model</div><p>A specific DBMS is chosen, field types (INTEGER, TEXT, DATE), indexes, constraints and storage layout are defined; the tables are created with SQL.</p></li>
+    <li><div class="st-title">Filling, testing and monitoring</div><p>Sample data is entered, queries and reports are tried out, user permissions and backups are configured.</p></li>
   </ol>
 
-  <div class="callout info"><span class="ct">Normalization short</span><p><b>Normalizing</b> The process of eliminating duplicate and anomalous tables. <b>1NF is</b> one value in each cell (not Choy, Qahva). <b>2NF is</b> each field is associated with an integer key. <b>3NF is</b> the squares are not dependent on each other but only on a key (e.g., customer city is in the table of orders, not in the table of customers).</p></div>
+  <div class="callout info"><span class="ct">Normalisation in brief</span><p><b>Normalisation</b> is the process of freeing tables from repetition and anomalies. <b>1NF:</b> each cell holds one value (not “Tea, Coffee”). <b>2NF:</b> each field depends on the whole key. <b>3NF:</b> fields depend only on the key, not on each other (for example, “customer’s city” belongs in the customers table, not the orders table). Variant B of the simulator above is exactly a normalised database.</p></div>
 
-  <div class="w-order" data-title="Arranging the design stages" data-desc="Creating the base for a small furniture shop."><script type="application/json">
+  <div class="w-order" data-title="Put the design stages in order" data-desc="A database is being built for a small furniture workshop. Put the stages in the correct sequence."><script type="application/json">
   ["Interview with the head of a shop and an accountant: what reports are needed","ER-chart: Customer, Product, Material and the nature of the order","Tables, PK/FK and normalization","Selecting the MBBT, specifying field types and indices","Test queries by entering sample data"]
   </script></div>
 
   <h3>Your first SQL query</h3>
-  <p>From talk to action! The window below shows the actual SQLite database running in the browser itself. <code>SELECT</code> tanla, <code>FROM</code> from any table, <code>WHERE</code> with any condition. Do the question first, then solve the problem.</p>
-  <div class="w-sql" data-title="Catalogue of products" data-desc="Assignment: Name and price only products in the Solutions category. Tip: WHERE category = 'Solutions'" data-rows="4">
+  <p>From talk to practice! A real SQLite database runs right in your browser in the window below. <code>SELECT</code> means “choose”, <code>FROM</code> “from which table”, <code>WHERE</code> “with what condition”. First run the query, then solve the task.</p>
+  <div class="w-sql" data-title="Product catalogue" data-desc="Task: output only the name and price of the products in the “Ichimliklar” category. Hint: WHERE toifa = 'Ichimliklar'" data-rows="4">
   <script type="text/plain" class="baza">
 CREATE TABLE Mahsulotlar (id INTEGER PRIMARY KEY, nomi TEXT NOT NULL, toifa TEXT, narx INTEGER CHECK (narx > 0), qoldiq INTEGER);
 INSERT INTO Mahsulotlar VALUES
@@ -922,52 +922,52 @@ SELECT nomi, narx FROM Mahsulotlar WHERE toifa = 'Ichimliklar';
   </script></div>
 </section>
 
-<section class="sec" data-toc="Tasks of the UNHRC" data-sub="Topic 4.2">
-  <h2>The main functions and features of database management systems</h2>
-  <p class="lead-p">The base is the warehouse, and the UNO is the warehouse. <b>smart head teacher</b>It's all about who controls which shelves are accessed, how goods get in and out, keeps records, and rescues documents in case of a fire.</p>
-  <div class="callout def"><span class="ct">Definition</span><p><strong>A database management system (MBBT; DBMS, or SUBS) is a</strong> A set of software and language tools designed to create, maintain, access, protect, and recover databases from multiple users. <b>through UNDOC</b> It works.</p></div>
+<section class="sec" data-toc="DBMS tasks" data-sub="Topic 4.2">
+  <h2>The main tasks and properties of database management systems</h2>
+  <p class="lead-p">The database is a warehouse, and the DBMS is its <b>smart manager</b>: it controls who may open which shelf and how goods come in and go out, keeps the accounts and rescues the documents even if there is a fire.</p>
+  <div class="callout def"><span class="ct">Definition</span><p>A <strong>database management system (DBMS)</strong> is a set of software and language tools for creating and maintaining a database, providing shared access to it for many users, and protecting and recovering data. Users and programs work with the database not directly through its files but <b>through the DBMS</b>.</p></div>
 
-  <figure class="fig"><svg viewBox="0 0 640 170" role="img" aria-label="The architecture of UNCTAD">
+  <figure class="fig"><svg viewBox="0 0 640 170" role="img" aria-label="DBMS architecture">
     <g font-family="Inter, sans-serif" font-size="13" text-anchor="middle">
-      <rect x="10" y="20" width="140" height="36" rx="9" fill="rgba(96,165,250,.12)" stroke="#60A5FA"/><text x="80" y="43" fill="currentColor">The mobile app</text>
-      <rect x="10" y="66" width="140" height="36" rx="9" fill="rgba(96,165,250,.12)" stroke="#60A5FA"/><text x="80" y="89" fill="currentColor">Accounting</text>
-      <rect x="10" y="112" width="140" height="36" rx="9" fill="rgba(96,165,250,.12)" stroke="#60A5FA"/><text x="80" y="135" fill="currentColor">Analytical (Excel/BI)</text>
+      <rect x="10" y="20" width="140" height="36" rx="9" fill="rgba(96,165,250,.12)" stroke="#60A5FA"/><text x="80" y="43" fill="currentColor">📱 Mobile app</text>
+      <rect x="10" y="66" width="140" height="36" rx="9" fill="rgba(96,165,250,.12)" stroke="#60A5FA"/><text x="80" y="89" fill="currentColor">🧾 Accounting</text>
+      <rect x="10" y="112" width="140" height="36" rx="9" fill="rgba(96,165,250,.12)" stroke="#60A5FA"/><text x="80" y="135" fill="currentColor">📊 Analyst (Excel/BI)</text>
       <g stroke="currentColor" opacity=".5"><line x1="150" y1="38" x2="230" y2="84"/><line x1="150" y1="84" x2="230" y2="84"/><line x1="150" y1="130" x2="230" y2="84"/></g>
       <text x="190" y="70" fill="currentColor" font-size="11" font-family="Roboto Mono, monospace">SQL</text>
       <rect x="230" y="30" width="200" height="108" rx="14" fill="rgba(16,185,129,.14)" stroke="#10B981" stroke-width="2"/>
       <text x="330" y="56" fill="#10B981" font-weight="700">DBMS</text>
-      <text x="330" y="80" fill="currentColor" font-size="11">analyzing and optimizing queries</text>
-      <text x="330" y="98" fill="currentColor" font-size="11">rights and transactions</text>
-      <text x="330" y="116" fill="currentColor" font-size="11">journal , backup and restore</text>
+      <text x="330" y="80" fill="currentColor" font-size="11">query parsing · optimisation</text>
+      <text x="330" y="98" fill="currentColor" font-size="11">permissions · transactions</text>
+      <text x="330" y="116" fill="currentColor" font-size="11">log · backup · recovery</text>
       <line x1="430" y1="84" x2="490" y2="84" stroke="currentColor" opacity=".5"/>
       <path d="M490 50 q60 -16 120 0 v70 q-60 16 -120 0z" fill="rgba(245,158,11,.14)" stroke="#F59E0B"/>
       <ellipse cx="550" cy="50" rx="60" ry="10" fill="rgba(245,158,11,.22)" stroke="#F59E0B"/>
-      <text x="550" y="92" fill="currentColor">Base files</text>
-    </g></svg><figcaption><b>Figure 4.4 is the</b> Applications do not access the database directly, but through UNIX</figcaption></figure>
+      <text x="550" y="92" fill="currentColor">💾 Database files</text>
+    </g></svg><figcaption><b>Figure 4.4.</b> Applications access the database not directly but through the DBMS</figcaption></figure>
 
   <h3>Main tasks of a DBMS</h3>
-  <div class="table-wrap"><div class="cap">Table 4.3 - The role of the UNFCCC and its impact on business</div>
-  <table><thead><tr><th>Task</th><th>What it does</th><th>Example from Business</th></tr></thead><tbody>
-    <tr><td><b>Identifying data</b> (DDL) is</td><td>Creates and modifies tables, fields, types, keys, constraints</td><td>Add a new table of Bonus cards</td></tr>
-    <tr><td><b>Manage the data</b> (DML) is</td><td>Add, change or delete a record</td><td>New order, update the price</td></tr>
-    <tr><td><b>Responding to queries</b></td><td>Quickly finds, sorts, groups and calculates the data you need</td><td>Top 5 most sold products in October</td></tr>
-    <tr><td><b>Ensuring affordability</b></td><td>Rejects data that is not valid via types, NOT NULL, CHECK, UNIQUE, PK/FK</td><td>Negative price or non-existent customer will not be ordered</td></tr>
-    <tr><td><b>Security and access rights</b> (including DCL)</td><td>Authenticates, authorizes and restricts users</td><td>The cashier only makes sales, can't see the payroll</td></tr>
-    <tr><td><b>Manage your transactions</b> (TCL)</td><td>Performs a set of actions as either all or nothing</td><td>Transfer: subtraction and addition together</td></tr>
-    <tr><td><b>Manage the parallel access</b></td><td>Resolves conflicts by blocking when multiple users are working simultaneously</td><td>No two customers can buy the last one at the same time</td></tr>
-    <tr><td><b>Backup and restore</b></td><td>Keeps logs, makes copies, and restores the database after a failure</td><td>Charges won ' t be lost even after the server power goes out</td></tr>
-    <tr><td><b>The data dictionary</b> (metadata) is</td><td>Stores information about the structure of a database</td><td>See what columns are in which table</td></tr>
+  <div class="table-wrap"><div class="cap">Table 4.3. DBMS tasks and their meaning in business</div>
+  <table><thead><tr><th>Task</th><th>What it does</th><th>Business example</th></tr></thead><tbody>
+    <tr><td><b>Data definition</b> (DDL)</td><td>Creates and changes tables, fields, types, keys and constraints</td><td>Adding a new “Bonus cards” table</td></tr>
+    <tr><td><b>Data manipulation</b> (DML)</td><td>Adding, changing and deleting records</td><td>A new order, updating a price</td></tr>
+    <tr><td><b>Answering queries</b></td><td>Quickly finds, sorts, groups and calculates the data needed</td><td>“The 5 best-selling products in October”</td></tr>
+    <tr><td><b>Ensuring integrity</b></td><td>Rejects wrong data through types, NOT NULL, CHECK, UNIQUE, PK/FK</td><td>A negative price or an order for a non-existent customer cannot be entered</td></tr>
+    <tr><td><b>Security and access rights</b> (DCL)</td><td>Authenticates users, grants and restricts rights</td><td>A cashier can only enter sales and cannot see the payroll table</td></tr>
+    <tr><td><b>Transaction management</b> (TCL)</td><td>Executes a group of operations on an “all or nothing” basis</td><td>Money transfer: debit and credit together</td></tr>
+    <tr><td><b>Concurrency control</b></td><td>Resolves conflicts through locking when many users work at once</td><td>Two buyers cannot buy the last phone at the same moment</td></tr>
+    <tr><td><b>Backup and recovery</b></td><td>Keeps a log, makes copies, restores the database after a failure</td><td>Payments are not lost even after the server loses power</td></tr>
+    <tr><td><b>Data dictionary</b> (metadata)</td><td>Stores information about the structure of the database</td><td>Seeing which columns each table has</td></tr>
   </tbody></table></div>
 
   <h3>Groups of SQL commands</h3>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0">Detecting DDL</h4><p style="margin:0"><code>CREATE</code>, <code>ALTER</code>, <code>DROP</code> working with structure.</p></div>
-    <div class="card"><h4 style="margin-top:0">Manage the DML</h4><p style="margin:0"><code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code> Working with data.</p></div>
-    <div class="card"><h4 style="margin-top:0">DCL rights</h4><p style="margin:0"><code>GRANT</code>, <code>REVOKE</code> allowing who what.</p></div>
-    <div class="card"><h4 style="margin-top:0">TCL transactions are</h4><p style="margin:0"><code>BEGIN</code>, <code>COMMIT</code>, <code>ROLLBACK</code> Confirm or cancel.</p></div>
+    <div class="card"><h4 style="margin-top:0">DDL: definition</h4><p style="margin:0"><code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>: working with the structure.</p></div>
+    <div class="card"><h4 style="margin-top:0">DML: manipulation</h4><p style="margin:0"><code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>: working with data.</p></div>
+    <div class="card"><h4 style="margin-top:0">DCL: permissions</h4><p style="margin:0"><code>GRANT</code>, <code>REVOKE</code>: who is allowed to do what.</p></div>
+    <div class="card"><h4 style="margin-top:0">TCL: transactions</h4><p style="margin:0"><code>BEGIN</code>, <code>COMMIT</code>, <code>ROLLBACK</code>: confirm or cancel.</p></div>
   </div>
-  <p>In the following window, DDL and DML work together: a table is created, entries are added, then a query is made. <code>INSERT</code> With a negative price observe how the SBBT receives it (<code>CHECK</code> the limit!).</p>
-  <div class="w-sql" data-bug data-title="DDL + DML: creating a sub-database" data-desc="▶ Click the Perform button. Then replace -5000 in the last INSERT with 5000 and do it again." data-rows="12">
+  <p>In the window below DDL and DML work together: a table is created, records are added, then a query is run. The <code>INSERT</code> on the last line has a negative price: watch how the DBMS receives it (the <code>CHECK</code> constraint!).</p>
+  <div class="w-sql" data-bug data-title="DDL + DML: let’s create a small database" data-desc="Press the ▶ Execute button. Then replace -5000 in the last INSERT with 5000 and execute again." data-rows="12">
   <script type="text/plain" class="kod">
 CREATE TABLE Xodimlar (
   id INTEGER PRIMARY KEY,
@@ -981,18 +981,18 @@ INSERT INTO Xodimlar VALUES (3, 'Kamola', 'Menejer', 6000000);
 SELECT * FROM Xodimlar ORDER BY oylik DESC;
 INSERT INTO Xodimlar VALUES (4, 'Sardor', 'Sotuvchi', -5000);
   </script></div>
-  <div class="callout note"><span class="ct">Attention</span><p>The previous rows were still executed when the error occurred. <b>integrity</b> The monthly is a conditional number.</p></div>
+  <div class="callout note"><span class="ct">Attention</span><p>Even when the error appeared, the earlier lines had already been executed. The DBMS rejected only the record that broke the rule: this is the <b>integrity</b> task in action. The salaries here are fictitious figures.</p></div>
 
-  <h3>ACID: the four characteristics of a reliable WHO</h3>
-  <p>There's no such thing as a "pretty good" for banks, exchanges or tax systems.</p>
+  <h3>ACID: the four properties of a reliable DBMS</h3>
+  <p>For a bank, an exchange or a tax system there is no such thing as “almost right”. A DBMS that works with transactions guarantees the following four properties:</p>
   <div class="grid c2">
-    <div class="feature"><div class="ic">The</div><h4>Atomicity not divided</h4><p>A transaction is either fully executed or not executed at all.</p></div>
-    <div class="feature"><div class="ic">C from</div><h4>Consistency consistent</h4><p>A transaction moves the database from one state to another; all rules and restrictions are preserved.</p></div>
-    <div class="feature"><div class="ic">I to</div><h4>Isolation</h4><p>Parallel transactions do not see each other's "semi-finished" result.</p></div>
-    <div class="feature"><div class="ic">D. Other</div><h4>Durability Stability</h4><p>The COMMIT result is saved even if the power goes out, in case of a server restart.</p></div>
+    <div class="feature"><div class="ic">The</div><h4>Atomicity</h4><p>A transaction is either carried out completely or not at all. There is no half a transfer.</p></div>
+    <div class="feature"><div class="ic">C from</div><h4>Consistency</h4><p>A transaction takes the database from one correct state to another; all rules and constraints are preserved.</p></div>
+    <div class="feature"><div class="ic">I to</div><h4>Isolation</h4><p>Concurrent transactions do not see each other’s “half-finished” results.</p></div>
+    <div class="feature"><div class="ic">D. Other</div><h4>Durability</h4><p>A COMMITted result is preserved even if the power fails, after the server restarts.</p></div>
   </div>
 
-  <p>Now, imagine the atomicity of this transaction: The store transfers 2,000,000 soums to the supplier (the sums are conditional). <b>unloading from store account</b> and <b>adding to the account of the supplier</b>. What happens if the server goes down in between?</p>
+  <p>Now see atomicity with your own eyes. A shop is transferring 2 000 000 soums to a supplier (the amounts are fictitious). The transfer has two steps: <b>debiting the shop’s account</b> and <b>crediting the supplier’s account</b>. What happens if the server goes down between them?</p>
 
   <div class="card" id="m04-acid">
     <style>
@@ -1008,25 +1008,25 @@ INSERT INTO Xodimlar VALUES (4, 'Sardor', 'Sotuvchi', -5000);
       #m04-acid .m04t-msg.bad{border-color:var(--bad)} #m04-acid .m04t-msg.ok{border-color:var(--ok)}
       #m04-acid label{display:inline-flex;gap:6px;align-items:center;font-size:.9rem;margin-right:12px;cursor:pointer}
     </style>
-    <h4 style="margin-top:0">Transaction simulator: The power went out!</h4>
+    <h4 style="margin-top:0">⚡ Transaction simulator: “Power cut!”</h4>
     <div class="row">
       <span style="font-size:.9rem;color:var(--text-2)">Mode:</span>
-      <label><input type="radio" name="m04t-mode" value="no" checked> Transactionally</label>
-      <label><input type="radio" name="m04t-mode" value="tx"> BEGIN ... with COMMIT</label>
+      <label><input type="radio" name="m04t-mode" value="no" checked> Without a transaction</label>
+      <label><input type="radio" name="m04t-mode" value="tx"> With BEGIN … COMMIT</label>
     </div>
     <div class="m04t-acc">
-      <div class="m04t-box m04t-a"><small>Store account</small><b>5 000 000</b></div>
-      <div class="m04t-box m04t-b"><small>Supplier account</small><b>1 000 000</b></div>
-      <div class="m04t-box m04t-s"><small>Σ Total money (should not change!)</small><b>6 000 000</b></div>
+      <div class="m04t-box m04t-a"><small>🏪 Shop account</small><b>5 000 000</b></div>
+      <div class="m04t-box m04t-b"><small>🚚 Supplier account</small><b>1 000 000</b></div>
+      <div class="m04t-box m04t-s"><small>Σ Total money (must not change!)</small><b>6 000 000</b></div>
     </div>
     <div class="row">
-      <button class="btn sm primary m04t-1" type="button">1️ Removing 2 million from the store</button>
-      <button class="btn sm m04t-2" type="button" disabled>2️ Adding 2 million to the Supplier</button>
-      <button class="btn sm m04t-x" type="button" disabled>The power went out!</button>
+      <button class="btn sm primary m04t-1" type="button">1️⃣ Debit 2 mln from the shop</button>
+      <button class="btn sm m04t-2" type="button" disabled>2️⃣ Credit 2 mln to the supplier</button>
+      <button class="btn sm m04t-x" type="button" disabled>⚡ Power cut!</button>
       <button class="btn sm m04t-r" type="button">↺ Again</button>
     </div>
-    <div class="m04t-log" style="margin-top:12px">-- journal (log) is displayed here</div>
-    <div class="m04t-msg">Click Step 1 in the "No transaction" mode, and then click on "Power off!" and repeat the process in the "Transaction" mode.</div>
+    <div class="m04t-log" style="margin-top:12px">-- the log appears here</div>
+    <div class="m04t-msg">First, in the “Without a transaction” mode, press step 1, then press “Power cut!”. Then repeat the same in transaction mode.</div>
   </div>
   <script>
   (function(){
@@ -1075,21 +1075,21 @@ INSERT INTO Xodimlar VALUES (4, 'Sardor', 'Sotuvchi', -5000);
   })();
   </script>
 
-  <h3>Characteristics and Types of PCBs</h3>
-  <div class="table-wrap"><div class="cap">Table 4.4 - Classification of the most commonly used</div>
-  <table><thead><tr><th>Type</th><th>Examples</th><th>Where to Apply</th></tr></thead><tbody>
-    <tr><td>Desktop and file server</td><td>MS Access, LibreOffice Base</td><td>Small office, one-to-two users, training projects</td></tr>
-    <tr><td>Client server relyatsion</td><td>most commonly-used SQL databases.</td><td>Banking, trade network, ERP, government information systems</td></tr>
-    <tr><td>Embedded</td><td>SQLite</td><td>Mobile apps, browsers, devices; SQL windows in this class also run on SQLite</td></tr>
-    <tr><td>NoSQL</td><td>MongoDB, Redis, Cassandra and Neo4j</td><td>Large web services, such as cache, logs, and recommendation systems</td></tr>
-    <tr><td>It is a cloud-based platform</td><td>Managed databases provided by cloud providers</td><td>Startups, the variable load Next, topic of lecture 5</td></tr>
+  <h3>DBMS properties and types</h3>
+  <div class="table-wrap"><div class="cap">Table 4.4. Classification of DBMSs</div>
+  <table><thead><tr><th>Type</th><th>Examples</th><th>Where it is used</th></tr></thead><tbody>
+    <tr><td>Desktop, file-server</td><td>MS Access, LibreOffice Base</td><td>A small office, one or two users, study projects</td></tr>
+    <tr><td>Client–server relational</td><td>PostgreSQL, MySQL, MS SQL Server, Oracle Database</td><td>Banks, retail chains, ERP, government information systems</td></tr>
+    <tr><td>Embedded</td><td>SQLite</td><td>Mobile apps, browsers, devices; the SQL windows in this lesson also run on SQLite</td></tr>
+    <tr><td>NoSQL</td><td>MongoDB, Redis, Cassandra, Neo4j</td><td>Large web services, caching, logs, recommendation systems</td></tr>
+    <tr><td>Cloud (DBaaS)</td><td>Managed databases offered by cloud providers</td><td>Startups, variable load: the topic of the next, 5th lecture</td></tr>
   </tbody></table></div>
-  <p>When choosing a SDD , an economist considers: <b>price of the license</b> (Open source PostgreSQL, MySQL, SQLite are free; commercial systems are paid), <b>Scaling</b> (as users and data volumes grow), <b>reliability</b> (ACID, backup and replication), <b>security</b>, <b>availability of specialists</b> and <b>integration with other systems</b> (accounting, website and mobile app).</p>
+  <p>When choosing a DBMS an economist looks at the following: <b>licence price</b> (open-source ones such as PostgreSQL, MySQL, SQLite are free; commercial systems are paid), <b>scalability</b> (as users and data grow), <b>reliability</b> (ACID, backups, replication), <b>security</b>, <b>availability of specialists</b> and <b>integration with other systems</b> (accounting, website, mobile app).</p>
 
   <h3>Three levels of data description</h3>
-  <p>In the ANSI/SPARC architecture, a database is viewed at three levels: <b>external</b> (each user sees the look he wants: cashier prices, director reports), <b>the conceptual</b> (the single logical structure of the entire database) and <b>the internal</b> This partitioning keeps applications and reports running even if you change the storage method on your disk. <b>independence of data</b>.</p>
+  <p>In the ANSI/SPARC architecture a database is viewed at three levels: <b>external</b> (each user sees the “view” they need: the cashier sees prices, the director sees the report), <b>conceptual</b> (the single logical structure of the whole database) and <b>internal</b> (physical storage on disk). Thanks to this separation, even if you change how data is stored on disk, applications and reports keep working unchanged: this is <b>data independence</b>.</p>
 
-  <div class="w-quiz" data-title="Can you identify the task?"><script type="application/json">
+  <div class="w-quiz" data-title="Can you recognise the task?"><script type="application/json">
   [{"q":"The cashier can't open the payroll.","o":["Security and access rights management","Backup","Detecting data (DDL)","Normallashtirish"],"a":0,"e":"The rights are controlled by DCL commands (GRANT/REVOKE)."},
    {"q":"Ikki xaridor omborda qolgan oxirgi bitta mahsulotni bir soniyada buyurtma qildi; faqat biriga sotildi. Qaysi vazifa?","o":["Control of parallel access (isolated)","Ma’lumotlar lug‘ati","Eksport","DDL"],"a":0,"e":"The UNO queues transactions through a blocking mechanism."},
    {"q":"<code>ALTER TABLE Mijozlar ADD email TEXT;</code> qaysi guruhga kiradi?","o":["DDL","DML","DCL","TCL"],"a":0,"e":"Changing the configuration of data acquisition language."},
@@ -1099,31 +1099,31 @@ INSERT INTO Xodimlar VALUES (4, 'Sardor', 'Sotuvchi', -5000);
 
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
-  <div class="table-wrap"><table><thead><tr><th>Misconception or action</th><th>Why it is wrong</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td>Excel is also a database, does not require MBBT</td><td>Multiple users, integrity, privileges and no recovery</td><td>Calculation system in the database, analysis in Excel</td></tr>
-    <tr><td>Primary key to the client name</td><td>Names repeated and changed</td><td>Artificial key <code>id</code> or unique natural key (STIR)</td></tr>
-    <tr><td>Multiple values in one cell: Choy, Coffee, Un</td><td>1NF is broken, search and count are not possible</td><td>Each product separate row (connecting table)</td></tr>
-    <tr><td>Rewrite the city and phone number of the customer in each order</td><td>Excess, refresh anomaly</td><td>Customer information only in the Customers table, order <code>mijoz_id</code></td></tr>
-    <tr><td>Save the amount as text: 110 000 soum</td><td>SUM, sort, compare not working</td><td>Numbered type (INTEGER/NUMERIC), unit in column name or document</td></tr>
-    <tr><td>Treat MBBT and database as the same thing</td><td>The database data, the UNDP software that manages them</td><td>PostgreSQL MBBT; store database Database created within the framework of PostgreSQL</td></tr>
-    <tr><td>Save backup on the same server</td><td>If the disk or server fails, a copy is lost</td><td>Save the copy elsewhere (other disk, cloud)</td></tr>
+  <div class="table-wrap"><table><thead><tr><th>Misconception or wrong practice</th><th>Why it is wrong</th><th>Correct answer</th></tr></thead><tbody>
+    <tr><td>“An Excel file is also a database, no DBMS is needed”</td><td>No multiple users, integrity, permissions or recovery</td><td>The record-keeping system lives in a database, analysis in Excel</td></tr>
+    <tr><td>Making the customer’s name the primary key</td><td>Names repeat and change</td><td>An artificial <code>id</code> key or a unique natural key (STIR)</td></tr>
+    <tr><td>Several values in one cell: “Tea, Coffee, Flour”</td><td>1NF is violated, searching and calculating become impossible</td><td>Each product in a separate row (junction table)</td></tr>
+    <tr><td>Retyping the customer’s city and phone in every order</td><td>Redundancy, update anomaly</td><td>Customer data only in the Customers table; in the order only <code>mijoz_id</code></td></tr>
+    <tr><td>Storing an amount as text: “110 000 soums”</td><td>SUM, sorting and comparison do not work</td><td>A numeric type (INTEGER/NUMERIC), the unit in the column name or the documentation</td></tr>
+    <tr><td>Treating “DBMS” and “database” as the same thing</td><td>The database is the data, the DBMS is the program that manages it</td><td>“PostgreSQL is a DBMS; the shop database is a database created inside PostgreSQL”</td></tr>
+    <tr><td>Keeping the backup on the same server</td><td>If the disk or server fails, the copy is lost too</td><td>Keep the copy somewhere else (another disk, the cloud)</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="minut"><h4>// REMEMBER IN 1 MINUTE</h4><ol>
-    <li>MB structured, linked data; MBBT the software that manages them (PostgreSQL, MySQL, SQLite...).</li>
-    <li>One large table → redundant → update, delete, and add anomalies.</li>
-    <li>Models include hierarchical (tree), networked (graph), relational (tables + keys), object-oriented, and NoSQL.</li>
-    <li>PK entry's passport; FK link to another table; links 1:1, 1:N, M:N.</li>
-    <li>Design: requirements → conceptual (ER) → logical (tables) → physical (PHP).</li>
-    <li>The functions of UNIX are DDL, DML, query, integrity, rights, transaction, parallel access and backup/restore.</li>
+    <li>A DB is organised, interrelated data; a DBMS is the program that manages it (PostgreSQL, MySQL, SQLite…).</li>
+    <li>One big table → redundancy → update, delete and insert anomalies.</li>
+    <li>Models: hierarchical (tree), network (graph), relational (tables + keys), object-oriented, NoSQL.</li>
+    <li>PK is a record’s “passport”; FK is a link to another table; relationships are 1:1, 1:N, M:N.</li>
+    <li>Design: requirements → conceptual (ER) → logical (tables) → physical (DBMS).</li>
+    <li>DBMS tasks: DDL, DML, queries, integrity, permissions, transactions, concurrent access, backup/recovery. ACID.</li>
   </ol></div>
   <div class="hayot">
-    <div><span class="e">💳</span><b>Payment by card</b>Every payment is a transaction of the bank at the UN.</div>
-    <div><span class="e">📦</span><b>Marketplays order</b>Customer, product and order separate tables; My orders page JOIN query result.</div>
-    <div><span class="e">🧾</span><b>Tax reporting</b>Enterprise STIR is a natural primary key; it links declarations, invoices and payments.</div>
+    <div><span class="e">💳</span><b>Card payment</b>Every payment is a transaction in the bank’s DBMS. Thanks to atomicity, money is never stuck “halfway”.</div>
+    <div><span class="e">📦</span><b>Marketplace order</b>Customer, product and order are separate tables; the “My orders” page is the result of a JOIN query.</div>
+    <div><span class="e">🧾</span><b>Tax return</b>A company’s STIR is a natural primary key; declarations, invoices and payments are linked through it.</div>
   </div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
   [{"s":"SQLite is a database management system.","a":true,"e":"SQLite is an embedded relational database."},
@@ -1154,53 +1154,53 @@ INSERT INTO Xodimlar VALUES (4, 'Sardor', 'Sotuvchi', -5000);
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>What is a database and what is the subject area?</summary><p>A domain is a structured, interconnected set of data about a specific field. A subject area is the part of the real world that reflects the database: e.g., customers, products, orders and payments for a retail business.</p></details>
-    <details class="qa"><summary>How do data, information and knowledge differ?</summary><p>Information raw facts; information processed, meaningful data; knowledge inference drawn from information and the basis for decision making.</p></details>
-    <details class="qa"><summary>What are some of the anomalies that can occur when working with spreadsheets?</summary><p>Anomalies of update (a fact is in several places, does not change synchronously), deletion (recording loses the desired information along with it), addition (incomplete data cannot be entered).</p></details>
-    <details class="qa"><summary>Compare hierarchical, networked and relational models.</summary><p>Hierarchical tree, single parent; network graph, multiple parents, complex navigation; relational tables and keys, SQL language, rigorous mathematical foundations, the basic model of today.</p></details>
-    <details class="qa"><summary>What types of NoSQL databases are there, and where are they used?</summary><p>Document-oriented (catalog), key value (cache, session), columnar (analytical data from the volcano), graph (links, fraud analysis) and so on.</p></details>
-    <details class="qa"><summary>What is a primary key and what is an external key?</summary><p>PK is a unique identifier field for the record; FK is a link to another table's PK. The reference integrity FK must always refer to an existing record.</p></details>
-    <details class="qa"><summary>Give examples of 1:1, 1:N, and M:N connections.</summary><p>1:1 the enterprise and its STIR certificate; 1:N the customer and his orders; M:N orders and products (through a connecting table).</p></details>
-    <details class="qa"><summary>List the stages of database design.</summary><p>Gathering the requirements → conceptual model (ER) → logical model (tables, keys, normalization) → physical model (MBBT, types, indexes) → completion and testing.</p></details>
-    <details class="qa"><summary>Describe the main tasks of the UN.</summary><p>It is used for data discovery (DDL), management (DML), query execution, integrity, security and rights (DCL), transactions (TCL), parallel access, backup and recovery, a dictionary of data.</p></details>
-    <details class="qa"><summary>Explain the properties of ACID using a money transfer example.</summary><p>A decomposes and adds together or none at all; C the total amount of money remains unchanged, rules are preserved; I others do not see the intermediate state; D is retained even after a confirmed transaction failure.</p></details>
+    <details class="qa"><summary>What are a database and a subject area? Give an example from economics.</summary><p>A DB is a set of organised, interrelated data about a particular field. The subject area is the part of the real world the database reflects: for example, a trading company’s customers, products, orders and payments.</p></details>
+    <details class="qa"><summary>How do data, information and knowledge differ?</summary><p>Data is raw facts; information is processed, meaningful data; knowledge is the conclusion drawn from information and the basis for decisions.</p></details>
+    <details class="qa"><summary>What anomalies arise when working with a spreadsheet?</summary><p>Update (one fact in several places, not changed in sync), deletion (needed information disappears together with a record) and insertion (incomplete information cannot be entered) anomalies.</p></details>
+    <details class="qa"><summary>Compare the hierarchical, network and relational models.</summary><p>Hierarchical: a tree, one parent; network: a graph, several parents, complex navigation; relational: tables and keys, the SQL language, a strict mathematical basis, the main model today.</p></details>
+    <details class="qa"><summary>What types of NoSQL databases are there and where are they used?</summary><p>Document-oriented (catalogues), key–value (caching, sessions), columnar (huge analytical data), graph (relationships, fraud analysis).</p></details>
+    <details class="qa"><summary>What are primary and foreign keys? What is meant by referential integrity?</summary><p>A PK is a field that uniquely identifies a record; an FK is a link to the PK of another table. Referential integrity means an FK must always point to an existing record.</p></details>
+    <details class="qa"><summary>Give examples of 1:1, 1:N and M:N relationships.</summary><p>1:1: a company and its STIR certificate; 1:N: a customer and their orders; M:N: orders and products (through a junction table).</p></details>
+    <details class="qa"><summary>List the stages of database design.</summary><p>Gathering requirements → conceptual model (ER) → logical model (tables, keys, normalisation) → physical model (DBMS, types, indexes) → filling and testing.</p></details>
+    <details class="qa"><summary>Name the main tasks of a DBMS.</summary><p>Data definition (DDL), manipulation (DML), running queries, integrity, security and permissions (DCL), transactions (TCL), concurrent access, backup and recovery, data dictionary.</p></details>
+    <details class="qa"><summary>Explain the ACID properties using a money transfer as an example.</summary><p>A: the debit and credit happen together or not at all; C: the total money does not change and the rules hold; I: others do not see the intermediate state; D: a confirmed transfer survives a failure.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>Independent educational task in the science program (6 hours): <b>Develop a database model for Commerce enterprise, creating at least the following tables: Customers; Products; Employees; Orders; Payments. 1. Identify the fields of each table. 2. Specify Primary Key and Foreign Key. 3. Determine connections between tables. 4. Create an ER-diagram. 5. Enter at least 10 sample entries. 6. Design five data search queries.</b></p>
-  <p>After the presentation <b>conceptual and logical part</b> run (tables and SQL queries are written in Exercise 4)</p>
+  <p>The independent work assignment from the course syllabus (6 hours): <b>“Develop a database model for a ‘Trading company’ and create at least the following tables: Customers; Products; Employees; Orders; Payments. 1. Define the fields of each table. 2. Mark the Primary Keys and Foreign Keys. 3. Define the relationships between the tables. 4. Create an ER diagram. 5. Enter at least 10 sample records. 6. Develop 5 data search queries.”</b></p>
+  <p>After the lecture, do the <b>conceptual and logical part</b> of the work (the tables and SQL queries are written in Practical class 4):</p>
   <ol class="num-list">
-    <li>Describe the subject area for your option business in 5×7 sentences: who buys, what sells, who sells, how is it paid.</li>
-    <li>Make a list of fields for the 5 required tables (Customers, Products, Employees, Orders, Payments) and at least 1 additional table that is specific to your option: name, type, limit.</li>
-    <li>Mark PK in each table, FK in the linking fields; if there is a M:N link, add a linking table.</li>
-    <li>Draw an ER diagram (draw.io, Excalidraw or on paper) and write down the types of connections (1:1, 1:N, M:N).</li>
-    <li>Compare an example of a single anomaly Excel table to its normalized appearance for your option.</li>
+    <li>Describe the subject area for the company in your variant in 5–7 sentences: who buys, what is sold, who sells and how payment is made.</li>
+    <li>Draw up lists of fields (name, type, constraint) for the 5 required tables (Customers, Products, Employees, Orders, Payments) and at least 1 additional table specific to your variant.</li>
+    <li>In every table mark the PK, and the FK in linking fields; if there is an M:N relationship, add a junction table.</li>
+    <li>Draw the ER diagram (in draw.io, Excalidraw or on paper) and note the relationship types (1:1, 1:N, M:N).</li>
+    <li>For your variant, show one example of an Excel table “with anomalies” side by side with its normalised form.</li>
   </ol>
-  <div class="w-variant" data-title="Individual assignment: type of enterprise"><script type="application/json">
+  <div class="w-variant" data-title="Individual assignment: type of company"><script type="application/json">
   ["A grocery store (mahalla supermarket) additional table: Suppliers.","Dorixona — qo‘shimcha jadval: Retseptlar (dori — retsept M:N).","Kitob do‘koni — qo‘shimcha jadval: Mualliflar (kitob — muallif M:N).","Maishiy texnika do‘koni — qo‘shimcha jadval: Kafolat talonlari (1:1).","Clothing boutique additional table: Sizes and colors.","A building supply store Additional table: Delivery.","Mebel sexi do‘koni — qo‘shimcha jadval: Materiallar (mahsulot — material M:N).","Avtoehtiyot qismlari do‘koni — qo‘shimcha jadval: Avtomobil modellari (mos kelish M:N).","Phone and accessory store additional table: IMEI-serial numbers.","Flower and gift shop Additional table: Couriers.","Chancery and educational tool store Additional table: Wholesale customers (schools).","Online craft shop (Telegram-shop) additional table: Masters (sellers)."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
-    <tr><td>Fields of subject field description and tables complete, types correct</td><td>1</td></tr>
-    <tr><td>PK and FK correctly defined, M:N solved by connecting table</td><td>1,5</td></tr>
-    <tr><td>ER-diagram is clear, link types are shown</td><td>1,5</td></tr>
-    <tr><td>Anomaly and normalization example well explained</td><td>1</td></tr>
+    <tr><td>The subject area description and table fields are complete, types are correct</td><td>1</td></tr>
+    <tr><td>PK and FK are marked correctly, M:N is resolved through a junction table</td><td>1,5</td></tr>
+    <tr><td>The ER diagram is clear, relationship types are shown</td><td>1,5</td></tr>
+    <tr><td>The example of an anomaly and normalisation is explained convincingly</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>MB and MBBT</b>The database is structured data; the UNDP is software that creates, protects and recovers it.</div>
-    <div><b>Excel ≠ the base</b>One large table leads to redundancy and three types of anomaly.</div>
-    <div><b>Models from</b>Hierarchical, networked, relational, object-oriented, NoSQL each with its own purpose.</div>
-    <div><b>The keys</b>PK is the passport of writing, FK is a bridge between tables.</div>
-    <div><b>Links to</b>1:1, 1:N, M:N; M:N through the connecting table.</div>
-    <div><b>Design</b>Requirements → ERs → tables and normalization → MBBT and physical structure.</div>
-    <div><b>Tasks of the UNHRC</b>DDL, DML, query, integrity, rights, transaction, parallel access, and backup are also used.</div>
-    <div><b>ACID</b>Nuclearity, consistency, insulation and stability are guarantees of financial security.</div>
+    <div><b>DB and DBMS</b>A database is organised data; a DBMS is the program that creates, protects and restores it.</div>
+    <div><b>Excel ≠ database</b>One big table leads to redundancy and three kinds of anomaly.</div>
+    <div><b>Models</b>Hierarchical, network, relational, object-oriented, NoSQL: each suits its own task.</div>
+    <div><b>Keys</b>PK is a record’s “passport”, FK is a “bridge” between tables.</div>
+    <div><b>Relationships</b>1:1, 1:N, M:N; M:N through a junction table.</div>
+    <div><b>Design</b>Requirements → ER → tables and normalisation → DBMS and physical structure.</div>
+    <div><b>DBMS tasks</b>DDL, DML, queries, integrity, permissions, transactions, concurrent access, backup.</div>
+    <div><b>ACID</b>Atomicity, consistency, isolation, durability: the guarantee of financial trust.</div>
   </div>
 </section>
 <section class="final" id="natija">

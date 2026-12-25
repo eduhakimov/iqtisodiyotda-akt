@@ -621,7 +621,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/iqtisodiyotda-akt/2_Amaliy_mashgulotlar/10_Malumot_resurslarini_boshqarish_va_malumotlar_muhandisligi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/iqtisodiyotda-akt/en/2_Amaliy_mashgulotlar/10_Malumot_resurslarini_boshqarish_va_malumotlar_muhandisligi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/iqtisodiyotda-akt/ru/2_Amaliy_mashgulotlar/10_Malumot_resurslarini_boshqarish_va_malumotlar_muhandisligi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/iqtisodiyotda-akt/zh/2_Amaliy_mashgulotlar/10_Malumot_resurslarini_boshqarish_va_malumotlar_muhandisligi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/iqtisodiyotda-akt/2_Amaliy_mashgulotlar/10_Malumot_resurslarini_boshqarish_va_malumotlar_muhandisligi.html">
 </head>
 <body data-prog="iakt">
-<script type="application/json" id="lesson-meta">{"id": "A10", "kind": "amaliy", "num": 10, "prog": "iakt", "title": "数据资源管理与数据工程", "lead": "无论 AI 模型多聪明，给它“脏”数据，结果也会是脏的。今天是动手日：你要对虚构的“Vodiy Savdo”有限责任公司的销售数据<b>进行盘点</b>、<b>检查质量</b>、<b>清洗</b>，并搭建一条简单的 <b>ETL 管道</b>。最后是 boss level：用一个程序运行整条管道。", "duration": "2 个学时（80 分钟）", "goals": ["区分数据资源，数据治理和数据工程", "您可以对数据质量的基本指标 （完整性，统一性，一致性，可用性，时效，准确性） 进行表格审计.", "您可以找到并删除重复错误，空白值和格式不正确的错误，并评估它们对经济表现的影响.", "您可以使用简单的SQL和Python操作来创建ETL （提取转换加载） 管道的步骤", "可以定义企业数据目录和数据所有者 （data owner， steward） 的角色"], "plan": ["数据资源管理与数据工程"], "file": "10_Malumot_resurslarini_boshqarish_va_malumotlar_muhandisligi.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A10", "kind": "amaliy", "num": 10, "prog": "iakt", "title": "数据资源管理与数据工程", "lead": "无论 AI 模型多聪明，给它“脏”数据，结果也会是脏的。今天是动手日：你要对虚构的“Vodiy Savdo”有限责任公司的销售数据<b>进行盘点</b>、<b>检查质量</b>、<b>清洗</b>，并搭建一条简单的 <b>ETL 管道</b>。最后是 boss level：用一个程序运行整条管道。", "duration": "2 个学时（80 分钟）", "goals": ["区分数据资源、数据治理（data governance）和数据工程这几个概念", "按数据质量的主要维度（完整性、唯一性、一致性、有效性、时效性、准确性）审计数据表", "发现并清理重复、空值、格式错误等问题，并评估其对经济指标的影响", "设计ETL（Extract – Transform – Load）数据管道的各阶段，并用简单的SQL和Python操作完成", "为企业编制数据目录并明确数据所有者等角色（data owner、steward）"], "plan": ["数据资源管理与数据工程"], "file": "10_Malumot_resurslarini_boshqarish_va_malumotlar_muhandisligi.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">₿</span><span>经济学中的信息通信技术与系统</span></a>
@@ -646,18 +646,18 @@ code{color:var(--accent)}
   <p class="lead">无论 AI 模型多聪明，给它“脏”数据，结果也会是脏的。今天是动手日：你要对虚构的“Vodiy Savdo”有限责任公司的销售数据<b>进行盘点</b>、<b>检查质量</b>、<b>清洗</b>，并搭建一条简单的 <b>ETL 管道</b>。最后是 boss level：用一个程序运行整条管道。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>实践课 10</b></span>
-    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
+    <span class="chip">⏱ <b>2学时（80分钟）</b></span>
     <span class="chip">📊 <b>商业案例</b> · 模拟器</span>
-    <span class="chip">⚡ 干净的数据，聪明的决策</span>
+    <span class="chip">⚡ 数据干净，决策明智</span>
   </div>
   <div class="num">10</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>区分数据资源，数据治理和数据工程</li><li>您可以对数据质量的基本指标 （完整性，统一性，一致性，可用性，时效，准确性） 进行表格审计.</li><li>您可以找到并删除重复错误，空白值和格式不正确的错误，并评估它们对经济表现的影响.</li><li>您可以使用简单的SQL和Python操作来创建ETL （提取转换加载） 管道的步骤</li><li>可以定义企业数据目录和数据所有者 （data owner， steward） 的角色</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>数据资源管理与数据工程</li></ol></div></div><div class="pyto"><p>操作规则： <b>首先测量，然后清理</b>. 在每次清除之前和之后，请记录记录的数量和基本指标 （例如总收入），以便您可以证明发生了什么变化.</p></div></section>
-<div class="hook"><b class="q">为什么安迪日的销售额在报告中增加了两倍？</b><p>谷歌的会计师打开了月度报告，惊地发现安第扬分公司营收创纪录！后来发现，当收银程序被破坏时，相同的支票. <b>两次</b> 据了解，如果人工智能模型根据这些数据下个月订购商品时，仓库将会充满多余的货物. 今天我们将学习如何发现和修复这种错误.</p></div>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>区分数据资源、数据治理（data governance）和数据工程这几个概念</li><li>按数据质量的主要维度（完整性、唯一性、一致性、有效性、时效性、准确性）审计数据表</li><li>发现并清理重复、空值、格式错误等问题，并评估其对经济指标的影响</li><li>设计ETL（Extract – Transform – Load）数据管道的各阶段，并用简单的SQL和Python操作完成</li><li>为企业编制数据目录并明确数据所有者等角色（data owner、steward）</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>数据资源管理与数据工程</li></ol></div></div><div class="pyto"><p>实践法则：<b>先测量，再清洗</b>。每次清洗操作前后都记录记录条数和关键指标（如总营业收入）——这样才能证明发生了什么变化 🪙</p></div></section>
+<div class="hook"><b class="q">为什么报告里安集延的销售额多出一倍？</b><p>“Vodiy Savdo”的会计打开月度报告大吃一惊：安集延分店的营业收入创了纪录！后来发现，收银程序断线重连时，相同的小票被上传了<b>两次</b>，而“Andijon”“ANDIJON”和“ andijon”被当成了三个不同的地区。如果AI模型据此为下个月订货，仓库就会被多余的商品塞满。今天我们学习发现并纠正这类错误。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"Ma’lumot resursi","d":"对于一个组织来说有价值的数据集：客户群，交易历史，账单，传感器数据. 它被管理成一种经济资产."},
    {"t":"数据管理 （data governance）","d":"规则，负责人，质量标准和访问权限的系统."},
@@ -673,29 +673,29 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="理论提示" data-sub="复习">
   <h2>理论提示</h2>
-  <p>数据就像是原材料：它必须被挖掘，炼，加工并送到消费者手中.人工智能和分析是链条的最后一个环节.实际上，在分析项目中，大部分时间都花在了数据制作上.</p>
+  <p>数据就像原料：需要开采、清洗、加工并交付给使用者。AI和分析是这条链条的最后一环。实践中，分析项目的大部分时间恰恰花在数据准备上。</p>
   <figure class="fig">
     <svg viewBox="0 0 760 150" role="img" aria-label="数据生命周期">
       <g font-family="Inter, sans-serif" font-size="13" text-anchor="middle">
-        <rect x="10" y="45" width="110" height="60" rx="12" style="fill:var(--surface-2);stroke:var(--accent)" stroke-width="2"/><text x="65" y="72" style="fill:var(--text)" font-weight="700">收集</text><text x="65" y="92" style="fill:var(--text-2)" font-size="11">收银台，网站，1C</text>
-        <rect x="160" y="45" width="110" height="60" rx="12" style="fill:var(--surface-2);stroke:var(--accent)" stroke-width="2"/><text x="215" y="72" style="fill:var(--text)" font-weight="700">保存</text><text x="215" y="92" style="fill:var(--text-2)" font-size="11">基地，湖泊</text>
-        <rect x="310" y="45" width="110" height="60" rx="12" style="fill:rgba(var(--accent-rgb),.14);stroke:var(--accent)" stroke-width="2"/><text x="365" y="72" style="fill:var(--text)" font-weight="700">清除</text><text x="365" y="92" style="fill:var(--text-2)" font-size="11">质量，标准</text>
-        <rect x="460" y="45" width="110" height="60" rx="12" style="fill:var(--surface-2);stroke:var(--accent)" stroke-width="2"/><text x="515" y="72" style="fill:var(--text)" font-weight="700">分析 / SI</text><text x="515" y="92" style="fill:var(--text-2)" font-size="11">报告，模型</text>
-        <rect x="610" y="45" width="140" height="60" rx="12" style="fill:var(--surface-2);stroke:var(--accent-2)" stroke-width="2"/><text x="680" y="72" style="fill:var(--text)" font-weight="700">存档 / 删除</text><text x="680" y="92" style="fill:var(--text-2)" font-size="11">存储时间</text>
+        <rect x="10" y="45" width="110" height="60" rx="12" style="fill:var(--surface-2);stroke:var(--accent)" stroke-width="2"/><text x="65" y="72" style="fill:var(--text)" font-weight="700">收集</text><text x="65" y="92" style="fill:var(--text-2)" font-size="11">收银机、网站、1C</text>
+        <rect x="160" y="45" width="110" height="60" rx="12" style="fill:var(--surface-2);stroke:var(--accent)" stroke-width="2"/><text x="215" y="72" style="fill:var(--text)" font-weight="700">保存</text><text x="215" y="92" style="fill:var(--text-2)" font-size="11">数据库、数据湖</text>
+        <rect x="310" y="45" width="110" height="60" rx="12" style="fill:rgba(var(--accent-rgb),.14);stroke:var(--accent)" stroke-width="2"/><text x="365" y="72" style="fill:var(--text)" font-weight="700">清除</text><text x="365" y="92" style="fill:var(--text-2)" font-size="11">质量、标准</text>
+        <rect x="460" y="45" width="110" height="60" rx="12" style="fill:var(--surface-2);stroke:var(--accent)" stroke-width="2"/><text x="515" y="72" style="fill:var(--text)" font-weight="700">分析 / AI</text><text x="515" y="92" style="fill:var(--text-2)" font-size="11">报告、模型</text>
+        <rect x="610" y="45" width="140" height="60" rx="12" style="fill:var(--surface-2);stroke:var(--accent-2)" stroke-width="2"/><text x="680" y="72" style="fill:var(--text)" font-weight="700">归档 / 删除</text><text x="680" y="92" style="fill:var(--text-2)" font-size="11">保存期限</text>
         <g style="stroke:var(--muted)" stroke-width="2"><path d="M120 75h38M270 75h38M420 75h38M570 75h38"/></g>
-        <text x="380" y="135" style="fill:var(--accent)" font-size="12">在每个阶段： 负责人 · 访问权限 · 质量控制 · 安全性 （数据治理）</text>
+        <text x="380" y="135" style="fill:var(--accent)" font-size="12">每个阶段：负责人 · 访问权限 · 质量控制 · 安全（data governance）</text>
       </g>
     </svg>
-    <figcaption><b>图 10.1 这里</b> 数据生命周期与数据管理</figcaption>
+    <figcaption><b>图10.1.</b>数据生命周期及覆盖全程的治理</figcaption>
   </figure>
-  <div class="table-wrap"><div class="cap">表 10.1 . 数据质量的主要指标</div>
-  <table><thead><tr><th>大小</th><th>问题</th><th>错误示例</th></tr></thead><tbody>
-    <tr><td>完整性</td><td>有没有必要的值？</td><td>价格列为空的</td></tr>
-    <tr><td>唯一性</td><td>没有重复吗？</td><td>一个支票被写了两次</td></tr>
-    <tr><td>一致性 （consistency）</td><td>这样写的东西是相同的吗？</td><td>安迪乔恩，安迪乔恩</td></tr>
-    <tr><td>有效期：</td><td>价格是否符合规则？</td><td>销售量为 -5，日期为 31.02.2026</td></tr>
-    <tr><td>准时性 （timeliness）</td><td>这些信息是否最新？</td><td>价格表半年没有更新</td></tr>
-    <tr><td>精度 （accuracy）</td><td>它们是真实的吗？</td><td>客户端是另一个人的</td></tr>
+  <div class="table-wrap"><div class="cap">表10.1 数据质量的主要维度</div>
+  <table><thead><tr><th>长度</th><th>问题</th><th>错误示例</th></tr></thead><tbody>
+    <tr><td>完整性（completeness）</td><td>所需的值是否齐全？</td><td>价格列为空</td></tr>
+    <tr><td>唯一性（uniqueness）</td><td>有没有重复？</td><td>同一张小票记录了两次</td></tr>
+    <tr><td>一致性（consistency）</td><td>同一事物写法是否一致？</td><td>“Andijon”“ANDIJON”“ andijon”</td></tr>
+    <tr><td>有效性（validity）</td><td>数值是否符合规则？</td><td>销售数量为−5，日期为«31.02.2026»</td></tr>
+    <tr><td>时效性（timeliness）</td><td>数据是否最新？</td><td>价目表半年没有更新</td></tr>
+    <tr><td>准确性（accuracy）</td><td>是否符合实际？</td><td>客户电话号码是别人的</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
   [{"s":"复制的录音可以使总收益人为地增加.","a":true,"e":"每次重复，总和会被加上一次."},
@@ -707,26 +707,26 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="数据工程" data-sub="实践课 10">
   <h2>数据资源管理与数据工程</h2>
-  <p class="lead-p">我们将逐步完成三个标准任务：数据清单，质量审计和清理以及ETL管道.</p>
+  <p class="lead-p">我们分步完成三道示范任务：数据盘点、质量审计与清洗、ETL数据管道。请依次点击“已完成”按钮。</p>
 
-  <h3>标题： 一 ， 数据 （目录） 的清单</h3>
-  <p><b>条件：</b> 找出瓦迪商店 （有3家门店，网上销售和25名员工） 有哪些信息资源，并对其进行目录.</p>
+  <h3>示范任务 1. 数据盘点（目录）</h3>
+  <p><b>题目：</b>查清“Vodiy Savdo”有限责任公司（3家门店、线上销售、25名员工）拥有哪些数据资源，并编制目录。</p>
   <ol class="steps">
-    <li><div class="st-title">数据源</div><p>收银程序 （支票），会计程序 （账单，工资），在线商店网站 （订单，客户），电报机器人 （咨询），存储表 （Excel）.</p></li>
-    <li><div class="st-title">输入每个元数据</div><p>名称，内容 （主要列），格式，更新频率，所有者，保密程度.</p></li>
-    <li><div class="st-title">设置隐私</div><p><b>公开</b>（价目表）、<b>内部</b>（销售额）、<b>机密</b>（客户电话、工资）。机密数据不得发送给 AI 服务（第 11 讲）。</p></li>
-    <li><div class="st-title">指定所有者</div><p>销售数据所有者商务总监;工作人员销售分析师;工资所有者首席会计.</p></li>
+    <li><div class="st-title">列出数据来源</div><p>收银程序（小票）、财务软件（发票、工资）、网店网站（订单、客户）、Telegram机器人（咨询）、库存表（Excel）。</p></li>
+    <li><div class="st-title">为每项写元数据</div><p>名称、内容（主要列）、格式、更新频率、所有者、保密级别。</p></li>
+    <li><div class="st-title">标明保密级别</div><p><b>公开</b>（价目表）、<b>内部</b>（销售额）、<b>机密</b>（客户电话、工资）。机密数据不得发送给 AI 服务（第 11 讲）。</p></li>
+    <li><div class="st-title">指定所有者</div><p>销售数据的所有者是商务总监，数据专员是销售分析员；工资数据的所有者是总会计师。</p></li>
   </ol>
-  <div class="table-wrap"><div class="cap">表10.2 . 数据目录样本</div>
+  <div class="table-wrap"><div class="cap">表10.2 数据目录示例</div>
   <table><thead><tr><th>资源</th><th>主要字段</th><th>格式</th><th>更新</th><th>所有者</th><th>机密性</th></tr></thead><tbody>
-    <tr><td>现金支票</td><td>日期，商店，产品数量，价格</td><td>数据库（SQL）</td><td>实时</td><td>商业总监</td><td>内部</td></tr>
-    <tr><td>客户数据库</td><td>姓名，电话，城市，奖金卡</td><td>数据库（SQL）</td><td>每天的</td><td>营销负责人</td><td>隐私的</td></tr>
-    <tr><td>存储剩余</td><td>产品，剩余，最小储备</td><td>Excel</td><td>每周</td><td>库存员</td><td>内部</td></tr>
-    <tr><td>收到电报请求</td><td>日期，文本和答案状态</td><td>文本 （JSON）</td><td>实时</td><td>客户服务</td><td>隐私的</td></tr>
+    <tr><td>收银小票</td><td>日期、门店、商品、数量、价格</td><td>数据库（SQL）</td><td>实时</td><td>商务总监</td><td>内部</td></tr>
+    <tr><td>客户数据库</td><td>姓名、电话、城市、积分卡</td><td>数据库（SQL）</td><td>每日</td><td>营销主管</td><td>机密</td></tr>
+    <tr><td>库存余量</td><td>商品、余量、最低库存</td><td>Excel</td><td>每周</td><td>仓库管理员</td><td>内部</td></tr>
+    <tr><td>Telegram咨询</td><td>日期、文本、答复状态</td><td>文本（JSON）</td><td>实时</td><td>客服部门</td><td>机密</td></tr>
   </tbody></table></div>
 
-  <h3>样本任务 2 ，质量审计和清洁</h3>
-  <p><b>条件：</b> 瓦迪商店每日交易表上有12个条目. 找出质量问题，清理它们， <b>总收入</b> 每个按都是一次清理. 程序也很重要：首先是标准化，然后是删除重复！</p>
+  <h3>示范任务 2. 质量审计与清洗</h3>
+  <p><b>题目：</b>“Vodiy Savdo”某一天的销售表有12条记录。找出质量问题并清洗，观察<b>总营业收入</b>的变化。每个按钮代表一项清洗操作。顺序也很重要：先标准化，再去重！</p>
 
   <div class="card" id="a10-cl">
     <style>
@@ -746,13 +746,13 @@ code{color:var(--accent)}
       #a10-cl .a10-log{margin-top:10px;font:.84rem var(--f-mono);white-space:pre-wrap;padding:10px 12px;border-radius:12px;background:var(--surface-2);max-height:180px;overflow:auto}
       #a10-cl .a10-kpi{margin-top:8px;padding:10px 14px;border-radius:12px;border:1px dashed var(--accent);font-weight:600}
     </style>
-    <h4 style="margin-top:0">数据清理仪表板  谷歌商店， 10 月 15 日</h4>
-    <div class="table-wrap"><table class="a10-t"><thead><tr><th>#</th><th>chek</th><th>地区</th><th>商品</th><th>数量</th><th>价格</th><th>金额</th></tr></thead><tbody class="a10-b"></tbody></table></div>
+    <h4 style="margin-top:0">🧹 数据清洗仪表板——“Vodiy Savdo”，10月15日</h4>
+    <div class="table-wrap"><table class="a10-t"><thead><tr><th>#</th><th>chek</th><th>地区</th><th>商品</th><th>数量</th><th>narx</th><th>金额</th></tr></thead><tbody class="a10-b"></tbody></table></div>
     <div class="a10-btn">
-      <button class="btn sm a10-a" data-a="std" type="button">1. 标准化地区名称</button>
-      <button class="btn sm a10-a" data-a="dup" type="button">2 ， 删除重复</button>
-      <button class="btn sm a10-a" data-a="nul" type="button">3 ，将无价记录置于隔离</button>
-      <button class="btn sm a10-a" data-a="neg" type="button">4 ， 将无效数量置于隔离</button>
+      <button class="btn sm a10-a" data-a="std" type="button">1. 统一地区名称</button>
+      <button class="btn sm a10-a" data-a="dup" type="button">2. 删除重复项</button>
+      <button class="btn sm a10-a" data-a="nul" type="button">3. 无价格的记录移入隔离区</button>
+      <button class="btn sm a10-a" data-a="neg" type="button">4. 无效数量移入隔离区</button>
       <button class="btn sm a10-rs" type="button">↺ 重来</button>
     </div>
     <div class="a10-k"></div>
@@ -798,16 +798,16 @@ code{color:var(--accent)}
     reset();
   })();
   </script>
-  <div class="callout tip"><span class="ct">总结一下</span><p>清除后的总收入减少了多少？ 这是一个错误的数字，因为管理层错误地显示了失败数据. 请注意：请立即将错误的条目记录回来 <b>不删除</b>，但没有 <b>检疫时间</b>转移到一个单独的表格，然后我们可以找到原因并修复它.</p></div>
+  <div class="callout tip"><span class="ct">得出结论</span><p>清洗后总营业收入减少了多少？这个差额就是因“脏”数据而向管理层错报的金额。注意：不要直接<b>删除</b>错误记录，而应移入<b>隔离区</b>（单独的表）——之后可以查明原因并纠正。</p></div>
 
-  <h3>样本任务3 ，简单的ETL管</h3>
-  <p><b>条件：</b> 从分支机构获取的文本交易记录 （Extract） 进行清除 （Transform），并将其转换为区域总结表 （Load）. 下面的Python代码将管道中的每个步骤作为单独的函数. 运行它，然后在数据中添加新的行.</p>
+  <h3>示范任务 3. 简单的ETL数据管道</h3>
+  <p><b>题目：</b>把各分店传来的文本销售记录提取出来（Extract），清洗（Transform），并汇总成按地区统计的表（Load）。下面的Python代码把管道的每个阶段写成单独的函数。运行它，然后试着向数据中添加一行。</p>
   <ol class="steps">
-    <li><div class="st-title">提取 （获取）</div><p>在现实生活中，它可以是数据库，CSV文件或API.</p></li>
-    <li><div class="st-title">转换 （改变）</div><p>删除空格，标准化域名，检查数量和价格，消除重复.</p></li>
-    <li><div class="st-title">进行加载</div><p>我们将结果记录在存储器中 - 在我们的情况下，我们会把它写入字典 （区域 → 收入），然后发布报告.</p></li>
+    <li><div class="st-title">Extract（提取）</div><p>从数据源读取原始行。在实际中，数据源可能是收银数据库、CSV文件或API。</p></li>
+    <li><div class="st-title">Transform（转换）</div><p>去掉多余空格、统一地区名称、检查数量和价格、删除重复项。</p></li>
+    <li><div class="st-title">Load（加载）</div><p>把结果写入数据仓库——这里是一个字典（地区 → 营业收入）——并输出报告。</p></li>
   </ol>
-  <div class="w-py" id="py-1" data-title="ETL 管道： 提取 → 转换 → 加载" data-desc="▶ 启动. 在 XOM 列表中添加您的行，然后观察结果如何变化.">
+  <div class="w-py" id="py-1" data-title="ETL管道：Extract → Transform → Load" data-desc="点击▶运行。向XOM（原始）列表中添加你自己的一行，观察结果如何变化。">
   <script type="text/plain" class="kod">
 XOM = [
     "1001; Andijon ;Shakar;20;14000",
@@ -859,24 +859,24 @@ print("Karantinga:", rad, "ta yozuv")
 
 <section class="sec" data-toc="自主任务" data-sub="实践">
   <h2>自主任务</h2>
-  <p class="lead-p">7个按轻易→难度顺序的任务. 每一个都会自动检查. 在SQL任务中，表名是 <code>savdo</code>， 专为： <code>检查，地区，产品数量，价格</code>.</p>
+  <p class="lead-p">7道任务，由易到难。每道都自动检查。SQL题中的表名为<code>savdo</code>，列为：<code>chek, hudud, mahsulot, soni, narx</code>。</p>
 
-  <div class="w-order" data-title="1 ， 组装ETL管" data-desc="从账户信息到月度报表的步骤，请将其排列顺序."><script type="application/json">
+  <div class="w-order" data-title="1. 组装ETL管道" data-desc="请将从收银数据到月度报告的步骤按正确顺序排列。"><script type="application/json">
   ["从收银库获取每日支票 （Extract）","删除空格和标准化域名","删除重复检查","将不有效的记录隔离","按地区和产品汇总","将数据存储器加载","更新仪表板和AI预测模型"]
   </script></div>
 
-  <div class="w-match" data-title="2. 质量尺寸和误差" data-desc="每个错误与它破坏的质量尺度相对应."><script type="application/json">
+  <div class="w-match" data-title="2. 质量维度与错误" data-desc="将每个错误与其破坏的质量维度配对。"><script type="application/json">
   [["在客户电话列中留有30%的空位","To‘liqlik"],["一个订单被写了两次","Yagonalik"],["塔什干特市 和","Izchillik"],["Tug‘ilgan yil: 2087","Yaroqlilik"],["8个月没有更新价格表","Dolzarblik"],["产品重量为10公斤 ，而不是1公斤","Aniqlik"]]
   </script></div>
 
-  <div class="w-quiz" data-title="3. 角色和概念"><script type="application/json">
+  <div class="w-quiz" data-title="3. 角色与概念"><script type="application/json">
   [{"q":"谁是商业上对销售数据的负责人？","o":["数据所有者","Ma’lumot styuardi","Ma’lumot muhandisi","每个收银员"],"a":0,"e":"经理批准了规则，并允许访问."},
    {"q":"存储各种格式的原始数据 （日志，图片，表） 在原始状态？","o":["数据湖","数据仓库（data warehouse）","Excel shabloni","Arxiv qog‘ozlari"],"a":0,"e":"Ombor — tuzilgan va tozalangan; ko‘l — xom va xilma-xil."},
    {"q":"构建数据收集和处理管道的专家？","o":["数据工程师","人事部工作人员","Marketolog","Yurist"],"a":0,"e":"数据工程管道和基础设施."},
    {"q":"列名，类型，来源，所有者，更新日期这是什么？","o":["Metama’lumot","Xom ma’lumot","Takroriy ma’lumot","Shifrlangan ma’lumot"],"a":0,"e":"数据库是目录的基础."}]
   </script></div>
 
-  <div class="w-sql" data-title="4. 地区净收入 （SQL）" data-desc="计算每个区域的收入 （数量*价值），只要数字> 0和值为 （NOT NULL）. 列：地区，收益. 依据地区按字母顺序.">
+  <div class="w-sql" data-title="4. 各地区的干净营业收入（SQL）" data-desc="仅用soni > 0且有价格（NOT NULL）的记录，计算每个地区的营业收入（soni*narx）。列：hudud、tushum。按地区名称字母顺序排列。">
   <script type="text/plain" class="baza">
 CREATE TABLE savdo(chek INTEGER, hudud TEXT, mahsulot TEXT, soni INTEGER, narx INTEGER);
 INSERT INTO savdo VALUES (1001,'Andijon','Shakar',20,14000),(1002,'Andijon','Un',10,22000),(1003,'Namangan','Yog‘',15,26000),(1004,'Farg‘ona','Choy',30,9000),(1005,'Namangan','Guruch',25,NULL),(1006,'Andijon','Shakar',-4,14000),(1007,'Farg‘ona','Un',12,22000),(1008,'Namangan','Makaron',40,8000),(1009,'Andijon','Yog‘',0,26000);
@@ -896,7 +896,7 @@ GROUP BY hudud
 ORDER BY hudud;
   </script></div>
 
-  <div class="w-sql" data-title="5. 查找重复检查 （SQL）" data-desc="查找同一支票号码多次出现的记录. 列为：支票，数 （COUNT）. 按支票号码顺序上升.">
+  <div class="w-sql" data-title="5. 找出重复小票（SQL）" data-desc="找出同一小票号出现多次的记录。列：chek、nechta（COUNT）。按小票号升序排列。">
   <script type="text/plain" class="baza">
 CREATE TABLE savdo(chek INTEGER, hudud TEXT, mahsulot TEXT, soni INTEGER, narx INTEGER);
 INSERT INTO savdo VALUES (1001,'Andijon','Shakar',20,14000),(1002,'Andijon','Un',10,22000),(1002,'Andijon','Un',10,22000),(1003,'Namangan','Yog‘',15,26000),(1004,'Farg‘ona','Choy',30,9000),(1004,'Farg‘ona','Choy',30,9000),(1004,'Farg‘ona','Choy',30,9000),(1005,'Namangan','Guruch',25,17000);
@@ -916,7 +916,7 @@ HAVING COUNT(*) > 1
 ORDER BY chek;
   </script></div>
 
-  <div class="w-sql" data-title="6. 标准化区域名称 （UPDATE）" data-desc="去掉地区名称中的多余空格，并统一为“首字母大写、其余小写”的形式（Andijon、Namangan）。只写一条 UPDATE。提示：TRIM、UPPER、LOWER、SUBSTR 和 ||（字符串连接）。" data-tekshir="SELECT DISTINCT hudud FROM savdo ORDER BY hudud">
+  <div class="w-sql" data-title="6. 统一地区名称（UPDATE）" data-desc="去掉地区名称中的多余空格，并统一为“首字母大写、其余小写”的形式（Andijon、Namangan）。只写一条 UPDATE。提示：TRIM、UPPER、LOWER、SUBSTR 和 ||（字符串连接）。" data-tekshir="SELECT DISTINCT hudud FROM savdo ORDER BY hudud">
   <script type="text/plain" class="baza">
 CREATE TABLE savdo(chek INTEGER, hudud TEXT, mahsulot TEXT, soni INTEGER, narx INTEGER);
 INSERT INTO savdo VALUES (1001,'Andijon','Shakar',20,14000),(1002,'ANDIJON','Un',10,22000),(1003,' andijon','Yog‘',5,26000),(1004,'namangan ','Choy',30,9000),(1005,'NAMANGAN','Guruch',25,17000),(1006,'Namangan','Un',8,22000);
@@ -933,7 +933,7 @@ SET hudud = UPPER(SUBSTR(TRIM(hudud), 1, 1)) || LOWER(SUBSTR(TRIM(hudud), 2));
 SELECT DISTINCT hudud FROM savdo ORDER BY hudud;
   </script></div>
 
-  <div class="w-py" id="py-2" data-title="7. 完整性审计 （Python）" data-desc="第一个行有n条记录，接下来是n条 name;telephone;city. 数据至少有一个空格 （除了空格之外没有其他东西）. 输出： 整数： A和 空格： B （两行）. 代码已经完成 只写条件" data-stdin="4\nAli;901234567;Andijon\nVali;;Namangan\nSoli;933334455; \nGuli;911112233;Farg‘ona">
+  <div class="w-py" id="py-2" data-title="7. 完整性审计（Python）" data-desc="第一行是记录数n，之后n行为«ism;telefon;shahar»。统计至少有一个字段为空（除空格外什么都没有）的记录。输出：«To‘liq: A»和«Bo‘sh maydonli: B»（分两行）。代码已写好——只需写出条件。" data-stdin="4\nAli;901234567;Andijon\nVali;;Namangan\nSoli;933334455; \nGuli;911112233;Farg‘ona">
   <script type="text/plain" class="kod">
 n = int(input())
 toliq = 0
@@ -967,28 +967,28 @@ print("Bo‘sh maydonli:", bosh)
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
   <div class="table-wrap"><table><thead><tr><th>错误</th><th>后果</th><th>正确答案</th></tr></thead><tbody>
-    <tr><td>在标准化之前删除重复</td><td>andijon和Andijon被认为是不同的，重复</td><td>首先是 TRIM + 单一寄存器，然后重复搜索</td></tr>
-    <tr><td>立即删除错误记录</td><td>返回，输入错误会消失</td><td>检疫时间表和原因</td></tr>
-    <tr><td>用 0 替换一个空值</td><td>平均价格和收益的崩</td><td>单独计算或从源中查找NULL</td></tr>
-    <tr><td>覆盖原始数据</td><td>如果是错误的，则无法退回</td><td>保存原始副本，单独清除</td></tr>
-    <tr><td>没有所有者和规则的数据</td><td>每个部分都会有自己的真相</td><td>指定目录，所有者和工作人员</td></tr>
-    <tr><td>将隐私列发送到外部服务器进行分析</td><td>违反法律和客户信任</td><td>匿名化，最小化和授权</td></tr>
+    <tr><td>在标准化之前去重</td><td>“ andijon”和“Andijon”被视为不同，重复项依然存在</td><td>先TRIM并统一大小写，再查重</td></tr>
+    <tr><td>直接删除错误记录</td><td>退货和录入错误消失得无影无踪</td><td>建隔离表并查明原因</td></tr>
+    <tr><td>用0替换空值</td><td>平均价格和营业收入被扭曲</td><td>单独处理NULL，或从数据源查明</td></tr>
+    <tr><td>覆盖原始（生）数据</td><td>一旦出错就无法回退</td><td>保留原始副本，清洗后的数据另存</td></tr>
+    <tr><td>没有所有者、没有规则的数据</td><td>各部门各有各的“真相”</td><td>建立目录，指定所有者和数据专员</td></tr>
+    <tr><td>把机密列发送给外部服务做分析</td><td>违反法律，损害客户信任</td><td>匿名化、最小化、经授权</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="项目">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>Boss level： Vadiy Savdo的完整ETL管道</h3>
-    <p>首行记录数 <code>n</code>，然后 <code>n</code> 每行： <code>hudud;mahsulot;soni;narx</code>. 管道必须： <span class="xp">+ 50 XP 的时间</span>:</p>
+    <h3>终极挑战：为“Vodiy Savdo”搭建完整ETL管道</h3>
+    <p>第一行是记录数<code>n</code>，之后是<code>n</code>行：<code>hudud;mahsulot;soni;narx</code>。管道须完成以下操作 <span class="xp">+50 XP</span>：</p>
     <ol class="num-list">
-      <li><b>标准化：</b> 删除所有边缘空白;区域名称： <code>capitalize()</code> " （安迪乔恩，南曼）</li>
-      <li><b>有效性：</b> 没有数字或价格 （<code>isdigit()</code> 没有），空或数值为0 ，则 <b>被拒绝</b>.</li>
-      <li><b>单一性：</b> 在标准化后仍然相同的标记 （地区，产品，数量，价格） <b>重复使用</b>， 不能考虑.</li>
-      <li><b>上传时间：</b> 每个地区的收入 （数量 × 价格） 区域名称按字母顺序， <code>Hudud: summa</code>.</li>
-      <li>在最后的两个行： <code>Rad etilgan: R</code> 和第 <code>Takror: T</code>.</li>
+      <li><b>标准化：</b>去掉所有字段首尾空格；地区名称用<code>capitalize()</code>处理（Andijon、Namangan）。</li>
+      <li><b>有效性：</b>如果数量或价格不是数字（不满足<code>isdigit()</code>）、为空，或数量为0，则该记录被<b>拒绝</b>。</li>
+      <li><b>唯一性：</b>标准化后完全相同（地区、商品、数量、价格）的记录第二次出现时视为<b>重复</b>，不计入。</li>
+      <li><b>加载：</b>按地区名称字母顺序输出各地区营业收入（数量 × 价格），格式为<code>Hudud: summa</code>。</li>
+      <li>最后输出两行：<code>Rad etilgan: R</code>和<code>Takror: T</code>。</li>
     </ol>
-    <div class="w-py" id="py-3" data-title="主： ETL 管道" data-stdin="6\n Andijon ;Shakar;20;14000\nANDIJON;Shakar;20;14000\nNamangan;Un;10;22000\nnamangan;Yog‘;;26000\nFarg‘ona;Choy;-3;9000\nFarg‘ona;Choy;30;9000" data-rows="16">
+    <div class="w-py" id="py-3" data-title="Boss：ETL管道" data-stdin="6\n Andijon ;Shakar;20;14000\nANDIJON;Shakar;20;14000\nNamangan;Un;10;22000\nnamangan;Yog‘;;26000\nFarg‘ona;Choy;-3;9000\nFarg‘ona;Choy;30;9000" data-rows="16">
     <script type="text/plain" class="kod">
 n = int(input())
 ombor = {}
@@ -1033,7 +1033,7 @@ print("Takror:", takror)
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"清理过程的正确顺序是什么？","o":["标准化 → 删除重复 → 将不合格者隔离","删除重复 → 标准化","上传 → 获取 → 清除","仅删除重复内容"],"a":0,"e":"只有在标准化值之间才会发现重复."},
    {"q":"12条记录中有2个是空的. 完整度有多大？","o":["≈83%","≈17%","100%","50%"],"a":0,"e":"10 / 12 ≈ 0,83."},
    {"q":"什么是ELT和ETL的区别？","o":["数据先被加载到存储器，然后在存储器内进行更改","无法在 ELT 中清除任何数据","只有纸质文件的ELT","Farqi yo‘q"],"a":0,"e":"现在的云存储系统中，ELT是最常见的."},
@@ -1045,48 +1045,48 @@ print("Takror:", takror)
 <section class="sec" data-toc="复习题" data-sub="问答">
   <h2>复习题</h2>
   <div class="qa-list">
-    <details class="qa"><summary>什么是信息资源，为什么我们应该把它作为一种经济资产来管理？</summary><p>对于一个组织来说，它是有价值的数据库. 它是决策，客户处理和人工智能模型的基础; 如果丢失或质量下降，会造成真正的财务损失.</p></details>
-    <details class="qa"><summary>数据管理与数据工程有什么区别？</summary><p>管理规则，角色，质量标准，访问权限 （什么和谁）.工程管道和基础设施的施工 （如何）.</p></details>
-    <details class="qa"><summary>数据质量的六个维度.</summary><p>整体性，统一性，连续性，有效性，紧迫性和精确性.</p></details>
-    <details class="qa"><summary>举例说明ETL阶段.</summary><p>提取从收银库获取支票;转换标准化，分离重复和不合格的;加载存储并更新报告和模型.</p></details>
-    <details class="qa"><summary>为什么建议将错误的条目隔离而不是删除？</summary><p>错误可能是现实事件 （如返回）;为了找出原因，进行修复或正确计算.</p></details>
-    <details class="qa"><summary>数据库和数据湖有什么区别？</summary><p>仓库是已清理，编译和准备分析的数据;湖是各种格式的原始数据.</p></details>
-    <details class="qa"><summary>数据目录应该包含哪些元数据？</summary><p>标题，内容，格式，源头，更新频率，主机，工作室和保密级别.</p></details>
-    <details class="qa"><summary>垃圾进去，垃圾出去的原理如何与人工智能相关？</summary><p>模型学习数据中的错误和偏差;不良质量的数据会导致任何智能模型的结论都是错误的.</p></details>
+    <details class="qa"><summary>什么是数据资源？为什么要把它当作经济资产来管理？</summary><p>即对组织有价值的数据集合。它是决策、客户服务和AI模型的基础；一旦丢失或质量低劣，会造成实实在在的经济损失。</p></details>
+    <details class="qa"><summary>数据治理与数据工程有何区别？</summary><p>治理是规则、角色、质量标准和访问权限（“管什么、谁来管”）。工程是数据管道和基础设施的技术搭建（“怎么做”）。</p></details>
+    <details class="qa"><summary>请列出数据质量的六个维度。</summary><p>完整性、唯一性、一致性、有效性、时效性、准确性。</p></details>
+    <details class="qa"><summary>请举例解释ETL的各个阶段。</summary><p>Extract——从收银数据库提取小票；Transform——标准化，分离重复和无效记录；Load——装入数据仓库并更新报告和模型。</p></details>
+    <details class="qa"><summary>为什么建议把错误记录移入隔离区而不是删除？</summary><p>所谓错误可能是真实发生的事件（如退货）；需要查明原因，以便纠正或正确入账。</p></details>
+    <details class="qa"><summary>数据仓库和数据湖有何区别？</summary><p>数据仓库存放经过清洗、结构化、可直接分析的数据；数据湖存放保持原样的各种格式原始数据。</p></details>
+    <details class="qa"><summary>数据目录应包含哪些元数据？</summary><p>名称、内容、格式、来源、更新频率、所有者、数据专员、保密级别。</p></details>
+    <details class="qa"><summary>“垃圾进，垃圾出”原则与AI有什么关系？</summary><p>模型会学到数据中的错误和偏差；数据质量差，再聪明的模型也会得出错误结论。</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="自主学习" data-sub="任务">
   <h2>自主学习</h2>
-  <p>科目中的自主教学任务 （6小时，10周）： <b>作业：解释大模型概念. 比较大型模型和传统的机器学习模型. 学习变压器架构的工作原理. 确定大模型的主要技术进步. 确定大模型在经济中的应用. 分析大型模型的局限性. 实践任务：为单个经济问题开发一个使用AI模型的场景. 最终产品：人工智能应用模型+68页分析报告.</b></p>
-  <p>在本实习中 ，我们将展示您的AI应用场景 . <b>数据部分</b>模型需要什么样的数据，从哪里获取，如何处理和谁负责.</p>
+  <p>课程大纲中的自主学习任务（6学时，第10周）：<b>“任务：解释大模型的概念。比较大模型与传统Machine Learning模型。学习Transformer架构的总体工作原理。确定大模型的主要技术成就。确定大模型在经济中的应用方向。分析大模型的局限。实践任务：为一个经济任务设计使用AI模型的场景。最终成果：AI应用模型 + 6–8页分析报告。”</b></p>
+  <p>请结合本次实践课，完成你的AI应用场景中的<b>数据部分</b>：模型需要什么数据、从哪里获取、如何清洗、由谁负责。</p>
   <ol class="num-list">
-    <li>包含你选择的组织至少5个信息资源 <b>目录</b> 盐 （10.2表的样本）.</li>
-    <li>对于主资源进行质量审计：根据6个维度的可能错误和检查方法.</li>
-    <li>为AI场景绘制ETL管道图 （源 → 清理步骤 → 仓库 → 模型） 并确定责任角色.</li>
+    <li>为你所选题目中的组织编制至少含5项数据资源的<b>目录</b>（参照表10.2）。</li>
+    <li>对主要资源做质量审计：按6个维度列出可能的错误及检查方法。</li>
+    <li>为AI场景绘制ETL管道示意图（数据源 → 清洗步骤 → 仓库 → 模型），并明确责任角色。</li>
   </ol>
-  <div class="w-variant" data-title="个人任务：组织和AI的功能"><script type="application/json">
+  <div class="w-variant" data-title="个人任务：组织与AI任务"><script type="application/json">
   ["超市连锁：预测每天的需求.","商业银行：自动分类客户信息.","在线商店：产品推系统.","微型金融机构：对贷款申请进行初选.","药房网络：管理药品库存.","酒店：根据季节而定价.","物流公司：预测运输时间.","电信运营商：识别客户离开的风险.","农民合作社：预测产量","税务咨询公司：从文件中提取信息.","预测汽车零部件需求.","私人诊所：预测注册和取消的情况."]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
-    <tr><td>全目录：元数据，所有者，保密级别</td><td>1</td></tr>
-    <tr><td>质量审计基于6个维度</td><td>1</td></tr>
-    <tr><td>ETL管道图形合理，清洁顺序正确</td><td>2</td></tr>
-    <tr><td>与 AI 脚本的相关性和处理</td><td>1</td></tr>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
+    <tr><td>目录完整：元数据、所有者、保密级别</td><td>1</td></tr>
+    <tr><td>质量审计在6个维度上有据</td><td>1</td></tr>
+    <tr><td>ETL管道图合乎逻辑，清洗顺序正确</td><td>2</td></tr>
+    <tr><td>与AI场景的联系及格式规范</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="小结" data-sub="总结">
   <h2>小结</h2>
   <div class="takeaways">
-    <div><b>数据  活动</b>它需要像原材料一样被管理，清理和保护.</div>
-    <div><b>管理器</b>标签，所有者，服务员，保密级别和规则.</div>
-    <div><b>属性尺寸</b>整体性，统一性，连续性，有效性，紧迫性和精确性.</div>
-    <div><b>清洁时间</b>标准化 → 重复 → 不合格者被隔离.</div>
-    <div><b>ETL</b>获取 → 修改 → 上传;原始副本被保存.</div>
-    <div><b>KPI 的影响</b>污染的数据会破坏收入和预测.</div>
-    <div><b>对于 SI</b>模型的质量不超过数据的质量.</div>
+    <div><b>数据是资产</b>要像对待原料一样管理、清洗和保护它。</div>
+    <div><b>治理</b>目录、所有者、数据专员、保密级别、规则。</div>
+    <div><b>质量维度</b>完整性、唯一性、一致性、有效性、时效性、准确性。</div>
+    <div><b>清洗顺序</b>标准化 → 去重 → 无效记录入隔离区。</div>
+    <div><b>ETL</b>提取 → 转换 → 加载；保留原始副本。</div>
+    <div><b>对KPI的影响</b>脏数据会扭曲营业收入和预测。</div>
+    <div><b>对AI而言</b>垃圾进，垃圾出：模型质量不会高于数据质量。</div>
   </div>
 </section>
 <section class="final" id="natija">

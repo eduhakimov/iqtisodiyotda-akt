@@ -621,7 +621,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/iqtisodiyotda-akt/2_Amaliy_mashgulotlar/07_Axborot_xavfsizligini_taminlash_usullari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/iqtisodiyotda-akt/en/2_Amaliy_mashgulotlar/07_Axborot_xavfsizligini_taminlash_usullari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/iqtisodiyotda-akt/ru/2_Amaliy_mashgulotlar/07_Axborot_xavfsizligini_taminlash_usullari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/iqtisodiyotda-akt/zh/2_Amaliy_mashgulotlar/07_Axborot_xavfsizligini_taminlash_usullari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/iqtisodiyotda-akt/2_Amaliy_mashgulotlar/07_Axborot_xavfsizligini_taminlash_usullari.html">
 </head>
 <body data-prog="iakt">
-<script type="application/json" id="lesson-meta">{"id": "A07", "kind": "amaliy", "num": 7, "prog": "iakt", "title": "Methods of ensuring information security", "lead": "In the lecture you saw the theory of information security. Today is a shift in the “cybersecurity department”: you will catch fake SMS messages and emails, assign access rights to employees, and write a password policy and suspicious-payment monitoring as small programs. At the end there is a boss level on <b>fraud monitoring</b>.", "duration": "2 academic hours (80 minutes)", "goals": ["Fishing messages and fake links can be identified by 7 signs", "You can set the access rights matrix based on minimum required and assignment principles", "You can create a password policy for your enterprise and express it in the form of an automatically checking rule", "You can perform the steps of responding to a security incident in the correct order", "You can set up a monitoring algorithm that detects suspicious transactions based on simple rules", "You can audit your digital hygiene and fix it."], "plan": ["Methods of ensuring information security"], "file": "07_Axborot_xavfsizligini_taminlash_usullari.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A07", "kind": "amaliy", "num": 7, "prog": "iakt", "title": "Methods of ensuring information security", "lead": "In the lecture you saw the theory of information security. Today is a shift in the “cybersecurity department”: you will catch fake SMS messages and emails, assign access rights to employees, and write a password policy and suspicious-payment monitoring as small programs. At the end there is a boss level on <b>fraud monitoring</b>.", "duration": "2 academic hours (80 minutes)", "goals": ["identify phishing messages and fake links by 7 signs", "build an access rights matrix based on the principles of “least privilege” and separation of duties", "draw up a password policy for an enterprise and express it as a rule that checks it automatically", "carry out the stages of responding to a security incident in the correct order", "build a monitoring algorithm that singles out suspicious transactions using simple rules", "audit your own digital hygiene and fix the weaknesses"], "plan": ["Methods of ensuring information security"], "file": "07_Axborot_xavfsizligini_taminlash_usullari.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">₿</span><span>Information and Communication Technologies and Systems in Economics</span></a>
@@ -652,8 +652,8 @@ code{color:var(--accent)}
   </div>
   <div class="num">07</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>Fishing messages and fake links can be identified by 7 signs</li><li>You can set the access rights matrix based on minimum required and assignment principles</li><li>You can create a password policy for your enterprise and express it in the form of an automatically checking rule</li><li>You can perform the steps of responding to a security incident in the correct order</li><li>You can set up a monitoring algorithm that detects suspicious transactions based on simple rules</li><li>You can audit your digital hygiene and fix it.</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Methods of ensuring information security</li></ol></div></div><div class="pyto"><p>Code of Conduct: for each message <b>three questions</b> Give who sent it (source)? what is he asking for (code, password, money)? why is he in a hurry? if there are no reliable answers to any of them do not click on the link.</p></div></section>
-<div class="hook"><b class="q">Which one is false: <code>payme.uz</code> or <code>payme.uz-bonus.top</code>?</b><p>The second one starts with payme.uz, but it's actually <b>and bonus . top</b> A domain name that is read from right to left, and fraudsters rely on sites like this one, the pressure to "Hurry up, there are only 2 hours left", and the fear of having your account blocked.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>identify phishing messages and fake links by 7 signs</li><li>build an access rights matrix based on the principles of “least privilege” and separation of duties</li><li>draw up a password policy for an enterprise and express it as a rule that checks it automatically</li><li>carry out the stages of responding to a security incident in the correct order</li><li>build a monitoring algorithm that singles out suspicious transactions using simple rules</li><li>audit your own digital hygiene and fix the weaknesses</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Methods of ensuring information security</li></ol></div></div><div class="pyto"><p>Practice rule: ask <b>three questions</b> of every message — who sent it (the source)? what is it asking for (a code, a password, money)? why is it rushing you? If even one has no convincing answer, do not click the link.</p></div></section>
+<div class="hook"><b class="q">Which one is fake: <code>payme.uz</code> or <code>payme.uz-bonus.top</code>?</b><p>Although the second one begins with “payme.uz”, it actually belongs to someone else's site called <b>uz-bonus.top</b>: a domain name is read from right to left. Fraudsters rely on exactly such “look-alike” addresses, on pressure like “hurry, 2 hours left!” and on the fear caused by “your account has been blocked”. Today we will practise recognising them at a glance.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
@@ -673,15 +673,15 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Theory notes" data-sub="Review">
   <h2>Theory notes</h2>
-  <div class="table-wrap"><div class="cap">Table 7.1 Threat → the main measure of protection</div>
-  <table><thead><tr><th>Threat</th><th>The Principle to be Breached</th><th>Main countermeasure</th></tr></thead><tbody>
-    <tr><td>Fishing, bank employee call</td><td>Confidentiality</td><td>Staff training, 2FA, not sharing the code</td></tr>
-    <tr><td>Ransomware</td><td>Availability</td><td>Offline backup (3-2-1), not opening updates, unknown apps</td></tr>
-    <tr><td>Replacing the Props</td><td>Integrity</td><td>Confirmation of change in the prop via another channel, ERI</td></tr>
-    <tr><td>Abuse by an Intern</td><td>Privacy and integrity</td><td>Required minimum rights, allocation of responsibilities</td></tr>
-    <tr><td>Capture on public Wi-Fi</td><td>Confidentiality</td><td>HTTPS, VPNs, and denial of access to critical systems from public networks</td></tr>
+  <div class="table-wrap"><div class="cap">Table 7.1. Threat → main protective measure</div>
+  <table><thead><tr><th>Threat</th><th>Principle violated</th><th>Main measure</th></tr></thead><tbody>
+    <tr><td>Phishing, a call from a “bank employee”</td><td>Confidentiality</td><td>Staff training, 2FA, never telling anyone the code</td></tr>
+    <tr><td>Ransomware</td><td>Availability</td><td>Offline backup (3-2-1), updates, not opening unknown applications</td></tr>
+    <tr><td>Substitution of payment details</td><td>Integrity</td><td>Confirming a change of payment details through another channel, electronic digital signature</td></tr>
+    <tr><td>Abuse by an insider</td><td>Confidentiality, integrity</td><td>Least privilege, separation of duties, a log</td></tr>
+    <tr><td>Interception on open Wi-Fi</td><td>Confidentiality</td><td>HTTPS, VPN, not accessing important systems from a public network</td></tr>
   </tbody></table></div>
-  <div class="callout warn"><span class="ct">7 Signs of Fishing</span><p>1) Urgency ( within 2 hours!); 2) intimidation ( your account has been blocked); 3) a very good offer ( you lost an iPhone); 4) asking for a code, password, credit card number or CVV; 5) similar but unfamiliar domain or abbreviated link; 6) non-personal references and spelling mistakes; 7) unexpected file (.apk, .exe, document.pdf.exe).</p></div>
+  <div class="callout warn"><span class="ct">7 signs of phishing</span><p>1) Rushing (“within 2 hours!”); 2) intimidation (“your account has been blocked”); 3) a too-good offer (“you have won an iPhone”); 4) asking for a code, password, card number or CVV; 5) a look-alike but unrelated domain or a shortened link; 6) an impersonal greeting and spelling mistakes; 7) an unexpected file (.apk, .exe, «Hujjat.pdf.exe»).</p></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"<code>https://click.uz.akciya-2026.com</code> manzili Click’ning rasmiy sayti.","a":false,"e":"Domen o‘ngdan o‘qiladi: bu <b>akciya-2026.com</b> sayti, «click.uz» uning boshidagi oddiy qism."},
    {"s":"A bank employee can ask for an SMS code to \"protect\" your card by phone.","a":false,"e":"An official bank clerk never asks for a code, and the most obvious sign of fraud is that you're being asked."},
@@ -690,25 +690,25 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="Security policy" data-sub="Practical 7">
+<section class="sec" data-toc="Security practice" data-sub="Practical 7">
   <h2>Methods of ensuring information security</h2>
-  <p class="lead-p">The process consists of four blocks: (1) detecting phishing, (2) allocating access rights, (3) password policy and encryption, (4) intercepting suspicious payments.</p>
+  <p class="lead-p">The practice consists of four blocks: (1) detecting phishing, (2) assigning access rights, (3) password policy and encryption, (4) catching suspicious payments. In each, we first work through an example step by step, then you practise on your own.</p>
 
-  <h3>Example task 1 Analyzing the Fishing message</h3>
+  <h3>Sample task 1. Analysing a phishing message</h3>
   <div class="card" style="font-family:var(--f-mono);font-size:.92rem">
-    <b>SMS, from +998 9X XXX XX XX</b><br>
-    HONORABLE CLIENT!Your card has been blocked by the security system. Funds will be frozen if you do not verify within 24 hours. Verification: http://bit.ly/xxxx Enter your card number and SMS code.
+    <b>📩 SMS, sender: +998 9X XXX XX XX</b><br>
+    “DEAR CUSTOMER! Your card has been BLOCKED by the security system. If you do not confirm within 24 hours, your funds will be frozen. Confirm at: http://bit.ly/xxxx — enter your card number and SMS code.”
   </div>
   <ol class="steps">
-    <li><div class="st-title">Check the source</div><p>Bank messages usually come with the bank's short name (alpha-name), not just a regular mobile number. <b>Sign of 1.</b></p></li>
-    <li><div class="st-title">Find the emotional pressure</div><p>BLOCKED, in 24 hours, frozen fear and haste. <b>The 2nd sign.</b></p></li>
-    <li><div class="st-title">What is being asked?</div><p>Card number <b>and SMS-code</b>The code is only needed to confirm the action you've initiated where you didn't start anything. <b>The 3rd sign is the most dangerous.</b></p></li>
-    <li><div class="st-title">Read the link (without clicking!)</div><p>It hides where a shortcut (bit.ly) leads to, and an official organization would not send such a link for an important action. <b>The 4th sign.</b></p></li>
-    <li><div class="st-title">Action</div><p>Don't click on the link, don't reply to it. <b>official number on the back of the card</b> or contact us through the official app yourself.</p></li>
+    <li><div class="st-title">Check the source</div><p>Bank messages usually arrive under the bank's short name (alpha name), not from an ordinary mobile number. Here it is a personal number. <b>Sign 1.</b></p></li>
+    <li><div class="st-title">Find the emotional pressure</div><p>“BLOCKED”, “within 24 hours”, “will be frozen” — fear and rush. Writing in capital letters is also a way of applying pressure. <b>Sign 2.</b></p></li>
+    <li><div class="st-title">What is it asking for?</div><p>Your card number <b>and SMS code</b>. A code is needed only to confirm an operation you started yourself, and here you have not started anything. <b>Sign 3 — the most dangerous.</b></p></li>
+    <li><div class="st-title">Read the link (without clicking!)</div><p>A shortened link (bit.ly) hides where it leads. An official organisation does not send such a link for an important operation. <b>Sign 4.</b></p></li>
+    <li><div class="st-title">Action</div><p>Do not click the link and do not reply. Contact the bank yourself using <b>the official number on the back of the card</b> or the official app. Mark the message as spam.</p></li>
   </ol>
 
-  <h3>Laboratory: shift of the Fishing detector</h3>
-  <p>I got 10 messages on my work phone and e-mail from Savdo Plus LLC. <b>Safe and secure</b> or <b>Fraudulent acts</b> After the answer, you'll see red flags in your message. 9 out of 10 is correct Security Champion level.</p>
+  <h3>Lab: a “Phishing detector” shift</h3>
+  <p>10 messages arrived on the work phone and e-mail of “Savdo-Plus” LLC. Read each and mark it as <b>Safe</b> or <b>Fraud</b>. After your answer, the “red flags” in the message are shown. 9–10 correct answers is the “Security champion” level.</p>
   <div class="card" id="a07-ph">
     <style>
       #a07-ph .a07-top{display:flex;justify-content:space-between;align-items:center;font:600 .85rem var(--f-mono);color:var(--text-2);margin-bottom:8px}
@@ -726,10 +726,10 @@ code{color:var(--accent)}
       #a07-ph .a07-prog{height:6px;border-radius:4px;background:var(--line);overflow:hidden;margin-bottom:10px}
       #a07-ph .a07-prog i{display:block;height:100%;background:var(--accent);width:0;transition:.3s}
     </style>
-    <div class="a07-top"><span>FISHING DETECTOR · Sold by Plus</span><span class="a07-sc">Points: 0</span></div>
+    <div class="a07-top"><span>🛡 PHISHING DETECTOR · Savdo-Plus</span><span class="a07-sc">Score: 0</span></div>
     <div class="a07-prog"><i></i></div>
     <div class="a07-msg"><div class="a07-from"></div><div class="a07-txt"></div></div>
-    <div class="a07-bs"><button class="btn sm" type="button" data-v="0">✅ Secure</button><button class="btn sm" type="button" data-v="1">Fraud</button></div>
+    <div class="a07-bs"><button class="btn sm" type="button" data-v="0">✅ Safe</button><button class="btn sm" type="button" data-v="1">🚩 Fraud</button></div>
     <div class="a07-ex"></div>
     <div class="row" style="margin-top:10px"><button class="btn sm primary a07-nx" type="button" disabled>Next message →</button><button class="btn sm a07-rs" type="button">↻ Start over</button></div>
   </div>
@@ -761,21 +761,21 @@ code{color:var(--accent)}
   })();
   </script>
 
-  <h3>Model assignment 2 . Allocation of access rights</h3>
-  <p><b>Condition:</b> There are 5 positions and 6 resources in the "Save-Plus". Give everyone only what is necessary for their job (the "necessary minimum") according to the job description, and pay them a salary of $1. <b>preparation of</b> and the <b>the approval</b> and not a single person (duty division).</p>
-  <div class="table-wrap"><div class="cap">Table 7.2 . Instructions for the position (briefly)</div>
-  <table><thead><tr><th>My position</th><th>Roles and responsibilities</th></tr></thead><tbody>
-    <tr><td>Cashier</td><td>She puts the groceries in the register.</td></tr>
-    <tr><td>Sales manager</td><td>She works with clients, she analyzes the daily sales report.</td></tr>
-    <tr><td>Accountant</td><td>It calculates salaries, prepares payment orders, and records sales in accounting.</td></tr>
-    <tr><td>Director of the</td><td>It validates payments, it tracks sales reports.</td></tr>
-    <tr><td>The Intern</td><td>He just reads the daily trade reports and learns how things work.</td></tr>
+  <h3>Sample task 2. Assigning access rights</h3>
+  <p><b>Task:</b> “Savdo-Plus” has 5 positions and 6 resources. Following the job descriptions, give each person only the rights needed for their work (“least privilege”), and make sure that <b>preparing</b> and <b>approving</b> a payment are not held by the same person (“separation of duties”).</p>
+  <div class="table-wrap"><div class="cap">Table 7.2. Job descriptions (brief)</div>
+  <table><thead><tr><th>Position</th><th>Duties</th></tr></thead><tbody>
+    <tr><td>Cashier</td><td>Enters purchases into the cash register.</td></tr>
+    <tr><td>Sales manager</td><td>Works with customers and analyses the daily sales report.</td></tr>
+    <tr><td>Accountant</td><td>Calculates salaries, prepares payment orders, records the sales report in the accounts.</td></tr>
+    <tr><td>Director</td><td>Approves payments and keeps track of sales reports.</td></tr>
+    <tr><td>Trainee</td><td>Only reads the daily sales report and learns how the work is done.</td></tr>
   </tbody></table></div>
   <ol class="steps">
-    <li><div class="st-title">Translate each task to a resource</div><p>Checkout of purchases → <i>Cash: entering the sale</i>. Calculates salary → <i>Salary schedule</i>.</p></li>
-    <li><div class="st-title">Do not assign permissions to the instruction</div><p>Even if he's the CEO, it's not in his instructions to edit the payroll. The right against every possibility is too much risk.</p></li>
-    <li><div class="st-title">Check the separation of tasks</div><p>The columns Preparation of payment and Confirmation of payment should not have two characters in the same row.</p></li>
-    <li><div class="st-title">Automatically check</div><p>Select the cells in the matrix below and click Check.</p></li>
+    <li><div class="st-title">“Translate” each duty into a resource</div><p>“Enters purchases into the cash register” → <i>Cash register: entering sales</i>. “Calculates salaries” → <i>Payroll sheet</i>.</p></li>
+    <li><div class="st-title">Do not grant a right that is not in the job description</div><p>Even for the director, editing the payroll sheet is not in the job description. A right granted “just in case” is an unnecessary risk.</p></li>
+    <li><div class="st-title">Check the separation of duties</div><p>The “Preparing a payment” and “Approving a payment” columns must not both be ticked in the same row.</p></li>
+    <li><div class="st-title">Run the automatic check</div><p>Tick the cells in the matrix below and click “Check”.</p></li>
   </ol>
   <div class="card" id="a07-ac">
     <style>
@@ -791,10 +791,10 @@ code{color:var(--accent)}
       #a07-ac .a07-wrap{overflow-x:auto}
       #a07-ac .a07-r{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2)}
     </style>
-    <h4 style="margin-top:0">Access rights matrix</h4>
-    <div class="a07-wrap"><table><thead><tr><th>This is the resource</th><th>Cash: entering the sale</th><th>View sales report</th><th>The customer base</th><th>Salary schedule</th><th>Preparation of payment</th><th>Confirm the payment</th></tr></thead><tbody></tbody></table></div>
+    <h4 style="margin-top:0">🔐 Access rights matrix</h4>
+    <div class="a07-wrap"><table><thead><tr><th>Position \ resource</th><th>Cash register: entering sales</th><th>Viewing the sales report</th><th>Customer database</th><th>Payroll sheet</th><th>Preparing a payment</th><th>Approving a payment</th></tr></thead><tbody></tbody></table></div>
     <div class="row" style="margin-top:10px"><button class="btn sm primary a07-chk" type="button">🧪 Check</button><button class="btn sm a07-clr" type="button">↻ Clear</button></div>
-    <div class="a07-r">Click Allow (✔) or Take the cell.</div>
+    <div class="a07-r">Click a cell to grant (✔) or remove permission.</div>
   </div>
   <script>
   (function(){
@@ -809,18 +809,18 @@ code{color:var(--accent)}
       R.forEach(function(r,i){ if(S[i][4]&&S[i][5]) sod.push(r); });
       if(!extra&&!miss){ out.innerHTML='✅ <b>It\'s perfect!</b> Each position has only the necessary privileges and is allocated for payment preparation (the bookkeeper) and approval (the director). + 20 XP'; return; }
       out.innerHTML='Red line <b>excessive right</b> ('+extra+' ta), the yellow dot is <b>missing right</b> ('+miss+' ta).'+(sod.length?'<br>Task allocation is broken: <b>'+sod.join(', ')+'</b> He can provide a ransom and confirm it!':'')+'<br>Re-read the instruction manual: For each ✔, ask what is this task?.'; });
-    w.querySelector('.a07-clr').addEventListener('click',function(){ S=R.map(function(){return [0,0,0,0,0,0];}); var tds=tb.querySelectorAll('td.x'); for(var k=0;k<tds.length;k++){ tds[k].className='x'; tds[k].textContent='·'; } out.textContent='Click Allow (✔) or Take the cell.'; });
+    w.querySelector('.a07-clr').addEventListener('click',function(){ S=R.map(function(){return [0,0,0,0,0,0];}); var tds=tb.querySelectorAll('td.x'); for(var k=0;k<tds.length;k++){ tds[k].className='x'; tds[k].textContent='·'; } out.textContent='Click a cell to grant (✔) or remove permission.'; });
   })();
   </script>
 
-  <h3>Model assignment 3 . Making a password policy the norm</h3>
-  <p>The system automatically checks each new password to ensure that the company's password policy is not left on paper. Below is a simple model of such a checker in Python. Don't be afraid if you don't know how to program: the code looks like English words <code>if</code> If , <code>elif</code> Otherwise, if <code>else</code> Otherwise, <code>len</code> length. Click ▶, and then try changing the password in the Enter Values field.</p>
+  <h3>Sample task 3. Turning a password policy into a rule</h3>
+  <p>So that the enterprise password policy does not remain only on paper, the system checks every new password automatically. Below is a simple Python model of such a checker. Do not worry if you cannot program: the code looks like English words — <code>if</code> means “if”, <code>elif</code> “otherwise if”, <code>else</code> “otherwise”, <code>len</code> is the length. Click the ▶ button, then change the password in the “Input values” field and experiment.</p>
   <ol class="steps">
-    <li><div class="st-title">List the policy</div><p>At least 12 characters; at least one number; at least one uppercase letter; not in a list of popular passwords.</p></li>
-    <li><div class="st-title">Turn each request into a test</div><p><code>len(p) &lt; 12</code>; <code>any(c.isdigit() for c in p)</code> Is at least one character a number?</p></li>
-    <li><div class="st-title">Specify the reason</div><p>Not Error to the user, <b>what is missing</b> It's about improving both safety and convenience.</p></li>
+    <li><div class="st-title">Turn the policy into a list</div><p>At least 12 characters; at least one digit; at least one capital letter; not on the list of popular passwords.</p></li>
+    <li><div class="st-title">Turn each requirement into a check</div><p><code>len(p) &lt; 12</code>; <code>any(c.isdigit() for c in p)</code> — “is at least one character a digit?”.</p></li>
+    <li><div class="st-title">State the reason clearly</div><p>The user should be told not just “Error” but <b>what is missing</b>; this improves both security and convenience.</p></li>
   </ol>
-  <div class="w-py" id="py-1" data-title="Example: password checker" data-stdin="Savdo-Plus2026" data-desc="Try replacing the input value with qwerty, Andijon2007, savdoplus2026.">
+  <div class="w-py" id="py-1" data-title="Example: password checker" data-stdin="Savdo-Plus2026" data-desc="Try replacing the input value with “qwerty”, “Andijon2007”, “savdoplus2026”.">
   <script type="text/plain" class="kod">
 p = input()
 mashhur = ["123456", "qwerty", "password", "parol", "11111111"]
@@ -837,7 +837,7 @@ else:
   </script></div>
 
   <h3>Test cases: predict first, then check</h3>
-  <div class="w-trials" data-title="Link and message prediction"><script type="application/json">
+  <div class="w-trials" data-title="Predictions about links and messages"><script type="application/json">
   [{"t":"Domain read from right","task":"<p>Havola: <code>https://bank.uz.kartani-tasdiqlash.com/login</code></p>","predict":{"q":"What domain does this link belong to?","o":["bank.uz","kartani-tasdiqlash.com","login","uz"],"a":1},"result":"<code>kartani-tasdiqlash.com</code>","why":"Domen — <code>/</code> belgisigacha bo‘lgan qismning <b>oxirgi ikki bo‘lagi</b>: <code>kartani-tasdiqlash.com</code>. «bank.uz» bu yerda shunchaki subdomen nomi, uni istalgan kishi yozishi mumkin.","more":"Rule: Address from right to left, first <code>/</code> You can read about it in the article \"Young People Ask ."},
    {"t":"Qulf belgisi","task":"<p>The fake taxpayment site was opened in the browser with a lock sign (HTTPS).</p>","predict":{"q":"What does this mean?","o":["Sayt rasmiy","Connection to the site is encrypted only","The site is virus-checked","Approved by the State"],"a":1},"result":"Only encrypted connection","why":"HTTPS means that no one can hear what you're saying, but it doesn't guarantee who you're talking to.","more":"Verify the trust with a domain name and an official source (such as a bank application)."},
    {"t":"Fayl kengaytmasi","task":"<p>Xatga <code>Shartnoma_2026.docx.exe</code> fayli ilova qilingan, belgisi Word hujjatiga o‘xshaydi.</p>","predict":{"q":"What happens when they do?","o":["Opening the Word document","Launch the program","Hech narsa","Fayl o‘chadi"],"a":1},"result":"Launches the program (.exe)","why":"The file type <b>the last</b> The icon can be replaced at will This is an old way of distributing a Trojan.","more":"Turn on Show file extensions in Windows."},
@@ -847,13 +847,13 @@ else:
 
 <section class="sec" data-toc="Independent tasks" data-sub="Practice">
   <h2>Independent tasks</h2>
-  <p class="lead-p">7 tasks: easy → difficult. Test widgets are checked automatically; in code tasks Click the Check button (<code>input()</code> without the text of the invitation).</p>
+  <p class="lead-p">7 tasks, from easy to hard. Quiz widgets are checked automatically; in code tasks, click the 🧪 Check button (<code>input()</code> without any prompt text).</p>
 
-  <div class="w-match" data-title="1.Threat and protection measure"><script type="application/json">
+  <div class="w-match" data-title="1. Threat and protective measure"><script type="application/json">
   [["The employee has written the password on a sticker and pasted it to the monitor","Password policy and password manager"],["Ransomware encrypted files","Restore from offline backup"],["Supplier details changed by mail","Re-authenticate by phone"],["The account of the employee who left work is working","Block the account on the same day"],["Log in to a bank client over public Wi-Fi","VPN and trusted network only"],["Known vulnerability in the program","Regularly update (patch)"],["Parol o‘g‘irlandi","Authentication in two steps"],["Noutbuk yo‘qoldi","Full disk encryption"]]
   </script></div>
 
-  <div class="w-quiz" data-title="2 . A reference detective"><script type="application/json">
+  <div class="w-quiz" data-title="2. Link detective"><script type="application/json">
   [{"q":"Qaysi manzil haqiqatan <code>soliq.uz</code> saytiga tegishli?","o":["<code>https://my.soliq.uz/kabinet</code>","<code>https://soliq.uz.tolov-info.net</code>","<code>https://soliq-uz.com</code>","<code>https://soIiq.uz</code> (katta «I»)"],"a":0,"e":"<code>my.soliq.uz</code> — soliq.uz ning subdomeni. Qolganlari: begona domen, defisli o‘xshash nom va «l» o‘rniga «I»."},
    {"q":"<code>https://www.example-bank.uz@login-secure.top/</code> havolasi qaysi saytni ochadi?","o":["login-secure.top","example-bank.uz","www.example-bank.uz","No wrong address"],"a":0,"e":"Manzildagi <code>@</code> belgisidan oldingi qism «foydalanuvchi nomi» deb qabul qilinadi; brauzer <code>@</code> dan keyingi saytga boradi."},
    {"q":"Qisqartirilgan havola (bit.ly/…) kelganda eng to‘g‘ri harakat?","o":["Open the official website by searching without clicking","Click and continue if the page is beautiful","Send a request to friends","Feel free to click if you have an antivirus"],"a":0,"e":"The short link hides the location. For important actions, you can scan the location yourself or use an official app."},
@@ -861,11 +861,11 @@ else:
    {"q":"The bank called \"Security\" and asked for the code.","o":["I'm going to leave my cell phone and call the bank myself using the official number.","I 'll say the code they are from a bank","I 'll tell you half the code .","I'll ask her name and tell you later"],"a":0,"e":"The code isn't disclosed to anyone, and the caller number can be spoofed."}]
   </script></div>
 
-  <div class="w-order" data-title="3 . Ransomware incident: how to respond" data-desc="This morning, the calculator discovered that all files were encrypted and a ransom was required."><script type="application/json">
+  <div class="w-order" data-title="3. Ransomware incident: order of response" data-desc="In the morning it was found that all files on the accountant's computer had been encrypted and a ransom was demanded. Put the actions in the correct order."><script type="application/json">
   ["Immediately disconnect the infected computer (isolation)","Reporting the incident to the responsible person and management","Determine which systems and data are affected","Remove the malware and restore to a clean state","Restore data from offline backup","Analysis of causes and updating security policy"]
   </script></div>
 
-  <div class="w-py" id="py-2" data-title="4 . Password policy checker" data-desc="A single password is entered. The checking sequence: 1) less than 12 characters in length → Rad: at least 12 characters; 2) no number → Rad: no number; 3) no uppercase letter → Rad, no uppercase letter; 4) no lowercase letter → Rad, no lowercase letter; otherwise → Accepted." data-stdin="Aziz2007">
+  <div class="w-py" id="py-2" data-title="4. Password policy checker" data-desc="One password is entered. Order of checks: 1) length less than 12 → «Rad: kamida 12 belgi»; 2) no digit → «Rad: raqam yo‘q»; 3) no capital letter → «Rad: katta harf yo‘q»; 4) no small letter → «Rad: kichik harf yo‘q»; otherwise → «Qabul qilindi»." data-stdin="Aziz2007">
   <script type="text/plain" class="kod">
 p = input()
 if len(p) < 12:
@@ -887,7 +887,7 @@ else:
     print("Qabul qilindi")
   </script></div>
 
-  <div class="w-py" id="py-3" data-title="5 Decoding the Caesar cipher" data-desc="Line 1 is the ciphertext (Latin uppercase letters, spaces and numbers remain unchanged), line 2 is the key k. Slide each letter backwards by k in alphabetical order to produce the plaintext." data-stdin="WRORY 500000 VRP\n3">
+  <div class="w-py" id="py-3" data-title="5. Breaking a Caesar cipher" data-desc="Line 1 contains the ciphertext (capital Latin letters; spaces and digits do not change), line 2 the key k. Shift each letter k positions back in the alphabet and print the plaintext." data-stdin="WRORY 500000 VRP\n3">
   <script type="text/plain" class="kod">
 s = input()
 k = int(input())
@@ -912,7 +912,7 @@ for c in s:
 print(natija)
   </script></div>
 
-  <div class="w-py" id="py-4" data-title="6 . Filter for suspicious payments" data-desc="In row 1, the number of payments is n, in the next n line id sum hour (hour 023). The payment is suspicious if the amount is greater than 5 000 000 OR between 0 and 5 (5 inclusive) hours. Subtract the containers for suspicious payments with one blank space in a row; otherwise No suspicious payment" data-stdin="4\nT1 250000 14\nT2 7000000 11\nT3 90000 3\nT4 5000000 9">
+  <div class="w-py" id="py-4" data-title="6. Suspicious payment filter" data-desc="Line 1 contains the number of payments n, and each of the next n lines “id amount hour” (hour 0–23). A payment is suspicious if the amount is greater than 5 000 000 OR the hour is from 0 to 5 (5 included). Print the ids of the suspicious payments on one line separated by spaces; if there are none, print «Shubhali to‘lov yo‘q»." data-stdin="4\nT1 250000 14\nT2 7000000 11\nT3 90000 3\nT4 5000000 9">
   <script type="text/plain" class="kod">
 n = int(input())
 shubhali = []
@@ -939,38 +939,38 @@ else:
     print("Shubhali to‘lov yo‘q")
   </script></div>
 
-  <div class="w-quiz" data-title="7 . Decision on the risk matrix"><script type="application/json">
+  <div class="w-quiz" data-title="7. Deciding with a risk matrix"><script type="application/json">
   [{"q":"Risk A: probability 4, effect 2. risk B: probability 2, effect 5. which one is higher?","o":["B (10 ball)","A (8 ball)","Teng","Aniqlab bo‘lmaydi"],"a":0,"e":"A = 4 × 2 = 8, B = 2 × 5 = 10."},
    {"q":"The company assigned the fire risk to an insurance company.","o":["O‘tkazish","Kamaytirish","Qochish","Qabul qilish"],"a":0,"e":"The financial consequence has been transferred to the other party (the insurer)."},
    {"q":"Risk score 2 (probability 1, impact 2) means that the cost of protection is too high.","o":["Awareness of risk","Spending the entire budget on this risk","Korxonani yopish","Write nothing"],"a":0,"e":"When the cost of protection for a small risk exceeds the loss, it is economically justifiable to take it but the decision will be documented."}]
   </script></div>
 </section>
 
-<section class="sec" data-toc="Digital hygiene is" data-sub="Audit">
-  <h2>Personal digital health audit</h2>
-  <p>As an economist, you'll be working with corporate money and data in the future. The security habit starts right now on your phone. Do each item honestly and mark it; the results will show up in scores (saved only in this browser).</p>
+<section class="sec" data-toc="Digital hygiene" data-sub="Audit">
+  <h2>Personal digital hygiene audit</h2>
+  <p>As an economist, you will work with a company's money and data in the future. A security habit begins now, with your own phone. Carry out each item honestly and tick it; the result is shown in points (saved only in this browser).</p>
   <ul class="checklist">
-    <li data-pts="2">Cloud Password is enabled in Telegram</li>
-    <li data-pts="2">The banking app is protected by a PIN or biometrics, and I won't share my SMS code with anyone.</li>
-    <li data-pts="2">Postal and social network passwords are different , with at least 12 characters</li>
-    <li data-pts="1">The phone has a screen lock and the operating system is updated</li>
-    <li data-pts="1">Install apps only from the official Google Play / App Store</li>
-    <li data-pts="1">My important files (diplomas, documents) are backed up in the cloud or on disk</li>
-    <li data-pts="1">I won ' t access my banking app or personal cabinets on public Wi-Fi</li>
+    <li data-pts="2">Two-step verification (Cloud Password) is turned on in Telegram</li>
+    <li data-pts="2">The bank app is protected by a PIN or biometrics, and I never tell anyone the SMS code</li>
+    <li data-pts="2">Passwords for e-mail and social networks are all different and at least 12 characters long</li>
+    <li data-pts="1">The phone has a screen lock and the operating system is up to date</li>
+    <li data-pts="1">I install apps only from the official store (Google Play / App Store)</li>
+    <li data-pts="1">My important files (theses, documents) are backed up in the cloud or on a disk</li>
+    <li data-pts="1">I do not log in to bank apps or personal accounts over public Wi-Fi</li>
   </ul>
 </section>
 
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td>Read domain name from left</td><td><code>bank.uz.xxx.top</code> looks official</td><td>The First <code>/</code> read the last two paragraphs of the part to</td></tr>
-    <tr><td>Lockmark = think this is a trusted site</td><td>Adding data to a fake HTTPS site</td><td>HTTPS + real domain + official entry point</td></tr>
-    <tr><td>Giving all rights to every possibility</td><td>Error or abuse increases the damage</td><td>Necessary minimum, temporary right obtained at expiry of time</td></tr>
-    <tr><td>One Man Prepares and Approves the Ransom</td><td>No one notices the internal fraud</td><td>Separation of tasks, two signatures</td></tr>
-    <tr><td>Leave the computer on the network in case of an accident and expect it to be " fixed by us first "</td><td>The virus spreads to other computers</td><td>Isolation first, then reporting and analysis</td></tr>
-    <tr><td>Do not give a reason if the password is rejected</td><td>The user switches to a simpler password</td><td>Specific requirement: at least 12 characters required</td></tr>
+    <tr><td>Reading a domain name from the left</td><td><code>bank.uz.xxx.top</code> looks official</td><td>Read the last two parts of the portion up to the first <code>/</code></td></tr>
+    <tr><td>Thinking the padlock icon means a trustworthy site</td><td>Data is entered into a fake HTTPS site</td><td>HTTPS + the correct domain + an official entry point</td></tr>
+    <tr><td>Granting all rights “just in case”</td><td>The damage from a mistake or abuse grows</td><td>Least privilege; a temporary right is withdrawn when its time expires</td></tr>
+    <tr><td>One person both prepares and approves a payment</td><td>Nobody notices internal fraud</td><td>Separation of duties, two signatures</td></tr>
+    <tr><td>In an incident, leaving the computer on the network because “we will fix it ourselves” first</td><td>The virus spreads to other computers</td><td>Isolate first, then report and analyse</td></tr>
+    <tr><td>Not stating the reason when a password is rejected</td><td>The user switches to a simpler password</td><td>A clear requirement: “at least 12 characters needed”</td></tr>
   </tbody></table></div>
-  <div class="w-py" id="py-5" data-bug data-title="Bug hunt : incorrectly monitored" data-desc="The program takes one payment and an hour. if the amount is greater than 5,000,000 OR between 05 hours, it should output Suspicious, otherwise Clear. there are 3 errors in the program." data-stdin="7000000\n14">
+  <div class="w-py" id="py-5" data-bug data-title="Bug hunt 🐞: faulty monitoring" data-desc="The program receives the amount and hour of one payment. If the amount is greater than 5 000 000 OR the hour is within 0–5, it should print «Shubhali», otherwise «Toza». The program contains 3 errors." data-stdin="7000000\n14">
   <script type="text/plain" class="kod">
 summa = input()
 soat = int(input())
@@ -993,15 +993,15 @@ else:
 <section class="sec" data-toc="Boss level" data-sub="Project">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>Boss level: monitoring of banking fraud</h3>
-    <p>You write down the small monitoring system of a bank. n in row 1, next n in chronological order <code>id client sum hours</code>. For each payment , two rules are checked:</p>
+    <h3>Boss level: banking fraud monitoring</h3>
+    <p>You are writing a small monitoring system for a bank. Line 1 contains n, and the next n lines, in chronological order, <code>id mijoz summa soat</code>. Two rules are checked for each payment:</p>
     <ol>
-      <li><b>3 times more than usual</b> of the client <i>previous</i> have payments and the current amount is 3 times larger than their average (secondary);</li>
-      <li><b>Large payment of the day</b> hour 05 (including 5) and the sum is greater than 1,000,000.</li>
+      <li><b>«odatdan 3 baravar ko‘p»</b> (three times more than usual): the customer has <i>earlier</i> payments, and the current amount is more than 3 times their average (strictly greater);</li>
+      <li><b>«tungi yirik to‘lov»</b> (large night payment): hour 0–5 (5 included) and amount greater than 1 000 000.</li>
     </ol>
-    <p>Suspicious payment <code>id: sabab</code> subtract the row (if both rules work, then reasons in order <code>, </code> through the Internet). <code>Jami shubhali: k</code>. <span class="xp">+ 60 XP</span></p>
+    <p>For a suspicious payment print the line <code>id: sabab</code> (if both rules apply, give the reasons in order, joined by <code>, </code>). At the end print <code>Jami shubhali: k</code>. <span class="xp">+60 XP</span></p>
     <p><b>Tip:</b> keep each customer’s previous amounts in a dictionary: <code>tarix = {}</code>, <code>tarix.setdefault(mijoz, []).append(summa)</code> — add it <b>after</b> the check.</p>
-    <div class="w-py" id="py-6" data-title="Monitoring of fraud" data-stdin="5\nT1 Aziz 200000 13\nT2 Aziz 300000 15\nT3 Aziz 2000000 2\nT4 Malika 1500000 4\nT5 Malika 400000 12" data-rows="16">
+    <div class="w-py" id="py-6" data-title="Fraud monitoring" data-stdin="5\nT1 Aziz 200000 13\nT2 Aziz 300000 15\nT3 Aziz 2000000 2\nT4 Malika 1500000 4\nT5 Malika 400000 12" data-rows="16">
     <script type="text/plain" class="kod">
 n = int(input())
 tarix = {}
@@ -1053,49 +1053,49 @@ print("Jami shubhali:", jami)
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>What are the characteristics of a phishing message?</summary><p>Urgency, intimidation, very good offer, request for code/password/card, similar or shortened link, non-personal references and spelling mistakes, unexpected file (.apk, .exe).</p></details>
-    <details class="qa"><summary>How to read the site domain correctly?</summary><p>The first after the protocol <code>/</code> Read from right to left; the last two paragraphs (e.g., <code>soliq.uz</code>) the actual domain.</p></details>
-    <details class="qa"><summary>What is the principle of "necessary minimum"?</summary><p>Each user is given only the minimum permissions necessary to perform their task.</p></details>
-    <details class="qa"><summary>How does delegating protect against internal fraud?</summary><p>The essential action (payment) is split between two people; it takes two people to agree on a fraud, which drastically reduces the likelihood and increases control.</p></details>
-    <details class="qa"><summary>What are the requirements of a good password policy?</summary><p>Minimum length (12+), multiple characters, ban on popular passwords, separate password for each service, 2FA in critical systems, explicit reason when denied.</p></details>
-    <details class="qa"><summary>Describe the steps for responding to a ransomware incident.</summary><p>Isolation → reporting → detecting the extent of damage → removing malicious software → recovering from backup → updating policy by analyzing causes.</p></details>
-    <details class="qa"><summary>Give an example of a fraud monitoring rule.</summary><p>Multiple times the normal amount, a large payment at night, a new device or entry from another country, many payments in a short time.</p></details>
-    <details class="qa"><summary>What does HTTPS and the lock symbol guarantee, and what doesn't?</summary><p>It ensures that the connection between a browser and a site is encrypted; it does not guarantee that the site is official or legitimate.</p></details>
+    <details class="qa"><summary>By which signs can a phishing message be identified?</summary><p>Rushing, intimidation, a too-good offer, asking for a code/password/card, a look-alike or shortened link, an impersonal greeting and spelling mistakes, an unexpected file (.apk, .exe).</p></details>
+    <details class="qa"><summary>How should a site's domain be read correctly?</summary><p>Read the part after the protocol up to the first <code>/</code> from right to left; the last two parts (for example, <code>soliq.uz</code>) are the real domain.</p></details>
+    <details class="qa"><summary>What is the principle of “least privilege”?</summary><p>Each user is given only the minimum rights needed to do their job.</p></details>
+    <details class="qa"><summary>How does separation of duties protect against internal fraud?</summary><p>An important operation (a payment) is divided between two people; fraud would require two people to collude, which sharply reduces its likelihood and strengthens control.</p></details>
+    <details class="qa"><summary>What requirements does a good password policy include?</summary><p>A minimum length (12+), different kinds of characters, a ban on popular passwords, a separate password for each service, 2FA in important systems, a clear reason on rejection.</p></details>
+    <details class="qa"><summary>Name the stages of responding to a ransomware incident.</summary><p>Isolation → reporting → assessing the scale of damage → removing the malware → restoring from backup → analysing the causes and updating the policy.</p></details>
+    <details class="qa"><summary>Give examples of fraud monitoring rules.</summary><p>An amount several times larger than the usual average, a large payment at night, a sign-in from a new device or another country, many payments in a short time.</p></details>
+    <details class="qa"><summary>What do HTTPS and the padlock icon guarantee, and what do they not?</summary><p>They guarantee that the connection between the browser and the site is encrypted; they do not guarantee that the site is official or honest.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>The independent educational task in the science program is: <b>Assignment: Describe the concept of information security. Explain the principles of privacy, integrity and availability. Identify at least 10 threats to information security. Define protection measures for each threat. Compare symmetrical and asymmetric encryption. Explain electronic digital signatures and authentication mechanisms. Practical assignment: Develop a draft of the enterprise information security policy.</b> (6 hours)</p>
-  <p>The practical training portion: Learn the basics of a security policy for your option <b>practical applications</b>to prepare:</p>
+  <p>Independent work assignment from the course syllabus: <b>“Task: Explain the concept of information security. Explain the principles of confidentiality, integrity and availability. Identify at least 10 information security threats. Set protection measures for each threat. Compare symmetric and asymmetric encryption. Explain the mechanisms of electronic digital signature and authentication. Practical task: Develop a draft “Company information security policy”.”</b> (6 hours).</p>
+  <p>Part for the practical class: prepare the <b>practical appendices</b> to a security policy for the enterprise in your variant:</p>
   <ol class="num-list">
-    <li>A matrix of access rights (at least 5 positions × 6 resources) and an annotation to allocate tasks.</li>
-    <li>A password policy (list of requirements) and a 1-page How to recognize phishing memo for employees (with 3 company-specific fake message templates).</li>
-    <li>An incident response plan for your event: stages, who is responsible, deadlines.</li>
+    <li>An access rights matrix (at least 5 positions × 6 resources) with a note on separation of duties.</li>
+    <li>A password policy (list of requirements) and a one-page memo for staff, “How to recognise phishing” (with 3 sample fake messages specific to the enterprise).</li>
+    <li>An “incident response” plan for the incident in your variant: stages, people responsible, deadlines.</li>
   </ol>
-  <div class="w-variant" data-title="Individual assignment: enterprise and event"><script type="application/json">
+  <div class="w-variant" data-title="Individual task: enterprise and incident"><script type="application/json">
   ["Online clothing store Instagram account was hacked","The customer base of a microfinance organization has leaked to the Internet","Private clinic ransomware has encrypted patient records","DDoS attack on the driver app of a logistics company","The restaurant chain POS-cashiers are writing the amount incorrectly","The audit firm employee left the key of the ERI on a foreign computer","Supermarket loyalty card points are being solved by fraudsters","IT-startup retired developer continues to log into cloud account","Fake payment links are being sent to clients on behalf of the travel agency","Production enterprise Accountant received an urgent payment letter from the Director","Training center Telegram group .apk class schedule distributed","Agricultural Cooperative Suspicious payment after logging into a bank-client via open Wi-Fi"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
-    <tr><td>Access rights matrix complies with minimum requirements and separation of functions principles</td><td>1.5</td></tr>
-    <tr><td>Password policy and fishing memo with clear, enterprise-specific examples</td><td>1</td></tr>
-    <tr><td>Incident response plan with proper procedures, responsibilities and deadlines</td><td>1.5</td></tr>
-    <tr><td>Formalisation, independence, connection with theoretical part (CIA, encryption, ERI)</td><td>1</td></tr>
+    <tr><td>The access rights matrix follows the principles of least privilege and separation of duties</td><td>1.5</td></tr>
+    <tr><td>The password policy and phishing memo are clear, with examples specific to the enterprise</td><td>1</td></tr>
+    <tr><td>The incident response plan is in the correct order, with people responsible and deadlines</td><td>1.5</td></tr>
+    <tr><td>Presentation, independent work, link to the theory (CIA, encryption, electronic digital signature)</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>7 red flags</b>The rush, the panic, the gift, the request for a code, the similar domain, the anonymous contact, the unexpected file.</div>
-    <div><b>Domain read from right</b>bank.uz.xxx.top is the site xxx.top .</div>
-    <div><b>HTTPS ≠ trusted</b>The lock only encrypts the communication, not the integrity of the site.</div>
-    <div><b>Necessary minimum</b>A right is derived from a function in the instruction.</div>
-    <div><b>Separate the Tasks</b>Prepared does not verify.</div>
-    <div><b>Password policy</b>12+ characters, multiple characters, 2FA and the explicit reason for rejection.</div>
-    <div><b>Reply to an event</b>Isolation → report → evaluate → clean up → recover → teach.</div>
-    <div><b>Monitoring of</b>The simple rules (amount, time, habit) also catch a lot of fraud.</div>
+    <div><b>7 red flags</b>Rush, fear, a gift, asking for a code, a look-alike domain, an impersonal greeting, an unexpected file.</div>
+    <div><b>A domain is read from the right</b>bank.uz.xxx.top is the site xxx.top.</div>
+    <div><b>HTTPS ≠ trust</b>The padlock only encrypts the connection, not the site's honesty.</div>
+    <div><b>Least privilege</b>A right follows from a duty in the job description.</div>
+    <div><b>Separation of duties</b>Whoever prepares does not approve.</div>
+    <div><b>Password policy</b>12+ characters, different kinds of characters, 2FA and a clear reason for rejection.</div>
+    <div><b>Incident response</b>Isolation → report → assessment → clean-up → recovery → lessons.</div>
+    <div><b>Monitoring</b>Even simple rules (amount, time, habit) catch a lot of fraud.</div>
   </div>
 </section>
 <section class="final" id="natija">

@@ -621,7 +621,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/iqtisodiyotda-akt/2_Amaliy_mashgulotlar/03_Tarmoqli_texnologiyalari_va_Internet_xizmatlari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/iqtisodiyotda-akt/en/2_Amaliy_mashgulotlar/03_Tarmoqli_texnologiyalari_va_Internet_xizmatlari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/iqtisodiyotda-akt/ru/2_Amaliy_mashgulotlar/03_Tarmoqli_texnologiyalari_va_Internet_xizmatlari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/iqtisodiyotda-akt/zh/2_Amaliy_mashgulotlar/03_Tarmoqli_texnologiyalari_va_Internet_xizmatlari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/iqtisodiyotda-akt/2_Amaliy_mashgulotlar/03_Tarmoqli_texnologiyalari_va_Internet_xizmatlari.html">
 </head>
 <body data-prog="iakt">
-<script type="application/json" id="lesson-meta">{"id": "A03", "kind": "amaliy", "num": 3, "prog": "iakt", "title": "Network technologies and Internet services", "lead": "Today you are the office’s “network paramedic”: you check the network with terminal commands (ipconfig, ping, nslookup, tracert), choose a topology and count the cables, determine file upload time, write programs that analyse URLs and IP addresses, and in the boss level draw up a cost estimate for a branch network.", "duration": "2 academic hours (80 minutes)", "goals": ["You can read the output of ipconfig, ping, nslookup, tracert commands to identify network problems", "You can select the type and topology of network depending on your situation , and you can calculate the number of cables", "You can calculate the data transfer time by considering the bit and byte difference", "You can write subroutines that parse URLs and IPv4 addresses", "You can configure Internet services and protocols", "You can download the equipment estimate for a small enterprise network"], "plan": ["Network technologies and Internet services"], "file": "03_Tarmoqli_texnologiyalari_va_Internet_xizmatlari.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A03", "kind": "amaliy", "num": 3, "prog": "iakt", "title": "Network technologies and Internet services", "lead": "Today you are the office’s “network paramedic”: you check the network with terminal commands (ipconfig, ping, nslookup, tracert), choose a topology and count the cables, determine file upload time, write programs that analyse URLs and IP addresses, and in the boss level draw up a cost estimate for a branch network.", "duration": "2 academic hours (80 minutes)", "goals": ["identify a network problem by reading the output of the ipconfig, ping, nslookup and tracert commands", "choose the network type and topology to suit the situation and calculate the number of cables", "calculate data transfer time, taking the difference between bits and bytes into account", "write small programs that split a URL and an IPv4 address into parts and check them", "match internet services with their protocols", "draw up an equipment estimate for a small company’s network"], "plan": ["Network technologies and Internet services"], "file": "03_Tarmoqli_texnologiyalari_va_Internet_xizmatlari.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">₿</span><span>Information and Communication Technologies and Systems in Economics</span></a>
@@ -652,8 +652,8 @@ code{color:var(--accent)}
   </div>
   <div class="num">03</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>You can read the output of ipconfig, ping, nslookup, tracert commands to identify network problems</li><li>You can select the type and topology of network depending on your situation , and you can calculate the number of cables</li><li>You can calculate the data transfer time by considering the bit and byte difference</li><li>You can write subroutines that parse URLs and IPv4 addresses</li><li>You can configure Internet services and protocols</li><li>You can download the equipment estimate for a small enterprise network</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Network technologies and Internet services</li></ol></div></div><div class="pyto"><p>Don't panic if the network is down <b>bottom to top</b> check: whether cable/Wi-Fi is connected → if there is an IP address (ipconfig) → if the gateway is responding (ping) → if the domain is switching to an IP (nslookup) → where in the path is a disconnect (tracert).</p></div></section>
-<div class="hook"><b class="q">The Internet is down! But what's really wrong?</b><p>The accountant at the office complained that he couldn't send his tax return, whether it was because of Wi-Fi or the router or the ISP or the DNS or the site itself, and a trained professional would have found out in two minutes with just a few commands.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>identify a network problem by reading the output of the ipconfig, ping, nslookup and tracert commands</li><li>choose the network type and topology to suit the situation and calculate the number of cables</li><li>calculate data transfer time, taking the difference between bits and bytes into account</li><li>write small programs that split a URL and an IPv4 address into parts and check them</li><li>match internet services with their protocols</li><li>draw up an equipment estimate for a small company’s network</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Network technologies and Internet services</li></ol></div></div><div class="pyto"><p>If the network is down, don’t panic: check <b>from the bottom up</b>. Is the cable/Wi‑Fi connected → is there an IP address (ipconfig) → does the gateway respond (ping) → does the domain resolve to an IP (nslookup) → where along the path is the break (tracert).</p></div></section>
+<div class="hook"><b class="q">“The internet isn’t working!” But what exactly isn’t working?</b><p>The office accountant complains that she cannot send the tax report. Is the cause the Wi‑Fi, the router, the provider, DNS or the website itself? An experienced specialist finds the answer in 2 minutes with a few commands. Today we will learn exactly this skill, as well as economic calculations related to networks.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
@@ -673,16 +673,16 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Theory notes" data-sub="Review">
   <h2>Theory notes</h2>
-  <div class="table-wrap"><div class="cap">Table 3.1 - Formulas and facts needed for practice</div>
+  <div class="table-wrap"><div class="cap">Table 3.1. Formulas and facts needed for the practical</div>
   <table><thead><tr><th>What?</th><th>Rule</th><th>Example</th></tr></thead><tbody>
-    <tr><td>Change time</td><td><code>t = hajm(MB) × 8 / tezlik(Mbit/s)</code></td><td>800 MB, 100 Mbit/s → 64 seconds</td></tr>
-    <tr><td>Number of cables</td><td>the star: n; the wheel: n − 1 segment; the ring: n; the mesh: n(n−1)/2</td><td>mesh, 6 knots → 15</td></tr>
-    <tr><td>The IPv4 address</td><td>4 numbers, each with a dot 0255</td><td><code>192.168.1.37</code></td></tr>
-    <tr><td>Customized ranges</td><td>10.0.0.0–10.255.255.255; 172.16.0.0–172.31.255.255; 192.168.0.0–192.168.255.255</td><td>computers in the office</td></tr>
-    <tr><td>The structure of the URL</td><td><code>protokol://domen/yo‘l?parametrlar#fragment</code></td><td><code>https://www.example.uz/katalog?narx=max</code></td></tr>
+    <tr><td>Transfer time</td><td><code>t = hajm(MB) × 8 / tezlik(Mbit/s)</code></td><td>800 MB, 100 Mbit/s → 64 s</td></tr>
+    <tr><td>Number of cables</td><td>star: n; bus: n − 1 segments; ring: n; mesh: n(n−1)/2</td><td>mesh, 6 nodes → 15</td></tr>
+    <tr><td>IPv4 address</td><td>4 numbers, each from 0 to 255, separated by dots</td><td><code>192.168.1.37</code></td></tr>
+    <tr><td>Private ranges</td><td>10.0.0.0–10.255.255.255; 172.16.0.0–172.31.255.255; 192.168.0.0–192.168.255.255</td><td>computers inside the office</td></tr>
+    <tr><td>Structure of a URL</td><td><code>protokol://domen/yo‘l?parametrlar#fragment</code></td><td><code>https://www.example.uz/katalog?narx=max</code></td></tr>
   </tbody></table></div>
-  <div class="callout info"><span class="ct">Did you know?</span><p>An IPv4 address has 32 bits, which is theoretically 2<sup>32</sup> There are about 4.3 billion addresses, and since the number of devices connected to the Internet is so much larger than that, there are two solutions: <b>private addresses</b> to a single public address (NAT), and 128 bit <b>The IPv6</b> addresses (for example, <code>2001:db8::1</code>Therefore , you should see the ipconfig <code>192.168.1.37</code> It's not your home address on the Internet.</p></div>
-  <div class="callout tip"><span class="ct">For an economist</span><p>For the industry enterprise <b>cost of infrastructure</b>When you're planning it, in addition to the cost of equipment: installation and configuration, monthly Internet charges, backup channel, services, and security tools, include a budget.</p></div>
+  <div class="callout info"><span class="ct">Did you know?</span><p>An IPv4 address consists of 32 bits, so in theory there are 2<sup>32</sup> ≈ 4.3 billion addresses. Since the number of internet-connected devices far exceeds this, two solutions are used: <b>private addresses</b> inside the office that are “hidden” behind one public address by the router (NAT), and 128-bit <b>IPv6</b> addresses (for example, <code>2001:db8::1</code>). That is why the <code>192.168.1.37</code> you see in ipconfig is not your “external” address on the internet.</p></div>
+  <div class="callout tip"><span class="ct">For an economist</span><p>For a company the network is an <b>infrastructure expense</b>. When planning it, include in the estimate not only the price of equipment but also installation and setup work, the monthly internet fee, a backup link, maintenance and security tools. Today’s boss level is a simplified model of exactly such an estimate.</p></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"<code>192.168.5.20</code> — xususiy (lokal) IP-manzil.","a":true,"e":"192.168.x.x diapazoni xususiy tarmoqlar uchun ajratilgan."},
    {"s":"<code>300.10.1.1</code> — to‘g‘ri IPv4 manzil.","a":false,"e":"Each number must be in the range of 0255, 300 is not allowed."},
@@ -691,18 +691,18 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="The network operation" data-sub="Practical 3">
+<section class="sec" data-toc="Network practice" data-sub="Practical 3">
   <h2>Network technologies and Internet services</h2>
-  <p class="lead-p">In a typical assignment, we'll define the conditional office network with terminal commands, then 8 independent assignments and boss level.</p>
+  <p class="lead-p">In the worked example we “diagnose” a hypothetical office network with terminal commands. Then come 8 independent tasks and a boss level.</p>
 
-  <h3>Sample assignment. Office network not working Diagnosis</h3>
-  <p><b>Condition (conditional):</b> the computer is connected to Wi-Fi in a trading firm's office. <code>example.uz</code> is opening, but the warehouse <code>ombor.lan</code> Cannot connect to the server table. <b>the terminal trainer</b>to perform the tasks (type a command and press Enter; <code>help</code> list of commands)</p>
+  <h3>Worked example. “The office network is down”: diagnosis</h3>
+  <p><b>Situation (hypothetical):</b> a computer in a trading firm’s office is connected to Wi‑Fi. The firm’s website <code>example.uz</code> opens, but the spreadsheet on the warehouse server <code>ombor.lan</code> cannot be reached. Complete the missions in the <b>terminal trainer</b> below (type a command and press Enter; <code>help</code> lists the commands).</p>
   <ol class="steps">
-    <li><div class="st-title">Know your location</div><p><code>ipconfig</code> IPv4 address, mask and <b>Default Gateway</b> Notice the row of slots.</p></li>
-    <li><div class="st-title">Check the Gate</div><p><code>ping 192.168.1.1</code> The connection point between the computer and the router is where the answer comes in.</p></li>
-    <li><div class="st-title">Is the DNS working?</div><p><code>nslookup example.uz</code> is the domain being converted to an IP address?</p></li>
-    <li><div class="st-title">Ping to an external site</div><p><code>ping example.uz</code> and <code>tracert example.uz</code> How many hops does path have?</p></li>
-    <li><div class="st-title">Check the problem server</div><p><code>ping ombor.lan</code> If Request timed out appears, the server is either open or disconnected from the network. Summary: It's not the Internet that has a problem, it's the warehouse server.</p></li>
+    <li><div class="st-title">Find out your own address</div><p><code>ipconfig</code>: note the IPv4 address, the mask and the <b>Default Gateway</b> line (the gateway).</p></li>
+    <li><div class="st-title">Check the gateway</div><p><code>ping 192.168.1.1</code>: if a reply comes back, the link between the computer and the router is fine.</p></li>
+    <li><div class="st-title">Is DNS working?</div><p><code>nslookup example.uz</code>: does the domain resolve to an IP address?</p></li>
+    <li><div class="st-title">Ping an external site</div><p><code>ping example.uz</code> and <code>tracert example.uz</code>: how many “hops” does the path consist of?</p></li>
+    <li><div class="st-title">Check the problem server</div><p><code>ping ombor.lan</code>: if you get “Request timed out”, the server is switched off or disconnected from the network. Conclusion: the problem is not the internet but the warehouse server itself; call the warehouse keeper and have the server and cable checked.</p></li>
   </ol>
   <div class="card" id="a03-term">
     <style>
@@ -717,7 +717,7 @@ code{color:var(--accent)}
       #a03-term .a03-m li.ok{border-left-color:var(--ok)}
       #a03-term .a03-m li.ok:before{content:"✓ ";color:var(--ok);font-weight:700}
     </style>
-    <h4 style="margin-top:0">Terminal trainer (Windows commands, simplified)</h4>
+    <h4 style="margin-top:0">🖥 Terminal trainer (Windows commands, simplified)</h4>
     <div class="a03-sc" aria-live="polite"></div>
     <div class="a03-in"><span style="font:600 .85rem var(--f-mono);color:var(--text-2)">C:\&gt;</span><input type="text" spellcheck="false" autocomplete="off" aria-label="Command" placeholder="for example: ipconfig"><button type="button" class="btn sm primary">Enter</button></div>
     <ul class="a03-m"></ul>
@@ -774,20 +774,20 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Independent tasks" data-sub="Practice">
   <h2>Independent tasks</h2>
-  <p class="lead-p">8 tasks: classifying, sorting and 4 Python programs (<b>Checking</b> with tests). <code>input()</code> Write it without the invitation text.</p>
+  <p class="lead-p">8 tasks: classification, ordering and 4 Python programs (<b>🧪 Check</b> with tests). Write <code>input()</code> without a prompt message.</p>
 
-  <div class="w-match" data-title="1 . Network type and example"><script type="application/json">
+  <div class="w-match" data-title="1. Network type and an example"><script type="application/json">
   [["PAN","Smartwatch with smartphone and Bluetooth connection"],["LAN","20 computers and printer in one office"],["MAN","An optical network connecting ATMs across the city"],["WAN","Network connecting regional branches with head office"],["Intranet","Internal HR portal for staff only"],["Extranet","Portal where dealers can view order status"]]
   </script></div>
 
-  <div class="w-quiz" data-title="2 Select the topology"><script type="application/json">
+  <div class="w-quiz" data-title="2. Choose a topology"><script type="application/json">
   [{"q":"A small office: 12 computers, an affordable solution that's easy to scale.","o":["Yulduz (kommutator)","To‘liq mesh","Halqa","Separate Internet for each"],"a":0,"e":"Eng keng tarqalgan ofis topologiyasi; kabel soni = kompyuterlar soni."},
    {"q":"The 4 main servers of the payment processing center: not a single disconnection should interrupt service.","o":["Fully connected (mesh)","Shina","Star, one commutator","Daisy-chain"],"a":0,"e":"Mesh increases reliability for a small number of critical nodes (4 nodes 6 connections)."},
    {"q":"What is the main danger of a star topology?","o":["Central commutator single point of failure","Too many cables","Cannot connect computer","Speed too low"],"a":0,"e":"That's why we put a back-up commutator, or second line of communication, in important offices."},
    {"q":"In a six-node loop, two wires were cut in two different places.","o":["The network can be divided into two parts","Nothing changes","Disconnect only one computer","Tezlik oshadi"],"a":0,"e":"The ring can withstand one break, not two."}]
   </script></div>
 
-  <div class="w-py" id="py-1" data-title="3 . File transfer time" data-desc="Enter the file size (MB) and channel rate (Mbit/s), which can be a fraction. Time: Subtract X s (1-room accuracy). Formula: Size × 8 / speed" data-stdin="800\n100">
+  <div class="w-py" id="py-1" data-title="3. File transfer time" data-desc="The file size (MB) and channel speed (Mbit/s) are entered (they may be fractional). Print “Vaqt: X s” (1 decimal place). Formula: size × 8 / speed." data-stdin="800\n100">
   <script type="text/plain" class="kod">
 hajm = float(input())
 tezlik = float(input())
@@ -799,7 +799,7 @@ tezlik = float(input())
 print(f"Vaqt: {hajm * 8 / tezlik:.1f} s")
   </script></div>
 
-  <div class="w-py" id="py-2" data-title="4 . Cable Calculator" data-desc="Enter the name of the topology (star, chain, ring or mesh) and the number of nodes n. Cable: Exit K: star n, chain n−1, ring n, mesh n(n−1)/2. Other names are Unknown topology." data-stdin="mesh\n6">
+  <div class="w-py" id="py-2" data-title="4. Cable calculator" data-desc="The topology name (yulduz, shina, halqa or mesh, that is, star, bus, ring or mesh) and the number of nodes n are entered. Print “Kabellar: K”: yulduz: n, shina: n−1, halqa: n, mesh: n(n−1)/2. For any other name print “Noma’lum topologiya”." data-stdin="mesh\n6">
   <script type="text/plain" class="kod">
 tur = input().strip().lower()
 n = int(input())
@@ -818,11 +818,11 @@ else:
     print("Noma’lum topologiya")
   </script></div>
 
-  <div class="w-order" data-title="5 . Stages of site opening" data-desc="Type https://www.example.uz in your browser and then type the steps in the correct order after you press Enter."><script type="application/json">
+  <div class="w-order" data-title="5. Stages of opening a website" data-desc="Put in the correct order the stages that follow after you type https://www.example.uz in the browser and press Enter."><script type="application/json">
   ["Brauzer DNS’dan www.example.uz ning IP-manzilini so‘raydi","Establishing a TCP connection to the server","The connection is encrypted over TLS (HTTPS)","The browser sends an HTTP request to GET /","The server returns the HTML page and files as a response","Browser page rendering"]
   </script></div>
 
-  <div class="w-py" id="py-3" data-title="6 . URL sections" data-desc="Enter the full URL. Extract three lines: Protocol: ..., Domain: ..., and Path: .... Path is the part after the domain, ? , and before #; otherwise path /." data-stdin="https://www.example.uz/katalog/telefonlar?narx=max">
+  <div class="w-py" id="py-3" data-title="6. Parts of a URL" data-desc="A full URL is entered. Print three lines: “Protokol: …”, “Domen: …”, “Yo‘l: …”. The path is the part after the domain and before ? and #; if there is no path, print “/”." data-stdin="https://www.example.uz/katalog/telefonlar?narx=max">
   <script type="text/plain" class="kod">
 url = input().strip()
 # maslahat: split("://", 1), split("?")[0], split("/", 1)
@@ -842,7 +842,7 @@ print("Domen:", domen)
 print("Yo‘l:", yol)
   </script></div>
 
-  <div class="w-py" id="py-4" data-title="7 . The IPv4 checker is" data-desc="If it is a valid IPv4 address (4 integers separated by a dot, each 0255), True and in the second row Private Address (10.x.x.x, 172.1631.x.x, 192.168.x) or Public Address. Otherwise only False" data-stdin="192.168.1.15">
+  <div class="w-py" id="py-4" data-title="7. IPv4 checker" data-desc="A string is entered. If it is a valid IPv4 (4 integers separated by dots, each from 0 to 255), print “To‘g‘ri” and on the second line “Xususiy manzil” (10.x.x.x, 172.16–31.x.x, 192.168.x.x) or “Ommaviy manzil”. Otherwise print only “Noto‘g‘ri”." data-stdin="192.168.1.15">
   <script type="text/plain" class="kod">
 s = input().strip()
 qismlar = s.split(".")
@@ -863,7 +863,7 @@ else:
         print("Ommaviy manzil")
   </script></div>
 
-  <div class="w-match" data-title="8 . Internet service and protocol"><script type="application/json">
+  <div class="w-match" data-title="8. Internet service and protocol"><script type="application/json">
   [["Open the web page encrypted","HTTPS"],["Sending an email","SMTP"],["Synchronously read mailboxes on the server","IMAP"],["Converting a domain name into an IP address","DNS"],["Upload large files to the server","FTP / SFTP"],["Calling over the Internet","VoIP"]]
   </script></div>
 </section>
@@ -871,28 +871,28 @@ else:
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td>Calculate megabits as megabytes</td><td>Load time reduced by 8 times</td><td><code>MB by 8 / Mbit/s</code></td></tr>
-    <tr><td>Calculate mesh cables as n × n</td><td>Count each connection twice (and self-connect)</td><td><code>n(n−1)/2</code></td></tr>
-    <tr><td>Call your ISP immediately if there is no Internet</td><td>The problem is often local: cable, Wi-Fi, router</td><td>From the bottom to the top: ipconfig → ping lock → nslookup → tracert</td></tr>
-    <tr><td>Verify only the number of dots in IPv4</td><td><code>999.1.1.1</code> Remains true</td><td>Check the number of each part and whether it is between 0255</td></tr>
-    <tr><td>Retrieve the path in a URL after ?</td><td>Parameters will remain locked to the path</td><td>Previously <code>?</code> and <code>#</code> cut to</td></tr>
-    <tr><td>Do not count commutator ports in the metadata</td><td>No more room for computer 25</td><td><code>ceil(kompyuterlar / portlar)</code></td></tr>
+    <tr><td>Treating a megabit as a megabyte</td><td>The download time comes out 8 times too short</td><td><code>MB × 8 / Mbit/s</code></td></tr>
+    <tr><td>Calculating mesh cables as n × n</td><td>Every link is counted twice (plus a connection to itself)</td><td><code>n(n−1)/2</code></td></tr>
+    <tr><td>“No internet”: calling the provider straight away</td><td>The problem is often local: cable, Wi‑Fi, router</td><td>From the bottom up: ipconfig → ping gateway → nslookup → tracert</td></tr>
+    <tr><td>Checking only the number of dots in IPv4</td><td><code>999.1.1.1</code> passes as “valid”</td><td>Check that each part is a number in the range 0–255</td></tr>
+    <tr><td>Taking the path in a URL to include what comes after ?</td><td>The parameters “stick” to the path</td><td>First cut at <code>?</code> and <code>#</code></td></tr>
+    <tr><td>Not counting switch ports in the estimate</td><td>There is no port left for the 25th computer</td><td><code>ceil(kompyuterlar / portlar)</code></td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="Project">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>Boss level: branch network estimate</h3>
-    <p>Trading firm <b>F</b> establishes the same network in each branch, <b>K</b> computers . Prices <b>conditional</b> (for educational purposes). <span class="xp">+ 60 XP</span></p>
+    <h3>Boss level: a cost estimate for a branch network</h3>
+    <p>A trading firm builds an identical network in <b>F</b> branches, each with <b>K</b> computers. The prices are <b>hypothetical</b> (for teaching purposes). Rules: <span class="xp">+60 XP</span></p>
     <ul>
-      <li>1 router for each branch 1,200,000 soums;</li>
-      <li>to each branch <code>ceil(K / 24)</code> 24 port commutator 900 000 soums each;</li>
-      <li>1 cable for each computer 30 000 soums;</li>
-      <li>if the number of branches is 2 or more, then a VPN license for each branch costs 500,000 soums (a single branch does not need a VPN).</li>
+      <li>1 router per branch: 1,200,000 soum;</li>
+      <li><code>ceil(K / 24)</code> 24-port switches per branch: 900,000 soum each;</li>
+      <li>1 cable per computer: 30,000 soum;</li>
+      <li>if there are 2 or more branches, a VPN licence for each branch: 500,000 soum (a single branch needs no VPN).</li>
     </ul>
     <p>Output (row 4): <code>Routerlar: …</code>, <code>Kommutatorlar: …</code>, <code>Kabellar: …</code>, <code>Jami: … so‘m</code>.</p>
-    <div class="w-py" id="py-5" data-title="The network estimate" data-stdin="3\n30" data-rows="14">
+    <div class="w-py" id="py-5" data-title="Network cost estimate" data-stdin="3\n30" data-rows="14">
     <script type="text/plain" class="kod">
 import math
 F = int(input())   # filiallar soni
@@ -914,7 +914,7 @@ print("Kommutatorlar:", kommutatorlar)
 print("Kabellar:", kabellar)
 print(f"Jami: {jami} so‘m")
     </script></div>
-    <p><b>The discussion:</b> So what's the difference between 24 and 25 computers in a branch? <b>Stage (step-by-step) expense is</b> It says,</p>
+    <p><b>Discussion:</b> how much did the estimates for 24 and 25 computers in one branch differ? Why did the 25th computer turn out so “expensive”? In economics this is called a <b>step (stair-step) cost</b>.</p>
   </div>
 </section>
 
@@ -932,42 +932,42 @@ print(f"Jami: {jami} so‘m")
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>What is the IPv4 Address, Subnet Mask and Default Gateway in ipconfig?</summary><p>The network address of a computer; the mask that determines which part of the address represents the network and which the device; the gateway to an external network (the router address).</p></details>
-    <details class="qa"><summary>What's the difference between ping and tracert?</summary><p>whether the ping node is responding and how much delay; tracert which routers the packet goes through and where it stops.</p></details>
-    <details class="qa"><summary>When is nslookup useful?</summary><p>To check that the domain name is correctly spelled out as an IP address (DNS function) when a site isn't open.</p></details>
-    <details class="qa"><summary>Describe the bottom-up investigation of a network problem.</summary><p>The physical connection (cable/Wi-Fi) → IP address (ipconfig) → gateway (ping) → DNS (nslookup) → external node and route (ping, tracert).</p></details>
-    <details class="qa"><summary>How do you calculate the transmission time?</summary><p>t = volume (MB) × 8 / speed (Mbit/s); real-time protocol costs and load are slightly higher.</p></details>
-    <details class="qa"><summary>Specify private IP address ranges.</summary><p>10.0.0.0–10.255.255.255; 172.16.0.0–172.31.255.255; 192.168.0.0–192.168.255.255.</p></details>
-    <details class="qa"><summary>What parts does a URL consist of?</summary><p>Protocol, domain (host), port (optional), path, query parameters followed by (?), fragment (#).</p></details>
-    <details class="qa"><summary>What's the "default cost" in a network estimate?</summary><p>The resource is taken in whole units (a 24-port commutator), so even if one computer exceeds the limit, a whole new piece of hardware will be needed and costs will skyrocket.</p></details>
+    <details class="qa"><summary>What do IPv4 Address, Subnet Mask and Default Gateway in the ipconfig output mean?</summary><p>The computer’s address on the network; the mask that determines which part of the address denotes the network and which the device; the door to the external network (the router’s address).</p></details>
+    <details class="qa"><summary>What is the difference between the ping and tracert commands?</summary><p>ping: whether a node responds and how long the delay is; tracert: which routers a packet passes through and where it stops.</p></details>
+    <details class="qa"><summary>When is nslookup useful?</summary><p>When a site won’t open, to check that the domain name is being correctly resolved to an IP address (that DNS is working).</p></details>
+    <details class="qa"><summary>State the order of checking a network problem “from the bottom up”.</summary><p>Physical connection (cable/Wi‑Fi) → IP address (ipconfig) → gateway (ping) → DNS (nslookup) → external node and route (ping, tracert).</p></details>
+    <details class="qa"><summary>How do you calculate data transfer time?</summary><p>t = size (MB) × 8 / speed (Mbit/s); the real time is a little longer because of protocol overhead and load.</p></details>
+    <details class="qa"><summary>Name the private IP address ranges.</summary><p>10.0.0.0–10.255.255.255; 172.16.0.0–172.31.255.255; 192.168.0.0–192.168.255.255.</p></details>
+    <details class="qa"><summary>What parts does a URL consist of?</summary><p>Protocol, domain (host), port (optional), path, query parameters (after ?), fragment (after #).</p></details>
+    <details class="qa"><summary>What is a “step cost” in a network estimate?</summary><p>A resource is bought in whole units (a 24-port switch), so going even one computer over the limit requires a whole new device and the cost jumps.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>Independent educational task in the science program (6 hours): <b>Study the application of computer networks in economics. Assignment: 1. Compare the concepts of LAN, MAN, WAN and Internet. 2. Schematically show the main components of computer networks. 3. Identify at least 10 types of Internet services. 4. Chart their applications in economics. 5. Develop a model of Internet infrastructure for the selected enterprise. 6.Identify at least 5 network security risks and write down measures to prevent them.</b></p>
-  <p>Practice version: In addition to item 5 , for your enterprise network based on today ' s boss level rules <b>conditional estimate</b> with formulas in Excel and on your computer <code>ipconfig</code>, <code>ping</code>, <code>tracert</code> Describe the results of these screenshots.</p>
-  <div class="w-variant" data-title="Individual assignment: the enterprise"><script type="application/json">
+  <p>The independent work assignment from the course syllabus (6 hours): <b>“Study the use of computer networks in the economy. Task: 1. Compare the concepts of LAN, MAN, WAN and the Internet. 2. Show the main components of computer networks as a diagram. 3. Identify at least 10 types of Internet services. 4. Put their uses in the economy into a table. 5. Develop an ‘Internet infrastructure’ model for a chosen company. 6. Identify at least 5 network security threats and write down measures to prevent them.”</b></p>
+  <p>Practical class variant: in addition to item 5, draw up a <b>hypothetical cost estimate</b> for your company’s network based on the rules of today’s boss level (in Excel, with formulas), and provide explained screenshots of the <code>ipconfig</code>, <code>ping</code> and <code>tracert</code> results from your own computer.</p>
+  <div class="w-variant" data-title="Individual assignment: a company"><script type="application/json">
   ["A network of pharmacies (4 pharmacies, a central warehouse).","The restaurant (hall, kitchen and delivery area).","The bus station (the cash room, the dispatchers' office, the administration).","Fitness club (reception, 3 halls, subscription through the mobile app).","Publishing house (editorial, design department and print shop).","Construction company (office and 3 construction sites).","Coffee and bakery chain (5 points).","Private school (class 12, computer room, administration).","A bakery (a shop, a laboratory and a sales department).","Freight company (office, garage, 15 cars)","Call center (40 operators, shift work).","Real estate agency (2 offices, mobile agents)."]
   </script></div>
   <div class="table-wrap"><div class="cap">Evaluation criteria</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
-    <tr><td>Comparison table, component diagram, ≥ 10 Internet service provided</td><td>1,5</td></tr>
-    <tr><td>Model and conditional estimate of the Internet infrastructure (with formulas)</td><td>2</td></tr>
-    <tr><td>≥ 5 network hazards and protective measures</td><td>1</td></tr>
-    <tr><td>Results of terminal commands explained</td><td>0,5</td></tr>
+    <tr><td>A comparison table, a component diagram, ≥ 10 internet services</td><td>1,5</td></tr>
+    <tr><td>An “internet infrastructure” model and a hypothetical estimate (with formulas)</td><td>2</td></tr>
+    <tr><td>≥ 5 network risks and protective measures</td><td>1</td></tr>
+    <tr><td>Terminal command results with explanations</td><td>0,5</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>Diagnostic procedure</b>ipconfig → ping lock → nslookup → ping/tracert from bottom to top.</div>
-    <div><b>Bit ≠ byte</b>The connection time = MB × 8 / Mbit/s.</div>
-    <div><b>The topology</b>The star is n, the chain is n−1, the ring is n, and the mesh is n(n−1)/2 cable.</div>
-    <div><b>Addresses</b>IPv4: 4 numbers 0255; private ranges within the office.</div>
-    <div><b>URL</b>Please read protocol://domain/path?parameters#fragment before clicking on the link.</div>
-    <div><b>Schedule</b>Consider the step cost per whole unit of equipment.</div>
+    <div><b>Diagnosis order</b>ipconfig → ping gateway → nslookup → ping/tracert, from the bottom up.</div>
+    <div><b>Bit ≠ byte</b>Transfer time = MB × 8 / Mbit/s.</div>
+    <div><b>Topology</b>Star: n, bus: n−1, ring: n, mesh: n(n−1)/2 cables.</div>
+    <div><b>Addresses</b>IPv4: 4 numbers from 0 to 255; private ranges are used inside the office.</div>
+    <div><b>URL</b>protocol://domain/path?parameters#fragment: read it before clicking a link.</div>
+    <div><b>Estimate</b>Equipment comes in whole units: allow for step costs.</div>
   </div>
 </section>
 <section class="final" id="natija">

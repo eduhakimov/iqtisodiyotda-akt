@@ -621,7 +621,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/iqtisodiyotda-akt/2_Amaliy_mashgulotlar/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/iqtisodiyotda-akt/en/2_Amaliy_mashgulotlar/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/iqtisodiyotda-akt/ru/2_Amaliy_mashgulotlar/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/iqtisodiyotda-akt/zh/2_Amaliy_mashgulotlar/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/iqtisodiyotda-akt/2_Amaliy_mashgulotlar/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html">
 </head>
 <body data-prog="iakt">
-<script type="application/json" id="lesson-meta">{"id": "A04", "kind": "amaliy", "num": 4, "prog": "iakt", "title": "数据库与数据处理技术", "lead": "在讲座中你了解了为什么需要数据库。今天是“创业办公室”的一个工作日：你将使用安集延一家虚构贸易公司“Baraka Market”的数据库。你要确定键、创建表，并用 SQL 查询回答领导的问题：哪种商品快缺货了、哪种支付方式带来的收入更多、哪位客户还没有购买过，以及<b>哪种产品带来的利润最多</b>。", "duration": "2 个学时（80 分钟）", "goals": ["您可以确定商店基地的表格，面积，PK和FK", "使用CREATE TABLE和INSERT，您可以创建表并使用样本记录来填写", "您可以使用SELECT，WHERE，ORDER BY，LIMIT来搜索，过和排序数据", "您可以使用COUNT，SUM，AVG，MIN，MAX和GROUP BY来处理财务报告", "使用 JOIN 和 LEFT JOIN 可以将多个表中的数据结合起来", "使用 UPDATE 和 INSERT 可以安全地更改数据"], "plan": ["数据库与数据处理技术"], "file": "04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A04", "kind": "amaliy", "num": 4, "prog": "iakt", "title": "数据库与数据处理技术", "lead": "在讲座中你了解了为什么需要数据库。今天是“创业办公室”的一个工作日：你将使用安集延一家虚构贸易公司“Baraka Market”的数据库。你要确定键、创建表，并用 SQL 查询回答领导的问题：哪种商品快缺货了、哪种支付方式带来的收入更多、哪位客户还没有购买过，以及<b>哪种产品带来的利润最多</b>。", "duration": "2 个学时（80 分钟）", "goals": ["确定贸易企业数据库的表、字段、主键（PK）和外键（FK）", "用CREATE TABLE和INSERT建表并填入示例记录", "用SELECT、WHERE、ORDER BY、LIMIT查询、筛选和排序数据", "用COUNT、SUM、AVG、MIN、MAX和GROUP BY编制经济报表", "用JOIN和LEFT JOIN合并多张表中的数据", "用UPDATE和INSERT安全地修改数据"], "plan": ["数据库与数据处理技术"], "file": "04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">₿</span><span>经济学中的信息通信技术与系统</span></a>
@@ -646,18 +646,18 @@ code{color:var(--accent)}
   <p class="lead">在讲座中你了解了为什么需要数据库。今天是“创业办公室”的一个工作日：你将使用安集延一家虚构贸易公司“Baraka Market”的数据库。你要确定键、创建表，并用 SQL 查询回答领导的问题：哪种商品快缺货了、哪种支付方式带来的收入更多、哪位客户还没有购买过，以及<b>哪种产品带来的利润最多</b>。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>实践课 4</b></span>
-    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
+    <span class="chip">⏱ <b>2学时（80分钟）</b></span>
     <span class="chip">📊 <b>商业案例</b> · 模拟器</span>
-    <span class="chip">⚡ 一行 SQL 顶一小时 Excel</span>
+    <span class="chip">⚡ 一行SQL顶一小时Excel</span>
   </div>
   <div class="num">04</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>您可以确定商店基地的表格，面积，PK和FK</li><li>使用CREATE TABLE和INSERT，您可以创建表并使用样本记录来填写</li><li>您可以使用SELECT，WHERE，ORDER BY，LIMIT来搜索，过和排序数据</li><li>您可以使用COUNT，SUM，AVG，MIN，MAX和GROUP BY来处理财务报告</li><li>使用 JOIN 和 LEFT JOIN 可以将多个表中的数据结合起来</li><li>使用 UPDATE 和 INSERT 可以安全地更改数据</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>数据库与数据处理技术</li></ol></div></div><div class="pyto"><p>操作规则： 在输入查询之前 <b>表格</b> 按一下这个键，然后看列名. 然后把问题分成：从哪个表格？有哪些行？有哪些列？有什么顺序？ 每一个问题都与SQL中的单词相匹配.</p></div></section>
-<div class="hook"><b class="q">管理员预计5分钟后会回复.  在Excel中搜索还是写SQL？</b><p>巴拉卡市场的经理周一早上写道： <i>谁在10月份卖了什么，哪种支付方式被使用最多，哪些客户没有回来？需要回答会议之前.</i> 在Excel中，这些是过器，VLOOKUP和手动计算.而在数据库中，每个查询都是单个SQL查询，每行为2×4行.这就是你今天学到的技能.所有产品价格，数量和名称 <b>有条件的</b> 与实际企业无关.</p></div>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>确定贸易企业数据库的表、字段、主键（PK）和外键（FK）</li><li>用CREATE TABLE和INSERT建表并填入示例记录</li><li>用SELECT、WHERE、ORDER BY、LIMIT查询、筛选和排序数据</li><li>用COUNT、SUM、AVG、MIN、MAX和GROUP BY编制经济报表</li><li>用JOIN和LEFT JOIN合并多张表中的数据</li><li>用UPDATE和INSERT安全地修改数据</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>数据库与数据处理技术</li></ol></div></div><div class="pyto"><p>本次实践的规则：写查询之前，先点击<b>“📋 数据表”</b>按钮查看列名。再用大白话把问题拆开：“从哪张表？哪些行？哪些列？按什么顺序？”——每个问题对应SQL中的一个关键词。</p></div></section>
+<div class="hook"><b class="q">领导要你5分钟内给出答案——是在Excel里翻找，还是写SQL？</b><p>周一早上，“Baraka Market”的总经理发来消息：<i>“10月谁卖了什么？哪种支付方式用得最多？哪些顾客再也没回来？开会前给我答案。”</i>在Excel里，这意味着筛选、VLOOKUP和手工计算。而在数据库中，每个问题只需一条2–4行的SQL查询。今天你要掌握的正是这项技能。所有商品价格、金额和姓名均为<b>虚构</b>，与任何真实企业无关。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"SELECT … FROM …","d":"从表中选择数据： <code>SELECT nomi, narx FROM Mahsulotlar</code> 从产品表中列出名称和价格."},
    {"t":"WHERE","d":"Qatorlarni shart bo‘yicha filtrlash: <code>WHERE narx &gt; 20000 AND toifa = 'Ichimliklar'</code>. Excel’dagi filtrning SQL’dagi ko‘rinishi."},
@@ -673,49 +673,49 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="理论提示" data-sub="复习">
   <h2>理论提示</h2>
-  <p class="lead-p">今天的工作数据库是  单一市场 的 6 个表. 每个需要独立工作的 5 个表 （客户，产品，员工，订单，支付） <b>连接表</b> 添加：一个订单可以包含多个产品 （M：N），因此需要订单序列.</p>
-  <figure class="fig"><svg viewBox="0 0 700 300" role="img" aria-label="巴拉卡市场基地图">
+  <p class="lead-p">今天使用的是“Baraka Market”的6张数据表。在自主学习要求的5张表（Mijozlar、Mahsulotlar、Xodimlar、Buyurtmalar、To‘lovlar）之外，还加了一张<b>关联表</b>：一个订单可以包含多种商品（M:N），因此需要“BuyurtmaTarkibi”。</p>
+  <figure class="fig"><svg viewBox="0 0 700 300" role="img" aria-label="Baraka Market数据库结构图">
     <g font-family="Roboto Mono, monospace" font-size="11.5">
-      <g><rect x="10" y="20" width="160" height="92" rx="10" fill="rgba(16,185,129,.08)" stroke="#10B981"/><text x="90" y="38" text-anchor="middle" fill="#10B981" font-weight="700">客户服务</text><text x="22" y="60" fill="currentColor">🔑 id</text><text x="22" y="78" fill="currentColor">ism</text><text x="22" y="96" fill="currentColor">城市</text></g>
-      <g><rect x="10" y="180" width="160" height="92" rx="10" fill="rgba(16,185,129,.08)" stroke="#10B981"/><text x="90" y="198" text-anchor="middle" fill="#10B981" font-weight="700">工作人员</text><text x="22" y="220" fill="currentColor">🔑 id</text><text x="22" y="238" fill="currentColor">ism</text><text x="22" y="256" fill="currentColor">lavozim</text></g>
-      <g><rect x="250" y="90" width="170" height="110" rx="10" fill="rgba(245,158,11,.08)" stroke="#F59E0B"/><text x="335" y="108" text-anchor="middle" fill="#F59E0B" font-weight="700">订单时间</text><text x="262" y="130" fill="currentColor">🔑 id</text><text x="262" y="148" fill="currentColor">客户_id</text><text x="262" y="166" fill="currentColor">员工_id</text><text x="262" y="184" fill="currentColor">日期</text></g>
-      <g><rect x="500" y="10" width="190" height="92" rx="10" fill="rgba(96,165,250,.08)" stroke="#60A5FA"/><text x="595" y="28" text-anchor="middle" fill="#60A5FA" font-weight="700">订单顺序</text><text x="512" y="50" fill="currentColor">订单_id</text><text x="512" y="68" fill="currentColor">产品_id</text><text x="512" y="86" fill="currentColor">数量</text></g>
-      <g><rect x="500" y="122" width="190" height="128" rx="10" fill="rgba(16,185,129,.08)" stroke="#10B981"/><text x="595" y="140" text-anchor="middle" fill="#10B981" font-weight="700">产品</text><text x="512" y="162" fill="currentColor">🔑 id</text><text x="512" y="180" fill="currentColor">名称，类别</text><text x="512" y="198" fill="currentColor">价格，净值</text><text x="512" y="216" fill="currentColor">qoldiq</text></g>
-      <g><rect x="250" y="226" width="170" height="70" rx="10" fill="rgba(167,139,250,.08)" stroke="#A78BFA"/><text x="335" y="244" text-anchor="middle" fill="#A78BFA" font-weight="700">标签大全</text><text x="262" y="264" fill="currentColor">id ·  订单_id</text><text x="262" y="282" fill="currentColor">总额 · 方法</text></g>
+      <g><rect x="10" y="20" width="160" height="92" rx="10" fill="rgba(16,185,129,.08)" stroke="#10B981"/><text x="90" y="38" text-anchor="middle" fill="#10B981" font-weight="700">客户</text><text x="22" y="60" fill="currentColor">🔑 id</text><text x="22" y="78" fill="currentColor">ism</text><text x="22" y="96" fill="currentColor">城市</text></g>
+      <g><rect x="10" y="180" width="160" height="92" rx="10" fill="rgba(16,185,129,.08)" stroke="#10B981"/><text x="90" y="198" text-anchor="middle" fill="#10B981" font-weight="700">Xodimlar</text><text x="22" y="220" fill="currentColor">🔑 id</text><text x="22" y="238" fill="currentColor">ism</text><text x="22" y="256" fill="currentColor">lavozim</text></g>
+      <g><rect x="250" y="90" width="170" height="110" rx="10" fill="rgba(245,158,11,.08)" stroke="#F59E0B"/><text x="335" y="108" text-anchor="middle" fill="#F59E0B" font-weight="700">订单</text><text x="262" y="130" fill="currentColor">🔑 id</text><text x="262" y="148" fill="currentColor">🔗 mijoz_id</text><text x="262" y="166" fill="currentColor">🔗 xodim_id</text><text x="262" y="184" fill="currentColor">日期</text></g>
+      <g><rect x="500" y="10" width="190" height="92" rx="10" fill="rgba(96,165,250,.08)" stroke="#60A5FA"/><text x="595" y="28" text-anchor="middle" fill="#60A5FA" font-weight="700">BuyurtmaTarkibi</text><text x="512" y="50" fill="currentColor">🔑🔗 buyurtma_id</text><text x="512" y="68" fill="currentColor">🔑🔗 mahsulot_id</text><text x="512" y="86" fill="currentColor">数量</text></g>
+      <g><rect x="500" y="122" width="190" height="128" rx="10" fill="rgba(16,185,129,.08)" stroke="#10B981"/><text x="595" y="140" text-anchor="middle" fill="#10B981" font-weight="700">产品</text><text x="512" y="162" fill="currentColor">🔑 id</text><text x="512" y="180" fill="currentColor">nomi, toifa</text><text x="512" y="198" fill="currentColor">narx, tannarx</text><text x="512" y="216" fill="currentColor">qoldiq</text></g>
+      <g><rect x="250" y="226" width="170" height="70" rx="10" fill="rgba(167,139,250,.08)" stroke="#A78BFA"/><text x="335" y="244" text-anchor="middle" fill="#A78BFA" font-weight="700">Tolovlar</text><text x="262" y="264" fill="currentColor">🔑 id · 🔗 buyurtma_id</text><text x="262" y="282" fill="currentColor">summa · usul</text></g>
       <g stroke="currentColor" opacity=".55" fill="none"><path d="M170 60 C 210 60, 210 144, 250 144"/><path d="M170 220 C 210 220, 210 162, 250 162"/><path d="M420 126 C 460 126, 460 46, 500 46"/><path d="M690 64 C 700 100, 700 150, 690 160"/><path d="M335 200 L 335 226"/></g>
-      <g fill="currentColor" font-size="10.5"><text x="196" y="96">1 号：</text><text x="196" y="206">1 号：</text><text x="440" y="72">1 号：</text><text x="640" y="116">没有： 1</text><text x="342" y="216">1 号：</text></g>
-    </g></svg><figcaption><b>图 4.1 这里</b> Baraka Market基础：  初级密钥，  外部密钥</figcaption></figure>
+      <g fill="currentColor" font-size="10.5"><text x="196" y="96">1 : N</text><text x="196" y="206">1 : N</text><text x="440" y="72">1 : N</text><text x="640" y="116">N : 1</text><text x="342" y="216">1 : N</text></g>
+    </g></svg><figcaption><b>图4.1</b> “Baraka Market”数据库：🔑为主键，🔗为外键</figcaption></figure>
 
-  <div class="table-wrap"><div class="cap">表 4.1 . SQL 查询的结构与 Excel 的相似性</div>
+  <div class="table-wrap"><div class="cap">表4.1 SQL查询的结构及其在Excel中的对应操作</div>
   <table><thead><tr><th>部分</th><th>问题</th><th>示例</th><th>在 Excel 中</th></tr></thead><tbody>
-    <tr><td><code>SELECT</code></td><td>这是什么柱子？</td><td><code>SELECT nomi, narx</code></td><td>显示所需的列</td></tr>
-    <tr><td><code>FROM … JOIN …</code></td><td>在哪个表中？</td><td><code>FROM Buyurtmalar JOIN Mijozlar ON …</code></td><td>关闭 / 不关闭</td></tr>
-    <tr><td><code>WHERE</code></td><td>哪些行？</td><td><code>WHERE shahar = 'Andijon'</code></td><td>自动过器</td></tr>
-    <tr><td><code>GROUP BY</code></td><td>根据什么进行分组？</td><td><code>GROUP BY toifa</code></td><td>核心表的行</td></tr>
-    <tr><td><code>HAVING</code></td><td>哪些群体？</td><td><code>HAVING SUM(summa) &gt; 500000</code></td><td>过旋转结果</td></tr>
-    <tr><td><code>ORDER BY</code></td><td>在什么顺序？</td><td><code>ORDER BY narx DESC</code></td><td>排序</td></tr>
-    <tr><td><code>LIMIT</code></td><td>有几行？</td><td><code>LIMIT 3</code></td><td>手动分离TOP-3</td></tr>
+    <tr><td><code>SELECT</code></td><td>哪些列？</td><td><code>SELECT nomi, narx</code></td><td>显示所需的列</td></tr>
+    <tr><td><code>FROM … JOIN …</code></td><td>从哪张（哪些）表？</td><td><code>FROM Buyurtmalar JOIN Mijozlar ON …</code></td><td>VLOOKUP / XLOOKUP</td></tr>
+    <tr><td><code>WHERE</code></td><td>哪些行？</td><td><code>WHERE shahar = 'Andijon'</code></td><td>自动筛选</td></tr>
+    <tr><td><code>GROUP BY</code></td><td>按什么分组？</td><td><code>GROUP BY toifa</code></td><td>Pivot Table的行</td></tr>
+    <tr><td><code>HAVING</code></td><td>哪些分组？</td><td><code>HAVING SUM(summa) &gt; 500000</code></td><td>筛选透视结果</td></tr>
+    <tr><td><code>ORDER BY</code></td><td>按什么顺序？</td><td><code>ORDER BY narx DESC</code></td><td>排序</td></tr>
+    <tr><td><code>LIMIT</code></td><td>多少行？</td><td><code>LIMIT 3</code></td><td>手工挑出“前3名”</td></tr>
   </tbody></table></div>
-  <div class="callout tip"><span class="ct">订阅方式固定的</span><p>查询部分的编写顺序如下： <b>SELECT → FROM → JOIN → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT （选择从 → 加入 → 在哪里</b>. 在每个查询结束时 <code>;</code> 添加. 文本值 <b>单元副本</b>在： <code>'Andijon'</code>关键字不需要大写，但很容易阅读.</p></div>
-  <div class="w-order" data-title="排序查询部分" data-desc="调查每一个收入类别，从最高的开始，只有超过10万."><script type="application/json">
+  <div class="callout tip"><span class="ct">书写顺序固定不变</span><p>查询的各部分必须严格按此顺序书写：<b>SELECT → FROM → JOIN → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT</b>。每条查询末尾加<code>;</code>。文本值放在<b>单引号</b>内：<code>'Andijon'</code>。关键字不一定要大写，但大写更便于阅读。</p></div>
+  <div class="w-order" data-title="将查询的各部分排序" data-desc="请拼出这条查询：“各类别的收入，从高到低排列，只保留超过100 000的类别”。"><script type="application/json">
   ["<code>SELECT p.toifa, SUM(t.miqdor * p.narx) AS tushum</code>","<code>FROM BuyurtmaTarkibi t JOIN Mahsulotlar p ON p.id = t.mahsulot_id</code>","<code>GROUP BY p.toifa</code>","<code>HAVING SUM(t.miqdor * p.narx) &gt; 100000</code>","<code>ORDER BY tushum DESC;</code>"]
   </script></div>
 </section>
 
-<section class="sec" data-toc="SQL 操作" data-sub="实践课 4">
+<section class="sec" data-toc="SQL实践" data-sub="实践课 4">
   <h2>数据库与数据处理技术</h2>
-  <p class="lead-p">我们将逐步完成三个标准任务：设计和创建数据库，搜索和排序，并生成报告. 在每一步结束后，请点击"预算".</p>
+  <p class="lead-p">我们将一步步完成三个示范任务：设计并创建数据库、查询与排序、编制报表。每完成一步点击“已完成”按钮。</p>
 
-  <h3>范例任务 1.确定密钥并创建表格</h3>
-  <p><b>条件：</b> 创建"Baraka Market"的客户和订单表，并使用外部密钥连接它们，以确保 MBBT 不允许一个不存在的客户写下订单.</p>
+  <h3>示范任务1：确定键并建表</h3>
+  <p><b>题目：</b>为“Baraka Market”创建Mijozlar和Buyurtmalar两张表，用外键建立关联，并验证DBMS不允许给不存在的顾客录入订单。</p>
   <ol class="steps">
-    <li><div class="st-title">确定内容和字段</div><p>客户：是谁？来自哪里？ <code>姓名，城市</code>. 订单：谁？什么时候？谁出售了？ → <code>id, mijoz_id, xodim_id, sana</code>.</p></li>
-    <li><div class="st-title">选择一个 PK</div><p>名称可能会重复，所以这是一个假钥匙 <code>id INTEGER PRIMARY KEY</code>在 SQLite 中，它会自动取值为 1，2，3...</p></li>
-    <li><div class="st-title">连接使用户群</div><p>一个客户多个订单 （1：N），所以在FP的多方： <code>mijoz_id INTEGER REFERENCES Mijozlar(id)</code>.</p></li>
-    <li><div class="st-title">添加限制</div><p><code>NOT NULL</code> 没有空格; <code>CHECK</code> 值范围. 在 SQLite 中启用 FC 控制 <code>PRAGMA foreign_keys = ON;</code> 需要.</p></li>
-    <li><div class="st-title">试一试</div><p>添加正确的记录; 在最后一个注释中打开错误INSERT （<code>--</code> 联合国将会拒绝这项工作.</p></li>
+    <li><div class="st-title">确定实体和字段</div><p>顾客：是谁？来自哪里？ → <code>id, ism, shahar</code>。订单：谁下的？什么时候？谁经手销售？ → <code>id, mijoz_id, xodim_id, sana</code>。</p></li>
+    <li><div class="st-title">选定主键（PK）</div><p>姓名可能重复，因此使用人工键：<code>id INTEGER PRIMARY KEY</code>。在SQLite中它会自动取值1、2、3……</p></li>
+    <li><div class="st-title">用外键（FK）建立关联</div><p>一个顾客对应多个订单（1:N），所以外键放在“多”的一方：<code>mijoz_id INTEGER REFERENCES Mijozlar(id)</code>。</p></li>
+    <li><div class="st-title">添加约束</div><p><code>NOT NULL</code>——姓名不能为空；<code>CHECK</code>——限定取值范围。在SQLite中要启用外键检查，需执行<code>PRAGMA foreign_keys = ON;</code>。</p></li>
+    <li><div class="st-title">试一试</div><p>正确的记录会被添加；如果把最后一条注释中“错误的”INSERT取消注释（删掉<code>--</code>）再执行，DBMS会拒绝它。</p></li>
   </ol>
-  <div class="w-sql" data-title="模式 1： CREATE TABLE 和 FK" data-desc="▶ 执行. 然后删除最后一行上的--，然后重新执行：没有99个客户！" data-rows="14">
+  <div class="w-sql" data-title="示例1：CREATE TABLE与外键" data-desc="▶ 执行。然后删掉最后一行的“--”再执行一次：99号顾客根本不存在！" data-rows="14">
   <script type="text/plain" class="kod">
 PRAGMA foreign_keys = ON;
 CREATE TABLE Mijozlar (
@@ -734,7 +734,7 @@ SELECT * FROM Buyurtmalar;
 -- INSERT INTO Buyurtmalar (mijoz_id, sana) VALUES (99, '2026-10-01');
   </script></div>
 
-  <p>现在你自己做一个"匠". 在下面的实验室里，把每一根柱子放在整个基座上. <b>→ PK → FK → PK+FK</b> 在状态之间切换，然后检查.</p>
+  <p>现在由你来当“设计师”。在下面的工作坊中为整个数据库的每一列指定角色：点击列名，在<b>— → PK → FK → PK+FK</b>之间切换，然后检查。</p>
   <div class="card" id="a04-er">
     <style>
       #a04-er .a04e-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:12px 0}
@@ -749,10 +749,10 @@ SELECT * FROM Buyurtmalar;
       #a04-er .a04e-c.ok{box-shadow:inset 4px 0 0 var(--ok)} #a04-er .a04e-c.no{box-shadow:inset 4px 0 0 var(--bad)}
       #a04-er .a04e-res{margin-top:10px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);font-size:.92rem}
     </style>
-    <h4 style="margin-top:0">钥匙工作室</h4>
+    <h4 style="margin-top:0">🔑 键的工作坊</h4>
     <div class="a04e-g"></div>
     <div class="row"><button class="btn sm primary a04e-chk" type="button">🧪 检查</button><button class="btn sm a04e-rst" type="button">↺ 清除</button></div>
-    <div class="a04e-res">每个表中必须至少有一个PK. 特别注意连接表！</div>
+    <div class="a04e-res">每张表至少要有一个主键。要特别留意关联表！</div>
   </div>
   <script>
   (function(){
@@ -784,14 +784,14 @@ SELECT * FROM Buyurtmalar;
   })();
   </script>
 
-  <h3>模范任务2搜索，过和排序</h3>
-  <p><b>条件：</b> 仓储员问："有哪些价格超过20，000苏姆的商品，但在仓库里剩下不到50个？从最少的一开始.</p>
+  <h3>示范任务2：查询、筛选与排序</h3>
+  <p><b>题目：</b>仓库管理员问：“价格高于20 000苏姆、库存又不足50件的商品有哪些？按库存从少到多列出来。”</p>
   <ol class="steps">
-    <li><div class="st-title">把问题拆分</div><p>什么时间表？ → <code>Mahsulotlar</code>. 哪些柱子？ → <code>名称，价格和余额</code>. 哪些行？ →两个条件. 顺序？ →剩余增长</p></li>
-    <li><div class="st-title">用 AND 连接两个条件</div><p><code>WHERE narx &gt; 20000 AND qoldiq &lt; 50</code>. 如果需要或 <code>OR</code>需要使用括号.</p></li>
-    <li><div class="st-title">请排序</div><p><code>ORDER BY qoldiq</code> （ASC静音）. 为了减小 <code>DESC</code>.</p></li>
+    <li><div class="st-title">拆解问题</div><p>哪张表？ → <code>Mahsulotlar</code>。哪些列？ → <code>nomi, narx, qoldiq</code>。哪些行？ → 两个条件。顺序？ → 按库存升序。</p></li>
+    <li><div class="st-title">用AND连接两个条件</div><p><code>WHERE narx &gt; 20000 AND qoldiq &lt; 50</code>。如果需要“或”，用<code>OR</code>并加括号。</p></li>
+    <li><div class="st-title">请排序</div><p><code>ORDER BY qoldiq</code>（默认ASC升序）。降序用<code>DESC</code>。</p></li>
   </ol>
-  <div class="w-sql" data-title="范例 2： 过和排序" data-desc="执行查询. 然后修改条件：价格 &gt; 40000 或 余额 &lt; 100." data-rows="5">
+  <div class="w-sql" data-title="示例2：筛选与排序" data-desc="执行查询。然后试着改条件：narx &gt; 40000 或 qoldiq &lt; 100。" data-rows="5">
   <script type="text/plain" class="baza">
 CREATE TABLE Mahsulotlar (id INTEGER PRIMARY KEY, nomi TEXT NOT NULL, toifa TEXT, narx INTEGER, tannarx INTEGER, qoldiq INTEGER);
 INSERT INTO Mahsulotlar VALUES
@@ -807,9 +807,9 @@ FROM Mahsulotlar
 WHERE narx > 20000 AND qoldiq < 50
 ORDER BY qoldiq;
   </script></div>
-  <div class="callout info"><span class="ct">搜索文字： LIKE</span><p><code>WHERE nomi LIKE '%suv%'</code> 名称有"水"字的商品; <code>%</code> 任意长度的字符 <code>_</code> 是一个符号. <code>BETWEEN 15000 AND 25000</code>， 对于列表 <code>IN ('Asaka', 'Xonobod')</code>.</p></div>
+  <div class="callout info"><span class="ct">文本搜索：LIKE</span><p><code>WHERE nomi LIKE '%suv%'</code>——名称中含“suv”（水）的商品；<code>%</code>代表任意长度的字符，<code>_</code>代表一个字符。范围用<code>BETWEEN 15000 AND 25000</code>，列表用<code>IN ('Asaka', 'Xonobod')</code>。</p></div>
 
-  <p>你还在担心 SQL 编写吗？ 下面是 <b>视觉查询构造器</b> 按键收集查询并自动写出SQL文本. 这类似于MS Access中的"查询构建器". 执行三项任务.</p>
+  <p>还不敢写SQL？下面的<b>可视化查询构建器</b>用按钮拼出查询，并自动写出SQL语句——类似MS Access中的“查询设计器”。请完成三个任务。</p>
   <div class="card" id="a04-qb">
     <style>
       #a04-qb .a04q-g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -828,25 +828,25 @@ ORDER BY qoldiq;
       #a04-qb .a04q-task{padding:10px 14px;border-radius:12px;border:1px dashed var(--accent);font-size:.92rem;margin-bottom:10px}
       #a04-qb .a04q-res{margin-top:8px;font-size:.92rem}
     </style>
-    <h4 style="margin-top:0">视觉查询构造器 产品表</h4>
+    <h4 style="margin-top:0">🧩 可视化查询构建器——“Mahsulotlar”表</h4>
     <div class="a04q-m"><button class="btn sm on" data-m="0" type="button">任务1</button><button class="btn sm" data-m="1" type="button">任务2</button><button class="btn sm" data-m="2" type="button">任务3</button></div>
     <div class="a04q-task"></div>
     <div class="a04q-g">
-      <fieldset><legend>SELECT  的列</legend><div class="a04q-cols"></div></fieldset>
-      <fieldset><legend>在Where条件下</legend>
-        <select class="a04q-wf"><option value="">（无条件）</option><option value="toifa">类别</option><option value="narx">价格</option><option>qoldiq</option></select>
+      <fieldset><legend>SELECT——列</legend><div class="a04q-cols"></div></fieldset>
+      <fieldset><legend>WHERE——条件</legend>
+        <select class="a04q-wf"><option value="">（无条件）</option><option>toifa</option><option>narx</option><option>qoldiq</option></select>
         <select class="a04q-wo"><option>=</option><option>&gt;</option><option>&lt;</option><option>&gt;=</option><option>&lt;=</option></select>
         <input type="text" class="a04q-wv" placeholder="数值">
       </fieldset>
-      <fieldset><legend>顺序</legend>
-        <select class="a04q-of"><option value="">（不进行选）</option><option value="nomi">名称</option><option value="toifa">类别</option><option value="narx">价格</option><option>qoldiq</option></select>
-        <select class="a04q-od"><option value="ASC">ASC （增长）</option><option value="DESC">DESC （没有减值）</option></select>
+      <fieldset><legend>ORDER BY——排序</legend>
+        <select class="a04q-of"><option value="">（不排序）</option><option value="nomi">名称</option><option>toifa</option><option>narx</option><option>qoldiq</option></select>
+        <select class="a04q-od"><option value="ASC">ASC（升序）</option><option value="DESC">DESC（降序）</option></select>
       </fieldset>
-      <fieldset><legend>LIMIT  行数</legend><input type="number" class="a04q-lim" min="0" max="10" placeholder="全部"></fieldset>
+      <fieldset><legend>LIMIT——行数</legend><input type="number" class="a04q-lim" min="0" max="10" placeholder="全部"></fieldset>
     </div>
     <div class="a04q-sql"></div>
     <div class="a04q-out"></div>
-    <div class="row" style="margin-top:10px"><button class="btn sm primary a04q-chk" type="button">任务验证</button></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a04q-chk" type="button">🧪 检查任务</button></div>
     <div class="a04q-res"></div>
   </div>
   <script>
@@ -897,15 +897,15 @@ ORDER BY qoldiq;
   })();
   </script>
 
-  <h3>模范任务3 . 报告：分组和统一表格</h3>
-  <p><b>条件：</b> 总经理问："每个月有多少订单，总共是多少？这些数额来自产品的价格和数量.</p>
+  <h3>示范任务3：报表——分组与多表连接</h3>
+  <p><b>题目：</b>总经理问：“每个月有多少订单？总金额是多少？”金额根据商品价格和数量计算。</p>
   <ol class="steps">
-    <li><div class="st-title">数据在哪些表中？</div><p>日期 <code>Buyurtmalar</code>在，数量 <code>BuyurtmaTarkibi</code>在，价格 <code>Mahsulotlar</code>所以这三张表将被 JOIN 连接起来.</p></li>
-    <li><div class="st-title">输入 JOIN 的条件</div><p><code>t.buyurtma_id = b.id</code> 和第 <code>t.mahsulot_id = p.id</code> FK = PK . 简称 （别名） <code>b, t, p</code> 这样一来，你就能把文字缩小了.</p></li>
-    <li><div class="st-title">按月分组</div><p>在 SQLite 中将日期与月份分开： <code>strftime('%Y-%m', b.sana)</code>. 在计算订单数量时 <code>COUNT(DISTINCT b.id)</code> 因为一个订单有多个产品列！</p></li>
-    <li><div class="st-title">检查结果</div><p>按月的总和应该等于所有订单的总和，这是经济学家的一项平衡检查.</p></li>
+    <li><div class="st-title">数据在哪些表中？</div><p>日期在<code>Buyurtmalar</code>中，数量在<code>BuyurtmaTarkibi</code>中，价格在<code>Mahsulotlar</code>中。因此要用JOIN连接三张表。</p></li>
+    <li><div class="st-title">写出JOIN条件</div><p><code>t.buyurtma_id = b.id</code>和<code>t.mahsulot_id = p.id</code>——即FK = PK。简短别名<code>b, t, p</code>让语句更简洁。</p></li>
+    <li><div class="st-title">按月分组</div><p>在SQLite中从日期提取月份：<code>strftime('%Y-%m', b.sana)</code>。统计订单数要用<code>COUNT(DISTINCT b.id)</code>——因为一个订单里有多行商品！</p></li>
+    <li><div class="st-title">检查结果</div><p>各月金额之和应等于全部订单总额——这就是经济工作者的“平衡校验”。</p></li>
   </ol>
-  <div class="w-sql" data-title="样本3： 月度销售报告" data-desc="执行查询. 然后将COUNT（DISTINCT b.id） 替换为COUNT（*），看看有没有差异." data-rows="8">
+  <div class="w-sql" data-title="示例3：月度销售报表" data-desc="执行查询。然后把COUNT(DISTINCT b.id)换成COUNT(*)，看看有什么不同。" data-rows="8">
   <script type="text/plain" class="baza">
 CREATE TABLE Mijozlar (id INTEGER PRIMARY KEY, ism TEXT NOT NULL, shahar TEXT);
 INSERT INTO Mijozlar VALUES
@@ -949,14 +949,14 @@ ORDER BY oy;
   </script></div>
 
   <h3>测试：先预测，再验证</h3>
-  <p>在下面的"实验室"窗口中完成每一个查询，以验证您的预测.</p>
-  <div class="w-trials" data-title="预测 SQL 的结果"><script type="application/json">
+  <p>在下方的“实验室”窗口中执行每条查询，验证你的预判。</p>
+  <div class="w-trials" data-title="预测SQL结果"><script type="application/json">
   [{"t":"Katta-kichik harf","task":"<pre class=\"code\">SELECT COUNT(*) FROM Mahsulotlar\nWHERE toifa = 'ichimliklar';</pre>","predict":{"q":"Natija qanday?","o":["3","0","错误","1"],"a":1},"result":"<code>0</code>","why":"Bazada «Ichimliklar» katta harf bilan yozilgan. SQLite’da <code>=</code> matnlarni harfma-harf solishtiradi, shuning uchun hech bir qator mos kelmadi.","more":"Xavfsiz usul: <code>WHERE lower(toifa) = 'ichimliklar'</code>."},
    {"t":"整数的除法","task":"<pre class=\"code\">SELECT 7 / 2, 7 / 2.0;</pre>","predict":{"q":"两个柱子上写的是什么？","o":["3.5 va 3.5","3 va 3.5","3 va 3","错误"],"a":1},"result":"<code>3 | 3.5</code>","why":"在 SQLite 中，分两个整数就得到一个整数 （除以小数）. 如果其中一个是零数，那么  也就是个零数.","more":"Foiz va o‘rtacha hisoblashda buni unutmang: <code>summa * 100.0 / jami</code>."},
    {"t":"COUNT(*) va COUNT(ustun)","task":"<pre class=\"code\">SELECT COUNT(*), COUNT(t.id)\nFROM Buyurtmalar b\nLEFT JOIN Tolovlar t ON t.buyurtma_id = b.id;</pre>","predict":{"q":"Natija qanday?","o":["12 va 12","12 va 11","11 va 11","11 va 12"],"a":1},"result":"<code>12 | 11</code>","why":"12-buyurtma hali to‘lanmagan: LEFT JOIN uni saqlab qoladi, lekin <code>t.id</code> NULL bo‘ladi. <code>COUNT(*)</code> barcha qatorlarni, <code>COUNT(ustun)</code> esa faqat NULL bo‘lmaganlarini sanaydi.","more":"To‘lanmagan buyurtmalarni topish: <code>WHERE t.id IS NULL</code>."},
    {"t":"与 NULL 比较","task":"<pre class=\"code\">SELECT b.id FROM Buyurtmalar b\nLEFT JOIN Tolovlar t ON t.buyurtma_id = b.id\nWHERE t.summa = NULL;</pre>","predict":{"q":"会输出几行？","o":["1 ta (12-buyurtma)","0 ta","12 ta","错误"],"a":1},"result":"<i>0 ta qator</i>","why":"NULL — «noma’lum» qiymat; u bilan <code>=</code> taqqoslash hech qachon rost bo‘lmaydi. NULL ni faqat <code>IS NULL</code> / <code>IS NOT NULL</code> bilan tekshirish mumkin.","more":"To‘g‘risi: <code>WHERE t.summa IS NULL</code> → 12."}]
   </script></div>
-  <div class="w-sql" data-title="实验室： 巴拉卡市场数据库" data-desc="在此处执行测试工作中的查询.  表按显示所有表和列." data-rows="5">
+  <div class="w-sql" data-title="实验室：“Baraka Market”数据库" data-desc="练习中的查询请在这里执行。“📋 数据表”按钮可显示所有表和列。" data-rows="5">
   <script type="text/plain" class="baza">
 CREATE TABLE Mijozlar (id INTEGER PRIMARY KEY, ism TEXT NOT NULL, shahar TEXT);
 INSERT INTO Mijozlar VALUES
@@ -996,9 +996,9 @@ WHERE toifa = 'ichimliklar';
 
 <section class="sec" data-toc="自主任务" data-sub="实践">
   <h2>自主任务</h2>
-  <p class="lead-p">9个难以完成的任务. 写下一个问题， <b>▶ 工作情况</b> 查看结果，然后 <b>检查</b> 点击：将结果与预期的表格进行对比. 要求 ORDER BY 的地方也会检查顺序</p>
+  <p class="lead-p">9道任务，由易到难。写出查询，用<b>▶ 执行</b>查看结果，再点击<b>🧪 检查</b>：你的结果会与预期表格比对。要求使用ORDER BY的题目还会检查顺序。</p>
 
-  <div class="w-sql" data-title="1. 贵重的商品" data-desc="价格在20，000元以上的产品，请以下降顺序列出名称和价格." data-rows="4">
+  <div class="w-sql" data-title="1. 高价商品" data-desc="按价格从高到低列出价格高于20 000苏姆的商品名称和价格。" data-rows="4">
   <script type="text/plain" class="baza">
 CREATE TABLE Mahsulotlar (id INTEGER PRIMARY KEY, nomi TEXT NOT NULL, toifa TEXT, narx INTEGER, tannarx INTEGER, qoldiq INTEGER);
 INSERT INTO Mahsulotlar VALUES
@@ -1016,7 +1016,7 @@ FROM Mahsulotlar
 SELECT nomi, narx FROM Mahsulotlar WHERE narx > 20000 ORDER BY narx DESC;
   </script></div>
 
-  <div class="w-sql" data-title="2. 剩余的商品" data-desc="在仓库中剩下的50个商品的名称和数量，从最少的开始. 仓储员会给他们订单." data-rows="4">
+  <div class="w-sql" data-title="2. 库存紧张的商品" data-desc="列出库存不足50件的商品名称和库存量，从最少的开始——仓库管理员要为它们订货。" data-rows="4">
   <script type="text/plain" class="baza">
 CREATE TABLE Mahsulotlar (id INTEGER PRIMARY KEY, nomi TEXT NOT NULL, toifa TEXT, narx INTEGER, tannarx INTEGER, qoldiq INTEGER);
 INSERT INTO Mahsulotlar VALUES
@@ -1033,7 +1033,7 @@ SELECT
 SELECT nomi, qoldiq FROM Mahsulotlar WHERE qoldiq < 50 ORDER BY qoldiq;
   </script></div>
 
-  <div class="w-sql" data-title="3 ，安迪жан的客户" data-desc="按字母顺序列出安第市的客户名 （SMS-股票清单）." data-rows="4">
+  <div class="w-sql" data-title="3. 安集延的顾客" data-desc="按字母顺序列出安集延市顾客的姓名（短信促销名单）。" data-rows="4">
   <script type="text/plain" class="baza">
 CREATE TABLE Mijozlar (id INTEGER PRIMARY KEY, ism TEXT NOT NULL, shahar TEXT);
 INSERT INTO Mijozlar VALUES
@@ -1072,7 +1072,7 @@ SELECT ism FROM Mijozlar
 SELECT ism FROM Mijozlar WHERE shahar = 'Andijon' ORDER BY ism;
   </script></div>
 
-  <div class="w-sql" data-title="4. 类别目录报告" data-desc="对于每个类别：类别名称，产品数量 （COUNT） 和平均价格 ROUND （（AVG）））） 请按字母顺序排列结果." data-rows="5">
+  <div class="w-sql" data-title="4. 按类别的商品目录报表" data-desc="对每个类别列出：类别名称、商品数量（COUNT）和平均价格ROUND(AVG(narx))。结果按类别名称的字母顺序排列。" data-rows="5">
   <script type="text/plain" class="baza">
 CREATE TABLE Mahsulotlar (id INTEGER PRIMARY KEY, nomi TEXT NOT NULL, toifa TEXT, narx INTEGER, tannarx INTEGER, qoldiq INTEGER);
 INSERT INTO Mahsulotlar VALUES
@@ -1090,7 +1090,7 @@ FROM Mahsulotlar
 SELECT toifa, COUNT(*) AS soni, ROUND(AVG(narx)) AS ortacha_narx FROM Mahsulotlar GROUP BY toifa ORDER BY toifa;
   </script></div>
 
-  <div class="w-sql" data-title="5. 支付方式收益" data-desc="从排列表中计算出每个支付方式 （现金，卡片，在线） 的总收入;最多的收益方法是第一个." data-rows="4">
+  <div class="w-sql" data-title="5. 按支付方式统计收入" data-desc="根据Tolovlar表计算各支付方式（Naqd、Karta、Onlayn）的总收入；收入最多的方式排在最前。" data-rows="4">
   <script type="text/plain" class="baza">
 CREATE TABLE Mijozlar (id INTEGER PRIMARY KEY, ism TEXT NOT NULL, shahar TEXT);
 INSERT INTO Mijozlar VALUES
@@ -1130,7 +1130,7 @@ FROM Tolovlar
 SELECT usul, SUM(summa) AS jami FROM Tolovlar GROUP BY usul ORDER BY jami DESC;
   </script></div>
 
-  <div class="w-sql" data-title="6 ，从10月开始的订单 （JOIN）" data-desc="2026-10-01及以后的订单：订单号码 （b.id），客户名字和日期，按年龄顺序排列. 提示：通过 b.mijoz_id = m.id 将订单表与客户表链接起来." data-rows="5">
+  <div class="w-sql" data-title="6. 10月起的订单（JOIN）" data-desc="对2026-10-01及之后的订单列出：订单号（b.id）、顾客姓名和日期，按日期升序。提示：用b.mijoz_id = m.id连接Buyurtmalar和Mijozlar两张表。" data-rows="5">
   <script type="text/plain" class="baza">
 CREATE TABLE Mijozlar (id INTEGER PRIMARY KEY, ism TEXT NOT NULL, shahar TEXT);
 INSERT INTO Mijozlar VALUES
@@ -1171,7 +1171,7 @@ JOIN Mijozlar m ON
 SELECT b.id, m.ism, b.sana FROM Buyurtmalar b JOIN Mijozlar m ON b.mijoz_id = m.id WHERE b.sana >= '2026-10-01' ORDER BY b.sana;
   </script></div>
 
-  <div class="w-sql" data-title="7 ， 新产品 （INSERT）" data-desc="添加一个新产品到目录：id=11，名称原始，500g，类别物品，价格48000，净值36000，余额30检查将整个表的状态进行比较." data-rows="4" data-tekshir="SELECT * FROM Mahsulotlar ORDER BY id">
+  <div class="w-sql" data-title="7. 新增商品（INSERT）" data-desc="向目录中添加新商品：id = 11，名称“Asal, 500 g”，类别“Shirinliklar”，价格48000，成本36000，库存30。检查时会比对整张表的状态。" data-rows="4" data-tekshir="SELECT * FROM Mahsulotlar ORDER BY id">
   <script type="text/plain" class="baza">
 CREATE TABLE Mahsulotlar (id INTEGER PRIMARY KEY, nomi TEXT NOT NULL, toifa TEXT, narx INTEGER, tannarx INTEGER, qoldiq INTEGER);
 INSERT INTO Mahsulotlar VALUES
@@ -1190,7 +1190,7 @@ SELECT * FROM Mahsulotlar;
 INSERT INTO Mahsulotlar (id, nomi, toifa, narx, tannarx, qoldiq) VALUES (11, 'Asal, 500 g', 'Shirinliklar', 48000, 36000, 30);
   </script></div>
 
-  <div class="w-sql" data-title="8. 价格的索引 （UPDATE）" data-desc="供应商提高了饮料价格.只在&quot;解决方案&quot;类别的产品上加10%的价格.以*110/100为整数，请将价格写成一个整数. 注意：没有WHEREUPDATE会改变所有商品！" data-rows="4" data-tekshir="SELECT id, narx FROM Mahsulotlar ORDER BY id">
+  <div class="w-sql" data-title="8. 调整价格（UPDATE）" data-desc="供应商提高了饮料价格。只把“Ichimliklar”类别商品的价格上调10%。为保持整数，写成narx * 110 / 100。注意：不带WHERE的UPDATE会改掉全部商品！" data-rows="4" data-tekshir="SELECT id, narx FROM Mahsulotlar ORDER BY id">
   <script type="text/plain" class="baza">
 CREATE TABLE Mahsulotlar (id INTEGER PRIMARY KEY, nomi TEXT NOT NULL, toifa TEXT, narx INTEGER, tannarx INTEGER, qoldiq INTEGER);
 INSERT INTO Mahsulotlar VALUES
@@ -1209,7 +1209,7 @@ SELECT * FROM Mahsulotlar;
 UPDATE Mahsulotlar SET narx = narx * 110 / 100 WHERE toifa = 'Ichimliklar';
   </script></div>
 
-  <div class="w-sql" data-title="9. 尚未购买的客户 （LEFT JOIN）" data-desc="那些注册但没有订单的顾客，营销人员会给他们发送第一笔购买折扣." data-rows="5">
+  <div class="w-sql" data-title="9. 尚未购物的顾客（LEFT JOIN）" data-desc="列出已注册但从未下过单的顾客姓名——营销人员要给他们发送首单优惠。" data-rows="5">
   <script type="text/plain" class="baza">
 CREATE TABLE Mijozlar (id INTEGER PRIMARY KEY, ism TEXT NOT NULL, shahar TEXT);
 INSERT INTO Mijozlar VALUES
@@ -1254,15 +1254,15 @@ SELECT m.ism FROM Mijozlar m LEFT JOIN Buyurtmalar b ON b.mijoz_id = m.id WHERE 
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
   <div class="table-wrap"><table><thead><tr><th>错误</th><th>后果</th><th>正确答案</th></tr></thead><tbody>
-    <tr><td><code>WHERE shahar = Andijon</code></td><td>no such column：安迪佳  没有标签的文本被视为列名</td><td><code>WHERE shahar = 'Andijon'</code></td></tr>
-    <tr><td><code>UPDATE Mahsulotlar SET narx = 0;</code></td><td>没有WHERE <b>所有的</b> 价格已经变为零</td><td>在此之前 <code>SELECT … WHERE</code> 检查，然后使用同样的 WHERE UPDATE</td></tr>
-    <tr><td><code>JOIN Mijozlar m</code> （没有）</td><td>每个订单与每位客户对接 （12 × 9 = 108 行）</td><td><code>JOIN Mijozlar m ON b.mijoz_id = m.id</code></td></tr>
-    <tr><td><code>WHERE SUM(summa) &gt; 100000</code></td><td>错误： 不能在 WHERE 中使用聚合物</td><td><code>GROUP BY … HAVING SUM(summa) &gt; 100000</code></td></tr>
-    <tr><td><code>SELECT toifa, nomi, COUNT(*) … GROUP BY toifa</code></td><td>nomi组中的多个结果是无意义的 （SQLite会随机取一个）</td><td>在 SELECT 中仅使用 GROUP BY 列和总量</td></tr>
+    <tr><td><code>WHERE shahar = Andijon</code></td><td>“no such column: Andijon”——不加引号的文本会被当作列名</td><td><code>WHERE shahar = 'Andijon'</code></td></tr>
+    <tr><td><code>UPDATE Mahsulotlar SET narx = 0;</code></td><td>没写WHERE——<b>所有</b>价格都归零了</td><td>先用<code>SELECT … WHERE</code>核对，再用同样的WHERE执行UPDATE</td></tr>
+    <tr><td><code>JOIN Mijozlar m</code> （没有）</td><td>每个订单与每个顾客两两配对（12 × 9 = 108行）</td><td><code>JOIN Mijozlar m ON b.mijoz_id = m.id</code></td></tr>
+    <tr><td><code>WHERE SUM(summa) &gt; 100000</code></td><td>报错：WHERE中不能使用聚合函数</td><td><code>GROUP BY … HAVING SUM(summa) &gt; 100000</code></td></tr>
+    <tr><td><code>SELECT toifa, nomi, COUNT(*) … GROUP BY toifa</code></td><td>一个组内有多个“nomi”值——结果毫无意义（SQLite随意取一个）</td><td>SELECT中只放GROUP BY的列和聚合函数</td></tr>
     <tr><td><code>WHERE summa = NULL</code></td><td>什么都找不到</td><td><code>WHERE summa IS NULL</code></td></tr>
-    <tr><td>一个订单 <code>COUNT(*)</code> 在 JOIN 后开始</td><td>在订单中包含的产品数量</td><td><code>COUNT(DISTINCT b.id)</code></td></tr>
+    <tr><td>JOIN之后用<code>COUNT(*)</code>统计订单数</td><td>数出来的是订单中的商品条目数</td><td><code>COUNT(DISTINCT b.id)</code></td></tr>
   </tbody></table></div>
-  <div class="w-sql" data-bug data-title="：找到3个错误" data-desc="调查的目的是按字母顺序排列安迪贾市的客户的名字. 它有3个错误. 执行，阅读并修复错误信息." data-rows="4">
+  <div class="w-sql" data-bug data-title="Bug hunt 🐞：找出3处错误" data-desc="这条查询本应按字母顺序输出安集延市顾客的姓名，但其中有3处错误。请执行它，阅读错误信息并改正。" data-rows="4">
   <script type="text/plain" class="baza">
 CREATE TABLE Mijozlar (id INTEGER PRIMARY KEY, ism TEXT NOT NULL, shahar TEXT);
 INSERT INTO Mijozlar VALUES
@@ -1307,10 +1307,10 @@ SELECT ism FROM Mijozlar WHERE shahar = 'Andijon' ORDER BY ism;
 <section class="sec" data-toc="Boss level" data-sub="项目">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>总裁级别： 最有用的TOP-3产品</h3>
-    <p>董事不是交易量， <b>公司利</b> 每个产品： <code>nomi</code>总销售量 （<code>sotildi</code>） 和总毛利 （<code>foyda</code> =数量 × （价格 - 净值）） 的计算 . <b>只有前3个</b> 让我们走. <span class="xp">+ 50 XP 的时间</span></p>
-    <p><b>建议：</b> 订单排序和产品表 JOIN， <code>GROUP BY p.id</code>，然后 <code>ORDER BY foyda DESC LIMIT 3</code>. 完成后 ，最多一次进入TOP-3 <b>一个</b> ，那么你会发现什么呢？</p>
-    <div class="w-sql" data-title="TOP-3 的有用产品" data-rows="8">
+    <h3>Boss level：利润最高的前3种商品</h3>
+    <p>总经理关心的不是销量，而是<b>利润</b>。对每种商品计算：<code>nomi</code>（名称）、总销售数量（<code>sotildi</code>）和毛利总额（<code>foyda</code> = 数量 × (narx − tannarx)）。按利润降序<b>只输出前3名</b>。<span class="xp">+50 XP</span></p>
+    <p><b>提示：</b>用JOIN连接BuyurtmaTarkibi和Mahsulotlar表，<code>GROUP BY p.id</code>，然后<code>ORDER BY foyda DESC LIMIT 3</code>。做完后，把利润前3名与销售<b>件数</b>最多的商品比一比——你能得出什么结论？</p>
+    <div class="w-sql" data-title="利润前3名商品" data-rows="8">
     <script type="text/plain" class="baza">
 CREATE TABLE Mijozlar (id INTEGER PRIMARY KEY, ism TEXT NOT NULL, shahar TEXT);
 INSERT INTO Mijozlar VALUES
@@ -1354,13 +1354,13 @@ SELECT p.nomi, SUM(t.miqdor) AS sotildi, SUM(t.miqdor * (p.narx - p.tannarx)) AS
 FROM BuyurtmaTarkibi t JOIN Mahsulotlar p ON p.id = t.mahsulot_id
 GROUP BY p.id ORDER BY foyda DESC LIMIT 3;
     </script></div>
-    <details class="qa"><summary>经济结论 （在吃完之后打开）</summary><p>最销的产品是矿泉水，但它的每顿价格很低，因此它在利方面并没有进入前三名. 利主要来自大米，咖啡和巧克力. <b>销量大 ≠ 利高</b>. 产品和广告决策必须依赖于利率报告，这在没有数据库的情况下很难确定.</p></details>
+    <details class="qa"><summary>经济结论（做完题后再打开）</summary><p>销售件数最多的是矿泉水，但每瓶的加价很小，所以按利润排它进不了前3名。利润主要来自大米、咖啡和巧克力。结论：<b>“卖得多” ≠ “赚得多”</b>。商品组合和广告决策应依据利润（毛利率）报表——没有数据库很难弄清这一点。</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"什么是每个城市的客户数量？","o":["<code>SELECT shahar, COUNT(*) FROM Mijozlar GROUP BY shahar;</code>","<code>SELECT COUNT(shahar) FROM Mijozlar;</code>","<code>SELECT shahar FROM Mijozlar ORDER BY shahar;</code>","<code>SELECT * FROM Mijozlar WHERE COUNT(*) &gt; 0;</code>"],"a":0,"e":"组列 + 总量函数"},
    {"q":"在订单表中 <code>mijoz_id</code> 什么是关键？","o":["外键（FK）","主键（PK）","Kompozit kalit","Kalit emas"],"a":0,"e":"它会链接到客户表的PK."},
    {"q":"<code>UPDATE Mahsulotlar SET qoldiq = 0;</code> bajarilsa nima bo‘ladi?","o":["所有产品的余数为0","只有第一个产品才会改变","Xato chiqadi","什么都不会改变"],"a":0,"e":"不存在WHERE的会影响所有行."},
@@ -1372,50 +1372,50 @@ GROUP BY p.id ORDER BY foyda DESC LIMIT 3;
 <section class="sec" data-toc="复习题" data-sub="问答">
   <h2>复习题</h2>
   <div class="qa-list">
-    <details class="qa"><summary>商业数据库中应该有哪些表，为什么要添加连接表？</summary><p>客户，产品，员工，订单，付款. 因为一个订单包含多个产品和一个产品在多个订单中 （M：N），所以我们需要一个订单顺序的关联表.</p></details>
-    <details class="qa"><summary>什么是复合原始密钥？举个例子.</summary><p>包含多个列的PK. 在OrderSequence中， （order_id，product_id） 的对不会重复，但每个单独也可以重复.</p></details>
-    <details class="qa"><summary>描述 SQL 查询部分的编写顺序.</summary><p>选择 → 从 → 加入 → 在哪里 → 组 BY → 有 → 订单 BY → LIMIT.</p></details>
-    <details class="qa"><summary>在哪里和有什么区别？</summary><p>WHERE 在分组之前会过单个行，不能使用总和; HAVING 根据分组后的总和结果来过群.</p></details>
-    <details class="qa"><summary>那么 JOIN 和 LEFT 的结果有什么区别呢？</summary><p>JOIN只能返回在两个表中都有匹配对的行; LEFT JOIN保留左边所有行，而右边的列则为NULL.</p></details>
-    <details class="qa"><summary>什么是SQL总和函数，以及它们在Excel中的类型？</summary><p>COUNT  COUNT/COUNTA，SUM  SUM，AVG  AVERAGE，MIN  MIN，MAX  MAX. GROUP BY 是一个类似于 Pivot Table 的表格.</p></details>
-    <details class="qa"><summary>如何安全地执行 UPDATE 和 DELETE？</summary><p>首先使用相同的 WHERE 条件进行 SELECT，看看哪些行会发生变化;在重要的数据库中执行交易并备份.</p></details>
-    <details class="qa"><summary>为什么最销的产品和最有价值的产品不同？</summary><p>利=数量× （价格-净值）.便宜的，小额商品卖得多也会带来较低的利;更贵的，大额商品卖得少也可能带来更多的利.</p></details>
+    <details class="qa"><summary>贸易企业的数据库应包含哪些表？为什么要增加关联表？</summary><p>Mijozlar（顾客）、Mahsulotlar（商品）、Xodimlar（员工）、Buyurtmalar（订单）、To‘lovlar（付款）。由于一个订单含多种商品、一种商品又出现在多个订单中（M:N），需要BuyurtmaTarkibi关联表。</p></details>
+    <details class="qa"><summary>什么是复合主键？请举例。</summary><p>由多个列组成的主键。在BuyurtmaTarkibi中，(buyurtma_id, mahsulot_id)这一组合不会重复，但两列单独看都可以重复。</p></details>
+    <details class="qa"><summary>请说出SQL查询各部分的书写顺序。</summary><p>SELECT → FROM → JOIN → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT。</p></details>
+    <details class="qa"><summary>WHERE和HAVING有什么区别？</summary><p>WHERE在分组之前过滤单行，不能使用聚合函数；HAVING在分组之后按聚合结果过滤分组。</p></details>
+    <details class="qa"><summary>JOIN和LEFT JOIN的结果有何不同？</summary><p>JOIN只返回两张表中都能匹配上的行；LEFT JOIN保留左表的全部行，没有匹配时右侧各列为NULL。</p></details>
+    <details class="qa"><summary>SQL有哪些聚合函数？它们在Excel中对应什么？</summary><p>COUNT对应COUNT/COUNTA，SUM对应SUM，AVG对应AVERAGE，MIN对应MIN，MAX对应MAX。GROUP BY则类似Pivot Table。</p></details>
+    <details class="qa"><summary>安全执行UPDATE和DELETE应遵循什么规则？</summary><p>先用同样的WHERE条件执行SELECT，看清哪些行会被修改；重要的数据库要在事务中操作并保有备份。</p></details>
+    <details class="qa"><summary>为什么“最畅销”和“最赚钱”的商品可能不是同一个？</summary><p>利润 = 数量 × (narx − tannarx)。便宜、加价小的商品即使卖得多，利润也有限；价格较高、加价大的商品即使卖得少，也可能赚得更多。</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="自主学习" data-sub="任务">
   <h2>自主学习</h2>
-  <p>科目中的独立教育任务 （6小时）： <b>开发一个"商业企业"的数据库模型，至少创建以下表：客户;产品;员工;订单;支付. 1.确定每个表中的字段. 2.指定主键和外钥匙. 3.确定表之间的联系. 4.创建ER图. 5. 输入至少10个样本条目. 6. 设计5个数据查询请求.</b></p>
-  <p>在报告中实际构建您的设计模型：</p>
+  <p>课程大纲中的自主学习任务（6 学时）：<b>“为一家‘商贸企业’设计数据库模型，至少创建以下表：客户；商品；员工；订单；付款。1. 确定每张表的字段。2. 标出 Primary Key 和 Foreign Key。3. 确定表与表之间的联系。4. 绘制 ER 图。5. 录入至少 10 条示例记录。6. 设计 5 条数据查询。”</b></p>
+  <p>把你在讲座中设计的模型实际搭建出来：</p>
   <ol class="num-list">
-    <li>免费使用 <b>用于 SQLite 的 DB 浏览器</b> 创建一个新数据库 （或在此页面的任何 SQL 窗口中），并将所有表格 <code>CREATE TABLE</code> 编写一个与PK，FK，NOT NULL和CHECK的限制.</li>
-    <li>在每个表格中至少输入 10 个样本条目 （条件名称和价格;不要使用真实人的信息）.</li>
-    <li>编写一个SELECT查询，回答5个商业问题：至少有一个是WHERE + ORDER BY，一个是GROUP BY，一个是JOIN.</li>
-    <li>在每一个查询结果的截图下，写一句大概两句经济总结.</li>
-    <li>在一个文件中输送ER图，SQL脚本 （.sql文件） 和报告.</li>
+    <li>在免费软件<b>DB Browser for SQLite</b>（或本页任一SQL窗口）中新建数据库，用<code>CREATE TABLE</code>写出全部数据表，并设置PK、FK、NOT NULL和CHECK约束。</li>
+    <li>每张表至少录入10条示例记录（使用虚构姓名和价格，不得使用真实人员的数据）。</li>
+    <li>编写SELECT查询回答你所分题目中的5个业务问题：其中至少一条用WHERE + ORDER BY、一条用GROUP BY、一条用JOIN。</li>
+    <li>对每条查询的结果截图，并在下面写1–2句经济结论。</li>
+    <li>将ER图、SQL脚本（.sql文件）和报告放在同一文件夹中提交。</li>
   </ol>
-  <div class="w-variant" data-title="个人任务： 5个商业问题"><script type="application/json">
+  <div class="w-variant" data-title="个人任务：5个业务问题"><script type="application/json">
   ["Oziq-ovqat do‘koni: TOP-5 sotilgan mahsulot; har bir kassir tushumi; to‘lanmagan buyurtmalar; Asaka mijozlari; oylik tushum.","Dorixona: retseptli dorilar ro‘yxati; muddati 3 oy ichida tugaydigan dorilar; har bir farmatsevt savdosi; eng faol mijoz; toifalar bo‘yicha o‘rtacha narx.","Kitob do‘koni: har bir janr bo‘yicha sotuv; omborda 5 tadan kam qolgan kitoblar; eng ko‘p kitob olgan mijoz; mualliflar bo‘yicha tushum; oktyabr buyurtmalari.","Maishiy texnika do‘koni: kafolati tugagan mahsulotlar; brendlar bo‘yicha tushum; nasiya (bo‘lib to‘lash) buyurtmalari; sotuvchi reytingi; eng qimmat 3 mahsulot.","Kiyim butigi: o‘lchamlar bo‘yicha qoldiq; mavsumiy chegirmadagi tovarlar; qaytarilgan buyurtmalar; har bir oy tushumi; hali xarid qilmagan mijozlar.","Qurilish mollari do‘koni: yetkazib berilmagan buyurtmalar; tonna/qop bo‘yicha eng ko‘p sotilgan material; ulgurji mijozlar tushumi; ta’minotchilar ro‘yxati; to‘lov usullari ulushi.","Mebel sexi: buyurtma bo‘yicha tayyorlanayotgan mahsulotlar; material sarfi; har bir usta ishlab chiqargan mahsulot; avans to‘langan buyurtmalar; eng foydali mahsulot.","Avtoehtiyot qismlar do‘koni: model bo‘yicha mos qismlar; kam qolgan qismlar; eng ko‘p qaytadigan mijozlar; tushum bo‘yicha TOP-3 toifa; har bir hafta savdosi.","Telefon do‘koni: IMEI bo‘yicha sotilgan qurilma tarixi; brendlar bo‘yicha sotuv; aksessuarlar ulushi; nasiya to‘lovlari qarzdorligi; sotuvchilar reytingi.","Gul do‘koni: bayram kunlari savdosi; kuryerlar bo‘yicha yetkazishlar soni; buyurtma o‘rtacha summasi; eng mashhur guldasta; bekor qilingan buyurtmalar.","Kanselyariya do‘koni: maktablarga ulgurji sotuv; sentyabr oyidagi TOP-10 tovar; har bir mijoz qarzi; chegirmali tovarlar; toifalar bo‘yicha marja.","Telegram-do‘kon (hunarmandchilik): har bir usta tushumi; viloyatlar bo‘yicha buyurtmalar; onlayn to‘lov ulushi; hali to‘lanmagan buyurtmalar; eng ko‘p sotilgan buyum."]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
-    <tr><td>已使用CREATE TABLE正确创建的表格，具有PK/FK和限制</td><td>1,5</td></tr>
-    <tr><td>在每个表中至少有10个逻辑正确的条目</td><td>1</td></tr>
-    <tr><td>5 个查询没有错误，并准确地回答了问题 （支持 WHERE， GROUP BY， JOIN）</td><td>1,5</td></tr>
-    <tr><td>每个结果的 ER 图和经济结论</td><td>1</td></tr>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
+    <tr><td>用CREATE TABLE正确建表，设有PK/FK和约束</td><td>1,5</td></tr>
+    <tr><td>每张表至少有10条逻辑正确的记录</td><td>1</td></tr>
+    <tr><td>5条查询运行无误并准确回答问题（用到WHERE、GROUP BY、JOIN）</td><td>1,5</td></tr>
+    <tr><td>ER图以及对每个结果的经济结论</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="小结" data-sub="总结">
   <h2>小结</h2>
   <div class="takeaways">
-    <div><b>项目的第一</b>查询之前的表格，PK，FC和M：N.</div>
-    <div><b>CREATE + 限制</b>NOT NULL，CHECK，REFERENCES不会将错误的数据输入到数据库.</div>
-    <div><b>SELECT 的解剖</b>选择 → 从 → 加入 → 在哪里 → 组 BY → 有 → 订单 BY → LIMIT.</div>
-    <div><b>报告内容</b>COUNT，SUM，AVG + GROUP BY  在 SQL 中的 Pivot Table.</div>
-    <div><b>JOIN</b>在FK=PK条件下;LEFT JOIN 帮助我们找到 （NULL） 的缺失.</div>
-    <div><b>要小心</b>在 UPDATE/DELETE 之前选择; NULL 只有 IS NULL.</div>
-    <div><b>经济结论</b>卖得多≠收益高：决策依赖于利率.</div>
+    <div><b>先做设计</b>先确定表、PK、FK和M:N的关联表，再写查询。</div>
+    <div><b>CREATE + 约束</b>NOT NULL、CHECK、REFERENCES把错误数据挡在数据库之外。</div>
+    <div><b>SELECT的结构</b>SELECT → FROM → JOIN → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT。</div>
+    <div><b>报表</b>COUNT、SUM、AVG + GROUP BY——SQL中的“Pivot Table”。</div>
+    <div><b>JOIN</b>以FK = PK为条件；LEFT JOIN可帮助找出“缺失的东西”（NULL）。</div>
+    <div><b>务必小心</b>UPDATE/DELETE之前先SELECT；判断NULL只能用IS NULL。</div>
+    <div><b>经济结论</b>卖得多 ≠ 赚得多：决策应依据毛利报表。</div>
   </div>
 </section>
 <section class="final" id="natija">

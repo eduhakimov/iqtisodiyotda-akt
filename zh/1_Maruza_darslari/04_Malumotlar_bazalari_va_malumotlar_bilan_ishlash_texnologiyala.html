@@ -621,7 +621,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/iqtisodiyotda-akt/1_Maruza_darslari/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/iqtisodiyotda-akt/en/1_Maruza_darslari/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/iqtisodiyotda-akt/ru/1_Maruza_darslari/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/iqtisodiyotda-akt/zh/1_Maruza_darslari/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/iqtisodiyotda-akt/1_Maruza_darslari/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html">
 </head>
 <body data-prog="iakt">
-<script type="application/json" id="lesson-meta">{"id": "M04", "kind": "maruza", "num": 4, "prog": "iakt", "title": "数据库与数据处理技术", "lead": "你在 Uzum 上的订单、银行卡余额、图书馆里的书、税务局里的申报表——这些都存放在某个<b>数据库</b>里。本课中，你将通过商业案例和模拟器了解为什么 Excel 表格总有一天会“崩掉”、数据按哪些模型组织，以及数据库管理系统（DBMS）究竟做哪些工作。", "duration": "2 个学时（80 分钟）", "goals": ["通过经济实例，你可以解释数据库，数据表，图表，字符，方块和键的概念", "您可以显示数据异常的区别，比如文件/表和数据库", "你可以比较等级，网络，关系和NoSQL的模型，然后选择最适合你的业务任务.", "能够区分数据库设计的阶段（概念、逻辑、物理）和联系类型（1:1、1:N、M:N）", "您可以解释 UNIX 的基本功能 （DDL，DML，查询，完整性，安全性，交易性，备份） 和 ACID 的特性", "在浏览器中运行 SQLite 的第一个SQL查询"], "plan": ["数据库和数据库创建模型", "数据库管理系统的主要功能和特性"], "file": "04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M04", "kind": "maruza", "num": 4, "prog": "iakt", "title": "数据库与数据处理技术", "lead": "你在 Uzum 上的订单、银行卡余额、图书馆里的书、税务局里的申报表——这些都存放在某个<b>数据库</b>里。本课中，你将通过商业案例和模拟器了解为什么 Excel 表格总有一天会“崩掉”、数据按哪些模型组织，以及数据库管理系统（DBMS）究竟做哪些工作。", "duration": "2 个学时（80 分钟）", "goals": ["用经济实例解释数据库、DBMS、表、记录、字段和键的概念", "指出普通文件/表格与数据库的区别以及数据异常现象", "比较层次、网状、关系和 NoSQL 模型，并按业务需求选择合适的模型", "区分数据库设计的阶段（概念、逻辑、物理）和联系类型（1:1、1:N、M:N）", "解释 DBMS 的主要职能（DDL、DML、查询、完整性、安全、事务、备份）和 ACID 特性", "在浏览器中的 SQLite 里执行自己的第一批 SQL 查询"], "plan": ["数据库及其构建模型", "数据库管理系统的主要功能与特性"], "file": "04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">₿</span><span>经济学中的信息通信技术与系统</span></a>
@@ -652,13 +652,13 @@ code{color:var(--accent)}
   </div>
   <div class="num">04</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>通过经济实例，你可以解释数据库，数据表，图表，字符，方块和键的概念</li><li>您可以显示数据异常的区别，比如文件/表和数据库</li><li>你可以比较等级，网络，关系和NoSQL的模型，然后选择最适合你的业务任务.</li><li>能够区分数据库设计的阶段（概念、逻辑、物理）和联系类型（1:1、1:N、M:N）</li><li>您可以解释 UNIX 的基本功能 （DDL，DML，查询，完整性，安全性，交易性，备份） 和 ACID 的特性</li><li>在浏览器中运行 SQLite 的第一个SQL查询</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>数据库和数据库创建模型</li><li>数据库管理系统的主要功能和特性</li></ol></div></div><div class="pyto"><p>你好！我是Tanga  创业办公室的咨询顾问. 今天我们将扮演一个仓库管理员：只要把数据整理好，任何问题都能在几秒钟内得到答案. 在SQL窗口中轻松调整查询. <b>原始查询</b> 按下它会把所有东西都放回原地.</p></div></section>
-<div class="hook"><b class="q">为什么店主说"Excel有一切"，却无法找到答案？</b><p>在安第的一家小杂货店，每次购物都会在Excel文件中记录销售情况：一个单独的行，每个客户的名字和电话号码都会被重写.一年后，该文件有成千上万个行，一个客户的电话号码分为三种，两个收银员同时打开该文件，但其中一个变化已经消失了.老板问了一个简单的问题： <i>在过去3个月里，哪些客户没有购买？</i> 银行，税务局和商场没有这个问题，因为他们可以在每一天的时间里找到答案. <b>数据库</b> 今天我们将揭开这个秘密的技术.</p></div>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>用经济实例解释数据库、DBMS、表、记录、字段和键的概念</li><li>指出普通文件/表格与数据库的区别以及数据异常现象</li><li>比较层次、网状、关系和 NoSQL 模型，并按业务需求选择合适的模型</li><li>区分数据库设计的阶段（概念、逻辑、物理）和联系类型（1:1、1:N、M:N）</li><li>解释 DBMS 的主要职能（DDL、DML、查询、完整性、安全、事务、备份）和 ACID 特性</li><li>在浏览器中的 SQLite 里执行自己的第一批 SQL 查询</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>数据库及其构建模型</li><li>数据库管理系统的主要功能与特性</li></ol></div></div><div class="pyto"><p>你好！我是 Tanga 🪙，你在创业办公室的顾问。今天我们扮演“仓库主管”：只要把数据摆放得井井有条，任何问题一秒钟就能找到答案。SQL 窗口中的查询可以随意修改，点<b>↺ 原始查询</b>按钮即可全部复原。</p></div></section>
+<div class="hook"><b class="q">为什么店主说“Excel 里什么都有”，却回答不出一个问题？</b><p>安集延的一家小食品店用 Excel 文件记录销售：每笔购买占一行，顾客姓名和电话每次都要重新输入。一年后文件里有成千上万行，同一个顾客的电话写了三种样子，两名收银员同时打开文件，其中一人的修改丢失了。店主问了一个简单的问题：<i>“哪些顾客最近 3 个月没有买过东西？”</i>结果花了整整一天才找到答案。银行、税务部门和电商平台不会遇到这种问题，因为他们使用<b>数据库</b>以及管理数据库的系统。今天我们就来揭开这项“神秘”技术的面纱。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <p class="lead-p">首先，请记住这个词的意思，然后点击查看.</p>
-  <div class="w-flip" data-title="10个基本术语"><script type="application/json">
+  <p class="lead-p">先自己回想这个术语的含义，再点击卡片核对。</p>
+  <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
    {"t":"数据库 （数据库）","d":"一个数据库是指一个特定领域的相关，有条理和存储在计算机上的数据集.例如：商店的客户，产品和订单数据库."},
    {"t":"统计数据库 （DBMS）","d":"数据库管理系统 用于创建，填充，查询，保护和恢复数据库的软件：PostgreSQL，MySQL，SQLite，MS SQL Server，Oracle，MS Access."},
@@ -674,27 +674,27 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="MB 和模型" data-sub="主题 4.1">
-  <h2>数据库和数据库创建模型</h2>
-  <p class="lead-p">在经济中，每一个决定都是基于数据的：有多少产品出售了，哪些客户欠债，哪个分公司受损. 信息越是有条理的，答案就会更快速和可靠.</p>
+<section class="sec" data-toc="数据库与模型" data-sub="主题 4.1">
+  <h2>数据库及其构建模型</h2>
+  <p class="lead-p">在经济活动中，每个决策都依靠数据：卖出了多少货、哪个客户欠款、哪个分店亏损。数据保存得越有条理，答案就来得越快、越可靠。</p>
 
-  <div class="callout def"><span class="ct">定义</span><p><strong>数据库 （MB）</strong> 是指在特定的学科领域内，根据规则进行组织，相互关联并存储在计算机内存中的数据集. <strong>主题领域</strong> 数据库的真实世界：商店，银行账户，学生群体，纳税人.</p></div>
+  <div class="callout def"><span class="ct">定义</span><p><strong>数据库（DB）</strong>是关于某一应用领域、按一定规则组织并存储在计算机中的相互关联的数据集合。<strong>应用领域</strong>是数据库所反映的现实世界的一部分：商店销售、银行账户、在校学生、纳税人。</p></div>
 
-  <h3>生命的数据库在哪里？</h3>
+  <h3>生活中哪里有数据库？</h3>
   <div class="grid c3">
-    <div class="feature"><div class="ic">🏦</div><h4>银行</h4><p>客户，账户，卡片，每一次交易都在数据库中. 手机应用中的余额是我们发送到数据库的查询结果.</p></div>
-    <div class="feature"><div class="ic">🛒</div><h4>在 Marketpleys</h4><p>葡萄或其他在线商店的产品目录，价格，库存情况，订单状况数据库表.</p></div>
-    <div class="feature"><div class="ic">🧾</div><h4>国家服务</h4><p>纳税人名册，my.gov.uz上的申请，电子账单以及大型的政府数据库.</p></div>
-    <div class="feature"><div class="ic">🎓</div><h4>大学</h4><p>学生，班级，科目，成绩和合同费用都在HEMIS等信息系统的数据库中.</p></div>
-    <div class="feature"><div class="ic">📱</div><h4>您的电话</h4><p>联系人，邮件历史记录和许多应用程序将数据存储在手机内部的一个小数据库 （通常是SQLite）.</p></div>
-    <div class="feature"><div class="ic">🏭</div><h4>公司</h4><p>仓库，员工，薪酬和会计 （比如1C系统） 都建立在一个基础上.</p></div>
+    <div class="feature"><div class="ic">🏦</div><h4>银行</h4><p>客户、账号、银行卡、每一笔转账，全都在数据库里。手机应用里显示的余额就是向数据库发出查询的结果。</p></div>
+    <div class="feature"><div class="ic">🛒</div><h4>电商平台</h4><p>在 Uzum 或其他网店，商品目录、价格、库存、订单状态都是数据库里的表。</p></div>
+    <div class="feature"><div class="ic">🧾</div><h4>政务服务</h4><p>纳税人登记册、my.gov.uz 上的申请、电子发票，都是大型政府数据库。</p></div>
+    <div class="feature"><div class="ic">🎓</div><h4>大学</h4><p>学生、班级、课程、成绩、学费缴纳都存在 HEMIS 这类信息系统的数据库中。</p></div>
+    <div class="feature"><div class="ic">📱</div><h4>你的手机</h4><p>联系人、消息记录和许多应用把数据保存在手机内的小型数据库中（通常是 SQLite）。</p></div>
+    <div class="feature"><div class="ic">🏭</div><h4>企业</h4><p>仓库、员工、工资、会计（例如 1C 这类系统），全都建立在数据库之上。</p></div>
   </div>
 
-  <h3>数据，信息和知识</h3>
-  <p>对于经济学家来说，一个重要的区别是： <b>有关信息</b> （数据） 原材料 （12.09，阿齐兹，大米，5公斤，110 000）， <b>其他信息</b> （信息） 经过加工，有意义的信息 （9月份大米销售额上升了20%）， <b>其他</b> 数据库是链中的第一个关键环节，它可以帮助我们把数据带到市场上.</p>
+  <h3>数据、信息与知识</h3>
+  <p>对经济学者来说有个重要区别：<b>数据</b>（data）是原始事实（“12.09、Aziz、大米、5 千克、110 000”），<b>信息</b>（information）是经过处理、有含义的数据（“9 月大米销量增长了 20%”），而<b>知识</b>是从信息中得出的结论和决策（“10 月应增加大米订货量”）。数据库是这条链条的第一个、也是最基础的环节。</p>
 
-  <h3>为什么一个简单的表格不够？数据异常</h3>
-  <p>虽然 Excel 是一个很好的计算工具， <b>长时间，多用户存储数据</b> 如果所有数据都写在一个大表中，那么信息就会重复.<b>过剩的</b>现在，我们可以在下面的模拟器中尝试一下.</p>
+  <h3>为什么普通表格不够用？数据异常</h3>
+  <p>Excel 是出色的计算工具，但它并不是为<b>多用户长期保存数据</b>而设计的。如果把所有内容都写进一张大表，数据就会重复（<b>冗余</b>，redundancy），并出现三种“异常”。请在下面的模拟器中亲自试一试。</p>
 
   <div class="card" id="m04-anom">
     <style>
@@ -712,18 +712,18 @@ code{color:var(--accent)}
       #m04-anom .m04a-msg.ok{border-color:var(--ok)}
       #m04-anom .m04a-sub{font-size:.78rem;color:var(--text-2);margin:8px 0 4px}
     </style>
-    <h4 style="margin-top:0">异常实验室：单个大表和连接表</h4>
+    <h4 style="margin-top:0">🧪 异常实验室：“一张大表”与“关联表”</h4>
     <div class="row" style="margin-bottom:12px">
-      <button class="btn sm m04a-b" data-a="upd" type="button">更改Azize的电话</button>
-      <button class="btn sm m04a-b" data-a="del" type="button">删除唯一的 Jasur</button>
-      <button class="btn sm m04a-b" data-a="ins" type="button">新客户 （尚未购买）</button>
+      <button class="btn sm m04a-b" data-a="upd" type="button">✏ 修改 Aziz 的电话</button>
+      <button class="btn sm m04a-b" data-a="del" type="button">🗑 删除 Jasur 唯一的一笔购买</button>
+      <button class="btn sm m04a-b" data-a="ins" type="button">➕ 新客户（尚未购买）</button>
       <button class="btn sm m04a-r" type="button">↺ 初始状态</button>
     </div>
     <div class="m04a-g">
-      <div><p class="m04a-t">（A） EXCEL 方法  一个表</p><div class="m04a-A"></div></div>
-      <div><p class="m04a-t">（B） 关系基础  2个分割表</p><div class="m04a-B"></div></div>
+      <div><p class="m04a-t">A) EXCEL 方式：一张表</p><div class="m04a-A"></div></div>
+      <div><p class="m04a-t">B) 关系数据库：2 张关联表</p><div class="m04a-B"></div></div>
     </div>
-    <div class="m04a-msg">点击其中一个按，并比较两种方法的结果.</div>
+    <div class="m04a-msg">点击任一按钮，比较两种方式下分别发生了什么。</div>
   </div>
   <script>
   (function(){
@@ -772,128 +772,128 @@ code{color:var(--accent)}
   })();
   </script>
 
-  <div class="table-wrap"><div class="cap">表4.1. 文件/电子表格和数据库</div>
-  <table><thead><tr><th>标准</th><th>电子表格 （Excel文件）</th><th>数据库 + GDB</th></tr></thead><tbody>
-    <tr><td>重复</td><td>在多个位置写同样的数据</td><td>每个事实都在一个位置，表格通过关键连接</td></tr>
-    <tr><td>并发</td><td>通常是一个用户; 副本可能会混</td><td>无需碰撞，可以同时使用数百个用户</td></tr>
-    <tr><td>体积</td><td>页面的行数有限 （Excel 的 1 048 576 行），大文件会变慢</td><td>快速搜索数以百万计的记录和索引</td></tr>
-    <tr><td>完整性</td><td>可以在价格表中添加文本</td><td>类型，限制和密钥拒绝错误的数据</td></tr>
-    <tr><td>安全性</td><td>文件或页面的密码</td><td>每个用户和表单的独立权限</td></tr>
-    <tr><td>恢复</td><td>如果文件被破坏 ， 将会丢失所有内容</td><td>通过日志 （记录），备份和事务恢复</td></tr>
-    <tr><td>在方便的地方</td><td>快速计算，分析和图表</td><td>长期多用户账户系统</td></tr>
+  <div class="table-wrap"><div class="cap">表 4.1 文件/电子表格与数据库</div>
+  <table><thead><tr><th>评分标准</th><th>电子表格（Excel 文件）</th><th>数据库 + DBMS</th></tr></thead><tbody>
+    <tr><td>重复</td><td>同一数据在多处重复记录</td><td>每个事实只存一处，各表通过键关联</td></tr>
+    <tr><td>并发</td><td>通常只有一个用户；副本容易混乱</td><td>数百个用户同时使用，互不冲突</td></tr>
+    <tr><td>体积</td><td>工作表行数有限（Excel 为 1 048 576 行），大文件会变慢</td><td>数百万乃至数十亿条记录，借助索引快速查找</td></tr>
+    <tr><td>完整性</td><td>价格单元格里可以填入文字</td><td>类型、约束和键会拒绝错误数据</td></tr>
+    <tr><td>安全</td><td>为文件或工作表设密码</td><td>按每个用户和每张表分别设置权限</td></tr>
+    <tr><td>恢复</td><td>文件一旦损坏，最近一次副本之后的内容全部丢失</td><td>可通过日志（log）、备份和事务进行恢复</td></tr>
+    <tr><td>适用场景</td><td>快速计算、分析、制图</td><td>长期、多用户的记账系统</td></tr>
   </tbody></table></div>
-  <div class="callout tip"><span class="ct">为经济学家的结论</span><p>Excel和数据库不是竞争对手， <b>球队成员</b>实际上，数据会被存储在数据库中，并将其导出到Excel或BI仪表板进行分析. 在这方面，您在第2讲的表格技能也可以帮助您.</p></div>
+  <div class="callout tip"><span class="ct">给经济学者的结论</span><p>Excel 和数据库不是对手，而是<b>搭档</b>。实践中数据存放在数据库里，需要分析的部分导出到 Excel 或 BI 仪表板。第2讲中学到的表格技能在这里也用得上。</p></div>
 
   <h3>数据模型</h3>
-  <p><b>数据模型</b> 数据存储的结构以及它们之间的联系是如何表达的.历史上，有几种模式出现;每个模型都适合当时的技术能力和业务需求.</p>
+  <p><b>数据模型</b>是一套规则，规定数据以什么结构存储、数据之间的联系如何表达。历史上出现过多种模型，每一种都适应了当时的技术条件和业务需求。</p>
 
   <div class="tabs">
     <div class="tab" data-label="Ierarxik">
-      <p><b>层次模型</b> 数据 <b>一个树</b> 每个元素只能是： <b>一个</b> 它们的结构，文件和帐户模式都很适合这种情况.</p>
-      <figure class="fig"><svg viewBox="0 0 560 190" role="img" aria-label="层次模型图">
+      <p><b>层次模型</b>：数据呈<b>树状</b>：每个元素只有<b>一个</b>“父节点”。它出现于 20 世纪 60 年代（例如 IBM 的 IMS 系统），很适合组织结构、文件夹和会计科目表。</p>
+      <figure class="fig"><svg viewBox="0 0 560 190" role="img" aria-label="层次模型示意图">
         <g font-family="Inter, sans-serif" font-size="13" text-anchor="middle">
-          <rect x="215" y="12" width="130" height="34" rx="9" fill="rgba(16,185,129,.15)" stroke="#10B981"/><text x="280" y="34" fill="currentColor">公司</text>
+          <rect x="215" y="12" width="130" height="34" rx="9" fill="rgba(16,185,129,.15)" stroke="#10B981"/><text x="280" y="34" fill="currentColor">企业</text>
           <line x1="280" y1="46" x2="130" y2="80" stroke="#10B981"/><line x1="280" y1="46" x2="430" y2="80" stroke="#10B981"/>
-          <rect x="65" y="80" width="130" height="34" rx="9" fill="rgba(245,158,11,.15)" stroke="#F59E0B"/><text x="130" y="102" fill="currentColor">商务部</text>
+          <rect x="65" y="80" width="130" height="34" rx="9" fill="rgba(245,158,11,.15)" stroke="#F59E0B"/><text x="130" y="102" fill="currentColor">销售部</text>
           <rect x="365" y="80" width="130" height="34" rx="9" fill="rgba(245,158,11,.15)" stroke="#F59E0B"/><text x="430" y="102" fill="currentColor">仓库</text>
           <line x1="130" y1="114" x2="70" y2="146" stroke="#F59E0B"/><line x1="130" y1="114" x2="190" y2="146" stroke="#F59E0B"/><line x1="430" y1="114" x2="430" y2="146" stroke="#F59E0B"/>
-          <rect x="20" y="146" width="100" height="30" rx="8" fill="none" stroke="currentColor" opacity=".6"/><text x="70" y="166" fill="currentColor">销售人员： 1</text>
-          <rect x="140" y="146" width="100" height="30" rx="8" fill="none" stroke="currentColor" opacity=".6"/><text x="190" y="166" fill="currentColor">卖家 2</text>
-          <rect x="380" y="146" width="100" height="30" rx="8" fill="none" stroke="currentColor" opacity=".6"/><text x="430" y="166" fill="currentColor">库存员</text>
-        </g></svg><figcaption><b>图 4.1 这里</b> 层次模型：每个节点都有一个父</figcaption></figure>
-      <p><b>优先级：</b> 从上到下搜索速度非常快. <b>缺点是：</b> 很难描述一个员工在两个部门工作的情况，需要重复数据.</p>
+          <rect x="20" y="146" width="100" height="30" rx="8" fill="none" stroke="currentColor" opacity=".6"/><text x="70" y="166" fill="currentColor">销售员 1</text>
+          <rect x="140" y="146" width="100" height="30" rx="8" fill="none" stroke="currentColor" opacity=".6"/><text x="190" y="166" fill="currentColor">销售员 2</text>
+          <rect x="380" y="146" width="100" height="30" rx="8" fill="none" stroke="currentColor" opacity=".6"/><text x="430" y="166" fill="currentColor">仓库管理员</text>
+        </g></svg><figcaption><b>图 4.1</b> 层次模型：每个节点只有一个父节点</figcaption></figure>
+      <p><b>优点：</b>“自上而下”查找非常快。<b>缺点：</b>难以表达“一名员工在两个部门工作”这类情况，只能重复存储数据。</p>
     </div>
     <div class="tab" data-label="Tarmoq">
-      <p><b>网络模型</b> 层次扩展：元素 <b>一些</b> 在1960年代和70年代，基于CODASYL标准开发的任意图形. 可以表示多重连接.</p>
-      <figure class="fig"><svg viewBox="0 0 560 170" role="img" aria-label="网络模型图">
+      <p><b>网状模型</b>是层次模型的扩展：一个元素可以有<b>多个</b>“父节点”，即任意的图结构。它在 20 世纪 60–70 年代以 CODASYL 标准为基础发展起来，能够表达“多对多”联系。</p>
+      <figure class="fig"><svg viewBox="0 0 560 170" role="img" aria-label="网状模型示意图">
         <g font-family="Inter, sans-serif" font-size="13" text-anchor="middle">
-          <rect x="40" y="20" width="130" height="34" rx="9" fill="rgba(16,185,129,.15)" stroke="#10B981"/><text x="105" y="42" fill="currentColor">提供者A</text>
-          <rect x="390" y="20" width="130" height="34" rx="9" fill="rgba(16,185,129,.15)" stroke="#10B981"/><text x="455" y="42" fill="currentColor">提供者 B</text>
-          <rect x="40" y="116" width="130" height="34" rx="9" fill="rgba(245,158,11,.15)" stroke="#F59E0B"/><text x="105" y="138" fill="currentColor">面粉</text>
+          <rect x="40" y="20" width="130" height="34" rx="9" fill="rgba(16,185,129,.15)" stroke="#10B981"/><text x="105" y="42" fill="currentColor">供应商 A</text>
+          <rect x="390" y="20" width="130" height="34" rx="9" fill="rgba(16,185,129,.15)" stroke="#10B981"/><text x="455" y="42" fill="currentColor">供应商 B</text>
+          <rect x="40" y="116" width="130" height="34" rx="9" fill="rgba(245,158,11,.15)" stroke="#F59E0B"/><text x="105" y="138" fill="currentColor">大米</text>
           <rect x="215" y="116" width="130" height="34" rx="9" fill="rgba(245,158,11,.15)" stroke="#F59E0B"/><text x="280" y="138" fill="currentColor">面粉：</text>
-          <rect x="390" y="116" width="130" height="34" rx="9" fill="rgba(245,158,11,.15)" stroke="#F59E0B"/><text x="455" y="138" fill="currentColor">燃油使用</text>
+          <rect x="390" y="116" width="130" height="34" rx="9" fill="rgba(245,158,11,.15)" stroke="#F59E0B"/><text x="455" y="138" fill="currentColor">食用油</text>
           <g stroke="currentColor" opacity=".55"><line x1="105" y1="54" x2="105" y2="116"/><line x1="105" y1="54" x2="280" y2="116"/><line x1="455" y1="54" x2="280" y2="116"/><line x1="455" y1="54" x2="455" y2="116"/></g>
-        </g></svg><figcaption><b>图4.2 这里.</b> 网络模型： Un来自两个供应商</figcaption></figure>
-      <p><b>优先级：</b> 复杂的连接是不可重复的. <b>缺点是：</b> 结构很复杂，程序员必须手动沿着指标 （路） 移动;改变结构是困难的.</p>
+        </g></svg><figcaption><b>图 4.2</b> 网状模型：“面粉”来自两个供应商</figcaption></figure>
+      <p><b>优点：</b>复杂联系无需重复存储。<b>缺点：</b>结构复杂，程序员要手动沿指针（“路径”）移动；结构难以修改。</p>
     </div>
     <div class="tab" data-label="Relyatsion">
-      <p><b>关系模型</b> 数据 <b>时间表</b> 它们是关系，表格. <b>其他键</b> 它是1970年由IBM的埃德加·科德提出的. 今天，它是银行，商业，会计和政府系统的主要模型.</p>
-      <figure class="fig"><svg viewBox="0 0 600 190" role="img" aria-label="关系模型图">
+      <p><b>关系模型</b>：数据以<b>表</b>（关系，relations）的形式组织，表与表通过<b>键</b>关联。它由 IBM 员工 Edgar Codd（E. F. Codd）于 1970 年提出，如今是银行、商贸、会计和政府系统的主要模型。其语言是 SQL。</p>
+      <figure class="fig"><svg viewBox="0 0 600 190" role="img" aria-label="关系模型示意图">
         <g font-family="Roboto Mono, monospace" font-size="12">
           <rect x="15" y="20" width="170" height="130" rx="10" fill="rgba(16,185,129,.08)" stroke="#10B981"/>
-          <text x="100" y="40" text-anchor="middle" fill="#10B981" font-weight="700">客户服务</text>
+          <text x="100" y="40" text-anchor="middle" fill="#10B981" font-weight="700">客户</text>
           <text x="28" y="66" fill="currentColor">🔑 id</text><text x="28" y="88" fill="currentColor">ism</text><text x="28" y="110" fill="currentColor">城市</text><text x="28" y="132" fill="currentColor">电话</text>
           <rect x="215" y="20" width="170" height="130" rx="10" fill="rgba(245,158,11,.08)" stroke="#F59E0B"/>
-          <text x="300" y="40" text-anchor="middle" fill="#F59E0B" font-weight="700">订单时间</text>
-          <text x="228" y="66" fill="currentColor">🔑 id</text><text x="228" y="88" fill="currentColor">客户_id</text><text x="228" y="110" fill="currentColor">日期</text><text x="228" y="132" fill="currentColor">金额</text>
+          <text x="300" y="40" text-anchor="middle" fill="#F59E0B" font-weight="700">订单</text>
+          <text x="228" y="66" fill="currentColor">🔑 id</text><text x="228" y="88" fill="currentColor">🔗 mijoz_id</text><text x="228" y="110" fill="currentColor">日期</text><text x="228" y="132" fill="currentColor">金额</text>
           <rect x="415" y="20" width="170" height="130" rx="10" fill="rgba(96,165,250,.08)" stroke="#60A5FA"/>
-          <text x="500" y="40" text-anchor="middle" fill="#60A5FA" font-weight="700">支付</text>
-          <text x="428" y="66" fill="currentColor">🔑 id</text><text x="428" y="88" fill="currentColor">订单_id</text><text x="428" y="110" fill="currentColor">方法</text><text x="428" y="132" fill="currentColor">金额</text>
+          <text x="500" y="40" text-anchor="middle" fill="#60A5FA" font-weight="700">付款</text>
+          <text x="428" y="66" fill="currentColor">🔑 id</text><text x="428" y="88" fill="currentColor">🔗 buyurtma_id</text><text x="428" y="110" fill="currentColor">方式</text><text x="428" y="132" fill="currentColor">金额</text>
           <path d="M215 84 C 200 84, 200 62, 185 62" fill="none" stroke="currentColor" opacity=".6"/>
           <path d="M415 84 C 400 84, 400 62, 385 62" fill="none" stroke="currentColor" opacity=".6"/>
-          <text x="200" y="175" text-anchor="middle" fill="currentColor" font-size="11">1 号：</text><text x="400" y="175" text-anchor="middle" fill="currentColor" font-size="11">1 号：</text>
-        </g></svg><figcaption><b>图 4.3 这里.</b> 关系模型：表通过外部键 （） 连接</figcaption></figure>
-      <p><b>优先级：</b> 简单易懂 （表格是大家都知道的），有坚实的数学基础 （集合理论），强大的查询语言，整体控制. <b>缺点是：</b> 如果数据量太大，结构变化很快或无法容纳"表格"，如视频，社交网络图形等，效率可能会下降.</p>
+          <text x="200" y="175" text-anchor="middle" fill="currentColor" font-size="11">1 : N</text><text x="400" y="175" text-anchor="middle" fill="currentColor" font-size="11">1 : N</text>
+        </g></svg><figcaption><b>图 4.3</b> 关系模型：各表通过外键（🔗）关联</figcaption></figure>
+      <p><b>优点：</b>简单易懂（人人都熟悉表格）、有严格的数学基础（集合论）、查询语言强大、能控制完整性。<b>缺点：</b>对于超大规模、结构变化频繁或“装不进表格”的数据（视频、社交网络图），性能可能下降。</p>
     </div>
     <div class="tab" data-label="Obyektga yo‘naltirilgan">
-      <p><b>面向对象的模型</b> 像编程数据一样 <b>其他</b> 存储：对象的特性 （属性） 和行为 （方法），继承. 适用于复杂结构数据 （工程项目，多媒体）. <b>标签： 项目</b> 支持对象特定的方法 （例如， PostgreSQL 将对象特有的能力添加到依赖数据库中）.</p>
+      <p><b>面向对象模型</b>：像编程中那样，数据以<b>对象</b>的形式存储：对象有属性和行为（方法），支持继承。适合结构复杂的数据（工程设计、多媒体）。实践中许多系统采用<b>对象-关系</b>方式（例如 PostgreSQL 为关系数据库增加了面向对象的功能）。</p>
     </div>
     <div class="tab" data-label="NoSQL">
-      <p><b>没有NoSQL</b> （Not only SQL）  2000年代，互联网公司的大型快速变化的数据模型家族：</p>
+      <p><b>NoSQL</b>（“Not only SQL”）是 2000 年代为应对互联网公司海量、快速变化的数据而广泛流行的一类模型：</p>
       <ul>
-        <li><b>文件导向</b> （MongoDB） 每个记录都是JSON文件：产品卡可以具有不同的属性.</li>
-        <li><b>关键值</b> （雷迪斯） 快速切换：篮子，会议，汇率.</li>
-        <li><b>列式的</b> 大量的分析数据，日志.</li>
-        <li><b>图表</b> （Neo4j） 关键：社交网络，发现骗局.</li>
+        <li><b>文档型</b>（MongoDB）：每条记录是一个 JSON 文档，商品卡片可以有各不相同的属性。</li>
+        <li><b>键值型</b>（Redis）：速度极快的缓存：购物车、会话、汇率。</li>
+        <li><b>列式</b>（Cassandra、ClickHouse）：海量分析数据、日志。</li>
+        <li><b>图数据库</b>（Neo4j）：以联系为核心：社交网络、识别欺诈链条。</li>
       </ul>
-      <p>NoSQL 没有使用依赖数据库：对于银行和会计来说，严格的整体性很重要，因此他们主要使用依赖MBBT. 在大型项目中，这两者可以协同工作.</p>
+      <p>NoSQL 并没有“杀死”关系数据库：银行和会计看重严格的完整性，所以主要使用关系型 DBMS。大型项目中两者并用。</p>
     </div>
   </div>
 
-  <div class="w-match" data-title="任务和相应的模型"><script type="application/json">
+  <div class="w-match" data-title="任务与合适的模型"><script type="application/json">
   [["银行账户和汇款 （严格完整）","Relyatsion model"],["企业的组织结构树","Ierarxik model"],["通过\"谁向谁转账\"链找出欺诈计划","图表 （NoSQL） 模型"],["各种特性的产品卡片目录","基于文档的 （NoSQL） 模型"],["一个产品由多个供应商提供 （1960年代到70年代的系统）","Tarmoq modeli"]]
   </script></div>
 
-  <h3>相对基础的解剖学</h3>
-  <div class="table-wrap"><div class="cap">表4.2 . "产品"表样本 （价格有条件）</div>
-  <table><thead><tr><th>id 🔑</th><th>名称</th><th>类别</th><th>价格</th><th>qoldiq</th></tr></thead><tbody>
-    <tr><td>1</td><td>茶 （绿）， 100克</td><td>饮料类</td><td>18 000</td><td>120</td></tr>
-    <tr><td>2</td><td>咖啡， 250g</td><td>饮料类</td><td>65 000</td><td>40</td></tr>
-    <tr><td>4</td><td>米，1 公斤</td><td>食品类</td><td>22 000</td><td>200</td></tr>
+  <h3>关系数据库的“解剖结构”</h3>
+  <div class="table-wrap"><div class="cap">表 4.2 “商品”表示例（价格为虚构）</div>
+  <table><thead><tr><th>id 🔑</th><th>名称</th><th>toifa</th><th>narx</th><th>qoldiq</th></tr></thead><tbody>
+    <tr><td>1</td><td>绿茶，100 克</td><td>饮品</td><td>18 000</td><td>120</td></tr>
+    <tr><td>2</td><td>咖啡，250 克</td><td>饮品</td><td>65 000</td><td>40</td></tr>
+    <tr><td>4</td><td>大米，1 千克</td><td>食品</td><td>22 000</td><td>200</td></tr>
   </tbody></table></div>
   <ul>
-    <li><b>时间表</b> （关系）  产品; <b>字符串列</b> 一个产品; <b>这里是</b> （一个字符） .</li>
-    <li><b>域名：</b> 区块可接受的值组： 价格 正数， 类别 允许列表中的一个.</li>
-    <li><b>主键：</b> id：两个产品的名称可能相同，但ID永远不会重复.自然密钥的例子是STIR （纳税人身份证号码），JSHSHIR，汽车国家编号.</li>
-    <li><b>外部密钥</b> 链接到另一个表中的PC. UNIX 不允许写入不存在的客户端订单 <b>链接整体</b> （参考完整性）</li>
+    <li><b>表</b>（relation）即“商品”；<b>行</b>（记录、元组，tuple）是一种商品；<b>列</b>（字段、属性）是“价格”。</li>
+    <li><b>域</b>是字段可以取值的集合：“价格”是正数，“类别”是允许列表中的一项。</li>
+    <li><b>主键</b>就是“id”：两种商品可能重名，但 id 绝不重复。自然键的例子：STIR（纳税人识别号）、JSHSHIR（个人识别号）、汽车牌号。</li>
+    <li><b>外键</b>是指向另一张表主键（PK）的“链接”。DBMS 不允许为不存在的客户记录订单，这就是<b>参照完整性</b>（referential integrity）。</li>
   </ul>
 
   <h3>关联类型</h3>
   <div class="grid c3">
-    <div class="card"><h4 style="margin-top:0">1 : 1</h4><p style="margin:0">在第二个表格中对每个条目 <b>只有一个</b> 标签是相符的. 例如： <i>员工的劳动合同</i>, <i>企业  STIR</i>.</p></div>
-    <div class="card"><h4 style="margin-top:0">1 号：</h4><p style="margin:0">最常见的一位客户 <b>多个</b> 一个订单，只有一位客户.</p></div>
-    <div class="card"><h4 style="margin-top:0">标签： N</h4><p style="margin:0">一个订单包含多种产品，一个订单包含多种商品. <b>连接表</b> 需要： <i>订单序列 （订单_id，产品_id，数量）</i>.</p></div>
+    <div class="card"><h4 style="margin-top:0">1 : 1</h4><p style="margin:0">一条记录在第二张表中<b>只对应一条</b>记录。例如：<i>员工——劳动合同</i>、<i>企业——STIR</i>。</p></div>
+    <div class="card"><h4 style="margin-top:0">1 : N</h4><p style="margin:0">最常见的类型。一个客户有<b>多个</b>订单；一个订单只属于一个客户。外键放在“多”的一方。</p></div>
+    <div class="card"><h4 style="margin-top:0">M : N</h4><p style="margin:0">一个订单包含多种商品，一种商品出现在多个订单中。需要第三张表，即<b>关联表</b>：<i>BuyurtmaTarkibi(buyurtma_id, mahsulot_id, miqdor)</i>。</p></div>
   </div>
 
-  <h3>数据库创建 （设计） 阶段</h3>
-  <p>建筑物开始之前，我们会做一个图纸. 有时候也会这样：首先我们将存储什么？然后在哪些表格中？最后在哪个联合国，有哪些类型和索引？</p>
+  <h3>数据库创建（设计）的阶段</h3>
+  <p>盖楼之前先画图纸。数据库也一样：先回答“要存什么？”，再回答“存在哪些表里？”，最后回答“用哪个 DBMS、什么数据类型和索引？”。</p>
   <ol class="steps">
-    <li><div class="st-title">研究主题领域并收集需求</div><p>问问会计师，销售人员和经理：你需要什么类型的报告？</p></li>
-    <li><div class="st-title">概念模型 （ER图）</div><p>实体 （客户，产品，订单），它们的属性和链接. 这一阶段不依赖于 UNWTO  纸质地图.</p></li>
-    <li><div class="st-title">逻辑模型</div><p>将ER图转换为表：确定PK和FK，将M：N连接分成连接表. <b>规范化的</b> 这样一来，你就会失去重复.</p></li>
-    <li><div class="st-title">物理模型</div><p>选择一个特定的 MBBT，指定字段类型 （INTEGER， TEXT， DATE），索引，限制和内存配置;用 SQL 创建表.</p></li>
-    <li><div class="st-title">填写，测试和跟踪</div><p>输入样本数据，测试查询和报告，设置用户权限和备份.</p></li>
+    <li><div class="st-title">研究应用领域并收集需求</div><p>与会计、销售员、负责人交谈：需要哪些报表、流转哪些文件、谁应当有什么权限。</p></li>
+    <li><div class="st-title">概念模型（ER 图）</div><p>画出实体（entity：客户、商品、订单）及其属性和联系。这一阶段与 DBMS 无关，是“纸上的地图”。</p></li>
+    <li><div class="st-title">逻辑模型</div><p>把 ER 图转换成表：确定 PK 和 FK，把 M:N 联系拆成关联表，通过<b>规范化</b>消除重复。</p></li>
+    <li><div class="st-title">物理模型</div><p>选定具体的 DBMS，确定字段类型（INTEGER、TEXT、DATE）、索引、约束和存储布局，用 SQL 创建表。</p></li>
+    <li><div class="st-title">填充数据、测试与监控</div><p>录入示例数据，测试查询和报表，配置用户权限和备份。</p></li>
   </ol>
 
-  <div class="callout info"><span class="ct">标准化 简短</span><p><b>标准化</b> 是表格的重复和异常清除过程. <b>在1NF：</b> 每个单元格都有一个值 （Choy，而不是Qahva）. <b>在2NF：</b> 每个字段都与一个整数关键相关. <b>在3NF：</b> 区块是关键的，而不是相互关联的 （例如，客户城不在订单表中，而是在客户表中）.上述模拟器的B选项就是正规化的基础.</p></div>
+  <div class="callout info"><span class="ct">规范化简介</span><p><b>规范化</b>是消除表中重复与异常的过程。<b>1NF：</b>每个单元格只放一个值（不能是“茶, 咖啡”）。<b>2NF：</b>每个字段都依赖整个键。<b>3NF：</b>字段之间互不依赖，只依赖键（例如“客户所在城市”应放在客户表，而不是订单表）。上面模拟器的 B 方案正是规范化后的数据库。</p></div>
 
-  <div class="w-order" data-title="排序设计阶段" data-desc="创建一个小家具店的基础.请把这些梯子排成正确的顺序."><script type="application/json">
+  <div class="w-order" data-title="将设计阶段排序" data-desc="正在为一家小型家具作坊创建数据库。请把各阶段按正确顺序排列。"><script type="application/json">
   ["面谈：需要什么类型的报告","ER图： 订单人，产品，材料和订单的实质","表格，PK/FK 和规范","选择MBBT，确定字段类型和索引","输入样本数据并测试查询"]
   </script></div>
 
-  <h3>第一个 SQL 查询</h3>
-  <p>从言语到行动！ 下面的窗口是浏览器中运行的真实 SQLite 数据库. <code>SELECT</code> tanla，这是一个很好的例子. <code>FROM</code> 在哪个表格， <code>WHERE</code> 首先完成问题，然后解决任务.</p>
-  <div class="w-sql" data-title="产品目录" data-desc="任务：只给出&quot;解决方案&quot;类别的产品名称和价格.提示：WHERE类别='解决方案'." data-rows="4">
+  <h3>你的第一条 SQL 查询</h3>
+  <p>从理论到实践！下面的窗口中，一个真正的 SQLite 数据库就在你的浏览器里运行。<code>SELECT</code>表示“选取”，<code>FROM</code>表示“从哪张表”，<code>WHERE</code>表示“按什么条件”。先执行查询，再完成任务。</p>
+  <div class="w-sql" data-title="商品目录" data-desc="任务：只输出“Ichimliklar”类别商品的名称和价格。提示：WHERE toifa = 'Ichimliklar'" data-rows="4">
   <script type="text/plain" class="baza">
 CREATE TABLE Mahsulotlar (id INTEGER PRIMARY KEY, nomi TEXT NOT NULL, toifa TEXT, narx INTEGER CHECK (narx > 0), qoldiq INTEGER);
 INSERT INTO Mahsulotlar VALUES
@@ -922,52 +922,52 @@ SELECT nomi, narx FROM Mahsulotlar WHERE toifa = 'Ichimliklar';
   </script></div>
 </section>
 
-<section class="sec" data-toc="联合国的任务" data-sub="主题 4.2">
-  <h2>数据库管理系统的主要功能和特性</h2>
-  <p class="lead-p">基地是个仓库，而联合国是一个仓库. <b>智能校长</b>谁可以进入哪些柜子，货物是如何进出的，以及在火灾中获取文件.</p>
-  <div class="callout def"><span class="ct">定义</span><p><strong>数据库管理系统 （MBBT; DBMS， SUBS）</strong> 软件和语言工具集，用于创建，维护数据库，提供多用户协同访问，保护和恢复数据. <b>通过联合国儿童基金会</b> 这样就行了.</p></div>
+<section class="sec" data-toc="DBMS 的职能" data-sub="主题 4.2">
+  <h2>数据库管理系统的主要功能与特性</h2>
+  <p class="lead-p">数据库好比仓库，DBMS 就是仓库的<b>智能主管</b>：控制谁能打开哪个货架、货物如何进出，负责记账，即使发生火灾也能抢救出文件。</p>
+  <div class="callout def"><span class="ct">定义</span><p><strong>数据库管理系统（DBMS）</strong>是一套软件和语言工具，用于创建和维护数据库、支持多用户共同访问、保护和恢复数据。用户和程序并不直接操作数据库文件，而是<b>通过 DBMS</b>工作。</p></div>
 
-  <figure class="fig"><svg viewBox="0 0 640 170" role="img" aria-label="世界卫生组织的架构">
+  <figure class="fig"><svg viewBox="0 0 640 170" role="img" aria-label="DBMS 体系结构">
     <g font-family="Inter, sans-serif" font-size="13" text-anchor="middle">
-      <rect x="10" y="20" width="140" height="36" rx="9" fill="rgba(96,165,250,.12)" stroke="#60A5FA"/><text x="80" y="43" fill="currentColor">手机应用</text>
-      <rect x="10" y="66" width="140" height="36" rx="9" fill="rgba(96,165,250,.12)" stroke="#60A5FA"/><text x="80" y="89" fill="currentColor">会计</text>
-      <rect x="10" y="112" width="140" height="36" rx="9" fill="rgba(96,165,250,.12)" stroke="#60A5FA"/><text x="80" y="135" fill="currentColor">分析 （Excel/BI）</text>
+      <rect x="10" y="20" width="140" height="36" rx="9" fill="rgba(96,165,250,.12)" stroke="#60A5FA"/><text x="80" y="43" fill="currentColor">📱 手机应用</text>
+      <rect x="10" y="66" width="140" height="36" rx="9" fill="rgba(96,165,250,.12)" stroke="#60A5FA"/><text x="80" y="89" fill="currentColor">🧾 财务会计</text>
+      <rect x="10" y="112" width="140" height="36" rx="9" fill="rgba(96,165,250,.12)" stroke="#60A5FA"/><text x="80" y="135" fill="currentColor">📊 分析人员（Excel/BI）</text>
       <g stroke="currentColor" opacity=".5"><line x1="150" y1="38" x2="230" y2="84"/><line x1="150" y1="84" x2="230" y2="84"/><line x1="150" y1="130" x2="230" y2="84"/></g>
       <text x="190" y="70" fill="currentColor" font-size="11" font-family="Roboto Mono, monospace">SQL</text>
       <rect x="230" y="30" width="200" height="108" rx="14" fill="rgba(16,185,129,.14)" stroke="#10B981" stroke-width="2"/>
       <text x="330" y="56" fill="#10B981" font-weight="700">DBMS</text>
-      <text x="330" y="80" fill="currentColor" font-size="11">分析和优化查询</text>
-      <text x="330" y="98" fill="currentColor" font-size="11">权利 · 交易</text>
-      <text x="330" y="116" fill="currentColor" font-size="11">期刊 · 备份 · 恢复</text>
+      <text x="330" y="80" fill="currentColor" font-size="11">查询分析 · 优化</text>
+      <text x="330" y="98" fill="currentColor" font-size="11">权限 · 事务</text>
+      <text x="330" y="116" fill="currentColor" font-size="11">日志 · 备份 · 恢复</text>
       <line x1="430" y1="84" x2="490" y2="84" stroke="currentColor" opacity=".5"/>
       <path d="M490 50 q60 -16 120 0 v70 q-60 16 -120 0z" fill="rgba(245,158,11,.14)" stroke="#F59E0B"/>
       <ellipse cx="550" cy="50" rx="60" ry="10" fill="rgba(245,158,11,.22)" stroke="#F59E0B"/>
-      <text x="550" y="92" fill="currentColor">数据库文件</text>
-    </g></svg><figcaption><b>图 4. 4 这里.</b> 应用程序不是直接访问数据库，而是通过 GDB</figcaption></figure>
+      <text x="550" y="92" fill="currentColor">💾 数据库文件</text>
+    </g></svg><figcaption><b>图 4.4</b> 应用程序不直接访问数据库，而是通过 DBMS</figcaption></figure>
 
   <h3>DBMS 的主要功能</h3>
-  <div class="table-wrap"><div class="cap">表4.3 . 企业对GMS的任务和意义</div>
-  <table><thead><tr><th>任务</th><th>作用</th><th>一个商业例子</th></tr></thead><tbody>
-    <tr><td><b>查找数据</b> （DDL） 没有</td><td>创建和修改表，字段，类型，键，限制</td><td>添加一个新的奖金卡表</td></tr>
-    <tr><td><b>数据管理</b> （DML） 没有</td><td>添加，修改和删除记录</td><td>新订单，更新价格</td></tr>
-    <tr><td><b>回答问题</b></td><td>快速查找，选，分组和计算所需的数据</td><td>10月销量最高的5个产品</td></tr>
-    <tr><td><b>确保可靠性</b></td><td>通过类型，NOT NULL，CHECK，UNIQUE，PK/FK拒绝错误的数据</td><td>负价格或不存在的客户将被拒绝</td></tr>
-    <tr><td><b>安全性和访问权限</b> （DCL） 没有</td><td>验证，授权和限制用户</td><td>收银员只能做销售，不能看工资表.</td></tr>
-    <tr><td><b>交易管理</b> （TCL） 在</td><td>执行一组操作的方法是"全部"或"没有".</td><td>汇款：除法和加法一起</td></tr>
-    <tr><td><b>管理并行访问</b></td><td>在多用户同时工作时通过阻止冲突来解决</td><td>两个买家不能同时购买最后一个手机</td></tr>
-    <tr><td><b>备份和恢复</b></td><td>记录，复制，在故障后恢复数据库</td><td>服务器关闭电源后 ，收费不会丢失</td></tr>
-    <tr><td><b>数据字典</b> （元数据）</td><td>存储数据库结构信息</td><td>查看哪个表格有什么样的列</td></tr>
+  <div class="table-wrap"><div class="cap">表 4.3 DBMS 的职能及其商业意义</div>
+  <table><thead><tr><th>任务</th><th>作用</th><th>商业实例</th></tr></thead><tbody>
+    <tr><td><b>数据定义</b>（DDL）</td><td>创建和修改表、字段、类型、键、约束</td><td>新增一张“积分卡”表</td></tr>
+    <tr><td><b>数据操纵</b>（DML）</td><td>添加、修改、删除记录</td><td>新增订单、更新价格</td></tr>
+    <tr><td><b>响应查询</b></td><td>快速查找所需数据，并排序、分组、计算</td><td>“10 月销量最高的 5 种商品”</td></tr>
+    <tr><td><b>保证完整性</b></td><td>通过类型、NOT NULL、CHECK、UNIQUE、PK/FK 拒绝错误数据</td><td>无法录入负数价格或不存在客户的订单</td></tr>
+    <tr><td><b>安全与访问权限</b>（DCL）</td><td>对用户进行身份验证，授予和限制权限</td><td>收银员只能录入销售，看不到工资表</td></tr>
+    <tr><td><b>事务管理</b>（TCL）</td><td>按“要么全部完成，要么全不执行”的方式执行一组操作</td><td>转账：扣款和入账同时完成</td></tr>
+    <tr><td><b>并发控制</b></td><td>当多个用户同时操作时，通过加锁解决冲突</td><td>两名顾客无法同时买走最后一部手机</td></tr>
+    <tr><td><b>备份与恢复</b></td><td>记录日志（log）、制作副本、故障后恢复数据库</td><td>即使服务器断电，付款记录也不会丢失</td></tr>
+    <tr><td><b>数据字典</b>（元数据）</td><td>保存有关数据库结构的信息</td><td>查看每张表有哪些列</td></tr>
   </tbody></table></div>
 
-  <h3>SQL 命令组</h3>
+  <h3>SQL 命令分类</h3>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0">检测 DDL</h4><p style="margin:0"><code>CREATE</code>, <code>ALTER</code>, <code>DROP</code> 使用结构.</p></div>
-    <div class="card"><h4 style="margin-top:0">DML 管理</h4><p style="margin:0"><code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code> 处理数据.</p></div>
-    <div class="card"><h4 style="margin-top:0">DCL 权限</h4><p style="margin:0"><code>GRANT</code>, <code>REVOKE</code> 允许谁做什么.</p></div>
-    <div class="card"><h4 style="margin-top:0">TCL  交易</h4><p style="margin:0"><code>BEGIN</code>, <code>COMMIT</code>, <code>ROLLBACK</code> 确认或撤销.</p></div>
+    <div class="card"><h4 style="margin-top:0">DDL：定义</h4><p style="margin:0"><code>CREATE</code>、<code>ALTER</code>、<code>DROP</code>：操作结构。</p></div>
+    <div class="card"><h4 style="margin-top:0">DML：操纵</h4><p style="margin:0"><code>SELECT</code>、<code>INSERT</code>、<code>UPDATE</code>、<code>DELETE</code>：操作数据。</p></div>
+    <div class="card"><h4 style="margin-top:0">DCL：权限</h4><p style="margin:0"><code>GRANT</code>、<code>REVOKE</code>：规定谁可以做什么。</p></div>
+    <div class="card"><h4 style="margin-top:0">TCL：事务</h4><p style="margin:0"><code>BEGIN</code>、<code>COMMIT</code>、<code>ROLLBACK</code>：提交或撤销。</p></div>
   </div>
-  <p>下面的窗口可以让DLL和DML协同工作：创建表，添加条目，然后进行查询. <code>INSERT</code> 负价格的 ，请观察GST如何接受它 （<code>CHECK</code> 没有限制！）.</p>
-  <div class="w-sql" data-bug data-title="DDL + DML： 创建一个数据库子" data-desc="▶ 点击执行按. 然后将最后一个INSERT的-5000替换为5000，然后重新执行." data-rows="12">
+  <p>下面的窗口中 DDL 和 DML 一起工作：先建表、添加记录，再执行查询。最后一行的<code>INSERT</code>带有负数价格，看看 DBMS 如何处理它（<code>CHECK</code>约束！）。</p>
+  <div class="w-sql" data-bug data-title="DDL + DML：创建一个小型数据库" data-desc="点击 ▶ 执行按钮。然后把最后一条 INSERT 中的 -5000 改成 5000，再次执行。" data-rows="12">
   <script type="text/plain" class="kod">
 CREATE TABLE Xodimlar (
   id INTEGER PRIMARY KEY,
@@ -981,18 +981,18 @@ INSERT INTO Xodimlar VALUES (3, 'Kamola', 'Menejer', 6000000);
 SELECT * FROM Xodimlar ORDER BY oylik DESC;
 INSERT INTO Xodimlar VALUES (4, 'Sardor', 'Sotuvchi', -5000);
   </script></div>
-  <div class="callout note"><span class="ct">请注意</span><p>错误发生时，前几行仍然是完整的. UNDOC只是拒绝了违规记录 <b>整体性</b> 这里的月数是有条件的.</p></div>
+  <div class="callout note"><span class="ct">请注意</span><p>即使出现了错误，前面的语句也已经执行完毕。DBMS 只拒绝了违反规则的那条记录，这就是<b>完整性</b>职能的实际体现。这里的工资是虚构数字。</p></div>
 
-  <h3>ACID：可靠的四个特征</h3>
-  <p>对于银行，交易所或税务系统来说，没有一个"几乎正确的"概念.</p>
+  <h3>ACID：可靠 DBMS 的四个特性</h3>
+  <p>对银行、交易所或税务系统来说，不存在“差不多正确”。处理事务的 DBMS 保证以下四个特性：</p>
   <div class="grid c2">
-    <div class="feature"><div class="ic">一个</div><h4>原子性  不分化</h4><p>交易要么完全完成，要么没有完成.</p></div>
-    <div class="feature"><div class="ic">C 类型</div><h4>一致性 一致</h4><p>交易将数据库从一个实态转移到另一个实态;保留所有规则和限制.</p></div>
-    <div class="feature"><div class="ic">第一个</div><h4>Isolation — 隔离性</h4><p>相同的交易不会看到对方的半成交.</p></div>
-    <div class="feature"><div class="ic">没有</div><h4>耐用性  稳定性</h4><p>服务器重新启动时，即使停电也会保存COMMIT结果.</p></div>
+    <div class="feature"><div class="ic">一个</div><h4>Atomicity：原子性</h4><p>事务要么完整执行，要么完全不执行，不存在转了一半的账。</p></div>
+    <div class="feature"><div class="ic">C 类型</div><h4>Consistency：一致性</h4><p>事务使数据库从一个正确状态转到另一个正确状态，所有规则和约束都保持成立。</p></div>
+    <div class="feature"><div class="ic">第一个</div><h4>Isolation — 隔离性</h4><p>并发事务看不到彼此“做了一半”的结果。</p></div>
+    <div class="feature"><div class="ic">没有</div><h4>Durability：持久性</h4><p>已经 COMMIT 的结果即使遇到断电，服务器重启后依然保留。</p></div>
   </div>
 
-  <p>现在，让我们来看一下原子的情况.这家商店向供应商转账了200万苏姆 （金额有条件）. <b>在商店账户中取消</b> 和第 <b>添加到供应商账户</b>如果服务器在他们之间停机了，会发生什么？</p>
+  <p>现在亲眼看看原子性。商店要向供应商转账 2 000 000 苏姆（金额为虚构）。转账分两步：<b>从商店账户扣款</b>和<b>向供应商账户入账</b>。如果两步之间服务器断电，会怎样？</p>
 
   <div class="card" id="m04-acid">
     <style>
@@ -1008,25 +1008,25 @@ INSERT INTO Xodimlar VALUES (4, 'Sardor', 'Sotuvchi', -5000);
       #m04-acid .m04t-msg.bad{border-color:var(--bad)} #m04-acid .m04t-msg.ok{border-color:var(--ok)}
       #m04-acid label{display:inline-flex;gap:6px;align-items:center;font-size:.9rem;margin-right:12px;cursor:pointer}
     </style>
-    <h4 style="margin-top:0">交易模拟器： 电源关闭！</h4>
+    <h4 style="margin-top:0">⚡ 事务模拟器：“停电了！”</h4>
     <div class="row">
       <span style="font-size:.9rem;color:var(--text-2)">模式：</span>
-      <label><input type="radio" name="m04t-mode" value="no" checked> 没有交易</label>
-      <label><input type="radio" name="m04t-mode" value="tx"> 在 COMMIT 中</label>
+      <label><input type="radio" name="m04t-mode" value="no" checked> 不使用事务</label>
+      <label><input type="radio" name="m04t-mode" value="tx"> 使用 BEGIN … COMMIT</label>
     </div>
     <div class="m04t-acc">
-      <div class="m04t-box m04t-a"><small>商店账户</small><b>5 000 000</b></div>
-      <div class="m04t-box m04t-b"><small>供应商账户</small><b>1 000 000</b></div>
-      <div class="m04t-box m04t-s"><small>Σ 总金额 （应该保持不变！）</small><b>6 000 000</b></div>
+      <div class="m04t-box m04t-a"><small>🏪 商店账户</small><b>5 000 000</b></div>
+      <div class="m04t-box m04t-b"><small>🚚 供应商账户</small><b>1 000 000</b></div>
+      <div class="m04t-box m04t-s"><small>Σ 资金总额（不应改变！）</small><b>6 000 000</b></div>
     </div>
     <div class="row">
-      <button class="btn sm primary m04t-1" type="button">1️ 在商店中取消200万</button>
-      <button class="btn sm m04t-2" type="button" disabled>2️ 增加2万元</button>
-      <button class="btn sm m04t-x" type="button" disabled>电线断了！</button>
+      <button class="btn sm primary m04t-1" type="button">1️⃣ 从商店扣除 200 万</button>
+      <button class="btn sm m04t-2" type="button" disabled>2️⃣ 向供应商入账 200 万</button>
+      <button class="btn sm m04t-x" type="button" disabled>⚡ 停电了！</button>
       <button class="btn sm m04t-r" type="button">↺ 重来</button>
     </div>
-    <div class="m04t-log" style="margin-top:12px">-- 记录在此处</div>
-    <div class="m04t-msg">首先在"没有交易"模式下点击第一步，然后点击"关电！" 然后在"交易"模式中重复.</div>
+    <div class="m04t-log" style="margin-top:12px">-- 日志（log）将显示在这里</div>
+    <div class="m04t-msg">先在“不使用事务”模式下点第 1 步，再点“停电了！”。然后在事务模式下重复同样的操作。</div>
   </div>
   <script>
   (function(){
@@ -1075,21 +1075,21 @@ INSERT INTO Xodimlar VALUES (4, 'Sardor', 'Sotuvchi', -5000);
   })();
   </script>
 
-  <h3>产品的特点和类型</h3>
-  <div class="table-wrap"><div class="cap">表4.4 . 标题类别</div>
-  <table><thead><tr><th>类型</th><th>示例</th><th>在哪里应用</th></tr></thead><tbody>
-    <tr><td>桌面 ，文件服务器</td><td>在 MS Access， LibreOffice 基础上</td><td>小办公室，一两个用户，学习项目</td></tr>
-    <tr><td>客户端服务器依赖</td><td>后greSQL，MySQL，MS SQL Server， Oracle 数据库</td><td>银行，商业网络，ERP，国家信息系统</td></tr>
-    <tr><td>嵌入式的</td><td>SQLite</td><td>移动应用程序，浏览器和设备; 本课的 SQL 窗口也可以在 SQLite 上运行</td></tr>
-    <tr><td>NoSQL</td><td>在 MongoDB，Redis，Cassandra 和 Neo4j 中</td><td>大型网络服务，缓存，日志，推系统</td></tr>
-    <tr><td>基于云的 （DBaaS）</td><td>云提供商提供的管理数据库</td><td>创业公司，变量负载下一个，第五讲的主题</td></tr>
+  <h3>DBMS 的特性与类型</h3>
+  <div class="table-wrap"><div class="cap">表 4.4 DBMS 的分类</div>
+  <table><thead><tr><th>类型</th><th>示例</th><th>应用场合</th></tr></thead><tbody>
+    <tr><td>桌面型（desktop）、文件服务器型</td><td>MS Access、LibreOffice Base</td><td>小型办公室、一两个用户、教学项目</td></tr>
+    <tr><td>客户端–服务器关系型</td><td>PostgreSQL、MySQL、MS SQL Server、Oracle Database</td><td>银行、连锁零售、ERP、政府信息系统</td></tr>
+    <tr><td>嵌入式（embedded）</td><td>SQLite</td><td>手机应用、浏览器、设备；本课的 SQL 窗口也运行在 SQLite 上</td></tr>
+    <tr><td>NoSQL</td><td>MongoDB、Redis、Cassandra、Neo4j</td><td>大型网络服务、缓存、日志、推荐系统</td></tr>
+    <tr><td>云数据库（DBaaS）</td><td>云服务商提供的托管数据库</td><td>初创企业、负载多变：这是下一讲（第5讲）的主题</td></tr>
   </tbody></table></div>
-  <p>经济学家在选择MBBT时应考虑： <b>许可证价格</b> （开源  PostgreSQL，MySQL，SQLite 免费;商业系统付费）， <b>排序方式</b> （随着用户和数据量的增长）， <b>可靠性</b> （ACID，备份和复制） <b>安全性</b>, <b>专家的存在</b> 和第 <b>与其他系统的集成</b> （会计，网站，移动应用程序）.</p>
+  <p>选择 DBMS 时，经济学者关注以下几点：<b>许可费用</b>（开源的 PostgreSQL、MySQL、SQLite 免费，商业系统收费）、<b>可扩展性</b>（用户和数据量增长时）、<b>可靠性</b>（ACID、备份、复制）、<b>安全性</b>、<b>能否找到专业人员</b>以及<b>与其他系统的集成</b>（会计、网站、手机应用）。</p>
 
-  <h3>三个级别的数据描述</h3>
-  <p>在ANSI/SPARC架构中，数据库有三个层次： <b>外部的</b> （每个用户可以看到自己想要的样：收银员看价格，董事看报表）， <b>概念性的</b> （整个数据库的统一逻辑结构） 和 <b>在内</b> （物理存储在磁盘上） 由于分离，即使您改变了磁盘的存储方式，应用程序和报告仍然可以使用. <b>数据的独立性</b>.</p>
+  <h3>数据描述的三个层次</h3>
+  <p>按照 ANSI/SPARC 体系结构，数据库分三个层次看待：<b>外部层</b>（每个用户看到自己需要的“视图”：收银员看价格，经理看报表）、<b>概念层</b>（整个数据库统一的逻辑结构）和<b>内部层</b>（在磁盘上的物理存储）。由于这种分离，即使改变磁盘上的存储方式，应用程序和报表仍照常运行，这就是<b>数据独立性</b>。</p>
 
-  <div class="w-quiz" data-title="你能辨认出一个任务吗？"><script type="application/json">
+  <div class="w-quiz" data-title="你能认出这是哪项职能吗？"><script type="application/json">
   [{"q":"钱柜员无法打开工资表.这是联合国的任务吗？","o":["安全和访问权限管理","备份","数据识别 （DDL）","Normallashtirish"],"a":0,"e":"权限由DCL命令 （GRANT/REVOKE） 来管理."},
    {"q":"Ikki xaridor omborda qolgan oxirgi bitta mahsulotni bir soniyada buyurtma qildi; faqat biriga sotildi. Qaysi vazifa?","o":["平行访问管理 （隔离）","Ma’lumotlar lug‘ati","Eksport","DDL"],"a":0,"e":"通过封锁机制，该银行将交易排队."},
    {"q":"<code>ALTER TABLE Mijozlar ADD email TEXT;</code> qaysi guruhga kiradi?","o":["DDL","DML","DCL","TCL"],"a":0,"e":"修改配置，使用数据检索语言."},
@@ -1099,31 +1099,31 @@ INSERT INTO Xodimlar VALUES (4, 'Sardor', 'Sotuvchi', -5000);
 
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
-  <div class="table-wrap"><table><thead><tr><th>错误观念或操作</th><th>为什么错误</th><th>正确答案</th></tr></thead><tbody>
-    <tr><td>Excel文件也是数据库，不需要MBBT</td><td>多用户，整体性，权限，没有恢复</td><td>计算系统在数据库，分析在Excel中</td></tr>
-    <tr><td>设置客户端名的初级密钥</td><td>名称重复和更改</td><td>人造钥匙 <code>id</code> 或独特的自然钥匙 （STIR）</td></tr>
-    <tr><td>一个单元格包含多个值： Choy，咖啡， Un</td><td>失败了1NF，无法查找和计算</td><td>每个产品单独的行 （连接表）</td></tr>
-    <tr><td>在每个订单中重写客户的城市和电话</td><td>过量，更新异常</td><td>客户信息 仅在客户表，订单中 <code>mijoz_id</code></td></tr>
-    <tr><td>存储作为文本： 110 000苏姆</td><td>没有SUM，排序和比较</td><td>数字类型 （INTEGER/NUMERIC），单位  在列名或文档中</td></tr>
-    <tr><td>将 MBBT 和 数据库视为一个实体</td><td>数据库 数据库， UNIX 管理程序</td><td>PostgreSQL  MBBT;存储数据库  在PostgreSQL中创建的数据库</td></tr>
-    <tr><td>在同一个服务器上备份</td><td>如果磁盘或服务器故障，副本也会丢失</td><td>存储副本在其他地方 （另一个磁盘，云）</td></tr>
+  <div class="table-wrap"><table><thead><tr><th>错误认识或做法</th><th>为什么错误</th><th>正确答案</th></tr></thead><tbody>
+    <tr><td>“Excel 文件也是数据库，不需要 DBMS”</td><td>没有多用户支持、完整性、权限和恢复功能</td><td>记账系统放在数据库里，分析在 Excel 里做</td></tr>
+    <tr><td>把客户姓名设为主键</td><td>姓名会重复，也会改变</td><td>使用人工键<code>id</code>或唯一的自然键（STIR）</td></tr>
+    <tr><td>一个单元格里放多个值：“茶, 咖啡, 面粉”</td><td>违反 1NF，无法查找和计算</td><td>每种商品单独占一行（关联表）</td></tr>
+    <tr><td>在每个订单里重复填写客户的城市和电话</td><td>数据冗余、更新异常</td><td>客户信息只放在客户表中，订单里只放<code>mijoz_id</code></td></tr>
+    <tr><td>把金额存成文本：“110 000 苏姆”</td><td>SUM、排序、比较都无法使用</td><td>使用数值类型（INTEGER/NUMERIC），单位写在列名或文档中</td></tr>
+    <tr><td>把“DBMS”和“数据库”当成一回事</td><td>数据库是数据，DBMS 是管理数据的程序</td><td>“PostgreSQL 是 DBMS；商店数据库是在 PostgreSQL 中创建的数据库”</td></tr>
+    <tr><td>把备份存放在同一台服务器上</td><td>磁盘或服务器一旦故障，备份也会一起丢失</td><td>把副本存放在别处（另一块磁盘、云端）</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="minut"><h4>// 1 分钟记住</h4><ol>
-    <li>MB 有条理的，链接数据库; MBBT 管理它们的应用程序 （PostgreSQL，MySQL，SQLite...）.</li>
-    <li>一个大表 → 过量 → 更新，删除，加法异常.</li>
-    <li>模型包括：层次结构 （树），网格式 （图表），关系型 （表 + 键），对象导向，NoSQL.</li>
-    <li>PK 注册的"护照"; FK 链接到其他表格;链接是 1：1，1：N，M：N.</li>
-    <li>设计：要求 →概念 （ER） →逻辑 （表格） →物理 （MBBT）.</li>
-    <li>操作：DDL，DML，查询，整体性，权限，交易，并行访问，备份/恢复. ACID</li>
+    <li>DB 是有组织、相互关联的数据；DBMS 是管理它们的程序（PostgreSQL、MySQL、SQLite……）。</li>
+    <li>一张大表 → 冗余 → 更新、删除、插入异常。</li>
+    <li>模型：层次（树）、网状（图）、关系（表 + 键）、面向对象、NoSQL。</li>
+    <li>PK 是记录的“身份证”；FK 是指向另一张表的链接；联系分 1:1、1:N、M:N。</li>
+    <li>设计：需求 → 概念模型（ER）→ 逻辑模型（表）→ 物理模型（DBMS）。</li>
+    <li>DBMS 的职能：DDL、DML、查询、完整性、权限、事务、并发访问、备份/恢复。ACID。</li>
   </ol></div>
   <div class="hayot">
-    <div><span class="e">💳</span><b>通过卡支付</b>每一次支付都是银行在联合国的交易. 由于核能，钱不会停留在中间.</div>
-    <div><span class="e">📦</span><b>市场游戏订单</b>客户，产品和订单 个别表; 我的订单页面 JOIN查询结果.</div>
-    <div><span class="e">🧾</span><b>税务报告</b>企业STIR是自然的初级密钥;通过它将申报，发票和付款联系起来.</div>
+    <div><span class="e">💳</span><b>刷卡支付</b>每笔支付都是银行 DBMS 中的一个事务。靠着原子性，钱不会卡在“半路上”。</div>
+    <div><span class="e">📦</span><b>电商订单</b>客户、商品和订单是各自独立的表；“我的订单”页面就是 JOIN 查询的结果。</div>
+    <div><span class="e">🧾</span><b>纳税申报</b>企业的 STIR 是自然主键，申报表、发票和付款都通过它关联起来。</div>
   </div>
   <div class="w-tf" data-title="对还是错？"><script type="application/json">
   [{"s":"SQLite 是一个数据库管理系统.","a":true,"e":"SQLite 是一个嵌入式的关系型 MBBT."},
@@ -1154,53 +1154,53 @@ INSERT INTO Xodimlar VALUES (4, 'Sardor', 'Sotuvchi', -5000);
 <section class="sec" data-toc="复习题" data-sub="问答">
   <h2>复习题</h2>
   <div class="qa-list">
-    <details class="qa"><summary>数据库和学科是什么？ 举个经济学的例子.</summary><p>目标领域 （subject field） 是一个反映数据库的真实世界部分：例如，商业企业的客户，产品，订单和付款.</p></details>
-    <details class="qa"><summary>有什么区别，信息和知识？</summary><p>数据是原始事实;信息是有意义的，经过处理的数据;知识是从信息中得出的结论和决策.</p></details>
-    <details class="qa"><summary>电子表格有什么异常？</summary><p>更新 （一个事实在多个地方，不同步变化），删除 （随着记录丢失所需的信息），添加 （无法输入不完整的数据） 的异常.</p></details>
-    <details class="qa"><summary>通过对比层次，网络和关系模型.</summary><p>层次结构：树，一个父;网络：图形，多个父;复杂的导航;关系式：表和键;SQL语言，严格的数学基础，当今的基本模型.</p></details>
-    <details class="qa"><summary>什么是NoSQL数据库的类型，它们在哪里应用？</summary><p>文件导向 （目录），关键值 （缓存，会话），列式 （分析数据），图表 （链接，欺诈分析）.</p></details>
-    <details class="qa"><summary>什么是初级密钥和外部密钥？ 链接完整性是什么？</summary><p>PK 是一个记录的唯一标识字段; FK 是另一个表中的 PK 的链接.引用整体性是，FK 必须始终指向现有记录.</p></details>
-    <details class="qa"><summary>给出1：1，1：N和M：N连接的例子.</summary><p>1：1 企业及其STIR证书; 1：N 客户及其订单; M：N 订单和产品 （通过连接表）.</p></details>
-    <details class="qa"><summary>列出数据库设计的几个阶段.</summary><p>收集需求 → 概念模型 （ER） → 逻辑模型 （表格，密钥，规范化） → 物理模型 （MBBT，类型，索引） → 填写和测试.</p></details>
-    <details class="qa"><summary>联合国的主要任务是什么？</summary><p>数据识别 （DDL），数据管理 （DML），请求执行，完整性，安全和权限 （DCL），交易 （TCL），并行访问，备份和恢复，数据字典.</p></details>
-    <details class="qa"><summary>通过汇款的例子解释 ACID 的特性.</summary><p>A 解和加，或是不算; C 总金额不变，规则保持不变; I 别人看不到中间情况; D 在经过确认的转账故障后仍然存在.</p></details>
+    <details class="qa"><summary>什么是数据库和应用领域？举一个经济方面的例子。</summary><p>DB 是关于某一领域的有组织、相互关联的数据集合。应用领域是数据库所反映的现实世界部分，例如一家商贸企业的客户、商品、订单和付款。</p></details>
+    <details class="qa"><summary>数据、信息和知识有何区别？</summary><p>数据是原始事实；信息是经过处理、有含义的数据；知识是从信息中得出的结论，也是决策的依据。</p></details>
+    <details class="qa"><summary>使用电子表格时会出现哪些异常？</summary><p>更新异常（同一事实存在多处，不能同步修改）、删除异常（删记录时连同有用信息一起丢失）、插入异常（信息不完整就无法录入）。</p></details>
+    <details class="qa"><summary>比较层次模型、网状模型和关系模型。</summary><p>层次模型是树状，只有一个父节点；网状模型是图，可有多个父节点，导航复杂；关系模型由表和键组成，使用 SQL，数学基础严格，是当今的主流模型。</p></details>
+    <details class="qa"><summary>NoSQL 数据库有哪些类型？分别用在哪里？</summary><p>文档型（商品目录）、键值型（缓存、会话）、列式（海量分析数据）、图数据库（关系、欺诈分析）。</p></details>
+    <details class="qa"><summary>什么是主键和外键？什么是参照完整性？</summary><p>PK 是唯一标识记录的字段；FK 是指向另一张表 PK 的链接。参照完整性是指 FK 必须始终指向一条存在的记录。</p></details>
+    <details class="qa"><summary>举出 1:1、1:N 和 M:N 联系的例子。</summary><p>1:1：企业与它的 STIR 登记证；1:N：客户与其订单；M:N：订单与商品（通过关联表）。</p></details>
+    <details class="qa"><summary>列举数据库设计的阶段。</summary><p>收集需求 → 概念模型（ER）→ 逻辑模型（表、键、规范化）→ 物理模型（DBMS、类型、索引）→ 填充数据并测试。</p></details>
+    <details class="qa"><summary>说出 DBMS 的主要职能。</summary><p>数据定义（DDL）、数据操纵（DML）、执行查询、完整性、安全与权限（DCL）、事务（TCL）、并发访问、备份与恢复、数据字典。</p></details>
+    <details class="qa"><summary>以转账为例解释 ACID 特性。</summary><p>A：扣款和入账同时发生或都不发生；C：资金总额不变，规则得以保持；I：其他事务看不到中间状态；D：已确认的转账在故障后依然保留。</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="自主学习" data-sub="任务">
   <h2>自主学习</h2>
-  <p>科目中的独立教育任务 （6小时）： <b>开发一个"商业企业"的数据库模型，至少创建以下表：客户;产品;员工;订单;支付. 1.确定每个表中的字段. 2.指定主键和外钥匙. 3.确定表之间的联系. 4.创建ER图. 5. 输入至少10个样本条目. 6. 设计5个数据查询请求.</b></p>
-  <p>报告后的工作 <b>根据</b> 执行 （在练习4中写出表和SQL查询）：</p>
+  <p>课程大纲中的自主学习任务（6 学时）：<b>“为一家‘商贸企业’设计数据库模型，至少创建以下表：客户；商品；员工；订单；付款。1. 确定每张表的字段。2. 标出 Primary Key 和 Foreign Key。3. 确定表与表之间的联系。4. 绘制 ER 图。5. 录入至少 10 条示例记录。6. 设计 5 条数据查询。”</b></p>
+  <p>讲座之后完成作业的<b>概念和逻辑部分</b>（表和 SQL 查询在第4次实践课上编写）：</p>
   <ol class="num-list">
-    <li>描述你想的企业在5×7句话中所涉及的领域：谁买，什么卖，谁卖，怎么得到报酬.</li>
-    <li>列出5个需要的表 （客户，产品，员工，订单，支付） 和至少1个您选择的附加表：名称，类型，限制.</li>
-    <li>在每个表格中标记PK，在连接字段中标记FK;如果有M：N连接，请添加连接表.</li>
-    <li>绘制ER图 （draw.io，Excalidraw或纸张） 并记录连接类型 （1：1， 1：N，M：N）.</li>
-    <li>给出一个例子，比较 Excel 表中的"异常"与其规范化表格.</li>
+    <li>用 5–7 句话描述你所选题目中企业的应用领域：谁购买、卖什么、谁销售、如何付款。</li>
+    <li>为要求的 5 张表（客户、商品、员工、订单、付款）以及至少 1 张结合你所选题目的附加表列出字段清单：名称、类型、约束。</li>
+    <li>在每张表中标出 PK，在关联字段上标出 FK；如果存在 M:N 联系，就添加关联表。</li>
+    <li>绘制 ER 图（用 draw.io、Excalidraw 或纸笔），并标注联系类型（1:1、1:N、M:N）。</li>
+    <li>针对你所选题目，对比展示一张带“异常”的 Excel 表示例及其规范化后的形式。</li>
   </ol>
   <div class="w-variant" data-title="个人任务：企业类型"><script type="application/json">
   ["食品商店 （社区超市） 附加表：供应商.","Dorixona — qo‘shimcha jadval: Retseptlar (dori — retsept M:N).","Kitob do‘koni — qo‘shimcha jadval: Mualliflar (kitob — muallif M:N).","Maishiy texnika do‘koni — qo‘shimcha jadval: Kafolat talonlari (1:1).","服装专柜附加表：尺寸和颜色.","建材商店附表：交付.","Mebel sexi do‘koni — qo‘shimcha jadval: Materiallar (mahsulot — material M:N).","Avtoehtiyot qismlari do‘koni — qo‘shimcha jadval: Avtomobil modellari (mos kelish M:N).","电话和配件商店附加表：IMEI序号.","花和礼品店 附加表：快递员.","办公室和教材商店 附加表：批发客户 （学校）.","在线手工艺品商店 （Telegram-shop） 附加表：匠人 （卖家）."]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
-    <tr><td>科目领域描述和表格字段完整，类型正确</td><td>1</td></tr>
-    <tr><td>确定了PK和FP，通过M：N连接表来解决</td><td>1,5</td></tr>
-    <tr><td>清晰的ER图显示了连接类型</td><td>1,5</td></tr>
-    <tr><td>异常和规范化的例子得到了充分的解释</td><td>1</td></tr>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
+    <tr><td>应用领域描述和表字段完整，类型正确</td><td>1</td></tr>
+    <tr><td>PK 和 FK 标注正确，M:N 通过关联表解决</td><td>1,5</td></tr>
+    <tr><td>ER 图清晰，标明了联系类型</td><td>1,5</td></tr>
+    <tr><td>异常与规范化的实例解释有理有据</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="小结" data-sub="总结">
   <h2>小结</h2>
   <div class="takeaways">
-    <div><b>美国</b>数据库是结构化数据，而 UNIX 是用来创建，保护和修复数据的软件.</div>
-    <div><b>Excel ≠ 基础</b>一个大表会导致多余和三种类型的异常.</div>
-    <div><b>模型</b>层次化，网络化，关系型，面向对象的，NoSQL 每个都适合自己的功能.</div>
-    <div><b>关键字</b>PK 写作中的"护照"，FC 表之间的"桥梁".</div>
-    <div><b>链接</b>1：1， 1：N，M：N; M：N 通过连接表.</div>
-    <div><b>进行设计</b>要求 → ER → 表格和规范化 → MBBT 和物理结构.</div>
-    <div><b>联合国的任务</b>DDL，DML，请求，整体权限，事务，并行访问，备份.</div>
-    <div><b>ACID</b>核能，一致性，隔离，稳定性以及财务可靠性.</div>
+    <div><b>DB 与 DBMS</b>数据库是有组织的数据；DBMS 是创建、保护和恢复数据的程序。</div>
+    <div><b>Excel ≠ 数据库</b>一张大表会导致冗余和三类异常。</div>
+    <div><b>模型</b>层次、网状、关系、面向对象、NoSQL，各适合不同任务。</div>
+    <div><b>键</b>PK 是记录的“身份证”，FK 是表之间的“桥梁”。</div>
+    <div><b>联系</b>1:1、1:N、M:N；M:N 通过关联表实现。</div>
+    <div><b>设计</b>需求 → ER → 表与规范化 → DBMS 与物理结构。</div>
+    <div><b>DBMS 职能</b>DDL、DML、查询、完整性、权限、事务、并发访问、备份。</div>
+    <div><b>ACID</b>原子性、一致性、隔离性、持久性：金融信任的保证。</div>
   </div>
 </section>
 <section class="final" id="natija">

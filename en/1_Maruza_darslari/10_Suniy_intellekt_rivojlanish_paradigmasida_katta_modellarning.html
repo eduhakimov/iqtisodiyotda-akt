@@ -621,7 +621,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/iqtisodiyotda-akt/1_Maruza_darslari/10_Suniy_intellekt_rivojlanish_paradigmasida_katta_modellarning.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/iqtisodiyotda-akt/en/1_Maruza_darslari/10_Suniy_intellekt_rivojlanish_paradigmasida_katta_modellarning.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/iqtisodiyotda-akt/ru/1_Maruza_darslari/10_Suniy_intellekt_rivojlanish_paradigmasida_katta_modellarning.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/iqtisodiyotda-akt/zh/1_Maruza_darslari/10_Suniy_intellekt_rivojlanish_paradigmasida_katta_modellarning.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/iqtisodiyotda-akt/1_Maruza_darslari/10_Suniy_intellekt_rivojlanish_paradigmasida_katta_modellarning.html">
 </head>
 <body data-prog="iakt">
-<script type="application/json" id="lesson-meta">{"id": "M10", "kind": "maruza", "num": 10, "prog": "iakt", "title": "The role of large models in the development paradigm of artificial intelligence", "lead": "A bank operator is writing a reply to a customer’s letter, an accountant is searching a 40-page contract for the key clauses, a marketer is preparing 10 versions of ad copy for Instagram. Today one technology can help with all of these — <b>large language models</b> (LLMs). In this lesson you will learn how they “think” (actually, how they predict the next word), why it was they that opened a new era in artificial intelligence, and how an economist can use them properly.", "duration": "2 academic hours (80 minutes)", "goals": ["Explain the concept of a large model and how it differs from traditional machine learning models", "Explain the idea of predicting a token, parameter, pre-training and next token with simple examples", "Explain the architecture of the transformer and the general principle of operation of the attention mechanism using a diagram", "You can tell the main stages of development of large models (2017 to present) in sequence", "you can demonstrate the technological advances of larger models (context learning, customization, multimodality, RAG, agents) in an example of economic tasks", "You get a clear, verifiable and secure prompt and you can critically evaluate the model's response."], "plan": ["Main characteristics of large models and technological development path", "Main technological achievements of large models"], "file": "10_Suniy_intellekt_rivojlanish_paradigmasida_katta_modellarning.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M10", "kind": "maruza", "num": 10, "prog": "iakt", "title": "The role of large models in the development paradigm of artificial intelligence", "lead": "A bank operator is writing a reply to a customer’s letter, an accountant is searching a 40-page contract for the key clauses, a marketer is preparing 10 versions of ad copy for Instagram. Today one technology can help with all of these — <b>large language models</b> (LLMs). In this lesson you will learn how they “think” (actually, how they predict the next word), why it was they that opened a new era in artificial intelligence, and how an economist can use them properly.", "duration": "2 academic hours (80 minutes)", "goals": ["explain the concept of a large model (foundation model) and how it differs from traditional machine learning models", "explain tokens, parameters, pre-training and the idea of predicting the next token with simple examples", "explain the general working principle of the Transformer architecture and the attention mechanism using a diagram", "name the main stages in the development of large models (from 2017 to the present) in order", "show the technological achievements of large models (in-context learning, instruction tuning, multimodality, RAG, agents) using economic tasks as examples", "write a clear, verifiable and safe prompt and critically evaluate the model’s answer"], "plan": ["The main properties of large models and the path of their technological development", "The main technological achievements of large models"], "file": "10_Suniy_intellekt_rivojlanish_paradigmasida_katta_modellarning.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">₿</span><span>Information and Communication Technologies and Systems in Economics</span></a>
@@ -648,16 +648,16 @@ code{color:var(--accent)}
     <span class="chip">:ik-kitob: <b>Lecture 10</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">📊 <b>Business cases</b> · simulators</span>
-    <span class="chip">⚡ One model, thousands of tasks</span>
+    <span class="chip">⚡ One model — thousands of tasks</span>
   </div>
   <div class="num">10</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>Explain the concept of a large model and how it differs from traditional machine learning models</li><li>Explain the idea of predicting a token, parameter, pre-training and next token with simple examples</li><li>Explain the architecture of the transformer and the general principle of operation of the attention mechanism using a diagram</li><li>You can tell the main stages of development of large models (2017 to present) in sequence</li><li>you can demonstrate the technological advances of larger models (context learning, customization, multimodality, RAG, agents) in an example of economic tasks</li><li>You get a clear, verifiable and secure prompt and you can critically evaluate the model's response.</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Main characteristics of large models and technological development path</li><li>Main technological achievements of large models</li></ol></div></div><div class="pyto"><p>The big idea today is that the Big Model isn't a database. <b>a very powerful prophet</b>. He writes down the most likely sequence so it sounds reliable, but can also be incorrect. Check each number against its source</p></div></section>
-<div class="hook"><b class="q">How can a program be both a translator, an accountant and a copywriter?</b><p>A decade ago, you had a model for each task: one to sort out spam, another to translate, and a third for credit scoring. Each of these required thousands of pre-defined examples and a separate team. Today, there's only one large model that can be summarized in one simple word: "Set the payment schedule on this contract". This is the shift in AI . <b>change of paradigm</b> Let's take a look inside.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>explain the concept of a large model (foundation model) and how it differs from traditional machine learning models</li><li>explain tokens, parameters, pre-training and the idea of predicting the next token with simple examples</li><li>explain the general working principle of the Transformer architecture and the attention mechanism using a diagram</li><li>name the main stages in the development of large models (from 2017 to the present) in order</li><li>show the technological achievements of large models (in-context learning, instruction tuning, multimodality, RAG, agents) using economic tasks as examples</li><li>write a clear, verifiable and safe prompt and critically evaluate the model’s answer</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>The main properties of large models and the path of their technological development</li><li>The main technological achievements of large models</li></ol></div></div><div class="pyto"><p>Today’s main idea: a large model is not a “knowledge base” but a <b>very powerful predictor</b>. It writes the most likely continuation — so it can also give an answer that sounds convincing but is wrong. Check every figure against its source 🪙</p></div></section>
+<div class="hook"><b class="q">How can one program be a translator, an accountant and a copywriter?</b><p>Ten years ago a separate model was trained for each task: one to filter spam, another for translation, a third for credit scoring. Each needed thousands of labelled examples and its own team. Today you simply tell one large model in plain words, “Make a table of the payment deadlines in this contract” — and it does it. This change is called a <b>paradigm shift</b> in artificial intelligence. Let us look inside.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
-  <p class="lead-p">First, try to memorize the meaning of a term and then click on it to check.</p>
+  <p class="lead-p">First try to recall the meaning of the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
    {"t":"Large model","d":"A neural network that is pre-trained on very high parameters and large amounts of data, so one model can handle many different tasks."},
@@ -675,51 +675,51 @@ code{color:var(--accent)}
 </section>
 
 <section class="sec" data-toc="Properties and path" data-sub="Topic 10.1">
-  <h2>Main characteristics of large models and technological development path</h2>
-  <p class="lead-p">In the last lesson, we saw how artificial intelligence (AI) has evolved: rule-based systems → machine learning → deep learning. Big models are the current culmination of this path. What makes them "big" and why have they changed everything?</p>
+  <h2>The main properties of large models and the path of their technological development</h2>
+  <p class="lead-p">In the previous lesson we saw the stages artificial intelligence (AI) went through: rule-based systems → machine learning → deep learning. Large models are the current peak of that path. What makes them “large”, and why did they change everything?</p>
 
-  <div class="callout def"><span class="ct">Definition</span><p><strong>Large model</strong> (large model, foundation model) A neural network model that has a very large number of parameters, is pre-trained on large and diverse data sets, and can be applied to many different tasks with additional adaptations (or no adaptations at all, only by instruction). <b>large language model</b> It's called L.L.M.</p></div>
+  <div class="callout def"><span class="ct">Definition</span><p>A <strong>large model</strong> (foundation model) is a neural network model with a very large number of parameters, pre-trained on a huge and diverse dataset and applied to many different tasks with additional adaptation (or with none at all, only through instructions). The type that works with text is called a <b>large language model</b> (LLM).</p></div>
 
-  <h3>Large in three dimensions</h3>
+  <h3>“Largeness” in three dimensions</h3>
   <div class="grid c3">
-    <div class="feature"><div class="ic">🧮</div><h4>Parameters</h4><p>So, for example, in the 2020 GPT-3 model, we're going to see a number that is adjustable inside of the model. <b>175 billion</b> Most companies don't disclose the exact size of their new models.</p></div>
-    <div class="feature"><div class="ic">📚</div><h4>Data</h4><p>There are trillions of educational web pages, books, scientific papers, software codes -- that's more tokens than any human being can read in a lifetime.</p></div>
-    <div class="feature"><div class="ic">⚡</div><h4>Computing power</h4><p>Thousands of graphics processing units (GPUs) run for weeks or months at a time, and the cost to train one large model is simply too high for only big companies.</p></div>
+    <div class="feature"><div class="ic">🧮</div><h4>Options</h4><p>Adjustable numbers inside the model. For example, GPT-3, released in 2020, had <b>175 billion</b> parameters. Most companies do not disclose the exact size of new models.</p></div>
+    <div class="feature"><div class="ic">📚</div><h4>Data</h4><p>Web pages, books, scientific articles and program code for training — trillions of tokens. No person could read such a volume in a lifetime.</p></div>
+    <div class="feature"><div class="ic">⚡</div><h4>Computing power</h4><p>Thousands of graphics processors (GPUs) work for weeks or months. Training one large model is extremely expensive, and only large companies can afford it.</p></div>
   </div>
 
-  <h3>The basic idea: predict the next token</h3>
-  <p>If you type "hello" on your phone's keyboard, it suggests the word "goodbye". <b>billions of times more powerful</b>The long, logical answer is the repetition of these steps thousands of times.</p>
+  <h3>The main idea: predicting the next token</h3>
+  <p>When you type “Assalomu…” on your phone keyboard, it suggests the word “alaykum”. A large language model works exactly the same way, only <b>billions of times more powerfully</b>: it calculates which token may continue the text and with what probability, and picks one. Then it adds the new token to the text and repeats. A long, coherent answer is that step repeated thousands of times.</p>
 
   <figure class="fig">
-    <svg viewBox="0 0 760 210" role="img" aria-label="Scheme of operation for a large language model">
+    <svg viewBox="0 0 760 210" role="img" aria-label="How a large language model works">
       <g font-family="Inter, sans-serif" font-size="13">
         <rect x="10" y="70" width="130" height="70" rx="12" style="fill:var(--surface-2);stroke:var(--accent)" stroke-width="2"/>
-        <text x="75" y="98" text-anchor="middle" style="fill:var(--text)" font-weight="700">Prompt text</text>
-        <text x="75" y="120" text-anchor="middle" style="fill:var(--text-2)" font-size="11">Dollar exchange rate today</text>
+        <text x="75" y="98" text-anchor="middle" style="fill:var(--text)" font-weight="700">Text (prompt)</text>
+        <text x="75" y="120" text-anchor="middle" style="fill:var(--text-2)" font-size="11">“The dollar rate today”</text>
         <rect x="165" y="70" width="120" height="70" rx="12" style="fill:var(--surface-2);stroke:var(--accent)" stroke-width="2"/>
-        <text x="225" y="98" text-anchor="middle" style="fill:var(--text)" font-weight="700">The Tokens</text>
+        <text x="225" y="98" text-anchor="middle" style="fill:var(--text)" font-weight="700">Tokens</text>
         <text x="225" y="120" text-anchor="middle" style="fill:var(--text-2)" font-size="11">[Dollar][ kurs][i][ bugun]</text>
         <rect x="310" y="70" width="120" height="70" rx="12" style="fill:var(--surface-2);stroke:var(--accent)" stroke-width="2"/>
         <text x="370" y="98" text-anchor="middle" style="fill:var(--text)" font-weight="700">Vectors</text>
         <text x="370" y="120" text-anchor="middle" style="fill:var(--text-2)" font-size="11">embedding: numbers</text>
         <rect x="455" y="40" width="140" height="130" rx="12" style="fill:rgba(var(--accent-rgb),.12);stroke:var(--accent)" stroke-width="2"/>
-        <text x="525" y="70" text-anchor="middle" style="fill:var(--text)" font-weight="700">The Transformer</text>
-        <text x="525" y="92" text-anchor="middle" style="fill:var(--text-2)" font-size="11">attention (attention)</text>
+        <text x="525" y="70" text-anchor="middle" style="fill:var(--text)" font-weight="700">Transformer</text>
+        <text x="525" y="92" text-anchor="middle" style="fill:var(--text-2)" font-size="11">attention</text>
         <text x="525" y="110" text-anchor="middle" style="fill:var(--text-2)" font-size="11">+ neural layers</text>
-        <text x="525" y="140" text-anchor="middle" style="fill:var(--accent)" font-size="12" font-weight="700">× N of block</text>
+        <text x="525" y="140" text-anchor="middle" style="fill:var(--accent)" font-size="12" font-weight="700">× N blocks</text>
         <rect x="620" y="70" width="130" height="70" rx="12" style="fill:var(--surface-2);stroke:var(--accent-2)" stroke-width="2"/>
         <text x="685" y="96" text-anchor="middle" style="fill:var(--text)" font-weight="700">Probabilities</text>
-        <text x="685" y="116" text-anchor="middle" style="fill:var(--text-2)" font-size="11">increased by 41%</text>
-        <text x="685" y="132" text-anchor="middle" style="fill:var(--text-2)" font-size="11">unchanged 33%</text>
+        <text x="685" y="116" text-anchor="middle" style="fill:var(--text-2)" font-size="11">“ rose” 41%</text>
+        <text x="685" y="132" text-anchor="middle" style="fill:var(--text-2)" font-size="11">“ unchanged” 33%</text>
         <g style="stroke:var(--muted)" stroke-width="2" fill="none"><path d="M140 105h20M285 105h20M430 105h20M595 105h20"/></g>
         <path d="M685 140 v40 H75 v-40" style="stroke:var(--accent-2)" stroke-width="2" fill="none" stroke-dasharray="6 5"/>
-        <text x="380" y="198" text-anchor="middle" style="fill:var(--accent-2)" font-size="12">the selected token is added to the text and the process repeats</text>
+        <text x="380" y="198" text-anchor="middle" style="fill:var(--accent-2)" font-size="12">the chosen token is added to the text and the process repeats</text>
       </g>
     </svg>
-    <figcaption><b>Figure 10.1 is shown below.</b> Large language model: text → tokens → vectors → Transformer blocks → probabilities of the next token → new token</figcaption>
+    <figcaption><b>Figure 10.1.</b> A large language model: text → tokens → vectors → Transformer blocks → next-token probabilities → new token</figcaption>
   </figure>
 
-  <p>In the simulator below, you're actually controlling this process. <b>conditional</b> But the mechanism is real: the model scores options at each step. <b>the temperature</b> And the temperature parameter determines how difficult the selection is.</p>
+  <p>In the simulator below you control this process yourself. The probabilities are <b>hypothetical</b>, for teaching purposes, but the mechanism is real: at each step the model scores the options, and the <b>temperature</b> parameter determines how “bold” the choice is.</p>
 
   <div class="card" id="m10-nt">
     <style>
@@ -737,19 +737,19 @@ code{color:var(--accent)}
       #m10-nt .m10-note{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:.93rem}
       @media (max-width:560px){#m10-nt .m10-bar{grid-template-columns:110px 1fr 48px}}
     </style>
-    <h4 style="margin-top:0">The next token simulator</h4>
+    <h4 style="margin-top:0">🎲 Next-token simulator</h4>
     <div class="m10-row"><label for="m10-nt-s">Starting text:</label>
       <select id="m10-nt-s">
-        <option value="0">The Central Bank shall set the base rate at ...</option>
-        <option value="1">Store sales compared to last month ...</option>
-        <option value="2">Reply to the customer: Dear customer, your request ...</option>
+        <option value="0">The Central Bank … the key rate</option>
+        <option value="1">Compared with last month, shop sales …</option>
+        <option value="2">Reply to a customer: Dear customer, your application …</option>
       </select></div>
     <div class="m10-ctx" aria-live="polite"></div>
     <div class="m10-row"><span>Temperature (T):</span><input type="range" min="0.1" max="2" step="0.1" value="1" aria-label="temperature"><b class="m10-tv" style="font-family:var(--f-mono)">1.0</b></div>
     <div class="m10-bars"></div>
     <div class="m10-row">
-      <button class="btn sm primary m10-samp" type="button">Select a token (sample)</button>
-      <button class="btn sm m10-greedy" type="button">Getting the Most Likely</button>
+      <button class="btn sm primary m10-samp" type="button">🎲 Pick a token (sample)</button>
+      <button class="btn sm m10-greedy" type="button">🎯 Take the most likely one</button>
       <button class="btn sm m10-reset" type="button">↺ Again</button>
     </div>
     <div class="m10-note">Lower the temperature to 0.1 and click «Pick token» several times — the result is almost always the same. Then raise it to 2.0: strange options start being chosen too.</div>
@@ -792,53 +792,53 @@ code{color:var(--accent)}
   })();
   </script>
 
-  <div class="callout info"><span class="ct">Important Conclusion</span><p>The model is not the truth. <b>the probable duration</b> In most cases, these are appropriate because the training text contains a lot of accurate information, but in rare instances (e.g., an exact number, date, article of law), the model can record a reliably audible fabric so that financial statements are kept low-key and numbers are always verified with source.</p></div>
+  <div class="callout info"><span class="ct">Key takeaway</span><p>The model writes not the “truth” but a <b>likely continuation</b>. In most cases they coincide, because correct information is common in the training texts. But for rare facts (an exact figure, a date, an article of law) the model may write invented information that sounds convincing. That is why temperature is set low for financial reports and figures are always checked against the source.</p></div>
 
-  <h3>Traditional machine learning versus the big model: what has changed?</h3>
-  <div class="table-wrap"><div class="cap">Table 10.1 - Comparison of the two approaches</div>
+  <h3>Traditional machine learning and large models: what has changed?</h3>
+  <div class="table-wrap"><div class="cap">Table 10.1. Comparing the two approaches</div>
   <table><thead><tr><th>Criterion</th><th>Traditional ML model</th><th>Large model (LLM)</th></tr></thead><tbody>
-    <tr><td>Number of tasks</td><td>One narrow task (such as credit default risk)</td><td>This is a hundred tasks: summarize, translate, classify, code, analyze.</td></tr>
-    <tr><td>Data</td><td>Marked table data: thousands millions of rows</td><td>Large undefined set of text + smaller defined references</td></tr>
-    <tr><td>Set up for a new task</td><td>Collect new data and retrain</td><td>Usually just write a prompt or fine-tune</td></tr>
-    <tr><td>Who can access</td><td>Specialist for data</td><td>The average user can also use natural language</td></tr>
-    <tr><td>Explaining the</td><td>Relatively easy (e.g., decision tree)</td><td>Very difficult The black box problem is strong</td></tr>
-    <tr><td>Cost</td><td>Relatively inexpensive, runs on a basic server</td><td>Training is expensive; running requires computing resources</td></tr>
-    <tr><td>Main risk</td><td>Network biases</td><td>Gallyutsination, secrecy, and abuse</td></tr>
+    <tr><td>Number of tasks</td><td>One narrow task (for example, the risk of loan default)</td><td>Hundreds of tasks: summarising, translation, classification, code, analysis</td></tr>
+    <tr><td>Data</td><td>Labelled tabular data: thousands to millions of rows</td><td>A huge unlabelled text collection + a smaller set of labelled instructions</td></tr>
+    <tr><td>Adapting to a new task</td><td>Collect new data and retrain</td><td>Often just writing a prompt or a small adjustment (fine-tuning)</td></tr>
+    <tr><td>Who can use it</td><td>A data specialist</td><td>An ordinary user too — in natural language</td></tr>
+    <tr><td>Explainability</td><td>Relatively easy (for example, a decision tree)</td><td>Very hard — the “black box” problem is severe</td></tr>
+    <tr><td>Cost</td><td>Relatively cheap, runs on an ordinary server</td><td>Training is very expensive; using it also needs computing resources</td></tr>
+    <tr><td>Main risk</td><td>Bias in narrow data</td><td>Hallucination, privacy, misuse</td></tr>
   </tbody></table></div>
-  <div class="callout tip"><span class="ct">Advice to an economist</span><p>The Big Model doesn't replace everything, and traditional explanatory models are often preferable to more precise numerical, rigidly regulated tasks like credit scoring, while the Big Model is stronger for work involving text, documentation, and communication.</p></div>
+  <div class="callout tip"><span class="ct">Advice for an economist</span><p>A large model does not replace everything. For exact numerical, strictly regulated tasks such as credit scoring, traditional explainable models are often preferable. A large model is strong in work involving text, documents and communication.</p></div>
 
-  <h3>Transformer and attention mechanism simple explanation</h3>
-  <p>«<b>The Bank</b> approved the loan because <b>he is</b> In Transformers, you'd say "the bank", but in the end, it would be a bank. <b>attention</b> The attention mechanism also calculates which other words in the sentence are more important for each word, and decomposes their meanings. Earlier RNAs read text verbatim sequentially and would lose their heads if it was a long text. Transformers can look at all the words simultaneously, and it's parallel to GPUs - that's what allowed us to scale it up.</p>
+  <h3>The Transformer and the “attention” mechanism — a simple explanation</h3>
+  <p>In the sentence “The <b>bank</b> approved the loan because <b>it</b> had checked the customer’s income”, what does “it” refer to? You immediately say “the bank”. The <b>attention</b> mechanism in a Transformer likewise calculates, for each word, which other words in the sentence matter more and “mixes” their meanings. Earlier architectures (RNNs) read text word by word in sequence and “forgot” the beginning of long texts. A Transformer can look at all the words at once and is computed in parallel on GPUs — this is exactly what made it possible to scale it up to huge sizes.</p>
   <div class="grid c2">
-    <div class="card"><h4 style="margin-top:0">In front: RNN</h4><p style="margin:0">Words are read sequentially → slowly, missing links in long text and difficult to parallelise.</p></div>
-    <div class="card"><h4 style="margin-top:0">Now: Transformer</h4><p style="margin:0">All words at the same time, weighted for each pair → fast, long context, easy to expand.</p></div>
+    <div class="card"><h4 style="margin-top:0">Before: RNN</h4><p style="margin:0">Words are read one by one → slow, links are lost in long texts, hard to parallelise.</p></div>
+    <div class="card"><h4 style="margin-top:0">Now: Transformer</h4><p style="margin:0">All words at once, an “attention weight” for every pair → fast, long context, easy to scale.</p></div>
   </div>
 
-  <h3>Path of technological development: main stages</h3>
-  <div class="table-wrap"><div class="cap">Table 10.2 - Path of large models (simplified chronology)</div>
+  <h3>The path of technological development: main stages</h3>
+  <div class="table-wrap"><div class="cap">Table 10.2. The path of large models (simplified timeline)</div>
   <table><thead><tr><th>Year</th><th>Event</th><th>Significance</th></tr></thead><tbody>
-    <tr><td>2013</td><td>Vectors of words (word2vec)</td><td>The meaning of words is now expressed in numbers (vectors)</td></tr>
-    <tr><td>2017</td><td>Attention Is All You Need article by Transformer</td><td>Architectural foundation of modern LLMs</td></tr>
-    <tr><td>2018</td><td>BERT (Google), GPT-1 (OpenAI) and other</td><td>The First general pre-training, then adaptation approach has been proven</td></tr>
-    <tr><td>2019–2020</td><td>GPT-2 and GPT-3 (parameter of 175 billion)</td><td>Quality has been shown to increase predictably as the model grows (scaling laws); example-based learning emerged</td></tr>
-    <tr><td>2022</td><td>Adapting to instruction and human-centered learning (HRT); ChatGPT (November)</td><td>The model became a user-directed conversationalist; the technology went public</td></tr>
-    <tr><td>2023 present</td><td>Multimodal models, open weighted models, long context, agents</td><td>Companies have started using the model on their servers.</td></tr>
+    <tr><td>2013</td><td>Word vectors (word2vec)</td><td>Word meanings began to be represented by numbers (vectors)</td></tr>
+    <tr><td>2017</td><td>The paper “Attention Is All You Need” — the Transformer</td><td>The architectural foundation of modern LLMs</td></tr>
+    <tr><td>2018</td><td>BERT (Google), GPT-1 (OpenAI)</td><td>The approach “first general pre-training, then adaptation” was proven</td></tr>
+    <tr><td>2019–2020</td><td>GPT-2, GPT-3 (175 bn parameters)</td><td>It was shown that quality improves predictably as models grow (scaling laws); learning from examples appeared</td></tr>
+    <tr><td>2022</td><td>Instruction tuning and training from human feedback (RLHF); ChatGPT (November)</td><td>The model became a conversation partner that follows the user’s instructions; the technology reached the general public</td></tr>
+    <tr><td>2023 – present</td><td>Multimodal models, open-weight models, long context, agents</td><td>Working with images, sound and documents; companies began running models on their own servers</td></tr>
   </tbody></table></div>
 
-  <div class="w-order" data-title="Put the steps in order" data-desc="Chronologically organize events in the development of large models."><script type="application/json">
+  <div class="w-order" data-title="Put the steps in order" data-desc="Put the events in the development of large models in chronological order."><script type="application/json">
   ["Vector representation of words (word2vec)","Transformer architecture proposed","BERT and GPT-1: advance training + adjustment","GPT-3: learning by example (few-shots)","ChatGPT: the chat interface is now public","Multimodal and agent systems"]
   </script></div>
 
-  <h3>Key features of large models</h3>
+  <h3>The main properties of large models</h3>
   <div class="num-list-wrap">
   <ol class="num-list">
-    <li><b>Universality is a concept .</b> One model can do many things: write letters, analyze tables, translate, code.</li>
-    <li><b>Natural language control.</b> You're given a task to do without programming, with a simple word.</li>
-    <li><b>It's learning in context.</b> If you add 2×3 samples to the prompt, the model understands the format without having to retrain.</li>
-    <li><b>Scaling effect.</b> Quality typically increases as scale, data and computation increase; some capabilities are only apparent in sufficiently large models.</li>
-    <li><b>The nature of probability.</b> The same question can have multiple answers; there is no guarantee that it will be correct.</li>
-    <li><b>Science is frozen.</b> The model doesn ' t know what happened after the date it was trained (unless a search or document is linked to it).</li>
-    <li><b>It is resource intensive.</b> It takes a lot of computing power and energy to train and operate.</li>
+    <li><b>Generality (universality).</b> One model performs many tasks: writing letters, analysing tables, translation, code.</li>
+    <li><b>Control in natural language.</b> Tasks are given in plain words, without programming.</li>
+    <li><b>In-context learning.</b> If you add 2–3 examples to the prompt, the model “picks up” the format — no retraining needed.</li>
+    <li><b>Scaling effect.</b> Quality usually rises as parameters, data and computation increase; some abilities show clearly only in sufficiently large models.</li>
+    <li><b>Probabilistic nature.</b> It may answer the same question differently; correctness is not guaranteed.</li>
+    <li><b>Knowledge is “frozen”.</b> The model does not know events after its training date (unless search or documents are connected to it).</li>
+    <li><b>Resource hunger.</b> Training and running it require great computing power and energy.</li>
   </ol>
   </div>
 
@@ -852,42 +852,42 @@ code{color:var(--accent)}
 </section>
 
 <section class="sec" data-toc="Technological achievements" data-sub="Topic 10.2">
-  <h2>Main technological achievements of large models</h2>
-  <p class="lead-p">It wasn't enough to be "big".There are a number of technological advancements that have made today's big models useful, each exemplified by an economic challenge from the lives of two start-ups: Conditional Trading LLC and Fintech Andijan.</p>
+  <h2>The main technological achievements of large models</h2>
+  <p class="lead-p">Size alone was not enough. There are a number of technological achievements that made today’s large models useful. We look at each using an economic task — from the life of the hypothetical “Vodiy Savdo” LLC and the “Fintex Andijon” startup.</p>
 
   <div class="tabs">
     <div class="tab" data-label="1. Kontekstda o‘rganish">
-      <p><b>What:</b> train a model to the new format by using multiple samples in the prompt without retrain it. <b>from zero-shot</b>, with a few samples <b>few-shot</b>.</p>
-      <p><b>Example:</b> the accountant wants to categorize his expense records. He adds 3 samples to the prompt: Fuel 450,000 Soums → Transportation , Rent 6,000,000 → Building Expenses ... The model then categorizes the remaining 200 entries in this order.</p>
+      <p><b>What:</b> teaching a model a new format through a few examples in the prompt, without retraining. A request without examples is <b>zero-shot</b>; with a few examples it is <b>few-shot</b>.</p>
+      <p><b>Example:</b> an accountant wants to sort expense records into categories. She adds 3 examples to the prompt: “Fuel — 450 000 soum → Transport”, “Rent — 6 000 000 → Premises costs”… The model sorts the remaining 200 records the same way.</p>
     </div>
     <div class="tab" data-label="2. Ko‘rsatmaga moslash">
-      <p><b>What:</b> reinforcement learning from human feedback (RLHF Reinforcement Learning from Human Feedback) based on instruction tuning in question-correct-answer pairs .</p>
-      <p><b>The result:</b> The model doesn't just continue the text, but <b>performs the task</b>And that's exactly the kind of model that banking chatbots are built on.</p>
+      <p><b>What:</b> further training a pre-trained model on “question – correct answer” pairs (instruction tuning) and reinforcing it with human ratings (RLHF — Reinforcement Learning from Human Feedback).</p>
+      <p><b>Result:</b> the model no longer just continues text but <b>carries out the task</b>, refuses dangerous requests and gives polite, structured answers. Bank chatbots are built on exactly such models.</p>
     </div>
     <div class="tab" data-label="3. Multimodallik">
-      <p><b>What:</b> It's a model that can work with text, images, screenshots of spreadsheets, PDFs and audio.</p>
-      <p><b>Example:</b> The store manager uploads a picture of the cheque from the cash register separates the model amounts and converts it into a table. The agronomist sends a photo of the field and asks about the state of the plant (the final conclusion is in the expert).</p>
+      <p><b>What:</b> one model can work with images, table screenshots, PDFs and sound as well as text.</p>
+      <p><b>Example:</b> a shop manager uploads a photo of a till receipt — the model extracts the amounts and turns them into a table. An agronomist sends a photo of a field and asks about the state of the plants (the final conclusion is for the specialist).</p>
     </div>
     <div class="tab" data-label="4. Uzun kontekst va RAG">
-      <p><b>What:</b> The model can handle very long text (hundreds of pages) in a single query. <b>RAG</b> And then, before answering the question, it searches through the company's database for relevant bits of information and passes them on to the model.</p>
-      <p><b>Example:</b> Fintech Andijan customer support connects the internal tariff and policy document via RAG, resulting in a chatbot that does not find out but instead relies on an official document to respond and link to the source.</p>
+      <p><b>What:</b> a model can take very long text (hundreds of pages) in one request. <b>RAG</b>, in turn, searches the company’s document base for relevant passages before answering and gives them to the model.</p>
+      <p><b>Example:</b> the “Fintex Andijon” customer support service connects its internal tariff and rules document through RAG. As a result, the chatbot does not “make things up” but answers on the basis of the official document and shows a link to the source.</p>
     </div>
     <div class="tab" data-label="5. Vositalar va agentlar">
-      <p><b>What:</b> The model can call external tools: a calculator, spreadsheet, search engine, company API. <b>Agents of SI</b> It says,</p>
-      <p><b>Example:</b> an agent is given the task of preparing a monthly sales report: inquires from the database → calculates → draws a diagram → writes a conclusion. Important decisions (payment, contract) still have to be confirmed by a human being.</p>
+      <p><b>What:</b> a model can call external tools: a calculator, spreadsheet, search, a company system (API). Systems that plan and carry out multi-step tasks are called <b>AI agents</b>.</p>
+      <p><b>Example:</b> an agent receives the task “prepare the monthly sales report”: it requests data from the database → calculates → draws a chart → writes a summary. Important decisions (payments, contracts) must still go through human approval.</p>
     </div>
     <div class="tab" data-label="6. Samaradorlik va ochiq modellar">
-      <p><b>What:</b> quantization (keeping the numbers smaller), distillation (transferring knowledge from a large model to a small shogird model), and open-weight models.</p>
-      <p><b>Significance:</b> A bank or a government agency can use the model on its own server instead of sending sensitive data to an external server, which is important for data security.</p>
+      <p><b>What:</b> quantisation (storing numbers more compactly), distillation (transferring knowledge from a large model to a small “student” model), open-weight models.</p>
+      <p><b>Significance:</b> a bank or government body can run a model on its own server without sending confidential information to an external one. This matters for data security.</p>
     </div>
   </div>
 
-  <div class="w-match" data-title="Achievement and economic use" data-desc="Pair each technological breakthrough with the most relevant example."><script type="application/json">
+  <div class="w-match" data-title="Achievement and economic application" data-desc="Match each technological achievement with the example that suits it best."><script type="application/json">
   [["Few-shot (learning in context)","Classification of 200 expenses based on 3 samples"],["RAG","The chatbot responds by quoting an internal tariff document"],["Multimodallik","Move sums from checksum to table"],["Agent + vositalar","Preparation of reports and diagrams from the database"],["Open weight model","A bank uses the model with confidential information on its server"]]
   </script></div>
 
-  <h3>Basic skills for working with a Prompt large model</h3>
-  <p>No matter how powerful the model, an ambiguous task is an ambiguous outcome. <b>role</b>, <b>the task</b>, <b>the context (data)</b>, <b>the audience</b>, <b>reply format</b>, <b>restrictions</b> and if necessary <b>example</b>. There is another important part of financial work <b>the requirement of inspection</b>: Use only the information provided, if not use No.</p>
+  <h3>The prompt is the key skill for working with a large model</h3>
+  <p>However powerful a model is, a vague task gives a vague result. A good prompt usually has these parts: <b>role</b>, <b>task</b>, <b>context (information)</b>, <b>audience</b>, <b>answer format</b>, <b>constraints</b> and, if needed, <b>an example</b>. Financial work has one more important part — <b>a verification requirement</b>: “use only the information given; if something is missing, write that it is missing”.</p>
 
   <div class="card" id="m10-pr">
     <style>
@@ -903,8 +903,8 @@ code{color:var(--accent)}
       #m10-pr ul.m10-fb{margin:6px 0 0;padding-left:18px;font-size:.92rem}
       #m10-pr ul.m10-fb li.ok{color:var(--ok)} #m10-pr ul.m10-fb li.no{color:var(--text-2)} #m10-pr ul.m10-fb li.bad{color:var(--bad)}
     </style>
-    <h4 style="margin-top:0">Prompt-trainer: a trade conclusion for the leader</h4>
-    <div class="m10-task"><b>The task:</b> Vadi Savdo LLC has a trading schedule for October. You want to prepare a brief summary for the director. Select the necessary pieces The prompt will be assembled and evaluated below.</div>
+    <h4 style="margin-top:0">🧑‍💼 Prompt trainer: a sales summary for a manager</h4>
+    <div class="m10-task"><b>Task:</b> there is an October sales table of “Vodiy Savdo” LLC. You want a short summary prepared for the director. Choose the parts you need — the prompt is assembled and scored below.</div>
     <div class="m10-opts"></div>
     <pre class="code m10-out"></pre>
     <div class="m10-meter"><span></span></div>
@@ -943,47 +943,47 @@ code{color:var(--accent)}
   })();
   </script>
 
-  <div class="w-trials" data-title="Predict: how will the model respond?"><script type="application/json">
+  <div class="w-trials" data-title="Predict: how will the model answer?"><script type="application/json">
   [{"t":"Item not available","task":"<p>User asks: What is Article 999 of the Code of Conduct? Short text The model isn't connected to the Internet and hasn't been given the code.</p>","predict":{"q":"What is the biggest risk?","o":["The model definitely says , \" I don ' t know . \"","Model can write texture content in a trusted tone","The model returns an error code","Download the text of the Model Code from the Internet"],"a":1},"result":"There is a high risk of hallucination.","why":"The model writes next probable token. Since there are many texts on the subject of taxation, it can fabricate a content of valuable article. Modern models often give cautious answers but no guarantees.","more":"To‘g‘ri yo‘l: rasmiy matnni lex.uz dan olib, promptga qo‘shish (RAG g‘oyasi) va javobni manba bilan solishtirish."},
    {"t":"Namuna qo‘shish","task":"<p>Prompt: «Xarajatni toifala: <i>Benzin 300 000 → Transport; Ijara 5 mln → Bino</i>. Endi: <i>Internet 250 000 → ?</i>»</p>","predict":{"q":"What is this method?","o":["Zero-shot","Few-shot (learning in context)","Fine-tuning","RLHF"],"a":1},"result":"Learning through examples in the Few-shot prompt.","why":"The model was not retrained, it only understood the format from 2 samples in the prompt and suggested a category like \"Communication Services\".","more":"The higher the quality and variety of samples, the more stable the result."},
    {"t":"The most recent course","task":"<p>Question: What is the current dollar exchange rate? Model not connected to search engine.</p>","predict":{"q":"What is the right approach?","o":["The model knows the exact current course","The model can make guesses based on old data from the time it was trained You should check the official source","The model calculates the course itself","The model is always correct because it's large."],"a":1},"result":"The course must be obtained from an official source (the website of the Central Bank).","why":"Model science is frozen at the date of training. Real-time data requires a tool (search, API) or an official source.","more":"This is a practical consequence of the fact that \"science has been frozen\"."}]
   </script></div>
 
-  <h3>Applications in the economy</h3>
+  <h3>Areas of application in the economy</h3>
   <div class="hayot">
-    <div><span class="e">🏦</span><b>The Bank</b>Assistant on the drafting of responses to customer requests, analysis of contracts and applications, internal instructions.</div>
-    <div><span class="e">📊</span><b>Accounting</b>Reading primary documents, categorizing expenses, annotations to the report with an accountant's confirmation.</div>
-    <div><span class="e">🛒</span><b>Sales and marketing</b>Grouping and analyzing product descriptions, advertising text, customer reviews.</div>
-    <div><span class="e">🏛</span><b>State services</b>Classification of citizens' appeals, answers to frequently asked questions, review of documents.</div>
+    <div><span class="e">🏦</span><b>Bank</b>Drafting replies to customer enquiries, analysing contracts and applications, an assistant for internal instructions.</div>
+    <div><span class="e">📊</span><b>Accounting</b>Reading source documents, categorising expenses, explanatory notes for reports — with an accountant’s approval.</div>
+    <div><span class="e">🛒</span><b>Sales and marketing</b>Product descriptions, advertising copy, grouping and analysing customer reviews.</div>
+    <div><span class="e">🏛</span><b>Public services</b>Categorising citizens’ appeals, answering frequent questions, drafting documents.</div>
   </div>
-  <div class="callout warn"><span class="ct">Attention</span><p>When using a larger model <b>responsibility rests with the individual</b>A report, letter or analysis prepared by a model. <b>not to be worn</b>Without verifying it, you can't make it official, send it to a client or make financial decisions based on it - which we'll talk about in more detail in the next Article 11 (SI management).</p></div>
+  <div class="callout warn"><span class="ct">Attention</span><p>When using a large model, <b>responsibility stays with the human</b>. A report, letter or analysis prepared by a model is a <b>draft</b>. It must not be turned into an official document, sent to a customer or used as the basis of a financial decision without being checked. We will discuss this in detail in the next lecture, Lecture 11 (AI governance).</p></div>
 </section>
 
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
-  <div class="table-wrap"><table><thead><tr><th>Misconception</th><th>In reality</th><th>Good Practice</th></tr></thead><tbody>
-    <tr><td>The model knows everything on the Internet</td><td>The model only learns statistical patterns from data up to the time of training.</td><td>Official source or RAG for new and accurate information</td></tr>
-    <tr><td>He wrote it with confidence so it ' s true</td><td>Audio reliability does not guarantee accuracy</td><td>Number, date and verification of articles of law</td></tr>
-    <tr><td>A bigger model is always better</td><td>A small model can be cheaper and faster for a simple task</td><td>Select by task, price, privacy</td></tr>
-    <tr><td>You need to drop all data into the prompt</td><td>Personal and commercial secrets may be leaked to external servers</td><td>Anonymized information only needed</td></tr>
-    <tr><td>LM Calculator</td><td>A language model can make mistakes in complex calculations</td><td>Perform the calculation with a spreadsheet/calculator tool</td></tr>
-    <tr><td>The model thinks and understands just like a human being</td><td>This is a controversial scientific question; in practice , it ' s considered statistically predictive .</td><td>The human critical evaluation of the result</td></tr>
+  <div class="table-wrap"><table><thead><tr><th>Misconception</th><th>In reality</th><th>Correct practice</th></tr></thead><tbody>
+    <tr><td>“The model knows everything on the Internet”</td><td>The model has only learned statistical patterns from data up to the time it was trained</td><td>For new and exact information, use an official source or RAG</td></tr>
+    <tr><td>“It wrote it confidently, so it is correct”</td><td>A confident tone does not guarantee correctness</td><td>Check figures, dates and articles of law</td></tr>
+    <tr><td>“A bigger model is always better”</td><td>For a simple task a small model may be cheaper and faster</td><td>Choose by task, price and privacy</td></tr>
+    <tr><td>“You should throw all the information into the prompt”</td><td>Personal data and trade secrets may leak to an external service</td><td>Only the necessary, anonymised information</td></tr>
+    <tr><td>“An LLM is a calculator”</td><td>A language model can make mistakes in complex calculations</td><td>Do calculations with a spreadsheet or calculator tool</td></tr>
+    <tr><td>“The model thinks and understands just like a human”</td><td>This is a scientifically debated question; in practice it is treated as a statistical predictor</td><td>A human critically evaluates the result</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="minut"><h4>// REMEMBER IN 1 MINUTE</h4><ol>
-    <li>The big model is a multi-parameter, multitasking neural network pre-trained on huge amounts of data.</li>
-    <li>The LLM predicts the next token based on probabilities; temperature choice severity.</li>
-    <li>The Transformer (2017) and the dikkat mechanism are the foundations of modern models.</li>
-    <li>Achievements: few-shot, alignment to the direction (RLHF), multimodal, long context and RAG, agents, efficiency.</li>
-    <li>A good prompt is role + task + context + format + restriction + verification request. No confidential information!</li>
+    <li>A large model is a multi-task neural network with many parameters, pre-trained on huge data.</li>
+    <li>An LLM predicts the next token from probabilities; temperature is the “boldness” of the choice.</li>
+    <li>The Transformer (2017) and the “attention” mechanism are the foundation of modern models.</li>
+    <li>Achievements: few-shot, instruction tuning (RLHF), multimodality, long context and RAG, agents, efficiency.</li>
+    <li>A good prompt: role + task + context + format + constraint + verification requirement. No confidential information!</li>
   </ol></div>
   <div class="hayot">
-    <div><span class="e">⌨️</span><b>Telephone keyboard</b>Suggesting the next word is a very small relative of LLM.</div>
-    <div><span class="e">💬</span><b>Bank account number</b>Model adapted to the specification + internal documentation (RAG).</div>
-    <div><span class="e">🧾</span><b>Scanner of checks</b>The multimodal model is a picture → table.</div>
+    <div><span class="e">⌨️</span><b>Phone keyboard</b>Suggesting the next word is a very small “relative” of an LLM.</div>
+    <div><span class="e">💬</span><b>Bank chatbot</b>An instruction-tuned model + internal documents (RAG).</div>
+    <div><span class="e">🧾</span><b>Receipt scanner</b>A multimodal model: image → table.</div>
   </div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
   [{"s":"In a few-shot approach, the model isn't retrained, but only uses patterns from the prompt.","a":true,"e":"Learning in this context: weights don't change."},
@@ -1013,50 +1013,50 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>What is the big model, and what are the three dimensions that make it big?</summary><p>A pre-trained, multifunctional neural network in big data. Greatness: number of parameters, amount of training information and computing power consumed.</p></details>
-    <details class="qa"><summary>What's the difference between a token and a parameter?</summary><p>A token is a piece of text (input/output unit) that the model runs on. The parameter is the number (weight), which can be adjusted in training within the model, and the model knowledge is stored there.</p></details>
-    <details class="qa"><summary>Why does training in advance not require a set of knowledge?</summary><p>This is because the task is to predict the next token in a text; the correct answer lies within the text itself (self-controlled learning).</p></details>
-    <details class="qa"><summary>What's the advantage of Transformer over previous RNA architectures?</summary><p>The attention mechanism looks at all of the tokens simultaneously: it handles long links well, and is parallel to the GPU, which allowed for zooming in on models.</p></details>
-    <details class="qa"><summary>Name 3 key differences between the traditional ML model and the Big Model.</summary><p>The number of tasks (single/multiple), the adaptation to a new task (retrain / prompt), the user (specialist / casual).</p></details>
-    <details class="qa"><summary>Name the four key stages in the evolution of large models.</summary><p>Transformer (2017) → BERT and GPT-1 (2018) → GPT-3 and scaling (2020) → alignment to the direction, RLHF and ChatGPT (2022) → multimodal and agent systems.</p></details>
-    <details class="qa"><summary>Give an example of the difference between a zero-shot and a few-shot.</summary><p>Zero-shot: Cost category (without sample). Few-shot: 23 Cost → Category samples are added to the prompt, from which the model learns the format.</p></details>
-    <details class="qa"><summary>How does RAG work, and why is it beneficial to the bank?</summary><p>The query is searched for relevant excerpts from internal documents and given to the model; the model relies on them to write a response.</p></details>
-    <details class="qa"><summary>What is hallucination, and how can it be prevented in economics?</summary><p>Creating false information in a confident tone. Avoid: low temperature, prompting the source (RAG), indicating if you don't know then no, independently verifying numbers.</p></details>
-    <details class="qa"><summary>Count the components of a good prompt.</summary><p>Role, function, context (information), audience, format, constraints, sample and verification requirement; excluding confidential information.</p></details>
+    <details class="qa"><summary>What is a large model and which three dimensions make it “large”?</summary><p>A multi-task neural network pre-trained on huge data. “Largeness”: the number of parameters, the volume of training data and the computing power spent.</p></details>
+    <details class="qa"><summary>What is the difference between a token and a parameter?</summary><p>A token is a piece of text the model works with (the unit of input/output). A parameter is a number (weight) inside the model that is adjusted during training; the model’s “knowledge” is stored in them.</p></details>
+    <details class="qa"><summary>Why does pre-training not require labelled data?</summary><p>Because the task is to predict the next token in a text; the correct answer is in the text itself (self-supervised learning).</p></details>
+    <details class="qa"><summary>What advantage does the Transformer have over earlier RNN architectures?</summary><p>The attention mechanism looks at all tokens at once: it captures long-range links well and is computed in parallel on GPUs, which made it possible to enlarge models.</p></details>
+    <details class="qa"><summary>Name 3 main differences between a traditional ML model and a large model.</summary><p>Number of tasks (one / many), adapting to a new task (retraining / a prompt), user (specialist / ordinary user). Also explainability and cost.</p></details>
+    <details class="qa"><summary>Name 4 main stages in the development of large models.</summary><p>Transformer (2017) → BERT and GPT-1 (2018) → GPT-3 and scaling (2020) → instruction tuning, RLHF and ChatGPT (2022) → multimodal and agent systems.</p></details>
+    <details class="qa"><summary>Explain the difference between zero-shot and few-shot with an example.</summary><p>Zero-shot: “Categorise the expense” (no examples). Few-shot: 2–3 “expense → category” examples are added to the prompt, and the model learns the format from them.</p></details>
+    <details class="qa"><summary>How does RAG work and why is it useful for a bank?</summary><p>Relevant passages from internal documents are retrieved for the query and given to the model, which writes its answer based on them. Hallucination decreases and the source can be shown.</p></details>
+    <details class="qa"><summary>What is hallucination and how can it be prevented in economic work?</summary><p>Producing false information in a confident tone. Prevention: low temperature, giving the source in the prompt (RAG), the instruction “if you do not know, say so”, checking figures independently.</p></details>
+    <details class="qa"><summary>List the parts of a good prompt.</summary><p>Role, task, context (information), audience, format, constraints, example and verification requirement; do not include confidential information.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>Independent educational task in the science program (6 hours): <b>Task: Explain the concept of a Big Model. Compare big models to traditional machine learning models. Learn about how transformer architectures work in general. Identify major technological advances in big models. Identify applications of big models in economics. Analyze the limitations of large models. Practical assignment: Develop a scenario in which an AI model is used for one economic task. Final product: An AI usage model + 68 page analytic report.</b></p>
+  <p>Independent work assignment from the course syllabus (6 hours): <b>“Task: Explain the concept of a large model. Compare large models with traditional Machine Learning models. Study the general working principle of the Transformer architecture. Identify the main technological achievements of large models. Identify areas of application of large models in the economy. Analyse the limitations of large models. Practical task: Develop a scenario for using an AI model for one economic task. Final product: an AI usage model + a 6–8 page analytical report.”</b></p>
   <ol class="num-list">
-    <li>Expand Tables 10.1 and 10.2 in your own words in the theory portion of this report (credit sources).</li>
-    <li>For the economic function of your choice <b>AI usage model</b>Build: login credentials → prompt template → model type (cloud or on-premise) → result → human verification → risks and measures</li>
-    <li>Write down at least 2 variants of the prompt (weak and enhanced) and explain their differences. If you use an AI service with conditional data only.</li>
+    <li>In the theoretical part of the report, expand Tables 10.1 and 10.2 in your own words (cite sources).</li>
+    <li>For the economic task in your variant, build an <b>AI usage model</b>: input data → prompt template → model type (cloud or on your own server) → result → human check → risks and measures.</li>
+    <li>Write at least 2 prompt variants (a weak one and an improved one) and explain the difference. If you use an AI service, use only hypothetical (made-up) data.</li>
   </ol>
-  <div class="w-variant" data-title="Individual assignment: an economic task"><script type="application/json">
+  <div class="w-variant" data-title="Individual assignment: the economic task"><script type="application/json">
   ["Commercial bank: categorization of written customer complaints and preparation of response scans.","Trading enterprise: a brief analytical conclusion for the head based on the monthly trading schedule.","Accounting: categorization of expenses in primary documents (invoices).","Marketing agency: 5 advertising texts for a new product and an A/B testing plan.","A tax advisor: a system of answering client questions that relies on official regulatory documents (RAGs).","Insurance company: extract the key information from an insurance claim.","A logistics firm: analyzing delivery complaints to identify the main problems.","Hotel: preparation of a monthly report by dividing customer reviews into positive/negative groups.","Center of state services: topic-oriented routing of citizens' appeals.","Personnel department: preparation of vacancy announcement and draft interview questions (without reduction).","Farmer's cooperative: Schedule the term and penalties in purchase agreements.","Online store: preparation of product descriptions in Uzbek and Russian languages in the same style."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
-    <tr><td>Comparison of Big Model, Transformer and traditional ML is accurate and resourceful</td><td>1</td></tr>
-    <tr><td>The AI usage model is complete: data → prompt → model → result → human review</td><td>2</td></tr>
-    <tr><td>Restrictions and risks (gallyutsination, confidentiality) identified, measures proposed</td><td>1</td></tr>
-    <tr><td>Size of the report (6 8 pages), structure and readability</td><td>1</td></tr>
+    <tr><td>The comparison of large models, the Transformer and traditional ML is correct and sourced</td><td>1</td></tr>
+    <tr><td>The AI usage model is complete: data → prompt → model → result → human check</td><td>2</td></tr>
+    <tr><td>Limitations and risks (hallucination, privacy) are identified and measures are proposed</td><td>1</td></tr>
+    <tr><td>Length of the report (6–8 pages), its structure and literacy</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>Large model</b>A multifunctional neural network pre-trained on big data.</div>
-    <div><b>The next token</b>LLM writes the probable consequence no guarantee of truth.</div>
-    <div><b>The Transformer</b>The 2017 architecture; the attention mechanism and parallel computing.</div>
-    <div><b>Changing the Paradigm</b>A separate model for each task → one base model + prompt.</div>
-    <div><b>Achievements</b>Few-shot, RLHF, multimodal, long context, RAG, agents and efficiency is what we're looking for.</div>
-    <div><b>The Prompt</b>The role, the task, the context, the format, the constraint, the requirement for verification.</div>
-    <div><b>Restrictions</b>The hallucination, the frozen knowledge, the expense, the black box.</div>
-    <div><b>Responsibility</b>The model prepares the frame; the decision and responsibility rests with the individual.</div>
+    <div><b>Large model</b>A multi-task neural network pre-trained on huge data.</div>
+    <div><b>Next token</b>An LLM writes a likely continuation — truth is not guaranteed.</div>
+    <div><b>Transformer</b>A 2017 architecture; the “attention” mechanism and parallel computing.</div>
+    <div><b>Paradigm shift</b>A separate model for each task → one foundation model + a prompt.</div>
+    <div><b>Achievements</b>Few-shot, RLHF, multimodality, long context, RAG, agents, efficiency.</div>
+    <div><b>Prompt</b>Role, task, context, format, constraint, verification requirement.</div>
+    <div><b>Limitations</b>Hallucination, frozen knowledge, cost, “black box”.</div>
+    <div><b>Responsibility</b>The model prepares a draft; the decision and responsibility rest with a human.</div>
   </div>
 </section>
 <section class="final" id="natija">

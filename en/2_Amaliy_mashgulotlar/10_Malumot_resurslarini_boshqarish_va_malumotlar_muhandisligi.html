@@ -621,7 +621,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/iqtisodiyotda-akt/2_Amaliy_mashgulotlar/10_Malumot_resurslarini_boshqarish_va_malumotlar_muhandisligi.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/iqtisodiyotda-akt/en/2_Amaliy_mashgulotlar/10_Malumot_resurslarini_boshqarish_va_malumotlar_muhandisligi.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/iqtisodiyotda-akt/ru/2_Amaliy_mashgulotlar/10_Malumot_resurslarini_boshqarish_va_malumotlar_muhandisligi.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/iqtisodiyotda-akt/zh/2_Amaliy_mashgulotlar/10_Malumot_resurslarini_boshqarish_va_malumotlar_muhandisligi.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/iqtisodiyotda-akt/2_Amaliy_mashgulotlar/10_Malumot_resurslarini_boshqarish_va_malumotlar_muhandisligi.html">
 </head>
 <body data-prog="iakt">
-<script type="application/json" id="lesson-meta">{"id": "A10", "kind": "amaliy", "num": 10, "prog": "iakt", "title": "Data resource management and data engineering", "lead": "However smart an AI model is, if you give it “dirty” data, the result will be dirty too. Today is a hands-on day: you take an <b>inventory</b> of the sales data of the fictional “Vodiy Savdo” LLC, <b>check its quality</b>, <b>clean it</b> and assemble a simple <b>ETL pipeline</b>. At the end comes the boss level: running the whole pipeline in one program.", "duration": "2 academic hours (80 minutes)", "goals": ["you can distinguish between data resources, data governance and data engineering", "you can audit the table for key data quality metrics (completeness, uniqueness, consistency, fitness, relevance, accuracy)", "You'll be able to find and clean up errors like duplicates, blanks, incorrect formats, and evaluate their impact on economic performance.", "You can create ETL (Extract Transform Load) pipeline stages with simple SQL and Python actions", "You can specify a data catalog for the enterprise and the roles of data owners (data owner, steward)"], "plan": ["Data resource management and data engineering"], "file": "10_Malumot_resurslarini_boshqarish_va_malumotlar_muhandisligi.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A10", "kind": "amaliy", "num": 10, "prog": "iakt", "title": "Managing data resources and data engineering", "lead": "However smart an AI model is, if you give it “dirty” data, the result will be dirty too. Today is a hands-on day: you take an <b>inventory</b> of the sales data of the fictional “Vodiy Savdo” LLC, <b>check its quality</b>, <b>clean it</b> and assemble a simple <b>ETL pipeline</b>. At the end comes the boss level: running the whole pipeline in one program.", "duration": "2 academic hours (80 minutes)", "goals": ["distinguish between data resources, data governance and data engineering", "audit a table against the main dimensions of data quality (completeness, uniqueness, consistency, validity, timeliness, accuracy)", "find and clean errors such as duplicates, empty values and wrong formats, and assess their effect on economic indicators", "design the stages of an ETL (Extract – Transform – Load) pipeline and carry them out with simple SQL and Python operations", "define a data catalogue and the roles of data owners (data owner, steward) for an enterprise"], "plan": ["Managing data resources and data engineering"], "file": "10_Malumot_resurslarini_boshqarish_va_malumotlar_muhandisligi.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">₿</span><span>Information and Communication Technologies and Systems in Economics</span></a>
@@ -642,7 +642,7 @@ code{color:var(--accent)}
 <main>
 <header class="hero">
   <span class="kicker">Practical class · Digital economy</span>
-  <h1>Data resource management and data engineering</h1>
+  <h1>Managing data resources and data engineering</h1>
   <p class="lead">However smart an AI model is, if you give it “dirty” data, the result will be dirty too. Today is a hands-on day: you take an <b>inventory</b> of the sales data of the fictional “Vodiy Savdo” LLC, <b>check its quality</b>, <b>clean it</b> and assemble a simple <b>ETL pipeline</b>. At the end comes the boss level: running the whole pipeline in one program.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>Practical class 10</b></span>
@@ -652,8 +652,8 @@ code{color:var(--accent)}
   </div>
   <div class="num">10</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>you can distinguish between data resources, data governance and data engineering</li><li>you can audit the table for key data quality metrics (completeness, uniqueness, consistency, fitness, relevance, accuracy)</li><li>You'll be able to find and clean up errors like duplicates, blanks, incorrect formats, and evaluate their impact on economic performance.</li><li>You can create ETL (Extract Transform Load) pipeline stages with simple SQL and Python actions</li><li>You can specify a data catalog for the enterprise and the roles of data owners (data owner, steward)</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Data resource management and data engineering</li></ol></div></div><div class="pyto"><p>Policy: <b>Measure first, then clean</b>. Record the number of entries and a key metric (such as total revenue) before and after each cleanup so you can prove what has changed</p></div></section>
-<div class="hook"><b class="q">Why did Andijon's sales double in the report?</b><p>The accountant of Wadi Savdo opened the monthly report and was amazed: Andijan's branch had a record turnover! <b>twice</b> If the AI model were to order goods for the next month based on this data, then the warehouse would be full of excess goods. Today we'll learn how to find and fix these errors.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>distinguish between data resources, data governance and data engineering</li><li>audit a table against the main dimensions of data quality (completeness, uniqueness, consistency, validity, timeliness, accuracy)</li><li>find and clean errors such as duplicates, empty values and wrong formats, and assess their effect on economic indicators</li><li>design the stages of an ETL (Extract – Transform – Load) pipeline and carry them out with simple SQL and Python operations</li><li>define a data catalogue and the roles of data owners (data owner, steward) for an enterprise</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Managing data resources and data engineering</li></ol></div></div><div class="pyto"><p>Practice rule: <b>measure first, clean afterwards</b>. Before and after each cleaning operation, note the number of records and the main indicator (for example, total revenue) — that way you can prove what changed 🪙</p></div></section>
+<div class="hook"><b class="q">Why did Andijan sales come out twice as high in the report?</b><p>The accountant of “Vodiy Savdo” opened the monthly report and was astonished: the Andijan branch's revenue was at a record high! It later turned out that when the cash register program reconnected after outages, the same receipts had been loaded <b>twice</b>, and “Andijon”, “ANDIJON” and “ andijon” had been counted as three separate regions. If an AI model had ordered next month's goods based on this data, the warehouse would have been flooded with surplus stock. Today we learn to find and fix such errors.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
@@ -673,29 +673,29 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Theory notes" data-sub="Review">
   <h2>Theory notes</h2>
-  <p>Data is like a raw material: it has to be mined, refined, processed and delivered to the consumer. AI and analytics are the last link in that chain. In practice, most of the time spent on analytics projects is actually spent preparing data.</p>
+  <p>Data is like a raw material: it must be extracted, cleaned, processed and delivered to the consumer. AI and analytics are the last link in this chain. In practice, a large share of the time in analytics projects goes precisely into preparing data.</p>
   <figure class="fig">
-    <svg viewBox="0 0 760 150" role="img" aria-label="The data lifecycle">
+    <svg viewBox="0 0 760 150" role="img" aria-label="Data life cycle">
       <g font-family="Inter, sans-serif" font-size="13" text-anchor="middle">
-        <rect x="10" y="45" width="110" height="60" rx="12" style="fill:var(--surface-2);stroke:var(--accent)" stroke-width="2"/><text x="65" y="72" style="fill:var(--text)" font-weight="700">Collection</text><text x="65" y="92" style="fill:var(--text-2)" font-size="11">the cashier, the site, 1C</text>
-        <rect x="160" y="45" width="110" height="60" rx="12" style="fill:var(--surface-2);stroke:var(--accent)" stroke-width="2"/><text x="215" y="72" style="fill:var(--text)" font-weight="700">Save</text><text x="215" y="92" style="fill:var(--text-2)" font-size="11">the base, lake</text>
-        <rect x="310" y="45" width="110" height="60" rx="12" style="fill:rgba(var(--accent-rgb),.14);stroke:var(--accent)" stroke-width="2"/><text x="365" y="72" style="fill:var(--text)" font-weight="700">Cleaning</text><text x="365" y="92" style="fill:var(--text-2)" font-size="11">quality, standard</text>
-        <rect x="460" y="45" width="110" height="60" rx="12" style="fill:var(--surface-2);stroke:var(--accent)" stroke-width="2"/><text x="515" y="72" style="fill:var(--text)" font-weight="700">Analysis and SI</text><text x="515" y="92" style="fill:var(--text-2)" font-size="11">report, model</text>
-        <rect x="610" y="45" width="140" height="60" rx="12" style="fill:var(--surface-2);stroke:var(--accent-2)" stroke-width="2"/><text x="680" y="72" style="fill:var(--text)" font-weight="700">Archiving / deleting</text><text x="680" y="92" style="fill:var(--text-2)" font-size="11">period of storage</text>
+        <rect x="10" y="45" width="110" height="60" rx="12" style="fill:var(--surface-2);stroke:var(--accent)" stroke-width="2"/><text x="65" y="72" style="fill:var(--text)" font-weight="700">Collection</text><text x="65" y="92" style="fill:var(--text-2)" font-size="11">cash register, website, 1C</text>
+        <rect x="160" y="45" width="110" height="60" rx="12" style="fill:var(--surface-2);stroke:var(--accent)" stroke-width="2"/><text x="215" y="72" style="fill:var(--text)" font-weight="700">Save</text><text x="215" y="92" style="fill:var(--text-2)" font-size="11">database, lake</text>
+        <rect x="310" y="45" width="110" height="60" rx="12" style="fill:rgba(var(--accent-rgb),.14);stroke:var(--accent)" stroke-width="2"/><text x="365" y="72" style="fill:var(--text)" font-weight="700">Cleaning</text><text x="365" y="92" style="fill:var(--text-2)" font-size="11">quality, standards</text>
+        <rect x="460" y="45" width="110" height="60" rx="12" style="fill:var(--surface-2);stroke:var(--accent)" stroke-width="2"/><text x="515" y="72" style="fill:var(--text)" font-weight="700">Analytics / AI</text><text x="515" y="92" style="fill:var(--text-2)" font-size="11">report, model</text>
+        <rect x="610" y="45" width="140" height="60" rx="12" style="fill:var(--surface-2);stroke:var(--accent-2)" stroke-width="2"/><text x="680" y="72" style="fill:var(--text)" font-weight="700">Archive / deletion</text><text x="680" y="92" style="fill:var(--text-2)" font-size="11">retention period</text>
         <g style="stroke:var(--muted)" stroke-width="2"><path d="M120 75h38M270 75h38M420 75h38M570 75h38"/></g>
-        <text x="380" y="135" style="fill:var(--accent)" font-size="12">At each stage: responsible person · right of access · quality control · security (data governance)</text>
+        <text x="380" y="135" style="fill:var(--accent)" font-size="12">At every stage: responsible person · access rights · quality control · security (data governance)</text>
       </g>
     </svg>
-    <figcaption><b>Figure 10.1 is shown below.</b> Data lifecycle and data management</figcaption>
+    <figcaption><b>Figure 10.1.</b> The data life cycle and the governance that covers it</figcaption>
   </figure>
-  <div class="table-wrap"><div class="cap">Table 10.1 - Key data quality measures</div>
-  <table><thead><tr><th>Dimension</th><th>Question</th><th>Error example</th></tr></thead><tbody>
-    <tr><td>Completeness is</td><td>Are the required values available?</td><td>Empty column of price</td></tr>
-    <tr><td>Uniqueness is</td><td>Are there any repeats?</td><td>The same check is written twice</td></tr>
-    <tr><td>Consistency</td><td>Does it say the same thing?</td><td>Andijon, ANDIJON, andyjon</td></tr>
-    <tr><td>Validity is</td><td>Does the price fit the rule?</td><td>Number of sales −5, date 31.02.2026</td></tr>
-    <tr><td>Timeliness</td><td>Is the information up to date?</td><td>Price table not updated for half a year</td></tr>
-    <tr><td>Accuracy</td><td>Does it match the truth?</td><td>The client phone belongs to someone else</td></tr>
+  <div class="table-wrap"><div class="cap">Table 10.1. Main dimensions of data quality</div>
+  <table><thead><tr><th>Size</th><th>Question</th><th>Example of an error</th></tr></thead><tbody>
+    <tr><td>Completeness</td><td>Are the required values present?</td><td>The price column is empty</td></tr>
+    <tr><td>Uniqueness</td><td>Are there no duplicates?</td><td>One receipt recorded twice</td></tr>
+    <tr><td>Consistency</td><td>Is the same thing written the same way?</td><td>“Andijon”, “ANDIJON”, “ andijon”</td></tr>
+    <tr><td>Validity</td><td>Does the value follow the rules?</td><td>Sales quantity −5, date «31.02.2026»</td></tr>
+    <tr><td>Timeliness</td><td>Is the data up to date?</td><td>The price list has not been updated for six months</td></tr>
+    <tr><td>Accuracy</td><td>Does it match reality?</td><td>The customer's phone number belongs to someone else</td></tr>
   </tbody></table></div>
   <div class="w-tf" data-title="Warm-up: 4 ideas"><script type="application/json">
   [{"s":"Repeat entries can artificially inflate the total revenue.","a":true,"e":"Each repeated sum is added to the total one more time."},
@@ -706,27 +706,27 @@ code{color:var(--accent)}
 </section>
 
 <section class="sec" data-toc="Data engineering" data-sub="Practical 10">
-  <h2>Data resource management and data engineering</h2>
-  <p class="lead-p">We'll do three sample tasks step by step: data inventory, quality audit and cleanup, ETL pipeline.</p>
+  <h2>Managing data resources and data engineering</h2>
+  <p class="lead-p">We will carry out three sample tasks step by step: data inventory, quality audit and cleaning, and an ETL pipeline. Click the “Done” buttons as you go.</p>
 
-  <h3>Model assignment 1 . Inventory (catalog) of the data</h3>
-  <p><b>Condition:</b> Identify and catalogue the information resources that Wadi Savdo (3 stores, online sales, 25 employees) has.</p>
+  <h3>Sample task 1. Data inventory (catalogue)</h3>
+  <p><b>Task:</b> Find out which data resources “Vodiy Savdo” LLC (3 shops, online sales, 25 employees) has, and draw up a catalogue of them.</p>
   <ol class="steps">
-    <li><div class="st-title">Count the sources</div><p>It is a cash register program (checks), an accounting program (invoices, wages), the website of the online store (orders, customers), Telegram-bot (addresses), a warehouse table (Excel).</p></li>
-    <li><div class="st-title">Enter metadata for each of these</div><p>Name, composition (main columns), format, refresh rate, owner, level of confidentiality.</p></li>
-    <li><div class="st-title">Select confidential</div><p><b>Public</b> (price list), <b>internal</b> (sales volume), <b>confidential</b> (customers’ phone numbers, salaries). Confidential data is not sent to AI services (lecture 11).</p></li>
-    <li><div class="st-title">Assign owners</div><p>Owner of sales data commercial director; steward sales analyst; owner of payroll chief accountant.</p></li>
+    <li><div class="st-title">List the sources</div><p>The cash register program (receipts), accounting software (invoices, payroll), the online shop website (orders, customers), a Telegram bot (inquiries), a stock spreadsheet (Excel).</p></li>
+    <li><div class="st-title">Write metadata for each</div><p>Name, contents (main columns), format, update frequency, owner, confidentiality level.</p></li>
+    <li><div class="st-title">Mark confidentiality</div><p><b>Public</b> (price list), <b>internal</b> (sales volume), <b>confidential</b> (customers’ phone numbers, salaries). Confidential data is not sent to AI services (lecture 11).</p></li>
+    <li><div class="st-title">Appoint owners</div><p>The owner of sales data is the commercial director, the steward a sales analyst; the owner of payroll data is the chief accountant.</p></li>
   </ol>
-  <div class="table-wrap"><div class="cap">Table 10.2 - Sample of the data catalog</div>
-  <table><thead><tr><th>Resource</th><th>Primary fields</th><th>Format</th><th>Updated from</th><th>Owner</th><th>Confidentiality</th></tr></thead><tbody>
-    <tr><td>Checks from Cash</td><td>date, store, product, quantity and price</td><td>Database (SQL)</td><td>Real time</td><td>Commercial director</td><td>Internal</td></tr>
-    <tr><td>The customer base</td><td>name, phone number, city, bonus card</td><td>Database (SQL)</td><td>The Daily</td><td>Head of Marketing</td><td>Confidential</td></tr>
-    <tr><td>Storage residual</td><td>product, residual, minimum reserve</td><td>Excel</td><td>Weekly</td><td>The Depository</td><td>Internal</td></tr>
-    <tr><td>Telegram appeals</td><td>date, text and response status</td><td>The text (JSON)</td><td>Real time</td><td>Customer support</td><td>Confidential</td></tr>
+  <div class="table-wrap"><div class="cap">Table 10.2. A sample data catalogue</div>
+  <table><thead><tr><th>Resource</th><th>Main fields</th><th>Format</th><th>Updates</th><th>Owner</th><th>Confidentiality</th></tr></thead><tbody>
+    <tr><td>Cash receipts</td><td>date, shop, product, quantity, price</td><td>Database (SQL)</td><td>Real time</td><td>Commercial director</td><td>Internal</td></tr>
+    <tr><td>Customer database</td><td>name, phone, city, bonus card</td><td>Database (SQL)</td><td>Daily</td><td>Head of marketing</td><td>Confidential</td></tr>
+    <tr><td>Stock balance</td><td>product, balance, minimum stock</td><td>Excel</td><td>Weekly</td><td>Warehouse keeper</td><td>Internal</td></tr>
+    <tr><td>Telegram inquiries</td><td>date, text, reply status</td><td>Text (JSON)</td><td>Real time</td><td>Customer service</td><td>Confidential</td></tr>
   </tbody></table></div>
 
-  <h3>Model assignment 2 . Quality audit and cleaning</h3>
-  <p><b>Condition:</b> There are 12 entries in the Valley Trade one-day trading chart. Identify quality problems, clean them up and <b>total revenue</b> Each button represents a single cleanup, and the sequence is also important: first standardize, then remove duplicates!</p>
+  <h3>Sample task 2. Quality audit and cleaning</h3>
+  <p><b>Task:</b> One day's sales table of “Vodiy Savdo” has 12 records. Find the quality problems, clean them and watch how the <b>total revenue</b> changes. Each button is one cleaning operation. The order matters too: standardise first, then remove duplicates!</p>
 
   <div class="card" id="a10-cl">
     <style>
@@ -746,13 +746,13 @@ code{color:var(--accent)}
       #a10-cl .a10-log{margin-top:10px;font:.84rem var(--f-mono);white-space:pre-wrap;padding:10px 12px;border-radius:12px;background:var(--surface-2);max-height:180px;overflow:auto}
       #a10-cl .a10-kpi{margin-top:8px;padding:10px 14px;border-radius:12px;border:1px dashed var(--accent);font-weight:600}
     </style>
-    <h4 style="margin-top:0">Dashboard for cleaning up data Vadiy Savdo, October 15</h4>
-    <div class="table-wrap"><table class="a10-t"><thead><tr><th>#</th><th>chek</th><th>region</th><th>product</th><th>quantity</th><th>price</th><th>amount</th></tr></thead><tbody class="a10-b"></tbody></table></div>
+    <h4 style="margin-top:0">🧹 Data cleaning dashboard — “Vodiy Savdo”, 15 October</h4>
+    <div class="table-wrap"><table class="a10-t"><thead><tr><th>#</th><th>chek</th><th>region</th><th>product</th><th>quantity</th><th>narx</th><th>amount</th></tr></thead><tbody class="a10-b"></tbody></table></div>
     <div class="a10-btn">
-      <button class="btn sm a10-a" data-a="std" type="button">1 . Standardization of territorial names</button>
-      <button class="btn sm a10-a" data-a="dup" type="button">2 . Delete the duplicates</button>
-      <button class="btn sm a10-a" data-a="nul" type="button">3 . Quarantine of records without price</button>
-      <button class="btn sm a10-a" data-a="neg" type="button">4 . Quarantine of invalid numbers</button>
+      <button class="btn sm a10-a" data-a="std" type="button">1. Standardise region names</button>
+      <button class="btn sm a10-a" data-a="dup" type="button">2. Remove duplicates</button>
+      <button class="btn sm a10-a" data-a="nul" type="button">3. Quarantine records without a price</button>
+      <button class="btn sm a10-a" data-a="neg" type="button">4. Quarantine invalid quantities</button>
       <button class="btn sm a10-rs" type="button">↺ Again</button>
     </div>
     <div class="a10-k"></div>
@@ -798,16 +798,16 @@ code{color:var(--accent)}
     reset();
   })();
   </script>
-  <div class="callout tip"><span class="ct">Concluding</span><p>How much did the total revenue decrease after clearing? This difference is the amount that was incorrectly reported to management due to flos data. Note: Report any incorrect entries immediately <b>do not delete</b>, but <b>and quarantine</b>Then you can figure out what's causing it and fix it.</p></div>
+  <div class="callout tip"><span class="ct">Draw a conclusion</span><p>By how much did total revenue fall after cleaning? This difference is the amount wrongly reported to management because of “dirty” data. Note: do not <b>delete</b> wrong records at once; move them into <b>quarantine</b> (a separate table) so that the cause can later be found and corrected.</p></div>
 
-  <h3>Model assignment 3 . ETL pipeline is simple</h3>
-  <p><b>Condition:</b> Transform text sales records (Extract) from branches into a regionally aggregated table (Load). The following Python code represents each stage of the pipeline as a separate function. Run it, then add a new row to the data.</p>
+  <h3>Sample task 3. A simple ETL pipeline</h3>
+  <p><b>Task:</b> take the text sales records received from branches (Extract), clean them (Transform) and turn them into a table summarised by region (Load). The Python code below shows each stage of the pipeline as a separate function. Run it, then try adding a new line to the data.</p>
   <ol class="steps">
-    <li><div class="st-title">Extract (extracted)</div><p>In the real world, it's either a cache database or CSV file or API.</p></li>
-    <li><div class="st-title">Transform (altering or changing)</div><p>Remove the spaces, standardize the domain name, verify quantity and price, eliminate duplicates.</p></li>
-    <li><div class="st-title">Loaded</div><p>We put the result in a repository in our case, a dictionary (area → revenue) and report it.</p></li>
+    <li><div class="st-title">Extract</div><p>We read the raw lines from the source. In real life this is a cash register database, a CSV file or an API.</p></li>
+    <li><div class="st-title">Transform</div><p>Removing extra spaces, standardising the region name, checking quantity and price, removing duplicates.</p></li>
+    <li><div class="st-title">Load</div><p>We write the result into the warehouse — in our case, a dictionary (region → revenue) — and produce a report.</p></li>
   </ol>
-  <div class="w-py" id="py-1" data-title="The ETL pipeline is Extract → Transform → Load" data-desc="Run it with ▶. Add your row to the XOM list and see how the result changes.">
+  <div class="w-py" id="py-1" data-title="ETL pipeline: Extract → Transform → Load" data-desc="Run it with ▶. Add your own line to the XOM (raw) list and watch how the result changes.">
   <script type="text/plain" class="kod">
 XOM = [
     "1001; Andijon ;Shakar;20;14000",
@@ -859,24 +859,24 @@ print("Karantinga:", rad, "ta yozuv")
 
 <section class="sec" data-toc="Independent tasks" data-sub="Practice">
   <h2>Independent tasks</h2>
-  <p class="lead-p">7 tasks in easy → difficult order. Each one is checked automatically. Table name in SQL queries <code>savdo</code>, columns: <code>check, area, quantity of product, price</code>.</p>
+  <p class="lead-p">7 tasks arranged from easy to hard. Each is checked automatically. In the SQL tasks the table is called <code>savdo</code>, with columns <code>chek, hudud, mahsulot, soni, narx</code>.</p>
 
-  <div class="w-order" data-title="1 . Assemble the ETL pipe" data-desc="Organize the steps from the cash information to the monthly report in a proper order."><script type="application/json">
+  <div class="w-order" data-title="1. Assemble the ETL pipeline" data-desc="Put in the correct order the steps from cash register data to the monthly report."><script type="application/json">
   ["Extract daily checks from the cash database","Removing spaces and standardizing domain names","Delete duplicate checks","Isolate invalid records for quarantine","Aggregation by regions and products","Load to data store","Update the dashboard and prediction model of AI"]
   </script></div>
 
-  <div class="w-match" data-title="2 . Quality size and error" data-desc="Pair each error with the quality measure it violated."><script type="application/json">
+  <div class="w-match" data-title="2. Quality dimension and error" data-desc="Match each error with the quality dimension it violates."><script type="application/json">
   [["30% free in the client phone column","To‘liqlik"],["The same order is written twice","Yagonalik"],["Tashkent city and","Izchillik"],["Tug‘ilgan yil: 2087","Yaroqlilik"],["Price list not updated for 8 months","Dolzarblik"],["Product weight is written 10 kg instead of 1 kg","Aniqlik"]]
   </script></div>
 
-  <div class="w-quiz" data-title="3 . Roles and concepts"><script type="application/json">
+  <div class="w-quiz" data-title="3. Roles and concepts"><script type="application/json">
   [{"q":"Who is the manager with business responsibility for sales data?","o":["Owner of data","Ma’lumot styuardi","Ma’lumot muhandisi","Each cashier"],"a":0,"e":"The owner approves the rules and grants access."},
    {"q":"A place where raw data in various formats (logs, images, tables) are stored in their original state?","o":["The data lake","Data warehouse","Excel shabloni","Arxiv qog‘ozlari"],"a":0,"e":"Ombor — tuzilgan va tozalangan; ko‘l — xom va xilma-xil."},
    {"q":"An expert who builds pipelines to collect and purify data?","o":["Data engineer","Employee of personnel department","Marketolog","Yurist"],"a":0,"e":"Data engineering pipelines and infrastructure."},
    {"q":"Column name, type, source, owner, update date What is it?","o":["Metama’lumot","Xom ma’lumot","Takroriy ma’lumot","Shifrlangan ma’lumot"],"a":0,"e":"The data reference is the catalog base."}]
   </script></div>
 
-  <div class="w-sql" data-title="4 . Net revenue by regions (SQL)" data-desc="Calculate the revenue (number*value) for each region only for records with a number > 0 and a value (NOT NULL). Columns: region, revenue. In alphabetical order by region">
+  <div class="w-sql" data-title="4. Clean revenue by region (SQL)" data-desc="Calculate each region's revenue (soni*narx) using only records with soni > 0 and a price present (NOT NULL). Columns: hudud, tushum. In alphabetical order of region.">
   <script type="text/plain" class="baza">
 CREATE TABLE savdo(chek INTEGER, hudud TEXT, mahsulot TEXT, soni INTEGER, narx INTEGER);
 INSERT INTO savdo VALUES (1001,'Andijon','Shakar',20,14000),(1002,'Andijon','Un',10,22000),(1003,'Namangan','Yog‘',15,26000),(1004,'Farg‘ona','Choy',30,9000),(1005,'Namangan','Guruch',25,NULL),(1006,'Andijon','Shakar',-4,14000),(1007,'Farg‘ona','Un',12,22000),(1008,'Namangan','Makaron',40,8000),(1009,'Andijon','Yog‘',0,26000);
@@ -896,7 +896,7 @@ GROUP BY hudud
 ORDER BY hudud;
   </script></div>
 
-  <div class="w-sql" data-title="5 . Locate duplicate checks (SQL)" data-desc="Find records where the same check number occurs multiple times. Columns: COUNT, in ascending order of cheque number.">
+  <div class="w-sql" data-title="5. Find duplicate receipts (SQL)" data-desc="Find the records where the same receipt number occurs several times. Columns: chek, nechta (COUNT). In ascending order of receipt number.">
   <script type="text/plain" class="baza">
 CREATE TABLE savdo(chek INTEGER, hudud TEXT, mahsulot TEXT, soni INTEGER, narx INTEGER);
 INSERT INTO savdo VALUES (1001,'Andijon','Shakar',20,14000),(1002,'Andijon','Un',10,22000),(1002,'Andijon','Un',10,22000),(1003,'Namangan','Yog‘',15,26000),(1004,'Farg‘ona','Choy',30,9000),(1004,'Farg‘ona','Choy',30,9000),(1004,'Farg‘ona','Choy',30,9000),(1005,'Namangan','Guruch',25,17000);
@@ -916,7 +916,7 @@ HAVING COUNT(*) > 1
 ORDER BY chek;
   </script></div>
 
-  <div class="w-sql" data-title="6 . Standardize the names of regions (UPDATE)" data-desc="Remove the extra spaces in the region names and bring them to the form “first letter capital, the rest lowercase” (Andijon, Namangan). Write a single UPDATE. Tip: TRIM, UPPER, LOWER, SUBSTR and || (string concatenation)." data-tekshir="SELECT DISTINCT hudud FROM savdo ORDER BY hudud">
+  <div class="w-sql" data-title="6. Standardise region names (UPDATE)" data-desc="Remove the extra spaces in the region names and bring them to the form “first letter capital, the rest lowercase” (Andijon, Namangan). Write a single UPDATE. Tip: TRIM, UPPER, LOWER, SUBSTR and || (string concatenation)." data-tekshir="SELECT DISTINCT hudud FROM savdo ORDER BY hudud">
   <script type="text/plain" class="baza">
 CREATE TABLE savdo(chek INTEGER, hudud TEXT, mahsulot TEXT, soni INTEGER, narx INTEGER);
 INSERT INTO savdo VALUES (1001,'Andijon','Shakar',20,14000),(1002,'ANDIJON','Un',10,22000),(1003,' andijon','Yog‘',5,26000),(1004,'namangan ','Choy',30,9000),(1005,'NAMANGAN','Guruch',25,17000),(1006,'Namangan','Un',8,22000);
@@ -933,7 +933,7 @@ SET hudud = UPPER(SUBSTR(TRIM(hudud), 1, 1)) || LOWER(SUBSTR(TRIM(hudud), 2));
 SELECT DISTINCT hudud FROM savdo ORDER BY hudud;
   </script></div>
 
-  <div class="w-py" id="py-2" data-title="7 . Completeness audit (Python)" data-desc="Number of entries in the first row is n, followed by n rows name;telephone;city. Count entries with at least one blank space (nothing but blanks). Output: Full: A and With blank space: B (in two rows). Code ready Enter only condition" data-stdin="4\nAli;901234567;Andijon\nVali;;Namangan\nSoli;933334455; \nGuli;911112233;Farg‘ona">
+  <div class="w-py" id="py-2" data-title="7. Completeness audit (Python)" data-desc="The first line contains the number of records n, then n lines «ism;telefon;shahar». Count the records with at least one empty field (nothing but spaces). Output: «To‘liq: A» and «Bo‘sh maydonli: B» (on two lines). The code is ready — just write the condition." data-stdin="4\nAli;901234567;Andijon\nVali;;Namangan\nSoli;933334455; \nGuli;911112233;Farg‘ona">
   <script type="text/plain" class="kod">
 n = int(input())
 toliq = 0
@@ -967,26 +967,26 @@ print("Bo‘sh maydonli:", bosh)
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td>Delete duplicates before standardization</td><td>andijon and Andijon are treated differently, the repetitions remain</td><td>First TRIM + single register, then repeated search</td></tr>
-    <tr><td>Immediately delete erroneous entries</td><td>Returns, insertion errors disappear without a trace</td><td>Determination of the quarantine schedule and cause</td></tr>
-    <tr><td>Replace a blank value with 0</td><td>Average price and revenue breakdowns</td><td>Determine if NULL is counted separately or at the source</td></tr>
-    <tr><td>Overwrite raw data</td><td>You can't go back if it is wrong</td><td>Raw copy is stored, cleaned separately</td></tr>
-    <tr><td>No owner and no policy</td><td>Each section will have its own reality</td><td>Catalogue, owner and steward appointment</td></tr>
-    <tr><td>Send confidential columns to an external server for analysis</td><td>Violation of the law and customer trust</td><td>Anonymity, minimization and permission</td></tr>
+    <tr><td>Removing duplicates before standardising</td><td>“ andijon” and “Andijon” are treated as different, so duplicates remain</td><td>First TRIM + a single letter case, then search for duplicates</td></tr>
+    <tr><td>Deleting wrong records at once</td><td>Returns and input errors disappear without trace</td><td>A quarantine table and finding the cause</td></tr>
+    <tr><td>Replacing an empty value with 0</td><td>The average price and revenue are distorted</td><td>Account for NULL separately or determine it from the source</td></tr>
+    <tr><td>Overwriting the original (raw) data</td><td>If there is an error, there is no way back</td><td>The raw copy is kept, the cleaned one separately</td></tr>
+    <tr><td>Data without an owner and rules</td><td>Each department ends up with its own “truth”</td><td>A catalogue, appointing an owner and a steward</td></tr>
+    <tr><td>Sending confidential columns to an external service for analysis</td><td>The law and customer trust are violated</td><td>Anonymisation, minimisation, permission</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="Project">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>Boss level: the full ETL pipeline for Vadiy Savdo</h3>
-    <p>Number of entries in the first row <code>n</code>, then <code>n</code> row by row: <code>hudud;mahsulot;soni;narx</code>. The pipeline should: <span class="xp">+ 50 of XP</span>:</p>
+    <h3>Boss level: a full ETL pipeline for “Vodiy Savdo”</h3>
+    <p>The first line contains the number of records <code>n</code>, then <code>n</code> lines: <code>hudud;mahsulot;soni;narx</code>. The pipeline must do the following <span class="xp">+50 XP</span>:</p>
     <ol class="num-list">
-      <li><b>Standardized:</b> Remove outer spaces on all squares; area name <code>capitalize()</code> "I was so happy to see my parents.</li>
-      <li><b>Availability:</b> If there is no number or price (<code>isdigit()</code> not), if empty or number is 0 entry <b>is rejected</b>.</li>
-      <li><b>Uniqueness:</b> the same entry (area, product, quantity, price) after standardization occurs a second time <b>repeat</b>, are not taken into account.</li>
-      <li><b>Loaded:</b> revenue (number × price) for each region the name of the region in alphabetical order, <code>Hudud: summa</code>.</li>
-      <li>Two rows at the end: <code>Rad etilgan: R</code> and <code>Takror: T</code>.</li>
+      <li><b>Standardisation:</b> remove leading and trailing spaces in all fields; the region name is <code>capitalize()</code> (Andijon, Namangan).</li>
+      <li><b>Validity:</b> if quantity or price is not a number (not <code>isdigit()</code>), is empty, or the quantity is 0, the record is <b>rejected</b>.</li>
+      <li><b>Uniqueness:</b> if a record that is identical after standardisation (region, product, quantity, price) occurs a second time, it is a <b>duplicate</b> and is not counted.</li>
+      <li><b>Loading:</b> the revenue (quantity × price) of each region, with region names in alphabetical order, as <code>Hudud: summa</code>.</li>
+      <li>Two lines at the end: <code>Rad etilgan: R</code> and <code>Takror: T</code>.</li>
     </ol>
     <div class="w-py" id="py-3" data-title="Boss: ETL pipeline" data-stdin="6\n Andijon ;Shakar;20;14000\nANDIJON;Shakar;20;14000\nNamangan;Un;10;22000\nnamangan;Yog‘;;26000\nFarg‘ona;Choy;-3;9000\nFarg‘ona;Choy;30;9000" data-rows="16">
     <script type="text/plain" class="kod">
@@ -1045,48 +1045,48 @@ print("Takror:", takror)
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>What is an information resource, and why should it be managed as an economic asset?</summary><p>It's a set of data that is valuable to an organization, and it underpins decision-making, customer engagement, and AI models; its loss or degradation can result in real financial damage.</p></details>
-    <details class="qa"><summary>What's the difference between data management and data engineering?</summary><p>Management rules, roles, quality standards, access rights (who and what).</p></details>
-    <details class="qa"><summary>Count the six dimensions of data quality.</summary><p>It's the wholeness, the oneness, the consistency, the fitness, the relevance, the precision.</p></details>
-    <details class="qa"><summary>Explain the stages of ETL with an example.</summary><p>Extract extracting checks from the cash database; Transform standardizing, separating duplicates and invalids; Load uploading to a warehouse and updating the report and model.</p></details>
-    <details class="qa"><summary>Why quarantine instead of deleting erroneous entries?</summary><p>An error can be a real event (such as a return); to identify the cause, correct it or account for it properly.</p></details>
-    <details class="qa"><summary>How does a data warehouse differ from a data lake?</summary><p>The repository is data that has been cleaned, structured and ready for analysis; the lake is raw data in various formats.</p></details>
-    <details class="qa"><summary>What metadata should the data catalog contain?</summary><p>The name, the content, the format, the source, the refresh rate, the host, the steward, the level of privacy.</p></details>
-    <details class="qa"><summary>How does the concept of "garbage in" and "garbage out" apply to AI?</summary><p>The model learns about errors and biases in the data; poor quality data will lead any intelligent model to a wrong conclusion.</p></details>
+    <details class="qa"><summary>What is a data resource and why should it be managed as an economic asset?</summary><p>A set of data valuable to the organisation. It is the basis of decisions, work with customers and AI models; its loss or poor quality causes real financial damage.</p></details>
+    <details class="qa"><summary>What is the difference between data governance and data engineering?</summary><p>Governance is rules, roles, quality standards and access rights (“what and who”). Engineering is the technical construction of pipelines and infrastructure (“how”).</p></details>
+    <details class="qa"><summary>List the six dimensions of data quality.</summary><p>Completeness, uniqueness, consistency, validity, timeliness, accuracy.</p></details>
+    <details class="qa"><summary>Explain the ETL stages with an example.</summary><p>Extract — taking receipts from the cash register database; Transform — standardising, separating duplicates and invalid records; Load — loading into the warehouse and updating the report and model.</p></details>
+    <details class="qa"><summary>Why is it recommended to quarantine wrong records instead of deleting them?</summary><p>The error may be a real event (for example, a return); the cause needs to be found so it can be corrected or accounted for properly.</p></details>
+    <details class="qa"><summary>How do a data warehouse and a data lake differ?</summary><p>A warehouse holds cleaned, structured data ready for analysis; a lake holds raw data of various formats in its original state.</p></details>
+    <details class="qa"><summary>What metadata should a data catalogue contain?</summary><p>Name, contents, format, source, update frequency, owner, steward, confidentiality level.</p></details>
+    <details class="qa"><summary>How does the principle “garbage in — garbage out” apply to AI?</summary><p>A model learns the errors and biases in the data; poor-quality data leads any clever model to wrong conclusions.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>Independent educational assignment in the science program (6 hours, 10 weeks): <b>Task: Explain the concept of a Big Model. Compare big models to traditional machine learning models. Learn about how transformer architectures work in general. Identify major technological advances in big models. Identify applications of big models in economics. Analyze the limitations of large models. Practical assignment: Develop a scenario in which an AI model is used for one economic task. Final product: An AI usage model + 68 page analytic report.</b></p>
-  <p>In this practice session , you will learn how to use AI in your scenario . <b>part of data</b>What kind of data does the model need, where do we get it from, how is it filtered and who's responsible.</p>
+  <p>The independent work assignment in the course syllabus (6 hours, week 10): <b>“Assignment: Explain the concept of a large model. Compare large models and traditional Machine Learning models. Study the general operating principle of the Transformer architecture. Identify the main technological achievements of large models. Identify the areas of application of large models in the economy. Analyse the limitations of large models. Practical task: Develop a scenario for using an AI model for one economic task. Final product: an AI usage model + a 6–8-page analytical report.”</b></p>
+  <p>For this practical class, develop the <b>data part</b> of your AI usage scenario: what data the model needs, where it comes from, how it is cleaned and who is responsible.</p>
   <ol class="num-list">
-    <li>Contains at least 5 information resources for your organization <b>the catalogue</b> salt (in the example of table 10.2).</li>
-    <li>Conduct a quality audit for the underlying resource: 6 dimensions of possible errors and verification method.</li>
-    <li>Draw an ETL pipeline diagram for the AI scenario (source → cleaning steps → repository → model) and define responsible roles.</li>
+    <li>Draw up a <b>catalogue</b> of at least 5 data resources for the organisation in your variant (following Table 10.2).</li>
+    <li>Carry out a quality audit of the main resource: possible errors by the 6 dimensions and how to check them.</li>
+    <li>Draw a diagram of the ETL pipeline for the AI scenario (source → cleaning steps → warehouse → model) and define the responsible roles.</li>
   </ol>
-  <div class="w-variant" data-title="Individual assignment: organization and role of AI"><script type="application/json">
+  <div class="w-variant" data-title="Individual task: organisation and AI task"><script type="application/json">
   ["Supermarket chains: forecasting the daily demand.","Commercial bank: automated classification of customer complaints.","An online store is a system of product recommendations.","Microfinance organization: pre-sorting of loan applications.","Pharmacy network: managing drug stocks.","Hotel: set prices according to the season.","Logistics company: predicting delivery time.","Telecom operator: identifying the risk of a customer leaving.","Farmer cooperatives: predicting yields.","Tax consulting firm: extracting information from documents.","Car dealership: predicting the demand for spare parts.","Private clinic: forecasting appointments and cancellations."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
-    <tr><td>The directory is complete: metadata, owner, privacy level</td><td>1</td></tr>
-    <tr><td>Quality audit is based on 6 dimensions</td><td>1</td></tr>
-    <tr><td>ETL pipeline layout is logical, cleaning sequence correct</td><td>2</td></tr>
-    <tr><td>Connectivity and formalization with the AI scenario</td><td>1</td></tr>
+    <tr><td>The catalogue is complete: metadata, owner, confidentiality level</td><td>1</td></tr>
+    <tr><td>The quality audit is justified across the 6 dimensions</td><td>1</td></tr>
+    <tr><td>The ETL pipeline diagram is logical and the cleaning order correct</td><td>2</td></tr>
+    <tr><td>Link to the AI scenario and presentation</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>Data is active</b>It needs to be managed, cleaned and protected like a raw material.</div>
-    <div><b>Management of the</b>The catalog, the owner, the steward, the level of confidentiality, the rules.</div>
-    <div><b>Attribute sizes</b>It's the wholeness, the oneness, the consistency, the fitness, the relevance, the precision.</div>
-    <div><b>Cleaning procedure</b>Standardize → replicate → quarantine the unfit.</div>
-    <div><b>ETL</b>Acquire → modify → upload; the raw copy is saved.</div>
-    <div><b>Effect of KPI</b>Dirty data corrupts revenue and forecasts.</div>
-    <div><b>For SI</b>It's got garbage in it, and it's got garbage out of it: the quality of the model doesn't exceed the quality of the data.</div>
+    <div><b>Data is an asset</b>Manage, clean and protect it like a raw material.</div>
+    <div><b>Governance</b>Catalogue, owner, steward, confidentiality level, rules.</div>
+    <div><b>Quality dimensions</b>Completeness, uniqueness, consistency, validity, timeliness, accuracy.</div>
+    <div><b>Cleaning order</b>Standardise → duplicates → invalid records to quarantine.</div>
+    <div><b>ETL</b>Extract → transform → load; the raw copy is kept.</div>
+    <div><b>KPI impact</b>Dirty data distorts revenue and forecasts.</div>
+    <div><b>For AI</b>Garbage in, garbage out: model quality cannot exceed data quality.</div>
   </div>
 </section>
 <section class="final" id="natija">

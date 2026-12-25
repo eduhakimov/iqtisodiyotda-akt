@@ -621,7 +621,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/iqtisodiyotda-akt/2_Amaliy_mashgulotlar/03_Tarmoqli_texnologiyalari_va_Internet_xizmatlari.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/iqtisodiyotda-akt/en/2_Amaliy_mashgulotlar/03_Tarmoqli_texnologiyalari_va_Internet_xizmatlari.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/iqtisodiyotda-akt/ru/2_Amaliy_mashgulotlar/03_Tarmoqli_texnologiyalari_va_Internet_xizmatlari.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/iqtisodiyotda-akt/zh/2_Amaliy_mashgulotlar/03_Tarmoqli_texnologiyalari_va_Internet_xizmatlari.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/iqtisodiyotda-akt/2_Amaliy_mashgulotlar/03_Tarmoqli_texnologiyalari_va_Internet_xizmatlari.html">
 </head>
 <body data-prog="iakt">
-<script type="application/json" id="lesson-meta">{"id": "A03", "kind": "amaliy", "num": 3, "prog": "iakt", "title": "网络技术与互联网服务", "lead": "今天你是办公室的“网络急救员”：用终端命令（ipconfig、ping、nslookup、tracert）检查网络，选择拓扑并计算线缆数量，确定文件上传时间，编写分析 URL 和 IP 地址的程序，并在 boss level 中编制分支机构网络的预算。", "duration": "2 个学时（80 分钟）", "goals": ["通过读取ipconfig，ping，nslookup和tracert命令的结果来识别网络问题", "您可以根据情况选择网络类型和拓 ，并计算电缆数量", "通过比特和字节的差异计算数据传输时间", "您可以编写小程序来检查URL和IPv4地址的分量", "您可以自定义互联网服务和协议", "您可以查看小企业网络设备的套餐"], "plan": ["网络技术与互联网服务"], "file": "03_Tarmoqli_texnologiyalari_va_Internet_xizmatlari.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A03", "kind": "amaliy", "num": 3, "prog": "iakt", "title": "网络技术与互联网服务", "lead": "今天你是办公室的“网络急救员”：用终端命令（ipconfig、ping、nslookup、tracert）检查网络，选择拓扑并计算线缆数量，确定文件上传时间，编写分析 URL 和 IP 地址的程序，并在 boss level 中编制分支机构网络的预算。", "duration": "2 个学时（80 分钟）", "goals": ["通过读取ipconfig、ping、nslookup、tracert命令的结果判断网络故障", "根据实际情况选择网络类型和拓扑，并计算网线数量", "考虑位与字节的区别，计算数据传输时间", "编写小程序，拆分并检查URL和IPv4地址", "将互联网服务与协议对应起来", "编制小型企业网络的设备预算"], "plan": ["网络技术与互联网服务"], "file": "03_Tarmoqli_texnologiyalari_va_Internet_xizmatlari.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">₿</span><span>经济学中的信息通信技术与系统</span></a>
@@ -646,18 +646,18 @@ code{color:var(--accent)}
   <p class="lead">今天你是办公室的“网络急救员”：用终端命令（ipconfig、ping、nslookup、tracert）检查网络，选择拓扑并计算线缆数量，确定文件上传时间，编写分析 URL 和 IP 地址的程序，并在 boss level 中编制分支机构网络的预算。</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>实践课 3</b></span>
-    <span class="chip">⏱ <b>2 学时（80 分钟）</b></span>
+    <span class="chip">⏱ <b>2学时（80分钟）</b></span>
     <span class="chip">📊 <b>商业案例</b> · 模拟器</span>
-    <span class="chip">⚡ 先查网络，再计算</span>
+    <span class="chip">⚡ 先查网络，再做计算</span>
   </div>
   <div class="num">03</div>
 </header>
-<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将…</h4><ul class="clean"><li>通过读取ipconfig，ping，nslookup和tracert命令的结果来识别网络问题</li><li>您可以根据情况选择网络类型和拓 ，并计算电缆数量</li><li>通过比特和字节的差异计算数据传输时间</li><li>您可以编写小程序来检查URL和IPv4地址的分量</li><li>您可以自定义互联网服务和协议</li><li>您可以查看小企业网络设备的套餐</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>网络技术与互联网服务</li></ol></div></div><div class="pyto"><p>如果网络失效，请不要惊慌. <b>从下到上</b> 检查：有线/Wi-Fi连接 → 有IP地址 （ipconfig） → 网关响应 （ping） → 域名转换为IP （nslookup） → 在哪里有断路 （tracert）.</p></div></section>
-<div class="hook"><b class="q">互联网不起作用！ 但实际上是什么问题？</b><p>在办公室里，会计师抱怨他们无法发送税务报告. 原因是Wi-Fi，路由器，服务提供商，DNS还是网站本身？ 一个经验丰富的专家只需两分钟就能用几个命令找到答案. 今天我们将学习这项技能以及与网络相关的经济计算.</p></div>
+<section class="sec" data-toc="目标与计划" data-no="★"><h2>课程目标与计划</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">学完本课后，你将能够…</h4><ul class="clean"><li>通过读取ipconfig、ping、nslookup、tracert命令的结果判断网络故障</li><li>根据实际情况选择网络类型和拓扑，并计算网线数量</li><li>考虑位与字节的区别，计算数据传输时间</li><li>编写小程序，拆分并检查URL和IPv4地址</li><li>将互联网服务与协议对应起来</li><li>编制小型企业网络的设备预算</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">计划（依据课程大纲）</h4><ol class="plan"><li>网络技术与互联网服务</li></ol></div></div><div class="pyto"><p>网络不通时别慌，<b>自下而上</b>排查：网线/Wi‑Fi是否连上 → 有没有IP地址（ipconfig） → 网关是否响应（ping） → 域名能否解析成IP（nslookup） → 路径在哪里中断（tracert）。</p></div></section>
+<div class="hook"><b class="q">“上不了网了！”——可到底是什么不通？</b><p>办公室的会计抱怨：税务报表发不出去。问题出在Wi‑Fi、路由器、网络运营商、DNS，还是网站本身？有经验的技术员用几条命令2分钟就能找到答案。今天我们就来学这项技能，以及与网络有关的经济计算。</p></div>
 
 <section class="sec" data-toc="关键术语" data-sub="术语表">
   <h2>关键术语</h2>
-  <div class="w-flip" data-title="8个术语"><script type="application/json">
+  <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"ipconfig","d":"Windows 命令：显示计算机的 IP 地址，网络口罩和主门 （在 Linux/macOS 上是 <code>ip addr</code> / <code>ifconfig</code>)."},
    {"t":"ping","d":"它会发送一个小请求给鱼，然后检查它是否回复了以及时间 （ms） 是多少."},
@@ -673,16 +673,16 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="理论提示" data-sub="复习">
   <h2>理论提示</h2>
-  <div class="table-wrap"><div class="cap">表3.1 实践需要的公式和事实</div>
-  <table><thead><tr><th>是什么？</th><th>规则</th><th>示例</th></tr></thead><tbody>
-    <tr><td>连接时间</td><td><code>t = hajm(MB) × 8 / tezlik(Mbit/s)</code></td><td>800 MB， 100 Mbit/s → 64 秒</td></tr>
-    <tr><td>线缆数量</td><td>星： n; 轮子： n-1 分段; 环： n; 网格： n（n−1）/2</td><td>网格，6个节点 → 15</td></tr>
-    <tr><td>IPv4 地址</td><td>4个数字，每个数点为0255</td><td><code>192.168.1.37</code></td></tr>
-    <tr><td>个性化范围</td><td>10.0.0.0–10.255.255.255; 172.16.0.0–172.31.255.255; 192.168.0.0–192.168.255.255</td><td>办公室内计算机</td></tr>
-    <tr><td>URL 的结构</td><td><code>protokol://domen/yo‘l?parametrlar#fragment</code></td><td><code>https://www.example.uz/katalog?narx=max</code></td></tr>
+  <div class="table-wrap"><div class="cap">表3.1 本次实践所需的公式和知识点</div>
+  <table><thead><tr><th>内容</th><th>规则</th><th>示例</th></tr></thead><tbody>
+    <tr><td>传输时间</td><td><code>t = hajm(MB) × 8 / tezlik(Mbit/s)</code></td><td>800 MB、100 Mbit/s → 64 s</td></tr>
+    <tr><td>网线数量</td><td>星形：n；总线形：n − 1段；环形：n；网状（mesh）：n(n−1)/2</td><td>mesh，6个节点 → 15</td></tr>
+    <tr><td>IPv4地址</td><td>4个数字，每个0–255，用点分隔</td><td><code>192.168.1.37</code></td></tr>
+    <tr><td>私有地址段</td><td>10.0.0.0–10.255.255.255; 172.16.0.0–172.31.255.255; 192.168.0.0–192.168.255.255</td><td>办公室内部的电脑</td></tr>
+    <tr><td>URL结构</td><td><code>protokol://domen/yo‘l?parametrlar#fragment</code></td><td><code>https://www.example.uz/katalog?narx=max</code></td></tr>
   </tbody></table></div>
-  <div class="callout info"><span class="ct">你知道吗？</span><p>一个IPv4地址是32位，从理论上讲就是2位.<sup>32</sup> 由于连接到互联网的设备数量已经超过了这个数字，所以有两种解决方案：在办公室里 <b>个人地址</b> 通过路由器传输到一个公共地址 （NAT），以及128位 <b>在IPv6</b> 它们的地址 （如 <code>2001:db8::1</code>因此 ，您可以在ipconfig中看到 <code>192.168.1.37</code> 您的位置不是在网上.</p></div>
-  <div class="callout tip"><span class="ct">对于经济学家</span><p>对于行业企业 <b>基础设施成本</b>在计划时，除了设备的成本外，还要考虑：安装和配置费用，每月互联网费用，备份通道，服务和安全工具. 今天的boss level正是这样一个简化模型.</p></div>
+  <div class="callout info"><span class="ct">你知道吗？</span><p>IPv4地址由32位组成，理论上共有2<sup>32</sup> ≈ 43亿个地址。由于联网设备数量早已远超此数，于是采用两种办法：办公室内部使用<b>私有地址</b>，由路由器将其“隐藏”在一个公网地址之后（NAT）；以及使用128位的<b>IPv6</b>地址（例如<code>2001:db8::1</code>）。因此，你在ipconfig中看到的<code>192.168.1.37</code>并不是你在互联网上的“外部”地址。</p></div>
+  <div class="callout tip"><span class="ct">经济学者须知</span><p>对企业来说，网络是一项<b>基础设施支出</b>。做规划时，预算里除了设备价格，还要列入安装调试、每月网费、备用线路、维护和安全工具。今天的boss level正是这种预算的简化模型。</p></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
   [{"s":"<code>192.168.5.20</code> — xususiy (lokal) IP-manzil.","a":true,"e":"192.168.x.x diapazoni xususiy tarmoqlar uchun ajratilgan."},
    {"s":"<code>300.10.1.1</code> — to‘g‘ri IPv4 manzil.","a":false,"e":"每个数字都必须在0255之间，300是不可能的."},
@@ -691,18 +691,18 @@ code{color:var(--accent)}
   </script></div>
 </section>
 
-<section class="sec" data-toc="网络操作" data-sub="实践课 3">
+<section class="sec" data-toc="网络实践" data-sub="实践课 3">
   <h2>网络技术与互联网服务</h2>
-  <p class="lead-p">在典型的任务中，我们将使用终端命令来识别有条件的办公网络.然后是8个独立任务和boss level.</p>
+  <p class="lead-p">在示范任务中，我们用终端命令为一个假设的办公网络“把脉”。然后是8道自主练习和boss level。</p>
 
-  <h3>模拟任务. 办公网络故障 诊断</h3>
-  <p><b>情况 （有条件）：</b> 在商业公司的办公室，电脑连接到Wi-Fi. 公司网站 <code>example.uz</code> 现在正在打开，但仓库的 <code>ombor.lan</code> 无法连接到服务器上的表格. 以下是 <b>终端训练器</b>执行任务 （输入命令并点击Enter; <code>help</code> 命令列表）</p>
+  <h3>示范任务：“办公网络不通了”——故障诊断</h3>
+  <p><b>情境（假设）：</b>一家贸易公司办公室的电脑连着Wi‑Fi。公司网站<code>example.uz</code>能打开，却连不上仓库服务器<code>ombor.lan</code>上的表格。请在下面的<b>终端模拟器</b>中完成任务（输入命令后按Enter；<code>help</code>可列出命令）。</p>
   <ol class="steps">
-    <li><div class="st-title">查看您的位置</div><p><code>ipconfig</code> IPv4 地址，掩码和 <b>默认网关</b> 你看一下这个排列.</p></li>
-    <li><div class="st-title">检查门口</div><p><code>ping 192.168.1.1</code> 答案在路由器和计算机之间的通讯中.</p></li>
-    <li><div class="st-title">是否可以使用DNS？</div><p><code>nslookup example.uz</code> 域名正在转换为IP地址吗？</p></li>
-    <li><div class="st-title">在外部网站上 ping</div><p><code>ping example.uz</code> 和第 <code>tracert example.uz</code> 路有多少次跳？</p></li>
-    <li><div class="st-title">检查问题服务器</div><p><code>ping ombor.lan</code> 如果出现了"请求时间过去了"，则服务器开启或已断网. 总结：不是互联网，而是仓库服务器有问题，请打电话给存储器并检查服务器和线缆.</p></li>
+    <li><div class="st-title">查明本机地址</div><p><code>ipconfig</code>——留意IPv4地址、子网掩码和<b>Default Gateway</b>（网关）一行。</p></li>
+    <li><div class="st-title">检查网关</div><p><code>ping 192.168.1.1</code>——收到回应说明电脑与路由器之间的连接正常。</p></li>
+    <li><div class="st-title">DNS是否正常？</div><p><code>nslookup example.uz</code>——域名能否解析为IP地址？</p></li>
+    <li><div class="st-title">Ping外部网站</div><p><code>ping example.uz</code>和<code>tracert example.uz</code>——路径由多少“跳”（hop）组成？</p></li>
+    <li><div class="st-title">检查出问题的服务器</div><p><code>ping ombor.lan</code>——如果出现“Request timed out”，说明服务器已关机或断网。结论：问题不在互联网，而在仓库服务器本身——应打电话给仓库管理员，请他检查服务器和网线。</p></li>
   </ol>
   <div class="card" id="a03-term">
     <style>
@@ -717,9 +717,9 @@ code{color:var(--accent)}
       #a03-term .a03-m li.ok{border-left-color:var(--ok)}
       #a03-term .a03-m li.ok:before{content:"✓ ";color:var(--ok);font-weight:700}
     </style>
-    <h4 style="margin-top:0">终端训练器 （简化的Windows命令）</h4>
+    <h4 style="margin-top:0">🖥 终端模拟器（Windows命令，简化版）</h4>
     <div class="a03-sc" aria-live="polite"></div>
-    <div class="a03-in"><span style="font:600 .85rem var(--f-mono);color:var(--text-2)">C:\&gt;</span><input type="text" spellcheck="false" autocomplete="off" aria-label="命令" placeholder="例如： ipconfig"><button type="button" class="btn sm primary">Enter</button></div>
+    <div class="a03-in"><span style="font:600 .85rem var(--f-mono);color:var(--text-2)">C:\&gt;</span><input type="text" spellcheck="false" autocomplete="off" aria-label="命令" placeholder="例如：ipconfig"><button type="button" class="btn sm primary">Enter</button></div>
     <ul class="a03-m"></ul>
     <p class="a03-r" style="margin:8px 0 0;font-weight:600"></p>
   </div>
@@ -774,20 +774,20 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="自主任务" data-sub="实践">
   <h2>自主任务</h2>
-  <p class="lead-p">8个任务：分类，排序和4个Python程序 （<b>检查</b> 通过测试）. <code>input()</code> 没有邀请文本.</p>
+  <p class="lead-p">共8道任务：分类、排序和4个Python程序（<b>🧪 检查</b>用测试评判）。<code>input()</code>不要写提示文字。</p>
 
-  <div class="w-match" data-title="1. 网络类型和示例"><script type="application/json">
+  <div class="w-match" data-title="1. 网络类型及实例"><script type="application/json">
   [["PAN","通过智能手机和蓝牙连接的智能手表"],["LAN","一个办公室20台计算机和打印机"],["MAN","连接全市银行机的光学网络"],["WAN","连接各省分公司与总部的网络"],["Intranet","内部HR门户只有员工可以访问"],["Extranet","经销商可以查看订单的状态"]]
   </script></div>
 
-  <div class="w-quiz" data-title="2. 选择一个拓"><script type="application/json">
+  <div class="w-quiz" data-title="2. 选择拓扑结构"><script type="application/json">
   [{"q":"小办公室：需要12台电脑， 便宜且易于扩展的解决方案.","o":["Yulduz (kommutator)","To‘liq mesh","Halqa","每个单独的互联网"],"a":0,"e":"Eng keng tarqalgan ofis topologiyasi; kabel soni = kompyuterlar soni."},
-   {"q":"支付处理中心的四个主服务器：连接中断不应导致服务停止.","o":["完全连接 （mesh）","Shina","星，一个交换机","Daisy-chain"],"a":0,"e":"对于较少的重要节点 ，网格可以提高可靠性 （4个节点6个连接）."},
+   {"q":"支付处理中心的四个主服务器：连接中断不应导致服务停止.","o":["全连接（mesh）","Shina","星，一个交换机","Daisy-chain"],"a":0,"e":"对于较少的重要节点 ，网格可以提高可靠性 （4个节点6个连接）."},
    {"q":"恒星拓的主要危险是什么？","o":["中央交换机 唯一故障点","有太多电缆","无法连接计算机","速度太低了"],"a":0,"e":"因此，重要办公室会设置备用交换机或第二通道."},
    {"q":"六个节点的环，有两个线在不同的位置断开了.","o":["网络可以分为两部分","什么都不会改变","仅关闭一个计算机","Tezlik oshadi"],"a":0,"e":"环只能承受一次断裂，而两次断裂则不会."}]
   </script></div>
 
-  <div class="w-py" id="py-1" data-title="3 ， 文件传输时间" data-desc="输入文件大小 （MB） 和通道速度 （Mbit/s） （可能是分数）. 时间：X s （1位精度）. 公式：容量 × 8 / 速率." data-stdin="800\n100">
+  <div class="w-py" id="py-1" data-title="3. 文件传输时间" data-desc="输入文件大小（MB）和信道速率（Mbit/s）（可为小数）。输出“Vaqt: X s”（保留1位小数）。公式：大小 × 8 / 速率。" data-stdin="800\n100">
   <script type="text/plain" class="kod">
 hajm = float(input())
 tezlik = float(input())
@@ -799,7 +799,7 @@ tezlik = float(input())
 print(f"Vaqt: {hajm * 8 / tezlik:.1f} s")
   </script></div>
 
-  <div class="w-py" id="py-2" data-title="4. 电缆计算器" data-desc="输入拓的名称 （星，线圈，环或网格） 和节点数n. 电缆：取出K：星n，线圈n−1，环n，网格n（n−1）/2. 如果有其他名称，则输入未知拓." data-stdin="mesh\n6">
+  <div class="w-py" id="py-2" data-title="4. 网线计算器" data-desc="输入拓扑名称（yulduz、shina、halqa或mesh，即星形、总线形、环形或网状）和节点数n。输出“Kabellar: K”：yulduz为n，shina为n−1，halqa为n，mesh为n(n−1)/2。其他名称则输出“Noma’lum topologiya”。" data-stdin="mesh\n6">
   <script type="text/plain" class="kod">
 tur = input().strip().lower()
 n = int(input())
@@ -818,11 +818,11 @@ else:
     print("Noma’lum topologiya")
   </script></div>
 
-  <div class="w-order" data-title="5 ， 网站的访问步骤" data-desc="在浏览器中输入https：//www.example.uz，然后按Enter后的步骤顺序排列."><script type="application/json">
+  <div class="w-order" data-title="5. 打开网站的过程" data-desc="在浏览器中输入https://www.example.uz并按Enter后会经历哪些步骤？请按正确顺序排列。"><script type="application/json">
   ["Brauzer DNS’dan www.example.uz ning IP-manzilini so‘raydi","与服务器建立 TCP 连接","通过 TLS （HTTPS） 来进行加密的连接","浏览器发送一个 HTTP 请求： GET /","服务器返回 HTML 页面和文件作为响应","浏览器可以染页面"]
   </script></div>
 
-  <div class="w-py" id="py-3" data-title="6 ， URL 片段" data-desc="输入完整的URL. 输出三个行： 协议：...， 域名：...， 路径：.... 路径是 ？后的一个部分，在#之前;如果没有路径，则是 /." data-stdin="https://www.example.uz/katalog/telefonlar?narx=max">
+  <div class="w-py" id="py-3" data-title="6. URL的组成部分" data-desc="输入完整URL。输出三行：“Protokol: …”、“Domen: …”、“Yo‘l: …”。路径是域名之后、? 和 # 之前的部分；没有路径时输出“/”。" data-stdin="https://www.example.uz/katalog/telefonlar?narx=max">
   <script type="text/plain" class="kod">
 url = input().strip()
 # maslahat: split("://", 1), split("?")[0], split("/", 1)
@@ -842,7 +842,7 @@ print("Domen:", domen)
 print("Yo‘l:", yol)
   </script></div>
 
-  <div class="w-py" id="py-4" data-title="7. IPv4 检查器" data-desc="输入一行. 如果是正确的IPv4 （分为4个整数，每一个为0255），则该行是&quot;真实&quot;，第二行是&quot;私有地址&quot; （10.x.x.x，172.1631.x.x，192.168.x） 或&quot;公共地址&quot;.否则只能是&quot;不正确&quot;." data-stdin="192.168.1.15">
+  <div class="w-py" id="py-4" data-title="7. IPv4检查器" data-desc="输入一个字符串。如果是合法的IPv4（4个用点分隔的整数，每个0–255），输出“To‘g‘ri”，第二行输出“Xususiy manzil”（10.x.x.x、172.16–31.x.x、192.168.x.x）或“Ommaviy manzil”。否则只输出“Noto‘g‘ri”。" data-stdin="192.168.1.15">
   <script type="text/plain" class="kod">
 s = input().strip()
 qismlar = s.split(".")
@@ -863,7 +863,7 @@ else:
         print("Ommaviy manzil")
   </script></div>
 
-  <div class="w-match" data-title="8 ， 互联网服务和协议"><script type="application/json">
+  <div class="w-match" data-title="8. 互联网服务与协议"><script type="application/json">
   [["打开加密的网页","HTTPS"],["发送电子邮件","SMTP"],["在服务器上同步阅读邮件","IMAP"],["将域名转换为 IP 地址","DNS"],["将大型文件上传到服务器","FTP / SFTP"],["在线电话","VoIP"]]
   </script></div>
 </section>
@@ -871,25 +871,25 @@ else:
 <section class="sec" data-toc="常见错误" data-sub="注意">
   <h2>常见错误</h2>
   <div class="table-wrap"><table><thead><tr><th>错误</th><th>后果</th><th>正确答案</th></tr></thead><tbody>
-    <tr><td>将兆位计算为兆字节</td><td>减少了8倍的加载时间</td><td><code>MB × 8 / Mbit/s 的数据</code></td></tr>
-    <tr><td>计算网状电缆为n × n</td><td>每个连接都会计数两次 （和自连接）</td><td><code>n(n−1)/2</code></td></tr>
-    <tr><td>立即打电话给提供商</td><td>问题通常是局部的：有线，Wi-Fi，路由器</td><td>从底部向上： ipconfig → ping 道 → nslookup → tracert</td></tr>
-    <tr><td>在IPv4中仅检查点数</td><td><code>999.1.1.1</code> 保持为直</td><td>检查每个零件的编号是否在0255之间</td></tr>
-    <tr><td>在 ？ 之后继续获取URL中的路径</td><td>设置将被封存在路径中</td><td>在此之前 <code>?</code> 和第 <code>#</code> 切割为</td></tr>
-    <tr><td>在估值中不计算交换机端口</td><td>没有空间留给第25台计算机</td><td><code>ceil(kompyuterlar / portlar)</code></td></tr>
+    <tr><td>把兆位当成兆字节</td><td>算出的下载时间只有实际的八分之一</td><td><code>MB × 8 / Mbit/s</code></td></tr>
+    <tr><td>按n × n计算mesh网线</td><td>每条连接被重复计数（还把自己连自己算了进去）</td><td><code>n(n−1)/2</code></td></tr>
+    <tr><td>“没网了”就立刻打电话给运营商</td><td>问题往往在本地：网线、Wi‑Fi、路由器</td><td>自下而上：ipconfig → ping网关 → nslookup → tracert</td></tr>
+    <tr><td>检查IPv4时只数点的个数</td><td><code>999.1.1.1</code>也成了“合法”地址</td><td>检查每一段是否为0–255范围内的数字</td></tr>
+    <tr><td>把URL中?之后的部分也算进路径</td><td>参数“粘”在路径上</td><td>先按<code>?</code>和<code>#</code>截断</td></tr>
+    <tr><td>做预算时不数交换机端口</td><td>第25台电脑没有端口可接</td><td><code>ceil(kompyuterlar / portlar)</code></td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="项目">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>总裁级别：分支机构网络方案</h3>
-    <p>贸易公司 <b>F</b> 在每个分支机构建立相同的网络， <b>K</b> 一台电脑 . 价格 <b>有条件的</b> （为学习目的） 规则： <span class="xp">+ 60 XP 的时间</span></p>
+    <h3>Boss level：分支机构网络预算</h3>
+    <p>一家贸易公司在<b>F</b>个分支机构组建相同的网络，每个机构有<b>K</b>台电脑。价格为<b>假设值</b>（仅供教学）。规则：<span class="xp">+60 XP</span></p>
     <ul>
-      <li>每个分支机构1台路由器  12 万苏姆;</li>
-      <li>每个分支机构 <code>ceil(K / 24)</code> 每个24端口的交换机 ，  900，000苏姆;</li>
-      <li>每台计算机1个电缆  30 000 苏姆;</li>
-      <li>如果分支机构数量为2个或更多，每个分支机构的VPN许可证是500，000苏姆 （单一分支机构不需要VPN）.</li>
+      <li>每个分支机构1台路由器——1 200 000苏姆；</li>
+      <li>每个分支机构<code>ceil(K / 24)</code>台24口交换机——每台900 000苏姆；</li>
+      <li>每台电脑1根网线——30 000苏姆；</li>
+      <li>分支机构为2个及以上时，每个机构需VPN许可证——500 000苏姆（只有一个机构时不需要VPN）。</li>
     </ul>
     <p>输出 （四行）： <code>Routerlar: …</code>, <code>Kommutatorlar: …</code>, <code>Kabellar: …</code>, <code>Jami: … so‘m</code>.</p>
     <div class="w-py" id="py-5" data-title="网络预算" data-stdin="3\n30" data-rows="14">
@@ -914,13 +914,13 @@ print("Kommutatorlar:", kommutatorlar)
 print("Kabellar:", kabellar)
 print(f"Jami: {jami} so‘m")
     </script></div>
-    <p><b>讨论时间：</b> 在一个分支机构里，24台和25台计算机的价格差异是多少？ 为什么这25台电脑会变得更便宜呢？ <b>阶段性支出</b> 这里是我的家.</p>
+    <p><b>讨论：</b>在一个分支机构中，24台和25台电脑的预算相差多少？为什么第25台电脑这么“贵”？经济学中称之为<b>阶梯式成本</b>。</p>
   </div>
 </section>
 
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
-  <div class="w-quiz" data-title="5个问题"><script type="application/json">
+  <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"哪个命令将显示计算机的IP地址和网关 （Windows）？","o":["ipconfig","ping","tracert","nslookup"],"a":0,"e":"ipconfig 网络设置"},
    {"q":"<code>ping ombor.lan</code>: «Lost = 4 (100% loss)». Eng to‘g‘ri xulosa?","o":["服务器没有响应 开放或关闭","DNS ishlamayapti","网速低","Hammasi joyida"],"a":0,"e":"名称已转换为IP （提供了地址），但设备没有回复."},
    {"q":"理想情况下，在40 Mbps的频道上下载200 MB文件需要多少秒？","o":["40 s","5 s","8 s","25 s"],"a":0,"e":"200 × 8 / 40 = 40 s."},
@@ -932,42 +932,42 @@ print(f"Jami: {jami} so‘m")
 <section class="sec" data-toc="复习题" data-sub="问答">
   <h2>复习题</h2>
   <div class="qa-list">
-    <details class="qa"><summary>ipconfig 中的IPv4地址，子网口罩和默认网关是什么意思？</summary><p>计算机在网络上的地址; 地址的哪一部分代表了网络，而哪部分则表示设备; 外部网络门户 （路由器地址）.</p></details>
-    <details class="qa"><summary>ping 和 tracert 的命令有什么区别？</summary><p>ping 节点是否响应，以及延迟时间; tracert 数据包通过哪些路由器并停留在哪里.</p></details>
-    <details class="qa"><summary>什么时候nslookup有用？</summary><p>检查当网站无法打开时，域名是否正确地转换为IP地址 （DNS运行）.</p></details>
-    <details class="qa"><summary>描述一个从底部到顶端检查网络问题的过程.</summary><p>物理连接 （有线/Wi‐Fi） → IP 地址 （ipconfig） → 门 （ping） → DNS （nslookup） → 外部节点和路由 （ping， tracert）.</p></details>
-    <details class="qa"><summary>如何计算数据传输的时间？</summary><p>t = 容量 （MB） × 8 /速率 （Mbit/s）;由于实时协议成本和负载，可能会略高一些.</p></details>
-    <details class="qa"><summary>指定一个私有 IP 地址的范围.</summary><p>10.0.0.0–10.255.255.255; 172.16.0.0–172.31.255.255; 192.168.0.0–192.168.255.255.</p></details>
-    <details class="qa"><summary>URL 由哪些部分组成？</summary><p>协议，域 （主机），端口 （可选），路径，请求参数 （？之后），片段 （#后）.</p></details>
-    <details class="qa"><summary>网络估算中的"负面成本"是什么？</summary><p>资源是以整体单位 （24端口的交换机） 来获取的，所以如果一个计算机超出了这个限制，那么就需要全新的设备，而成本则会升.</p></details>
+    <details class="qa"><summary>ipconfig结果中的IPv4 Address、Subnet Mask和Default Gateway分别表示什么？</summary><p>电脑在网络中的地址；用于区分地址中哪部分表示网络、哪部分表示设备的掩码；通往外部网络的出口（路由器地址）。</p></details>
+    <details class="qa"><summary>ping和tracert命令有什么区别？</summary><p>ping看节点是否响应、时延多大；tracert看数据包经过哪些路由器、在哪里停下。</p></details>
+    <details class="qa"><summary>什么时候用nslookup有帮助？</summary><p>网站打不开时，用它检查域名是否正确解析为IP地址（DNS是否正常）。</p></details>
+    <details class="qa"><summary>请说出“自下而上”排查网络故障的顺序。</summary><p>物理连接（网线/Wi‑Fi） → IP地址（ipconfig） → 网关（ping） → DNS（nslookup） → 外部节点与路由（ping、tracert）。</p></details>
+    <details class="qa"><summary>如何计算数据传输时间？</summary><p>t = 大小（MB） × 8 / 速率（Mbit/s）；由于协议开销和负载，实际时间会略长一些。</p></details>
+    <details class="qa"><summary>请说出私有IP地址的范围。</summary><p>10.0.0.0–10.255.255.255; 172.16.0.0–172.31.255.255; 192.168.0.0–192.168.255.255.</p></details>
+    <details class="qa"><summary>URL 由哪些部分组成？</summary><p>协议、域名（主机）、端口（可选）、路径、查询参数（? 之后）、片段（# 之后）。</p></details>
+    <details class="qa"><summary>网络预算中的“阶梯式成本”是什么？</summary><p>资源只能整件购置（24口交换机），因此哪怕只超出上限一台电脑，也得添置一整台新设备，成本随之跳升。</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="自主学习" data-sub="任务">
   <h2>自主学习</h2>
-  <p>科目中的独立教育任务 （6小时）： <b>研究计算机网络在经济中的应用. 任务： 1. 比较LAN，MAN，WAN和Internet的概念. 2. 将计算机网络的基本组件图表化. 3. 确定至少10种互联网服务. 4. 把它们在经济中的应用放到表中. 5. 开发一个模型的"互联网基础设施"为选定的企业. 6. 识别至少5个网络安全隐患，并写下预防措施.</b></p>
-  <p>实践练习：根据现有的boss level规则 ，在您的企业网络上，除了第5项 <b>有条件的</b> 您可以在 Excel 中使用公式，也可以在您的计算机上使用 <code>ipconfig</code>, <code>ping</code>, <code>tracert</code> 描述一下这些截图的结果.</p>
+  <p>课程大纲中的自主学习任务（6 学时）：<b>“研究计算机网络在经济中的应用。任务：1. 比较 LAN、MAN、WAN 和互联网的概念。2. 用示意图展示计算机网络的主要组成部分。3. 至少列出 10 种互联网服务。4. 把它们在经济中的应用填入表格。5. 为所选企业设计‘互联网基础设施’模型。6. 至少指出 5 种网络安全威胁并写出预防措施。”</b></p>
+  <p>实践课个人题目：在第5项之外，按照今天boss level的规则为你的企业网络编制一份<b>模拟预算</b>（用Excel，带公式），并对在自己电脑上运行<code>ipconfig</code>、<code>ping</code>、<code>tracert</code>的结果截图进行说明。</p>
   <div class="w-variant" data-title="个人任务：企业"><script type="application/json">
   ["药房网络 （4个药房，中央仓库）.","餐厅 （大厅，厨房和配送部门）.","汽车站 （收银室，调度处，行政）.","健身俱乐部 （接待室，3个房间，通过移动应用程序注册）","出版社 （编辑部，设计部门，印刷厂）.","建设公司 （办公室和3个建筑场地）","咖啡馆和烤肉店 （5个点）","私立学校 （12 班，计算机室，行政）.","面包厂 （工厂，实验室，销售部门）.","运输公司 （办公室，车库，15辆汽车）","呼叫中心 （40名操作员，班次工作）.","房地产代理 （2个办公室，移动代理）."]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准</div>
-  <table><thead><tr><th>标准</th><th>分数</th></tr></thead><tbody>
-    <tr><td>比较表，组件图， ≥ 10 互联网服务</td><td>1,5</td></tr>
-    <tr><td>互联网基础架构模型和条件估计 （含公式）</td><td>2</td></tr>
-    <tr><td>≥ 5个网络危险和保护措施</td><td>1</td></tr>
-    <tr><td>终端命令的结果已被解释</td><td>0,5</td></tr>
+  <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
+    <tr><td>对比表、组件示意图、不少于10种互联网服务</td><td>1,5</td></tr>
+    <tr><td>“互联网基础设施”模型和模拟预算（带公式）</td><td>2</td></tr>
+    <tr><td>不少于5项网络风险及防护措施</td><td>1</td></tr>
+    <tr><td>终端命令结果附有说明</td><td>0,5</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="小结" data-sub="总结">
   <h2>小结</h2>
   <div class="takeaways">
-    <div><b>诊断时间</b>ipconfig → ping 门 → nslookup → ping/tracert 从下到上</div>
-    <div><b>比特≠ 字节</b>连接时间 = MB × 8 / Mbit/s</div>
-    <div><b>顶层结构</b>星n，线圈n−1，环n，网格n（n−1）/2电缆.</div>
-    <div><b>地址：</b>IPv4： 4个数字为0255;私有范围是办公室内.</div>
-    <div><b>URL</b>在点击链接之前请先阅读 protokol：//domain/path？parameters#fragment  .</div>
-    <div><b>预计</b>考虑设备的整体单位级成本.</div>
+    <div><b>排查顺序</b>ipconfig → ping网关 → nslookup → ping/tracert——自下而上。</div>
+    <div><b>位 ≠ 字节</b>传输时间 = MB × 8 / Mbit/s。</div>
+    <div><b>拓扑</b>网线数：星形n，总线形n−1，环形n，mesh为n(n−1)/2。</div>
+    <div><b>地址</b>IPv4：4个0–255的数字；私有地址段用于办公室内部。</div>
+    <div><b>URL</b>协议://域名/路径?参数#片段——点击链接前先看清楚。</div>
+    <div><b>预算</b>设备只能整件购置——要考虑阶梯式成本。</div>
   </div>
 </section>
 <section class="final" id="natija">

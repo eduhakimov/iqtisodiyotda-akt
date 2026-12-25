@@ -621,7 +621,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/iqtisodiyotda-akt/2_Amaliy_mashgulotlar/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/iqtisodiyotda-akt/en/2_Amaliy_mashgulotlar/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/iqtisodiyotda-akt/ru/2_Amaliy_mashgulotlar/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/iqtisodiyotda-akt/zh/2_Amaliy_mashgulotlar/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/iqtisodiyotda-akt/2_Amaliy_mashgulotlar/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html">
 </head>
 <body data-prog="iakt">
-<script type="application/json" id="lesson-meta">{"id": "A04", "kind": "amaliy", "num": 4, "prog": "iakt", "title": "Databases and data-handling technologies", "lead": "In the lecture you saw why a database is needed. Today is a working day in the “startup office”: you work with the database of “Baraka Market”, a fictional trading company in Andijan. You define keys, create tables and use SQL queries to answer the manager’s questions: which product is running low, which payment method brought the most revenue, which customer has not bought anything yet and <b>which product is bringing the most profit</b>.", "duration": "2 academic hours (80 minutes)", "goals": ["You can specify the tables, areas, PCs and FPs of a trading enterprise base.", "With CREATE TABLE and INSERT , you can create a table that contains sample entries", "You can search, filter and sort data with SELECT, WHERE, ORDER BY, LIMIT", "You can use COUNT, SUM, AVG, MIN, MAX and GROUP BY to compile your financial statements", "JOIN and LEFT JOIN allow you to combine data from multiple tables", "UPDATE and INSERT allow you to safely modify data"], "plan": ["Databases and data-handling technologies"], "file": "04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A04", "kind": "amaliy", "num": 4, "prog": "iakt", "title": "Databases and data-handling technologies", "lead": "In the lecture you saw why a database is needed. Today is a working day in the “startup office”: you work with the database of “Baraka Market”, a fictional trading company in Andijan. You define keys, create tables and use SQL queries to answer the manager’s questions: which product is running low, which payment method brought the most revenue, which customer has not bought anything yet and <b>which product is bringing the most profit</b>.", "duration": "2 academic hours (80 minutes)", "goals": ["define the tables, fields, PKs and FKs of a trading company’s database", "create a table with CREATE TABLE and INSERT and fill it with sample records", "search, filter and sort data with SELECT, WHERE, ORDER BY and LIMIT", "produce economic reports using COUNT, SUM, AVG, MIN, MAX and GROUP BY", "combine data from several tables with JOIN and LEFT JOIN", "change data safely with UPDATE and INSERT"], "plan": ["Databases and data-handling technologies"], "file": "04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">₿</span><span>Information and Communication Technologies and Systems in Economics</span></a>
@@ -648,12 +648,12 @@ code{color:var(--accent)}
     <span class="chip">:ik-kitob: <b>Practical class 4</b></span>
     <span class="chip">⏱ <b>2 academic hours (80 minutes)</b></span>
     <span class="chip">📊 <b>Business cases</b> · simulators</span>
-    <span class="chip">⚡ One line of SQL — an hour of Excel</span>
+    <span class="chip">⚡ One line of SQL is an hour of Excel</span>
   </div>
   <div class="num">04</div>
 </header>
-<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will…</h4><ul class="clean"><li>You can specify the tables, areas, PCs and FPs of a trading enterprise base.</li><li>With CREATE TABLE and INSERT , you can create a table that contains sample entries</li><li>You can search, filter and sort data with SELECT, WHERE, ORDER BY, LIMIT</li><li>You can use COUNT, SUM, AVG, MIN, MAX and GROUP BY to compile your financial statements</li><li>JOIN and LEFT JOIN allow you to combine data from multiple tables</li><li>UPDATE and INSERT allow you to safely modify data</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Databases and data-handling technologies</li></ol></div></div><div class="pyto"><p>Code of practice: before writing a query <b>Other tables</b> Click on the query key and see the column names, then divide the question into from which table? what rows? what columns? in what order? each query corresponds to a single word in SQL.</p></div></section>
-<div class="hook"><b class="q">Manager expects response in 5 minutes Do you want to search Excel or write SQL?</b><p>The director of Baraka Market wrote on Monday morning: <i>Who sold what in October, which payment method was used the most and which customers did not return at all?</i> In Excel, it's filters, VLOOKUP and manual calculation. In a database, each query is 2×4 rows of single SQL queries. That's what you're going to learn today. All the product prices, amounts, and names <b>conditional</b> has nothing to do with the actual enterprise.</p></div>
+<section class="sec" data-toc="Goals and plan" data-no="★"><h2>Lesson goals and plan</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">By the end of the lesson you will be able to…</h4><ul class="clean"><li>define the tables, fields, PKs and FKs of a trading company’s database</li><li>create a table with CREATE TABLE and INSERT and fill it with sample records</li><li>search, filter and sort data with SELECT, WHERE, ORDER BY and LIMIT</li><li>produce economic reports using COUNT, SUM, AVG, MIN, MAX and GROUP BY</li><li>combine data from several tables with JOIN and LEFT JOIN</li><li>change data safely with UPDATE and INSERT</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Plan (according to the syllabus)</h4><ol class="plan"><li>Databases and data-handling technologies</li></ol></div></div><div class="pyto"><p>The rule of this practice: before writing a query, press the <b>“📋 Tables”</b> button and look at the column names. Then break the question down in plain language, “from which table? which rows? which columns? in what order?”: each question corresponds to one word in SQL.</p></div></section>
+<div class="hook"><b class="q">The manager expects an answer in 5 minutes: will you search in Excel or write SQL?</b><p>On Monday morning the director of “Baraka Market” sent a message: <i>“Who sold what in October, which payment method was used most and which customers never came back at all? I need the answer before the meeting.”</i> In Excel this means filters, VLOOKUP and calculating by hand. In a database each question is a single SQL query of 2–4 lines. Today you will master exactly this skill. All product prices, amounts and names are <b>hypothetical</b> and have no connection with any real company.</p></div>
 
 <section class="sec" data-toc="Key terms" data-sub="Glossary">
   <h2>Key terms</h2>
@@ -673,49 +673,49 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Theory notes" data-sub="Review">
   <h2>Theory notes</h2>
-  <p class="lead-p">The 6 tables of today's database Baraka Market. one for each of the 5 tables that required independent work (Customers, Products, Employees, Orders, Payments) <b>linking table</b> added: there can be multiple products in a single order (M:N), so Order Order is required.</p>
-  <figure class="fig"><svg viewBox="0 0 700 300" role="img" aria-label="Scheme of the Baraka Market base">
+  <p class="lead-p">Today’s working database is the 6 tables of “Baraka Market”. To the 5 tables required by the independent work (Mijozlar, Mahsulotlar, Xodimlar, Buyurtmalar, To‘lovlar) one <b>junction table</b> has been added: one order can contain many products (M:N), so “BuyurtmaTarkibi” is needed.</p>
+  <figure class="fig"><svg viewBox="0 0 700 300" role="img" aria-label="Schema of the Baraka Market database">
     <g font-family="Roboto Mono, monospace" font-size="11.5">
       <g><rect x="10" y="20" width="160" height="92" rx="10" fill="rgba(16,185,129,.08)" stroke="#10B981"/><text x="90" y="38" text-anchor="middle" fill="#10B981" font-weight="700">Customers</text><text x="22" y="60" fill="currentColor">🔑 id</text><text x="22" y="78" fill="currentColor">ism</text><text x="22" y="96" fill="currentColor">city</text></g>
-      <g><rect x="10" y="180" width="160" height="92" rx="10" fill="rgba(16,185,129,.08)" stroke="#10B981"/><text x="90" y="198" text-anchor="middle" fill="#10B981" font-weight="700">Staff members</text><text x="22" y="220" fill="currentColor">🔑 id</text><text x="22" y="238" fill="currentColor">ism</text><text x="22" y="256" fill="currentColor">lavozim</text></g>
-      <g><rect x="250" y="90" width="170" height="110" rx="10" fill="rgba(245,158,11,.08)" stroke="#F59E0B"/><text x="335" y="108" text-anchor="middle" fill="#F59E0B" font-weight="700">Orders received</text><text x="262" y="130" fill="currentColor">🔑 id</text><text x="262" y="148" fill="currentColor">client_id</text><text x="262" y="166" fill="currentColor">employee_id</text><text x="262" y="184" fill="currentColor">date</text></g>
-      <g><rect x="500" y="10" width="190" height="92" rx="10" fill="rgba(96,165,250,.08)" stroke="#60A5FA"/><text x="595" y="28" text-anchor="middle" fill="#60A5FA" font-weight="700">Order by Order</text><text x="512" y="50" fill="currentColor">order_id</text><text x="512" y="68" fill="currentColor">product_id</text><text x="512" y="86" fill="currentColor">quantity</text></g>
-      <g><rect x="500" y="122" width="190" height="128" rx="10" fill="rgba(16,185,129,.08)" stroke="#10B981"/><text x="595" y="140" text-anchor="middle" fill="#10B981" font-weight="700">Products</text><text x="512" y="162" fill="currentColor">🔑 id</text><text x="512" y="180" fill="currentColor">name, category</text><text x="512" y="198" fill="currentColor">price, net worth</text><text x="512" y="216" fill="currentColor">qoldiq</text></g>
-      <g><rect x="250" y="226" width="170" height="70" rx="10" fill="rgba(167,139,250,.08)" stroke="#A78BFA"/><text x="335" y="244" text-anchor="middle" fill="#A78BFA" font-weight="700">Full lists</text><text x="262" y="264" fill="currentColor">id · order_id</text><text x="262" y="282" fill="currentColor">amount · method</text></g>
+      <g><rect x="10" y="180" width="160" height="92" rx="10" fill="rgba(16,185,129,.08)" stroke="#10B981"/><text x="90" y="198" text-anchor="middle" fill="#10B981" font-weight="700">Xodimlar</text><text x="22" y="220" fill="currentColor">🔑 id</text><text x="22" y="238" fill="currentColor">ism</text><text x="22" y="256" fill="currentColor">lavozim</text></g>
+      <g><rect x="250" y="90" width="170" height="110" rx="10" fill="rgba(245,158,11,.08)" stroke="#F59E0B"/><text x="335" y="108" text-anchor="middle" fill="#F59E0B" font-weight="700">Orders</text><text x="262" y="130" fill="currentColor">🔑 id</text><text x="262" y="148" fill="currentColor">🔗 mijoz_id</text><text x="262" y="166" fill="currentColor">🔗 xodim_id</text><text x="262" y="184" fill="currentColor">date</text></g>
+      <g><rect x="500" y="10" width="190" height="92" rx="10" fill="rgba(96,165,250,.08)" stroke="#60A5FA"/><text x="595" y="28" text-anchor="middle" fill="#60A5FA" font-weight="700">BuyurtmaTarkibi</text><text x="512" y="50" fill="currentColor">🔑🔗 buyurtma_id</text><text x="512" y="68" fill="currentColor">🔑🔗 mahsulot_id</text><text x="512" y="86" fill="currentColor">quantity</text></g>
+      <g><rect x="500" y="122" width="190" height="128" rx="10" fill="rgba(16,185,129,.08)" stroke="#10B981"/><text x="595" y="140" text-anchor="middle" fill="#10B981" font-weight="700">Products</text><text x="512" y="162" fill="currentColor">🔑 id</text><text x="512" y="180" fill="currentColor">nomi, toifa</text><text x="512" y="198" fill="currentColor">narx, tannarx</text><text x="512" y="216" fill="currentColor">qoldiq</text></g>
+      <g><rect x="250" y="226" width="170" height="70" rx="10" fill="rgba(167,139,250,.08)" stroke="#A78BFA"/><text x="335" y="244" text-anchor="middle" fill="#A78BFA" font-weight="700">Tolovlar</text><text x="262" y="264" fill="currentColor">🔑 id · 🔗 buyurtma_id</text><text x="262" y="282" fill="currentColor">summa · usul</text></g>
       <g stroke="currentColor" opacity=".55" fill="none"><path d="M170 60 C 210 60, 210 144, 250 144"/><path d="M170 220 C 210 220, 210 162, 250 162"/><path d="M420 126 C 460 126, 460 46, 500 46"/><path d="M690 64 C 700 100, 700 150, 690 160"/><path d="M335 200 L 335 226"/></g>
-      <g fill="currentColor" font-size="10.5"><text x="196" y="96">1 , N:</text><text x="196" y="206">1 , N:</text><text x="440" y="72">1 , N:</text><text x="640" y="116">No: 1</text><text x="342" y="216">1 , N:</text></g>
-    </g></svg><figcaption><b>Figure 4.1 is shown below.</b> Baraka Market base: primary key, external key</figcaption></figure>
+      <g fill="currentColor" font-size="10.5"><text x="196" y="96">1 : N</text><text x="196" y="206">1 : N</text><text x="440" y="72">1 : N</text><text x="640" y="116">N : 1</text><text x="342" y="216">1 : N</text></g>
+    </g></svg><figcaption><b>Fig. 4.1.</b> The “Baraka Market” database: 🔑 primary key, 🔗 foreign key</figcaption></figure>
 
-  <div class="table-wrap"><div class="cap">Table 4.1 Structure of SQL query and similarities in Excel</div>
+  <div class="table-wrap"><div class="cap">Table 4.1. The structure of an SQL query and its Excel counterpart</div>
   <table><thead><tr><th>Part</th><th>Question</th><th>Example</th><th>In Excel</th></tr></thead><tbody>
-    <tr><td><code>SELECT</code></td><td>What columns?</td><td><code>SELECT nomi, narx</code></td><td>Show required columns</td></tr>
-    <tr><td><code>FROM … JOIN …</code></td><td>From what table?</td><td><code>FROM Buyurtmalar JOIN Mijozlar ON …</code></td><td>VLOOKUP or XLOOKUP</td></tr>
-    <tr><td><code>WHERE</code></td><td>What rows?</td><td><code>WHERE shahar = 'Andijon'</code></td><td>Filter by default</td></tr>
-    <tr><td><code>GROUP BY</code></td><td>Grouping by what?</td><td><code>GROUP BY toifa</code></td><td>Pivot Table rows</td></tr>
-    <tr><td><code>HAVING</code></td><td>What groups?</td><td><code>HAVING SUM(summa) &gt; 500000</code></td><td>Filter the pivot result</td></tr>
+    <tr><td><code>SELECT</code></td><td>Which columns?</td><td><code>SELECT nomi, narx</code></td><td>Showing the columns you need</td></tr>
+    <tr><td><code>FROM … JOIN …</code></td><td>From which table(s)?</td><td><code>FROM Buyurtmalar JOIN Mijozlar ON …</code></td><td>VLOOKUP / XLOOKUP</td></tr>
+    <tr><td><code>WHERE</code></td><td>Which rows?</td><td><code>WHERE shahar = 'Andijon'</code></td><td>AutoFilter</td></tr>
+    <tr><td><code>GROUP BY</code></td><td>Group by what?</td><td><code>GROUP BY toifa</code></td><td>Pivot Table rows</td></tr>
+    <tr><td><code>HAVING</code></td><td>Which groups?</td><td><code>HAVING SUM(summa) &gt; 500000</code></td><td>Filtering the Pivot result</td></tr>
     <tr><td><code>ORDER BY</code></td><td>In what order?</td><td><code>ORDER BY narx DESC</code></td><td>Sorting</td></tr>
-    <tr><td><code>LIMIT</code></td><td>How many rows?</td><td><code>LIMIT 3</code></td><td>Manually separate TOP-3</td></tr>
+    <tr><td><code>LIMIT</code></td><td>How many rows?</td><td><code>LIMIT 3</code></td><td>Picking out the “TOP-3” by hand</td></tr>
   </tbody></table></div>
-  <div class="callout tip"><span class="ct">The order of subscription is fixed</span><p>Parts of the query are written in exactly this order: <b>SELECT → FROM → JOIN → WHERE → GROUP BY → HAVING → ORDER BY</b>. At the end of each query <code>;</code> text-based values <b>one-to-one mapping</b>in: <code>'Andijon'</code>Keywords don't have to be capitalized, but they are easy to read.</p></div>
-  <div class="w-order" data-title="Sort the parts of a query" data-desc="Collect the income for each category, starting with the highest and only those above 100,000."><script type="application/json">
+  <div class="callout tip"><span class="ct">The writing order is strict</span><p>The parts of a query are written in exactly this order: <b>SELECT → FROM → JOIN → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT</b>. Put <code>;</code> at the end of every query. Text values go in <b>single quotes</b>: <code>'Andijon'</code>. Keywords need not be written in capitals, but it is easier to read.</p></div>
+  <div class="w-order" data-title="Put the parts of the query in order" data-desc="Assemble the query “Revenue for each category, starting from the largest, only those over 100,000”."><script type="application/json">
   ["<code>SELECT p.toifa, SUM(t.miqdor * p.narx) AS tushum</code>","<code>FROM BuyurtmaTarkibi t JOIN Mahsulotlar p ON p.id = t.mahsulot_id</code>","<code>GROUP BY p.toifa</code>","<code>HAVING SUM(t.miqdor * p.narx) &gt; 100000</code>","<code>ORDER BY tushum DESC;</code>"]
   </script></div>
 </section>
 
-<section class="sec" data-toc="SQL operation" data-sub="Practical 4">
+<section class="sec" data-toc="SQL practice" data-sub="Practical 4">
   <h2>Databases and data-handling technologies</h2>
-  <p class="lead-p">We'll do three sample tasks step-by-step: design and build the database, search and sort, report.</p>
+  <p class="lead-p">We will work through three worked tasks step by step: designing and creating the database, searching and sorting, building a report. After each step press the “Done” button.</p>
 
-  <h3>Model assignment 1 . Determine keys and create a table</h3>
-  <p><b>Condition:</b> Create tables of Customers and Orders for Baraka Market, provide the link between them with an external key, and check that the MBBT prevents a non-existent customer from placing orders.</p>
+  <h3>Worked task 1. Defining keys and creating a table</h3>
+  <p><b>Task:</b> create the Mijozlar and Buyurtmalar tables for “Baraka Market”, link them with a foreign key and check that the DBMS does not allow an order to be recorded for a non-existent customer.</p>
   <ol class="steps">
-    <li><div class="st-title">Determine contents and fields</div><p>Customer: who? where from? → <code>id, name, city</code>. Order: who? when? who sold it? → <code>id, mijoz_id, xodim_id, sana</code>.</p></li>
-    <li><div class="st-title">Select a PK</div><p>The name can be duplicated, so the artificial key <code>id INTEGER PRIMARY KEY</code>In SQLite, it automatically takes the value 1, 2, 3...</p></li>
-    <li><div class="st-title">Connect to FK</div><p>One customer many orders (1:N), so the FK is on the many side: <code>mijoz_id INTEGER REFERENCES Mijozlar(id)</code>.</p></li>
-    <li><div class="st-title">Add restrictions</div><p><code>NOT NULL</code> name must not be empty; <code>CHECK</code> Value range. to enable FK control in SQLite <code>PRAGMA foreign_keys = ON;</code> I need to.</p></li>
-    <li><div class="st-title">Try it</div><p>Adding valid entries; opening the incorrect INSERT in the last comment (<code>--</code> If you do that, the UN will reject it.</p></li>
+    <li><div class="st-title">Identify the entities and fields</div><p>Customer: who? from where? → <code>id, ism, shahar</code>. Order: who? when? who sold it? → <code>id, mijoz_id, xodim_id, sana</code>.</p></li>
+    <li><div class="st-title">Choose the PK</div><p>Names may repeat, so use an artificial key: <code>id INTEGER PRIMARY KEY</code>. In SQLite it automatically takes the values 1, 2, 3…</p></li>
+    <li><div class="st-title">Link with an FK</div><p>One customer, many orders (1:N), so the FK goes on the “many” side: <code>mijoz_id INTEGER REFERENCES Mijozlar(id)</code>.</p></li>
+    <li><div class="st-title">Add constraints</div><p><code>NOT NULL</code>: the name must not be empty; <code>CHECK</code>: a range of values. To switch on FK checking in SQLite you need <code>PRAGMA foreign_keys = ON;</code>.</p></li>
+    <li><div class="st-title">Try it</div><p>Valid records are added; if you uncomment the “wrong” INSERT in the last comment (delete <code>--</code>) and run it, the DBMS rejects it.</p></li>
   </ol>
-  <div class="w-sql" data-title="Example 1: CREATE TABLE and FK" data-desc="▶ Run. Then remove the -- from the last row and run again: There is no 99th customer!" data-rows="14">
+  <div class="w-sql" data-title="Example 1: CREATE TABLE and FK" data-desc="▶ Execute. Then delete the “--” in the last line and execute again: customer 99 does not exist!" data-rows="14">
   <script type="text/plain" class="kod">
 PRAGMA foreign_keys = ON;
 CREATE TABLE Mijozlar (
@@ -734,7 +734,7 @@ SELECT * FROM Buyurtmalar;
 -- INSERT INTO Buyurtmalar (mijoz_id, sana) VALUES (99, '2026-10-01');
   </script></div>
 
-  <p>Now, in the workshop below, you're going to be able to do a roll on each column of the entire base. <b>→ PK → FK → PK+FK</b> Switch between states, then check.</p>
+  <p>Now be the “designer” yourself. In the workshop below give every column of the whole database a role: click a column to cycle through <b>— → PK → FK → PK+FK</b>, then check.</p>
   <div class="card" id="a04-er">
     <style>
       #a04-er .a04e-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:12px 0}
@@ -749,10 +749,10 @@ SELECT * FROM Buyurtmalar;
       #a04-er .a04e-c.ok{box-shadow:inset 4px 0 0 var(--ok)} #a04-er .a04e-c.no{box-shadow:inset 4px 0 0 var(--bad)}
       #a04-er .a04e-res{margin-top:10px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);font-size:.92rem}
     </style>
-    <h4 style="margin-top:0">Key workshop</h4>
+    <h4 style="margin-top:0">🔑 Keys workshop</h4>
     <div class="a04e-g"></div>
     <div class="row"><button class="btn sm primary a04e-chk" type="button">🧪 Check</button><button class="btn sm a04e-rst" type="button">↺ Clear</button></div>
-    <div class="a04e-res">There should be at least one PK in each table. Pay special attention to the connecting table!</div>
+    <div class="a04e-res">Every table must have at least one PK. Pay special attention to the junction table!</div>
   </div>
   <script>
   (function(){
@@ -784,14 +784,14 @@ SELECT * FROM Buyurtmalar;
   })();
   </script>
 
-  <h3>Sample assignment 2.Search, filter and sort</h3>
-  <p><b>Condition:</b> The warehouseman asks: "What are the items that cost more than 20,000 soums, but have less than 50 left in the warehouse?</p>
+  <h3>Worked task 2. Searching, filtering and sorting</h3>
+  <p><b>Task:</b> the warehouse keeper asks: “Which goods priced above 20,000 soum have fewer than 50 units left in the warehouse? Show them starting with the fewest.”</p>
   <ol class="steps">
-    <li><div class="st-title">Split the question</div><p>What table? → <code>Mahsulotlar</code>. Which columns? → <code>name, price and balance</code>. Which rows? → two terms. Order? → residual in growth order.</p></li>
-    <li><div class="st-title">Link two conditions with AND</div><p><code>WHERE narx &gt; 20000 AND qoldiq &lt; 50</code>. If or you need to <code>OR</code>Use the parentheses.</p></li>
-    <li><div class="st-title">Sort</div><p><code>ORDER BY qoldiq</code> (ASC as silent). For decreasing <code>DESC</code>.</p></li>
+    <li><div class="st-title">Break the question into parts</div><p>Which table? → <code>Mahsulotlar</code>. Which columns? → <code>nomi, narx, qoldiq</code>. Which rows? → two conditions. Order? → by stock, ascending.</p></li>
+    <li><div class="st-title">Join the two conditions with AND</div><p><code>WHERE narx &gt; 20000 AND qoldiq &lt; 50</code>. If you need “or”, use <code>OR</code> and parentheses.</p></li>
+    <li><div class="st-title">Sort</div><p><code>ORDER BY qoldiq</code> (ASC by default). For descending order use <code>DESC</code>.</p></li>
   </ol>
-  <div class="w-sql" data-title="Example 2: Filter and sort" data-desc="Run the query. Then try changing the condition: price &gt; 40000 or balance &lt; 100." data-rows="5">
+  <div class="w-sql" data-title="Example 2: filtering and sorting" data-desc="Execute the query. Then try changing the condition: narx &gt; 40000 or qoldiq &lt; 100." data-rows="5">
   <script type="text/plain" class="baza">
 CREATE TABLE Mahsulotlar (id INTEGER PRIMARY KEY, nomi TEXT NOT NULL, toifa TEXT, narx INTEGER, tannarx INTEGER, qoldiq INTEGER);
 INSERT INTO Mahsulotlar VALUES
@@ -807,9 +807,9 @@ FROM Mahsulotlar
 WHERE narx > 20000 AND qoldiq < 50
 ORDER BY qoldiq;
   </script></div>
-  <div class="callout info"><span class="ct">Searching for text: LIKE</span><p><code>WHERE nomi LIKE '%suv%'</code> goods with the word suv in their name; <code>%</code> characters of any length, <code>_</code> one character. <code>BETWEEN 15000 AND 25000</code>, for list <code>IN ('Asaka', 'Xonobod')</code>.</p></div>
+  <div class="callout info"><span class="ct">Searching text: LIKE</span><p><code>WHERE nomi LIKE '%suv%'</code>: goods with “suv” (water) in the name; <code>%</code> stands for any number of characters, <code>_</code> for one character. For a range use <code>BETWEEN 15000 AND 25000</code>, for a list <code>IN ('Asaka', 'Xonobod')</code>.</p></div>
 
-  <p>Are you still afraid of writing SQL? <b>visual query constructor</b> collects the query with keystrokes and writes SQL text automatically similar to Constructor Queries in MS Access. Perform three missions</p>
+  <p>Still afraid to write SQL? The <b>visual query builder</b> below assembles a query with buttons and writes the SQL text for you; it is similar to the “Query Designer” in MS Access. Complete the three missions.</p>
   <div class="card" id="a04-qb">
     <style>
       #a04-qb .a04q-g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -828,25 +828,25 @@ ORDER BY qoldiq;
       #a04-qb .a04q-task{padding:10px 14px;border-radius:12px;border:1px dashed var(--accent);font-size:.92rem;margin-bottom:10px}
       #a04-qb .a04q-res{margin-top:8px;font-size:.92rem}
     </style>
-    <h4 style="margin-top:0">Visual query constructor Table of products</h4>
+    <h4 style="margin-top:0">🧩 Visual query builder: the “Mahsulotlar” table</h4>
     <div class="a04q-m"><button class="btn sm on" data-m="0" type="button">Mission 1</button><button class="btn sm" data-m="1" type="button">Mission 2</button><button class="btn sm" data-m="2" type="button">Mission 3</button></div>
     <div class="a04q-task"></div>
     <div class="a04q-g">
-      <fieldset><legend>SELECT columns</legend><div class="a04q-cols"></div></fieldset>
-      <fieldset><legend>Where condition</legend>
-        <select class="a04q-wf"><option value="">(unconditionally)</option><option value="toifa">category</option><option value="narx">price</option><option>qoldiq</option></select>
+      <fieldset><legend>SELECT: columns</legend><div class="a04q-cols"></div></fieldset>
+      <fieldset><legend>WHERE: condition</legend>
+        <select class="a04q-wf"><option value="">(no condition)</option><option>toifa</option><option>narx</option><option>qoldiq</option></select>
         <select class="a04q-wo"><option>=</option><option>&gt;</option><option>&lt;</option><option>&gt;=</option><option>&lt;=</option></select>
         <input type="text" class="a04q-wv" placeholder="value">
       </fieldset>
-      <fieldset><legend>Order by order</legend>
-        <select class="a04q-of"><option value="">(not filtered)</option><option value="nomi">name</option><option value="toifa">category</option><option value="narx">price</option><option>qoldiq</option></select>
-        <select class="a04q-od"><option value="ASC">ASC (growth)</option><option value="DESC">DESC (not decreased)</option></select>
+      <fieldset><legend>ORDER BY: order</legend>
+        <select class="a04q-of"><option value="">(do not sort)</option><option value="nomi">name</option><option>toifa</option><option>narx</option><option>qoldiq</option></select>
+        <select class="a04q-od"><option value="ASC">ASC (ascending)</option><option value="DESC">DESC (descending)</option></select>
       </fieldset>
-      <fieldset><legend>LIMIT number of rows</legend><input type="number" class="a04q-lim" min="0" max="10" placeholder="all"></fieldset>
+      <fieldset><legend>LIMIT: number of rows</legend><input type="number" class="a04q-lim" min="0" max="10" placeholder="all"></fieldset>
     </div>
     <div class="a04q-sql"></div>
     <div class="a04q-out"></div>
-    <div class="row" style="margin-top:10px"><button class="btn sm primary a04q-chk" type="button">Verify the mission</button></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a04q-chk" type="button">🧪 Check the mission</button></div>
     <div class="a04q-res"></div>
   </div>
   <script>
@@ -897,15 +897,15 @@ ORDER BY qoldiq;
   })();
   </script>
 
-  <h3>Model assignment 3 . Reporting: grouping and combining tables</h3>
-  <p><b>Condition:</b> Director asks: How many orders were there in each month and what is the total amount? The amounts are calculated from the price and quantity of products.</p>
+  <h3>Worked task 3. A report: grouping and joining tables</h3>
+  <p><b>Task:</b> the director asks: “How many orders were there in each month and what was their total amount?” The amounts are calculated from the product price and quantity.</p>
   <ol class="steps">
-    <li><div class="st-title">Which tables are the data in?</div><p>Date and time <code>Buyurtmalar</code>in, the quantity <code>BuyurtmaTarkibi</code>where, price <code>Mahsulotlar</code>So three tables are joined by a JOIN.</p></li>
-    <li><div class="st-title">Write the terms of JOIN</div><p><code>t.buyurtma_id = b.id</code> and <code>t.mahsulot_id = p.id</code> FK = PK. short names (alias) <code>b, t, p</code> It narrows it down.</p></li>
-    <li><div class="st-title">Group by Month</div><p>Separate the date from the month in SQLite: <code>strftime('%Y-%m', b.sana)</code>. Counting the number of orders <code>COUNT(DISTINCT b.id)</code> because there are multiple product lines in a single order!</p></li>
-    <li><div class="st-title">Check the result</div><p>The sum over the months should be equal to the sum of all orders this is the economist's balance check.</p></li>
+    <li><div class="st-title">Which tables hold the data?</div><p>The date is in <code>Buyurtmalar</code>, the quantity in <code>BuyurtmaTarkibi</code>, the price in <code>Mahsulotlar</code>. So three tables are combined with JOIN.</p></li>
+    <li><div class="st-title">Write the JOIN conditions</div><p><code>t.buyurtma_id = b.id</code> and <code>t.mahsulot_id = p.id</code>: FK = PK. Short names (aliases) <code>b, t, p</code> make the query more compact.</p></li>
+    <li><div class="st-title">Group by month</div><p>To extract the month from a date in SQLite: <code>strftime('%Y-%m', b.sana)</code>. To count orders use <code>COUNT(DISTINCT b.id)</code>, because one order has several product rows!</p></li>
+    <li><div class="st-title">Check the result</div><p>The sum of the monthly totals must equal the total of all orders: this is the economist’s “balance check”.</p></li>
   </ol>
-  <div class="w-sql" data-title="Example 3: Monthly sales report" data-desc="Run the query. Then replace COUNT(DISTINCT b.id) with COUNT(*) and see what the difference is." data-rows="8">
+  <div class="w-sql" data-title="Example 3: monthly sales report" data-desc="Execute the query. Then replace COUNT(DISTINCT b.id) with COUNT(*) and see the difference." data-rows="8">
   <script type="text/plain" class="baza">
 CREATE TABLE Mijozlar (id INTEGER PRIMARY KEY, ism TEXT NOT NULL, shahar TEXT);
 INSERT INTO Mijozlar VALUES
@@ -949,14 +949,14 @@ ORDER BY oy;
   </script></div>
 
   <h3>Test cases: predict first, then check</h3>
-  <p>Complete each query in the "Lab" window below to verify your prediction.</p>
-  <div class="w-trials" data-title="Predict the result of SQL"><script type="application/json">
+  <p>Execute each query in the “Lab” window below and check your prediction.</p>
+  <div class="w-trials" data-title="Predict the SQL result"><script type="application/json">
   [{"t":"Katta-kichik harf","task":"<pre class=\"code\">SELECT COUNT(*) FROM Mahsulotlar\nWHERE toifa = 'ichimliklar';</pre>","predict":{"q":"Natija qanday?","o":["3","0","Error","1"],"a":1},"result":"<code>0</code>","why":"Bazada «Ichimliklar» katta harf bilan yozilgan. SQLite’da <code>=</code> matnlarni harfma-harf solishtiradi, shuning uchun hech bir qator mos kelmadi.","more":"Xavfsiz usul: <code>WHERE lower(toifa) = 'ichimliklar'</code>."},
    {"t":"Divide by integers","task":"<pre class=\"code\">SELECT 7 / 2, 7 / 2.0;</pre>","predict":{"q":"What's going to be in the two columns?","o":["3.5 va 3.5","3 va 3.5","3 va 3","Error"],"a":1},"result":"<code>3 | 3.5</code>","why":"In SQLite, dividing two integers gives you an integer (the fraction is discarded). is a fraction if one of them is a fraction.","more":"Foiz va o‘rtacha hisoblashda buni unutmang: <code>summa * 100.0 / jami</code>."},
    {"t":"COUNT(*) va COUNT(ustun)","task":"<pre class=\"code\">SELECT COUNT(*), COUNT(t.id)\nFROM Buyurtmalar b\nLEFT JOIN Tolovlar t ON t.buyurtma_id = b.id;</pre>","predict":{"q":"Natija qanday?","o":["12 va 12","12 va 11","11 va 11","11 va 12"],"a":1},"result":"<code>12 | 11</code>","why":"12-buyurtma hali to‘lanmagan: LEFT JOIN uni saqlab qoladi, lekin <code>t.id</code> NULL bo‘ladi. <code>COUNT(*)</code> barcha qatorlarni, <code>COUNT(ustun)</code> esa faqat NULL bo‘lmaganlarini sanaydi.","more":"To‘lanmagan buyurtmalarni topish: <code>WHERE t.id IS NULL</code>."},
    {"t":"Comparing with NULL","task":"<pre class=\"code\">SELECT b.id FROM Buyurtmalar b\nLEFT JOIN Tolovlar t ON t.buyurtma_id = b.id\nWHERE t.summa = NULL;</pre>","predict":{"q":"How many rows are returned?","o":["1 ta (12-buyurtma)","0 ta","12 ta","Error"],"a":1},"result":"<i>0 ta qator</i>","why":"NULL — «noma’lum» qiymat; u bilan <code>=</code> taqqoslash hech qachon rost bo‘lmaydi. NULL ni faqat <code>IS NULL</code> / <code>IS NOT NULL</code> bilan tekshirish mumkin.","more":"To‘g‘risi: <code>WHERE t.summa IS NULL</code> → 12."}]
   </script></div>
-  <div class="w-sql" data-title="Laboratory: Base of the Baraka Market" data-desc="Run your test work queries here. Tables button displays all tables and columns" data-rows="5">
+  <div class="w-sql" data-title="Lab: the “Baraka Market” database" data-desc="Run the queries from the trial tasks here. The “📋 Tables” button shows all tables and columns." data-rows="5">
   <script type="text/plain" class="baza">
 CREATE TABLE Mijozlar (id INTEGER PRIMARY KEY, ism TEXT NOT NULL, shahar TEXT);
 INSERT INTO Mijozlar VALUES
@@ -996,9 +996,9 @@ WHERE toifa = 'ichimliklar';
 
 <section class="sec" data-toc="Independent tasks" data-sub="Practice">
   <h2>Independent tasks</h2>
-  <p class="lead-p">Write the query, and you'll see that there are nine tasks in order from easy to hard. <b>▶ Performance</b> with the result, then <b>Checking</b> Click: your result will be matched to the table you want. ORDER BY is checked when it's requested</p>
+  <p class="lead-p">9 tasks ordered from easy to hard. Write the query, see the result with <b>▶ Execute</b>, then press <b>🧪 Check</b>: your result is compared with the expected table. Where ORDER BY is required, the order is checked too.</p>
 
-  <div class="w-sql" data-title="1 . Valuable goods" data-desc="List the names and prices of products above 20,000 soums in descending order." data-rows="4">
+  <div class="w-sql" data-title="1. Expensive goods" data-desc="Output the names and prices of products costing more than 20,000 soum, in descending order of price." data-rows="4">
   <script type="text/plain" class="baza">
 CREATE TABLE Mahsulotlar (id INTEGER PRIMARY KEY, nomi TEXT NOT NULL, toifa TEXT, narx INTEGER, tannarx INTEGER, qoldiq INTEGER);
 INSERT INTO Mahsulotlar VALUES
@@ -1016,7 +1016,7 @@ FROM Mahsulotlar
 SELECT nomi, narx FROM Mahsulotlar WHERE narx > 20000 ORDER BY narx DESC;
   </script></div>
 
-  <div class="w-sql" data-title="2 . Remaining goods" data-desc="Name the items with fewer than 50 left in the warehouse, and then subtract the remainder, starting from the smallest remaining item The warehousekeeper will place an order for them." data-rows="4">
+  <div class="w-sql" data-title="2. Goods running low" data-desc="Output the names and stock of goods with fewer than 50 units in the warehouse, starting with the fewest: the warehouse keeper will order them." data-rows="4">
   <script type="text/plain" class="baza">
 CREATE TABLE Mahsulotlar (id INTEGER PRIMARY KEY, nomi TEXT NOT NULL, toifa TEXT, narx INTEGER, tannarx INTEGER, qoldiq INTEGER);
 INSERT INTO Mahsulotlar VALUES
@@ -1033,7 +1033,7 @@ SELECT
 SELECT nomi, qoldiq FROM Mahsulotlar WHERE qoldiq < 50 ORDER BY qoldiq;
   </script></div>
 
-  <div class="w-sql" data-title="3 . Customers from Andijan" data-desc="List the names of customers in Andijan , alphabetically (SMS-list of shares)." data-rows="4">
+  <div class="w-sql" data-title="3. Customers from Andijan" data-desc="Output the names of customers from the city of Andijan in alphabetical order (a list for an SMS campaign)." data-rows="4">
   <script type="text/plain" class="baza">
 CREATE TABLE Mijozlar (id INTEGER PRIMARY KEY, ism TEXT NOT NULL, shahar TEXT);
 INSERT INTO Mijozlar VALUES
@@ -1072,7 +1072,7 @@ SELECT ism FROM Mijozlar
 SELECT ism FROM Mijozlar WHERE shahar = 'Andijon' ORDER BY ism;
   </script></div>
 
-  <div class="w-sql" data-title="4 . Catalogue report by categories" data-desc="For each category: name of the category, number of products (COUNT), and average price ROUND ((AVG)) Price). The result should be in alphabetical order by category name." data-rows="5">
+  <div class="w-sql" data-title="4. Catalogue report by category" data-desc="For each category: the category name, the number of products (COUNT) and the average price, ROUND(AVG(narx)). The result should be in alphabetical order by category name." data-rows="5">
   <script type="text/plain" class="baza">
 CREATE TABLE Mahsulotlar (id INTEGER PRIMARY KEY, nomi TEXT NOT NULL, toifa TEXT, narx INTEGER, tannarx INTEGER, qoldiq INTEGER);
 INSERT INTO Mahsulotlar VALUES
@@ -1090,7 +1090,7 @@ FROM Mahsulotlar
 SELECT toifa, COUNT(*) AS soni, ROUND(AVG(narx)) AS ortacha_narx FROM Mahsulotlar GROUP BY toifa ORDER BY toifa;
   </script></div>
 
-  <div class="w-sql" data-title="5 . Receipts by payment methods" data-desc="Calculate the total revenue from each payment method (Cash, Card, Online) in the table of contents; make sure that the most revenue-generating method is first." data-rows="4">
+  <div class="w-sql" data-title="5. Revenue by payment method" data-desc="From the Tolovlar table calculate total revenue for each payment method (Naqd, Karta, Onlayn); the method that brought in the most revenue comes first." data-rows="4">
   <script type="text/plain" class="baza">
 CREATE TABLE Mijozlar (id INTEGER PRIMARY KEY, ism TEXT NOT NULL, shahar TEXT);
 INSERT INTO Mijozlar VALUES
@@ -1130,7 +1130,7 @@ FROM Tolovlar
 SELECT usul, SUM(summa) AS jami FROM Tolovlar GROUP BY usul ORDER BY jami DESC;
   </script></div>
 
-  <div class="w-sql" data-title="6 . Starting from October , orders (JOIN)" data-desc="2026-10-01 and later orders: order number (b.id), customer name, and date in ascending order of date. Tip: Link the tables of Orders and Customers by b.customer_id = m.id" data-rows="5">
+  <div class="w-sql" data-title="6. Orders from October onwards (JOIN)" data-desc="For orders dated 2026-10-01 and later: the order number (b.id), the customer’s name and the date, in ascending order of date. Tip: link the Buyurtmalar and Mijozlar tables on b.mijoz_id = m.id." data-rows="5">
   <script type="text/plain" class="baza">
 CREATE TABLE Mijozlar (id INTEGER PRIMARY KEY, ism TEXT NOT NULL, shahar TEXT);
 INSERT INTO Mijozlar VALUES
@@ -1171,7 +1171,7 @@ JOIN Mijozlar m ON
 SELECT b.id, m.ism, b.sana FROM Buyurtmalar b JOIN Mijozlar m ON b.mijoz_id = m.id WHERE b.sana >= '2026-10-01' ORDER BY b.sana;
   </script></div>
 
-  <div class="w-sql" data-title="7 . New product (INSERT)" data-desc="Add a new product to the catalog: id = 11, name Original, 500 g, category Furniture, price 48000, net worth 36000, balance 30." data-rows="4" data-tekshir="SELECT * FROM Mahsulotlar ORDER BY id">
+  <div class="w-sql" data-title="7. A new product (INSERT)" data-desc="Add a new product to the catalogue: id = 11, name “Asal, 500 g”, category “Shirinliklar”, price 48000, cost 36000, stock 30. The check compares the state of the whole table." data-rows="4" data-tekshir="SELECT * FROM Mahsulotlar ORDER BY id">
   <script type="text/plain" class="baza">
 CREATE TABLE Mahsulotlar (id INTEGER PRIMARY KEY, nomi TEXT NOT NULL, toifa TEXT, narx INTEGER, tannarx INTEGER, qoldiq INTEGER);
 INSERT INTO Mahsulotlar VALUES
@@ -1190,7 +1190,7 @@ SELECT * FROM Mahsulotlar;
 INSERT INTO Mahsulotlar (id, nomi, toifa, narx, tannarx, qoldiq) VALUES (11, 'Asal, 500 g', 'Shirinliklar', 48000, 36000, 30);
   </script></div>
 
-  <div class="w-sql" data-title="8 . Indexing of prices (UPDATE) is carried out in accordance with" data-desc="The supplier has increased the price of drinks. Increase the price by 10% for products in the category Solutions only. Write the price * 110 / 100 so that the whole number remains. Note: Without WHERE, UPDATE changes all items!" data-rows="4" data-tekshir="SELECT id, narx FROM Mahsulotlar ORDER BY id">
+  <div class="w-sql" data-title="8. Price indexation (UPDATE)" data-desc="The supplier has raised the price of drinks. Increase by 10% the price of products in the “Ichimliklar” category only. To keep whole numbers, write it as narx * 110 / 100. Caution: an UPDATE without WHERE changes all goods!" data-rows="4" data-tekshir="SELECT id, narx FROM Mahsulotlar ORDER BY id">
   <script type="text/plain" class="baza">
 CREATE TABLE Mahsulotlar (id INTEGER PRIMARY KEY, nomi TEXT NOT NULL, toifa TEXT, narx INTEGER, tannarx INTEGER, qoldiq INTEGER);
 INSERT INTO Mahsulotlar VALUES
@@ -1209,7 +1209,7 @@ SELECT * FROM Mahsulotlar;
 UPDATE Mahsulotlar SET narx = narx * 110 / 100 WHERE toifa = 'Ichimliklar';
   </script></div>
 
-  <div class="w-sql" data-title="9 . Customers who have not yet made a purchase (LEFT JOIN)" data-desc="Name the customers who have signed up but never placed an order The marketer sends them a discount on their first purchase." data-rows="5">
+  <div class="w-sql" data-title="9. Customers who have not bought yet (LEFT JOIN)" data-desc="Output the names of customers who registered but never placed an order: the marketer will send them a discount on their first purchase." data-rows="5">
   <script type="text/plain" class="baza">
 CREATE TABLE Mijozlar (id INTEGER PRIMARY KEY, ism TEXT NOT NULL, shahar TEXT);
 INSERT INTO Mijozlar VALUES
@@ -1254,15 +1254,15 @@ SELECT m.ism FROM Mijozlar m LEFT JOIN Buyurtmalar b ON b.mijoz_id = m.id WHERE 
 <section class="sec" data-toc="Common mistakes" data-sub="Warning">
   <h2>Common mistakes</h2>
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct answer</th></tr></thead><tbody>
-    <tr><td><code>WHERE shahar = Andijon</code></td><td>no such column: Andijon Unattributed text is considered a column name</td><td><code>WHERE shahar = 'Andijon'</code></td></tr>
-    <tr><td><code>UPDATE Mahsulotlar SET narx = 0;</code></td><td>Where Not <b>all of them</b> prices became zero</td><td>Previously <code>SELECT … WHERE</code> check with, then UPDATE with the same WHERE</td></tr>
-    <tr><td><code>JOIN Mijozlar m</code> (Not included)</td><td>Each order is paired with each customer (12 × 9 = 108 rows)</td><td><code>JOIN Mijozlar m ON b.mijoz_id = m.id</code></td></tr>
-    <tr><td><code>WHERE SUM(summa) &gt; 100000</code></td><td>Error: aggregate is not used in WHERE</td><td><code>GROUP BY … HAVING SUM(summa) &gt; 100000</code></td></tr>
-    <tr><td><code>SELECT toifa, nomi, COUNT(*) … GROUP BY toifa</code></td><td>Multiple outcomes in the group of nomi meaningless (SQLite takes a random one)</td><td>Only GROUP BY columns and aggregates in SELECT</td></tr>
+    <tr><td><code>WHERE shahar = Andijon</code></td><td>“no such column: Andijon”: text without quotes is read as a column name</td><td><code>WHERE shahar = 'Andijon'</code></td></tr>
+    <tr><td><code>UPDATE Mahsulotlar SET narx = 0;</code></td><td>No WHERE: <b>all</b> prices became zero</td><td>First check with <code>SELECT … WHERE</code>, then UPDATE with the same WHERE</td></tr>
+    <tr><td><code>JOIN Mijozlar m</code> (Not included)</td><td>Every order is paired with every customer (12 × 9 = 108 rows)</td><td><code>JOIN Mijozlar m ON b.mijoz_id = m.id</code></td></tr>
+    <tr><td><code>WHERE SUM(summa) &gt; 100000</code></td><td>Error: an aggregate cannot be used in WHERE</td><td><code>GROUP BY … HAVING SUM(summa) &gt; 100000</code></td></tr>
+    <tr><td><code>SELECT toifa, nomi, COUNT(*) … GROUP BY toifa</code></td><td>There are several “nomi” values in a group, so the result is meaningless (SQLite takes one at random)</td><td>Only GROUP BY columns and aggregates in SELECT</td></tr>
     <tr><td><code>WHERE summa = NULL</code></td><td>Nothing is found</td><td><code>WHERE summa IS NULL</code></td></tr>
-    <tr><td>One order <code>COUNT(*)</code> count after JOIN</td><td>The number of products in the order is counted</td><td><code>COUNT(DISTINCT b.id)</code></td></tr>
+    <tr><td>Counting orders with <code>COUNT(*)</code> after a JOIN</td><td>What gets counted is the number of product lines in the orders</td><td><code>COUNT(DISTINCT b.id)</code></td></tr>
   </tbody></table></div>
-  <div class="w-sql" data-bug data-title="Bug hunt : find 3 errors that are not present" data-desc="The survey was supposed to produce the names of customers in Andijan, in alphabetical order. It has 3 errors. Do it, read the error message and fix it." data-rows="4">
+  <div class="w-sql" data-bug data-title="Bug hunt 🐞: find 3 errors" data-desc="The query was meant to output the names of customers from the city of Andijan in alphabetical order. It contains 3 errors. Execute it, read the error message and fix it." data-rows="4">
   <script type="text/plain" class="baza">
 CREATE TABLE Mijozlar (id INTEGER PRIMARY KEY, ism TEXT NOT NULL, shahar TEXT);
 INSERT INTO Mijozlar VALUES
@@ -1307,10 +1307,10 @@ SELECT ism FROM Mijozlar WHERE shahar = 'Andijon' ORDER BY ism;
 <section class="sec" data-toc="Boss level" data-sub="Project">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>Boss level: TOP-3 most useful products</h3>
-    <p>The director is not the volume of sales, <b>profit</b> For each product, we have: <code>nomi</code>, the total amount sold (<code>sotildi</code>) and total gross profit (<code>foyda</code> = amount × (price − cost of living)) in descending order of usefulness <b>only the first 3</b> Let's get this out. <span class="xp">+ 50 of XP</span></p>
-    <p><b>Suggestion:</b> JOIN the OrderList and Products tables, <code>GROUP BY p.id</code>, then <code>ORDER BY foyda DESC LIMIT 3</code>. After completing the TOP-3 most <b>one piece</b> What would you say is the difference between sales and revenue?</p>
-    <div class="w-sql" data-title="TOP-3 useful products" data-rows="8">
+    <h3>Boss level: the TOP-3 most profitable products</h3>
+    <p>The director is interested not in sales volume but in <b>profit</b>. For each product calculate: <code>nomi</code> (name), the total quantity sold (<code>sotildi</code>) and the total gross profit (<code>foyda</code> = quantity × (narx − tannarx)). Output <b>only the first 3</b> in descending order of profit. <span class="xp">+50 XP</span></p>
+    <p><b>Tip:</b> JOIN the BuyurtmaTarkibi and Mahsulotlar tables, <code>GROUP BY p.id</code>, then <code>ORDER BY foyda DESC LIMIT 3</code>. After solving it, compare the TOP-3 with the product sold in the most <b>units</b>. What do you conclude?</p>
+    <div class="w-sql" data-title="TOP-3 profitable products" data-rows="8">
     <script type="text/plain" class="baza">
 CREATE TABLE Mijozlar (id INTEGER PRIMARY KEY, ism TEXT NOT NULL, shahar TEXT);
 INSERT INTO Mijozlar VALUES
@@ -1354,7 +1354,7 @@ SELECT p.nomi, SUM(t.miqdor) AS sotildi, SUM(t.miqdor * (p.narx - p.tannarx)) AS
 FROM BuyurtmaTarkibi t JOIN Mahsulotlar p ON p.id = t.mahsulot_id
 GROUP BY p.id ORDER BY foyda DESC LIMIT 3;
     </script></div>
-    <details class="qa"><summary>Economic summary (open after eating)</summary><p>The best-selling commodity is mineral water, but its per-ounce premium is small, so it doesn't rank in the top three for profitability. <b>sells a lot ≠ makes a lot of money</b>. Assortment and advertising decisions should be based on profit margin reporting This is difficult to determine without a database.</p></details>
+    <details class="qa"><summary>Economic conclusion (open after solving)</summary><p>The product sold in the most units is mineral water, but the mark-up on each bottle is small, so it does not make the TOP-3 by profit. The profit comes mainly from rice, coffee and chocolate. Conclusion: <b>“sells a lot” ≠ “earns a lot”</b>. Decisions on product range and advertising should rest on a profit (margin) report, which is hard to produce without a database.</p></details>
   </div>
 </section>
 
@@ -1372,50 +1372,50 @@ GROUP BY p.id ORDER BY foyda DESC LIMIT 3;
 <section class="sec" data-toc="Review questions" data-sub="Q&A">
   <h2>Review questions</h2>
   <div class="qa-list">
-    <details class="qa"><summary>What tables should be in the merchant database, and why was a linking table added?</summary><p>Customers, Products, Employees, Orders, Payments. Since there are many products in one order and one product in multiple orders (M:N), a link table is needed for the OrderOrder.</p></details>
-    <details class="qa"><summary>What is a composite primary key? Give an example.</summary><p>A PK consisting of multiple columns. In the OrderSequence, pairs (order_id, product_id) are not repeated, but each can be repeated individually.</p></details>
-    <details class="qa"><summary>Specify the order in which SQL query parts are written.</summary><p>SELECT → FROM → JOIN → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT.</p></details>
-    <details class="qa"><summary>What's the difference between WHERE and HAVING?</summary><p>WHERE filters individual rows before grouping and cannot use aggregates; HAVING filters groups after grouping by the result of the aggregate.</p></details>
-    <details class="qa"><summary>What's the difference between JOIN and LEFT JOIN?</summary><p>JOIN returns only rows that have a matching pair in both tables; LEFT JOIN keeps all the rows from the left table, and if there is no match, the columns on the right are NULL.</p></details>
-    <details class="qa"><summary>What are SQL aggregate functions and their equivalents in Excel?</summary><p>COUNT COUNT/COUNTA, SUM SUM, AVG AVERAGE, MIN MIN, MAX MAX. and GROUP BY is similar to the Pivot Table.</p></details>
-    <details class="qa"><summary>What is the rule for safely running UPDATE and DELETE?</summary><p>First, perform SELECT with the same WHERE condition to see which rows change; in important databases, execute within a transaction and have a backup.</p></details>
-    <details class="qa"><summary>Why might the best-selling product be different from the most useful?</summary><p>Profit = quantity × (price − cost). A cheap, low-cost good may make less profit even if it sells more; a more expensive, high-cost good may make more profit even if it sels less.</p></details>
+    <details class="qa"><summary>What tables should a trading company’s database have and why was a junction table added?</summary><p>Mijozlar (customers), Mahsulotlar (products), Xodimlar (employees), Buyurtmalar (orders), To‘lovlar (payments). Because one order contains many products and one product appears in many orders (M:N), the BuyurtmaTarkibi junction table is needed.</p></details>
+    <details class="qa"><summary>What is a composite primary key? Give an example.</summary><p>A PK made up of several columns. In BuyurtmaTarkibi the pair (buyurtma_id, mahsulot_id) never repeats, although each of them separately may repeat.</p></details>
+    <details class="qa"><summary>State the order in which the parts of an SQL query are written.</summary><p>SELECT → FROM → JOIN → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT.</p></details>
+    <details class="qa"><summary>What is the difference between WHERE and HAVING?</summary><p>WHERE filters individual rows before grouping and cannot use aggregates; HAVING filters groups after grouping by the result of an aggregate.</p></details>
+    <details class="qa"><summary>How do the results of JOIN and LEFT JOIN differ?</summary><p>JOIN returns only rows that have a match in both tables; LEFT JOIN keeps all rows of the left table, and where there is no match the right-hand columns are NULL.</p></details>
+    <details class="qa"><summary>What are the SQL aggregate functions and their Excel counterparts?</summary><p>COUNT: COUNT/COUNTA, SUM: SUM, AVG: AVERAGE, MIN: MIN, MAX: MAX. And GROUP BY resembles a Pivot Table.</p></details>
+    <details class="qa"><summary>What rule is there for running UPDATE and DELETE safely?</summary><p>First run a SELECT with the same WHERE condition to see which rows will change; in important databases, work inside a transaction and keep a backup.</p></details>
+    <details class="qa"><summary>Why can the “best-selling” and the “most profitable” product be different?</summary><p>Profit = quantity × (narx − tannarx). A cheap product with a small mark-up earns little even if it sells a lot; a dearer product with a large mark-up can earn more even with fewer sales.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Independent work" data-sub="Assignment">
   <h2>Independent work</h2>
-  <p>Independent educational task in the science program (6 hours): <b>Develop a database model for Commerce enterprise, creating at least the following tables: Customers; Products; Employees; Orders; Payments. 1. Identify the fields of each table. 2. Specify Primary Key and Foreign Key. 3. Determine connections between tables. 4. Create an ER-diagram. 5. Enter at least 10 sample entries. 6. Design five data search queries.</b></p>
-  <p>Build your design model in the presentation:</p>
+  <p>The independent work assignment from the course syllabus (6 hours): <b>“Develop a database model for a ‘Trading company’ and create at least the following tables: Customers; Products; Employees; Orders; Payments. 1. Define the fields of each table. 2. Mark the Primary Keys and Foreign Keys. 3. Define the relationships between the tables. 4. Create an ER diagram. 5. Enter at least 10 sample records. 6. Develop 5 data search queries.”</b></p>
+  <p>Build in practice the model you designed in the lecture:</p>
   <ol class="num-list">
-    <li>Free of charge <b>DB Browser for SQLite</b> create a new database in the application (or any SQL window on this page) and open all tables <code>CREATE TABLE</code> with the constraints PK, FK, NOT NULL and CHECK.</li>
-    <li>Enter at least 10 sample entries in each table (conditional names and prices; do not use real person information).</li>
-    <li>Write SELECT queries that answer the 5 business questions in your option: at least one with WHERE + ORDER BY, one with GROUP BY, and one with JOIN.</li>
-    <li>Take a screenshot of each query result, and write an economic summary of 1×2 sentences below it.</li>
-    <li>Enter the ER diagram, SQL script (.sql file), and report in one folder.</li>
+    <li>In the free program <b>DB Browser for SQLite</b> (or in any SQL window on this page) create a new database and write all the tables with <code>CREATE TABLE</code>, with PK, FK, NOT NULL and CHECK constraints.</li>
+    <li>Enter at least 10 sample records in each table (hypothetical names and prices; do not use real people’s data).</li>
+    <li>Write SELECT queries answering the 5 business questions in your variant: at least one must use WHERE + ORDER BY, one GROUP BY and one JOIN.</li>
+    <li>Take a screenshot of each query’s result and write a 1–2 sentence economic conclusion under it.</li>
+    <li>Submit the ER diagram, the SQL script (.sql file) and the report in one folder.</li>
   </ol>
   <div class="w-variant" data-title="Individual assignment: 5 business questions"><script type="application/json">
   ["Oziq-ovqat do‘koni: TOP-5 sotilgan mahsulot; har bir kassir tushumi; to‘lanmagan buyurtmalar; Asaka mijozlari; oylik tushum.","Dorixona: retseptli dorilar ro‘yxati; muddati 3 oy ichida tugaydigan dorilar; har bir farmatsevt savdosi; eng faol mijoz; toifalar bo‘yicha o‘rtacha narx.","Kitob do‘koni: har bir janr bo‘yicha sotuv; omborda 5 tadan kam qolgan kitoblar; eng ko‘p kitob olgan mijoz; mualliflar bo‘yicha tushum; oktyabr buyurtmalari.","Maishiy texnika do‘koni: kafolati tugagan mahsulotlar; brendlar bo‘yicha tushum; nasiya (bo‘lib to‘lash) buyurtmalari; sotuvchi reytingi; eng qimmat 3 mahsulot.","Kiyim butigi: o‘lchamlar bo‘yicha qoldiq; mavsumiy chegirmadagi tovarlar; qaytarilgan buyurtmalar; har bir oy tushumi; hali xarid qilmagan mijozlar.","Qurilish mollari do‘koni: yetkazib berilmagan buyurtmalar; tonna/qop bo‘yicha eng ko‘p sotilgan material; ulgurji mijozlar tushumi; ta’minotchilar ro‘yxati; to‘lov usullari ulushi.","Mebel sexi: buyurtma bo‘yicha tayyorlanayotgan mahsulotlar; material sarfi; har bir usta ishlab chiqargan mahsulot; avans to‘langan buyurtmalar; eng foydali mahsulot.","Avtoehtiyot qismlar do‘koni: model bo‘yicha mos qismlar; kam qolgan qismlar; eng ko‘p qaytadigan mijozlar; tushum bo‘yicha TOP-3 toifa; har bir hafta savdosi.","Telefon do‘koni: IMEI bo‘yicha sotilgan qurilma tarixi; brendlar bo‘yicha sotuv; aksessuarlar ulushi; nasiya to‘lovlari qarzdorligi; sotuvchilar reytingi.","Gul do‘koni: bayram kunlari savdosi; kuryerlar bo‘yicha yetkazishlar soni; buyurtma o‘rtacha summasi; eng mashhur guldasta; bekor qilingan buyurtmalar.","Kanselyariya do‘koni: maktablarga ulgurji sotuv; sentyabr oyidagi TOP-10 tovar; har bir mijoz qarzi; chegirmali tovarlar; toifalar bo‘yicha marja.","Telegram-do‘kon (hunarmandchilik): har bir usta tushumi; viloyatlar bo‘yicha buyurtmalar; onlayn to‘lov ulushi; hali to‘lanmagan buyurtmalar; eng ko‘p sotilgan buyum."]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
-    <tr><td>Tables created correctly with CREATE TABLE, PK/FK and constraints</td><td>1,5</td></tr>
-    <tr><td>Minimum of 10 logically valid entries in each table</td><td>1</td></tr>
-    <tr><td>5 queries run error-free and give the correct answer to a question (WHERE, GROUP BY, JOIN supported)</td><td>1,5</td></tr>
-    <tr><td>ER-diagram and economic conclusion for each result</td><td>1</td></tr>
+    <tr><td>Tables are correctly created with CREATE TABLE, with PK/FK and constraints</td><td>1,5</td></tr>
+    <tr><td>At least 10 logically correct records in each table</td><td>1</td></tr>
+    <tr><td>All 5 queries run without errors and answer the question precisely (WHERE, GROUP BY and JOIN are used)</td><td>1,5</td></tr>
+    <tr><td>An ER diagram and an economic conclusion for every result</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Summary" data-sub="Wrap-up">
   <h2>Summary</h2>
   <div class="takeaways">
-    <div><b>The project is first</b>For tables, the connecting table for PK, FK and M:N is before queries.</div>
-    <div><b>CREATE + restrictions</b>NOT NULL, CHECK, REFERENCES is not entering invalid data into the database.</div>
-    <div><b>The anatomy of SELECT</b>SELECT → FROM → JOIN → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT.</div>
-    <div><b>Reports</b>COUNT, SUM, AVG + GROUP BY is the Pivot Table in SQL.</div>
-    <div><b>JOIN</b>With the condition FK = PK; LEFT JOIN helps to find missing objects (NULL).</div>
-    <div><b>Be Careful</b>SELECT before UPDATE/DELETE; NULL only when IS is NULL.</div>
-    <div><b>The economic conclusion</b>High sale ≠ high profit: decisions should be based on margin accounting.</div>
+    <div><b>Design first</b>Tables, PKs, FKs and a junction table for M:N come before queries.</div>
+    <div><b>CREATE + constraints</b>NOT NULL, CHECK and REFERENCES keep wrong data out of the database.</div>
+    <div><b>Anatomy of SELECT</b>SELECT → FROM → JOIN → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT.</div>
+    <div><b>Reports</b>COUNT, SUM, AVG + GROUP BY: SQL’s “Pivot Table”.</div>
+    <div><b>JOIN</b>With the condition FK = PK; LEFT JOIN helps find “what is missing” (NULL).</div>
+    <div><b>Be careful</b>SELECT before UPDATE/DELETE; test for NULL only with IS NULL.</div>
+    <div><b>Economic conclusion</b>Sold a lot ≠ earned a lot: base decisions on the margin report.</div>
   </div>
 </section>
 <section class="final" id="natija">

@@ -621,7 +621,7 @@ code{color:var(--accent)}
 <link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/iqtisodiyotda-akt/2_Amaliy_mashgulotlar/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/iqtisodiyotda-akt/en/2_Amaliy_mashgulotlar/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/iqtisodiyotda-akt/ru/2_Amaliy_mashgulotlar/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/iqtisodiyotda-akt/zh/2_Amaliy_mashgulotlar/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/iqtisodiyotda-akt/2_Amaliy_mashgulotlar/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html">
 </head>
 <body data-prog="iakt">
-<script type="application/json" id="lesson-meta">{"id": "A04", "kind": "amaliy", "num": 4, "prog": "iakt", "title": "Базы данных и технологии работы с данными", "lead": "На лекции вы увидели, зачем нужна база данных. Сегодня — рабочий день в «офисе стартапа»: вы работаете с базой условного торгового предприятия «Baraka Market» в Андижане. Вы определите ключи, создадите таблицы и SQL-запросами найдёте ответы на вопросы руководителя: какого товара осталось мало, какой способ оплаты принёс больше выручки, какой клиент ещё ничего не купил и <b>какой товар приносит больше всего прибыли</b>.", "duration": "2 академических часа (80 минут)", "goals": ["вы можете определить таблицы, площади, ПК и ФК базы торгового предприятия", "С помощью CREATE TABLE и INSERT вы можете создавать таблицу, заполняя ее типовыми записями", "Вы можете искать, фильтровать и сортировать данные с помощью SELECT, WHERE, ORDER BY, LIMIT", "Вы можете составить экономические отчеты с помощью COUNT, SUM, AVG, MIN, MAX и GROUP BY", "JOIN и LEFT JOIN позволяют объединить данные из нескольких таблиц", "UPDATE и INSERT позволяют безопасно изменять данные"], "plan": ["Базы данных и технологии работы с данными"], "file": "04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "A04", "kind": "amaliy", "num": 4, "prog": "iakt", "title": "Базы данных и технологии работы с данными", "lead": "На лекции вы увидели, зачем нужна база данных. Сегодня — рабочий день в «офисе стартапа»: вы работаете с базой условного торгового предприятия «Baraka Market» в Андижане. Вы определите ключи, создадите таблицы и SQL-запросами найдёте ответы на вопросы руководителя: какого товара осталось мало, какой способ оплаты принёс больше выручки, какой клиент ещё ничего не купил и <b>какой товар приносит больше всего прибыли</b>.", "duration": "2 академических часа (80 минут)", "goals": ["определять таблицы, поля, PK и FK базы данных торгового предприятия", "создавать таблицу с помощью CREATE TABLE и INSERT и заполнять её образцовыми записями", "выполнять поиск, фильтрацию и сортировку данных с помощью SELECT, WHERE, ORDER BY, LIMIT", "составлять экономические отчёты с помощью COUNT, SUM, AVG, MIN, MAX и GROUP BY", "объединять данные нескольких таблиц с помощью JOIN и LEFT JOIN", "безопасно изменять данные с помощью UPDATE и INSERT"], "plan": ["Базы данных и технологии работы с данными"], "file": "04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Содержание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">₿</span><span>Информационно-коммуникационные технологии и системы в экономике</span></a>
@@ -648,12 +648,12 @@ code{color:var(--accent)}
     <span class="chip">:ik-kitob: <b>Практическое занятие 4</b></span>
     <span class="chip">⏱ <b>2 академических часа (80 минут)</b></span>
     <span class="chip">📊 <b>Бизнес-кейсы</b> · симуляторы</span>
-    <span class="chip">⚡ Одна строка SQL — час в Excel</span>
+    <span class="chip">⚡ Строка SQL — час работы в Excel</span>
   </div>
   <div class="num">04</div>
 </header>
-<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы…</h4><ul class="clean"><li>вы можете определить таблицы, площади, ПК и ФК базы торгового предприятия</li><li>С помощью CREATE TABLE и INSERT вы можете создавать таблицу, заполняя ее типовыми записями</li><li>Вы можете искать, фильтровать и сортировать данные с помощью SELECT, WHERE, ORDER BY, LIMIT</li><li>Вы можете составить экономические отчеты с помощью COUNT, SUM, AVG, MIN, MAX и GROUP BY</li><li>JOIN и LEFT JOIN позволяют объединить данные из нескольких таблиц</li><li>UPDATE и INSERT позволяют безопасно изменять данные</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Базы данных и технологии работы с данными</li></ol></div></div><div class="pyto"><p>Правило поведения: перед записью запроса <b>Таблицы</b> Нажмите кнопку и посмотрите на названия столбцов. Затем разделите вопрос на из какой таблицы? какие строки? какие столбцы? в каком порядке? каждый вопрос соответствует одному слову в SQL.</p></div></section>
-<div class="hook"><b class="q">Менеджер ожидает ответа через 5 минут Поиск в Excel или написание SQL?</b><p>В понедельник утром директор " Барака Маркет " написал: <i>Кто что продавал в октябре, какой способ оплаты использовался чаще всего и какие клиенты не возвращались вообще?</i> В Excel это фильтры, VLOOKUP и ручные вычисления. А в базе данных каждый запрос один SQL-запрос из 24 строк. Именно этот навык вы приобретаете сегодня. Все цены продуктов, суммы и имена <b>условное</b> не имеет отношения к реальному предприятию.</p></div>
+<section class="sec" data-toc="Цели и план" data-no="★"><h2>Цели и план урока</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">К концу урока вы сможете…</h4><ul class="clean"><li>определять таблицы, поля, PK и FK базы данных торгового предприятия</li><li>создавать таблицу с помощью CREATE TABLE и INSERT и заполнять её образцовыми записями</li><li>выполнять поиск, фильтрацию и сортировку данных с помощью SELECT, WHERE, ORDER BY, LIMIT</li><li>составлять экономические отчёты с помощью COUNT, SUM, AVG, MIN, MAX и GROUP BY</li><li>объединять данные нескольких таблиц с помощью JOIN и LEFT JOIN</li><li>безопасно изменять данные с помощью UPDATE и INSERT</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">План (по рабочей программе)</h4><ol class="plan"><li>Базы данных и технологии работы с данными</li></ol></div></div><div class="pyto"><p>Правило практики: прежде чем писать запрос, нажмите кнопку <b>«📋 Таблицы»</b> и посмотрите названия столбцов. Затем разбейте вопрос обычными словами: «из какой таблицы? какие строки? какие столбцы? в каком порядке?» — каждому вопросу соответствует одно слово в SQL.</p></div></section>
+<div class="hook"><b class="q">Руководитель ждёт ответ через 5 минут — будете искать в Excel или напишете SQL?</b><p>Директор «Baraka Market» в понедельник утром написал: <i>«Кто что продал в октябре, какой способ оплаты использовали чаще и какие клиенты вообще не вернулись? Ответ нужен до совещания».</i> В Excel это фильтры, VLOOKUP и подсчёт вручную. А в базе данных каждый вопрос — один SQL-запрос из 2–4 строк. Сегодня вы освоите именно этот навык. Все цены товаров, суммы и имена <b>условные</b> — к реальным предприятиям отношения не имеют.</p></div>
 
 <section class="sec" data-toc="Ключевые понятия" data-sub="Глоссарий">
   <h2>Ключевые понятия</h2>
@@ -673,49 +673,49 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Теоретическая справка" data-sub="Повторение">
   <h2>Теоретическая справка</h2>
-  <p class="lead-p">6 таблиц сегодняшней базы данных Baraka Market. одна для 5 таблиц, требующих самостоятельной работы (Клиенты, Продукция, Работники, Заказы, Платежи) <b>связующая таблица</b> добавлено: в одном заказе может быть много продуктов (M:N), поэтому требуется СказкаОрганизации.</p>
-  <figure class="fig"><svg viewBox="0 0 700 300" role="img" aria-label="Схема базы рынка Барака">
+  <p class="lead-p">Рабочая база на сегодня — 6 таблиц «Baraka Market». К 5 таблицам, требуемым в самостоятельной работе (Mijozlar, Mahsulotlar, Xodimlar, Buyurtmalar, To‘lovlar), добавлена одна <b>связующая таблица</b>: в одном заказе может быть много товаров (M:N), поэтому нужна «BuyurtmaTarkibi».</p>
+  <figure class="fig"><svg viewBox="0 0 700 300" role="img" aria-label="Схема базы данных Baraka Market">
     <g font-family="Roboto Mono, monospace" font-size="11.5">
       <g><rect x="10" y="20" width="160" height="92" rx="10" fill="rgba(16,185,129,.08)" stroke="#10B981"/><text x="90" y="38" text-anchor="middle" fill="#10B981" font-weight="700">Клиенты</text><text x="22" y="60" fill="currentColor">🔑 id</text><text x="22" y="78" fill="currentColor">ism</text><text x="22" y="96" fill="currentColor">город</text></g>
-      <g><rect x="10" y="180" width="160" height="92" rx="10" fill="rgba(16,185,129,.08)" stroke="#10B981"/><text x="90" y="198" text-anchor="middle" fill="#10B981" font-weight="700">Персонал</text><text x="22" y="220" fill="currentColor">🔑 id</text><text x="22" y="238" fill="currentColor">ism</text><text x="22" y="256" fill="currentColor">lavozim</text></g>
-      <g><rect x="250" y="90" width="170" height="110" rx="10" fill="rgba(245,158,11,.08)" stroke="#F59E0B"/><text x="335" y="108" text-anchor="middle" fill="#F59E0B" font-weight="700">Заказы</text><text x="262" y="130" fill="currentColor">🔑 id</text><text x="262" y="148" fill="currentColor">клиент_id</text><text x="262" y="166" fill="currentColor">сотрудник_id</text><text x="262" y="184" fill="currentColor">дата</text></g>
-      <g><rect x="500" y="10" width="190" height="92" rx="10" fill="rgba(96,165,250,.08)" stroke="#60A5FA"/><text x="595" y="28" text-anchor="middle" fill="#60A5FA" font-weight="700">Порядок заказов</text><text x="512" y="50" fill="currentColor">заказчик_id</text><text x="512" y="68" fill="currentColor">id_ продукта</text><text x="512" y="86" fill="currentColor">количество</text></g>
-      <g><rect x="500" y="122" width="190" height="128" rx="10" fill="rgba(16,185,129,.08)" stroke="#10B981"/><text x="595" y="140" text-anchor="middle" fill="#10B981" font-weight="700">Товары</text><text x="512" y="162" fill="currentColor">🔑 id</text><text x="512" y="180" fill="currentColor">наименование, категория</text><text x="512" y="198" fill="currentColor">цена, себестоимость</text><text x="512" y="216" fill="currentColor">qoldiq</text></g>
-      <g><rect x="250" y="226" width="170" height="70" rx="10" fill="rgba(167,139,250,.08)" stroke="#A78BFA"/><text x="335" y="244" text-anchor="middle" fill="#A78BFA" font-weight="700">Полноты</text><text x="262" y="264" fill="currentColor">id · заказ_id</text><text x="262" y="282" fill="currentColor">сумма · способ</text></g>
+      <g><rect x="10" y="180" width="160" height="92" rx="10" fill="rgba(16,185,129,.08)" stroke="#10B981"/><text x="90" y="198" text-anchor="middle" fill="#10B981" font-weight="700">Xodimlar</text><text x="22" y="220" fill="currentColor">🔑 id</text><text x="22" y="238" fill="currentColor">ism</text><text x="22" y="256" fill="currentColor">lavozim</text></g>
+      <g><rect x="250" y="90" width="170" height="110" rx="10" fill="rgba(245,158,11,.08)" stroke="#F59E0B"/><text x="335" y="108" text-anchor="middle" fill="#F59E0B" font-weight="700">Заказы</text><text x="262" y="130" fill="currentColor">🔑 id</text><text x="262" y="148" fill="currentColor">🔗 mijoz_id</text><text x="262" y="166" fill="currentColor">🔗 xodim_id</text><text x="262" y="184" fill="currentColor">дата</text></g>
+      <g><rect x="500" y="10" width="190" height="92" rx="10" fill="rgba(96,165,250,.08)" stroke="#60A5FA"/><text x="595" y="28" text-anchor="middle" fill="#60A5FA" font-weight="700">BuyurtmaTarkibi</text><text x="512" y="50" fill="currentColor">🔑🔗 buyurtma_id</text><text x="512" y="68" fill="currentColor">🔑🔗 mahsulot_id</text><text x="512" y="86" fill="currentColor">количество</text></g>
+      <g><rect x="500" y="122" width="190" height="128" rx="10" fill="rgba(16,185,129,.08)" stroke="#10B981"/><text x="595" y="140" text-anchor="middle" fill="#10B981" font-weight="700">Товары</text><text x="512" y="162" fill="currentColor">🔑 id</text><text x="512" y="180" fill="currentColor">nomi, toifa</text><text x="512" y="198" fill="currentColor">narx, tannarx</text><text x="512" y="216" fill="currentColor">qoldiq</text></g>
+      <g><rect x="250" y="226" width="170" height="70" rx="10" fill="rgba(167,139,250,.08)" stroke="#A78BFA"/><text x="335" y="244" text-anchor="middle" fill="#A78BFA" font-weight="700">Tolovlar</text><text x="262" y="264" fill="currentColor">🔑 id · 🔗 buyurtma_id</text><text x="262" y="282" fill="currentColor">summa · usul</text></g>
       <g stroke="currentColor" opacity=".55" fill="none"><path d="M170 60 C 210 60, 210 144, 250 144"/><path d="M170 220 C 210 220, 210 162, 250 162"/><path d="M420 126 C 460 126, 460 46, 500 46"/><path d="M690 64 C 700 100, 700 150, 690 160"/><path d="M335 200 L 335 226"/></g>
-      <g fill="currentColor" font-size="10.5"><text x="196" y="96">1 . Номер</text><text x="196" y="206">1 . Номер</text><text x="440" y="72">1 . Номер</text><text x="640" y="116">Номер: 1</text><text x="342" y="216">1 . Номер</text></g>
-    </g></svg><figcaption><b>Рисунок 4.1.</b> Барака Маркет база: первичный ключ, внешний</figcaption></figure>
+      <g fill="currentColor" font-size="10.5"><text x="196" y="96">1 : N</text><text x="196" y="206">1 : N</text><text x="440" y="72">1 : N</text><text x="640" y="116">N : 1</text><text x="342" y="216">1 : N</text></g>
+    </g></svg><figcaption><b>Рис. 4.1.</b> База «Baraka Market»: 🔑 — первичный ключ, 🔗 — внешний ключ</figcaption></figure>
 
-  <div class="table-wrap"><div class="cap">Таблица 4.1 . Структура запроса SQL и аналоги в Excel</div>
+  <div class="table-wrap"><div class="cap">Таблица 4.1. Структура SQL-запроса и аналог в Excel</div>
   <table><thead><tr><th>Часть</th><th>Вопрос</th><th>Пример</th><th>В Excel</th></tr></thead><tbody>
-    <tr><td><code>SELECT</code></td><td>Какие столбы?</td><td><code>SELECT nomi, narx</code></td><td>Показывать необходимые столбцы</td></tr>
-    <tr><td><code>FROM … JOIN …</code></td><td>Из какой таблицы?</td><td><code>FROM Buyurtmalar JOIN Mijozlar ON …</code></td><td>ВЛОКУП / ХЛОКУП</td></tr>
+    <tr><td><code>SELECT</code></td><td>Какие столбцы?</td><td><code>SELECT nomi, narx</code></td><td>Показать нужные столбцы</td></tr>
+    <tr><td><code>FROM … JOIN …</code></td><td>Из какой таблицы (таблиц)?</td><td><code>FROM Buyurtmalar JOIN Mijozlar ON …</code></td><td>VLOOKUP / XLOOKUP</td></tr>
     <tr><td><code>WHERE</code></td><td>Какие строки?</td><td><code>WHERE shahar = 'Andijon'</code></td><td>Автофильтр</td></tr>
-    <tr><td><code>GROUP BY</code></td><td>Группировка по чему?</td><td><code>GROUP BY toifa</code></td><td>Строки спиральной таблицы</td></tr>
-    <tr><td><code>HAVING</code></td><td>Какие группы?</td><td><code>HAVING SUM(summa) &gt; 500000</code></td><td>Фильтровать результаты спираля</td></tr>
+    <tr><td><code>GROUP BY</code></td><td>По чему группировать?</td><td><code>GROUP BY toifa</code></td><td>Строки Pivot Table</td></tr>
+    <tr><td><code>HAVING</code></td><td>Какие группы?</td><td><code>HAVING SUM(summa) &gt; 500000</code></td><td>Фильтрация результата Pivot</td></tr>
     <tr><td><code>ORDER BY</code></td><td>В каком порядке?</td><td><code>ORDER BY narx DESC</code></td><td>Сортировка</td></tr>
-    <tr><td><code>LIMIT</code></td><td>Сколько строк?</td><td><code>LIMIT 3</code></td><td>Разделение TOP-3 вручную</td></tr>
+    <tr><td><code>LIMIT</code></td><td>Сколько строк?</td><td><code>LIMIT 3</code></td><td>Вручную выделить «ТОП-3»</td></tr>
   </tbody></table></div>
-  <div class="callout tip"><span class="ct">Порядок подписки фиксированный</span><p>Запросные части пишутся в таком же порядке: <b>SELECT → FROM → JOIN → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT (включает в себя строку)</b>. В конце каждого запроса <code>;</code> Текстовые значения <b>единица приложения</b>в: <code>'Andijon'</code>Ключевые слова не обязательно должны быть заглавными, но это удобно читать.</p></div>
-  <div class="w-order" data-title="Сортировать части запроса" data-desc="Соберите опрос по каждой категории, начиная с самых высоких доходов и заканчивая только теми, которые превышают 100 000."><script type="application/json">
+  <div class="callout tip"><span class="ct">Порядок записи строгий</span><p>Части запроса пишутся именно в таком порядке: <b>SELECT → FROM → JOIN → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT</b>. В конце каждого запроса ставьте <code>;</code>. Текстовые значения — в <b>одинарных кавычках</b>: <code>'Andijon'</code>. Писать ключевые слова заглавными не обязательно, но так удобнее читать.</p></div>
+  <div class="w-order" data-title="Расположите части запроса по порядку" data-desc="Соберите запрос «Выручка по каждой категории, начиная с самой большой, только те, что больше 100 000»."><script type="application/json">
   ["<code>SELECT p.toifa, SUM(t.miqdor * p.narx) AS tushum</code>","<code>FROM BuyurtmaTarkibi t JOIN Mahsulotlar p ON p.id = t.mahsulot_id</code>","<code>GROUP BY p.toifa</code>","<code>HAVING SUM(t.miqdor * p.narx) &gt; 100000</code>","<code>ORDER BY tushum DESC;</code>"]
   </script></div>
 </section>
 
-<section class="sec" data-toc="Операция SQL" data-sub="Практическое занятие 4">
+<section class="sec" data-toc="Практика SQL" data-sub="Практическое занятие 4">
   <h2>Базы данных и технологии работы с данными</h2>
-  <p class="lead-p">Мы выполняем три стандартных задания пошагово: проектирование и создание базы данных, поиск и сортировка, составление отчета.</p>
+  <p class="lead-p">Шаг за шагом выполним три образцовых задания: проектирование и создание базы, поиск и сортировка, составление отчёта. После каждого шага нажимайте кнопку «Выполнено».</p>
 
-  <h3>Типовое задание 1 . Определение ключей и составление таблицы</h3>
-  <p><b>Условие:</b> Создайте таблицы Клиентов и Заказов для Baraka Market, обеспечьте связь между ними внешним ключом и проверьте, что MBBT не позволяет клиенту, который не существует, писать заказы.</p>
+  <h3>Образец задания 1. Назначение ключей и создание таблицы</h3>
+  <p><b>Условие:</b> создайте для «Baraka Market» таблицы Mijozlar и Buyurtmalar, обеспечьте связь между ними внешним ключом и проверьте, что СУБД не позволяет записать заказ на несуществующего клиента.</p>
   <ol class="steps">
-    <li><div class="st-title">Определять содержание и поля</div><p>Клиент: кто? откуда? → <code>id, имя</code>. Заказ: кто? когда? кто продал? → <code>id, mijoz_id, xodim_id, sana</code>.</p></li>
-    <li><div class="st-title">Выберите PK</div><p>Имя может повторяться, поэтому искусственный ключ <code>id INTEGER PRIMARY KEY</code>В SQLite он автоматически получает значения 1, 2, 3...</p></li>
-    <li><div class="st-title">Связаться с ФК</div><p>Один клиент много заказов (1:N), то есть ФК на много стороне: <code>mijoz_id INTEGER REFERENCES Mijozlar(id)</code>.</p></li>
-    <li><div class="st-title">Добавить ограничения</div><p><code>NOT NULL</code> имя не должно быть пустым; <code>CHECK</code> диапазон значений . Для включения контроля ФК в SQLite <code>PRAGMA foreign_keys = ON;</code> нужны.</p></li>
-    <li><div class="st-title">Попробуйте</div><p>Добавить правильные записи; открыть INSERT в последнем комментарии (<code>--</code> И если вы сделаете это, ООН отклонит его.</p></li>
+    <li><div class="st-title">Определите сущности и поля</div><p>Клиент: кто? откуда? → <code>id, ism, shahar</code>. Заказ: кто? когда? кто продал? → <code>id, mijoz_id, xodim_id, sana</code>.</p></li>
+    <li><div class="st-title">Выберите PK</div><p>Имена могут повторяться, поэтому нужен искусственный ключ — <code>id INTEGER PRIMARY KEY</code>. В SQLite он автоматически получает значения 1, 2, 3…</p></li>
+    <li><div class="st-title">Свяжите через FK</div><p>Один клиент — много заказов (1:N), значит, FK на стороне «многих»: <code>mijoz_id INTEGER REFERENCES Mijozlar(id)</code>.</p></li>
+    <li><div class="st-title">Добавьте ограничения</div><p><code>NOT NULL</code> — имя не должно быть пустым; <code>CHECK</code> — диапазон значений. Чтобы включить контроль FK в SQLite, нужно <code>PRAGMA foreign_keys = ON;</code>.</p></li>
+    <li><div class="st-title">Попробуйте</div><p>Правильные записи добавляются; если раскомментировать «неверный» INSERT в последнем комментарии (удалить <code>--</code>) и выполнить, СУБД его отклонит.</p></li>
   </ol>
-  <div class="w-sql" data-title="Образец 1: CREATE TABLE и ФК" data-desc="▶ Выполните. Затем удалите знак -- в последнем ряду и выполните снова: 99-го клиента не существует!" data-rows="14">
+  <div class="w-sql" data-title="Пример 1: CREATE TABLE и FK" data-desc="▶ Выполните. Затем удалите «--» в последней строке и выполните снова: клиента № 99 не существует!" data-rows="14">
   <script type="text/plain" class="kod">
 PRAGMA foreign_keys = ON;
 CREATE TABLE Mijozlar (
@@ -734,7 +734,7 @@ SELECT * FROM Buyurtmalar;
 -- INSERT INTO Buyurtmalar (mijoz_id, sana) VALUES (99, '2026-10-01');
   </script></div>
 
-  <p>В этой мастерской нажмите на каждый столб всей базы: <b>→ ПК → ФК → PK+FK</b> переключайте между состояниями, а затем проверяйте.</p>
+  <p>Теперь побудьте «проектировщиком» сами. В мастерской ниже назначьте роль каждому столбцу всей базы: нажимайте на столбец, чтобы переключать <b>— → PK → FK → PK+FK</b>, затем проверьте.</p>
   <div class="card" id="a04-er">
     <style>
       #a04-er .a04e-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:12px 0}
@@ -749,10 +749,10 @@ SELECT * FROM Buyurtmalar;
       #a04-er .a04e-c.ok{box-shadow:inset 4px 0 0 var(--ok)} #a04-er .a04e-c.no{box-shadow:inset 4px 0 0 var(--bad)}
       #a04-er .a04e-res{margin-top:10px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);font-size:.92rem}
     </style>
-    <h4 style="margin-top:0">Мастерская ключей</h4>
+    <h4 style="margin-top:0">🔑 Мастерская ключей</h4>
     <div class="a04e-g"></div>
     <div class="row"><button class="btn sm primary a04e-chk" type="button">🧪 Проверить</button><button class="btn sm a04e-rst" type="button">↺ Очистить</button></div>
-    <div class="a04e-res">В каждой таблице должен быть по крайней мере один ПК. Обратите особое внимание на связующую таблицу!</div>
+    <div class="a04e-res">В каждой таблице должен быть хотя бы один PK. Обратите особое внимание на связующую таблицу!</div>
   </div>
   <script>
   (function(){
@@ -784,14 +784,14 @@ SELECT * FROM Buyurtmalar;
   })();
   </script>
 
-  <h3>Типовое задание 2.Поиск, фильтрация и сортировка</h3>
-  <p><b>Условие:</b> складщик спрашивает: Какие товары, стоимостью более 20 000 сумов, остались на складе меньше чем на 50 единиц?</p>
+  <h3>Образец задания 2. Поиск, фильтрация и сортировка</h3>
+  <p><b>Условие:</b> кладовщик спрашивает: «Какие товары дороже 20 000 сум остались на складе в количестве меньше 50? Покажите, начиная с тех, которых меньше всего».</p>
   <ol class="steps">
-    <li><div class="st-title">Разделить вопрос</div><p>Какая таблица? → <code>Mahsulotlar</code>. Какие столбцы? → <code>наименование, цена, остаток</code>. Какие строки? → два условия. Порядок? → остаток в порядке роста.</p></li>
-    <li><div class="st-title">Соединить два условия с помощью AND</div><p><code>WHERE narx &gt; 20000 AND qoldiq &lt; 50</code>. Или , если требуется <code>OR</code>, используйте скобки.</p></li>
-    <li><div class="st-title">Отсортируйте</div><p><code>ORDER BY qoldiq</code> (по умолчанию ASC). Для уменьшения <code>DESC</code>.</p></li>
+    <li><div class="st-title">Разбейте вопрос на части</div><p>Какая таблица? → <code>Mahsulotlar</code>. Какие столбцы? → <code>nomi, narx, qoldiq</code>. Какие строки? → два условия. Порядок? → по возрастанию остатка.</p></li>
+    <li><div class="st-title">Соедините два условия через AND</div><p><code>WHERE narx &gt; 20000 AND qoldiq &lt; 50</code>. Если нужно «или» — <code>OR</code>, используйте скобки.</p></li>
+    <li><div class="st-title">Отсортируйте</div><p><code>ORDER BY qoldiq</code> (по умолчанию ASC). Для убывания — <code>DESC</code>.</p></li>
   </ol>
-  <div class="w-sql" data-title="Образец 2: фильтр и сортировка" data-desc="Выполните запрос. Затем попробуйте изменить условие: цена &gt; 40000 или остаток &lt; 100." data-rows="5">
+  <div class="w-sql" data-title="Пример 2: фильтр и сортировка" data-desc="Выполните запрос. Потом попробуйте изменить условие: narx &gt; 40000 или qoldiq &lt; 100." data-rows="5">
   <script type="text/plain" class="baza">
 CREATE TABLE Mahsulotlar (id INTEGER PRIMARY KEY, nomi TEXT NOT NULL, toifa TEXT, narx INTEGER, tannarx INTEGER, qoldiq INTEGER);
 INSERT INTO Mahsulotlar VALUES
@@ -807,9 +807,9 @@ FROM Mahsulotlar
 WHERE narx > 20000 AND qoldiq < 50
 ORDER BY qoldiq;
   </script></div>
-  <div class="callout info"><span class="ct">Поиск текста: LIKE</span><p><code>WHERE nomi LIKE '%suv%'</code> товары , в наименовании которых содержится слово " вода "; <code>%</code> символы любой длины, <code>_</code> один знак. <code>BETWEEN 15000 AND 25000</code>, для списка <code>IN ('Asaka', 'Xonobod')</code>.</p></div>
+  <div class="callout info"><span class="ct">Поиск по тексту: LIKE</span><p><code>WHERE nomi LIKE '%suv%'</code> — товары, в названии которых есть «suv» (вода); <code>%</code> — любое количество символов, <code>_</code> — один символ. Для диапазона — <code>BETWEEN 15000 AND 25000</code>, для списка — <code>IN ('Asaka', 'Xonobod')</code>.</p></div>
 
-  <p>Вы все еще боитесь SQL? <b>конструктор визуального запроса</b> собирает запрос с помощью кнопок и автоматически записывает текст SQL. Это похоже на Строитель запросов в MS Access. Выполните три задания.</p>
+  <p>Всё ещё боитесь писать SQL? <b>Визуальный конструктор запросов</b> ниже собирает запрос кнопками и сам пишет текст SQL — это похоже на «Конструктор запросов» в MS Access. Выполните три миссии.</p>
   <div class="card" id="a04-qb">
     <style>
       #a04-qb .a04q-g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -828,25 +828,25 @@ ORDER BY qoldiq;
       #a04-qb .a04q-task{padding:10px 14px;border-radius:12px;border:1px dashed var(--accent);font-size:.92rem;margin-bottom:10px}
       #a04-qb .a04q-res{margin-top:8px;font-size:.92rem}
     </style>
-    <h4 style="margin-top:0">Конструктор визуального запроса Таблица продуктов</h4>
+    <h4 style="margin-top:0">🧩 Визуальный конструктор запросов — таблица «Mahsulotlar»</h4>
     <div class="a04q-m"><button class="btn sm on" data-m="0" type="button">Миссия 1</button><button class="btn sm" data-m="1" type="button">Миссия 2</button><button class="btn sm" data-m="2" type="button">Миссия 3</button></div>
     <div class="a04q-task"></div>
     <div class="a04q-g">
-      <fieldset><legend>SELECT столбцы</legend><div class="a04q-cols"></div></fieldset>
-      <fieldset><legend>Условие WHERE</legend>
-        <select class="a04q-wf"><option value="">(безусловно)</option><option value="toifa">категория</option><option value="narx">цена</option><option>qoldiq</option></select>
+      <fieldset><legend>SELECT — столбцы</legend><div class="a04q-cols"></div></fieldset>
+      <fieldset><legend>WHERE — условие</legend>
+        <select class="a04q-wf"><option value="">(без условия)</option><option>toifa</option><option>narx</option><option>qoldiq</option></select>
         <select class="a04q-wo"><option>=</option><option>&gt;</option><option>&lt;</option><option>&gt;=</option><option>&lt;=</option></select>
         <input type="text" class="a04q-wv" placeholder="значение">
       </fieldset>
-      <fieldset><legend>ORDER BY порядок</legend>
-        <select class="a04q-of"><option value="">(не отсортировать)</option><option value="nomi">название</option><option value="toifa">категория</option><option value="narx">цена</option><option>qoldiq</option></select>
-        <select class="a04q-od"><option value="ASC">ASC (рост)</option><option value="DESC">DESC (уменьшение)</option></select>
+      <fieldset><legend>ORDER BY — порядок</legend>
+        <select class="a04q-of"><option value="">(не сортировать)</option><option value="nomi">имя</option><option>toifa</option><option>narx</option><option>qoldiq</option></select>
+        <select class="a04q-od"><option value="ASC">ASC (по возрастанию)</option><option value="DESC">DESC (по убыванию)</option></select>
       </fieldset>
-      <fieldset><legend>LIMIT количество строк</legend><input type="number" class="a04q-lim" min="0" max="10" placeholder="все"></fieldset>
+      <fieldset><legend>LIMIT — число строк</legend><input type="number" class="a04q-lim" min="0" max="10" placeholder="все"></fieldset>
     </div>
     <div class="a04q-sql"></div>
     <div class="a04q-out"></div>
-    <div class="row" style="margin-top:10px"><button class="btn sm primary a04q-chk" type="button">Проверка миссии</button></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm primary a04q-chk" type="button">🧪 Проверить миссию</button></div>
     <div class="a04q-res"></div>
   </div>
   <script>
@@ -897,15 +897,15 @@ ORDER BY qoldiq;
   })();
   </script>
 
-  <h3>Типовое задание 3 . Отчет: группировка и объединение таблиц</h3>
-  <p><b>Условие:</b> Директор спрашивает: Сколько заказов было за каждый месяц, и какова их общая сумма? Суммы исчисляются из цены и количества продукции.</p>
+  <h3>Образец задания 3. Отчёт: группировка и объединение таблиц</h3>
+  <p><b>Условие:</b> директор спрашивает: «Сколько заказов было в каждом месяце и на какую общую сумму?» Суммы вычисляются из цены и количества товара.</p>
   <ol class="steps">
-    <li><div class="st-title">В каких таблицах данные?</div><p>Дата <code>Buyurtmalar</code>в количестве <code>BuyurtmaTarkibi</code>и цена <code>Mahsulotlar</code>Итак, три таблицы объединяются с помощью JOIN.</p></li>
-    <li><div class="st-title">Запись условий JOIN</div><p><code>t.buyurtma_id = b.id</code> и <code>t.mahsulot_id = p.id</code> FK = PK . Сокращенные имена (прозвища) <code>b, t, p</code> Это уменьшает количество записей.</p></li>
-    <li><div class="st-title">Сгруппировать по месяцам</div><p>В SQLite отделить число от числа: <code>strftime('%Y-%m', b.sana)</code>. При подсчете количества заказов <code>COUNT(DISTINCT b.id)</code> потому что в одном заказе есть несколько рядов товаров!</p></li>
-    <li><div class="st-title">Проверьте результат</div><p>Сумма по месяцам должна быть равна сумме всех заказов это проверка баланса экономиста.</p></li>
+    <li><div class="st-title">В каких таблицах находятся данные?</div><p>Дата — в <code>Buyurtmalar</code>, количество — в <code>BuyurtmaTarkibi</code>, цена — в <code>Mahsulotlar</code>. Значит, три таблицы объединяются через JOIN.</p></li>
+    <li><div class="st-title">Напишите условия JOIN</div><p><code>t.buyurtma_id = b.id</code> и <code>t.mahsulot_id = p.id</code> — FK = PK. Короткие имена (алиасы) <code>b, t, p</code> делают запись компактнее.</p></li>
+    <li><div class="st-title">Сгруппируйте по месяцам</div><p>Выделить месяц из даты в SQLite: <code>strftime('%Y-%m', b.sana)</code>. При подсчёте заказов — <code>COUNT(DISTINCT b.id)</code>, ведь в одном заказе несколько строк товаров!</p></li>
+    <li><div class="st-title">Проверьте результат</div><p>Сумма по месяцам должна равняться сумме всех заказов — это «проверка баланса» экономиста.</p></li>
   </ol>
-  <div class="w-sql" data-title="Образец 3: отчет о продажах за месяц" data-desc="Выполните запрос. Затем замените COUNT(DISTINCT b.id) на COUNT(*), чтобы увидеть разницу." data-rows="8">
+  <div class="w-sql" data-title="Пример 3: ежемесячный отчёт о продажах" data-desc="Выполните запрос. Потом замените COUNT(DISTINCT b.id) на COUNT(*) и посмотрите разницу." data-rows="8">
   <script type="text/plain" class="baza">
 CREATE TABLE Mijozlar (id INTEGER PRIMARY KEY, ism TEXT NOT NULL, shahar TEXT);
 INSERT INTO Mijozlar VALUES
@@ -949,14 +949,14 @@ ORDER BY oy;
   </script></div>
 
   <h3>Эксперименты: сначала прогноз, затем проверка</h3>
-  <p>Проверьте свой прогноз, выполняя каждый запрос в окне "Лаборатория" ниже.</p>
-  <div class="w-trials" data-title="Прогнозировать результат SQL"><script type="application/json">
+  <p>Выполните каждый запрос в окне «Лаборатория» ниже и проверьте свой прогноз.</p>
+  <div class="w-trials" data-title="Предскажите результат SQL"><script type="application/json">
   [{"t":"Katta-kichik harf","task":"<pre class=\"code\">SELECT COUNT(*) FROM Mahsulotlar\nWHERE toifa = 'ichimliklar';</pre>","predict":{"q":"Natija qanday?","o":["3","0","Ошибка","1"],"a":1},"result":"<code>0</code>","why":"Bazada «Ichimliklar» katta harf bilan yozilgan. SQLite’da <code>=</code> matnlarni harfma-harf solishtiradi, shuning uchun hech bir qator mos kelmadi.","more":"Xavfsiz usul: <code>WHERE lower(toifa) = 'ichimliklar'</code>."},
    {"t":"Разделение целых чисел","task":"<pre class=\"code\">SELECT 7 / 2, 7 / 2.0;</pre>","predict":{"q":"Что будет в двух столбцах?","o":["3.5 va 3.5","3 va 3.5","3 va 3","Ошибка"],"a":1},"result":"<code>3 | 3.5</code>","why":"В SQLite, деление двух целых чисел дает целое число (отбрасывается дробная часть).","more":"Foiz va o‘rtacha hisoblashda buni unutmang: <code>summa * 100.0 / jami</code>."},
    {"t":"COUNT(*) va COUNT(ustun)","task":"<pre class=\"code\">SELECT COUNT(*), COUNT(t.id)\nFROM Buyurtmalar b\nLEFT JOIN Tolovlar t ON t.buyurtma_id = b.id;</pre>","predict":{"q":"Natija qanday?","o":["12 va 12","12 va 11","11 va 11","11 va 12"],"a":1},"result":"<code>12 | 11</code>","why":"12-buyurtma hali to‘lanmagan: LEFT JOIN uni saqlab qoladi, lekin <code>t.id</code> NULL bo‘ladi. <code>COUNT(*)</code> barcha qatorlarni, <code>COUNT(ustun)</code> esa faqat NULL bo‘lmaganlarini sanaydi.","more":"To‘lanmagan buyurtmalarni topish: <code>WHERE t.id IS NULL</code>."},
    {"t":"Сравнение с NULL","task":"<pre class=\"code\">SELECT b.id FROM Buyurtmalar b\nLEFT JOIN Tolovlar t ON t.buyurtma_id = b.id\nWHERE t.summa = NULL;</pre>","predict":{"q":"Сколько строк будет выведено?","o":["1 ta (12-buyurtma)","0 ta","12 ta","Ошибка"],"a":1},"result":"<i>0 ta qator</i>","why":"NULL — «noma’lum» qiymat; u bilan <code>=</code> taqqoslash hech qachon rost bo‘lmaydi. NULL ni faqat <code>IS NULL</code> / <code>IS NOT NULL</code> bilan tekshirish mumkin.","more":"To‘g‘risi: <code>WHERE t.summa IS NULL</code> → 12."}]
   </script></div>
-  <div class="w-sql" data-title="Лаборатория: база данных Baraka Market" data-desc="Выполните запросы в тестовых заданиях здесь. Кнопка Tables покажет все таблицы и столбцы." data-rows="5">
+  <div class="w-sql" data-title="Лаборатория: база «Baraka Market»" data-desc="Выполняйте здесь запросы из пробных заданий. Кнопка «📋 Таблицы» показывает все таблицы и столбцы." data-rows="5">
   <script type="text/plain" class="baza">
 CREATE TABLE Mijozlar (id INTEGER PRIMARY KEY, ism TEXT NOT NULL, shahar TEXT);
 INSERT INTO Mijozlar VALUES
@@ -996,9 +996,9 @@ WHERE toifa = 'ichimliklar';
 
 <section class="sec" data-toc="Самостоятельные задания" data-sub="Практика">
   <h2>Самостоятельные задания</h2>
-  <p class="lead-p">Девять заданий в порядке от легкого до сложного. <b>▶ Исполнение</b> с результатом, а затем <b>Проверка</b> нажмите: ваш результат будет сопоставлен с ожидаемой таблицей. ORDER BY также проверяется в том случае, когда требуется ORDER BY</p>
+  <p class="lead-p">9 заданий в порядке от простого к сложному. Напишите запрос, посмотрите результат кнопкой <b>▶ Выполнить</b>, затем нажмите <b>🧪 Проверить</b>: ваш результат сравнивается с ожидаемой таблицей. Там, где требуется ORDER BY, проверяется и порядок.</p>
 
-  <div class="w-sql" data-title="1 . Ценные товары" data-desc="Назовите названия и цены товаров свыше 20 000 сумов в порядке убывания." data-rows="4">
+  <div class="w-sql" data-title="1. Дорогие товары" data-desc="Выведите названия и цены товаров дороже 20 000 сум в порядке убывания цены." data-rows="4">
   <script type="text/plain" class="baza">
 CREATE TABLE Mahsulotlar (id INTEGER PRIMARY KEY, nomi TEXT NOT NULL, toifa TEXT, narx INTEGER, tannarx INTEGER, qoldiq INTEGER);
 INSERT INTO Mahsulotlar VALUES
@@ -1016,7 +1016,7 @@ FROM Mahsulotlar
 SELECT nomi, narx FROM Mahsulotlar WHERE narx > 20000 ORDER BY narx DESC;
   </script></div>
 
-  <div class="w-sql" data-title="2 . Недостаточные товары" data-desc="Назовите товары, имеющие меньше 50 единиц в складе, и выберите остаток, начиная с наименьшего из них складский работник сделает заказ на них." data-rows="4">
+  <div class="w-sql" data-title="2. Товары с малым остатком" data-desc="Выведите названия и остатки товаров, которых на складе меньше 50, начиная с самых малых остатков, — кладовщик закажет их." data-rows="4">
   <script type="text/plain" class="baza">
 CREATE TABLE Mahsulotlar (id INTEGER PRIMARY KEY, nomi TEXT NOT NULL, toifa TEXT, narx INTEGER, tannarx INTEGER, qoldiq INTEGER);
 INSERT INTO Mahsulotlar VALUES
@@ -1033,7 +1033,7 @@ SELECT
 SELECT nomi, qoldiq FROM Mahsulotlar WHERE qoldiq < 50 ORDER BY qoldiq;
   </script></div>
 
-  <div class="w-sql" data-title="3 . Андижанские клиенты" data-desc="Выпишите имена клиентов в городе Андижане в алфавитном порядке (СМС-акционный список)." data-rows="4">
+  <div class="w-sql" data-title="3. Клиенты из Андижана" data-desc="Выведите имена клиентов из города Андижана в алфавитном порядке (список для SMS-акции)." data-rows="4">
   <script type="text/plain" class="baza">
 CREATE TABLE Mijozlar (id INTEGER PRIMARY KEY, ism TEXT NOT NULL, shahar TEXT);
 INSERT INTO Mijozlar VALUES
@@ -1072,7 +1072,7 @@ SELECT ism FROM Mijozlar
 SELECT ism FROM Mijozlar WHERE shahar = 'Andijon' ORDER BY ism;
   </script></div>
 
-  <div class="w-sql" data-title="4 . Отчет каталога по категориям" data-desc="Для каждой категории: название категории, количество продукции (COUNT) и средняя цена ROUND (((AVG)))) Результат в алфавитном порядке по наименованию категории." data-rows="5">
+  <div class="w-sql" data-title="4. Отчёт по каталогу в разрезе категорий" data-desc="Для каждой категории: название, количество товаров (COUNT) и средняя цена — ROUND(AVG(narx)). Результат — в алфавитном порядке по названию категории." data-rows="5">
   <script type="text/plain" class="baza">
 CREATE TABLE Mahsulotlar (id INTEGER PRIMARY KEY, nomi TEXT NOT NULL, toifa TEXT, narx INTEGER, tannarx INTEGER, qoldiq INTEGER);
 INSERT INTO Mahsulotlar VALUES
@@ -1090,7 +1090,7 @@ FROM Mahsulotlar
 SELECT toifa, COUNT(*) AS soni, ROUND(AVG(narx)) AS ortacha_narx FROM Mahsulotlar GROUP BY toifa ORDER BY toifa;
   </script></div>
 
-  <div class="w-sql" data-title="5 . Выручка по способам оплаты" data-desc="Из таблицы счетов подсчитайте суммарную выручку по каждому способу оплаты (наличные, карты, онлайн); используйте тот способ, который принес наибольшую выручку." data-rows="4">
+  <div class="w-sql" data-title="5. Выручка по способам оплаты" data-desc="По таблице Tolovlar посчитайте общую выручку по каждому способу оплаты (Naqd, Karta, Onlayn); способ с наибольшей выручкой — первым." data-rows="4">
   <script type="text/plain" class="baza">
 CREATE TABLE Mijozlar (id INTEGER PRIMARY KEY, ism TEXT NOT NULL, shahar TEXT);
 INSERT INTO Mijozlar VALUES
@@ -1130,7 +1130,7 @@ FROM Tolovlar
 SELECT usul, SUM(summa) AS jami FROM Tolovlar GROUP BY usul ORDER BY jami DESC;
   </script></div>
 
-  <div class="w-sql" data-title="6 . Заявки (JOIN) начиная с октября" data-desc="2026-10-01 и последующие заказы: номер заказа (b.id), имя клиента и дата, в порядке возрастания по дате." data-rows="5">
+  <div class="w-sql" data-title="6. Заказы начиная с октября (JOIN)" data-desc="Для заказов от 2026-10-01 и позже: номер заказа (b.id), имя клиента и дата. По возрастанию даты. Совет: свяжите таблицы Buyurtmalar и Mijozlar через b.mijoz_id = m.id." data-rows="5">
   <script type="text/plain" class="baza">
 CREATE TABLE Mijozlar (id INTEGER PRIMARY KEY, ism TEXT NOT NULL, shahar TEXT);
 INSERT INTO Mijozlar VALUES
@@ -1171,7 +1171,7 @@ JOIN Mijozlar m ON
 SELECT b.id, m.ism, b.sana FROM Buyurtmalar b JOIN Mijozlar m ON b.mijoz_id = m.id WHERE b.sana >= '2026-10-01' ORDER BY b.sana;
   </script></div>
 
-  <div class="w-sql" data-title="7 . Новый продукт (INSERT)" data-desc="Добавьте новый товар в каталог: id = 11, название Оригинал, 500 г, категория Труды, цена 48000, себестоимость 36000, остаток 30." data-rows="4" data-tekshir="SELECT * FROM Mahsulotlar ORDER BY id">
+  <div class="w-sql" data-title="7. Новый товар (INSERT)" data-desc="Добавьте в каталог новый товар: id = 11, название «Asal, 500 g», категория «Shirinliklar», цена 48000, себестоимость 36000, остаток 30. Проверка сравнивает состояние всей таблицы." data-rows="4" data-tekshir="SELECT * FROM Mahsulotlar ORDER BY id">
   <script type="text/plain" class="baza">
 CREATE TABLE Mahsulotlar (id INTEGER PRIMARY KEY, nomi TEXT NOT NULL, toifa TEXT, narx INTEGER, tannarx INTEGER, qoldiq INTEGER);
 INSERT INTO Mahsulotlar VALUES
@@ -1190,7 +1190,7 @@ SELECT * FROM Mahsulotlar;
 INSERT INTO Mahsulotlar (id, nomi, toifa, narx, tannarx, qoldiq) VALUES (11, 'Asal, 500 g', 'Shirinliklar', 48000, 36000, 30);
   </script></div>
 
-  <div class="w-sql" data-title="8 . Индексация цен (UPDATE)" data-desc="Поставщик повысил цены на напитки. Увеличьте цену только на продукты категории &quot;Решения&quot; на 10%. Напишите стоимость * 110 / 100, чтобы осталось целое число. Примечание: без WHERE UPDATE изменится все товары!" data-rows="4" data-tekshir="SELECT id, narx FROM Mahsulotlar ORDER BY id">
+  <div class="w-sql" data-title="8. Индексация цен (UPDATE)" data-desc="Поставщик поднял цены на напитки. Повысьте на 10% цену только товаров категории «Ichimliklar». Чтобы получались целые числа, пишите narx * 110 / 100. Внимание: UPDATE без WHERE изменит все товары!" data-rows="4" data-tekshir="SELECT id, narx FROM Mahsulotlar ORDER BY id">
   <script type="text/plain" class="baza">
 CREATE TABLE Mahsulotlar (id INTEGER PRIMARY KEY, nomi TEXT NOT NULL, toifa TEXT, narx INTEGER, tannarx INTEGER, qoldiq INTEGER);
 INSERT INTO Mahsulotlar VALUES
@@ -1209,7 +1209,7 @@ SELECT * FROM Mahsulotlar;
 UPDATE Mahsulotlar SET narx = narx * 110 / 100 WHERE toifa = 'Ichimliklar';
   </script></div>
 
-  <div class="w-sql" data-title="9 . Клиенты , еще не совершившие покупку (LEFT JOIN)" data-desc="Укажите имена клиентов, которые зарегистрировались, но не сделали заказов Маркетолог отправит им скидку на первую покупку." data-rows="5">
+  <div class="w-sql" data-title="9. Клиенты без покупок (LEFT JOIN)" data-desc="Выведите имена клиентов, которые зарегистрировались, но не сделали ни одного заказа, — маркетолог отправит им скидку на первую покупку." data-rows="5">
   <script type="text/plain" class="baza">
 CREATE TABLE Mijozlar (id INTEGER PRIMARY KEY, ism TEXT NOT NULL, shahar TEXT);
 INSERT INTO Mijozlar VALUES
@@ -1254,15 +1254,15 @@ SELECT m.ism FROM Mijozlar m LEFT JOIN Buyurtmalar b ON b.mijoz_id = m.id WHERE 
 <section class="sec" data-toc="Частые ошибки" data-sub="Предупреждение">
   <h2>Частые ошибки</h2>
   <div class="table-wrap"><table><thead><tr><th>Ошибка</th><th>Последствие</th><th>Правильный ответ</th></tr></thead><tbody>
-    <tr><td><code>WHERE shahar = Andijon</code></td><td>no such column: Андижан Текст без приставки будет рассматриваться как название столбца</td><td><code>WHERE shahar = 'Andijon'</code></td></tr>
-    <tr><td><code>UPDATE Mahsulotlar SET narx = 0;</code></td><td>Нет WHERE <b>Всего</b> цены превратились в нуль</td><td>Сначала <code>SELECT … WHERE</code> , а затем UPDATE с помощью WHERE</td></tr>
-    <tr><td><code>JOIN Mijozlar m</code> (Нет)</td><td>Каждый заказ будет сопряжен с каждым клиентом (12 × 9 = 108 строк)</td><td><code>JOIN Mijozlar m ON b.mijoz_id = m.id</code></td></tr>
-    <tr><td><code>WHERE SUM(summa) &gt; 100000</code></td><td>Ошибка: агрегат не используется в WHERE</td><td><code>GROUP BY … HAVING SUM(summa) &gt; 100000</code></td></tr>
-    <tr><td><code>SELECT toifa, nomi, COUNT(*) … GROUP BY toifa</code></td><td>Несколько результатов в группе nomi не имеют значения (SQLite выбирает случайный)</td><td>Только столбцы и агрегаты GROUP BY в SELECT</td></tr>
+    <tr><td><code>WHERE shahar = Andijon</code></td><td>«no such column: Andijon» — текст без кавычек воспринимается как имя столбца</td><td><code>WHERE shahar = 'Andijon'</code></td></tr>
+    <tr><td><code>UPDATE Mahsulotlar SET narx = 0;</code></td><td>Нет WHERE — <b>все</b> цены обнулились</td><td>Сначала проверьте с <code>SELECT … WHERE</code>, затем UPDATE с тем же WHERE</td></tr>
+    <tr><td><code>JOIN Mijozlar m</code> (Нет)</td><td>Каждый заказ соединяется с каждым клиентом (12 × 9 = 108 строк)</td><td><code>JOIN Mijozlar m ON b.mijoz_id = m.id</code></td></tr>
+    <tr><td><code>WHERE SUM(summa) &gt; 100000</code></td><td>Ошибка: агрегат нельзя использовать в WHERE</td><td><code>GROUP BY … HAVING SUM(summa) &gt; 100000</code></td></tr>
+    <tr><td><code>SELECT toifa, nomi, COUNT(*) … GROUP BY toifa</code></td><td>В группе несколько значений «nomi» — результат бессмыслен (SQLite берёт случайное)</td><td>В SELECT — только столбцы из GROUP BY и агрегаты</td></tr>
     <tr><td><code>WHERE summa = NULL</code></td><td>Ничего не будет найдено</td><td><code>WHERE summa IS NULL</code></td></tr>
-    <tr><td>Одно заявление <code>COUNT(*)</code> считать после JOIN</td><td>Количество продукции в составе заказа подсчитывается</td><td><code>COUNT(DISTINCT b.id)</code></td></tr>
+    <tr><td>Считать заказы после JOIN через <code>COUNT(*)</code></td><td>Считается количество товаров в составе заказов</td><td><code>COUNT(DISTINCT b.id)</code></td></tr>
   </tbody></table></div>
-  <div class="w-sql" data-bug data-title="Bug hunt : Найти 3 ошибки" data-desc="Опрос должен был вывести имена клиентов из Андижана в алфавитном порядке." data-rows="4">
+  <div class="w-sql" data-bug data-title="Bug hunt 🐞: найдите 3 ошибки" data-desc="Запрос должен был вывести имена клиентов из Андижана в алфавитном порядке. В нём 3 ошибки. Выполните, прочитайте сообщение об ошибке и исправьте." data-rows="4">
   <script type="text/plain" class="baza">
 CREATE TABLE Mijozlar (id INTEGER PRIMARY KEY, ism TEXT NOT NULL, shahar TEXT);
 INSERT INTO Mijozlar VALUES
@@ -1307,10 +1307,10 @@ SELECT ism FROM Mijozlar WHERE shahar = 'Andijon' ORDER BY ism;
 <section class="sec" data-toc="Boss level" data-sub="Проект">
   <h2>Boss level</h2>
   <div class="boss">
-    <h3>Boss level: самый полезный ТОП-3 продукт</h3>
-    <p>Директор не объемы продаж, <b>прибыль</b> Для каждого продукта: <code>nomi</code>, всего реализованное количество (<code>sotildi</code>) и совокупной валовой прибыли (<code>foyda</code> = количество × (стоимость - себестоимость) в порядке убывания по прибыли <b>только первые 3</b> Выпустите. <span class="xp">+ 50 очко</span></p>
-    <p><b>Совет:</b> СОГЛАСОВАТЬ таблицы Порядка Заказа и Продукции <code>GROUP BY p.id</code>, далее <code>ORDER BY foyda DESC LIMIT 3</code>. После выполнения задания вы будете иметь максимальное <b>единицы</b> Сравните это с тем, что продается в магазине Что вы думаете?</p>
-    <div class="w-sql" data-title="ТОП-3 полезной продукции" data-rows="8">
+    <h3>Boss level: ТОП-3 самых прибыльных товаров</h3>
+    <p>Директора интересует не объём продаж, а <b>прибыль</b>. Для каждого товара вычислите: <code>nomi</code> (название), общее проданное количество (<code>sotildi</code>) и общую валовую прибыль (<code>foyda</code> = количество × (narx − tannarx)). Выведите <b>только первые 3</b> по убыванию прибыли. <span class="xp">+50 XP</span></p>
+    <p><b>Совет:</b> объедините через JOIN таблицы BuyurtmaTarkibi и Mahsulotlar, <code>GROUP BY p.id</code>, затем <code>ORDER BY foyda DESC LIMIT 3</code>. Выполнив, сравните ТОП-3 с товаром, проданным в наибольшем количестве <b>штук</b>. Какой вывод вы сделаете?</p>
+    <div class="w-sql" data-title="ТОП-3 прибыльных товаров" data-rows="8">
     <script type="text/plain" class="baza">
 CREATE TABLE Mijozlar (id INTEGER PRIMARY KEY, ism TEXT NOT NULL, shahar TEXT);
 INSERT INTO Mijozlar VALUES
@@ -1354,7 +1354,7 @@ SELECT p.nomi, SUM(t.miqdor) AS sotildi, SUM(t.miqdor * (p.narx - p.tannarx)) AS
 FROM BuyurtmaTarkibi t JOIN Mahsulotlar p ON p.id = t.mahsulot_id
 GROUP BY p.id ORDER BY foyda DESC LIMIT 3;
     </script></div>
-    <details class="qa"><summary>Экономическое заключение (откройте после еды)</summary><p>Самый продаваемый товар - это минеральная вода, но прибыль на одну порцию воды невелика, поэтому она не входит в тройку лучших по доходности. <b>продается много ≠ приносит большую прибыль</b>. Решения по ассортименту и рекламе должны приниматься на основе отчета о прибыли (маржи) это трудно определить без базы данных.</p></details>
+    <details class="qa"><summary>Экономический вывод (откройте после решения)</summary><p>Больше всего в штуках продаётся минеральная вода, но наценка на одну бутылку мала, поэтому по прибыли она не входит в ТОП-3. Прибыль приносят в основном рис, кофе и шоколад. Вывод: <b>«хорошо продаётся» ≠ «приносит много прибыли»</b>. Решения об ассортименте и рекламе нужно принимать по отчёту о прибыли (марже) — без базы данных это трудно определить.</p></details>
   </div>
 </section>
 
@@ -1372,50 +1372,50 @@ GROUP BY p.id ORDER BY foyda DESC LIMIT 3;
 <section class="sec" data-toc="Контрольные вопросы" data-sub="Вопросы и ответы">
   <h2>Контрольные вопросы</h2>
   <div class="qa-list">
-    <details class="qa"><summary>Какие таблицы должны быть в базе данных торгового предприятия и почему была добавлена связующая?</summary><p>Клиенты, Продукция, Работники, Заказы, Платежи. Поскольку в одном заказе много продуктов и один продукт находится в нескольких заказах (М:Н), необходимо использовать связующую таблицу порядка заказов.</p></details>
-    <details class="qa"><summary>Что такое композитный первичный ключ?</summary><p>ПК, состоящий из нескольких столбцов. Пары (order_id, product_id) в OrderTable не повторяются, но могут повторяться по отдельности.</p></details>
-    <details class="qa"><summary>Определите порядок написания частей запроса SQL.</summary><p>SELECT → FROM → JOIN → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT.Отмечается, что в каждом из этих параметров есть значение:</p></details>
-    <details class="qa"><summary>В чем разница между WHERE и HAVING?</summary><p>WHERE отфильтровывает отдельные строки до группировки и не может использовать агрегаты; HAVING после группировки фильтрует группы по результатам агрегатов.</p></details>
-    <details class="qa"><summary>Чем отличаются результаты JOIN и LEFT JOIN?</summary><p>JOIN возвращает только те строки, которые имеют совпадающую пару в обеих таблицах; LEFT JOIN сохраняет все строки левой таблицы, а столбец справа будет NULL, если нет совпадения.</p></details>
-    <details class="qa"><summary>Каковы агрегатные функции SQL и их аналоги в Excel?</summary><p>COUNT COUNT/COUNTA, SUM SUM, AVG AVERAGE, MIN MIN, MAX MAX. GROUP BY - это то же самое, что и Pivot Table.</p></details>
-    <details class="qa"><summary>Каковы правила безопасного выполнения UPDATE и DELETE?</summary><p>Сначала выполните SELECT с условием WHERE, чтобы увидеть, какие строки изменяются; в важных базах выполнить внутри транзакции и иметь резервную копию.</p></details>
-    <details class="qa"><summary>Почему самый продаваемый продукт отличается от самого полезного?</summary><p>Прибыль = количество × (цена − себестоимость). Дешевый, малоценный товар может приносить меньшую прибыль, если он продается больше; дорогой, более ценный товар может принести большую прибыль, даже если он продается меньше.</p></details>
+    <details class="qa"><summary>Какие таблицы должны быть в базе торгового предприятия и почему добавлена связующая таблица?</summary><p>Mijozlar (клиенты), Mahsulotlar (товары), Xodimlar (сотрудники), Buyurtmalar (заказы), To‘lovlar (платежи). Поскольку в одном заказе много товаров, а один товар входит во многие заказы (M:N), нужна связующая таблица BuyurtmaTarkibi.</p></details>
+    <details class="qa"><summary>Что такое составной первичный ключ? Приведите пример.</summary><p>PK, состоящий из нескольких столбцов. В BuyurtmaTarkibi пара (buyurtma_id, mahsulot_id) не повторяется, хотя каждый из них по отдельности может повторяться.</p></details>
+    <details class="qa"><summary>Назовите порядок записи частей SQL-запроса.</summary><p>SELECT → FROM → JOIN → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT.</p></details>
+    <details class="qa"><summary>В чём разница между WHERE и HAVING?</summary><p>WHERE фильтрует отдельные строки до группировки и не может использовать агрегаты; HAVING после группировки фильтрует группы по результату агрегата.</p></details>
+    <details class="qa"><summary>Чем различаются результаты JOIN и LEFT JOIN?</summary><p>JOIN возвращает только строки, имеющие пару в обеих таблицах; LEFT JOIN сохраняет все строки левой таблицы, а при отсутствии соответствия столбцы справа получают NULL.</p></details>
+    <details class="qa"><summary>Какие есть агрегатные функции SQL и их аналоги в Excel?</summary><p>COUNT — COUNT/COUNTA, SUM — SUM, AVG — AVERAGE, MIN — MIN, MAX — MAX. А GROUP BY похож на Pivot Table.</p></details>
+    <details class="qa"><summary>Какое правило помогает безопасно выполнять UPDATE и DELETE?</summary><p>Сначала сделать SELECT с тем же условием WHERE и увидеть, какие строки изменятся; в важных базах — выполнять внутри транзакции и иметь резервную копию.</p></details>
+    <details class="qa"><summary>Почему «самый продаваемый» и «самый прибыльный» товар могут различаться?</summary><p>Прибыль = количество × (narx − tannarx). Дешёвый товар с малой наценкой даже при больших продажах даёт мало прибыли; более дорогой товар с высокой наценкой может принести больше даже при меньших продажах.</p></details>
   </div>
 </section>
 
 <section class="sec" data-toc="Самостоятельная работа" data-sub="Задание">
   <h2>Самостоятельная работа</h2>
-  <p>Самостоятельное образовательное задание в программе предмета (6 часов): <b>Разработайте модель базы данных для "торгового предприятия", создав как минимум следующие таблицы: Клиенты; Продукция; Работники; Заказы; Платежи. 1. Определите поля каждой таблицы. 2. Определить Первичный ключ и Иностранный ключ. 3. Определить связи между таблицами. 4. Создать ЭР-диаграмму. 5. Введите как минимум 10 образцов записей. 6. Разработайте 5 поисковых запросов данных.</b></p>
-  <p>Постройте свою проектную модель на практике в докладе:</p>
+  <p>Задание для самостоятельной работы из программы дисциплины (6 часов): <b>«Разработайте модель базы данных для “Торгового предприятия”, создайте как минимум следующие таблицы: Клиенты; Товары; Сотрудники; Заказы; Платежи. 1. Определите поля каждой таблицы. 2. Обозначьте Primary Key и Foreign Key. 3. Определите связи между таблицами. 4. Постройте ER-диаграмму. 5. Внесите не менее 10 тестовых записей. 6. Разработайте 5 запросов на поиск данных».</b></p>
+  <p>Постройте на практике модель, спроектированную на лекции:</p>
   <ol class="num-list">
-    <li>Бесплатно <b>DB Browser для SQLite</b> создать новую базу данных в приложении (или любом окне SQL на этой странице) и загрузить все таблицы <code>CREATE TABLE</code> Напишите с ограничениями PK, FK, NOT NULL и CHECK.</li>
-    <li>Внесите не менее 10 образцовых записей в каждую таблицу (условные имена и цены; не используйте данные реальных лиц).</li>
-    <li>Напишите запросы SELECT, отвечающие на 5 бизнес-вопросов по вашему варианту: как минимум один из них должен содержать WHERE + ORDER BY, один - GROUP BY, один - JOIN.</li>
-    <li>Возьмите скриншот результатов каждого запроса и напишите на нем экономическое заключение размером в 1⁄2 предложения.</li>
-    <li>Представьте ER-диаграмму, SQL скрипт (.sql файл) и отчет в одной папке.</li>
+    <li>В бесплатной программе <b>DB Browser for SQLite</b> (или в любом SQL-окне на этой странице) создайте новую базу и опишите все таблицы через <code>CREATE TABLE</code> с ограничениями PK, FK, NOT NULL и CHECK.</li>
+    <li>Внесите в каждую таблицу не менее 10 образцовых записей (условные имена и цены; не используйте данные реальных людей).</li>
+    <li>Напишите SELECT-запросы, отвечающие на 5 бизнес-вопросов вашего варианта: хотя бы в одном должны быть WHERE + ORDER BY, в одном — GROUP BY, в одном — JOIN.</li>
+    <li>Сделайте скриншот результата каждого запроса и напишите под ним экономический вывод из 1–2 предложений.</li>
+    <li>Сдайте ER-диаграмму, SQL-скрипт (файл .sql) и отчёт в одной папке.</li>
   </ol>
   <div class="w-variant" data-title="Индивидуальное задание: 5 бизнес-вопросов"><script type="application/json">
   ["Oziq-ovqat do‘koni: TOP-5 sotilgan mahsulot; har bir kassir tushumi; to‘lanmagan buyurtmalar; Asaka mijozlari; oylik tushum.","Dorixona: retseptli dorilar ro‘yxati; muddati 3 oy ichida tugaydigan dorilar; har bir farmatsevt savdosi; eng faol mijoz; toifalar bo‘yicha o‘rtacha narx.","Kitob do‘koni: har bir janr bo‘yicha sotuv; omborda 5 tadan kam qolgan kitoblar; eng ko‘p kitob olgan mijoz; mualliflar bo‘yicha tushum; oktyabr buyurtmalari.","Maishiy texnika do‘koni: kafolati tugagan mahsulotlar; brendlar bo‘yicha tushum; nasiya (bo‘lib to‘lash) buyurtmalari; sotuvchi reytingi; eng qimmat 3 mahsulot.","Kiyim butigi: o‘lchamlar bo‘yicha qoldiq; mavsumiy chegirmadagi tovarlar; qaytarilgan buyurtmalar; har bir oy tushumi; hali xarid qilmagan mijozlar.","Qurilish mollari do‘koni: yetkazib berilmagan buyurtmalar; tonna/qop bo‘yicha eng ko‘p sotilgan material; ulgurji mijozlar tushumi; ta’minotchilar ro‘yxati; to‘lov usullari ulushi.","Mebel sexi: buyurtma bo‘yicha tayyorlanayotgan mahsulotlar; material sarfi; har bir usta ishlab chiqargan mahsulot; avans to‘langan buyurtmalar; eng foydali mahsulot.","Avtoehtiyot qismlar do‘koni: model bo‘yicha mos qismlar; kam qolgan qismlar; eng ko‘p qaytadigan mijozlar; tushum bo‘yicha TOP-3 toifa; har bir hafta savdosi.","Telefon do‘koni: IMEI bo‘yicha sotilgan qurilma tarixi; brendlar bo‘yicha sotuv; aksessuarlar ulushi; nasiya to‘lovlari qarzdorligi; sotuvchilar reytingi.","Gul do‘koni: bayram kunlari savdosi; kuryerlar bo‘yicha yetkazishlar soni; buyurtma o‘rtacha summasi; eng mashhur guldasta; bekor qilingan buyurtmalar.","Kanselyariya do‘koni: maktablarga ulgurji sotuv; sentyabr oyidagi TOP-10 tovar; har bir mijoz qarzi; chegirmali tovarlar; toifalar bo‘yicha marja.","Telegram-do‘kon (hunarmandchilik): har bir usta tushumi; viloyatlar bo‘yicha buyurtmalar; onlayn to‘lov ulushi; hali to‘lanmagan buyurtmalar; eng ko‘p sotilgan buyum."]
   </script></div>
   <div class="table-wrap"><div class="cap">Критерии оценивания (индивидуальное задание)</div>
   <table><thead><tr><th>Критерий</th><th>Баллы</th></tr></thead><tbody>
-    <tr><td>Таблицы созданы правильно с помощью CREATE TABLE, имеют PK/FK и ограничения</td><td>1,5</td></tr>
-    <tr><td>Не менее 10 логически правильных записей в каждой таблице</td><td>1</td></tr>
-    <tr><td>5 запросов работают без ошибок и точно отвечают на вопрос (при поддержке WHERE, GROUP BY, JOIN)</td><td>1,5</td></tr>
-    <tr><td>ЭР-диаграмма и экономическое заключение по каждому результату</td><td>1</td></tr>
+    <tr><td>Таблицы правильно созданы через CREATE TABLE, есть PK/FK и ограничения</td><td>1,5</td></tr>
+    <tr><td>В каждой таблице не менее 10 логически верных записей</td><td>1</td></tr>
+    <tr><td>5 запросов работают без ошибок и точно отвечают на вопрос (применены WHERE, GROUP BY, JOIN)</td><td>1,5</td></tr>
+    <tr><td>ER-диаграмма и экономический вывод по каждому результату</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Итоги" data-sub="Завершение">
   <h2>Итоги</h2>
   <div class="takeaways">
-    <div><b>Проект рассчитан</b>Таблицы, связанная таблица для ПК, ФК и М:Н перед запросами.</div>
-    <div><b>CREATE + ограничения</b>NOT NULL, CHECK, REFERENCES не вводят недостоверную информацию в базу данных.</div>
-    <div><b>Анатомия SELECT</b>SELECT → FROM → JOIN → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT.Отмечается, что в каждом из этих параметров есть значение:</div>
-    <div><b>Отчеты</b>COUNT, SUM, AVG + GROUP BY в SQL - это Pivot Table.</div>
-    <div><b>JOIN</b>С условием FK = PK; LEFT JOIN помогает найти отсутствующие вещи (NULL).</div>
-    <div><b>Будьте осторожны</b>SELECT перед UPDATE/DELETE; NULL только с IS NULL.</div>
-    <div><b>Экономическое заключение</b>Большие продажи ≠ большая прибыль: решения должны основываться на маржинальном отчете.</div>
+    <div><b>Сначала проект</b>Таблицы, PK, FK и связующая таблица для M:N — до запросов.</div>
+    <div><b>CREATE + ограничения</b>NOT NULL, CHECK, REFERENCES не пускают в базу неверные данные.</div>
+    <div><b>Анатомия SELECT</b>SELECT → FROM → JOIN → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT.</div>
+    <div><b>Отчёты</b>COUNT, SUM, AVG + GROUP BY — это «Pivot Table» в SQL.</div>
+    <div><b>JOIN</b>По условию FK = PK; LEFT JOIN помогает найти «то, чего нет» (NULL).</div>
+    <div><b>Будьте осторожны</b>Перед UPDATE/DELETE — SELECT; NULL — только через IS NULL.</div>
+    <div><b>Экономический вывод</b>Много продано ≠ много прибыли: решения опирайте на отчёт о марже.</div>
   </div>
 </section>
 <section class="final" id="natija">
