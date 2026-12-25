@@ -747,7 +747,7 @@ code{color:var(--accent)}
       #a10-cl .a10-kpi{margin-top:8px;padding:10px 14px;border-radius:12px;border:1px dashed var(--accent);font-weight:600}
     </style>
     <h4 style="margin-top:0">🧹 数据清洗仪表板——“Vodiy Savdo”，10月15日</h4>
-    <div class="table-wrap"><table class="a10-t"><thead><tr><th>#</th><th>chek</th><th>地区</th><th>商品</th><th>数量</th><th>narx</th><th>金额</th></tr></thead><tbody class="a10-b"></tbody></table></div>
+    <div class="table-wrap"><table class="a10-t"><thead><tr><th>#</th><th>小票</th><th>地区</th><th>商品</th><th>数量</th><th>narx</th><th>金额</th></tr></thead><tbody class="a10-b"></tbody></table></div>
     <div class="a10-btn">
       <button class="btn sm a10-a" data-a="std" type="button">1. 统一地区名称</button>
       <button class="btn sm a10-a" data-a="dup" type="button">2. 删除重复项</button>
@@ -762,7 +762,7 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a10-cl'); if(!w) return;
-    var RAW=[[1001,'Andijon','Shakar 1 kg',20,14000],[1002,'ANDIJON','Un 2 kg',10,22000],[1003,'Namangan','Yog‘ 1 l',15,26000],[1002,' andijon','Un 2 kg',10,22000],[1004,'费尔干纳','Choy 100 g',30,9000],[1005,'namangan ','Guruch 1 kg',25,null],[1006,'Andijon','Shakar 1 kg',-4,14000],[1007,'费尔干纳','Un 2 kg',12,22000],[1004,'farg‘ona','Choy 100 g',30,9000],[1008,'Namangan','Makaron',40,8000],[1009,'Andijon','Yog‘ 1 l',0,26000],[1010,'Andijon','Guruch 1 kg',18,17000]];
+    var RAW=[[1001,'Andijon','白糖 1 千克',20,14000],[1002,'ANDIJON','Un 2 kg',10,22000],[1003,'Namangan','Yog‘ 1 l',15,26000],[1002,' andijon','Un 2 kg',10,22000],[1004,'费尔干纳','Choy 100 g',30,9000],[1005,'namangan ','Guruch 1 kg',25,null],[1006,'Andijon','白糖 1 千克',-4,14000],[1007,'费尔干纳','Un 2 kg',12,22000],[1004,'farg‘ona','Choy 100 g',30,9000],[1008,'Namangan','Makaron',40,8000],[1009,'Andijon','Yog‘ 1 l',0,26000],[1010,'Andijon','Guruch 1 kg',18,17000]];
     var rows,done,log,base;
     var tb=w.querySelector('.a10-b'),kp=w.querySelector('.a10-k'),kpi=w.querySelector('.a10-kpi'),lg=w.querySelector('.a10-log');
     function cap(s){s=s.trim().toLowerCase();return s.charAt(0).toUpperCase()+s.slice(1);}
@@ -776,7 +776,7 @@ code{color:var(--accent)}
       var M=[['完整性',n?1-nul/n:1,nul+' 个空价格'],['Yagonalik',n?1-dup/n:1,dup+' 条重复'],['Izchillik',regs<=3?1:3/regs,regs+' 种地区写法（应为 3 种）'],['Yaroqlilik',n?1-neg/n:1,neg+' 个无效数量']];
       kp.innerHTML=M.map(function(m){var p=Math.round(m[1]*100),c=p>=99?'var(--ok)':p>=80?'var(--warn)':'var(--bad)';return '<div>'+m[0]+'<b style="color:'+c+'">'+p+'%</b><span style="color:var(--text-2)">'+m[2]+'</span><div class="a10-bar"><span style="width:'+p+'%;background:'+c+'"></span></div></div>';}).join('');
       var s=sum(rows);var regSum={};rows.forEach(function(r){if(r[3]>0&&r[4]){var k=r[1];regSum[k]=(regSum[k]||0)+r[3]*r[4];}});
-      kpi.innerHTML='💰 Jami tushum: <span style="font-family:var(--f-mono)">'+fmt(s)+'</span> 苏姆'+(s!==base?' <span style="color:var(--text-2)">(开始时 '+fmt(base)+' ——相差 '+fmt(base-s)+' 苏姆）</span>':'')+'<br>🗺 按地区： '+Object.keys(regSum).sort().map(function(k){return '«'+k+'» '+fmt(regSum[k]);}).join(' · ');
+      kpi.innerHTML='💰 总收入：<span style="font-family:var(--f-mono)">'+fmt(s)+'</span> 苏姆'+(s!==base?' <span style="color:var(--text-2)">(开始时 '+fmt(base)+' ——相差 '+fmt(base-s)+' 苏姆）</span>':'')+'<br>🗺 按地区： '+Object.keys(regSum).sort().map(function(k){return '«'+k+'» '+fmt(regSum[k]);}).join(' · ');
     }
     function draw(){
       var seen={};tb.innerHTML=rows.map(function(r,i){var k=[r[0],cap(r[1]),r[2]].join('|'),d=seen[k];seen[k]=1;
@@ -787,7 +787,7 @@ code{color:var(--accent)}
     }
     function reset(){rows=RAW.map(function(r){return r.slice();});done={};base=sum(rows);log=['初始状态： '+rows.length+' 条记录。黄色行——重复，红色单元格——错误。'];draw();}
     w.addEventListener('click',function(e){var b=e.target.closest('.a10-a');if(!b||b.disabled)return;var a=b.dataset.a,n0=rows.length;
-      if(a==='std'){var c=0;rows.forEach(function(r){var v=cap(r[1]);if(v!==r[1]){r[1]=v;c++;}});log.push('✓ Standartlash: '+c+' 个地区名称已修正（TRIM + 首字母大写）。');}
+      if(a==='std'){var c=0;rows.forEach(function(r){var v=cap(r[1]);if(v!==r[1]){r[1]=v;c++;}});log.push('✓ 标准化： '+c+' 个地区名称已修正（TRIM + 首字母大写）。');}
       if(a==='dup'){var s={},out=[];rows.forEach(function(r){var k=key(r);if(!s[k]){s[k]=1;out.push(r);}});rows=out;log.push('✓ 重复项： '+(n0-rows.length)+' 条已删除。'+(done.std?'':' ⚠ 注意：此步骤在标准化之前执行——“ANDIJON”和“ andijon”被视为不同值，部分重复项漏掉了！'));}
       if(a==='nul'){rows=rows.filter(function(r){return r[4]!==null;});log.push('✓ 隔离区：缺少价格的 '+(n0-rows.length)+' 条记录已移到单独的表中（未删除——查明价格后放回）。');}
       if(a==='neg'){rows=rows.filter(function(r){return r[3]>0;});log.push('✓ 隔离区：数量 ≤ 0 的 '+(n0-rows.length)+' 条记录已分出（可能是退货或录入错误——需核实）。');}
@@ -866,13 +866,13 @@ print("Karantinga:", rad, "ta yozuv")
   </script></div>
 
   <div class="w-match" data-title="2. 质量维度与错误" data-desc="将每个错误与其破坏的质量维度配对。"><script type="application/json">
-  [["客户电话列有 30% 为空","完整性"],["同一订单记录了两次","Yagonalik"],["“Toshkent sh.”和“Toshkent shahri”","Izchillik"],["出生年份：2087","Yaroqlilik"],["价目表 8 个月没有更新","时效性"],["商品重量本应 1 公斤却录成 10 公斤","准确性"]]
+  [["客户电话列有 30% 为空","完整性"],["同一订单记录了两次","唯一性"],["“Toshkent sh.”和“Toshkent shahri”","一致性"],["出生年份：2087","有效性"],["价目表 8 个月没有更新","时效性"],["商品重量本应 1 公斤却录成 10 公斤","准确性"]]
   </script></div>
 
   <div class="w-quiz" data-title="3. 角色与概念"><script type="application/json">
   [{"q":"从业务角度对销售数据负责的主管是谁？","o":["数据所有者（data owner）","数据专员","数据工程师","每一位收银员"],"a":0,"e":"所有者审批规则并授予访问权限。"},
    {"q":"各种格式的原始数据（日志、图片、表格）按原样存放在哪里？","o":["数据湖（data lake）","数据仓库（data warehouse）","Excel 模板","纸质档案"],"a":0,"e":"数据仓库是结构化、清洗过的；数据湖是原始、多样的。"},
-   {"q":"搭建数据采集和清洗管道的专业人员是？","o":["数据工程师（data engineer）","人力资源部职员","Marketolog","Yurist"],"a":0,"e":"数据工程就是管道和基础设施。"},
+   {"q":"搭建数据采集和清洗管道的专业人员是？","o":["数据工程师（data engineer）","人力资源部职员","营销专员","法务"],"a":0,"e":"数据工程就是管道和基础设施。"},
    {"q":"列名、类型、来源、所有者、更新日期——这是什么？","o":["元数据","原始数据","重复数据","加密数据"],"a":0,"e":"关于数据的数据——目录的基础。"}]
   </script></div>
 
@@ -948,7 +948,7 @@ for _ in range(n):
 print("To‘liq:", toliq)
 print("Bo‘sh maydonli:", bosh)
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\nAli;901234567;Andijon\nVali;;Namangan\nSoli;933334455; \nGuli;911112233;Farg‘ona","out":"To‘liq: 2\nBo‘sh maydonli: 2","nom":"namuna"},{"in":"3\nA;1;X\nB;2;Y\nC;3;Z","out":"To‘liq: 3\nBo‘sh maydonli: 0","nom":"hammasi to‘liq"},{"in":"2\n;;\n  ;5;Q","out":"To‘liq: 0\nBo‘sh maydonli: 2","nom":"faqat bo‘sh joy ham bo‘sh hisoblanadi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\nAli;901234567;Andijon\nVali;;Namangan\nSoli;933334455; \nGuli;911112233;Farg‘ona","out":"To‘liq: 2\nBo‘sh maydonli: 2","nom":"示例"},{"in":"3\nA;1;X\nB;2;Y\nC;3;Z","out":"To‘liq: 3\nBo‘sh maydonli: 0","nom":"全部完整"},{"in":"2\n;;\n  ;5;Q","out":"To‘liq: 0\nBo‘sh maydonli: 2","nom":"仅含空格也视为空"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 toliq = 0
@@ -1001,7 +1001,7 @@ for _ in range(n):
 print("Rad etilgan:", rad)
 print("Takror:", takror)
     </script>
-    <script type="application/json" class="testlar">[{"in":"6\n Andijon ;Shakar;20;14000\nANDIJON;Shakar;20;14000\nNamangan;Un;10;22000\nnamangan;Yog‘;;26000\nFarg‘ona;Choy;-3;9000\nFarg‘ona;Choy;30;9000","out":"Andijon: 280000\nFarg‘ona: 270000\nNamangan: 220000\nRad etilgan: 2\nTakror: 1","nom":"namuna"},{"in":"3\nqo‘qon;Un;5;20000\nQO‘QON;Un;5;20000\nQo‘qon;Un;5;20000","out":"Qo‘qon: 100000\nRad etilgan: 0\nTakror: 2","nom":"uchta bir xil"},{"in":"4\nAndijon;Shakar;0;14000\nAndijon;Un;abc;22000\nNamangan;Choy;3;9000\nNamangan;Choy;4;9000","out":"Namangan: 63000\nRad etilgan: 2\nTakror: 0","nom":"0, matn va farqli soni (takror emas)"},{"in":"2\nAndijon;Shakar;1;\nNamangan;Un;;5","out":"Rad etilgan: 2\nTakror: 0","nom":"hammasi rad etildi"}]</script>
+    <script type="application/json" class="testlar">[{"in":"6\n Andijon ;Shakar;20;14000\nANDIJON;Shakar;20;14000\nNamangan;Un;10;22000\nnamangan;Yog‘;;26000\nFarg‘ona;Choy;-3;9000\nFarg‘ona;Choy;30;9000","out":"Andijon: 280000\nFarg‘ona: 270000\nNamangan: 220000\nRad etilgan: 2\nTakror: 1","nom":"示例"},{"in":"3\nqo‘qon;Un;5;20000\nQO‘QON;Un;5;20000\nQo‘qon;Un;5;20000","out":"Qo‘qon: 100000\nRad etilgan: 0\nTakror: 2","nom":"三个相同"},{"in":"4\nAndijon;Shakar;0;14000\nAndijon;Un;abc;22000\nNamangan;Choy;3;9000\nNamangan;Choy;4;9000","out":"Namangan: 63000\nRad etilgan: 2\nTakror: 0","nom":"0、文本和不同数量（不算重复）"},{"in":"2\nAndijon;Shakar;1;\nNamangan;Un;;5","out":"Rad etilgan: 2\nTakror: 0","nom":"全部被拒绝"}]</script>
     <script type="text/plain" class="yechim">
 n = int(input())
 ombor = {}
@@ -1286,7 +1286,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

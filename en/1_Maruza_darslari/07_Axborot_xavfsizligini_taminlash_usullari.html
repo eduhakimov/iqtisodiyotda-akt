@@ -660,15 +660,15 @@ code{color:var(--accent)}
   <p class="lead-p">First try to recall the meaning of the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"Axborot xavfsizligi (information security)","d":"The state of information being protected from unauthorised access, alteration, destruction and disabling, and the set of measures to achieve it."},
+   {"t":"Information security","d":"The state of information being protected from unauthorised access, alteration, destruction and disabling, and the set of measures to achieve it."},
    {"t":"Confidentiality (confidentiality)","d":"Only authorised persons can see the information. For example, only the payment system sees a customer’s card number."},
    {"t":"Integrity","d":"Information has not been altered without permission. The amount on an invoice was 1 000 000 — it must stay 1 000 000."},
    {"t":"Availability","d":"An authorised user can use the information when needed. A bank app must work 24/7."},
-   {"t":"Tahdid (threat)","d":"Any event or action that could damage information: a virus, a fraudster, a fire, an employee’s mistake."},
+   {"t":"Threat","d":"Any event or action that could damage information: a virus, a fraudster, a fire, an employee’s mistake."},
    {"t":"Vulnerability","d":"A “hole” in the system: outdated software, a simple password, an untrained employee. Through a vulnerability a threat turns into an attack."},
    {"t":"Phishing","d":"Stealing passwords, card data and codes through a fake message or website in the name of a trusted organisation (bank, Click, Payme, my.gov.uz)."},
-   {"t":"Autentifikatsiya","d":"Checking that a user is who they claim to be: password, SMS code, fingerprint, key card."},
-   {"t":"Shifrlash (encryption)","d":"Turning plain text with a key into ciphertext that outsiders cannot understand. The reverse is decryption."},
+   {"t":"Authentication","d":"Checking that a user is who they claim to be: password, SMS code, fingerprint, key card."},
+   {"t":"Encryption","d":"Turning plain text with a key into ciphertext that outsiders cannot understand. The reverse is decryption."},
    {"t":"Electronic digital signature (EDS)","d":"A cryptographic attribute confirming a document’s author and that it has not been altered. In Uzbekistan E-IMZO keys are used on my.gov.uz and tax services."}
   ]
   </script></div>
@@ -685,9 +685,9 @@ code{color:var(--accent)}
       <defs><linearGradient id="m07tg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#10B981" stop-opacity=".28"/><stop offset="1" stop-color="#10B981" stop-opacity=".04"/></linearGradient></defs>
       <polygon points="320,22 540,232 100,232" fill="url(#m07tg)" stroke="#10B981" stroke-width="2"/>
       <g font-family="Space Grotesk, sans-serif" text-anchor="middle">
-        <circle cx="320" cy="22" r="16" fill="#10B981"/><text x="320" y="28" font-size="15" fill="#06140F" font-weight="700">C from</text>
-        <circle cx="100" cy="232" r="16" fill="#F59E0B"/><text x="100" y="238" font-size="15" fill="#06140F" font-weight="700">I to</text>
-        <circle cx="540" cy="232" r="16" fill="#60A5FA"/><text x="540" y="238" font-size="15" fill="#06140F" font-weight="700">The</text>
+        <circle cx="320" cy="22" r="16" fill="#10B981"/><text x="320" y="28" font-size="15" fill="#06140F" font-weight="700">C</text>
+        <circle cx="100" cy="232" r="16" fill="#F59E0B"/><text x="100" y="238" font-size="15" fill="#06140F" font-weight="700">I</text>
+        <circle cx="540" cy="232" r="16" fill="#60A5FA"/><text x="540" y="238" font-size="15" fill="#06140F" font-weight="700">A</text>
         <text x="420" y="40" font-size="14" fill="#10B981" text-anchor="start">Confidentiality — who can see it?</text>
         <text x="420" y="58" font-size="12" fill="#6F8C80" text-anchor="start">card number, salary, customer database</text>
         <text x="40" y="200" font-size="14" fill="#F59E0B" text-anchor="start">Integrity — is it correct?</text>
@@ -867,7 +867,7 @@ code{color:var(--accent)}
     var w=document.getElementById('m07-pass'); if(!w) return;
     var inp=w.querySelector('input'), bar=w.querySelector('.m07-meter i'), ver=w.querySelector('.m07-verdict'), tips=w.querySelector('.m07-tips');
     var COMMON=['123456','12345678','123456789','qwerty','password','parol','111111','000000','admin','iloveyou','qwerty123','1q2w3e4r','abc123','123123','salom','uzbekistan'];
-    function vaqt(s){ if(s<1) return 'instantly'; var u=[[31536000*1e6,'mln yil'],[31536000*1e3,'thousand years'],[31536000,'yil'],[86400,'kun'],[3600,'soat'],[60,'daqiqa'],[1,'soniya']];
+    function vaqt(s){ if(s<1) return 'instantly'; var u=[[31536000*1e6,'million years'],[31536000*1e3,'thousand years'],[31536000,'yil'],[86400,'kun'],[3600,'soat'],[60,'daqiqa'],[1,'soniya']];
       for(var i=0;i<u.length;i++){ if(s>=u[i][0]){ var v=s/u[i][0]; if(i===0&&v>=1e6) return '> trln yil'; return (v>=100?Math.round(v):v.toFixed(1))+' '+u[i][1]; } } return 'instantly'; }
     function upd(){
       var p=inp.value, L=p.length, set=0, t=[];
@@ -902,12 +902,12 @@ code{color:var(--accent)}
   <div class="grid c3">
     <div class="feature"><div class="ic">3</div><h4>replica</h4><p>Keep at least 3 copies of the data: the original and 2 backups.</p></div>
     <div class="feature"><div class="ic">2</div><h4>different media</h4><p>At least 2 different kinds of storage: for example, a server disk and an external disk (or the cloud).</p></div>
-    <div class="feature"><div class="ic">1</div><h4>tashqarida</h4><p>At least 1 copy off-site or offline: neither a virus nor a fire can reach it.</p></div>
+    <div class="feature"><div class="ic">1</div><h4>outside</h4><p>At least 1 copy off-site or offline: neither a virus nor a fire can reach it.</p></div>
   </div>
   <div class="callout tip"><span class="ct">Tip</span><p>A backup is a real backup only if it has been <b>test-restored</b>. Restoring one file from the backup every quarter should become a routine.</p></div>
 
   <h3>Risk matrix: which threat should you start with?</h3>
-  <p>A small company has a limited budget — it cannot protect everything at once. So <b>risk</b> is assessed: <code>Xavf = Ehtimollik × Ta’sir</code> (each from 1 to 5). The highest scores are dealt with first. Move the sliders to give your own assessment for “Savdo-Plus” — the map updates live.</p>
+  <p>A small company has a limited budget — it cannot protect everything at once. So <b>risk</b> is assessed: <code>Risk = Likelihood × Impact</code> (each from 1 to 5). The highest scores are dealt with first. Move the sliders to give your own assessment for “Savdo-Plus” — the map updates live.</p>
   <div class="card" id="m07-risk">
     <style>
       #m07-risk .m07-rg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
@@ -931,7 +931,7 @@ code{color:var(--accent)}
     var w=document.getElementById('m07-risk'); if(!w) return;
     var R=[["An employee opens a phishing e-mail",4,3],["Ransomware encrypts the database",2,5],["The site goes down because of DDoS",2,3],["A laptop gets lost",3,3],["A dismissed employee takes away the database",2,4],["A server disk fails",2,4]];
     var list=w.querySelector('.m07-list'), map=w.querySelector('.m07-map'), top=w.querySelector('.m07-top3');
-    function lvl(s){ return s>=15?['Kritik','rgba(251,113,133,.85)']:s>=10?['High','rgba(245,158,11,.75)']:s>=5?['Medium','rgba(250,204,21,.45)']:['Past','rgba(16,185,129,.35)']; }
+    function lvl(s){ return s>=15?['Kritik','rgba(251,113,133,.85)']:s>=10?['High','rgba(245,158,11,.75)']:s>=5?['Medium','rgba(250,204,21,.45)']:['Low','rgba(16,185,129,.35)']; }
     R.forEach(function(r,i){ var d=document.createElement('div'); d.className='m07-it';
       d.innerHTML='<b>'+(i+1)+'. '+r[0]+'<span class="sc"></span></b><label>Likelihood <input type="range" min="1" max="5" value="'+r[1]+'" data-k="1"> <i>'+r[1]+'</i></label><label>Impact <input type="range" min="1" max="5" value="'+r[2]+'" data-k="2"> <i>'+r[2]+'</i></label>';
       var ins=d.querySelectorAll('input'); for(var k=0;k<2;k++){ ins[k].addEventListener('input',function(){ r[+this.dataset.k]=+this.value; this.nextElementSibling.textContent=this.value; draw(); }); }
@@ -950,8 +950,8 @@ code{color:var(--accent)}
   <div class="callout info"><span class="ct">Did you know?</span><p>There are four ways to manage risk: <b>reduce</b> it (install protection), <b>transfer</b> it (insurance, a contract with a cloud provider), <b>avoid</b> it (give up the risky activity) and <b>accept</b> it (if the damage is small, consciously put up with it). For an economist this is an ordinary “cost and benefit” analysis.</p></div>
 
   <div class="w-quiz" data-title="Quick check: topic 7.2"><script type="application/json">
-  [{"q":"A cashier must not be able to get into the accounting database. Which principle is this?","o":["«Zarur minimum» (least privilege)","The 3-2-1 rule","Defence in depth","Two-step authentication"],"a":0,"e":"Each employee is given only the rights needed for their job."},
-   {"q":"A password + a code sent to your phone is…","o":["two-step authentication","shifrlash","backup copy","firewall"],"a":0,"e":"Two different factors: “I know” (password) and “I have” (phone)."},
+  [{"q":"A cashier must not be able to get into the accounting database. Which principle is this?","o":["“Necessary minimum” (least privilege)","The 3-2-1 rule","Defence in depth","Two-step authentication"],"a":0,"e":"Each employee is given only the rights needed for their job."},
+   {"q":"A password + a code sent to your phone is…","o":["two-step authentication","encryption","backup copy","firewall"],"a":0,"e":"Two different factors: “I know” (password) and “I have” (phone)."},
    {"q":"What is the score of a risk with likelihood 3 and impact 5?","o":["15","8","2","35"],"a":0,"e":"Risk = Likelihood × Impact = 3 × 5 = 15 (critical level)."},
    {"q":"Which of these is an organisational protection measure?","o":["Teaching employees to recognise phishing","Installing an antivirus","Disk encryption","Configuring a firewall"],"a":0,"e":"The others are technical or cryptographic methods."}]
   </script></div>
@@ -1032,7 +1032,7 @@ code{color:var(--accent)}
     </style>
     <div class="m07-tb"><button class="btn sm primary" type="button" data-t="0">🏛 Caesar cipher</button><button class="btn sm" type="button" data-t="1">#️⃣ Hash (SHA-256)</button><button class="btn sm" type="button" data-t="2">✍ RSA signature</button></div>
     <div class="m07-pn on">
-      <label>Plaintext</label><textarea class="c-in">TOLOV 500000 SOM SAVDO PLUS HISOBIGA</textarea>
+      <label>Plain text</label><textarea class="c-in">TOLOV 500000 SOM SAVDO PLUS HISOBIGA</textarea>
       <label>Key (shift, 1–25): <b class="c-kv">3</b></label><input type="range" class="c-k" min="1" max="25" value="3" style="width:100%;accent-color:var(--accent)">
       <div class="m07-out c-out"></div>
       <div class="row" style="margin-top:8px"><button class="btn sm c-brute" type="button">🔓 Play the attacker: try all 25 keys</button></div>
@@ -1059,7 +1059,7 @@ code{color:var(--accent)}
     var A='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
     function sez(t,k){ return t.toUpperCase().replace(/[A-Z]/g,function(c){ return A[(A.indexOf(c)+k+26)%26]; }); }
     var ci=w.querySelector('.c-in'), ck=w.querySelector('.c-k'), co=w.querySelector('.c-out'), bf=w.querySelector('.c-bf');
-    function cz(){ var k=+ck.value; w.querySelector('.c-kv').textContent=k; co.innerHTML='Shifrmatn: <b>'+sez(ci.value,k).replace(/</g,'&lt;')+'</b>\nVerification (opening, −'+k+'): '+sez(sez(ci.value,k),-k).replace(/</g,'&lt;'); }
+    function cz(){ var k=+ck.value; w.querySelector('.c-kv').textContent=k; co.innerHTML='Ciphertext: <b>'+sez(ci.value,k).replace(/</g,'&lt;')+'</b>\nVerification (opening, −'+k+'): '+sez(sez(ci.value,k),-k).replace(/</g,'&lt;'); }
     ci.addEventListener('input',cz); ck.addEventListener('input',cz); cz();
     w.querySelector('.c-brute').addEventListener('click',function(){ var s=sez(ci.value,+ck.value), o=''; for(var k=1;k<=25;k++) o+=(k<10?' ':'')+k+': '+sez(s,-k).replace(/</g,'&lt;')+(k===+ck.value?'   ← meaningful text!':'')+'\n'; bf.style.display='block'; bf.innerHTML=o; });
     function sha256(ascii){
@@ -1095,7 +1095,7 @@ code{color:var(--accent)}
   <div class="callout info"><span class="ct">Did you know?</span><p>The security of asymmetric cryptography rests on problems that are “easy one way, very hard the other way”. In RSA it is easy to multiply two large prime numbers, but very hard to find them from the product (factorisation). In our example 3233 = 61 × 53 can be found even by hand, but in real keys n is a number with hundreds of decimal digits.</p></div>
 
   <div class="w-match" data-title="Task and cryptographic tool"><script type="application/json">
-  [["Protecting customer traffic from being stolen and read","Encryption (HTTPS)"],["Checking that a file was not changed on the way","Xesh-funksiya"],["Confirming who sent a tax report","Electronic digital signature"],["Guaranteeing who owns a public key","Certificate (certification authority)"],["Storing passwords safely on a website","Storing the hash of the password"]]
+  [["Protecting customer traffic from being stolen and read","Encryption (HTTPS)"],["Checking that a file was not changed on the way","Hash function"],["Confirming who sent a tax report","Electronic digital signature"],["Guaranteeing who owns a public key","Certificate (certification authority)"],["Storing passwords safely on a website","Storing the hash of the password"]]
   </script></div>
 </section>
 
@@ -1138,16 +1138,16 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 7"><script type="application/json">
-  [{"q":"What are the three basic principles of information security?","o":["Confidentiality, integrity, availability","Speed, low cost, convenience","Encryption, hash, signature","Login, parol, kod"],"a":0,"e":"CIA triadasi: Confidentiality, Integrity, Availability."},
-   {"q":"A fraudster replaced the account number in a payment order. Which principle was violated?","o":["Yaxlitlik","Confidentiality","Mavjudlik","Hech biri"],"a":0,"e":"The data were changed without permission."},
-   {"q":"Which is the best example of a “vulnerability”?","o":["Outdated software and the password “123456”","A hacker group","Suv toshqini","Antivirus"],"a":0,"e":"A vulnerability is a “hole” in the system; a hacker and a flood are threats."},
-   {"q":"Which protection method is teaching employees to recognise phishing?","o":["Tashkiliy","Huquqiy","Kriptografik","Hardware"],"a":0,"e":"Internal rules, training and supervision are organisational methods."},
+  [{"q":"What are the three basic principles of information security?","o":["Confidentiality, integrity, availability","Speed, low cost, convenience","Encryption, hash, signature","Login, password, code"],"a":0,"e":"The CIA triad: Confidentiality, Integrity, Availability."},
+   {"q":"A fraudster replaced the account number in a payment order. Which principle was violated?","o":["Integrity","Confidentiality","Availability","None of them"],"a":0,"e":"The data were changed without permission."},
+   {"q":"Which is the best example of a “vulnerability”?","o":["Outdated software and the password “123456”","A hacker group","Flood","Antivirus"],"a":0,"e":"A vulnerability is a “hole” in the system; a hacker and a flood are threats."},
+   {"q":"Which protection method is teaching employees to recognise phishing?","o":["Organisational","Legal","Cryptographic","Hardware"],"a":0,"e":"Internal rules, training and supervision are organisational methods."},
    {"q":"Signing in with a password and a fingerprint is…","o":["Two-step (two-factor) authentication","Single-factor authentication","Encryption","Not authorisation but hashing"],"a":0,"e":"“Something I know” + “something I am” — two different factors."},
-   {"q":"What does the 3-2-1 rule apply to?","o":["Backup copy","Password length","Xavf matritsasi","Certificate"],"a":0,"e":"3 copies, 2 different media, 1 of them off-site/offline."},
+   {"q":"What does the 3-2-1 rule apply to?","o":["Backup copy","Password length","Risk matrix","Certificate"],"a":0,"e":"3 copies, 2 different media, 1 of them off-site/offline."},
    {"q":"What is the main problem of symmetric encryption?","o":["Delivering the shared key securely to the other side","That it runs very slowly","That two keys are needed","That it can encrypt only text"],"a":0,"e":"Both sides need the same key — the question is how to deliver it."},
-   {"q":"Which key is used to create a digital signature?","o":["The signer’s private key","The signer’s public key","The verifier’s private key","Umumiy simmetrik kalit"],"a":0,"e":"A signature is made with the private key and verified with the public key."},
+   {"q":"Which key is used to create a digital signature?","o":["The signer’s private key","The signer’s public key","The verifier’s private key","Shared symmetric key"],"a":0,"e":"A signature is made with the private key and verified with the public key."},
    {"q":"What does the “avalanche effect” of a hash function mean?","o":["A small change in the input completely changes the hash","The hash length grows with the text","The text can be restored from the hash","Two different texts always give the same hash"],"a":0,"e":"Even a one-character difference changes almost all the characters of the hash."},
-   {"q":"A risk with likelihood 4 and impact 4, or one with likelihood 1 and impact 5: which is dealt with first?","o":["Birinchisi (16 ball)","The second one (5 points)","Ikkalasi teng","Hech biri"],"a":0,"e":"Risk = Likelihood × Impact: 16 > 5."}]
+   {"q":"A risk with likelihood 4 and impact 4, or one with likelihood 1 and impact 5: which is dealt with first?","o":["The first one (16 points)","The second one (5 points)","Both are equal","None of them"],"a":0,"e":"Risk = Likelihood × Impact: 16 > 5."}]
   </script></div>
 </section>
 
@@ -1398,7 +1398,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

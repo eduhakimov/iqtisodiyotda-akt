@@ -661,15 +661,15 @@ code{color:var(--accent)}
   <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
    {"t":"数据","d":"未经处理的事实、数字、符号：“125”“苹果”“12.03”。单独看没有任何意义。"},
-   {"t":"Axborot (information)","d":"经过处理、带有背景、对决策有用的信息：“3月份苹果销量达到125公斤”。"},
-   {"t":"Kommunikatsiya","d":"把信息从一个主体传递给另一个主体的过程：消息、电话、电子邮件、网络传输。"},
-   {"t":"AKT (ICT)","d":"信息与通信技术（Information and Communication Technologies）——用于收集、存储、处理和传输信息的一整套工具和方法。"},
+   {"t":"信息（information）","d":"经过处理、带有背景、对决策有用的信息：“3月份苹果销量达到125公斤”。"},
+   {"t":"沟通","d":"把信息从一个主体传递给另一个主体的过程：消息、电话、电子邮件、网络传输。"},
+   {"t":"信息通信技术（ICT）","d":"信息与通信技术（Information and Communication Technologies）——用于收集、存储、处理和传输信息的一整套工具和方法。"},
    {"t":"信息技术","d":"处理信息的方法、流程和软硬件工具。例如，在电子表格中制作报表的技术。"},
    {"t":"信息系统","d":"为实现特定目的而收集、存储、处理和分发信息的人员、流程、硬件、软件和数据构成的有机整体。"},
    {"t":"数字经济","d":"以数字数据和信息通信技术为主要生产要素的经济活动：电子商务、无现金支付、平台、在线服务。"},
    {"t":"数字化（digitization）","d":"把模拟信息转换为数字形式：扫描纸质文件，把笔记本上的记录录入表格。"},
    {"t":"数字化转型","d":"以数字技术为基础，对组织的业务、商业模式和文化进行根本性重构。"},
-   {"t":"Platforma","d":"在数字环境中撮合卖方与买方（或服务提供者与客户）的服务：电商平台、打车应用、支付应用。"}
+   {"t":"平台","d":"在数字环境中撮合卖方与买方（或服务提供者与客户）的服务：电商平台、打车应用、支付应用。"}
   ]
   </script></div>
 </section>
@@ -797,10 +797,10 @@ code{color:var(--accent)}
     var KN=['导论','数字工具','数字商务与安全','人工智能'];
     function blok(n){ return n===1?0:n<=5?1:n<=7?2:3; }
     var g=w.querySelector('.m01-g'), d=w.querySelector('.m01-d');
-    D.forEach(function(x){ var b=document.createElement('button'); b.type='button'; b.className='m01-t k'+blok(x.n); b.setAttribute('data-n',x.n); b.innerHTML='<b>'+x.n+'讲 · '+x.s+' soat</b>'; b.appendChild(document.createTextNode(x.m)); g.appendChild(b); });
+    D.forEach(function(x){ var b=document.createElement('button'); b.type='button'; b.className='m01-t k'+blok(x.n); b.setAttribute('data-n',x.n); b.innerHTML='<b>'+x.n+'讲 · '+x.s+' 小时</b>'; b.appendChild(document.createTextNode(x.m)); g.appendChild(b); });
     g.addEventListener('click',function(e){ var b=e.target.closest('.m01-t'); if(!b) return; var x=D[+b.getAttribute('data-n')-1];
       Array.prototype.forEach.call(g.children,function(c){ c.classList.toggle('sel',c===b); });
-      d.innerHTML='<h4>'+x.n+'讲（'+x.s+' soat) · <span style="color:var(--accent)">'+KN[blok(x.n)]+'</span></h4><div><b>'+x.m+'</b></div><ol>'+x.p.map(function(p){ return '<li>'+p+'</li>'; }).join('')+'</ol><div>🛠 配套实践课：<i>'+x.a+'</i></div>'; });
+      d.innerHTML='<h4>'+x.n+'讲（'+x.s+' 小时）· <span style="color:var(--accent)">'+KN[blok(x.n)]+'</span></h4><div><b>'+x.m+'</b></div><ol>'+x.p.map(function(p){ return '<li>'+p+'</li>'; }).join('')+'</ol><div>🛠 配套实践课：<i>'+x.a+'</i></div>'; });
     w.querySelector('.m01-f').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; var k=+b.getAttribute('data-k');
       Array.prototype.forEach.call(w.querySelectorAll('.m01-f button'),function(c){ c.classList.toggle('on',c===b); });
       Array.prototype.forEach.call(g.children,function(c){ c.classList.toggle('dim',k>=0&&blok(+c.getAttribute('data-n'))!==k); }); });
@@ -948,9 +948,9 @@ code{color:var(--accent)}
     <li><b>平台的市场支配力</b>和<b>个人数据</b>问题：谁拥有数据，又如何使用数据？</li>
   </ul>
   <div class="w-quiz" data-title="属于哪个层次？"><script type="application/json">
-  [{"q":"会计部门把旧的纸质档案扫描后以PDF形式放到服务器上。这是……","o":["数字化转换（digitization）","raqamlashuv (digitalization)","数字化转型","数字鸿沟"],"a":0,"e":"流程没有改变——只是信息的形式变成了数字的。"},
-   {"q":"商店收银机现在自动记录每笔销售，并自动扣减仓库库存。这是……","o":["raqamlashuv (digitalization)","数字化转换（digitization）","数字化转型","自动征税"],"a":0,"e":"现有流程（销售与记账）借助数字工具实现了自动化。"},
-   {"q":"一家出租车公司卖掉了自己的车辆，变成只在应用中撮合司机与乘客的平台。这是……","o":["数字化转型","raqamlashtirish","raqamlashuv","kiberxavf"],"a":0,"e":"商业模式和价值创造方式发生了根本变化。"}]
+  [{"q":"会计部门把旧的纸质档案扫描后以PDF形式放到服务器上。这是……","o":["数字化转换（digitization）","数字化（digitalization）","数字化转型","数字鸿沟"],"a":0,"e":"流程没有改变——只是信息的形式变成了数字的。"},
+   {"q":"商店收银机现在自动记录每笔销售，并自动扣减仓库库存。这是……","o":["数字化（digitalization）","数字化转换（digitization）","数字化转型","自动征税"],"a":0,"e":"现有流程（销售与记账）借助数字工具实现了自动化。"},
+   {"q":"一家出租车公司卖掉了自己的车辆，变成只在应用中撮合司机与乘客的平台。这是……","o":["数字化转型","数字化转换","数字化","kiberxavf"],"a":0,"e":"商业模式和价值创造方式发生了根本变化。"}]
   </script></div>
 </section>
 
@@ -981,21 +981,21 @@ code{color:var(--accent)}
     <div><span class="e">🏛</span><b>my.gov.uz</b>办理证明无需排队，这就是电子政务。</div>
   </div>
   <div class="w-match" data-title="概念与示例"><script type="application/json">
-  [["数据","Kassa chekidagi «3 × 4 500»"],["信息","“今天的销售额为120万苏姆，比昨天多10%”"],["信息系统","收银机 + 数据库 + 网络 + 收银员 + 规则的组合"],["Platforma","撮合卖家和买家的电商平台"],["数字鸿沟","偏远村庄因没有互联网而无法使用在线服务"]]
+  [["数据","收银小票上的“3 × 4 500”"],["信息","“今天的销售额为120万苏姆，比昨天多10%”"],["信息系统","收银机 + 数据库 + 网络 + 收银员 + 规则的组合"],["平台","撮合卖家和买家的电商平台"],["数字鸿沟","偏远村庄因没有互联网而无法使用在线服务"]]
   </script></div>
 </section>
 
 <section class="sec" data-toc="总测验" data-sub="考核">
   <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 1 结业测试"><script type="application/json">
-  [{"q":"缩写ICT（信息通信技术）的全称是什么？","o":["信息与通信技术","自动化计算机系统","信息编码技术","通信与计算机网络"],"a":0,"e":"Inglizchada ICT — Information and Communication Technologies."},
-   {"q":"下列哪一项是“信息”的例子？","o":["«Mart oyida tushum 12% oshdi»","«125»","«Olma»","«12.03»"],"a":0,"e":"它带有背景、经过处理并对决策有用，所以是信息。"},
-   {"q":"找出不属于计算机化信息系统组成部分的选项。","o":["Valyuta kursi","人员","Jarayonlar","Telekommunikatsiya"],"a":0,"e":"汇率是系统中的数据，而不是系统的组成部分。"},
-   {"q":"本课程的总学时是多少？","o":["150 soat, 5 kredit","90 soat, 3 kredit","120 soat, 4 kredit","60 soat, 2 kredit"],"a":0,"e":"30学时讲座 + 30学时实践课 + 90学时自主学习。"},
+  [{"q":"缩写ICT（信息通信技术）的全称是什么？","o":["信息与通信技术","自动化计算机系统","信息编码技术","通信与计算机网络"],"a":0,"e":"英语中 ICT 即 Information and Communication Technologies。"},
+   {"q":"下列哪一项是“信息”的例子？","o":["“3 月份收入增长了 12%”","«125»","«Olma»","«12.03»"],"a":0,"e":"它带有背景、经过处理并对决策有用，所以是信息。"},
+   {"q":"找出不属于计算机化信息系统组成部分的选项。","o":["汇率","人员","流程","电信"],"a":0,"e":"汇率是系统中的数据，而不是系统的组成部分。"},
+   {"q":"本课程的总学时是多少？","o":["150 学时，5 学分","90 学时，3 学分","120 学时，4 学分","60 学时，2 学分"],"a":0,"e":"30学时讲座 + 30学时实践课 + 90学时自主学习。"},
    {"q":"课程大纲中哪些主题属于“数字工具”模块？","o":["数据库与数据处理技术","人工智能治理基础","电子商务与移动商务","人工智能革命对教育的影响"],"a":0,"e":"第2–5个主题：电子表格软件、网络、数据库、云。"},
-   {"q":"扫描纸质文件、建立数字档案，这是……","o":["raqamlashtirish","数字化转型","raqamlashuv","人工智能"],"a":0,"e":"改变的只是信息的形式。"},
-   {"q":"商业模式的根本改变是哪个层次的特征？","o":["数字化转型","Raqamlashtirish","Raqamlashuv","电子邮件"],"a":0,"e":"转型意味着价值创造方式的重构。"},
-   {"q":"《The Digital Economy》（1995）一书的作者是谁？","o":["Don Tapskott","Bill Geyts","Adam Smit","Alan Tyuring"],"a":0,"e":"Don Tapscott 的著作使“数字经济”一词广为流传。"},
+   {"q":"扫描纸质文件、建立数字档案，这是……","o":["数字化转换","数字化转型","数字化","人工智能"],"a":0,"e":"改变的只是信息的形式。"},
+   {"q":"商业模式的根本改变是哪个层次的特征？","o":["数字化转型","数字化","数字化","电子邮件"],"a":0,"e":"转型意味着价值创造方式的重构。"},
+   {"q":"《The Digital Economy》（1995）一书的作者是谁？","o":["Don Tapskott","Bill Geyts","Adam Smit","艾伦·图灵"],"a":0,"e":"Don Tapscott 的著作使“数字经济”一词广为流传。"},
    {"q":"下列哪一项是无现金支付和在线收银机带来的经济效益之一？","o":["透明度提高，隐性经济缩小","取消税收","银行关闭","价格自动下降"],"a":0,"e":"每笔交易都留下数字痕迹——核算和监管变得透明。"},
    {"q":"“数字鸿沟”是什么意思？","o":["不同人群在使用数字技术机会上的差距","两个文件大小之差","不同年级之间的差别","数字钟表与指针钟表的区别"],"a":0,"e":"因缺少网络、设备或技能而无法享受数字化机会。"}]
   </script></div>
@@ -1247,7 +1247,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

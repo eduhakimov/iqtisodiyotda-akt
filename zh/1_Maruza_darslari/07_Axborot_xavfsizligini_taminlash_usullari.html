@@ -660,15 +660,15 @@ code{color:var(--accent)}
   <p class="lead-p">先自己回想这个术语的含义，再点击卡片核对。</p>
   <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
-   {"t":"Axborot xavfsizligi (information security)","d":"信息免受未授权访问、篡改、销毁和瘫痪的受保护状态，以及实现这一状态的一整套措施。"},
+   {"t":"信息安全（information security）","d":"信息免受未授权访问、篡改、销毁和瘫痪的受保护状态，以及实现这一状态的一整套措施。"},
    {"t":"机密性（confidentiality）","d":"只有获得授权的人才能看到信息。例如客户的卡号只有支付系统能看到。"},
    {"t":"完整性（integrity）","d":"信息未经授权不被修改。发票金额原来是1 000 000——就应当保持1 000 000。"},
    {"t":"可用性（availability）","d":"授权用户能在需要时使用信息。银行应用必须7×24小时运行。"},
-   {"t":"Tahdid (threat)","d":"任何可能损害信息的事件或行为：病毒、骗子、火灾、员工失误。"},
+   {"t":"威胁（threat）","d":"任何可能损害信息的事件或行为：病毒、骗子、火灾、员工失误。"},
    {"t":"漏洞（vulnerability）","d":"系统中的“漏洞”：未更新的软件、简单密码、未经培训的员工。威胁经由漏洞变成攻击。"},
    {"t":"网络钓鱼（phishing）","d":"冒充可信机构（银行、Click、Payme、my.gov.uz），通过虚假消息或网站窃取密码、卡信息和验证码。"},
-   {"t":"Autentifikatsiya","d":"核实用户确实是其声称的那个人：密码、短信验证码、指纹、门禁卡。"},
-   {"t":"Shifrlash (encryption)","d":"用密钥把明文变成外人看不懂的密文。反过来叫解密。"},
+   {"t":"身份认证","d":"核实用户确实是其声称的那个人：密码、短信验证码、指纹、门禁卡。"},
+   {"t":"加密（encryption）","d":"用密钥把明文变成外人看不懂的密文。反过来叫解密。"},
    {"t":"电子数字签名（ERI）","d":"用于确认文件作者及文件未被篡改的密码学要素。在乌兹别克斯坦，E-IMZO密钥用于my.gov.uz和税务服务。"}
   ]
   </script></div>
@@ -685,9 +685,9 @@ code{color:var(--accent)}
       <defs><linearGradient id="m07tg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#10B981" stop-opacity=".28"/><stop offset="1" stop-color="#10B981" stop-opacity=".04"/></linearGradient></defs>
       <polygon points="320,22 540,232 100,232" fill="url(#m07tg)" stroke="#10B981" stroke-width="2"/>
       <g font-family="Space Grotesk, sans-serif" text-anchor="middle">
-        <circle cx="320" cy="22" r="16" fill="#10B981"/><text x="320" y="28" font-size="15" fill="#06140F" font-weight="700">C 类型</text>
-        <circle cx="100" cy="232" r="16" fill="#F59E0B"/><text x="100" y="238" font-size="15" fill="#06140F" font-weight="700">第一个</text>
-        <circle cx="540" cy="232" r="16" fill="#60A5FA"/><text x="540" y="238" font-size="15" fill="#06140F" font-weight="700">一个</text>
+        <circle cx="320" cy="22" r="16" fill="#10B981"/><text x="320" y="28" font-size="15" fill="#06140F" font-weight="700">C</text>
+        <circle cx="100" cy="232" r="16" fill="#F59E0B"/><text x="100" y="238" font-size="15" fill="#06140F" font-weight="700">I</text>
+        <circle cx="540" cy="232" r="16" fill="#60A5FA"/><text x="540" y="238" font-size="15" fill="#06140F" font-weight="700">A</text>
         <text x="420" y="40" font-size="14" fill="#10B981" text-anchor="start">保密性——谁能看到？</text>
         <text x="420" y="58" font-size="12" fill="#6F8C80" text-anchor="start">银行卡号、工资、客户数据库</text>
         <text x="40" y="200" font-size="14" fill="#F59E0B" text-anchor="start">完整性——是否正确？</text>
@@ -867,7 +867,7 @@ code{color:var(--accent)}
     var w=document.getElementById('m07-pass'); if(!w) return;
     var inp=w.querySelector('input'), bar=w.querySelector('.m07-meter i'), ver=w.querySelector('.m07-verdict'), tips=w.querySelector('.m07-tips');
     var COMMON=['123456','12345678','123456789','qwerty','password','parol','111111','000000','admin','iloveyou','qwerty123','1q2w3e4r','abc123','123123','salom','uzbekistan'];
-    function vaqt(s){ if(s<1) return '瞬间'; var u=[[31536000*1e6,'mln yil'],[31536000*1e3,'千年'],[31536000,'yil'],[86400,'kun'],[3600,'soat'],[60,'daqiqa'],[1,'soniya']];
+    function vaqt(s){ if(s<1) return '瞬间'; var u=[[31536000*1e6,'百万年'],[31536000*1e3,'千年'],[31536000,'yil'],[86400,'kun'],[3600,'soat'],[60,'daqiqa'],[1,'soniya']];
       for(var i=0;i<u.length;i++){ if(s>=u[i][0]){ var v=s/u[i][0]; if(i===0&&v>=1e6) return '> trln yil'; return (v>=100?Math.round(v):v.toFixed(1))+' '+u[i][1]; } } return '瞬间'; }
     function upd(){
       var p=inp.value, L=p.length, set=0, t=[];
@@ -902,12 +902,12 @@ code{color:var(--accent)}
   <div class="grid c3">
     <div class="feature"><div class="ic">3</div><h4>副本</h4><p>数据至少保留 3 份：原件和 2 份备份。</p></div>
     <div class="feature"><div class="ic">2</div><h4>种不同介质</h4><p>至少使用 2 种不同的存储方式：例如服务器磁盘和移动硬盘（或云端）。</p></div>
-    <div class="feature"><div class="ic">1</div><h4>tashqarida</h4><p>至少 1 份存放在办公场所之外或离线保存：病毒和火灾都碰不到它。</p></div>
+    <div class="feature"><div class="ic">1</div><h4>外部</h4><p>至少 1 份存放在办公场所之外或离线保存：病毒和火灾都碰不到它。</p></div>
   </div>
   <div class="callout tip"><span class="ct">提示</span><p>只有<b>做过恢复测试</b>的备份才算真正的备份。每季度从备份中恢复一个文件进行检验，应当成为固定流程。</p></div>
 
   <h3>风险矩阵：应从哪个威胁着手？</h3>
-  <p>小企业预算有限——无法一下子把所有东西都保护起来。因此要评估<b>风险</b>：<code>Xavf = Ehtimollik × Ta’sir</code>（各按 1 到 5 打分）。得分最高的优先处理。拖动滑块，为“Savdo-Plus”给出你的评估——图表会实时更新。</p>
+  <p>小企业预算有限——无法一下子把所有东西都保护起来。因此要评估<b>风险</b>：<code>风险 = 可能性 × 影响</code>（各按 1 到 5 打分）。得分最高的优先处理。拖动滑块，为“Savdo-Plus”给出你的评估——图表会实时更新。</p>
   <div class="card" id="m07-risk">
     <style>
       #m07-risk .m07-rg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
@@ -931,7 +931,7 @@ code{color:var(--accent)}
     var w=document.getElementById('m07-risk'); if(!w) return;
     var R=[["员工打开钓鱼邮件",4,3],["勒索病毒加密数据库",2,5],["网站因DDoS瘫痪",2,3],["笔记本电脑丢失",3,3],["离职员工带走数据库",2,4],["服务器硬盘损坏",2,4]];
     var list=w.querySelector('.m07-list'), map=w.querySelector('.m07-map'), top=w.querySelector('.m07-top3');
-    function lvl(s){ return s>=15?['Kritik','rgba(251,113,133,.85)']:s>=10?['高','rgba(245,158,11,.75)']:s>=5?['中等','rgba(250,204,21,.45)']:['Past','rgba(16,185,129,.35)']; }
+    function lvl(s){ return s>=15?['Kritik','rgba(251,113,133,.85)']:s>=10?['高','rgba(245,158,11,.75)']:s>=5?['中等','rgba(250,204,21,.45)']:['低','rgba(16,185,129,.35)']; }
     R.forEach(function(r,i){ var d=document.createElement('div'); d.className='m07-it';
       d.innerHTML='<b>'+(i+1)+'. '+r[0]+'<span class="sc"></span></b><label>可能性 <input type="range" min="1" max="5" value="'+r[1]+'" data-k="1"> <i>'+r[1]+'</i></label><label>影响 <input type="range" min="1" max="5" value="'+r[2]+'" data-k="2"> <i>'+r[2]+'</i></label>';
       var ins=d.querySelectorAll('input'); for(var k=0;k<2;k++){ ins[k].addEventListener('input',function(){ r[+this.dataset.k]=+this.value; this.nextElementSibling.textContent=this.value; draw(); }); }
@@ -950,8 +950,8 @@ code{color:var(--accent)}
   <div class="callout info"><span class="ct">你知道吗？</span><p>风险管理有四种方式：<b>降低</b>（部署防护）、<b>转移</b>（保险、与云服务商签合同）、<b>规避</b>（放弃高风险活动）和<b>接受</b>（损失较小时有意识地承受）。对经济学者来说，这就是一般的“成本与收益”分析。</p></div>
 
   <div class="w-quiz" data-title="快速检测：主题 7.2"><script type="application/json">
-  [{"q":"收银员不应能进入会计数据库。这是哪项原则？","o":["«Zarur minimum» (least privilege)","3-2-1 原则","纵深防御","两步验证"],"a":0,"e":"每位员工只授予工作所需的权限。"},
-   {"q":"密码 + 发到手机上的验证码，这是……","o":["两步验证","shifrlash","备份","防火墙"],"a":0,"e":"两种不同的因素：“我知道”（密码）和“我拥有”（手机）。"},
+  [{"q":"收银员不应能进入会计数据库。这是哪项原则？","o":["“最小必要”（least privilege）","3-2-1 原则","纵深防御","两步验证"],"a":0,"e":"每位员工只授予工作所需的权限。"},
+   {"q":"密码 + 发到手机上的验证码，这是……","o":["两步验证","加密","备份","防火墙"],"a":0,"e":"两种不同的因素：“我知道”（密码）和“我拥有”（手机）。"},
    {"q":"可能性为3、影响为5的风险得分是多少？","o":["15","8","2","35"],"a":0,"e":"风险 = 可能性 × 影响 = 3 × 5 = 15（严重级别）。"},
    {"q":"下列哪项属于管理性（组织性）防护措施？","o":["培训员工识别网络钓鱼","安装杀毒软件","磁盘加密","配置防火墙"],"a":0,"e":"其余属于技术或密码学方法。"}]
   </script></div>
@@ -1059,7 +1059,7 @@ code{color:var(--accent)}
     var A='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
     function sez(t,k){ return t.toUpperCase().replace(/[A-Z]/g,function(c){ return A[(A.indexOf(c)+k+26)%26]; }); }
     var ci=w.querySelector('.c-in'), ck=w.querySelector('.c-k'), co=w.querySelector('.c-out'), bf=w.querySelector('.c-bf');
-    function cz(){ var k=+ck.value; w.querySelector('.c-kv').textContent=k; co.innerHTML='Shifrmatn: <b>'+sez(ci.value,k).replace(/</g,'&lt;')+'</b>\n验证（解开，−'+k+'): '+sez(sez(ci.value,k),-k).replace(/</g,'&lt;'); }
+    function cz(){ var k=+ck.value; w.querySelector('.c-kv').textContent=k; co.innerHTML='密文：<b>'+sez(ci.value,k).replace(/</g,'&lt;')+'</b>\n验证（解开，−'+k+'): '+sez(sez(ci.value,k),-k).replace(/</g,'&lt;'); }
     ci.addEventListener('input',cz); ck.addEventListener('input',cz); cz();
     w.querySelector('.c-brute').addEventListener('click',function(){ var s=sez(ci.value,+ck.value), o=''; for(var k=1;k<=25;k++) o+=(k<10?' ':'')+k+': '+sez(s,-k).replace(/</g,'&lt;')+(k===+ck.value?'   ← 有意义的文本！':'')+'\n'; bf.style.display='block'; bf.innerHTML=o; });
     function sha256(ascii){
@@ -1095,7 +1095,7 @@ code{color:var(--accent)}
   <div class="callout info"><span class="ct">你知道吗？</span><p>非对称密码的安全性依赖于“正向容易、反向极难”的问题。在 RSA 中，两个大质数相乘很容易，但要从乘积反推出它们（因数分解）却非常困难。我们例子里的 3233 = 61 × 53 手算也能找到，而真实密钥中的 n 是一个有数百位十进制数字的数。</p></div>
 
   <div class="w-match" data-title="任务与密码工具"><script type="application/json">
-  [["防止客户流量被窃取阅读","加密 (HTTPS)"],["检查文件在传输途中是否被改动","Xesh-funksiya"],["确认纳税报告由谁发送","电子数字签名"],["保证公钥的归属","证书（认证中心）"],["在网站上安全存储密码","存储密码的哈希值"]]
+  [["防止客户流量被窃取阅读","加密 (HTTPS)"],["检查文件在传输途中是否被改动","哈希函数"],["确认纳税报告由谁发送","电子数字签名"],["保证公钥的归属","证书（认证中心）"],["在网站上安全存储密码","存储密码的哈希值"]]
   </script></div>
 </section>
 
@@ -1138,16 +1138,16 @@ code{color:var(--accent)}
 <section class="sec" data-toc="总测验" data-sub="考核">
   <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 7 结业测试"><script type="application/json">
-  [{"q":"信息安全的三项基本原则是什么？","o":["机密性、完整性、可用性","速度快、价格低、使用方便","加密、哈希、签名","Login, parol, kod"],"a":0,"e":"CIA triadasi: Confidentiality, Integrity, Availability."},
-   {"q":"骗子调换了付款指令中的账号。哪项原则被破坏了？","o":["Yaxlitlik","机密性","Mavjudlik","Hech biri"],"a":0,"e":"数据在未经授权的情况下被修改。"},
-   {"q":"下列哪个例子最符合“漏洞”的概念？","o":["未更新的软件和密码“123456”","黑客组织","Suv toshqini","Antivirus"],"a":0,"e":"漏洞是系统中的“缺口”；黑客和洪水是威胁。"},
-   {"q":"培训员工识别网络钓鱼属于哪种防护方法？","o":["Tashkiliy","Huquqiy","Kriptografik","硬件"],"a":0,"e":"内部制度、培训和监督属于组织管理方法。"},
+  [{"q":"信息安全的三项基本原则是什么？","o":["机密性、完整性、可用性","速度快、价格低、使用方便","加密、哈希、签名","用户名、密码、验证码"],"a":0,"e":"CIA 三要素：Confidentiality、Integrity、Availability。"},
+   {"q":"骗子调换了付款指令中的账号。哪项原则被破坏了？","o":["完整性","机密性","是否有货","以上都不是"],"a":0,"e":"数据在未经授权的情况下被修改。"},
+   {"q":"下列哪个例子最符合“漏洞”的概念？","o":["未更新的软件和密码“123456”","黑客组织","洪水","Antivirus"],"a":0,"e":"漏洞是系统中的“缺口”；黑客和洪水是威胁。"},
+   {"q":"培训员工识别网络钓鱼属于哪种防护方法？","o":["组织保障","法律保障","密码学","硬件"],"a":0,"e":"内部制度、培训和监督属于组织管理方法。"},
    {"q":"用密码和指纹登录是……","o":["两步（双因素）验证","单因素身份验证","加密","不是授权，而是哈希"],"a":0,"e":"“我知道的”+“我本身的特征”——两种不同的因素。"},
-   {"q":"3-2-1 原则是针对什么的？","o":["备份","口令长度","Xavf matritsasi","证书"],"a":0,"e":"3 份副本，2 种不同介质，其中 1 份异地/离线保存。"},
+   {"q":"3-2-1 原则是针对什么的？","o":["备份","口令长度","风险矩阵","证书"],"a":0,"e":"3 份副本，2 种不同介质，其中 1 份异地/离线保存。"},
    {"q":"对称加密的主要问题是什么？","o":["把共享密钥安全地交给对方","运行速度很慢","需要两把密钥","只能加密文本"],"a":0,"e":"双方必须持有同一把密钥——问题在于如何传递。"},
-   {"q":"生成电子数字签名时使用哪把密钥？","o":["签名者的私钥","签名者的公钥","验证者的私钥","Umumiy simmetrik kalit"],"a":0,"e":"用私钥签名，用公钥验证。"},
+   {"q":"生成电子数字签名时使用哪把密钥？","o":["签名者的私钥","签名者的公钥","验证者的私钥","共享的对称密钥"],"a":0,"e":"用私钥签名，用公钥验证。"},
    {"q":"哈希函数的“雪崩效应”是什么意思？","o":["输入的微小变化会使哈希值完全改变","哈希长度随文本增长","可以从哈希值还原文本","两段不同文本总得到相同的哈希值"],"a":0,"e":"哪怕只差一个字符，哈希值的几乎所有字符都会改变。"},
-   {"q":"可能性4、影响4的风险与可能性1、影响5的风险，应先处理哪一个？","o":["Birinchisi (16 ball)","第二项（5 分）","Ikkalasi teng","Hech biri"],"a":0,"e":"风险 = 可能性 × 影响：16 > 5。"}]
+   {"q":"可能性4、影响4的风险与可能性1、影响5的风险，应先处理哪一个？","o":["第一个（16 分）","第二项（5 分）","两者相等","以上都不是"],"a":0,"e":"风险 = 可能性 × 影响：16 > 5。"}]
   </script></div>
 </section>
 
@@ -1398,7 +1398,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

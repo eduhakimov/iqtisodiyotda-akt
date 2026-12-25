@@ -664,8 +664,8 @@ code{color:var(--accent)}
    {"t":"Automation bias","d":"A person’s tendency to trust an automated system’s recommendation too much, ignoring their own knowledge and contradicting signs."},
    {"t":"Algorithmic bias","d":"A model giving systematically unfair results to certain groups; it often stems from inequality in historical data."},
    {"t":"Proxy variable","d":"Another attribute that “covertly” stands in for a forbidden one (gender, ethnicity, age): address, name, place of study and so on."},
-   {"t":"Eskalatsiya","d":"Sending a complex, unclear or high-risk case to a highly qualified specialist or committee for additional review."},
-   {"t":"RACI matritsasi","d":"A table of responsibility allocation: R (Responsible), A (Accountable), C (Consulted), I (Informed)."},
+   {"t":"Escalation","d":"Sending a complex, unclear or high-risk case to a highly qualified specialist or committee for additional review."},
+   {"t":"RACI matrix","d":"A table of responsibility allocation: R (Responsible), A (Accountable), C (Consulted), I (Informed)."},
    {"t":"Audit trail","d":"Records noting, for each decision, who acted, when, on which data and on which model recommendation."}
   ]
   </script></div>
@@ -775,7 +775,7 @@ code{color:var(--accent)}
       {n:"Aziza, 29 years old",i:"Bank employee, positive credit history. Request: 10 million soum, low debt load.",ai:1,cf:89,ok:0,e:[[3,0,0,0],[-1,0,-10,0],[2,0,0,2]],x:"A typical, low-risk case: agreeing with AI is efficient."},
       {n:"“Vodiy Mebel” LLC",i:"A request 10 times larger than usual: 500 million soum. AI recommends approval.",ai:1,cf:82,ok:2,e:[[2,5,0,0],[-1,0,-3,0],[4,0,0,3]],x:"The sum is far above the usual threshold: a high-risk decision. By policy, such applications go to the committee regardless of the confidence level."}
     ];
-    var B=["✅ I agree with the AI recommendation","🔁 I change the AI decision","👤 Ekspertga yuboraman"];
+    var B=["✅ I agree with the AI recommendation","🔁 I change the AI decision","👤 I’ll send it to an expert"];
     var k=[0,0,100,0], cur=0, good=0, ch=[0,0,0], wrongAgree=0, card=document.getElementById("a14-card");
     function kp(){ for(var j=0;j<4;j++) document.getElementById("a14-k"+j).textContent=k[j]; document.getElementById("a14-k4").textContent=good+"/"+cur; document.getElementById("a14-pr").style.width=(cur/C.length*100)+"%"; }
     function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
@@ -785,7 +785,7 @@ code{color:var(--accent)}
       var c=C[cur];
       card.appendChild(el("h4","","Application "+(cur+1)+"/"+C.length+": "+c.n));
       card.appendChild(el("p","",c.i));
-      card.appendChild(el("span","a14-ai "+(c.ai?"a14-yes":"a14-no"),"SI: "+(c.ai?"TASDIQLASH":"REJECT")+" · ishonch "+c.cf+"%"));
+      card.appendChild(el("span","a14-ai "+(c.ai?"a14-yes":"a14-no"),"SI: "+(c.ai?"TASDIQLASH":"REJECT")+" · confidence "+c.cf+"%"));
       var bt=el("div","a14-bt"), ex=el("div","a14-ex"), nx=el("button","a14-nx","Next application →"); nx.type="button";
       B.forEach(function(lbl,j){ var b=el("button","",lbl); b.type="button"; b.onclick=function(){
         bt.querySelectorAll("button").forEach(function(z){ z.disabled=true; });
@@ -816,9 +816,9 @@ code{color:var(--accent)}
   <p style="font-size:.85rem;color:var(--muted)">The company, customers and indicators are hypothetical examples for teaching purposes.</p>
 
   <div class="w-trials" data-title="Trial work: decision logic"><script type="application/json">
-  [{"t":"Ishonch 99%","task":"<p>A warehouse replenishment system (low risk, hundreds of orders a day) recommends “order 20 boxes of flour” with 99% confidence.</p>","predict":{"q":"Which oversight level suits it?","o":["Let the director approve every order","On-the-loop: the system orders by itself, a person monitors the indicators","Switch the system off","Send every order to a committee"],"a":1},"result":"On-the-loop","why":"The cost of error is low, the volume large. Approving each by hand is expensive. A person monitors thresholds (for example, a sharp change) and results."},
-   {"t":"Explanation","task":"<p>Customer: “Why was I refused a loan?” Specialist: “I don’t know, the computer said so.”</p>","predict":{"q":"Which principle was violated?","o":["Transparency and accountability","Speed","Rentabellik","Hech biri"],"a":0},"result":"Transparency and accountability","why":"The reason for a decision affecting a person must be given in understandable language, and a person must answer for the decision. “The computer said” is not an answer."},
-   {"t":"Model eskirdi","task":"<p>The scoring model was trained on 2022 data. Then economic conditions changed: prices, incomes, consumption structure.</p>","predict":{"q":"What measure is needed?","o":["Nothing: a model is trained once","Monitoring: watch the results and regularly re-check/retrain the model","Hide the model","Only raise the confidence threshold"],"a":1},"result":"Monitoring and re-checking","why":"The data distribution changes over time (data drift). A responsible system is a closed loop: result → check → update."}]
+  [{"t":"Confidence 99%","task":"<p>A warehouse replenishment system (low risk, hundreds of orders a day) recommends “order 20 boxes of flour” with 99% confidence.</p>","predict":{"q":"Which oversight level suits it?","o":["Let the director approve every order","On-the-loop: the system orders by itself, a person monitors the indicators","Switch the system off","Send every order to a committee"],"a":1},"result":"On-the-loop","why":"The cost of error is low, the volume large. Approving each by hand is expensive. A person monitors thresholds (for example, a sharp change) and results."},
+   {"t":"Explanation","task":"<p>Customer: “Why was I refused a loan?” Specialist: “I don’t know, the computer said so.”</p>","predict":{"q":"Which principle was violated?","o":["Transparency and accountability","Speed","Profitability","None of them"],"a":0},"result":"Transparency and accountability","why":"The reason for a decision affecting a person must be given in understandable language, and a person must answer for the decision. “The computer said” is not an answer."},
+   {"t":"The model is outdated","task":"<p>The scoring model was trained on 2022 data. Then economic conditions changed: prices, incomes, consumption structure.</p>","predict":{"q":"What measure is needed?","o":["Nothing: a model is trained once","Monitoring: watch the results and regularly re-check/retrain the model","Hide the model","Only raise the confidence threshold"],"a":1},"result":"Monitoring and re-checking","why":"The data distribution changes over time (data drift). A responsible system is a closed loop: result → check → update."}]
   </script></div>
 
   <h3>Independent tasks</h3>
@@ -834,7 +834,7 @@ code{color:var(--accent)}
   <div class="w-quiz" data-title="3. Bias detective" data-desc="Identify the problem in the cases."><script type="application/json">
   [{"q":"Reuters reported in 2018 that Amazon had abandoned an experimental AI tool for screening résumés: it rated résumés containing the word “women’s” lower. What was the main cause?","o":["The model was trained on past years’ résumés, when mostly men were hired: historical bias","There was not enough computing power","The résumés were in English","The model was too small"],"a":0,"e":"The model learns past decisions as the “correct answer” and repeats the inequality in them."},
    {"q":"The “gender” column was removed from a scoring model, but women’s applications are still rejected more often. The likely cause?","o":["Proxy variables (for example, type of job, career breaks) are standing in for gender","The model works correctly, there is no problem","The database has been wiped","Women apply less often"],"a":0,"e":"Results must be measured by group and proxies analysed."},
-   {"q":"A specialist agreed with AI on 199 of 200 applications; a check showed that 12 of them had clear signs of error. What phenomenon is this?","o":["Automation bias","Algorithmic transparency","Masshtablash qonuni","The data wall"],"a":0,"e":"The person trusted AI too much and ignored contradicting signs. Remedy: spot checks, requiring a “why I agreed” note, training."}]
+   {"q":"A specialist agreed with AI on 199 of 200 applications; a check showed that 12 of them had clear signs of error. What phenomenon is this?","o":["Automation bias","Algorithmic transparency","Scaling law","The data wall"],"a":0,"e":"The person trusted AI too much and ignored contradicting signs. Remedy: spot checks, requiring a “why I agreed” note, training."}]
   </script></div>
 
   <div class="w-match" data-title="4. RACI: who is responsible for what?" data-desc="Match each role in the “MikroKredit+” decision system with a RACI letter."><script type="application/json">
@@ -863,7 +863,7 @@ code{color:var(--accent)}
   <script>
   (function(){
     var root=document.getElementById("a14-mx"); if(!root) return;
-    var K=[["Speed",[9,7,3]],["Low expense",[9,6,3]],["Accuracy",[7,8,6]],["Fairness and legal safety",[3,8,7]],["Mijoz ishonchi",[4,8,7]]];
+    var K=[["Speed",[9,7,3]],["Low expense",[9,6,3]],["Accuracy",[7,8,6]],["Fairness and legal safety",[3,8,7]],["Customer trust",[4,8,7]]];
     var w=[20,20,20,20,20], tb=document.getElementById("a14-mb"), ins=[];
     K.forEach(function(c,i){
       var tr=document.createElement("tr"), a=document.createElement("td"); a.textContent=c[0]; tr.appendChild(a);
@@ -889,7 +889,7 @@ code{color:var(--accent)}
   </script>
   <div class="w-quiz" data-title="5. Questions on the matrix" data-desc="Set the weights in the matrix above and answer."><script type="application/json">
   [{"q":"With equal weights (20% each), which option wins and what is its score?","o":["B — 7,40","A — 6,40","C — 5,20","A and B are tied"],"a":0,"e":"B: (7+6+8+8+8)/5 = 7,40; A: 6,40; C: 5,20."},
-   {"q":"Weights: speed 40%, cost 40%, accuracy 20%, the rest 0%. Which wins?","o":["A: full automation (8.60)","B — 6,80","C — 3,60","Hech biri"],"a":0,"e":"A: 0.4·9 + 0.4·9 + 0.2·7 = 8.60. Lesson: if the fairness and trust criteria are left out, automation “wins” artificially."},
+   {"q":"Weights: speed 40%, cost 40%, accuracy 20%, the rest 0%. Which wins?","o":["A: full automation (8.60)","B — 6,80","C — 3,60","None of them"],"a":0,"e":"A: 0.4·9 + 0.4·9 + 0.2·7 = 8.60. Lesson: if the fairness and trust criteria are left out, automation “wins” artificially."},
    {"q":"What general conclusion follows from this matrix?","o":["The outcome depends on who chooses the criteria and weights, and how: that is also a responsible choice","The matrix always chooses automation","Weights do not affect the result","Only cost matters"],"a":0,"e":"Stakeholders (customer, regulator, staff) should take part in choosing the criteria."}]
   </script></div>
 
@@ -955,7 +955,7 @@ code{color:var(--accent)}
         ["Fairness oversight",[["No separate oversight",0,"Bias goes unnoticed."],["Every quarter the shares passing to the next stage are audited by group",15,""],["Checked only when a complaint arrives",5,"A reactive approach: most candidates do not complain."]]],
         ["Transparency for candidates",[["Candidates are told nothing about the use of AI",0,"A problem of trust and legality."],["Candidates are informed of AI’s involvement, the main criteria and the right to request a review",15,""],["It is recorded only in internal documents",5,"The candidate cannot exercise their right."]]],
         ["Javobgarlik",[["If there is an error, the AI supplier answers for it",0,"The decision owner is still “Vodiy Savdo”; responsibility cannot be “passed” outside."],["RACI: HR director A, HR specialist R, IT and lawyer C, candidate I",15,""],["Not clearly defined, depends on the situation",0,"If an error happens, no one can be found responsible."]]],
-        ["KPIs and monitoring",[["Hiring speed only",3,"Fast, but quality and fairness are not measured."],["Speed + 6-month performance of hires + fairness indicator by group + complaints",15,""],["Monitoring rejalashtirilmagan",0,"The model becomes outdated and errors accumulate."]]]
+        ["KPIs and monitoring",[["Hiring speed only",3,"Fast, but quality and fairness are not measured."],["Speed + 6-month performance of hires + fairness indicator by group + complaints",15,""],["No monitoring planned",0,"The model becomes outdated and errors accumulate."]]]
       ];
       var Q=[
         ["Investor: “If there is bias in the historical data, what does the model do?”",["It repeats it and may even amplify it","It corrects it automatically","It has no effect at all","Only its speed drops"],0],
@@ -980,7 +980,7 @@ code{color:var(--accent)}
         if(miss){ res.style.background="rgba(245,158,11,.14)"; res.appendChild(el("b","","All "+(D.length+Q.length)+" question(s) to answer (unanswered: "+miss+").")); return; }
         var tot=Math.round(ds/2)+qs;
         res.style.background=tot>=80?"rgba(16,185,129,.14)":tot>=60?"rgba(245,158,11,.14)":"rgba(239,68,68,.12)";
-        res.appendChild(el("b","",(tot>=80?"🏆 Loyiha moliyalashtirildi! ":tot>=60?"🟡 Revise it and present it at the next meeting. ":"🔴 The project was rejected. ")+"Jami: "+tot+"/100 (design "+Math.round(ds/2)+"/50, savollar "+qs+"/50)"));
+        res.appendChild(el("b","",(tot>=80?"🏆 Project funded! ":tot>=60?"🟡 Revise it and present it at the next meeting. ":"🔴 The project was rejected. ")+"Jami: "+tot+"/100 (design "+Math.round(ds/2)+"/50, savollar "+qs+"/50)"));
         var u=el("ul"); (fb.length?fb:["Committee: “The system is fast, fair and controllable. Responsibility is clear. We support it.”"]).forEach(function(t){ u.appendChild(el("li","",t)); }); res.appendChild(u);
       };
     })();
@@ -1000,10 +1000,10 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"Which case is human-in-the-loop best suited to?","o":["High-risk decisions such as lending or hiring","Spam filter","Mahsulot tavsiyasi","Music playlist"],"a":0,"e":"Decisions affecting people’s lives are approved by a person."},
+  [{"q":"Which case is human-in-the-loop best suited to?","o":["High-risk decisions such as lending or hiring","Spam filter","Product recommendation","Music playlist"],"a":0,"e":"Decisions affecting people’s lives are approved by a person."},
    {"q":"AI approved with 95% confidence, but the application shows signs of fraud. The right action?","o":["Send it to an expert","Immediate approval","Delete the application","Confidence is 95%: no need to check"],"a":0,"e":"A confidence percentage does not cancel contradicting signs; otherwise it is automation bias."},
-   {"q":"What does “A” mean in a RACI matrix?","o":["The one ultimately accountable (Accountable)","Bajaruvchi","Maslahatchi","Informed"],"a":0,"e":"Each decision must have one clearly identified person with ultimate accountability."},
-   {"q":"Which is an example of a proxy variable?","o":["Address or type of job that has “taken” the place of gender in a credit model","Kredit summasi","Loan term","Interest rate"],"a":0,"e":"A proxy is another attribute strongly associated with a forbidden one."},
+   {"q":"What does “A” mean in a RACI matrix?","o":["The one ultimately accountable (Accountable)","Executor","Consultant","Informed"],"a":0,"e":"Each decision must have one clearly identified person with ultimate accountability."},
+   {"q":"Which is an example of a proxy variable?","o":["Address or type of job that has “taken” the place of gender in a credit model","Loan amount","Loan term","Interest rate"],"a":0,"e":"A proxy is another attribute strongly associated with a forbidden one."},
    {"q":"Which line gives the fuller set of KPIs for a responsible decision system?","o":["Speed, cost, error rate, fairness by group, complaints","Speed only","Profit only","Number of employees only"],"a":0,"e":"A balance of efficiency, quality and fairness."}]
   </script></div>
 </section>
@@ -1253,7 +1253,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

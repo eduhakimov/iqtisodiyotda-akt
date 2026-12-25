@@ -666,7 +666,7 @@ code{color:var(--accent)}
    {"t":"IaaS (Infrastructure as a Service)","d":"Infrastructure as a service: virtual servers, disks and network are rented; the client manages the OS and software."},
    {"t":"PaaS (Platform as a Service)","d":"Platform as a service: a ready environment for developers (OS, database, deployment tools) — only the application code and data belong to the client."},
    {"t":"SaaS (Software as a Service)","d":"Software as a service: using a ready application through a browser or mobile app by subscription (Google Docs, Microsoft 365, online accounting)."},
-   {"t":"Virtualizatsiya","d":"The technology of running several independent “virtual machines” on one physical server. The technical basis of the cloud."},
+   {"t":"Virtualisation","d":"The technology of running several independent “virtual machines” on one physical server. The technical basis of the cloud."},
    {"t":"CAPEX and OPEX","d":"CAPEX is capital expenditure (a one-off purchase of equipment), OPEX is operating expenditure (monthly rent, subscription). The cloud turns CAPEX into OPEX."},
    {"t":"Scalability","d":"The ability to quickly add resources when the load grows and reduce them when it falls."},
    {"t":"Shared responsibility model","d":"Cloud security is divided between the provider and the client: the provider handles security “of the cloud”, the client the security of data and access rights “in the cloud”."}
@@ -833,7 +833,7 @@ code{color:var(--accent)}
     var st=w.querySelector('.m05-st');
     function show(m){
       w.querySelectorAll('.m05-tabs button').forEach(function(b){b.classList.toggle('on',+b.dataset.m===m);});
-      st.innerHTML=L.map(function(t,i){var mj=i<chegara[m]; return '<div class="m05-l '+(mj?'mj':'pr')+'">'+t+'<span>'+(mj?'👤 Mijoz':'☁ Provider')+'</span></div>';}).join('');
+      st.innerHTML=L.map(function(t,i){var mj=i<chegara[m]; return '<div class="m05-l '+(mj?'mj':'pr')+'">'+t+'<span>'+(mj?'👤 Customer':'☁ Provider')+'</span></div>';}).join('');
       w.querySelector('.m05-izoh').innerHTML=iz[m];
     }
     w.querySelectorAll('.m05-tabs button').forEach(function(b){b.addEventListener('click',function(){show(+b.dataset.m);});});
@@ -932,9 +932,9 @@ code{color:var(--accent)}
 
   <h3>Three pillars: confidentiality, integrity, availability</h3>
   <div class="grid c3">
-    <div class="feature"><div class="ic">C from</div><h4>Confidentiality</h4><p>Data is seen only by those with permission: encryption, access control.</p></div>
-    <div class="feature"><div class="ic">I to</div><h4>Integrity</h4><p>Data is not changed without permission: versions, logs, EDS.</p></div>
-    <div class="feature"><div class="ic">The</div><h4>Availability</h4><p>It works when needed: backups, SLA, redundant systems.</p></div>
+    <div class="feature"><div class="ic">C</div><h4>Confidentiality</h4><p>Data is seen only by those with permission: encryption, access control.</p></div>
+    <div class="feature"><div class="ic">I</div><h4>Integrity</h4><p>Data is not changed without permission: versions, logs, EDS.</p></div>
+    <div class="feature"><div class="ic">A</div><h4>Availability</h4><p>It works when needed: backups, SLA, redundant systems.</p></div>
   </div>
   <p>This trio (the CIA triad) is studied in detail in lecture 7; here we apply it from the cloud point of view.</p>
 
@@ -975,7 +975,7 @@ code{color:var(--accent)}
       i++;
       if(i>=D.length){ done=true; w.querySelector('.m05-p i').style.width='100%'; w.querySelector('.m05-n').textContent='Total: '+ok+' / '+D.length;
         w.querySelector('.m05-q').innerHTML='🎯 Result: <b>'+ok+' / '+D.length+'</b>. Conclusion: even with SaaS, <b>passwords, rights and sharing</b> are the company’s own responsibility.';
-        if(window.KG&&window.KG.setScore) window.KG.setScore('m05-who',ok,D.length,'Kim javobgar?'); }
+        if(window.KG&&window.KG.setScore) window.KG.setScore('m05-who',ok,D.length,'Who is responsible?'); }
       else setTimeout(show,900);
     });});
     show();
@@ -1021,7 +1021,7 @@ code{color:var(--accent)}
     <div><span class="e">🏦</span><b>Bank</b>Hybrid: account data in the private part, mobile app services in the public part.</div>
   </div>
   <div class="w-match" data-title="Term and definition"><script type="application/json">
-  [["IaaS","Renting virtual servers and disks"],["PaaS","A ready platform for developers"],["SaaS","Subscription to ready software in the browser"],["TCO","Total cost of ownership over the whole period"],["SLA","Service level agreement"],["Elastiklik","Quickly changing resources according to load"]]
+  [["IaaS","Renting virtual servers and disks"],["PaaS","A ready platform for developers"],["SaaS","Subscription to ready software in the browser"],["TCO","Total cost of ownership over the whole period"],["SLA","Service level agreement"],["Elasticity","Quickly changing resources according to load"]]
   </script></div>
   <div class="w-tf" data-title="True or false?"><script type="application/json">
   [{"s":"In the SaaS model, managing user rights is the provider’s responsibility.","a":false,"e":"Deciding who gets which rights is always the client’s job."},
@@ -1041,10 +1041,10 @@ code{color:var(--accent)}
    {"q":"The client manages only the application code and data; the OS and DBMS are with the provider. Which model is this?","o":["PaaS","IaaS","SaaS","On-premise"],"a":0,"e":"Platform as a service — PaaS."},
    {"q":"Which service model is Microsoft 365 or Google Workspace an example of?","o":["SaaS","IaaS","PaaS","Private cloud"],"a":0,"e":"Ready office software by subscription — SaaS."},
    {"q":"Confidential data are processed in the private part and load peaks in the public part. Which deployment model is this?","o":["Hybrid cloud","Community cloud","Public cloud","Private cloud"],"a":0,"e":"Integration of private and public clouds is hybrid."},
-   {"q":"What is the client responsible for in the shared responsibility model?","o":["Accounts, passwords, access rights and their own data","Guarding the data centre","Replacing disks in the servers","Zaxira generatorlarga"],"a":0,"e":"The client handles security “in the cloud”; the provider, security “of the cloud”."},
+   {"q":"What is the client responsible for in the shared responsibility model?","o":["Accounts, passwords, access rights and their own data","Guarding the data centre","Replacing disks in the servers","To the backup generators"],"a":0,"e":"The client handles security “in the cloud”; the provider, security “of the cloud”."},
    {"q":"Which is the most effective first measure against a takeover of a cloud account?","o":["Turning on two-factor authentication","Lowering the monitor brightness","Naming files in capital letters","Increasing internet speed"],"a":0,"e":"2FA protects the account even if the password is stolen."},
    {"q":"What is the main advantage of online accounting (SaaS) over a locally installed program?","o":["No installation needed, access from anywhere and automatic updates","The Internet is not needed at all","The data stay on only one computer","It never requires payment"],"a":0,"e":"The main conveniences of SaaS: no installation, remote access, updates by the provider."},
-   {"q":"What does an SLA document define?","o":["The quality and availability level of the service and the obligations in case of failures","Employees’ working hours","Soliq stavkalarini","The computer’s colour"],"a":0,"e":"Service Level Agreement — an agreement on the level of service."}]
+   {"q":"What does an SLA document define?","o":["The quality and availability level of the service and the obligations in case of failures","Employees’ working hours","Tax rates","The computer’s colour"],"a":0,"e":"Service Level Agreement — an agreement on the level of service."}]
   </script></div>
 </section>
 
@@ -1297,7 +1297,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

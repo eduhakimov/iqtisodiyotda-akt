@@ -660,7 +660,7 @@ code{color:var(--accent)}
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"信息流","d":"流程中信息由谁传给谁、以何种形式、在何时传递：订单 → 仓库 → 收银台 → 会计。"},
-   {"t":"Biznes-jarayon","d":"通向结果的一系列连续活动：采购、生产、销售、报告。"},
+   {"t":"业务流程","d":"通向结果的一系列连续活动：采购、生产、销售、报告。"},
    {"t":"数字化成熟度","d":"组织使用数字技术的程度：涵盖核算、数据、通信、销售、支付和安全。"},
    {"t":"非现金支付占比","d":"非现金支付金额占总收入的百分比——衡量支付数字化的简单指标。"},
    {"t":"ROI（投资回报率）","d":"投资回报率：<code>（利润 − 成本）/ 成本 × 100%</code>。"},
@@ -745,10 +745,10 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('a01-audit'); if(!w) return;
     var A=[
-      ['Hisob-kitob',['记账本和计算器','简单的电子表格','表格加公式，定期使用','会计或收银软件','集成系统（ERP）']],
+      ['结算',['记账本和计算器','简单的电子表格','表格加公式，定期使用','会计或收银软件','集成系统（ERP）']],
       ['数据',['几乎没有记录','杂乱的文件','客户和商品在同一张表中','数据库 / CRM','用于分析和预测']],
-      ['通信与网络',['只有电话','mobil Internet','办公室 Wi‑Fi、邮件、即时通讯','局域网加云端协作','VPN、备用线路、分支机构网络']],
-      ['Savdo kanallari',['仅线下','在社交媒体发布信息','通过 Telegram 机器人或网站下单','电商平台 / 网店','全渠道销售']],
+      ['通信与网络',['只有电话','移动互联网','办公室 Wi‑Fi、邮件、即时通讯','局域网加云端协作','VPN、备用线路、分支机构网络']],
+      ['销售渠道',['仅线下','在社交媒体发布信息','通过 Telegram 机器人或网站下单','电商平台 / 网店','全渠道销售']],
       ['付款',['仅收现金','偶尔刷卡','刷卡和扫码支付','以非现金为主，联网收银机','完全数字化，自动记账']],
       ['安全',['没有防护','简单密码','杀毒软件、独立账户','双重验证、备份、员工经过培训','安全策略与定期审计']]
     ];
@@ -781,7 +781,7 @@ code{color:var(--accent)}
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="先说出结果"><script type="application/json">
-  [{"t":"危险的失衡","task":"<p>在雷达图中选择“电商平台卖家”档案，然后把<b>安全</b>降到 1。</p>","predict":{"q":"建议会针对什么？","o":["Hisob-kitobga","针对安全，并给出警告","Savdo kanallariga","建议保持不变"],"a":1},"result":"会出现带 ⚠ 标记的安全建议。","why":"在线上销售和支付发达而防护薄弱的地方，账户被盗或诈骗可能让整个生意停摆。"},
+  [{"t":"危险的失衡","task":"<p>在雷达图中选择“电商平台卖家”档案，然后把<b>安全</b>降到 1。</p>","predict":{"q":"建议会针对什么？","o":["核算","针对安全，并给出警告","投向销售渠道","建议保持不变"],"a":1},"result":"会出现带 ⚠ 标记的安全建议。","why":"在线上销售和支付发达而防护薄弱的地方，账户被盗或诈骗可能让整个生意停摆。"},
    {"t":"非现金占比","task":"<p>当日收入：现金30万苏姆，非现金20万苏姆。</p>","predict":{"q":"非现金占百分之几？","o":["66,7%","40%","20%","50%"],"a":1},"result":"40%","why":"200 / (300 + 200) × 100% = 40%。分母是总收入，而不是现金金额！"},
    {"t":"ROI 的符号","task":"<p>软件投入2000万苏姆，一年带来1800万苏姆额外利润。</p>","predict":{"q":"一年的ROI是多少？","o":["+10%","−10%","90%","−2%"],"a":1},"result":"−10%","why":"(18 − 20) / 20 × 100% = −10%。一年内没有收回，但如果第二年利润持续，就能收回。因此还要计算回收期。"}]
   </script></div>
@@ -796,15 +796,15 @@ code{color:var(--accent)}
   </script></div>
 
   <div class="w-match" data-title="2. 信息系统的组成部分及实例"><script type="application/json">
-  [["硬件","POS 终端和条码扫描器"],["软件","收银与会计软件"],["数据库","商品价格表"],["Telekommunikatsiya","商店的 Wi‑Fi 和互联网线路"],["人员","收银员、仓库管理员、会计"],["Jarayonlar","“每天21:00结账并发送报告”的规定"]]
+  [["硬件","POS 终端和条码扫描器"],["软件","收银与会计软件"],["数据库","商品价格表"],["电信","商店的 Wi‑Fi 和互联网线路"],["人员","收银员、仓库管理员、会计"],["流程","“每天21:00结账并发送报告”的规定"]]
   </script></div>
 
   <div class="w-quiz" data-title="3. 属于哪个层次？"><script type="application/json">
-  [{"q":"图书馆把纸质卡片目录搬进了 Excel 表格。","o":["Raqamlashtirish","Raqamlashuv","数字化转型","Hech biri"],"a":0,"e":"只是信息的形式变成了数字形式。"},
-   {"q":"商店收银机自动记录销售、扣减库存，并在营业结束时发送报告。","o":["Raqamlashuv","Raqamlashtirish","数字化转型","Hech biri"],"a":0,"e":"现有流程实现了自动化。"},
-   {"q":"一家书店不再卖书，转型为按月订阅的有声书平台。","o":["数字化转型","Raqamlashuv","Raqamlashtirish","Hech biri"],"a":0,"e":"商业模式和收入来源发生了变化。"},
-   {"q":"医院用电子排队系统取代纸质排队，流程却照旧。","o":["Raqamlashuv","数字化转型","Raqamlashtirish","Hech biri"],"a":0,"e":"流程保持不变，但用数字工具实现了自动化。"},
-   {"q":"保险公司扫描旧保单，建立了 PDF 档案库。","o":["Raqamlashtirish","Raqamlashuv","数字化转型","Hech biri"],"a":0,"e":"改变的只是形式。"}]
+  [{"q":"图书馆把纸质卡片目录搬进了 Excel 表格。","o":["数字化","数字化","数字化转型","以上都不是"],"a":0,"e":"只是信息的形式变成了数字形式。"},
+   {"q":"商店收银机自动记录销售、扣减库存，并在营业结束时发送报告。","o":["数字化","数字化","数字化转型","以上都不是"],"a":0,"e":"现有流程实现了自动化。"},
+   {"q":"一家书店不再卖书，转型为按月订阅的有声书平台。","o":["数字化转型","数字化","数字化","以上都不是"],"a":0,"e":"商业模式和收入来源发生了变化。"},
+   {"q":"医院用电子排队系统取代纸质排队，流程却照旧。","o":["数字化","数字化转型","数字化","以上都不是"],"a":0,"e":"流程保持不变，但用数字工具实现了自动化。"},
+   {"q":"保险公司扫描旧保单，建立了 PDF 档案库。","o":["数字化","数字化","数字化转型","以上都不是"],"a":0,"e":"改变的只是形式。"}]
   </script></div>
 
   <div class="w-order" data-title="4. 数字化项目的阶段" data-desc="将小企业数字化项目的步骤按正确顺序排列。"><script type="application/json">
@@ -817,7 +817,7 @@ naqd = int(input())
 naqdsiz = int(input())
 # ulushni hisoblang
   </script>
-  <script type="application/json" class="testlar">[{"in":"300000\n200000","out":"Naqdsiz ulush: 40.0%"},{"in":"30000\n50000","out":"Naqdsiz ulush: 62.5%"},{"in":"1\n2","out":"Naqdsiz ulush: 66.7%"},{"in":"0\n100","out":"Naqdsiz ulush: 100.0%"},{"in":"0\n0","out":"Ma’lumot yo‘q","nom":"bo‘sh kun"}]</script>
+  <script type="application/json" class="testlar">[{"in":"300000\n200000","out":"Naqdsiz ulush: 40.0%"},{"in":"30000\n50000","out":"Naqdsiz ulush: 62.5%"},{"in":"1\n2","out":"Naqdsiz ulush: 66.7%"},{"in":"0\n100","out":"Naqdsiz ulush: 100.0%"},{"in":"0\n0","out":"Ma’lumot yo‘q","nom":"空白的一天"}]</script>
   <script type="text/plain" class="yechim">
 naqd = int(input())
 naqdsiz = int(input())
@@ -833,7 +833,7 @@ else:
 investitsiya = int(input())
 foyda = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"20000000\n26000000","out":"ROI: 30.0%\nLoyiha bir yilda o‘zini oqlaydi"},{"in":"50000000\n40000000","out":"ROI: -20.0%\nBir yilda o‘zini oqlamaydi"},{"in":"10\n10","out":"ROI: 0.0%\nLoyiha bir yilda o‘zini oqlaydi","nom":"chegara: ROI = 0"},{"in":"3000000\n3500000","out":"ROI: 16.7%\nLoyiha bir yilda o‘zini oqlaydi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"20000000\n26000000","out":"ROI: 30.0%\nLoyiha bir yilda o‘zini oqlaydi"},{"in":"50000000\n40000000","out":"ROI: -20.0%\nBir yilda o‘zini oqlamaydi"},{"in":"10\n10","out":"ROI: 0.0%\nLoyiha bir yilda o‘zini oqlaydi","nom":"边界值：ROI = 0"},{"in":"3000000\n3500000","out":"ROI: 16.7%\nLoyiha bir yilda o‘zini oqlaydi"}]</script>
   <script type="text/plain" class="yechim">
 investitsiya = int(input())
 foyda = int(input())
@@ -851,7 +851,7 @@ import math
 investitsiya = int(input())
 tejash = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"12000000\n1500000","out":"Qoplash muddati: 8 oy"},{"in":"10000000\n3000000","out":"Qoplash muddati: 4 oy","nom":"3,33 → 4"},{"in":"9\n3","out":"Qoplash muddati: 3 oy"},{"in":"5000000\n0","out":"Qoplanmaydi"},{"in":"5000000\n-200","out":"Qoplanmaydi","nom":"manfiy tejash"}]</script>
+  <script type="application/json" class="testlar">[{"in":"12000000\n1500000","out":"Qoplash muddati: 8 oy"},{"in":"10000000\n3000000","out":"Qoplash muddati: 4 oy","nom":"3,33 → 4"},{"in":"9\n3","out":"Qoplash muddati: 3 oy"},{"in":"5000000\n0","out":"Qoplanmaydi"},{"in":"5000000\n-200","out":"Qoplanmaydi","nom":"节省额为负"}]</script>
   <script type="text/plain" class="yechim">
 import math
 investitsiya = int(input())
@@ -887,7 +887,7 @@ else:
   <h2>Boss level</h2>
   <div class="boss">
     <h3>Boss level：有限预算下的数字化方案</h3>
-    <p>企业为数字化拨出<b>B百万苏姆</b>。代码中给出7个方案：名称、价格（百万）和专家打出的<b>效益分</b>。规则（贪心算法）：按<code>samara / narx</code>比从高到低依次考察各方案（比值相同则便宜的优先）。如果方案能放进剩余预算就选上，否则跳过。<span class="xp">+60 XP</span></p>
+    <p>企业为数字化拨出<b>B百万苏姆</b>。代码中给出7个方案：名称、价格（百万）和专家打出的<b>效益分</b>。规则（贪心算法）：按<code>效益 / 价格</code>比从高到低依次考察各方案（比值相同则便宜的优先）。如果方案能放进剩余预算就选上，否则跳过。<span class="xp">+60 XP</span></p>
     <p>输出：每个选中的方案输出<code>+ Nomi (N mln)</code>；如果一个都没选中，输出<code>Hech narsa tanlanmadi</code>；最后输出<code>Jami: X mln, qoldiq: Y mln</code>。</p>
     <div class="w-py" id="py-4" data-title="数字化预算" data-stdin="15" data-rows="16">
     <script type="text/plain" class="kod">
@@ -903,7 +903,7 @@ yechimlar = [
 ]
 # 1) saralang  2) byudjetga sig‘ganlarini tanlang  3) natijani chiqaring
     </script>
-    <script type="application/json" class="testlar">[{"in":"15","out":"+ Elektron jadval va o‘qitish (2 mln)\n+ Bulutli hujjatlar (3 mln)\n+ Xavfsizlik paketi (5 mln)\n+ Telegram-bot buyurtma (4 mln)\nJami: 14 mln, qoldiq: 1 mln","nom":"B = 15"},{"in":"25","out":"+ Elektron jadval va o‘qitish (2 mln)\n+ Bulutli hujjatlar (3 mln)\n+ Xavfsizlik paketi (5 mln)\n+ Telegram-bot buyurtma (4 mln)\n+ Onlayn-kassa (6 mln)\nJami: 20 mln, qoldiq: 5 mln","nom":"B = 25 (teng nisbat)"},{"in":"1","out":"Hech narsa tanlanmadi\nJami: 0 mln, qoldiq: 1 mln","nom":"B = 1"},{"in":"50","out":"+ Elektron jadval va o‘qitish (2 mln)\n+ Bulutli hujjatlar (3 mln)\n+ Xavfsizlik paketi (5 mln)\n+ Telegram-bot buyurtma (4 mln)\n+ Onlayn-kassa (6 mln)\n+ CRM tizimi (10 mln)\n+ SI-prognoz moduli (12 mln)\nJami: 42 mln, qoldiq: 8 mln","nom":"B = 50"}]</script>
+    <script type="application/json" class="testlar">[{"in":"15","out":"+ Elektron jadval va o‘qitish (2 mln)\n+ Bulutli hujjatlar (3 mln)\n+ Xavfsizlik paketi (5 mln)\n+ Telegram-bot buyurtma (4 mln)\nJami: 14 mln, qoldiq: 1 mln","nom":"B = 15"},{"in":"25","out":"+ Elektron jadval va o‘qitish (2 mln)\n+ Bulutli hujjatlar (3 mln)\n+ Xavfsizlik paketi (5 mln)\n+ Telegram-bot buyurtma (4 mln)\n+ Onlayn-kassa (6 mln)\nJami: 20 mln, qoldiq: 5 mln","nom":"B = 25（比值相等）"},{"in":"1","out":"Hech narsa tanlanmadi\nJami: 0 mln, qoldiq: 1 mln","nom":"B = 1"},{"in":"50","out":"+ Elektron jadval va o‘qitish (2 mln)\n+ Bulutli hujjatlar (3 mln)\n+ Xavfsizlik paketi (5 mln)\n+ Telegram-bot buyurtma (4 mln)\n+ Onlayn-kassa (6 mln)\n+ CRM tizimi (10 mln)\n+ SI-prognoz moduli (12 mln)\nJami: 42 mln, qoldiq: 8 mln","nom":"B = 50"}]</script>
     <script type="text/plain" class="yechim">
 B = int(input())
 yechimlar = [
@@ -938,7 +938,7 @@ print(f"Jami: {jami} mln, qoldiq: {qoldiq} mln")
    {"q":"现金60万苏姆，非现金40万苏姆。非现金占比是多少？","o":["40%","66,7%","60%","150%"],"a":0,"e":"400 / 1000 × 100% = 40%."},
    {"q":"投资1000万，一年额外利润1200万。ROI是多少？","o":["20%","120%","−20%","2%"],"a":0,"e":"(12 − 10) / 10 × 100% = 20%."},
    {"q":"投资700万，每月节省200万。回收期是多久？","o":["4 oy","3 oy","3,5 oy","14 oy"],"a":0,"e":"7 / 2 = 3.5 → 向上取整为 4 个整月。"},
-   {"q":"“收银员每天21:00结账并发送报告”——这属于信息系统的哪个组成部分？","o":["流程（规则）","硬件","数据库","Telekommunikatsiya"],"a":0,"e":"谁在什么时候该做什么——这就是流程（procedure）。"}]
+   {"q":"“收银员每天21:00结账并发送报告”——这属于信息系统的哪个组成部分？","o":["流程（规则）","硬件","数据库","电信"],"a":0,"e":"谁在什么时候该做什么——这就是流程（procedure）。"}]
   </script></div>
 </section>
 
@@ -1180,7 +1180,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

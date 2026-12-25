@@ -663,10 +663,10 @@ code{color:var(--accent)}
    {"t":"云计算（cloud computing）","d":"通过互联网按需提供计算资源（服务器、存储、网络、软件），并按实际使用量计费的模式。"},
    {"t":"云服务提供商（cloud provider）","d":"拥有数据中心并将其资源作为服务出租给客户的公司。"},
    {"t":"数据中心（data center）","d":"安置数千台服务器、存储系统、备用电源和冷却系统的专用建筑。"},
-   {"t":"IaaS (Infrastructure as a Service)","d":"基础设施即服务：租用虚拟服务器、磁盘和网络；操作系统和软件由客户自行管理。"},
-   {"t":"PaaS (Platform as a Service)","d":"平台即服务：为开发者提供现成环境（操作系统、数据库、部署工具）——客户只需负责应用代码和数据。"},
-   {"t":"SaaS (Software as a Service)","d":"软件即服务：按订阅方式通过浏览器或手机应用使用现成软件（Google Docs、Microsoft 365、在线会计）。"},
-   {"t":"Virtualizatsiya","d":"在一台物理服务器上运行多个独立“虚拟机”的技术。它是云的技术基础。"},
+   {"t":"基础设施即服务（IaaS，Infrastructure as a Service）","d":"基础设施即服务：租用虚拟服务器、磁盘和网络；操作系统和软件由客户自行管理。"},
+   {"t":"平台即服务（PaaS，Platform as a Service）","d":"平台即服务：为开发者提供现成环境（操作系统、数据库、部署工具）——客户只需负责应用代码和数据。"},
+   {"t":"软件即服务（SaaS，Software as a Service）","d":"软件即服务：按订阅方式通过浏览器或手机应用使用现成软件（Google Docs、Microsoft 365、在线会计）。"},
+   {"t":"虚拟化","d":"在一台物理服务器上运行多个独立“虚拟机”的技术。它是云的技术基础。"},
    {"t":"CAPEX与OPEX","d":"CAPEX是资本支出（一次性购置设备），OPEX是运营支出（月租、订阅费）。云把CAPEX变为OPEX。"},
    {"t":"可扩展性（scalability）","d":"负载上升时快速增加资源、负载下降时缩减资源的能力。"},
    {"t":"责任共担模型（shared responsibility）","d":"云安全由服务商和客户分担：服务商负责“云本身”的安全，客户负责“云中”数据和访问权限的安全。"}
@@ -833,7 +833,7 @@ code{color:var(--accent)}
     var st=w.querySelector('.m05-st');
     function show(m){
       w.querySelectorAll('.m05-tabs button').forEach(function(b){b.classList.toggle('on',+b.dataset.m===m);});
-      st.innerHTML=L.map(function(t,i){var mj=i<chegara[m]; return '<div class="m05-l '+(mj?'mj':'pr')+'">'+t+'<span>'+(mj?'👤 Mijoz':'☁ 服务商')+'</span></div>';}).join('');
+      st.innerHTML=L.map(function(t,i){var mj=i<chegara[m]; return '<div class="m05-l '+(mj?'mj':'pr')+'">'+t+'<span>'+(mj?'👤 客户':'☁ 服务商')+'</span></div>';}).join('');
       w.querySelector('.m05-izoh').innerHTML=iz[m];
     }
     w.querySelectorAll('.m05-tabs button').forEach(function(b){b.addEventListener('click',function(){show(+b.dataset.m);});});
@@ -856,7 +856,7 @@ code{color:var(--accent)}
   </script></div>
 
   <div class="w-quiz" data-title="属于哪种服务模式？"><script type="application/json">
-  [{"q":"一家小餐馆老板订阅了在浏览器中运行的现成在线会计软件。这是哪种模式？","o":["SaaS","IaaS","PaaS","On-premise"],"a":0,"e":"按订阅使用现成软件——SaaS。"},
+  [{"q":"一家小餐馆老板订阅了在浏览器中运行的现成在线会计软件。这是哪种模式？","o":["SaaS","IaaS","PaaS","本地部署（On-premise）"],"a":0,"e":"按订阅使用现成软件——SaaS。"},
    {"q":"银行IT部门向服务商租用虚拟服务器，并在上面安装自己的操作系统和软件。这是哪种模式？","o":["IaaS","SaaS","PaaS","社区云"],"a":0,"e":"租用基础设施，操作系统和软件由客户管理——IaaS。"},
    {"q":"初创公司开发者只上传应用代码；服务器、操作系统和数据库的更新由服务商负责。这是哪种模式？","o":["PaaS","IaaS","SaaS","私有云"],"a":0,"e":"在现成平台上只运行自己的应用——PaaS。"}]
   </script></div>
@@ -932,9 +932,9 @@ code{color:var(--accent)}
 
   <h3>三大支柱：机密性、完整性、可用性</h3>
   <div class="grid c3">
-    <div class="feature"><div class="ic">C 类型</div><h4>机密性</h4><p>只有获得授权者能看到数据：加密、访问控制。</p></div>
-    <div class="feature"><div class="ic">第一个</div><h4>完整性</h4><p>数据不会被擅自修改：版本、日志、电子数字签名。</p></div>
-    <div class="feature"><div class="ic">一个</div><h4>是否有货</h4><p>需要时能正常运行：备份、SLA、冗余系统。</p></div>
+    <div class="feature"><div class="ic">C</div><h4>机密性</h4><p>只有获得授权者能看到数据：加密、访问控制。</p></div>
+    <div class="feature"><div class="ic">I</div><h4>完整性</h4><p>数据不会被擅自修改：版本、日志、电子数字签名。</p></div>
+    <div class="feature"><div class="ic">A</div><h4>是否有货</h4><p>需要时能正常运行：备份、SLA、冗余系统。</p></div>
   </div>
   <p>这三要素（英文称 CIA triad）将在第7讲详细学习；这里我们从云的角度加以运用。</p>
 
@@ -975,7 +975,7 @@ code{color:var(--accent)}
       i++;
       if(i>=D.length){ done=true; w.querySelector('.m05-p i').style.width='100%'; w.querySelector('.m05-n').textContent='总计： '+ok+' / '+D.length;
         w.querySelector('.m05-q').innerHTML='🎯 结果：<b>'+ok+' / '+D.length+'</b>。结论：即使是SaaS，<b>密码、权限和共享</b>也是企业自己的责任。';
-        if(window.KG&&window.KG.setScore) window.KG.setScore('m05-who',ok,D.length,'Kim javobgar?'); }
+        if(window.KG&&window.KG.setScore) window.KG.setScore('m05-who',ok,D.length,'谁负责？'); }
       else setTimeout(show,900);
     });});
     show();
@@ -1021,7 +1021,7 @@ code{color:var(--accent)}
     <div><span class="e">🏦</span><b>银行</b>混合模式：账户数据放在私有部分，手机应用服务放在公有部分。</div>
   </div>
   <div class="w-match" data-title="术语与定义"><script type="application/json">
-  [["IaaS","租用虚拟服务器和磁盘"],["PaaS","面向开发者的现成平台"],["SaaS","订阅浏览器中的现成软件"],["TCO","整个使用周期的总拥有成本"],["SLA","服务级别协议"],["Elastiklik","根据负载快速调整资源"]]
+  [["IaaS","租用虚拟服务器和磁盘"],["PaaS","面向开发者的现成平台"],["SaaS","订阅浏览器中的现成软件"],["TCO","整个使用周期的总拥有成本"],["SLA","服务级别协议"],["弹性","根据负载快速调整资源"]]
   </script></div>
   <div class="w-tf" data-title="对还是错？"><script type="application/json">
   [{"s":"在SaaS模式中，用户权限管理由服务商负责。","a":false,"e":"给谁什么权限永远是客户的事。"},
@@ -1038,13 +1038,13 @@ code{color:var(--accent)}
   [{"q":"对云计算最准确的描述是哪一项？","o":["通过互联网按需、按用量获取计算资源的模式","只把文件存在U盘里的方法","企业内部的局域网","仅仅是电子邮件服务"],"a":0,"e":"NIST定义的实质是通过网络按需提供、可计量的服务。"},
    {"q":"下列哪一项是NIST所定义的云的基本特征之一？","o":["快速弹性伸缩","必须用电缆连接","一次性付费","只限一个用户"],"a":0,"e":"5个特征：按需自助服务、广泛的网络访问、资源池化、快速弹性、可计量服务。"},
    {"q":"迁移上云会怎样改变企业的支出结构？","o":["把资本支出（CAPEX）变为运营支出（OPEX）","使所有支出降为零","把OPEX变为CAPEX","取消税收"],"a":0,"e":"不再购买设备，而是按月支付订阅费或租金。"},
-   {"q":"客户只管理应用代码和数据，操作系统和DBMS由服务商负责。这是哪种模式？","o":["PaaS","IaaS","SaaS","On-premise"],"a":0,"e":"平台即服务——PaaS。"},
+   {"q":"客户只管理应用代码和数据，操作系统和DBMS由服务商负责。这是哪种模式？","o":["PaaS","IaaS","SaaS","本地部署（On-premise）"],"a":0,"e":"平台即服务——PaaS。"},
    {"q":"Microsoft 365或Google Workspace是哪种服务模式的例子？","o":["SaaS","IaaS","PaaS","私有云"],"a":0,"e":"按订阅使用现成办公软件——SaaS。"},
    {"q":"机密数据在私有部分处理，负载高峰在公有部分处理。这是哪种部署模式？","o":["混合云","社区云","公有云","私有云"],"a":0,"e":"私有云与公有云的集成——混合云。"},
-   {"q":"在责任共担模型中，客户负责什么？","o":["账户、密码、访问权限和自己的数据","数据中心的安保","更换服务器中的磁盘","Zaxira generatorlarga"],"a":0,"e":"客户负责“云中”的安全；服务商负责“云本身”的安全。"},
+   {"q":"在责任共担模型中，客户负责什么？","o":["账户、密码、访问权限和自己的数据","数据中心的安保","更换服务器中的磁盘","给备用发电机"],"a":0,"e":"客户负责“云中”的安全；服务商负责“云本身”的安全。"},
    {"q":"防止云账户被盗用，最有效的首要措施是什么？","o":["启用双重身份验证","调低显示器亮度","用大写字母给文件命名","提高网速"],"a":0,"e":"即使密码被盗，双重验证（2FA）也能保护账户。"},
    {"q":"在线会计（SaaS）相对本地软件的主要优势是什么？","o":["无需安装、随处访问、自动更新","完全不需要互联网","数据只保存在一台计算机上","永远不用付费"],"a":0,"e":"SaaS的主要便利：免安装、可远程使用、由服务商更新。"},
-   {"q":"SLA文件规定什么？","o":["服务质量与可用性水平，以及发生故障时的义务","员工的工作时间","Soliq stavkalarini","电脑的颜色"],"a":0,"e":"Service Level Agreement——服务级别协议。"}]
+   {"q":"SLA文件规定什么？","o":["服务质量与可用性水平，以及发生故障时的义务","员工的工作时间","税率","电脑的颜色"],"a":0,"e":"Service Level Agreement——服务级别协议。"}]
   </script></div>
 </section>
 
@@ -1297,7 +1297,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

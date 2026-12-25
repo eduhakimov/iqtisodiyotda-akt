@@ -660,13 +660,13 @@ code{color:var(--accent)}
   <p class="lead-p">First try to recall the meaning of the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"Algoritm","d":"A precise, finite sequence of steps to solve a problem. The word comes from the Latinised form of al-Khwarizmi’s name (Algoritmi)."},
-   {"t":"Sillogizm","d":"A form of inference in Aristotle’s logic: “All men are mortal. Socrates is a man. Therefore Socrates is mortal.”"},
+   {"t":"Algorithm","d":"A precise, finite sequence of steps to solve a problem. The word comes from the Latinised form of al-Khwarizmi’s name (Algoritmi)."},
+   {"t":"Syllogism","d":"A form of inference in Aristotle’s logic: “All men are mortal. Socrates is a man. Therefore Socrates is mortal.”"},
    {"t":"Boolean algebra","d":"An algebra working with only two values (true/false, 1/0) and the AND, OR, NOT operations (G. Boole, 1854). The basis of all digital circuits."},
    {"t":"Turing machine","d":"An abstract model of computation proposed by A. Turing in 1936: a tape, a read-write head and a table of states. It is believed that any algorithm can be expressed with it."},
    {"t":"Von Neumann architecture","d":"A computer design in which program and data are stored in one memory (1945). Most of today’s computers follow this principle."},
-   {"t":"Tranzistor","d":"A semiconductor device that amplifies an electrical signal and acts as a switch (1947). Processors consist of billions of transistors."},
-   {"t":"Mur qonuni","d":"G. Moore’s observation: the number of transistors on a chip roughly doubles every two years. It is not a law of physics but an industry trend."},
+   {"t":"Transistor","d":"A semiconductor device that amplifies an electrical signal and acts as a switch (1947). Processors consist of billions of transistors."},
+   {"t":"Moore’s law","d":"G. Moore’s observation: the number of transistors on a chip roughly doubles every two years. It is not a law of physics but an industry trend."},
    {"t":"AI winter","d":"A period when, after inflated expectations were not met, funding for and interest in AI research fell sharply."},
    {"t":"Expert system","d":"A program that stores a subject expert’s knowledge as “if… then…” rules and gives advice (1970s–80s)."},
    {"t":"Hype cycle","d":"A model of how expectations of a new technology change: a peak of hype → disillusionment → a gradual plateau of productivity."}
@@ -682,7 +682,7 @@ code{color:var(--accent)}
   <div class="table-wrap"><div class="cap">Table 9.1. The development of the idea of putting thinking into rules</div>
   <table><thead><tr><th>Period</th><th>Thinker</th><th>Idea</th><th>Significance for AI</th></tr></thead><tbody>
     <tr><td>4th century BC</td><td>Aristotle</td><td>Syllogisms — formal patterns of correct reasoning</td><td>Logical inference can be turned into a “mechanical” rule</td></tr>
-    <tr><td>IX asr</td><td>Muhammad al-Xorazmiy</td><td>Systematic rules for calculating and solving equations; the book “al-jabr”</td><td>The words “algorithm” and “algebra” are linked to his name and work</td></tr>
+    <tr><td>IX asr</td><td>Muhammad al-Khwarizmi</td><td>Systematic rules for calculating and solving equations; the book “al-jabr”</td><td>The words “algorithm” and “algebra” are linked to his name and work</td></tr>
     <tr><td>10th–11th centuries</td><td>Abu Nasr al-Farabi, Ibn Sina</td><td>Commenting on and developing Aristotle’s logic</td><td>Logic was preserved and passed on in the East and the West</td></tr>
     <tr><td>13th century</td><td>Ramon Llull</td><td>Combining concepts with rotating discs to obtain new conclusions</td><td>The dream of “producing” knowledge with a mechanical device</td></tr>
     <tr><td>17th century</td><td>Thomas Hobbes</td><td>“Reason is nothing but reckoning (adding and subtracting)”</td><td>Thinking = computation on symbols</td></tr>
@@ -694,7 +694,7 @@ code{color:var(--accent)}
   <h3>Mathematical groundwork: from logic to algebra</h3>
   <p>In the 19th century the English mathematician <b>George Boole</b> published “The Laws of Thought” in 1854. He turned logic into algebra: a statement takes only two values — <b>true (1)</b> or <b>false (0)</b>, and the operations <b>AND, OR, NOT</b> are performed on them. In 1879 Gottlob Frege created predicate logic — it became possible to write mathematical proofs fully formally. Later, in 1937, Claude Shannon showed that relay circuits can be described with Boolean algebra: <b>logic became an electrical circuit</b>.</p>
   <div class="table-wrap"><div class="cap">Table 9.2. Basic logical operations (truth table)</div>
-  <table><thead><tr><th>The</th><th>B. Other</th><th>A AND B</th><th>A OR B</th><th>NOT A</th><th>A XOR B</th></tr></thead><tbody>
+  <table><thead><tr><th>A</th><th>B</th><th>A AND B</th><th>A OR B</th><th>NOT A</th><th>A XOR B</th></tr></thead><tbody>
     <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
     <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
     <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td></tr>
@@ -716,7 +716,7 @@ code{color:var(--accent)}
     <div class="m09-sw"><button class="btn sm on" type="button" data-k="d">Sufficient income <b>1</b></button><button class="btn sm" type="button" data-k="k">Has a guarantor <b>0</b></button><button class="btn sm on" type="button" data-k="g">Has collateral <b>1</b></button><button class="btn sm" type="button" data-k="q">Overdue debt <b>0</b></button></div>
     <svg viewBox="0 0 640 200" role="img" aria-label="logic circuit">
       <g font-family="Roboto Mono, monospace" font-size="12" text-anchor="middle">
-        <text x="40" y="34" class="m09-t" data-k="d">D. Other</text><text x="40" y="94" class="m09-t" data-k="k">K is</text><text x="40" y="124" class="m09-t" data-k="g">G by</text><text x="40" y="184" class="m09-t" data-k="q">and Q</text>
+        <text x="40" y="34" class="m09-t" data-k="d">D</text><text x="40" y="94" class="m09-t" data-k="k">K</text><text x="40" y="124" class="m09-t" data-k="g">G</text><text x="40" y="184" class="m09-t" data-k="q">Q</text>
         <path class="m09-w" data-w="k" d="M55 90 H170 V100 H190" fill="none" stroke-width="3"/><path class="m09-w" data-w="g" d="M55 120 H170 V110 H190" fill="none" stroke-width="3"/>
         <rect x="190" y="85" width="70" height="40" rx="10" fill="none" stroke="#60A5FA" stroke-width="2"/><text x="225" y="110" fill="#60A5FA">OR</text>
         <path class="m09-w" data-w="q" d="M55 180 H190" fill="none" stroke-width="3"/>
@@ -726,7 +726,7 @@ code{color:var(--accent)}
         <path class="m09-w" data-w="not" d="M260 180 H360 V120 H380" fill="none" stroke-width="3"/>
         <rect x="380" y="75" width="80" height="60" rx="12" fill="none" stroke="#10B981" stroke-width="2"/><text x="420" y="110" fill="#10B981">AND</text>
         <path class="m09-w" data-w="out" d="M460 105 H520" fill="none" stroke-width="3"/>
-        <circle class="m09-lamp" cx="560" cy="105" r="28" stroke-width="3"/><text x="560" y="150" fill="#6F8C80">KREDIT</text>
+        <circle class="m09-lamp" cx="560" cy="105" r="28" stroke-width="3"/><text x="560" y="150" fill="#6F8C80">CREDIT</text>
       </g>
     </svg>
     <div class="m09-out"></div>
@@ -792,13 +792,13 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m09-tm'); if(!w) return;
-    var RU=[['q0','0','0','→','q0','looking for the end of the number'],['q0','1','1','→','q0','looking for the end of the number'],['q0','_','_','←','q1','reached the end, going back'],['q1','1','0','←','q1','1+1=10: 0 yozib, eslab qolamiz'],['q1','0','1','·','STOP','0+1=1: tamom'],['q1','_','1','·','STOP','new cell: 1']];
+    var RU=[['q0','0','0','→','q0','looking for the end of the number'],['q0','1','1','→','q0','looking for the end of the number'],['q0','_','_','←','q1','reached the end, going back'],['q1','1','0','←','q1','1+1=10: write 0 and carry'],['q1','0','1','·','STOP','0+1=1: tamom'],['q1','_','1','·','STOP','new cell: 1']];
     var rb=w.querySelector('.m09-rules'); RU.forEach(function(r){ var tr=document.createElement('tr'); tr.innerHTML='<td>'+r.join('</td><td>')+'</td>'; rb.appendChild(tr); });
     var T, H, Q, n, tape=w.querySelector('.m09-tape'), st=w.querySelector('.m09-st');
     function load(){ var v=w.querySelector('.m09-in').value.replace(/[^01]/g,'')||'0'; T=['_','_'].concat(v.split('')).concat(['_','_']); H=2; Q='q0'; n=0; draw(-1); }
     function draw(ri){ tape.innerHTML=''; T.forEach(function(c,i){ var d=document.createElement('div'); d.className='m09-c'+(i===H?' h':''); d.textContent=c; tape.appendChild(d); });
       [].forEach.call(rb.children,function(tr,i){ tr.className=i===ri?'on':''; });
-      st.textContent='Holat: '+Q+'   Steps: '+n+(Q==='STOP'?'   ✅ Result: '+T.join('').replace(/_/g,''):''); }
+      st.textContent='State: '+Q+'   Steps: '+n+(Q==='STOP'?'   ✅ Result: '+T.join('').replace(/_/g,''):''); }
     function step(){ if(Q==='STOP') return false; var c=T[H]; for(var i=0;i<RU.length;i++){ var r=RU[i]; if(r[0]===Q&&r[1]===c){ T[H]=r[2]; if(r[3]==='→') H++; else if(r[3]==='←') H--; Q=r[4]; n++;
           if(H<0){ T.unshift('_'); H=0; } if(H>=T.length) T.push('_'); draw(i); return true; } } return false; }
     w.querySelector('.m09-ld').addEventListener('click',load);
@@ -841,7 +841,7 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m09-moore'); if(!w) return; var sl=w.querySelector('input');
     function fmt(x){ if(x>=1e9) return (x/1e9).toFixed(1)+' mlrd'; if(x>=1e6) return (x/1e6).toFixed(1)+' mln'; if(x>=1e3) return (x/1e3).toFixed(1)+' ming'; return Math.round(x)+''; }
-    function upd(){ var y=+sl.value, k=(y-1971)/2, v=2300*Math.pow(2,k); w.querySelector('.m09-y').textContent=y; w.querySelector('.m09-big').textContent='≈ '+fmt(v)+' tranzistor (model)';
+    function upd(){ var y=+sl.value, k=(y-1971)/2, v=2300*Math.pow(2,k); w.querySelector('.m09-y').textContent=y; w.querySelector('.m09-big').textContent='≈ '+fmt(v)+' transistors (model)';
       w.querySelector('.m09-bar i').style.width=(Math.log(v/2300)/Math.log(Math.pow(2,25))*100)+'%';
       w.querySelector('.m09-cmp').innerHTML='Number of doublings: <b>'+k+'</b> → compared with 1971 <b>'+fmt(Math.pow(2,k))+'</b> times. The scale is logarithmic: each equal section of the line is several more “doublings”.'; }
     sl.addEventListener('input',upd); upd();
@@ -850,7 +850,7 @@ code{color:var(--accent)}
   <div class="callout tip"><span class="ct">For an economist</span><p>Exponential growth goes against our everyday intuition. Because computing has become cheaper, calculations that once only state laboratories could do are now done by a startup renting cloud capacity by the hour. This is the economic precondition for AI business models to appear.</p></div>
 
   <div class="w-match" data-title="Person and contribution"><script type="application/json">
-  [["Alan Tyuring","An abstract model of computation (1936) and the “imitation game” (1950)"],["John von Neumann","Program and data in one memory (1945)"],["Ada Lavleys","An algorithm for the Analytical Engine (1843)"],["Jorj Bul","Algebra of logic (1854)"],["Klod Shennon","Applying Boolean algebra to relay circuits (1937)"],["Kurt Gyodel","Incompleteness theorems (1931)"],["Gordon Mur","The observation on the growth in the number of transistors (1965)"]]
+  [["Alan Turing","An abstract model of computation (1936) and the “imitation game” (1950)"],["John von Neumann","Program and data in one memory (1945)"],["Ada Lovelace","An algorithm for the Analytical Engine (1843)"],["George Boole","Algebra of logic (1854)"],["Claude Shannon","Applying Boolean algebra to relay circuits (1937)"],["Kurt Gödel","Incompleteness theorems (1931)"],["Gordon Moore","The observation on the growth in the number of transistors (1965)"]]
   </script></div>
 </section>
 
@@ -920,7 +920,7 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m09-tl'); if(!w) return;
     var K={f:['Falsafa','#A78BFA'],m:['Math','#F59E0B'],h:['Hardware','#60A5FA'],s:['SI','#10B981'],q:['SI qishi','#FB7185']};
-    var E=[["Mil. av. IV asr","f","Aristotel sillogizmlari","Formal patterns of correct inference — the beginning of the idea of “putting thinking into rules”."],
+    var E=[["Mil. av. IV asr","f","Aristotle’s syllogisms","Formal patterns of correct inference — the beginning of the idea of “putting thinking into rules”."],
       ["IX asr","m","Al-Xorazmiy","He systematised the rules of calculation and solving equations. The word “algorithm” comes from his name, “algebra” from his work “al-jabr”."],
       ["10th–11th centuries","f","Al-Farabi and Ibn Sina","They commented on and developed Aristotle’s logic, helping the science of logic to survive and pass to Europe."],
       ["1642","h","Pascal’s calculator","A mechanical device that adds and subtracts."],
@@ -932,9 +932,9 @@ code{color:var(--accent)}
       ["1945","h","ENIAC and the von Neumann architecture","Electronic computing; the program is stored in memory."],
       ["1947","h","Tranzistor","Invented at Bell Labs; the basis of all later electronics."],
       ["1950","s","“Computing Machinery and Intelligence”","Turing’s paper: the imitation game (Turing test)."],
-      ["1956","s","Dartmut seminari","SI fan sifatida shakllandi; atama 1955-yilgi taklifnomada."],
+      ["1956","s","Dartmouth workshop","AI took shape as a field; the term appears in the 1955 proposal."],
       ["1957–1958","s","Perseptron","F. Rosenblatt’s learning artificial neuron."],
-      ["1965","h","Mur kuzatuvi","The regular growth in the number of elements on a chip."],
+      ["1965","h","Moore’s observation","The regular growth in the number of elements on a chip."],
       ["Mid-1960s","s","ELIZA","J. Weizenbaum’s early conversation program answered on the basis of templates."],
       ["1969","s","The book “Perceptrons”","Minsky and Papert showed the limits of the single-layer perceptron (XOR)."],
       ["1971","h","Intel 4004","The first commercial microprocessor."],
@@ -958,7 +958,7 @@ code{color:var(--accent)}
   </script>
 
   <div class="w-order" data-title="Put the events in chronological order"><script type="application/json">
-  ["Aristotel sillogizmlari","Al-Khwarizmi’s rules of calculation","Boole’s “The Laws of Thought”","Turing machine","Dartmut seminari","The first AI winter","The XCON expert system","Deep Blue beat Kasparov","AlexNet and the deep learning wave","ChatGPT released to the public"]
+  ["Aristotle’s syllogisms","Al-Khwarizmi’s rules of calculation","Boole’s “The Laws of Thought”","Turing machine","Dartmouth workshop","The first AI winter","The XCON expert system","Deep Blue beat Kasparov","AlexNet and the deep learning wave","ChatGPT released to the public"]
   </script></div>
 </section>
 
@@ -1000,16 +1000,16 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 9"><script type="application/json">
-  [{"q":"Whose name is the word “algorithm” linked to?","o":["Muhammad al-Xorazmiy","Aristotel","Ibn Sino","Leybnits"],"a":0,"e":"Through the Latin form “Algoritmi”."},
-   {"q":"Which scholar turned logic into an algebra of 0 and 1?","o":["Jorj Bul","Alan Tyuring","Blez Paskal","Gordon Mur"],"a":0,"e":"«Fikrlash qonunlari», 1854."},
-   {"q":"Whose idea is “reason is computation”?","o":["Tomas Hobbs","Rene Dekart","Ada Lavleys","Jon Makkarti"],"a":0,"e":"A 17th-century English philosopher."},
+  [{"q":"Whose name is the word “algorithm” linked to?","o":["Muhammad al-Khwarizmi","Aristotle","Ibn Sino","Leibniz"],"a":0,"e":"Through the Latin form “Algoritmi”."},
+   {"q":"Which scholar turned logic into an algebra of 0 and 1?","o":["George Boole","Alan Turing","Blaise Pascal","Gordon Moore"],"a":0,"e":"“The Laws of Thought”, 1854."},
+   {"q":"Whose idea is “reason is computation”?","o":["Thomas Hobbes","René Descartes","Ada Lovelace","John McCarthy"],"a":0,"e":"A 17th-century English philosopher."},
    {"q":"What is a Turing machine?","o":["An abstract model of computation: tape, head, table of states","A cipher device of the Second World War","The first personal computer","A type of neural network"],"a":0,"e":"A theoretical model of 1936."},
    {"q":"What is the main idea of the von Neumann architecture?","o":["Program and data are stored in one memory","A separate computer for each program","Analog computation only","The computer is not programmed"],"a":0,"e":"The “stored program” principle."},
    {"q":"Which was the first commercial microprocessor?","o":["Intel 4004 (1971)","ENIAC (1945)","Deep Blue (1997)","AlexNet (2012)"],"a":0,"e":"About 2,300 transistors."},
    {"q":"One of the factors that caused the first “AI winter”?","o":["The Lighthill report and funding cuts","The appearance of ChatGPT","GPU arzonlashuvi","The appearance of the Internet"],"a":0,"e":"The 1973 report and results lagging behind expectations."},
    {"q":"What is the main weakness of expert systems?","o":["Writing and updating rules by hand is expensive, and the system is “brittle”","They require a very large amount of data","They work only with images","They do not work without the Internet"],"a":0,"e":"Entering knowledge by hand is the “knowledge acquisition bottleneck”."},
    {"q":"Which trio powered the deep learning wave of the 2010s?","o":["Algorithms + big data + GPU computing power","Only a new programming language","Only government funding","Only a new computer mouse"],"a":0,"e":"Three engines reached a sufficient level at the same time."},
-   {"q":"A fitting example from AI history of the hype cycle’s “trough of disillusionment”?","o":["SI qishlari","Dartmut seminari","Transformer maqolasi","ImageNet yaratilishi"],"a":0,"e":"The fall in interest and investment after expectations were not met."}]
+   {"q":"A fitting example from AI history of the hype cycle’s “trough of disillusionment”?","o":["AI winters","Dartmouth workshop","The Transformer paper","Creation of ImageNet"],"a":0,"e":"The fall in interest and investment after expectations were not met."}]
   </script></div>
 </section>
 
@@ -1259,7 +1259,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

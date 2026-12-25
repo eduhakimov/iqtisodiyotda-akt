@@ -669,7 +669,7 @@ code{color:var(--accent)}
    {"t":"Machine learning","d":"A branch of AI: the system learns rules not from a programmer but from patterns in data."},
    {"t":"Deep learning","d":"Machine learning based on multi-layer artificial neural networks: it has made great advances with images, speech and text."},
    {"t":"Generative AI","d":"Models that create new content — text, images, voice, code. For example, chatbots based on large language models."},
-   {"t":"Gallyutsinatsiya","d":"A generative model giving wrong or made-up information in a confident tone (a non-existent source, a wrong figure)."}
+   {"t":"Hallucination","d":"A generative model giving wrong or made-up information in a confident tone (a non-existent source, a wrong figure)."}
   ]
   </script></div>
 </section>
@@ -693,8 +693,8 @@ code{color:var(--accent)}
   <figure class="fig">
     <svg viewBox="0 0 640 250" role="img" aria-label="Russell–Norvig’s four approaches">
       <g font-family="Inter, sans-serif" text-anchor="middle" font-size="13">
-        <text x="250" y="22" fill="#6F8C80" font-size="12">insondek</text><text x="480" y="22" fill="#6F8C80" font-size="12">rational (optimal)</text>
-        <text x="70" y="90" fill="#6F8C80" font-size="12">fikrlash</text><text x="70" y="195" fill="#6F8C80" font-size="12">action</text>
+        <text x="250" y="22" fill="#6F8C80" font-size="12">like a human</text><text x="480" y="22" fill="#6F8C80" font-size="12">rational (optimal)</text>
+        <text x="70" y="90" fill="#6F8C80" font-size="12">thinking</text><text x="70" y="195" fill="#6F8C80" font-size="12">action</text>
         <rect x="140" y="35" width="220" height="100" rx="14" fill="#10B981" fill-opacity=".1" stroke="#10B981"/>
         <text x="250" y="70" fill="#10B981" font-weight="700">Thinking humanly</text><text x="250" y="92" fill="#6F8C80" font-size="11">cognitive modelling:</text><text x="250" y="108" fill="#6F8C80" font-size="11">how does the human brain work?</text>
         <rect x="370" y="35" width="220" height="100" rx="14" fill="#F59E0B" fill-opacity=".1" stroke="#F59E0B"/>
@@ -719,7 +719,7 @@ code{color:var(--accent)}
   <div class="callout info"><span class="ct">In Uzbekistan</span><p>AI has also been raised to the level of state policy: in February 2021 a Presidential resolution was adopted on creating conditions for the rapid introduction of artificial intelligence technologies, and new documents in this area have appeared since. Search <b>lex.uz</b> for “sun’iy intellekt” (artificial intelligence) to find the current texts and cite them as sources in your independent work.</p></div>
 
   <div class="w-match" data-title="Definition and approach"><script type="application/json">
-  [["“If it cannot be told apart from a human in conversation…”","Behaviour (Turing test)"],["“The science and engineering of making intelligent machines”","Engineering (McCarthy)"],["“Chooses the best action to achieve a goal”","Ratsional agent"],["“Knowledge is rules and logical symbols”","Symbolic AI"],["“A network resembling neurons learns from data”","Konneksionizm"],["“A machine system that produces a forecast, recommendation or decision”","Policy and legal definition"]]
+  [["“If it cannot be told apart from a human in conversation…”","Behaviour (Turing test)"],["“The science and engineering of making intelligent machines”","Engineering (McCarthy)"],["“Chooses the best action to achieve a goal”","Rational agent"],["“Knowledge is rules and logical symbols”","Symbolic AI"],["“A network resembling neurons learns from data”","Konneksionizm"],["“A machine system that produces a forecast, recommendation or decision”","Policy and legal definition"]]
   </script></div>
 </section>
 
@@ -805,7 +805,7 @@ code{color:var(--accent)}
     var list=w.querySelector('.m08-list'), res=w.querySelector('.m08-res'), got=0, done=0;
     D.forEach(function(d,i){ var it=document.createElement('div'); it.className='m08-it'; it.innerHTML='<b>'+(i+1)+'. '+d[0]+'</b><div class="m08-ch"></div><div class="m08-e"></div>';
       C.forEach(function(c,j){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.textContent=c; b.addEventListener('click',function(){ if(it.classList.contains('done')) return; var ok=j===d[1]; it.classList.add('done',ok?'ok':'no'); b.classList.add('primary'); done++; if(ok) got++;
-        it.querySelector('.m08-e').innerHTML=(ok?'✅ ':'❌ Correct answer: <b>'+C[d[1]]+'</b>. ')+d[2]; res.textContent='Natija: '+got+' / '+done+(done===D.length?(got>=7?' — excellent!':' — reread the explanations.'):''); }); it.querySelector('.m08-ch').appendChild(b); });
+        it.querySelector('.m08-e').innerHTML=(ok?'✅ ':'❌ Correct answer: <b>'+C[d[1]]+'</b>. ')+d[2]; res.textContent='Result: '+got+' / '+done+(done===D.length?(got>=7?' — excellent!':' — reread the explanations.'):''); }); it.querySelector('.m08-ch').appendChild(b); });
       list.appendChild(it); });
   })();
   </script>
@@ -887,7 +887,7 @@ code{color:var(--accent)}
       <div>
         <div class="row"><label>Data: <select class="m08-ds"><option value="lin">Linearly separable</option><option value="xor">XOR (not linearly separable)</option></select></label></div>
         <div class="row" style="margin-top:8px"><button class="btn sm primary m08-ep" type="button">▶ 1 epoch</button><button class="btn sm m08-auto" type="button">⏩ 20 epochs</button><button class="btn sm m08-rs" type="button">↻ Reset to zero</button></div>
-        <div class="row" style="margin-top:8px"><span style="font-size:.85rem;color:var(--text-2)">Click the field to add a point:</span><button class="btn sm m08-cl" type="button" data-c="1">🟢 qaytargan</button></div>
+        <div class="row" style="margin-top:8px"><span style="font-size:.85rem;color:var(--text-2)">Click the field to add a point:</span><button class="btn sm m08-cl" type="button" data-c="1">🟢 repaid</button></div>
         <div class="m08-st"></div>
         <p style="font-size:.85rem;color:var(--text-2);margin:.5em 0 0">The background colour is the model’s “opinion”: a new customer in the green zone gets a loan. The line is the decision boundary.</p>
       </div>
@@ -911,15 +911,15 @@ code{color:var(--accent)}
       if(W[2]!==0||W[1]!==0){ ctx.strokeStyle='#F59E0B'; ctx.lineWidth=2.5; ctx.beginPath();
         if(Math.abs(W[2])>1e-9){ var y0=-(W[0])/W[2], y1=-(W[0]+W[1])/W[2]; ctx.moveTo(0,(1-y0)*S); ctx.lineTo(S,(1-y1)*S); } else { var xx=-W[0]/W[1]; ctx.moveTo(xx*S,0); ctx.lineTo(xx*S,S); } ctx.stroke(); }
       P.forEach(function(p){ ctx.beginPath(); ctx.arc(p[0]*S,(1-p[1])*S,6,0,7); ctx.fillStyle=p[2]>0?'#10B981':'#FB7185'; ctx.fill(); ctx.lineWidth=1.5; ctx.strokeStyle=pred(p[0],p[1])===p[2]?'#ffffff':'#111827'; ctx.stroke(); });
-      ctx.fillStyle='#6F8C80'; ctx.font='11px sans-serif'; ctx.fillText('daromad →',S-70,S-6); ctx.save(); ctx.translate(12,70); ctx.rotate(-Math.PI/2); ctx.fillText('qarz yuki →',0,0); ctx.restore();
+      ctx.fillStyle='#6F8C80'; ctx.font='11px sans-serif'; ctx.fillText('income →',S-70,S-6); ctx.save(); ctx.translate(12,70); ctx.rotate(-Math.PI/2); ctx.fillText('debt load →',0,0); ctx.restore();
       var a=Math.round(acc()*100);
-      st.textContent='Epoxa: '+ep+'   Accuracy: '+a+'%\nWeights: w0='+W[0].toFixed(2)+'  w1='+W[1].toFixed(2)+'  w2='+W[2].toFixed(2)+(ds.value==='xor'&&ep>=10?'\n⚠ XOR: one line cannot separate all the points. A more complex model (a multi-layer network) is needed.':a===100&&ep>0?'\n✅ The model separated the training data completely.':'');
+      st.textContent='Epoch: '+ep+'   Accuracy: '+a+'%\nWeights: w0='+W[0].toFixed(2)+'  w1='+W[1].toFixed(2)+'  w2='+W[2].toFixed(2)+(ds.value==='xor'&&ep>=10?'\n⚠ XOR: one line cannot separate all the points. A more complex model (a multi-layer network) is needed.':a===100&&ep>0?'\n✅ The model separated the training data completely.':'');
     }
     w.querySelector('.m08-ep').addEventListener('click',epoch);
     w.querySelector('.m08-auto').addEventListener('click',function(){ for(var i=0;i<20;i++) epoch(); });
     w.querySelector('.m08-rs').addEventListener('click',function(){ W=[0,0,0]; ep=0; draw(); });
     ds.addEventListener('change',gen);
-    clb.addEventListener('click',function(){ addC=-addC; clb.textContent=addC>0?'🟢 qaytargan':'🔴 qaytarmagan'; });
+    clb.addEventListener('click',function(){ addC=-addC; clb.textContent=addC>0?'🟢 repaid':'🔴 did not repay'; });
     cv.addEventListener('click',function(e){ var r=cv.getBoundingClientRect(); P.push([(e.clientX-r.left)/r.width,1-(e.clientY-r.top)/r.height,addC]); draw(); });
     gen();
   })();
@@ -928,8 +928,8 @@ code{color:var(--accent)}
 
   <div class="w-quiz" data-title="Quick check: topic 8.3"><script type="application/json">
   [{"q":"Which relationship is correct?","o":["Generative AI ⊂ deep learning ⊂ machine learning ⊂ AI","AI ⊂ machine learning ⊂ deep learning","Machine learning and AI are the same thing","Deep learning is not part of AI"],"a":0,"e":"A nested relationship: every generative model belongs to deep learning, which belongs to machine learning."},
-   {"q":"A bank’s model was trained only on 2019–2021 data and began to make mistakes in new economic conditions. Which limitation is this?","o":["Changing conditions (data distribution shift)","Gallyutsinatsiya","Black box","Javobgarlik"],"a":0,"e":"The model learned old patterns; the world has changed."},
-   {"q":"A chatbot cited a non-existent source in a report. This is…","o":["gallyutsinatsiya","tarafkashlik","a change in conditions","not overfitting but a normal state"],"a":0,"e":"A generative model produced made-up information in a confident tone."}]
+   {"q":"A bank’s model was trained only on 2019–2021 data and began to make mistakes in new economic conditions. Which limitation is this?","o":["Changing conditions (data distribution shift)","Hallucination","Black box","Accountability"],"a":0,"e":"The model learned old patterns; the world has changed."},
+   {"q":"A chatbot cited a non-existent source in a report. This is…","o":["hallucination","bias","a change in conditions","not overfitting but a normal state"],"a":0,"e":"A generative model produced made-up information in a confident tone."}]
   </script></div>
 </section>
 
@@ -974,12 +974,12 @@ code{color:var(--accent)}
   [{"q":"With which event is the appearance of the term “artificial intelligence” connected?","o":["The Dartmouth seminar proposal (1955) and the seminar (1956)","The presentation of the first computer, ENIAC","The appearance of the Internet","Turing’s 1936 paper"],"a":0,"e":"J. McCarthy and colleagues used the term in the 1955 proposal; the seminar took place in 1956."},
    {"q":"In 1950, what did Turing propose replacing the question “Can machines think?” with?","o":["The imitation game (Turing test)","IQ test","A game of chess","Logical proof"],"a":0,"e":"A test of whether a machine can be told apart from a human in conversation."},
    {"q":"In the Russell–Norvig approach, along which two axes are definitions of AI grouped?","o":["Thinking/acting and humanlike/rational","Fast/slow and cheap/expensive","Hardware/software","Symbolic/statistical and open/closed"],"a":0,"e":"Four groups: thinking humanly, thinking rationally, acting humanly, acting rationally."},
-   {"q":"Who clearly defined the difference between “strong” and “weak” AI in 1980?","o":["Jon Serl","Alan Tyuring","Jon Makkarti","Ada Lavleys"],"a":0,"e":"The paper “Minds, Brains, and Programs”."},
+   {"q":"Who clearly defined the difference between “strong” and “weak” AI in 1980?","o":["John Searle","Alan Turing","John McCarthy","Ada Lovelace"],"a":0,"e":"The paper “Minds, Brains, and Programs”."},
    {"q":"What is the main conclusion of the “Chinese room” thought experiment?","o":["Processing symbols by rules is not understanding meaning","Computers cannot learn Chinese","Translation programs are unnecessary","The Turing test is always right"],"a":0,"e":"Syntax does not provide semantics."},
-   {"q":"To which kind do all of today’s real AI systems belong?","o":["Weak (narrow) AI","Strong AI","General AI (AGI)","Super-intellekt"],"a":0,"e":"Each works within a particular set of tasks."},
+   {"q":"To which kind do all of today’s real AI systems belong?","o":["Weak (narrow) AI","Strong AI","General AI (AGI)","Superintelligence"],"a":0,"e":"Each works within a particular set of tasks."},
    {"q":"What is meant by AGI?","o":["A hypothetical system able to learn and perform any intellectual task at human level","Any chatbot","Only robots","A rule-based expert system"],"a":0,"e":"Artificial general intelligence has not been created yet."},
    {"q":"Which area has the system itself, not a programmer, find the rules in data?","o":["Machine learning","Classical programming","Spreadsheet","Database"],"a":0,"e":"The definition of ML."},
-   {"q":"A scoring model trained only on city customers’ data is assessing rural customers wrongly. The main reason?","o":["The training data are not representative (data dependence, bias)","Kompyuter sekin","The model has too small a screen","Gallyutsinatsiya"],"a":0,"e":"The model does not know the pattern for a group it has not seen."},
+   {"q":"A scoring model trained only on city customers’ data is assessing rural customers wrongly. The main reason?","o":["The training data are not representative (data dependence, bias)","The computer is slow","The model has too small a screen","Hallucination"],"a":0,"e":"The model does not know the pattern for a group it has not seen."},
    {"q":"Which problem cannot be solved by a perceptron that separates classes with a single straight line?","o":["XOR","Two linearly separable classes","Two groups by income","Separating high and low prices"],"a":0,"e":"In XOR the classes are not linearly separable (Minsky and Papert, 1969)."}]
   </script></div>
 </section>
@@ -1232,7 +1232,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

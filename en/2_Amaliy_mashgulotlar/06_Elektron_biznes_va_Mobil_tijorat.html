@@ -662,7 +662,7 @@ code{color:var(--accent)}
    {"t":"Unit economics","d":"A way of calculating a business’s revenue and costs per unit (one order or one customer). It answers the question “Is there a profit on one sale?”"},
    {"t":"Sales funnel","d":"A potential customer’s step-by-step journey: saw → clicked → visited the site → added to cart → paid. Some customers “drop out” at each step."},
    {"t":"Average order value (AOV)","d":"The average amount of one order: revenue ÷ number of orders."},
-   {"t":"Marja","d":"The share (in percent) left after the cost of goods and variable costs are deducted from revenue. Gross profit per order = order value × margin."},
+   {"t":"Margin","d":"The share (in percent) left after the cost of goods and variable costs are deducted from revenue. Gross profit per order = order value × margin."},
    {"t":"CAC","d":"Customer Acquisition Cost: the price of attracting one new customer: marketing spend ÷ new customers."},
    {"t":"LTV","d":"Lifetime Value: the total gross profit a customer brings over the whole relationship with the business: average order value × margin × number of purchases."},
    {"t":"Break-even point","d":"The sales volume at which income exactly covers costs: profit = 0. Selling more gives a profit, selling less a loss."},
@@ -788,7 +788,7 @@ code{color:var(--accent)}
       c.fillStyle=css.getPropertyValue('--text')||'#000'; c.fillText('yalpi foyda',X(maxO)-70,Y(maxO*gpo)+14); c.fillText('costs (advertising + fixed)',X(0)+4,Y(mk+fx)-5);
       c.fillStyle=css.getPropertyValue('--accent')||'#080'; c.beginPath(); c.arc(X(ord),Y(gp),5,0,7); c.fill(); c.fillText('siz: '+ord,X(ord)+6,Y(gp)-6);
       var m={1:pr>0&&mk<=6000000&&chk<=200000, 2:rat>=3&&ord>=150, 3:be<=150&&pr>=2000000&&fx>=3000000};
-      [1,2,3].forEach(function(k){ if(m[k]&&!done[k]){ done[k]=1; if(window.KG) window.KG.toast('✅ Missiya '+k+' completed!'); } w.querySelector('[data-m="'+k+'"]').classList.toggle('ok',!!done[k]); });
+      [1,2,3].forEach(function(k){ if(m[k]&&!done[k]){ done[k]=1; if(window.KG) window.KG.toast('✅ Mission '+k+' completed!'); } w.querySelector('[data-m="'+k+'"]').classList.toggle('ok',!!done[k]); });
       try{ localStorage.setItem('ia26:a06-ue',JSON.stringify(done)); }catch(e){}
       if(window.KG) window.KG.setScore('a06-ue',Object.keys(done).length,3,'Startup simulator: missions');
     }
@@ -812,8 +812,8 @@ code{color:var(--accent)}
   <div class="w-trials" data-title="Say the result in advance"><script type="application/json">
   [{"t":"Double the conversion","task":"<p>Reset the simulator to the initial state and raise conversion from 1.5% to 3.0%.</p>","predict":{"q":"How does CAC change?","o":["It halves","It doubles","Does not change","It drops to zero"],"a":0},"result":"CAC 50,000 → 25,000 soum","why":"The budget is the same and there are twice as many customers, so the cost per customer halves.","more":"That is why an easy-to-use site/app (UX) is a cheap “engine” of marketing."},
    {"t":"Repeat purchases","task":"<p>In the initial state, raise the number of purchases from 2 to 4.</p>","predict":{"q":"What changes?","o":["LTV and LTV/CAC rise; monthly profit (in the simulator) stays the same","Monthly profit doubles","CAC decreases","Nothing"],"a":0},"result":"LTV 90,000 → 180,000; LTV/CAC 1.8 → 3.6; monthly profit unchanged","why":"Repeat purchases raise future profit: it is not yet visible in this month’s P&L, but the investment in acquiring the customer pays off.","more":"That is why investors ask about LTV/CAC as well as monthly profit."},
-   {"t":"Margin and break-even","task":"<p>In the initial state, raise the margin from 30% to 40%.</p>","predict":{"q":"How does the break-even point change?","o":["It falls (roughly 223 → 167)","It goes up","Does not change","It doubles"],"a":0},"result":"≈ 223 → 167 buyurtma","why":"If each order gives more gross profit, fewer orders are needed to cover costs: 10 million ÷ 45,000 and 10 million ÷ 60,000.","more":"Raising the margin by 1 point is often cheaper than doubling advertising."},
-   {"t":"QR ssenariysi","task":"<p>A small shop introduced QR payment, so buyers now spend less time in the queue.</p>","predict":{"q":"Which indicator does it affect first of all?","o":["Conversion (not abandoning the purchase)","Fixed costs","Tovar tannarxi","Ijara"],"a":0},"result":"Conversion rises","why":"The easier the payment, the less “cart abandonment”.","more":"In online shops too, every extra field at the payment step lowers conversion."}]
+   {"t":"Margin and break-even","task":"<p>In the initial state, raise the margin from 30% to 40%.</p>","predict":{"q":"How does the break-even point change?","o":["It falls (roughly 223 → 167)","It goes up","Does not change","It doubles"],"a":0},"result":"≈ 223 → 167 orders","why":"If each order gives more gross profit, fewer orders are needed to cover costs: 10 million ÷ 45,000 and 10 million ÷ 60,000.","more":"Raising the margin by 1 point is often cheaper than doubling advertising."},
+   {"t":"QR scenario","task":"<p>A small shop introduced QR payment, so buyers now spend less time in the queue.</p>","predict":{"q":"Which indicator does it affect first of all?","o":["Conversion (not abandoning the purchase)","Fixed costs","Cost of goods","Lease"],"a":0},"result":"Conversion rises","why":"The easier the payment, the less “cart abandonment”.","more":"In online shops too, every extra field at the payment step lowers conversion."}]
   </script></div>
 </section>
 
@@ -847,7 +847,7 @@ code{color:var(--accent)}
     var w=document.getElementById('a06-calc'); if(!w) return;
     var ts=w.querySelectorAll('.a06-t'), st={};
     try{ st=JSON.parse(localStorage.getItem('ia26:a06-calc')||'{}'); }catch(e){}
-    function sc(){ var k=Object.keys(st).filter(function(x){return st[x];}).length; if(window.KG) window.KG.setScore('a06-calc',k,ts.length,'Hisob-kitob topshiriqlari'); try{ localStorage.setItem('ia26:a06-calc',JSON.stringify(st)); }catch(e){} }
+    function sc(){ var k=Object.keys(st).filter(function(x){return st[x];}).length; if(window.KG) window.KG.setScore('a06-calc',k,ts.length,'Payment orders'); try{ localStorage.setItem('ia26:a06-calc',JSON.stringify(st)); }catch(e){} }
     ts.forEach(function(t,i){
       var inp=t.querySelector('input'), r=t.querySelector('.a06-r');
       if(st[i]){ t.classList.add('ok'); r.innerHTML='✅ Done'; }
@@ -913,7 +913,7 @@ code{color:var(--accent)}
   </script>
 
   <div class="w-quiz" data-title="Additional: internet service cases"><script type="application/json">
-  [{"q":"A company accountant transferred the salaries of 40 employees to their cards without going to the bank. Which service is this?","o":["Internet banking (for legal entities)","Internet-treyding","Internet insurance","Mobile game"],"a":0,"e":"A payroll project is a typical function of Internet banking for legal entities."},
+  [{"q":"A company accountant transferred the salaries of 40 employees to their cards without going to the bank. Which service is this?","o":["Internet banking (for legal entities)","Internet trading","Internet insurance","Mobile game"],"a":0,"e":"A payroll project is a typical function of Internet banking for legal entities."},
    {"q":"A shop spent 3 million soum on advertising and got 2.4 million soum of gross profit from it. ROMI?","o":["−20%","20%","80%","−80%"],"a":0,"e":"(2.4 − 3) ÷ 3 × 100% = −20%: the advertising did not pay off."},
    {"q":"Which is the cheapest MVP mobile channel for a startup?","o":["Telegram-bot","Its own operating system","A separate processing centre","Television advertising"],"a":0,"e":"A bot needs no app installation and can be launched quickly."},
    {"q":"How should an online shop correctly accept card details?","o":["Through the page of a payment gateway (bank/payment provider)","By storing card numbers and codes in its own database","By asking for a photo of the card via Telegram","By writing them into an Excel file"],"a":0,"e":"Card details are entered on the payment service’s protected page; the shop does not store them."}]
@@ -963,7 +963,7 @@ code{color:var(--accent)}
       <div class="a06-cg">
         <div class="a06-cell"><b>1. Project name and value proposition</b><input type="text" class="c-name" placeholder="Name"><textarea class="c-val" rows="3" style="margin-top:6px" placeholder="Which problem do you solve, and why will the customer choose you? (at least 40 characters)"></textarea></div>
         <div class="a06-cell"><b>2. Business model</b><select class="c-mod"><option value="">— choose —</option><option>B2C</option><option>B2B</option><option>C2C</option><option>C2B</option><option>Marketpleys (B2C/C2C)</option></select></div>
-        <div class="a06-cell"><b>3. Target customers</b><select class="c-seg"><option value="">— choose —</option><option value="Talabalar va yoshlar">Students and young people</option><option>Ishlovchi oilalar</option><option value="Kichik biznes egalari">Small business owners</option><option>Korxonalar (yuridik shaxslar)</option><option value="Hunarmand va fermerlar">Craftspeople and farmers</option></select></div>
+        <div class="a06-cell"><b>3. Target customers</b><select class="c-seg"><option value="">— choose —</option><option value="Talabalar va yoshlar">Students and young people</option><option value="Ishlovchi oilalar">Working families</option><option value="Kichik biznes egalari">Small business owners</option><option value="Korxonalar (yuridik shaxslar)">Enterprises (legal entities)</option><option value="Hunarmand va fermerlar">Craftspeople and farmers</option></select></div>
         <div class="a06-cell"><b>4. Electronic payment</b><label class="ck"><input type="checkbox" value="karta"> Bank card / payment gateway</label><label class="ck"><input type="checkbox" value="ilova"> Payment apps</label><label class="ck"><input type="checkbox" value="qr"> QR payment</label><label class="ck"><input type="checkbox" value="otkazma"> Bank transfer (account)</label><label class="ck"><input type="checkbox" value="naqd"> Payment on delivery</label></div>
         <div class="a06-cell"><b>5. Marketing channels</b><label class="ck"><input type="checkbox" class="mk" value="smm"> SMM (Telegram, Instagram)</label><label class="ck"><input type="checkbox" class="mk" value="seo"> SEO</label><label class="ck"><input type="checkbox" class="mk" value="target"> Targeted / contextual advertising</label><label class="ck"><input type="checkbox" class="mk" value="bloger"> Bloggers</label><label class="ck"><input type="checkbox" class="mk" value="crm"> Follow-up messages via bot/e-mail</label></div>
         <div class="a06-cell"><b>6. Platform concept</b><select class="c-pl"><option value="">— choose —</option><option value="Telegram-bot (MVP)">Telegram bot (MVP)</option><option value="Veb-sayt">Website</option><option value="Mobil ilova">Mobile app</option><option value="Veb-sayt + mobil ilova">Website + mobile app</option></select></div>
@@ -997,7 +997,7 @@ code{color:var(--accent)}
         ];
         var ok=R.filter(function(r){return r[0];}).length;
         w.querySelector('.a06-res').innerHTML=R.map(function(r){ return '<div class="'+(r[0]?'ok':'no')+'">'+(r[0]?'✓ '+r[1]:'✕ '+r[2])+'</div>'; }).join('');
-        w.querySelector('.a06-sum').textContent='Investor’s score: '+ok+' / 8'+(ok===8?' — investitsiya olindi! 💰':'');
+        w.querySelector('.a06-sum').textContent='Investor’s score: '+ok+' / 8'+(ok===8?' — investment secured! 💰':'');
         if(window.KG){ window.KG.setScore('a06-cv',ok,8,'Boss: an e-business project'); if(ok===8) window.KG.toast('💰 Boss level beaten!'); }
       });
     })();
@@ -1264,7 +1264,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

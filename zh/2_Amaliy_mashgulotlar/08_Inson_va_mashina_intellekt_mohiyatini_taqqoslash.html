@@ -659,10 +659,10 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
-   {"t":"Moravek paradoksi","d":"对人很难的“高级”脑力活动（计算、下棋）对机器相对容易，而对人很容易的感知和动作（走路、拿东西）对机器却非常困难。"},
+   {"t":"莫拉维克悖论","d":"对人很难的“高级”脑力活动（计算、下棋）对机器相对容易，而对人很容易的感知和动作（走路、拿东西）对机器却非常困难。"},
    {"t":"多元智能理论","d":"H. 加德纳（1983）：智能并非单一——包括语言、逻辑数学、空间、音乐、身体动觉、人际、内省（自我认知）和自然观察等类型。"},
    {"t":"常识（common sense）","d":"关于世界如何运转的不言自明的知识：水会洒、人会累、钱要靠挣。"},
-   {"t":"Umumlashtirish","d":"从几个例子中找出规律，并应用到未见过的新情况的能力。"},
+   {"t":"泛化","d":"从几个例子中找出规律，并应用到未见过的新情况的能力。"},
    {"t":"认知偏差","d":"人类思维中的系统性错误：固守第一印象、只找支持自己观点的事实、疲劳时质量下降。"},
    {"t":"情绪智力","d":"理解和管理自己及他人情绪的能力：与客户沟通、带领团队。"},
    {"t":"人在回路系统（human-in-the-loop）","d":"机器给出建议或初步决定，在重要或不明确的情况下由人作出最终决定。"},
@@ -809,10 +809,10 @@ else:
 
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="人与机器：请预测"><script type="application/json">
-  [{"t":"Inkor","task":"<p>在评论分析器中输入 <code>yomon emas</code>（意为“不错”）。</p>","predict":{"q":"机器会得出什么结论？","o":["Ijobiy","Salbiy","Neytral","报错"],"a":1},"result":"<code>Salbiy 🙁</code>","why":"程序找到了“yomon”（差）一词并记 −1；“emas”（不）不在它的词表中。而人会把“yomon emas”（不错）理解为接近正面。","more":"否定、反讽和语境是简单模型的典型软肋。"},
-   {"t":"Kinoya","task":"<p>请输入：<code>zo‘r xizmat, buyurtmam ikki hafta kech keldi</code></p>（意为“服务真棒，我的订单晚到了两周”）","predict":{"q":"Mashina xulosasi?","o":["Ijobiy","Salbiy","Neytral"],"a":2},"result":"<code>Neytral 😐</code> (ball 0)","why":"“zo‘r”（棒）+1，“kech”（晚）−1 → 0。而客户其实非常不满。","more":"因此，评论分析中模棱两可的情况要交给人处理。"},
+  [{"t":"否定","task":"<p>在评论分析器中输入 <code>yomon emas</code>（意为“不错”）。</p>","predict":{"q":"机器会得出什么结论？","o":["正面","负面","中性","报错"],"a":1},"result":"<code>负面 🙁</code>","why":"程序找到了“yomon”（差）一词并记 −1；“emas”（不）不在它的词表中。而人会把“yomon emas”（不错）理解为接近正面。","more":"否定、反讽和语境是简单模型的典型软肋。"},
+   {"t":"反讽","task":"<p>请输入：<code>zo‘r xizmat, buyurtmam ikki hafta kech keldi</code></p>（意为“服务真棒，我的订单晚到了两周”）","predict":{"q":"机器的判断是什么？","o":["正面","负面","中性"],"a":2},"result":"<code>中性 😐</code>（分值 0）","why":"“zo‘r”（棒）+1，“kech”（晚）−1 → 0。而客户其实非常不满。","more":"因此，评论分析中模棱两可的情况要交给人处理。"},
    {"t":"乘法","task":"<p>浏览器要完成 1,000,000 次两位数乘法。</p>","predict":{"q":"你觉得需要多长时间？","o":["几分钟","几秒钟","一秒的一小部分","一小时"],"a":2},"result":"通常只需一秒的一小部分","why":"现代处理器每秒能执行数十亿次简单运算。","more":"确切时间取决于你的电脑——可在比赛小组件中测量。"},
-   {"t":"Moravek paradoksi","task":"<p>两项任务：(A) 计算 20 件商品价格的平均值；(B) 把桌上凌乱摆放的各种物品拿起来放进盒子。</p>","predict":{"q":"哪一项更难教会机器人或程序？","o":["A","B","两者相同"],"a":1},"result":"B——抓取和摆放物品","why":"感知和精细动作经过数百万年进化，对我们显得“容易”，对机器却极其复杂。计算则可归结为明确的规则。","more":"所以办公室核算早已自动化，而通用的家务清洁机器人仍很少见。"}]
+   {"t":"莫拉维克悖论","task":"<p>两项任务：(A) 计算 20 件商品价格的平均值；(B) 把桌上凌乱摆放的各种物品拿起来放进盒子。</p>","predict":{"q":"哪一项更难教会机器人或程序？","o":["A","B","两者相同"],"a":1},"result":"B——抓取和摆放物品","why":"感知和精细动作经过数百万年进化，对我们显得“容易”，对机器却极其复杂。计算则可归结为明确的规则。","more":"所以办公室核算早已自动化，而通用的家务清洁机器人仍很少见。"}]
   </script></div>
 </section>
 
@@ -821,15 +821,15 @@ else:
   <p class="lead-p">7道任务。编程题提供现成的“模板”——只需补充必要的代码行，然后点击🧪 检查按钮。</p>
 
   <div class="w-quiz" data-title="1. 谁做得更好？"><script type="application/json">
-  [{"q":"按欺诈特征筛查每月 200 万笔交易","o":["Mashina","Inson","两者相同"],"a":0,"e":"大批量和高速度是机器的强项；可疑交易再由人复查。"},
-   {"q":"通过谈判解决与不满的重要客户的纠纷","o":["Inson","Mashina","两者相同"],"a":0,"e":"共情、语境和信任是人的强项。"},
+  [{"q":"按欺诈特征筛查每月 200 万笔交易","o":["机器","人","两者相同"],"a":0,"e":"大批量和高速度是机器的强项；可疑交易再由人复查。"},
+   {"q":"通过谈判解决与不满的重要客户的纠纷","o":["人","机器","两者相同"],"a":0,"e":"共情、语境和信任是人的强项。"},
    {"q":"为新市场选择非常规的商业战略","o":["人（借助人工智能分析）","只靠机器","无人提供"],"a":0,"e":"人工智能准备方案和数据；不确定性和责任由人承担。"},
-   {"q":"从 10,000 张扫描小票中提取金额和日期","o":["机器（人工抽查）","仅由人完成","Hech biri"],"a":0,"e":"重复性感知任务——实现自动化，质量靠抽查控制。"},
-   {"q":"解雇员工的最终决定","o":["Inson","Mashina","随机选择"],"a":0,"e":"关系人的命运的决定——道德和法律责任在人。"}]
+   {"q":"从 10,000 张扫描小票中提取金额和日期","o":["机器（人工抽查）","仅由人完成","以上都不是"],"a":0,"e":"重复性感知任务——实现自动化，质量靠抽查控制。"},
+   {"q":"解雇员工的最终决定","o":["人","机器","随机选择"],"a":0,"e":"关系人的命运的决定——道德和法律责任在人。"}]
   </script></div>
 
   <div class="w-match" data-title="2. 加德纳：智能类型与实例"><script type="application/json">
-  [["Lingvistik","撰写有说服力的商务信函"],["逻辑数学型","编制损益核算"],["Fazoviy","规划卖场的商品陈列"],["Shaxslararo","调解团队中的矛盾"],["内省（自我认知）","评估自己的长处和短处"],["身体动觉型","匠人的精细手工"],["Musiqiy","让人记得住的广告旋律"],["Tabiiy-ekologik","到田里查看并评估作物状况"]]
+  [["语言保障","撰写有说服力的商务信函"],["逻辑数学型","编制损益核算"],["空间智能","规划卖场的商品陈列"],["人际智能","调解团队中的矛盾"],["内省（自我认知）","评估自己的长处和短处"],["身体动觉型","匠人的精细手工"],["音乐智能","让人记得住的广告旋律"],["自然观察智能","到田里查看并评估作物状况"]]
   </script></div>
 
   <div class="w-order" data-title="3. 混合信贷决策：正确顺序" data-desc="请将人与人工智能协作审核贷款申请的流程按顺序排列。"><script type="application/json">
@@ -840,7 +840,7 @@ else:
   [{"s":"信贷专员一天下来疲劳时决策质量可能下降——这不是机器特有的错误。","a":true,"e":"疲劳是人为错误的来源。"},
    {"s":"如果模型从往年不公正的决定中学习，就可能重复这种不公。","a":true,"e":"数据偏差是机器特有的错误来源。"},
    {"s":"人和机器总在同样的地方出错，所以合作毫无用处。","a":false,"e":"两者错误各不相同——所以能够互补。"},
-   {"s":"把低置信度的情况交给人处理是好做法。","a":true,"e":"Human-in-the-loop yondashuvi."},
+   {"s":"把低置信度的情况交给人处理是好做法。","a":true,"e":"人在回路（human-in-the-loop）方法。"},
    {"s":"聊天机器人语气自信，就保证答案正确。","a":false,"e":"幻觉内容同样是用自信的语气说出来的。"}]
   </script></div>
 
@@ -852,7 +852,7 @@ kechikish = int(input())
 ulush = tolov / daromad
 # shartlarni yozing
   </script>
-  <script type="application/json" class="testlar">[{"in":"8000000\n2000000\n0","out":"Avtomatik tasdiq","nom":"ulush 0.25"},{"in":"6000000\n1800000\n0","out":"Avtomatik tasdiq","nom":"ulush aynan 0.3"},{"in":"6000000\n2400000\n0","out":"Mutaxassis ko‘rib chiqadi","nom":"ulush 0.4"},{"in":"9000000\n1000000\n1","out":"Mutaxassis ko‘rib chiqadi","nom":"bitta kechikish"},{"in":"5000000\n3000000\n0","out":"Avtomatik rad (tushuntirish bilan)","nom":"ulush 0.6"},{"in":"10000000\n1000000\n3","out":"Avtomatik rad (tushuntirish bilan)","nom":"3 ta kechikish"},{"in":"4000000\n2000000\n2","out":"Mutaxassis ko‘rib chiqadi","nom":"ulush aynan 0.5"}]</script>
+  <script type="application/json" class="testlar">[{"in":"8000000\n2000000\n0","out":"Avtomatik tasdiq","nom":"占比 0.25"},{"in":"6000000\n1800000\n0","out":"Avtomatik tasdiq","nom":"占比恰好 0.3"},{"in":"6000000\n2400000\n0","out":"Mutaxassis ko‘rib chiqadi","nom":"占比 0.4"},{"in":"9000000\n1000000\n1","out":"Mutaxassis ko‘rib chiqadi","nom":"一次逾期"},{"in":"5000000\n3000000\n0","out":"Avtomatik rad (tushuntirish bilan)","nom":"占比 0.6"},{"in":"10000000\n1000000\n3","out":"Avtomatik rad (tushuntirish bilan)","nom":"3 次逾期"},{"in":"4000000\n2000000\n2","out":"Mutaxassis ko‘rib chiqadi","nom":"占比恰好 0.5"}]</script>
   <script type="text/plain" class="yechim">
 daromad = int(input())
 tolov = int(input())
@@ -875,7 +875,7 @@ for s in sozlar:
     sanoq[s] = sanoq.get(s, 0) + 1
 # eng ko‘p uchraganini toping (teng bo‘lsa — birinchi uchragani)
   </script>
-  <script type="application/json" class="testlar">[{"in":"Yetkazish tez. Narx qimmat, lekin yetkazish juda tez, sifat ham yaxshi","out":"yetkazish: 2","nom":"namuna (teng — birinchisi)"},{"in":"sifat sifat yaxshi, narx yaxshi, sifat","out":"sifat: 3"},{"in":"Kech keldi. Kech, juda kech","out":"kech: 3","nom":"katta-kichik harf"},{"in":"rahmat","out":"rahmat: 1","nom":"bitta so‘z"}]</script>
+  <script type="application/json" class="testlar">[{"in":"Yetkazish tez. Narx qimmat, lekin yetkazish juda tez, sifat ham yaxshi","out":"yetkazish: 2","nom":"示例（相等时取第一个）"},{"in":"sifat sifat yaxshi, narx yaxshi, sifat","out":"sifat: 3"},{"in":"Kech keldi. Kech, juda kech","out":"kech: 3","nom":"字母大小写"},{"in":"rahmat","out":"rahmat: 1","nom":"其实是同一个单词"}]</script>
   <script type="text/plain" class="yechim">
 matn = input().lower().replace(",", " ").replace(".", " ")
 sozlar = matn.split()
@@ -913,7 +913,7 @@ if ishonch > 0.9
 else:
     print("Avtomatik")
   </script>
-  <script type="application/json" class="testlar">[{"in":"0.95","out":"Avtomatik"},{"in":"0.9","out":"Avtomatik","nom":"chegara 0.9"},{"in":"0.42","out":"Insonga"}]</script>
+  <script type="application/json" class="testlar">[{"in":"0.95","out":"Avtomatik"},{"in":"0.9","out":"Avtomatik","nom":"边界值 0.9"},{"in":"0.42","out":"Insonga"}]</script>
   <script type="text/plain" class="yechim">
 ishonch = float(input())
 if ishonch >= 0.9:
@@ -944,7 +944,7 @@ for _ in range(n):
     # qarorni aniqlang va chiqaring
 print(f"Inson yuklamasi: {round(inson * 100 / n)}%")
     </script>
-    <script type="application/json" class="testlar">[{"in":"5\nA1 0.92 0\nA2 0.55 0\nA3 0.12 0\nA4 0.97 1\nA5 0.8 0","out":"A1: TASDIQ\nA2: INSON\nA3: RAD\nA4: INSON\nA5: TASDIQ\nInson yuklamasi: 40%","nom":"namuna"},{"in":"3\nB1 0.3 0\nB2 0.29 0\nB3 0.79 0","out":"B1: INSON\nB2: RAD\nB3: INSON\nInson yuklamasi: 67%","nom":"chegaralar"},{"in":"2\nC1 0.99 0\nC2 0.05 0","out":"C1: TASDIQ\nC2: RAD\nInson yuklamasi: 0%"},{"in":"1\nD1 0.1 1","out":"D1: INSON\nInson yuklamasi: 100%","nom":"bayroq ustun"}]</script>
+    <script type="application/json" class="testlar">[{"in":"5\nA1 0.92 0\nA2 0.55 0\nA3 0.12 0\nA4 0.97 1\nA5 0.8 0","out":"A1: TASDIQ\nA2: INSON\nA3: RAD\nA4: INSON\nA5: TASDIQ\nInson yuklamasi: 40%","nom":"示例"},{"in":"3\nB1 0.3 0\nB2 0.29 0\nB3 0.79 0","out":"B1: INSON\nB2: RAD\nB3: INSON\nInson yuklamasi: 67%","nom":"边界值"},{"in":"2\nC1 0.99 0\nC2 0.05 0","out":"C1: TASDIQ\nC2: RAD\nInson yuklamasi: 0%"},{"in":"1\nD1 0.1 1","out":"D1: INSON\nInson yuklamasi: 100%","nom":"标记优先"}]</script>
     <script type="text/plain" class="yechim">
 n = int(input())
 inson = 0
@@ -972,9 +972,9 @@ print(f"Inson yuklamasi: {round(inson * 100 / n)}%")
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"在哪项指标上当今人工智能明显胜过人类？","o":["快速处理海量数据","常识","Empatiya","道德责任"],"a":0,"e":"速度和规模是机器的强项。"},
+  [{"q":"在哪项指标上当今人工智能明显胜过人类？","o":["快速处理海量数据","常识","共情","道德责任"],"a":0,"e":"速度和规模是机器的强项。"},
    {"q":"词语计数程序把评论“yomon emas”（不错）判为负面。原因是什么？","o":["程序没有考虑语境和否定","程序运行缓慢","评论太长","电脑坏了"],"a":0,"e":"数词语不等于理解意思。"},
-   {"q":"按加德纳的理论，解决团队冲突属于哪类智能？","o":["Shaxslararo","逻辑数学型","Fazoviy","Musiqiy"],"a":0,"e":"理解他人并与之沟通。"},
+   {"q":"按加德纳的理论，解决团队冲突属于哪类智能？","o":["人际智能","逻辑数学型","空间智能","音乐智能"],"a":0,"e":"理解他人并与之沟通。"},
    {"q":"混合系统中把阈值从 0.8 → 0.95 调高会怎样？","o":["自动批准减少，人工工作量增加","人工工作量减少","什么都不会改变","所有申请都被拒绝"],"a":0,"e":"通过自动批准阈值的申请变少。"},
    {"q":"为什么重要决定的最终发言权要留给人？","o":["责任、语境和道德判断在人","人总是更快","机器无法作决定","法律禁止使用计算机"],"a":0,"e":"机器给出建议，责任由人和组织承担。"}]
   </script></div>
@@ -1004,7 +1004,7 @@ print(f"Inson yuklamasi: {round(inson * 100 / n)}%")
     <li>“AI能完全取代这个职业吗？”——列出5条“能”和5条“不能”的论据，以及人机混合工作方案（谁做什么、哪里需要人工把关）。</li>
   </ol>
   <div class="w-variant" data-title="个人任务：职业"><script type="application/json">
-  ["银行信贷专员","Buxgalter","Soliq inspektori","营销经理","销售经理（呼叫中心）","Auditor","Moliyaviy tahlilchi","人力资源（HR）专员","Logistika dispetcheri","保险代理人","统计部门职员","小企业主（商店）"]
+  ["银行信贷专员","会计","税务稽查员","营销经理","销售经理（呼叫中心）","Auditor","金融分析师","人力资源（HR）专员","物流调度员","保险代理人","统计部门职员","小企业主（商店）"]
   </script></div>
   <div class="table-wrap"><div class="cap">评分标准（个人任务）</div>
   <table><thead><tr><th>评分标准</th><th>分数</th></tr></thead><tbody>
@@ -1224,7 +1224,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

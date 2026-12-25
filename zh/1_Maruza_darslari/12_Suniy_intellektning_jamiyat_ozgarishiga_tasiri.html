@@ -660,12 +660,12 @@ code{color:var(--accent)}
   <p class="lead-p">先自己回想这个术语的含义，再点击卡片核对。</p>
   <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
-   {"t":"Avtomatlashtirish","d":"由机器或AI完全代替人完成任务（如自动录入小票数据）。"},
+   {"t":"自动化","d":"由机器或AI完全代替人完成任务（如自动录入小票数据）。"},
    {"t":"增强（augmentation）","d":"AI不取代人，而是帮助其更快更好地工作（如为会计提供分析草稿）。"},
    {"t":"基于任务的方法","d":"不把职业当整体，而是当作一组任务来分析：哪些会自动化、哪些被增强、哪些仍由人完成。"},
    {"t":"计算社会科学","d":"计算社会科学（computational social science）——借助大规模数字数据、算法和建模研究社会的领域。"},
    {"t":"情感分析","d":"自动判断文本中的观点是正面、负面还是中性（客户评论、社交媒体帖子）。"},
-   {"t":"Nowcasting","d":"“现时预测”：在官方统计发布前，依据快速的数字数据（搜索词、支付记录）评估当前状况。"},
+   {"t":"即时预测（Nowcasting）","d":"“现时预测”：在官方统计发布前，依据快速的数字数据（搜索词、支付记录）评估当前状况。"},
    {"t":"基于主体的模型","d":"在计算机上模拟大量“主体”（买家、企业、银行）的行为并观察总体经济结果的方法。"},
    {"t":"过滤气泡","d":"推荐算法只向用户展示符合其观点的内容，使其与其他意见隔绝。"},
    {"t":"AlphaFold","d":"Google DeepMind开发的AI系统，根据氨基酸序列预测蛋白质三维结构。"},
@@ -728,7 +728,7 @@ code{color:var(--accent)}
     var w=document.getElementById('m12-tk'); if(!w) return;
     var I=['🤖','🤝','🧑'];
     var J=[
-      [['把原始单据录入系统',0,'可通过扫描和文字识别实现自动化。'],['银行对账单与账务记录核对',0,'按规则进行的重复性工作。'],['Xarajatlarni toifalash',1,'AI提出建议，会计处理不明确的情况。'],['为月度报告撰写分析说明',1,'AI给出草稿，专业人员核查正误。'],['在税务稽查中维护公司权益',2,'需要承担责任、谈判和专业判断。'],['就财务决策向负责人提供建议',2,'背景理解、信任和责任在人。']],
+      [['把原始单据录入系统',0,'可通过扫描和文字识别实现自动化。'],['银行对账单与账务记录核对',0,'按规则进行的重复性工作。'],['支出分类',1,'AI提出建议，会计处理不明确的情况。'],['为月度报告撰写分析说明',1,'AI给出草稿，专业人员核查正误。'],['在税务稽查中维护公司权益',2,'需要承担责任、谈判和专业判断。'],['就财务决策向负责人提供建议',2,'背景理解、信任和责任在人。']],
       [['回答常见问题（余额、资费）',0,'可由聊天机器人自动完成。'],['把诉求分派到部门',0,'文本分类是AI的常见任务。'],['复杂投诉的回复草稿',1,'AI起草，客服修改并确认。'],['向客户介绍新服务',1,'AI提供信息，客服了解需求。'],['安抚并帮助遭遇诈骗的客户',2,'需要同理心和迅速负责的决定。'],['在例外情况下申请突破规定',2,'权限和责任在人。']],
       [['撰写10版广告文案',1,'AI快速生成，营销人员挑选并按品牌调整。'],['汇总营销活动结果报告',0,'自动收集数据并制表。'],['对客户评价分组',1,'AI分组，营销人员得出结论。'],['确定品牌战略',2,'长期决策，需要市场直觉。'],['与合作伙伴谈判',2,'信任与关系。'],['广告预算在各渠道间分配的建议',1,'模型给出建议，最终决定由人作出。']],
       [['监控库存并发出补货提醒',0,'预测模型自动发出提醒。'],['按季节预测需求',1,'模型预测，经理考虑节假日和本地因素。'],['收银班次表',1,'算法提出方案，兼顾员工意愿。'],['更新价签',0,'可用电子价签自动完成。'],['招聘与激励员工',2,'需要人际关系和责任担当。'],['处理与顾客的纠纷',2,'需要同理心和灵活性。']]
@@ -830,11 +830,11 @@ Keshbek yaxshi, kurs foydali</textarea>
           if(NG.indexOf(n)>=0&&lastIdx>=0&&i-lastIdx<=2){sc-=2*lastVal;out[lastIdx]='<span class="nt">'+out[lastIdx]+'</span>';lastIdx=-1;cls='nt';}
           sc+=v; if(v){lastIdx=i;lastVal=v;}
           out.push(cls?'<span class="'+cls+'">'+esc(wd)+'</span>':esc(wd));});
-        var lab=sc>0?'🙂 ijobiy':sc<0?'🙁 salbiy':'😐 neytral'; s[sc>0?0:sc<0?1:2]++; tot+=sc;
+        var lab=sc>0?'🙂 正面':sc<0?'🙁 负面':'😐 中性'; s[sc>0?0:sc<0?1:2]++; tot+=sc;
         h+='<div class="m12-l"><b class="sc">'+(sc>0?'+':'')+sc+' '+lab+'</b>'+out.join(' ')+'</div>';});
       o.innerHTML=h||'<p>请输入评论…</p>';
       var n=lines.length||1;
-      ag.innerHTML='<b>Umumiy:</b> ijobiy '+s[0]+', salbiy '+s[1]+', neytral '+s[2]+' · 平均得分 '+(tot/n).toFixed(2)+'<br><span style="color:var(--text-2)">注意：“太棒了，应用又卡死了”是反讽！词典法会判为中性，而人理解为负面。“设计很漂亮但登录很慢”——“但”后面的部分更重要。因此现代研究使用机器学习或LLM模型，并用人工复核评估结果。</span>';
+      ag.innerHTML='<b>合计：</b>正面 '+s[0]+'，负面 '+s[1]+'，中性 '+s[2]+' · 平均得分 '+(tot/n).toFixed(2)+'<br><span style="color:var(--text-2)">注意：“太棒了，应用又卡死了”是反讽！词典法会判为中性，而人理解为负面。“设计很漂亮但登录很慢”——“但”后面的部分更重要。因此现代研究使用机器学习或LLM模型，并用人工复核评估结果。</span>';
     }
     ta.addEventListener('input',run);run();
   })();
@@ -849,7 +849,7 @@ Keshbek yaxshi, kurs foydali</textarea>
   </div>
 
   <div class="w-match" data-title="方法与研究问题"><script type="application/json">
-  [["情感分析","银行应用更新后，客户情绪有变化吗？"],["Nowcasting","本季度零售额大约是多少？"],["基于主体的模型","恐慌谣言如何在银行储户中传播？"],["卫星图像分析","统计数据稀少地区的经济活跃度如何？"],["主题建模","市民诉求中哪些话题在增多？"]]
+  [["情感分析","银行应用更新后，客户情绪有变化吗？"],["即时预测（Nowcasting）","本季度零售额大约是多少？"],["基于主体的模型","恐慌谣言如何在银行储户中传播？"],["卫星图像分析","统计数据稀少地区的经济活跃度如何？"],["主题建模","市民诉求中哪些话题在增多？"]]
   </script></div>
 </section>
 
@@ -910,7 +910,7 @@ Keshbek yaxshi, kurs foydali</textarea>
       [[ca,acc],[cr,ac2]].forEach(function(p){cx.strokeStyle=p[1];cx.lineWidth=2.5;cx.beginPath();p[0].forEach(function(v,k){if(k===0)cx.moveTo(px(k),py(v));else cx.lineTo(px(k),py(v));});cx.stroke();});
       cx.strokeStyle=mut;cx.setLineDash([4,4]);cx.beginPath();cx.moveTo(px(N),10);cx.lineTo(px(N),H-20);cx.stroke();cx.setLineDash([]);
       cx.fillStyle=acc;cx.fillText('SI saralagan',40,20);cx.fillStyle=ac2;cx.fillText('tasodifiy',40,34);
-      w.querySelector('.m12-msg').textContent=Q<0.15?'模型质量很差——AI与随机挑选几乎没有区别。糟糕的模型白白浪费资源。':(ca[N]>cr[N]?'SI saralashi '+N+' 次试验中得到 '+ca[N]+' 项发现，随机挑选为 '+cr[N]+' 项。AI并不取代试验，而是把试验引向最有希望的候选对象。':'在此预算下差别很小。请试着改变预算或模型质量。');
+      w.querySelector('.m12-msg').textContent=Q<0.15?'模型质量很差——AI与随机挑选几乎没有区别。糟糕的模型白白浪费资源。':(ca[N]>cr[N]?'AI 分类 '+N+' 次试验中得到 '+ca[N]+' 项发现，随机挑选为 '+cr[N]+' 项。AI并不取代试验，而是把试验引向最有希望的候选对象。':'在此预算下差别很小。请试着改变预算或模型质量。');
     }
     q.addEventListener('input',upd);n.addEventListener('input',upd);upd();
   })();
@@ -923,7 +923,7 @@ Keshbek yaxshi, kurs foydali</textarea>
 
   <div class="w-trials" data-title="请预测"><script type="application/json">
   [{"t":"相关性陷阱","task":"<p>研究者发现：在线支付多的地区，平均收入也较高。</p>","predict":{"q":"哪个结论正确？","o":["在线支付提高了收入","两者有关联，但因果须另行检验（如城市化可能同时影响两者）","关联纯属偶然，应予忽略","收入与在线支付毫无关系"],"a":1},"result":"相关 ≠ 因果。","why":"第三个因素（城市化、网络覆盖、工作类型）可能同时影响这两个指标。","more":"确定因果关系需要实验或专门的计量经济学方法。"},
-   {"t":"抽样偏差","task":"<p>某银行只分析了Instagram评论，就得出“所有客户都对新应用满意”的结论。</p>","predict":{"q":"主要问题是什么？","o":["Instagram评论不能代表全体客户","情感分析完全不起作用","评论太多了","没有任何问题"],"a":0},"result":"Tanlanma noreprezentativ.","why":"不使用该应用或不在Instagram上的客户（如老年人）的意见未被考虑。","more":"应综合多个来源，并用传统问卷加以验证。"},
+   {"t":"抽样偏差","task":"<p>某银行只分析了Instagram评论，就得出“所有客户都对新应用满意”的结论。</p>","predict":{"q":"主要问题是什么？","o":["Instagram评论不能代表全体客户","情感分析完全不起作用","评论太多了","没有任何问题"],"a":0},"result":"样本不具代表性。","why":"不使用该应用或不在Instagram上的客户（如老年人）的意见未被考虑。","more":"应综合多个来源，并用传统问卷加以验证。"},
    {"t":"AI与实验室","task":"<p>AI模型从1000个分子中指出10个“最有希望”的分子。</p>","predict":{"q":"下一步是什么？","o":["立即作为药物投产","在实验室中试验并验证","把其余990个也剔除，结束研究","公布结果并不经试验就申请专利"],"a":1},"result":"实验验证。","why":"AI的结果是需要检验的假设。","more":"AI的价值在于减少试验次数和时间。"}]
   </script></div>
 </section>
@@ -973,7 +973,7 @@ Keshbek yaxshi, kurs foydali</textarea>
    {"q":"哪种数据最适合即时预测（nowcasting）？","o":["银行卡支付额等快速指标","十年前的人口普查","历史小说","只有年度报告"],"a":0,"e":"快速的高频数据。"},
    {"q":"基于词典的情感分析的主要弱点是什么？","o":["无法理解反讽和语境","运行非常慢","只能处理数字","需要联网"],"a":0,"e":"“太棒了，又卡住了”是反讽。"},
    {"q":"数字社会研究中的“样本偏差”是什么意思？","o":["数据来源不能均衡代表全体人口","数据迁移到另一台服务器","研究周期延长","问卷题目改变"],"a":0,"e":"例如只有互联网用户。"},
-   {"q":"AlphaFold在哪个领域取得了革命性成果？","o":["预测蛋白质结构","预测汇率","翻译文本","国际象棋对局"],"a":0,"e":"Strukturaviy biologiya."},
+   {"q":"AlphaFold在哪个领域取得了革命性成果？","o":["预测蛋白质结构","预测汇率","翻译文本","国际象棋对局"],"a":0,"e":"结构生物学。"},
    {"q":"什么是“第四范式”？","o":["数据密集型（data-intensive）科学","仅指理论物理","手工计算","仅仅观察"],"a":0,"e":"继观察、理论和模拟之后的阶段。"},
    {"q":"在自然科学中，AI预测应有的定位是什么？","o":["需经实验检验的假设","最终的科学证明","只是一种宣传工具","具有法律效力的结论"],"a":0,"e":"AI引导实验，但不取代实验。"}]
   </script></div>
@@ -1225,7 +1225,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

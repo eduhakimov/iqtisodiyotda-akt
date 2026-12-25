@@ -669,7 +669,7 @@ code{color:var(--accent)}
    {"t":"机器学习（machine learning）","d":"AI的一个分支：系统不是从程序员那里，而是从数据中的规律学到规则。"},
    {"t":"深度学习（deep learning）","d":"基于多层人工神经网络的机器学习：在图像、语音、文本处理上取得了巨大进展。"},
    {"t":"生成式人工智能（generative AI）","d":"能创作新内容（文本、图像、语音、代码）的模型。例如基于大语言模型的聊天机器人。"},
-   {"t":"Gallyutsinatsiya","d":"生成式模型以肯定的语气给出错误或编造的信息（不存在的来源、错误的数字）。"}
+   {"t":"幻觉","d":"生成式模型以肯定的语气给出错误或编造的信息（不存在的来源、错误的数字）。"}
   ]
   </script></div>
 </section>
@@ -693,8 +693,8 @@ code{color:var(--accent)}
   <figure class="fig">
     <svg viewBox="0 0 640 250" role="img" aria-label="Russell–Norvig 的四种途径">
       <g font-family="Inter, sans-serif" text-anchor="middle" font-size="13">
-        <text x="250" y="22" fill="#6F8C80" font-size="12">insondek</text><text x="480" y="22" fill="#6F8C80" font-size="12">理性（最优）</text>
-        <text x="70" y="90" fill="#6F8C80" font-size="12">fikrlash</text><text x="70" y="195" fill="#6F8C80" font-size="12">行动</text>
+        <text x="250" y="22" fill="#6F8C80" font-size="12">像人一样</text><text x="480" y="22" fill="#6F8C80" font-size="12">理性（最优）</text>
+        <text x="70" y="90" fill="#6F8C80" font-size="12">思考</text><text x="70" y="195" fill="#6F8C80" font-size="12">行动</text>
         <rect x="140" y="35" width="220" height="100" rx="14" fill="#10B981" fill-opacity=".1" stroke="#10B981"/>
         <text x="250" y="70" fill="#10B981" font-weight="700">像人一样思考</text><text x="250" y="92" fill="#6F8C80" font-size="11">认知建模：</text><text x="250" y="108" fill="#6F8C80" font-size="11">人脑是如何工作的？</text>
         <rect x="370" y="35" width="220" height="100" rx="14" fill="#F59E0B" fill-opacity=".1" stroke="#F59E0B"/>
@@ -719,7 +719,7 @@ code{color:var(--accent)}
   <div class="callout info"><span class="ct">在乌兹别克斯坦</span><p>人工智能也已上升到国家政策层面：2021 年 2 月通过了关于为加快引进人工智能技术创造条件的总统决议，此后该领域又出台了新的文件。请在 <b>lex.uz</b> 上搜索“sun’iy intellekt”（人工智能）查找现行文本，并在自主学习作业中引用为资料来源。</p></div>
 
   <div class="w-match" data-title="定义与视角"><script type="application/json">
-  [["“如果在对话中无法与人区分……”","行为（图灵测试）"],["“制造智能机器的科学与工程”","工程（麦卡锡）"],["“选择实现目标的最佳行动”","Ratsional agent"],["“知识就是规则和逻辑符号”","符号主义人工智能"],["“类似神经元的网络从数据中学习”","Konneksionizm"],["“给出预测、建议或决策的机器系统”","政策与法律定义"]]
+  [["“如果在对话中无法与人区分……”","行为（图灵测试）"],["“制造智能机器的科学与工程”","工程（麦卡锡）"],["“选择实现目标的最佳行动”","理性智能体"],["“知识就是规则和逻辑符号”","符号主义人工智能"],["“类似神经元的网络从数据中学习”","Konneksionizm"],["“给出预测、建议或决策的机器系统”","政策与法律定义"]]
   </script></div>
 </section>
 
@@ -805,7 +805,7 @@ code{color:var(--accent)}
     var list=w.querySelector('.m08-list'), res=w.querySelector('.m08-res'), got=0, done=0;
     D.forEach(function(d,i){ var it=document.createElement('div'); it.className='m08-it'; it.innerHTML='<b>'+(i+1)+'. '+d[0]+'</b><div class="m08-ch"></div><div class="m08-e"></div>';
       C.forEach(function(c,j){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.textContent=c; b.addEventListener('click',function(){ if(it.classList.contains('done')) return; var ok=j===d[1]; it.classList.add('done',ok?'ok':'no'); b.classList.add('primary'); done++; if(ok) got++;
-        it.querySelector('.m08-e').innerHTML=(ok?'✅ ':'❌ 正确答案：<b>'+C[d[1]]+'</b>. ')+d[2]; res.textContent='Natija: '+got+' / '+done+(done===D.length?(got>=7?' ——太棒了！':' ——请重读解析。'):''); }); it.querySelector('.m08-ch').appendChild(b); });
+        it.querySelector('.m08-e').innerHTML=(ok?'✅ ':'❌ 正确答案：<b>'+C[d[1]]+'</b>. ')+d[2]; res.textContent='结果： '+got+' / '+done+(done===D.length?(got>=7?' ——太棒了！':' ——请重读解析。'):''); }); it.querySelector('.m08-ch').appendChild(b); });
       list.appendChild(it); });
   })();
   </script>
@@ -887,7 +887,7 @@ code{color:var(--accent)}
       <div>
         <div class="row"><label>数据： <select class="m08-ds"><option value="lin">线性可分</option><option value="xor">XOR（线性不可分）</option></select></label></div>
         <div class="row" style="margin-top:8px"><button class="btn sm primary m08-ep" type="button">▶ 1 个周期</button><button class="btn sm m08-auto" type="button">⏩ 20 个周期</button><button class="btn sm m08-rs" type="button">↻ 归零重置</button></div>
-        <div class="row" style="margin-top:8px"><span style="font-size:.85rem;color:var(--text-2)">点击画布添加数据点：</span><button class="btn sm m08-cl" type="button" data-c="1">🟢 qaytargan</button></div>
+        <div class="row" style="margin-top:8px"><span style="font-size:.85rem;color:var(--text-2)">点击画布添加数据点：</span><button class="btn sm m08-cl" type="button" data-c="1">🟢 已还款</button></div>
         <div class="m08-st"></div>
         <p style="font-size:.85rem;color:var(--text-2);margin:.5em 0 0">背景色代表模型的“看法”：落在绿色区域的新客户会获得贷款。直线就是决策边界。</p>
       </div>
@@ -911,15 +911,15 @@ code{color:var(--accent)}
       if(W[2]!==0||W[1]!==0){ ctx.strokeStyle='#F59E0B'; ctx.lineWidth=2.5; ctx.beginPath();
         if(Math.abs(W[2])>1e-9){ var y0=-(W[0])/W[2], y1=-(W[0]+W[1])/W[2]; ctx.moveTo(0,(1-y0)*S); ctx.lineTo(S,(1-y1)*S); } else { var xx=-W[0]/W[1]; ctx.moveTo(xx*S,0); ctx.lineTo(xx*S,S); } ctx.stroke(); }
       P.forEach(function(p){ ctx.beginPath(); ctx.arc(p[0]*S,(1-p[1])*S,6,0,7); ctx.fillStyle=p[2]>0?'#10B981':'#FB7185'; ctx.fill(); ctx.lineWidth=1.5; ctx.strokeStyle=pred(p[0],p[1])===p[2]?'#ffffff':'#111827'; ctx.stroke(); });
-      ctx.fillStyle='#6F8C80'; ctx.font='11px sans-serif'; ctx.fillText('daromad →',S-70,S-6); ctx.save(); ctx.translate(12,70); ctx.rotate(-Math.PI/2); ctx.fillText('qarz yuki →',0,0); ctx.restore();
+      ctx.fillStyle='#6F8C80'; ctx.font='11px sans-serif'; ctx.fillText('收入 →',S-70,S-6); ctx.save(); ctx.translate(12,70); ctx.rotate(-Math.PI/2); ctx.fillText('债务负担 →',0,0); ctx.restore();
       var a=Math.round(acc()*100);
-      st.textContent='Epoxa: '+ep+'   准确率： '+a+'%\n权重：w0='+W[0].toFixed(2)+'  w1='+W[1].toFixed(2)+'  w2='+W[2].toFixed(2)+(ds.value==='xor'&&ep>=10?'\n⚠ XOR：一条直线无法分开所有点。需要更复杂的模型（多层网络）。':a===100&&ep>0?'\n✅ 模型已完全分开训练数据。':'');
+      st.textContent='训练轮次： '+ep+'   准确率： '+a+'%\n权重：w0='+W[0].toFixed(2)+'  w1='+W[1].toFixed(2)+'  w2='+W[2].toFixed(2)+(ds.value==='xor'&&ep>=10?'\n⚠ XOR：一条直线无法分开所有点。需要更复杂的模型（多层网络）。':a===100&&ep>0?'\n✅ 模型已完全分开训练数据。':'');
     }
     w.querySelector('.m08-ep').addEventListener('click',epoch);
     w.querySelector('.m08-auto').addEventListener('click',function(){ for(var i=0;i<20;i++) epoch(); });
     w.querySelector('.m08-rs').addEventListener('click',function(){ W=[0,0,0]; ep=0; draw(); });
     ds.addEventListener('change',gen);
-    clb.addEventListener('click',function(){ addC=-addC; clb.textContent=addC>0?'🟢 qaytargan':'🔴 qaytarmagan'; });
+    clb.addEventListener('click',function(){ addC=-addC; clb.textContent=addC>0?'🟢 已还款':'🔴 未还款'; });
     cv.addEventListener('click',function(e){ var r=cv.getBoundingClientRect(); P.push([(e.clientX-r.left)/r.width,1-(e.clientY-r.top)/r.height,addC]); draw(); });
     gen();
   })();
@@ -928,8 +928,8 @@ code{color:var(--accent)}
 
   <div class="w-quiz" data-title="快速检测：主题 8.3"><script type="application/json">
   [{"q":"哪种关系是正确的？","o":["生成式AI ⊂ 深度学习 ⊂ 机器学习 ⊂ AI","AI ⊂ 机器学习 ⊂ 深度学习","机器学习和AI是一回事","深度学习不属于AI"],"a":0,"e":"层层包含关系：每个生成式模型都属于深度学习，深度学习又属于机器学习。"},
-   {"q":"银行模型只用2019至2021年的数据训练，在新的经济形势下开始出错。这是哪种局限？","o":["环境变化（数据分布偏移）","Gallyutsinatsiya","黑箱","Javobgarlik"],"a":0,"e":"模型学到的是旧规律，而世界已经变了。"},
-   {"q":"聊天机器人在报告中引用了不存在的来源。这是……","o":["gallyutsinatsiya","tarafkashlik","环境变化","不是过拟合，而是正常现象"],"a":0,"e":"生成式模型以肯定的语气编造了信息。"}]
+   {"q":"银行模型只用2019至2021年的数据训练，在新的经济形势下开始出错。这是哪种局限？","o":["环境变化（数据分布偏移）","幻觉","黑箱","责任"],"a":0,"e":"模型学到的是旧规律，而世界已经变了。"},
+   {"q":"聊天机器人在报告中引用了不存在的来源。这是……","o":["幻觉","偏见","环境变化","不是过拟合，而是正常现象"],"a":0,"e":"生成式模型以肯定的语气编造了信息。"}]
   </script></div>
 </section>
 
@@ -974,12 +974,12 @@ code{color:var(--accent)}
   [{"q":"“人工智能”这一术语的出现与哪件事有关？","o":["达特茅斯研讨会提案（1955）及研讨会（1956）","第一台计算机ENIAC的发布","互联网的出现","图灵1936年的论文"],"a":0,"e":"J.麦卡锡及其同事在1955年的提案中使用了该术语，研讨会于1956年举行。"},
    {"q":"1950年，图灵建议用什么来代替“机器能思考吗？”这个问题？","o":["模仿游戏（图灵测试）","IQ 测试","国际象棋对局","逻辑证明"],"a":0,"e":"即检验在对话中能否把机器与人区分开。"},
    {"q":"在Russell–Norvig的框架中，AI定义按哪两个维度分类？","o":["思考/行动与类人/理性","快/慢与便宜/昂贵","硬件/软件","符号/统计与开放/封闭"],"a":0,"e":"四类：像人一样思考、理性地思考、像人一样行动、理性地行动。"},
-   {"q":"1980年是谁明确界定了“强”人工智能与“弱”人工智能的区别？","o":["Jon Serl","Alan Tyuring","Jon Makkarti","Ada Lavleys"],"a":0,"e":"论文《心智、大脑与程序》。"},
+   {"q":"1980年是谁明确界定了“强”人工智能与“弱”人工智能的区别？","o":["约翰·塞尔","艾伦·图灵","约翰·麦卡锡","阿达·洛夫莱斯"],"a":0,"e":"论文《心智、大脑与程序》。"},
    {"q":"“中文房间”思想实验的主要结论是什么？","o":["按规则处理符号并非理解意义","计算机学不会中文","翻译软件毫无用处","图灵测试永远正确"],"a":0,"e":"句法不能带来语义。"},
-   {"q":"当今所有现实的AI系统属于哪一类？","o":["弱（专用）人工智能","强人工智能","通用人工智能（AGI）","Super-intellekt"],"a":0,"e":"每个系统都只在特定任务范围内工作。"},
+   {"q":"当今所有现实的AI系统属于哪一类？","o":["弱（专用）人工智能","强人工智能","通用人工智能（AGI）","超级智能"],"a":0,"e":"每个系统都只在特定任务范围内工作。"},
    {"q":"什么是AGI？","o":["能以人类水平学会并完成任何智力任务的假想系统","任何聊天机器人","只有机器人","基于规则的专家系统"],"a":0,"e":"通用人工智能尚未被创造出来。"},
    {"q":"哪个方向是由系统自己而非程序员从数据中找出规则？","o":["机器学习","传统编程","电子表格","数据库"],"a":0,"e":"这是机器学习（ML）的定义。"},
-   {"q":"只用城市客户数据训练的评分模型错误评估农村客户。主要原因是什么？","o":["训练数据缺乏代表性（依赖数据、偏见）","Kompyuter sekin","模型的屏幕太小","Gallyutsinatsiya"],"a":0,"e":"模型不了解它没见过的群体的规律。"},
+   {"q":"只用城市客户数据训练的评分模型错误评估农村客户。主要原因是什么？","o":["训练数据缺乏代表性（依赖数据、偏见）","电脑很慢","模型的屏幕太小","幻觉"],"a":0,"e":"模型不了解它没见过的群体的规律。"},
    {"q":"用一条直线划分类别的感知机无法解决哪个问题？","o":["XOR","线性可分的两类","按收入分成两组","区分高价和低价"],"a":0,"e":"XOR中的类别不是线性可分的（明斯基与帕珀特，1969）。"}]
   </script></div>
 </section>
@@ -1232,7 +1232,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

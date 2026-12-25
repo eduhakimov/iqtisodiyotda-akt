@@ -789,7 +789,7 @@ code{color:var(--accent)}
         <rect x="178" y="55" width="140" height="80" rx="14" fill="rgba(245,158,11,.12)" stroke="#F59E0B" stroke-width="1.6"/>
         <text x="248" y="88" fill="#D97706" font-weight="700">经济</text><text x="248" y="108" fill="#6F8C80">辅导价格下降</text>
         <rect x="348" y="55" width="140" height="80" rx="14" fill="rgba(96,165,250,.12)" stroke="#60A5FA" stroke-width="1.6"/>
-        <text x="418" y="88" fill="#2563EB" font-weight="700">教学法</text><text x="418" y="108" fill="#6F8C80">shaxsiylashtirish</text>
+        <text x="418" y="88" fill="#2563EB" font-weight="700">教学法</text><text x="418" y="108" fill="#6F8C80">个性化</text>
         <rect x="518" y="55" width="154" height="80" rx="14" fill="rgba(139,92,246,.12)" stroke="#8B5CF6" stroke-width="1.6"/>
         <text x="595" y="88" fill="#7C3AED" font-weight="700">制度</text><text x="595" y="108" fill="#6F8C80">评价方式和角色改变</text>
         <line x1="150" y1="95" x2="174" y2="95" stroke="#10B981" stroke-width="2" marker-end="url(#m13-ah)"/>
@@ -972,10 +972,10 @@ code{color:var(--accent)}
   </tbody></table></div>
 
   <div class="w-trials" data-title="案例：请你预判"><script type="application/json">
-  [{"t":"早期预警","task":"<p>大学系统将二年级学生Bobur标记为“辍学风险高”：最近3周他的出勤率急剧下降。</p>","predict":{"q":"正确的下一步是什么？","o":["自动发警告信并停发助学金","辅导员与Bobur谈话，查明原因","什么都不做——系统可能出错了","向全班公布该信息"],"a":1},"result":"Kurator suhbati","why":"系统只发出<b>信号</b>。原因可能是生病、家庭问题或打工。作决定的不是数据，而是了解情况的人。","more":"这类系统也会有误报（false positive）；因此不实施自动处罚。"},
-   {"t":"AI 导师模式","task":"<p>教研室正在为经济学理论课配置AI导师。两种方案：（A）对问题立即给出完整答案；（B）先提出引导性问题，带学生找到答案。</p>","predict":{"q":"哪一种对学习更有效？","o":["A——节省时间","B——让学生自己思考","两者相同","Hech biri"],"a":1},"result":"方案 B","why":"现成答案更快，但学习是主动思考的过程。引导性问题（苏格拉底式提问）促使学生思考。"},
-   {"t":"Detektor","task":"<p>“AI检测器”把Malika的文章标记为“87%由AI撰写”。Malika说文章是自己写的。</p>","predict":{"q":"教师应该怎么做？","o":["立即打0分","要求提交草稿，并通过口头交谈核实","换个检测软件复查并相信其结果","对作业置之不理"],"a":1},"result":"补充证据并面谈。","why":"检测器并不可靠，也可能误判人写的文本。公正的决定应基于多项证据和学生本人的说明。"},
-   {"t":"数字鸿沟","task":"<p>某学院规定所有作业只能通过AI平台提交。班里有4名学生家中没有网络。</p>","predict":{"q":"这一决定的主要问题是什么？","o":["Platforma qimmat","破坏了机会平等","AI会给出错误答案","没有任何问题"],"a":1},"result":"Imkoniyat tengligi","why":"如果技术不能为人人平等获得，就会加剧教育不平等。需要机房和其他提交途径。"}]
+  [{"t":"早期预警","task":"<p>大学系统将二年级学生Bobur标记为“辍学风险高”：最近3周他的出勤率急剧下降。</p>","predict":{"q":"正确的下一步是什么？","o":["自动发警告信并停发助学金","辅导员与Bobur谈话，查明原因","什么都不做——系统可能出错了","向全班公布该信息"],"a":1},"result":"与导师面谈","why":"系统只发出<b>信号</b>。原因可能是生病、家庭问题或打工。作决定的不是数据，而是了解情况的人。","more":"这类系统也会有误报（false positive）；因此不实施自动处罚。"},
+   {"t":"AI 导师模式","task":"<p>教研室正在为经济学理论课配置AI导师。两种方案：（A）对问题立即给出完整答案；（B）先提出引导性问题，带学生找到答案。</p>","predict":{"q":"哪一种对学习更有效？","o":["A——节省时间","B——让学生自己思考","两者相同","以上都不是"],"a":1},"result":"方案 B","why":"现成答案更快，但学习是主动思考的过程。引导性问题（苏格拉底式提问）促使学生思考。"},
+   {"t":"检测器","task":"<p>“AI检测器”把Malika的文章标记为“87%由AI撰写”。Malika说文章是自己写的。</p>","predict":{"q":"教师应该怎么做？","o":["立即打0分","要求提交草稿，并通过口头交谈核实","换个检测软件复查并相信其结果","对作业置之不理"],"a":1},"result":"补充证据并面谈。","why":"检测器并不可靠，也可能误判人写的文本。公正的决定应基于多项证据和学生本人的说明。"},
+   {"t":"数字鸿沟","task":"<p>某学院规定所有作业只能通过AI平台提交。班里有4名学生家中没有网络。</p>","predict":{"q":"这一决定的主要问题是什么？","o":["平台价格昂贵","破坏了机会平等","AI会给出错误答案","没有任何问题"],"a":1},"result":"机会平等","why":"如果技术不能为人人平等获得，就会加剧教育不平等。需要机房和其他提交途径。"}]
   </script></div>
 </section>
 
@@ -1007,7 +1007,7 @@ code{color:var(--accent)}
     <div><span class="e">🏛</span><b>在国家政策中</b>AI教育的成效取决于基础设施和教师能力，这关系到预算的优先安排。</div>
   </div>
   <div class="w-match" data-title="工具及其任务"><script type="application/json">
-  [["SI-tutor","与学生对话，用引导性问题讲解"],["Adaptiv platforma","根据作答选择下一题的难度"],["学习分析","依据活跃度数据找出难点和有风险的学生"],["测验生成器","就同一主题生成大量题目变体"],["Deklaratsiya","学生公开说明自己如何使用AI"]]
+  [["SI-tutor","与学生对话，用引导性问题讲解"],["自适应学习平台","根据作答选择下一题的难度"],["学习分析","依据活跃度数据找出难点和有风险的学生"],["测验生成器","就同一主题生成大量题目变体"],["声明","学生公开说明自己如何使用AI"]]
   </script></div>
 </section>
 
@@ -1274,7 +1274,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

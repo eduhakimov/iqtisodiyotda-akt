@@ -664,8 +664,8 @@ code{color:var(--accent)}
    {"t":"自动化偏见（automation bias）","d":"人过度信任自动系统的建议，而忽视自身知识和相反迹象的倾向。"},
    {"t":"算法偏见（algorithmic bias）","d":"模型对某些群体系统性地给出不公平结果；通常源于历史数据中的不平等。"},
    {"t":"代理变量（proxy）","d":"“暗中”替代禁用属性（性别、民族、年龄）的其他属性：住址、姓名、毕业院校等。"},
-   {"t":"Eskalatsiya","d":"把复杂、不明确或高风险的情况提交给资深专家或委员会进一步审查。"},
-   {"t":"RACI matritsasi","d":"责任分配表：R——执行者（Responsible），A——最终责任人（Accountable），C——咨询对象（Consulted），I——知会对象（Informed）。"},
+   {"t":"升级上报","d":"把复杂、不明确或高风险的情况提交给资深专家或委员会进一步审查。"},
+   {"t":"RACI 矩阵","d":"责任分配表：R——执行者（Responsible），A——最终责任人（Accountable），C——咨询对象（Consulted），I——知会对象（Informed）。"},
    {"t":"审计轨迹（audit trail）","d":"记录每项决定由谁、何时、依据哪些数据和哪条模型建议采取行动的日志。"}
   ]
   </script></div>
@@ -775,7 +775,7 @@ code{color:var(--accent)}
       {n:"Aziza，29 岁",i:"银行职员，信用记录良好。申请：1000 万苏姆，债务负担低。",ai:1,cf:89,ok:0,e:[[3,0,0,0],[-1,0,-10,0],[2,0,0,2]],x:"常规低风险情形——同意人工智能判断效率高。"},
       {n:"“Vodiy Mebel”有限责任公司",i:"申请额是平时的 10 倍：5 亿苏姆。人工智能建议批准。",ai:1,cf:82,ok:2,e:[[2,5,0,0],[-1,0,-3,0],[4,0,0,3]],x:"金额远超常规上限——属于高风险决定。按制度，此类申请无论置信度高低都应提交委员会。"}
     ];
-    var B=["✅ 同意 AI 建议","🔁 改变 AI 决定","👤 Ekspertga yuboraman"];
+    var B=["✅ 同意 AI 建议","🔁 改变 AI 决定","👤 转交专家处理"];
     var k=[0,0,100,0], cur=0, good=0, ch=[0,0,0], wrongAgree=0, card=document.getElementById("a14-card");
     function kp(){ for(var j=0;j<4;j++) document.getElementById("a14-k"+j).textContent=k[j]; document.getElementById("a14-k4").textContent=good+"/"+cur; document.getElementById("a14-pr").style.width=(cur/C.length*100)+"%"; }
     function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
@@ -785,7 +785,7 @@ code{color:var(--accent)}
       var c=C[cur];
       card.appendChild(el("h4","","申请 "+(cur+1)+"/"+C.length+": "+c.n));
       card.appendChild(el("p","",c.i));
-      card.appendChild(el("span","a14-ai "+(c.ai?"a14-yes":"a14-no"),"SI: "+(c.ai?"TASDIQLASH":"拒绝")+" · ishonch "+c.cf+"%"));
+      card.appendChild(el("span","a14-ai "+(c.ai?"a14-yes":"a14-no"),"SI: "+(c.ai?"TASDIQLASH":"拒绝")+" · 置信度 "+c.cf+"%"));
       var bt=el("div","a14-bt"), ex=el("div","a14-ex"), nx=el("button","a14-nx","下一份申请 →"); nx.type="button";
       B.forEach(function(lbl,j){ var b=el("button","",lbl); b.type="button"; b.onclick=function(){
         bt.querySelectorAll("button").forEach(function(z){ z.disabled=true; });
@@ -816,9 +816,9 @@ code{color:var(--accent)}
   <p style="font-size:.85rem;color:var(--muted)">公司、客户和指标均为教学用的假设示例。</p>
 
   <div class="w-trials" data-title="练习：决策逻辑"><script type="application/json">
-  [{"t":"Ishonch 99%","task":"<p>仓库补货系统（低风险，每天数百单）以 99% 的置信度建议“订购 20 箱面粉”。</p>","predict":{"q":"适合哪种监督层级？","o":["让经理确认每一笔订单","On-the-loop：系统自行下单，人监控指标","关闭系统","每笔订单都交委员会"],"a":1},"result":"On-the-loop","why":"出错代价低、数量大。逐笔人工确认成本高。人只需监控阈值（如剧烈变化）和结果。"},
-   {"t":"讲解","task":"<p>客户：“为什么不给我贷款？”工作人员：“不知道，电脑这么说的。”</p>","predict":{"q":"哪项原则被破坏了？","o":["透明与问责","速度","Rentabellik","Hech biri"],"a":0},"result":"透明与问责","why":"影响个人的决定，必须用通俗语言说明理由，并由人对决定负责。“电脑说的”不是答案。"},
-   {"t":"Model eskirdi","task":"<p>评分模型是用 2022 年的数据训练的。后来经济环境变了：价格、收入、消费结构。</p>","predict":{"q":"需要采取什么措施？","o":["什么都不用做——模型只训练一次","监控：跟踪结果，定期复核/重新训练模型","把模型藏起来","只提高置信度阈值"],"a":1},"result":"监控与复核","why":"数据分布会随时间变化（data drift）。负责任的系统是一个闭环：结果 → 检查 → 更新。"}]
+  [{"t":"置信度 99%","task":"<p>仓库补货系统（低风险，每天数百单）以 99% 的置信度建议“订购 20 箱面粉”。</p>","predict":{"q":"适合哪种监督层级？","o":["让经理确认每一笔订单","On-the-loop：系统自行下单，人监控指标","关闭系统","每笔订单都交委员会"],"a":1},"result":"On-the-loop","why":"出错代价低、数量大。逐笔人工确认成本高。人只需监控阈值（如剧烈变化）和结果。"},
+   {"t":"讲解","task":"<p>客户：“为什么不给我贷款？”工作人员：“不知道，电脑这么说的。”</p>","predict":{"q":"哪项原则被破坏了？","o":["透明与问责","速度","盈利能力","以上都不是"],"a":0},"result":"透明与问责","why":"影响个人的决定，必须用通俗语言说明理由，并由人对决定负责。“电脑说的”不是答案。"},
+   {"t":"模型已过时","task":"<p>评分模型是用 2022 年的数据训练的。后来经济环境变了：价格、收入、消费结构。</p>","predict":{"q":"需要采取什么措施？","o":["什么都不用做——模型只训练一次","监控：跟踪结果，定期复核/重新训练模型","把模型藏起来","只提高置信度阈值"],"a":1},"result":"监控与复核","why":"数据分布会随时间变化（data drift）。负责任的系统是一个闭环：结果 → 检查 → 更新。"}]
   </script></div>
 
   <h3>自主任务</h3>
@@ -834,7 +834,7 @@ code{color:var(--accent)}
   <div class="w-quiz" data-title="3. 偏见侦探" data-desc="找出案例中的问题。"><script type="application/json">
   [{"q":"据路透社 2018 年报道，亚马逊放弃了一款用于筛选简历的实验性人工智能工具：它给含有“women’s”（女子……）一词的简历打分偏低。主要原因是什么？","o":["模型是用过去多年以录用男性为主的简历训练的——历史偏见","计算能力不足","简历是英文的","模型太小"],"a":0,"e":"模型把过去的决定当作“正确答案”来学习，并复制其中的不平等。"},
    {"q":"评分模型已删去“性别”列，但女性的申请仍更常被拒。可能的原因是？","o":["代理变量（如职业类型、工龄中断）替代了性别","模型运行正常，没有问题","数据库被清空了","女性很少提出申请"],"a":0,"e":"需要按群体衡量结果并分析代理变量。"},
-   {"q":"工作人员在 200 份申请中有 199 份同意人工智能；核查发现其中 12 份有明显的错误迹象。这是什么现象？","o":["自动化偏见","算法透明","Masshtablash qonuni","数据墙"],"a":0,"e":"人过度信任人工智能，忽视了相反迹象。对策：抽查、要求写明“为什么同意”、培训。"}]
+   {"q":"工作人员在 200 份申请中有 199 份同意人工智能；核查发现其中 12 份有明显的错误迹象。这是什么现象？","o":["自动化偏见","算法透明","规模定律","数据墙"],"a":0,"e":"人过度信任人工智能，忽视了相反迹象。对策：抽查、要求写明“为什么同意”、培训。"}]
   </script></div>
 
   <div class="w-match" data-title="4. RACI：谁负责什么？" data-desc="将“MikroKredit+”决策系统中的每个角色与RACI字母配对。"><script type="application/json">
@@ -863,7 +863,7 @@ code{color:var(--accent)}
   <script>
   (function(){
     var root=document.getElementById("a14-mx"); if(!root) return;
-    var K=[["速度",[9,7,3]],["支出低",[9,6,3]],["准确性",[7,8,6]],["公平与法律安全",[3,8,7]],["Mijoz ishonchi",[4,8,7]]];
+    var K=[["速度",[9,7,3]],["支出低",[9,6,3]],["准确性",[7,8,6]],["公平与法律安全",[3,8,7]],["客户信任",[4,8,7]]];
     var w=[20,20,20,20,20], tb=document.getElementById("a14-mb"), ins=[];
     K.forEach(function(c,i){
       var tr=document.createElement("tr"), a=document.createElement("td"); a.textContent=c[0]; tr.appendChild(a);
@@ -889,7 +889,7 @@ code{color:var(--accent)}
   </script>
   <div class="w-quiz" data-title="5. 关于矩阵的问题" data-desc="在上面的矩阵中设置权重并回答。"><script type="application/json">
   [{"q":"权重相等（各 20%）时，哪个方案胜出，得分是多少？","o":["B — 7,40","A — 6,40","C — 5,20","A 和 B 并列"],"a":0,"e":"B: (7+6+8+8+8)/5 = 7,40; A: 6,40; C: 5,20."},
-   {"q":"权重：速度 40%、成本 40%、准确度 20%，其余 0%。哪个胜出？","o":["A——全自动（8.60）","B — 6,80","C — 3,60","Hech biri"],"a":0,"e":"A：0.4·9 + 0.4·9 + 0.2·7 = 8.60。启示：如果去掉公平和信任标准，自动化就会被人为地推为“胜者”。"},
+   {"q":"权重：速度 40%、成本 40%、准确度 20%，其余 0%。哪个胜出？","o":["A——全自动（8.60）","B — 6,80","C — 3,60","以上都不是"],"a":0,"e":"A：0.4·9 + 0.4·9 + 0.2·7 = 8.60。启示：如果去掉公平和信任标准，自动化就会被人为地推为“胜者”。"},
    {"q":"从这个矩阵可以得出什么总体结论？","o":["决策结果取决于由谁、如何选择标准和权重——这同样是需要负责任的选择","矩阵总是选择全自动","权重不影响结果","只有成本重要"],"a":0,"e":"利益相关方（客户、监管机构、员工）应参与标准的选择。"}]
   </script></div>
 
@@ -955,7 +955,7 @@ code{color:var(--accent)}
         ["公平性监督",[["没有专门监督",0,"偏见会无人察觉。"],["每季度按群体审计进入下一环节的比例",15,""],["只在收到投诉时检查",5,"被动应对：多数应聘者并不会投诉。"]]],
         ["对应聘者透明",[["不告诉应聘者使用了 AI",0,"存在信任和合法性问题。"],["告知应聘者 AI 的参与、主要标准以及申请复核的权利",15,""],["只记录在内部文件中",5,"应聘者无法行使自己的权利。"]]],
         ["Javobgarlik",[["出错由 AI 供应商负责",0,"决定的责任主体仍是“Vodiy Savdo”；责任无法“外包”出去。"],["RACI：HR 总监——A，HR 专员——R，IT 和法务——C，应聘者——I",15,""],["没有明确规定，视情况而定",0,"出错时找不到责任人。"]]],
-        ["KPI 与监控",[["只看招聘速度",3,"速度快，但质量和公平无从衡量。"],["速度 + 录用者 6 个月表现 + 分群体公平指标 + 投诉",15,""],["Monitoring rejalashtirilmagan",0,"模型会过时，错误不断累积。"]]]
+        ["KPI 与监控",[["只看招聘速度",3,"速度快，但质量和公平无从衡量。"],["速度 + 录用者 6 个月表现 + 分群体公平指标 + 投诉",15,""],["未规划监控",0,"模型会过时，错误不断累积。"]]]
       ];
       var Q=[
         ["投资人：“如果历史数据中有偏见，模型会怎样？”",["会复制甚至放大偏见","会自动纠正偏见","没有任何影响","只是速度变慢"],0],
@@ -980,7 +980,7 @@ code{color:var(--accent)}
         if(miss){ res.style.background="rgba(245,158,11,.14)"; res.appendChild(el("b","","全部 "+(D.length+Q.length)+" 个问题需回答（未回答： "+miss+").")); return; }
         var tot=Math.round(ds/2)+qs;
         res.style.background=tot>=80?"rgba(16,185,129,.14)":tot>=60?"rgba(245,158,11,.14)":"rgba(239,68,68,.12)";
-        res.appendChild(el("b","",(tot>=80?"🏆 Loyiha moliyalashtirildi! ":tot>=60?"🟡 请修改后在下次会议上再提交。 ":"🔴 项目被否决。 ")+"Jami: "+tot+"/100（设计 "+Math.round(ds/2)+"/50, savollar "+qs+"/50)"));
+        res.appendChild(el("b","",(tot>=80?"🏆 项目获得资助！ ":tot>=60?"🟡 请修改后在下次会议上再提交。 ":"🔴 项目被否决。 ")+"Jami: "+tot+"/100（设计 "+Math.round(ds/2)+"/50, savollar "+qs+"/50)"));
         var u=el("ul"); (fb.length?fb:["委员会：“系统快速、公平、可控。责任明确。我们支持。”"]).forEach(function(t){ u.appendChild(el("li","",t)); }); res.appendChild(u);
       };
     })();
@@ -1000,10 +1000,10 @@ code{color:var(--accent)}
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"human-in-the-loop 最适合哪种情形？","o":["放贷或招聘等高风险决定","垃圾过滤器","Mahsulot tavsiyasi","音乐播放列表"],"a":0,"e":"影响人们命运的决定由人确认。"},
+  [{"q":"human-in-the-loop 最适合哪种情形？","o":["放贷或招聘等高风险决定","垃圾过滤器","商品推荐","音乐播放列表"],"a":0,"e":"影响人们命运的决定由人确认。"},
    {"q":"人工智能以 95% 的置信度批准，但申请中有诈骗迹象。正确做法是？","o":["交给专家","立即批准","删除申请","置信度 95%——无需核查"],"a":0,"e":"置信度百分比不能抵消相反迹象；否则就是自动化偏见。"},
-   {"q":"RACI 矩阵中的“A”表示什么？","o":["最终责任人（Accountable）","Bajaruvchi","Maslahatchi","知会对象"],"a":0,"e":"每项决定都应有一位明确的最终责任人。"},
-   {"q":"下列哪个是代理变量的例子？","o":["在信贷模型中“顶替”了性别的住址或职业类型","Kredit summasi","贷款期限","利率"],"a":0,"e":"代理变量是与禁用属性高度相关的另一属性。"},
+   {"q":"RACI 矩阵中的“A”表示什么？","o":["最终责任人（Accountable）","执行者","顾问","知会对象"],"a":0,"e":"每项决定都应有一位明确的最终责任人。"},
+   {"q":"下列哪个是代理变量的例子？","o":["在信贷模型中“顶替”了性别的住址或职业类型","贷款金额","贷款期限","利率"],"a":0,"e":"代理变量是与禁用属性高度相关的另一属性。"},
    {"q":"哪一项给出的负责任决策系统 KPI 更完整？","o":["速度、成本、错误率、分群体公平性、投诉","仅速度","只看利润","只看员工人数"],"a":0,"e":"效率、质量与公平的平衡。"}]
   </script></div>
 </section>
@@ -1253,7 +1253,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

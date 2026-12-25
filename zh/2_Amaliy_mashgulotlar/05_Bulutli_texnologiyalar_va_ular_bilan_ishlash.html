@@ -660,7 +660,7 @@ code{color:var(--accent)}
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"云盘（cloud storage）","d":"把文件存放在服务商服务器上、可在任意设备打开并分享的服务（Google Drive、OneDrive、Yandex Disk、Dropbox）。"},
-   {"t":"Sinxronlash (sync)","d":"让电脑上的文件夹与云端副本自动保持一致。注意：删除操作也会同步！"},
+   {"t":"同步（sync）","d":"让电脑上的文件夹与云端副本自动保持一致。注意：删除操作也会同步！"},
    {"t":"共享（sharing）","d":"按一定权限让其他用户访问文件：指定具体的人，或通过链接。"},
    {"t":"访问权限（角色）","d":"所有者（owner）、编辑者（editor）、评论者（commenter）、查看者（viewer）——各自允许不同的操作。"},
    {"t":"最小权限原则","d":"给每个用户完成工作所需的最小权限。能看就够的，就不要给编辑权。"},
@@ -765,7 +765,7 @@ code{color:var(--accent)}
       {t:'Ombor_Qoldiq_Hisobi.xlsx',s:'发给：3 名仓库管理员（每天录入库存）',r:'e',h:'p',e:'仓库管理员要录入数据——给编辑权，只给指定的人。'}];
     var ROL={v:0,c:1,e:2}, HAV={p:0,o:1,a:2};
     var i=0, ok=0, sel1=w.querySelector('#a05-rol'), sel2=w.querySelector('#a05-hav');
-    function show(){ var d=D[i]; w.querySelector('.a05-t').textContent=d.t; w.querySelector('.a05-s').textContent=d.s; w.querySelector('.a05-n').textContent='Vaziyat '+(i+1)+' / '+D.length+' · 正确： '+ok;
+    function show(){ var d=D[i]; w.querySelector('.a05-t').textContent=d.t; w.querySelector('.a05-s').textContent=d.s; w.querySelector('.a05-n').textContent='情境 '+(i+1)+' / '+D.length+' · 正确： '+ok;
       sel1.value='e'; sel2.value='a'; w.querySelector('.a05-go').disabled=false; w.querySelector('.a05-next').disabled=true; w.querySelector('.a05-f').textContent='选择角色和方式后点击“确认”。'; w.querySelector('.a05-risk i').style.width='0'; }
     w.querySelector('.a05-go').addEventListener('click',function(){
       var d=D[i], r=sel1.value, h=sel2.value;
@@ -838,7 +838,7 @@ code{color:var(--accent)}
       var n=s.length, turlar={}, boshqa=0, ver=0;
       s.forEach(function(k){turlar[O[k].tur]=1; if(O[k].joy==='boshqa') boshqa++; if(O[k].ver) ver++;});
       var t=Object.keys(turlar).length;
-      var K=[['3 份副本',n>=3],['2 xil saqlovchi',t>=2],['其中 1 份在异地',boshqa>=1]];
+      var K=[['3 份副本',n>=3],['2 种存储设备',t>=2],['其中 1 份在异地',boshqa>=1]];
       w.querySelector('.a05-k').innerHTML=K.map(function(k){return '<span class="'+(k[1]?'ok':'no')+'">'+(k[1]?'✓ ':'✕ ')+k[0]+'</span>';}).join('');
       var ofisdan=s.some(function(k){return O[k].joy==='boshqa';});
       var verOk=s.some(function(k){return O[k].ver;});
@@ -876,8 +876,8 @@ code{color:var(--accent)}
 
   <div class="w-quiz" data-title="2. 选择正确的权限" data-desc="在每种情境中选出符合最小权限原则的答案。"><script type="application/json">
   [{"q":"实习生只需查看和学习市场部文件夹中的横幅设计稿。","o":["查看者","编辑者","所有者","任何有链接的人 — 编辑者"],"a":0,"e":"只需查看即可。"},
-   {"q":"审计员检查年度报告，并在文档页边写下问题。","o":["Izohlovchi","编辑者","所有者","查看者"],"a":0,"e":"写问题属于评论，不改动正文。"},
-   {"q":"总会计师持续填写新的月度报告文件。","o":["编辑者","查看者","Izohlovchi","不给任何权限"],"a":0,"e":"填写文件需要编辑权限。"},
+   {"q":"审计员检查年度报告，并在文档页边写下问题。","o":["解释性","编辑者","所有者","查看者"],"a":0,"e":"写问题属于评论，不改动正文。"},
+   {"q":"总会计师持续填写新的月度报告文件。","o":["编辑者","查看者","解释性","不给任何权限"],"a":0,"e":"填写文件需要编辑权限。"},
    {"q":"员工离职了。他的权限该怎么处理？","o":["立即撤销，文件所有权转到公司账户","保留查看者身份","什么都不做","把所有权交给他"],"a":0,"e":"员工离职时立即撤销权限，以防范内部威胁。"}]
   </script></div>
 
@@ -917,12 +917,12 @@ code{color:var(--accent)}
     var w=document.getElementById('a05-saas'); if(!w) return;
     var Q=[
       {n:'📁 文件与文档',o:[['每位员工使用个人免费账户',0,'文件分散在员工手中，人走就丢'],['使用公司账户的办公 SaaS 套件（邮件 + 网盘 + 文档）',1200,''],['自购服务器',0,'这不是 SaaS，而且需要大笔 CAPEX']],a:1},
-      {n:'🧮 Buxgalteriya',o:[['可对接银行和税务服务的在线会计（SaaS）',600,''],['纸质账本',0,'无法远程办公，也没有自动化'],['数据库只在一台电脑上，没有备份',0,'电脑一坏，数据库就丢了']],a:0},
+      {n:'🧮 会计',o:[['可对接银行和税务服务的在线会计（SaaS）',600,''],['纸质账本',0,'无法远程办公，也没有自动化'],['数据库只在一台电脑上，没有备份',0,'电脑一坏，数据库就丢了']],a:0},
       {n:'🤝 客户管理',o:[['云 CRM（交易、客户历史）',700,''],['经理们的个人 Telegram 聊天记录',0,'经理一走，客户历史也随之带走'],['最昂贵的企业级 ERP 系统',4000,'对 12 人的公司来说过剩且超预算']],a:0},
-      {n:'💾 Zaxira',o:[['只靠同步就够了',0,'同步不是备份'],['云备份服务 + 每月外接硬盘备份（3-2-1）',300,''],['完全不需要备份',0,'数据丢失风险极高']],a:1},
+      {n:'💾 备份',o:[['只靠同步就够了',0,'同步不是备份'],['云备份服务 + 每月外接硬盘备份（3-2-1）',300,''],['完全不需要备份',0,'数据丢失风险极高']],a:1},
       {n:'🔐 访问安全',o:[['所有人共用一个密码',0,'不知道谁做了什么；一次泄露就全部暴露'],['每人独立账户 + 强制双重验证 + 角色权限',0,''],['把密码贴在显示器上',0,'物理泄露']],a:1}];
     var box=w.querySelector('.a05-qs');
-    box.innerHTML=Q.map(function(q,i){return '<div class="a05-q"><b>'+q.n+'</b><select data-i="'+i+'"><option value="">— tanlang —</option>'+q.o.map(function(o,j){return '<option value="'+j+'">'+o[0]+(o[1]?' ('+o[1]+')':'')+'</option>';}).join('')+'</select></div>';}).join('');
+    box.innerHTML=Q.map(function(q,i){return '<div class="a05-q"><b>'+q.n+'</b><select data-i="'+i+'"><option value="">— 请选择 —</option>'+q.o.map(function(o,j){return '<option value="'+j+'">'+o[0]+(o[1]?' ('+o[1]+')':'')+'</option>';}).join('')+'</select></div>';}).join('');
     w.querySelector('.a05-chk').addEventListener('click',function(){
       var sum=0, ok=0, msg=[];
       Q.forEach(function(q,i){ var v=w.querySelector('select[data-i="'+i+'"]').value; if(v===''){msg.push('⬜ '+q.n+'：未选择'); return;} var o=q.o[+v]; sum+=o[1]; if(+v===q.a){ok++;} else msg.push('❌ '+q.n+': '+o[2]); });
@@ -1036,8 +1036,8 @@ code{color:var(--accent)}
 <section class="sec" data-toc="巩固" data-sub="练习">
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
-  [{"q":"合作公司的律师只需在合同上写建议。哪个角色合适？","o":["Izohlovchi","编辑者","所有者","任何有链接的人 — 编辑者"],"a":0,"e":"建议属于评论；正文不变。"},
-   {"q":"3-2-1 规则中的“1”表示什么？","o":["至少一份副本存放在异地（办公室之外）","只需一份副本即可","每天备份一次","Bitta parol"],"a":0,"e":"3 份副本、2 种介质、1 份异地（offsite）。"},
+  [{"q":"合作公司的律师只需在合同上写建议。哪个角色合适？","o":["解释性","编辑者","所有者","任何有链接的人 — 编辑者"],"a":0,"e":"建议属于评论；正文不变。"},
+   {"q":"3-2-1 规则中的“1”表示什么？","o":["至少一份副本存放在异地（办公室之外）","只需一份副本即可","每天备份一次","一个密码"],"a":0,"e":"3 份副本、2 种介质、1 份异地（offsite）。"},
    {"q":"为什么同步不能代替备份？","o":["删除和（病毒）加密也会同步到云端","同步速度非常慢","同步要收费","同步只适用于图片"],"a":0,"e":"同步让两端完全一致——连错误也一样。"},
    {"q":"版本历史支持哪项安全原则？","o":["完整性（以及通过恢复实现的可用性）","仅机密性","都不是","仅速度"],"a":0,"e":"能看到谁在何时改了什么，并可恢复到之前的状态。"},
    {"q":"小公司上云的主要经济优势是什么？","o":["用可预测的月费代替大笔一次性资本支出","免缴税款","不再需要互联网","不再需要员工"],"a":0,"e":"CAPEX → OPEX."}]
@@ -1292,7 +1292,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

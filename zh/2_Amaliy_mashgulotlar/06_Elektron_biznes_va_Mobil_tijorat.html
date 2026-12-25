@@ -662,7 +662,7 @@ code{color:var(--accent)}
    {"t":"单位经济模型（unit economics）","d":"按单个单位（一笔订单或一位客户）计算企业收入和成本的方法。它回答“卖一单到底赚不赚钱？”"},
    {"t":"销售漏斗（sales funnel）","d":"潜在客户的逐步路径：看到 → 点击 → 进入网站 → 加入购物车 → 付款。每一步都有部分客户“流失”。"},
    {"t":"客单价（AOV）","d":"单笔订单的平均金额：收入 ÷ 订单数。"},
-   {"t":"Marja","d":"收入扣除商品成本和变动成本后剩下的比例（百分比）。单笔订单毛利 = 客单价 × 利润率。"},
+   {"t":"毛利","d":"收入扣除商品成本和变动成本后剩下的比例（百分比）。单笔订单毛利 = 客单价 × 利润率。"},
    {"t":"CAC","d":"Customer Acquisition Cost——获取一位新客户的成本：营销支出 ÷ 新客户数。"},
    {"t":"LTV","d":"Lifetime Value——客户在与企业往来期间带来的总毛利：客单价 × 利润率 × 购买次数。"},
    {"t":"盈亏平衡点（break-even）","d":"收入恰好覆盖成本时的销售量：利润 = 0。多卖则盈利，少卖则亏损。"},
@@ -788,7 +788,7 @@ code{color:var(--accent)}
       c.fillStyle=css.getPropertyValue('--text')||'#000'; c.fillText('yalpi foyda',X(maxO)-70,Y(maxO*gpo)+14); c.fillText('支出（广告 + 固定成本）',X(0)+4,Y(mk+fx)-5);
       c.fillStyle=css.getPropertyValue('--accent')||'#080'; c.beginPath(); c.arc(X(ord),Y(gp),5,0,7); c.fill(); c.fillText('siz: '+ord,X(ord)+6,Y(gp)-6);
       var m={1:pr>0&&mk<=6000000&&chk<=200000, 2:rat>=3&&ord>=150, 3:be<=150&&pr>=2000000&&fx>=3000000};
-      [1,2,3].forEach(function(k){ if(m[k]&&!done[k]){ done[k]=1; if(window.KG) window.KG.toast('✅ Missiya '+k+' 已完成！'); } w.querySelector('[data-m="'+k+'"]').classList.toggle('ok',!!done[k]); });
+      [1,2,3].forEach(function(k){ if(m[k]&&!done[k]){ done[k]=1; if(window.KG) window.KG.toast('✅ 任务 '+k+' 已完成！'); } w.querySelector('[data-m="'+k+'"]').classList.toggle('ok',!!done[k]); });
       try{ localStorage.setItem('ia26:a06-ue',JSON.stringify(done)); }catch(e){}
       if(window.KG) window.KG.setScore('a06-ue',Object.keys(done).length,3,'创业模拟器：任务');
     }
@@ -812,8 +812,8 @@ code{color:var(--accent)}
   <div class="w-trials" data-title="先说出结果"><script type="application/json">
   [{"t":"转化率翻倍","task":"<p>把模拟器恢复到初始状态，并将转化率从 1.5% 提高到 3.0%。</p>","predict":{"q":"CAC 会怎样变化？","o":["减少一半","增加一倍","保持不变","降为零"],"a":0},"result":"CAC 50,000 → 25,000 苏姆","why":"预算不变、客户翻倍——每位客户的成本减半。","more":"因此，网站或应用的易用性（UX）是营销中低成本的“发动机”。"},
    {"t":"复购","task":"<p>在初始状态下，把购买次数从 2 提高到 4。</p>","predict":{"q":"会有什么变化？","o":["LTV 和 LTV/CAC 上升，（模拟器中的）月利润不变","月利润翻一番","CAC 下降","什么都没有"],"a":0},"result":"LTV 90,000 → 180,000；LTV/CAC 1.8 → 3.6；月利润未变","why":"复购提高未来利润——本月损益表（P&L）中还看不出来，但获客投资会得到回报。","more":"正因如此，投资者除了月利润，还会问 LTV/CAC。"},
-   {"t":"利润率与盈亏平衡","task":"<p>在初始状态下，把利润率从 30% 提高到 40%。</p>","predict":{"q":"盈亏平衡点会怎样变化？","o":["下降（约 223 → 167）","反而增加","保持不变","增加一倍"],"a":0},"result":"≈ 223 → 167 buyurtma","why":"每笔订单毛利越高，覆盖成本所需订单就越少：1000万 ÷ 45,000 和 1000万 ÷ 60,000。","more":"把利润率提高 1 个百分点，往往比广告投入翻倍更划算。"},
-   {"t":"QR ssenariysi","task":"<p>一家小店引入了扫码支付，顾客排队时间因此缩短。</p>","predict":{"q":"首先影响哪项指标？","o":["转化率（不放弃购买）","固定成本","Tovar tannarxi","Ijara"],"a":0},"result":"转化率提高","why":"支付越方便，“放弃购物车”就越少。","more":"网店也一样，支付环节每多一个填写项，转化率就下降一分。"}]
+   {"t":"利润率与盈亏平衡","task":"<p>在初始状态下，把利润率从 30% 提高到 40%。</p>","predict":{"q":"盈亏平衡点会怎样变化？","o":["下降（约 223 → 167）","反而增加","保持不变","增加一倍"],"a":0},"result":"≈ 223 → 167 笔订单","why":"每笔订单毛利越高，覆盖成本所需订单就越少：1000万 ÷ 45,000 和 1000万 ÷ 60,000。","more":"把利润率提高 1 个百分点，往往比广告投入翻倍更划算。"},
+   {"t":"二维码场景","task":"<p>一家小店引入了扫码支付，顾客排队时间因此缩短。</p>","predict":{"q":"首先影响哪项指标？","o":["转化率（不放弃购买）","固定成本","商品成本","租赁"],"a":0},"result":"转化率提高","why":"支付越方便，“放弃购物车”就越少。","more":"网店也一样，支付环节每多一个填写项，转化率就下降一分。"}]
   </script></div>
 </section>
 
@@ -847,7 +847,7 @@ code{color:var(--accent)}
     var w=document.getElementById('a06-calc'); if(!w) return;
     var ts=w.querySelectorAll('.a06-t'), st={};
     try{ st=JSON.parse(localStorage.getItem('ia26:a06-calc')||'{}'); }catch(e){}
-    function sc(){ var k=Object.keys(st).filter(function(x){return st[x];}).length; if(window.KG) window.KG.setScore('a06-calc',k,ts.length,'Hisob-kitob topshiriqlari'); try{ localStorage.setItem('ia26:a06-calc',JSON.stringify(st)); }catch(e){} }
+    function sc(){ var k=Object.keys(st).filter(function(x){return st[x];}).length; if(window.KG) window.KG.setScore('a06-calc',k,ts.length,'支付指令'); try{ localStorage.setItem('ia26:a06-calc',JSON.stringify(st)); }catch(e){} }
     ts.forEach(function(t,i){
       var inp=t.querySelector('input'), r=t.querySelector('.a06-r');
       if(st[i]){ t.classList.add('ok'); r.innerHTML='✅ 已完成'; }
@@ -913,7 +913,7 @@ code{color:var(--accent)}
   </script>
 
   <div class="w-quiz" data-title="补充：互联网服务案例"><script type="application/json">
-  [{"q":"企业会计不去银行就把 40 名员工的工资转到了卡上。这是哪项服务？","o":["企业网上银行（面向法人）","Internet-treyding","网络保险","手机游戏"],"a":0,"e":"代发工资是企业网上银行的典型功能。"},
+  [{"q":"企业会计不去银行就把 40 名员工的工资转到了卡上。这是哪项服务？","o":["企业网上银行（面向法人）","网上交易","网络保险","手机游戏"],"a":0,"e":"代发工资是企业网上银行的典型功能。"},
    {"q":"商店花 300万苏姆做广告，带来 240万苏姆毛利。ROMI 是多少？","o":["−20%","20%","80%","−80%"],"a":0,"e":"(2.4 − 3) ÷ 3 × 100% = −20%：广告没有回本。"},
    {"q":"对初创企业来说，最便宜的 MVP 移动渠道是哪个？","o":["Telegram-bot","自研操作系统","独立的支付处理中心","电视广告"],"a":0,"e":"机器人无需安装应用，能快速上线。"},
    {"q":"网店应如何正确地接收银行卡信息？","o":["通过支付网关（银行或支付机构）的页面","把卡号和验证码存进自家数据库","通过 Telegram 索要银行卡照片","记录在 Excel 文件里"],"a":0,"e":"卡信息在支付服务的安全页面上输入；商店不保存这些信息。"}]
@@ -963,7 +963,7 @@ code{color:var(--accent)}
       <div class="a06-cg">
         <div class="a06-cell"><b>1. 项目名称与价值主张</b><input type="text" class="c-name" placeholder="名称"><textarea class="c-val" rows="3" style="margin-top:6px" placeholder="你解决什么问题？客户为什么选择你？（至少40个字符）"></textarea></div>
         <div class="a06-cell"><b>2. 商业模式</b><select class="c-mod"><option value="">——请选择——</option><option>B2C</option><option>B2B</option><option>C2C</option><option>C2B</option><option>Marketpleys (B2C/C2C)</option></select></div>
-        <div class="a06-cell"><b>3. 目标客户</b><select class="c-seg"><option value="">——请选择——</option><option value="Talabalar va yoshlar">学生和年轻人</option><option>Ishlovchi oilalar</option><option value="Kichik biznes egalari">小企业主</option><option>Korxonalar (yuridik shaxslar)</option><option value="Hunarmand va fermerlar">手工艺人和农民</option></select></div>
+        <div class="a06-cell"><b>3. 目标客户</b><select class="c-seg"><option value="">——请选择——</option><option value="Talabalar va yoshlar">学生和年轻人</option><option value="Ishlovchi oilalar">有工作收入的家庭</option><option value="Kichik biznes egalari">小企业主</option><option value="Korxonalar (yuridik shaxslar)">企业（法人）</option><option value="Hunarmand va fermerlar">手工艺人和农民</option></select></div>
         <div class="a06-cell"><b>4. 电子支付</b><label class="ck"><input type="checkbox" value="karta"> 银行卡/支付网关</label><label class="ck"><input type="checkbox" value="ilova"> 支付应用</label><label class="ck"><input type="checkbox" value="qr"> 二维码支付</label><label class="ck"><input type="checkbox" value="otkazma"> 银行转账（对公账户）</label><label class="ck"><input type="checkbox" value="naqd"> 货到付款</label></div>
         <div class="a06-cell"><b>5. 营销渠道</b><label class="ck"><input type="checkbox" class="mk" value="smm"> 社交媒体营销（Telegram、Instagram）</label><label class="ck"><input type="checkbox" class="mk" value="seo"> SEO</label><label class="ck"><input type="checkbox" class="mk" value="target"> 定向广告/搜索广告</label><label class="ck"><input type="checkbox" class="mk" value="bloger"> 博主</label><label class="ck"><input type="checkbox" class="mk" value="crm"> 通过机器人/电子邮件二次触达</label></div>
         <div class="a06-cell"><b>6. 平台构想</b><select class="c-pl"><option value="">——请选择——</option><option value="Telegram-bot (MVP)">Telegram 机器人（MVP）</option><option value="Veb-sayt">网站</option><option value="Mobil ilova">手机应用</option><option value="Veb-sayt + mobil ilova">网站 + 移动应用</option></select></div>
@@ -997,7 +997,7 @@ code{color:var(--accent)}
         ];
         var ok=R.filter(function(r){return r[0];}).length;
         w.querySelector('.a06-res').innerHTML=R.map(function(r){ return '<div class="'+(r[0]?'ok':'no')+'">'+(r[0]?'✓ '+r[1]:'✕ '+r[2])+'</div>'; }).join('');
-        w.querySelector('.a06-sum').textContent='投资人评分： '+ok+' / 8'+(ok===8?' — investitsiya olindi! 💰':'');
+        w.querySelector('.a06-sum').textContent='投资人评分： '+ok+' / 8'+(ok===8?' ——已获得投资！💰':'');
         if(window.KG){ window.KG.setScore('a06-cv',ok,8,'BOSS 关：电子商务项目'); if(ok===8) window.KG.toast('💰 BOSS 关通过！'); }
       });
     })();
@@ -1264,7 +1264,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

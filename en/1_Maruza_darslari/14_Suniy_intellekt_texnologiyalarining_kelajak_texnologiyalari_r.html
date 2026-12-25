@@ -661,15 +661,15 @@ code{color:var(--accent)}
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
    {"t":"Large language model (LLM)","d":"A neural network with billions of parameters trained on a huge text corpus. It works by predicting the next “token” in a text."},
-   {"t":"Gallyutsinatsiya (hallucination)","d":"A model producing information that does not match the truth (a made-up fact, source or figure) in a confident tone."},
+   {"t":"Hallucination","d":"A model producing information that does not match the truth (a made-up fact, source or figure) in a confident tone."},
    {"t":"Knowledge cutoff","d":"The last date of the data the model was trained on. Without extra tools the model does not know later events."},
    {"t":"Context window","d":"The amount of text (in tokens) a model can “see” at once. Anything outside it is not taken into account."},
    {"t":"Scaling laws","d":"Empirical relationships showing that model error falls by a power law, at a diminishing rate, as parameters, data and compute grow."},
    {"t":"Compute (FLOP)","d":"The number of operations spent on training a model. A FLOP is one floating-point operation. Training large models is measured at the level of 10²³–10²⁵ FLOP."},
    {"t":"“Data wall”","d":"The point where models can no longer be scaled up just with more data, because the stock of quality human-written open text on the Internet is limited."},
-   {"t":"Interpretatsiya (interpretability)","d":"The ability to understand why a model answered exactly as it did. Large models are often a “black box”."},
+   {"t":"Interpretability","d":"The ability to understand why a model answered exactly as it did. Large models are often a “black box”."},
    {"t":"Artificial general intelligence (AGI)","d":"A hypothetical AI able to learn and perform a wide range of intellectual tasks like a human. There is no single accepted definition."},
-   {"t":"Moravek paradoksi","d":"The observation that things hard for humans (chess, arithmetic) are easy for machines, while things easy for humans (walking, grasping objects) are very hard for machines."}
+   {"t":"Moravec’s paradox","d":"The observation that things hard for humans (chess, arithmetic) are easy for machines, while things easy for humans (walking, grasping objects) are very hard for machines."}
   ]
   </script></div>
 </section>
@@ -827,10 +827,10 @@ code{color:var(--accent)}
   <div class="grid c3">
     <div class="card"><h4 style="margin-top:0;color:var(--accent)">The Turing test (1950)</h4><p style="margin:0">Alan Turing’s proposal: if an interlocutor cannot tell a machine from a person, the machine may be regarded as “thinking”. Criticism: the test measures only <b>behaviour</b>; today’s models can seem human in conversation, but that is no proof of general intelligence.</p></div>
     <div class="card"><h4 style="margin-top:0;color:var(--accent)">The “Chinese room” (1980)</h4><p style="margin:0">Philosopher John Searle’s thought experiment: a person who knows no Chinese uses a rule book to give correct answers to questions in Chinese. Does this person “understand” the language? According to Searle, no: manipulating symbols (syntax) is not understanding meaning (semantics).</p></div>
-    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Moravek paradoksi</h4><p style="margin:0">In the 1980s roboticists (H. Moravec and others) noticed that it is easy to teach a machine chess but very hard to reproduce the walking, grasping and perception of a one-year-old child. So there is a long way between “smart text” and a “smart robot”.</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Moravec’s paradox</h4><p style="margin:0">In the 1980s roboticists (H. Moravec and others) noticed that it is easy to teach a machine chess but very hard to reproduce the walking, grasping and perception of a one-year-old child. So there is a long way between “smart text” and a “smart robot”.</p></div>
   </div>
   <div class="w-match" data-title="The direction and its idea"><script type="application/json">
-  [["Masshtablash gipotezasi","More data and compute lead to general ability"],["Neuro-symbolic AI","Neural network + logical rules"],["Embodied AI","Intelligence forms through interaction with the physical world"],["Reinforcement learning","An agent maximises reward through trial and error"],["“Chinese room”","Manipulating symbols is not yet understanding meaning"],["Moravek paradoksi","Tasks easy for humans are hard for machines"]]
+  [["Scaling hypothesis","More data and compute lead to general ability"],["Neuro-symbolic AI","Neural network + logical rules"],["Embodied AI","Intelligence forms through interaction with the physical world"],["Reinforcement learning","An agent maximises reward through trial and error"],["“Chinese room”","Manipulating symbols is not yet understanding meaning"],["Moravec’s paradox","Tasks easy for humans are hard for machines"]]
   </script></div>
 
   <h3>3. Practical barriers</h3>
@@ -935,7 +935,7 @@ code{color:var(--accent)}
       [bozor,real,huq,tot].forEach(function(v,i){ $("m14-g"+i).textContent=v+"/100"; $("m14-i"+i).style.width=v+"%"; });
       var nm=$("m14-xs").options[$("m14-xs").selectedIndex].text.replace(/^\S+\s/,"");
       $("m14-out").innerHTML="";
-      [["Problem",nm+" sohasida "+sec[0]+"."],["Solution","In our solution "+T[t]+"."],["Data","Model "+M[m][0]+" is what it is based on."],["Daromad",R[r]+"."],["Responsibility",H[h][0]+"."]].forEach(function(p){ var e=document.createElement("p"); var b=document.createElement("b"); b.textContent=p[0]+": "; e.appendChild(b); e.appendChild(document.createTextNode(p[1])); $("m14-out").appendChild(e); });
+      [["Problem",nm+" field, where "+sec[0]+"."],["Solution","In our solution "+T[t]+"."],["Data","Model "+M[m][0]+" is what it is based on."],["Daromad",R[r]+"."],["Responsibility",H[h][0]+"."]].forEach(function(p){ var e=document.createElement("p"); var b=document.createElement("b"); b.textContent=p[0]+": "; e.appendChild(b); e.appendChild(document.createTextNode(p[1])); $("m14-out").appendChild(e); });
       var vd=$("m14-vd"), q=[];
       if(t==="agi") q.push("Investor: “Nobody knows when AGI will appear. Where is the plan based on technology that works today?”");
       if(fit<=1&&t!=="agi") q.push("Investor: “Why this technology in particular? Is another type of AI not more effective in this field?”");
@@ -953,8 +953,8 @@ code{color:var(--accent)}
   </script>
 
   <div class="w-trials" data-title="Try being the investor"><script type="application/json">
-  [{"t":"«AGI-buxgalter»","task":"<p>Start-up: “AGI will appear by 2028, so we are already asking for investment in a fully autonomous system that replaces all accountants”.</p>","predict":{"q":"What is the main weak point?","o":["The business plan relies on an uncertain assumption","Accounting is not needed","The price is too low","There is no weak point at all"],"a":0},"result":"Relying on an uncertain assumption","why":"There is no scientific consensus on AGI timelines. A sensible plan creates value with narrow AI that works today (document recognition, error detection) and expands as the technology develops."},
-   {"t":"Agro-prognoz","task":"<p>Start-up: “A service forecasting cotton yield from satellite images and weather data; subscriptions for farmers, analytical reports for regional administrations”.</p>","predict":{"q":"How technologically realistic is it?","o":["High: a narrow AI task, data are available","Low: AGI is needed","Zero: AI does not work in agriculture","It can only be done with an LLM"],"a":0},"result":"Realizm yuqori","why":"Computer vision and forecasting models are widely used for such tasks around the world. The main questions are data quality, adaptation to local conditions and farmers’ ability to pay."}]
+  [{"t":"“AGI accountant”","task":"<p>Start-up: “AGI will appear by 2028, so we are already asking for investment in a fully autonomous system that replaces all accountants”.</p>","predict":{"q":"What is the main weak point?","o":["The business plan relies on an uncertain assumption","Accounting is not needed","The price is too low","There is no weak point at all"],"a":0},"result":"Relying on an uncertain assumption","why":"There is no scientific consensus on AGI timelines. A sensible plan creates value with narrow AI that works today (document recognition, error detection) and expands as the technology develops."},
+   {"t":"Agro forecast","task":"<p>Start-up: “A service forecasting cotton yield from satellite images and weather data; subscriptions for farmers, analytical reports for regional administrations”.</p>","predict":{"q":"How technologically realistic is it?","o":["High: a narrow AI task, data are available","Low: AGI is needed","Zero: AI does not work in agriculture","It can only be done with an LLM"],"a":0},"result":"High realism","why":"Computer vision and forecasting models are widely used for such tasks around the world. The main questions are data quality, adaptation to local conditions and farmers’ ability to pay."}]
   </script></div>
 </section>
 
@@ -998,7 +998,7 @@ code{color:var(--accent)}
    {"q":"Which principle is the economic meaning of scaling laws close to?","o":["Diminishing marginal returns","The law of demand","The quantity theory of money","Absolute advantage"],"a":0,"e":"Each additional resource gives less improvement than the previous one."},
    {"q":"What did the Chinchilla study (2022) conclude?","o":["For a given compute, parameters and data must be balanced (~20 tokens/parameter)","Just increasing the parameters is enough","The amount of data does not matter","Small models are always bad"],"a":0,"e":"Many large models turned out to have been trained on too little data."},
    {"q":"What is the “data wall”?","o":["The limited stock of quality open human-written text","A security wall in a database","The limit of the context window","The physical wall of a data centre"],"a":0,"e":"The possibility of scaling up only with more data becomes limited."},
-   {"q":"Which of the following is a resource constraint?","o":["Energy consumption of data centres","Gallyutsinatsiya","Turing test","The neuro-symbolic approach"],"a":0,"e":"Energy, chips and data are resource constraints."},
+   {"q":"Which of the following is a resource constraint?","o":["Energy consumption of data centres","Hallucination","Turing test","The neuro-symbolic approach"],"a":0,"e":"Energy, chips and data are resource constraints."},
    {"q":"What is the main difference between AGI and narrow AI?","o":["The ability to learn and perform a wide range of new tasks","Being able only to play chess","That it calculates faster","That it is connected to the Internet"],"a":0,"e":"Generalising and adapting to new fields is the main criterion."},
    {"q":"What is John Searle’s “Chinese room” experiment meant to show?","o":["That manipulating symbols is not the same as understanding meaning","That a machine cannot learn the Chinese language","That the Turing test is a flawless test","That AI makes mistakes when translating"],"a":0,"e":"The philosophical argument that syntax is not the same as semantics."},
    {"q":"What does Moravec’s paradox mean?","o":["Sensorimotor tasks easy for humans are hard for machines","A machine is always more intelligent than a human","Robots are becoming cheaper","Chess is difficult for a machine"],"a":0,"e":"Walking, grasping and perception are among the hardest tasks for a machine."},
@@ -1253,7 +1253,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

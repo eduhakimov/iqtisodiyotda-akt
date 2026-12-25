@@ -666,7 +666,7 @@ code{color:var(--accent)}
    {"t":"Explainability","d":"Being able to explain, in a form a person can understand, which factors led to an AI decision."},
    {"t":"Accountability","d":"A specific person or organisation being responsible for an AI result, and a mechanism existing for remedying harm."},
    {"t":"Human oversight","d":"The ability of a person to check, change or stop an AI result in important decisions (“human-in-the-loop”)."},
-   {"t":"Xavf matritsasi","d":"A tool for placing risks in a table by likelihood and impact to determine their priority."},
+   {"t":"Risk matrix","d":"A tool for placing risks in a table by likelihood and impact to determine their priority."},
    {"t":"Deepfake","d":"A fake video, voice or image created with AI that shows a real person saying something they never said."},
    {"t":"Soft law","d":"Norms that guide but are not binding: recommendations, principles, codes of ethics (for example, the UNESCO Recommendation)."},
    {"t":"Responsible AI","d":"An approach to developing and using AI that is safe, fair, transparent, respects privacy and is under human oversight."}
@@ -732,14 +732,14 @@ code{color:var(--accent)}
     <h4 style="margin-top:0">📋 AI risk register — the “Fintex Andijon” scoring model</h4>
     <div class="m11-wrap">
       <div><table><thead><tr><th>Risk</th><th>Likelihood</th><th>Impact</th><th>Points</th></tr></thead><tbody class="m11-tb"></tbody></table></div>
-      <div><svg class="m11-svg" viewBox="0 0 300 300" role="img" aria-label="Xavf matritsasi"></svg></div>
+      <div><svg class="m11-svg" viewBox="0 0 300 300" role="img" aria-label="Risk matrix"></svg></div>
     </div>
     <div class="m11-prio"></div>
   </div>
   <script>
   (function(){
     var w=document.getElementById('m11-rm'); if(!w) return;
-    var R=[['T','Bias (across regions)',3,4],['M','Leak of customer data',2,5],['D','Model drift',4,3],['G','Chatbot gallyutsinatsiyasi',3,2],['P','Prompt injection attack',2,3],['N','Automatic refusal without human oversight',3,5]];
+    var R=[['T','Bias (across regions)',3,4],['M','Leak of customer data',2,5],['D','Model drift',4,3],['G','Chatbot hallucination',3,2],['P','Prompt injection attack',2,3],['N','Automatic refusal without human oversight',3,5]];
     var tb=w.querySelector('.m11-tb'), svg=w.querySelector('.m11-svg'), pr=w.querySelector('.m11-prio');
     function opt(v){var s='';for(var i=1;i<=5;i++)s+='<option'+(i===v?' selected':'')+'>'+i+'</option>';return s;}
     R.forEach(function(r,i){var tr=document.createElement('tr');tr.innerHTML='<td><b>'+r[0]+'</b> '+r[1]+'</td><td><select data-i="'+i+'" data-k="2" aria-label="likelihood">'+opt(r[2])+'</select></td><td><select data-i="'+i+'" data-k="3" aria-label="impact">'+opt(r[3])+'</select></td><td><span class="m11-sc"></span></td>';tb.appendChild(tr);});
@@ -756,7 +756,7 @@ code{color:var(--accent)}
       R.forEach(function(r,i){var s=r[2]*r[3],e=rows[i].querySelector('.m11-sc');e.textContent=s;e.className='m11-sc lv'+lv(s);});
       var srt=R.slice().sort(function(a,b){return b[2]*b[3]-a[2]*a[3];});
       var top=srt.filter(function(r){return r[2]*r[3]>=15;});
-      pr.innerHTML='<b>Priority order:</b> '+srt.map(function(r){return r[0]+' ('+r[2]*r[3]+')';}).join(' → ')+'<br>'+(top.length?'🔴 <b>Yuqori xavf ('+top.length+' ta):</b> '+top.map(function(r){return r[1];}).join('; ')+' — measures are mandatory before rollout (human review, testing, encryption).':'🟢 No high-level risk. But check that your ratings are based on real evidence!')+'<br><span style="color:var(--text-2)">Level: 1–7 low 🟢, 8–14 medium 🟡, 15–25 high 🔴 (a notional scale).</span>';
+      pr.innerHTML='<b>Priority order:</b> '+srt.map(function(r){return r[0]+' ('+r[2]*r[3]+')';}).join(' → ')+'<br>'+(top.length?'🔴 <b>High risk ('+top.length+' ta):</b> '+top.map(function(r){return r[1];}).join('; ')+' — measures are mandatory before rollout (human review, testing, encryption).':'🟢 No high-level risk. But check that your ratings are based on real evidence!')+'<br><span style="color:var(--text-2)">Level: 1–7 low 🟢, 8–14 medium 🟡, 15–25 high 🔴 (a notional scale).</span>';
     }
     tb.addEventListener('change',function(e){var s=e.target;if(!s.dataset)return;R[+s.dataset.i][+s.dataset.k]=+s.value;draw();});
     draw();
@@ -807,7 +807,7 @@ code{color:var(--accent)}
     function build(){list.innerHTML='';ch=C.map(function(){return -1;});w.querySelector('.m11-res').textContent='';
       C.forEach(function(c,i){var d=document.createElement('div');d.className='m11-c';var b='';L.forEach(function(l,j){b+='<button type="button" data-i="'+i+'" data-j="'+j+'">'+l+'</button>';});d.innerHTML='<span>'+c[0]+'</span><span class="m11-b">'+b+'</span><span class="m11-e"></span>';list.appendChild(d);});}
     list.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var i=+b.dataset.i;ch[i]=+b.dataset.j;var bs=list.children[i].querySelectorAll('button');for(var k=0;k<bs.length;k++)bs[k].className=(k===ch[i]?'on':'');list.children[i].classList.remove('ok','no');});
-    w.querySelector('.m11-chk').addEventListener('click',function(){var ok=0;C.forEach(function(c,i){var d=list.children[i];d.classList.remove('ok','no');if(ch[i]<0)return;var g=ch[i]===c[1];if(g)ok++;d.classList.add(g?'ok':'no');d.querySelector('.m11-e').textContent=(g?'✓ ':'✕ Correct: '+L[c[1]]+'. ')+c[2];});w.querySelector('.m11-res').textContent='Natija: '+ok+' / '+C.length+(ok===C.length?' — excellent! 🎉':'');});
+    w.querySelector('.m11-chk').addEventListener('click',function(){var ok=0;C.forEach(function(c,i){var d=list.children[i];d.classList.remove('ok','no');if(ch[i]<0)return;var g=ch[i]===c[1];if(g)ok++;d.classList.add(g?'ok':'no');d.querySelector('.m11-e').textContent=(g?'✓ ':'✕ Correct: '+L[c[1]]+'. ')+c[2];});w.querySelector('.m11-res').textContent='Result: '+ok+' / '+C.length+(ok===C.length?' — excellent! 🎉':'');});
     w.querySelector('.m11-rs').addEventListener('click',build);
     build();
   })();
@@ -933,7 +933,7 @@ code{color:var(--accent)}
   <div class="callout tip"><span class="ct">A practical conclusion for an economist</span><p>Before starting an AI project, ask three questions: 1) <b>What data</b> is used and is there a legal basis (consent) for it? 2) Does the result affect <b>a person’s life</b> (credit, job, education) — if so, where is human oversight? 3) If there is a mistake, <b>who is responsible</b> and where can the customer complain?</p></div>
 
   <div class="w-match" data-title="Document or principle — what is it about?"><script type="application/json">
-  [["UNESCO Tavsiyasi (2021)","A global soft-law document on AI ethics"],["AI Act (European Union)","A binding regulation that governs AI according to the level of risk"],["ISO/IEC 42001","A standard for an AI management system in an organisation"],["NIST AI RMF","The Govern, Map, Measure, Manage functions"],["Law on Personal Data","Rules for collecting and protecting personal data"]]
+  [["UNESCO Recommendation (2021)","A global soft-law document on AI ethics"],["AI Act (European Union)","A binding regulation that governs AI according to the level of risk"],["ISO/IEC 42001","A standard for an AI management system in an organisation"],["NIST AI RMF","The Govern, Map, Measure, Manage functions"],["Law on Personal Data","Rules for collecting and protecting personal data"]]
   </script></div>
 </section>
 
@@ -1006,7 +1006,7 @@ code{color:var(--accent)}
   </script></div>
 
   <div class="w-trials" data-title="Situations: which measure is right?"><script type="application/json">
-  [{"t":"The accountant and the report","task":"<p>To have the annual financial report analysed, an accountant uploaded the full Excel file (with customer names and account numbers) to a public AI chat.</p>","predict":{"q":"Which principle was violated first of all?","o":["Shaffoflik","Confidentiality and data minimisation","Barqarorlik","None of them"],"a":1},"result":"Confidentiality was violated.","why":"Data sent to a public service leave the organisation’s control. Customer names and account numbers were not even needed for the analysis.","more":"Measures: a ban in the policy, anonymisation, an approved corporate tool."},
+  [{"t":"The accountant and the report","task":"<p>To have the annual financial report analysed, an accountant uploaded the full Excel file (with customer names and account numbers) to a public AI chat.</p>","predict":{"q":"Which principle was violated first of all?","o":["Transparency","Confidentiality and data minimisation","Stability","None of them"],"a":1},"result":"Confidentiality was violated.","why":"Data sent to a public service leave the organisation’s control. Customer names and account numbers were not even needed for the analysis.","more":"Measures: a ban in the policy, anonymisation, an approved corporate tool."},
    {"t":"Fairness indicator","task":"<p>A hiring model: 50% of male candidates and 30% of female candidates were passed to the next stage.</p>","predict":{"q":"What is the ratio of the shares and what does it mean?","o":["0.6 — a signal that a closer check is needed","1.67 — everything is fine","0,2 — model ideal","It cannot be computed"],"a":0},"result":"30 / 50 = 0,6 &lt; 0,8.","why":"Under the “four-fifths” rule, a ratio below 0.8 signals possible bias. The cause (data, features, skill differences) is analysed separately.","more":"This rule is an initial screening tool, not a final verdict."},
    {"t":"Voice cloning","task":"<p>A “director” phoned the accountant and urgently ordered a money transfer to an unknown account. The voice was very similar.</p>","predict":{"q":"What is the right action?","o":["Transfer at once — it is the director’s voice after all","Verify through another channel (call back a known number, written confirmation)","Ask an AI chat for advice","Switch off the phone and tell no one"],"a":1},"result":"Confirm through a second channel.","why":"Voice-cloning technology exists. A two-step confirmation procedure for payments is the most reliable protection.","more":"Such a procedure should be written into company policy in advance."}]
   </script></div>
@@ -1054,10 +1054,10 @@ code{color:var(--accent)}
    {"q":"What is the most common source of algorithmic bias?","o":["Imbalance and historical injustice in the training data","The speed of the computer processor","Internet speed","The choice of programming language"],"a":0,"e":"The model repeats the patterns in the data."},
    {"q":"The approval rate is 50% in group A and 35% in group B. What is the ratio?","o":["0,7","1,43","0,15","0,35"],"a":0,"e":"35 / 50 = 0.7 — below 0.8, a signal to check."},
    {"q":"How is the risk level determined in a risk matrix?","o":["Likelihood × impact","Cost + profit","Number of employees ÷ number of customers","By impact strength only"],"a":0,"e":"A two-dimensional assessment shows the priority."},
-   {"q":"Under the AI Act, which level does assessing an individual’s creditworthiness belong to?","o":["High risk","Minimal xavf","Prohibited","No risk"],"a":0,"e":"A significant effect on a person’s life — high risk."},
-   {"q":"What is the main requirement for chatbots?","o":["The user knows they are talking to AI (transparency)","Chatbotni taqiqlash","A notary certifies every answer","The chatbot introduces itself as a human"],"a":0,"e":"Limited risk — a transparency obligation."},
+   {"q":"Under the AI Act, which level does assessing an individual’s creditworthiness belong to?","o":["High risk","Minimal risk","Prohibited","No risk"],"a":0,"e":"A significant effect on a person’s life — high risk."},
+   {"q":"What is the main requirement for chatbots?","o":["The user knows they are talking to AI (transparency)","Banning the chatbot","A notary certifies every answer","The chatbot introduces itself as a human"],"a":0,"e":"Limited risk — a transparency obligation."},
    {"q":"What are the four functions of the NIST AI RMF?","o":["Govern, Map, Measure, Manage","Plan, Do, Check, Act","Input, Process, Output, Storage","Collect, Clean, Train, Deploy"],"a":0,"e":"Govern, map, measure, take action."},
-   {"q":"Which of the following is an example of soft law?","o":["UNESCO’s Recommendation on the Ethics of AI","Jinoyat kodeksi","Soliq kodeksi","The law on the state budget"],"a":0,"e":"Recommendations are not binding, but they guide."},
+   {"q":"Which of the following is an example of soft law?","o":["UNESCO’s Recommendation on the Ethics of AI","Criminal Code","Tax Code","The law on the state budget"],"a":0,"e":"Recommendations are not binding, but they guide."},
    {"q":"What does the “data minimisation” principle require?","o":["Collecting the least data needed for the purpose","Compressing and archiving data","Deleting the data","Keeping data only on paper"],"a":0,"e":"Unnecessary data means unnecessary risk."},
    {"q":"What is done in a responsible AI project after deployment?","o":["Monitoring and responding to incidents","Nothing — the project is over","Deleting the model documentation","Abolishing human oversight"],"a":0,"e":"A model ages and errors appear later too — monitoring is continuous."}]
   </script></div>
@@ -1309,7 +1309,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

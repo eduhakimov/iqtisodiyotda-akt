@@ -661,15 +661,15 @@ code{color:var(--accent)}
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
    {"t":"Data","d":"Unprocessed facts, numbers, symbols: “125”, “Apple”, “12.03”. On their own they carry no meaning."},
-   {"t":"Axborot (information)","d":"Processed information that has context and is useful for decisions: “In March apple sales reached 125 kg.”"},
-   {"t":"Kommunikatsiya","d":"The process of transferring information from one party to another: a message, a call, e-mail, transmission over a network."},
-   {"t":"AKT (ICT)","d":"Information and communication technologies (ICT) — a set of tools and methods for collecting, storing, processing and transmitting information."},
+   {"t":"Information","d":"Processed information that has context and is useful for decisions: “In March apple sales reached 125 kg.”"},
+   {"t":"Communication","d":"The process of transferring information from one party to another: a message, a call, e-mail, transmission over a network."},
+   {"t":"ICT","d":"Information and communication technologies (ICT) — a set of tools and methods for collecting, storing, processing and transmitting information."},
    {"t":"Information technology","d":"Methods, processes and software and hardware tools for processing information. For example, the technology of preparing a report in a spreadsheet."},
    {"t":"Information system","d":"An interconnected set of people, processes, hardware, software and data that collects, stores, processes and distributes information for a defined purpose."},
    {"t":"Digital economy","d":"Economic activity in which digital data and ICT have become a main factor of production: e-commerce, cashless payments, platforms, online services."},
    {"t":"Digitization","d":"Converting analog information into digital form: scanning a paper document, entering notes from a notebook into a spreadsheet."},
    {"t":"Digital transformation","d":"A fundamental rebuilding of an organisation’s activities, business model and culture on the basis of digital technologies."},
-   {"t":"Platforma","d":"A service that brings a seller and a buyer (or a service provider and a client) together in a digital environment: a marketplace, a taxi app, a payment app."}
+   {"t":"Platform","d":"A service that brings a seller and a buyer (or a service provider and a client) together in a digital environment: a marketplace, a taxi app, a payment app."}
   ]
   </script></div>
 </section>
@@ -797,10 +797,10 @@ code{color:var(--accent)}
     var KN=['Introduction','Digital tools','Digital business and security','Artificial intelligence'];
     function blok(n){ return n===1?0:n<=5?1:n<=7?2:3; }
     var g=w.querySelector('.m01-g'), d=w.querySelector('.m01-d');
-    D.forEach(function(x){ var b=document.createElement('button'); b.type='button'; b.className='m01-t k'+blok(x.n); b.setAttribute('data-n',x.n); b.innerHTML='<b>'+x.n+'-lecture · '+x.s+' soat</b>'; b.appendChild(document.createTextNode(x.m)); g.appendChild(b); });
+    D.forEach(function(x){ var b=document.createElement('button'); b.type='button'; b.className='m01-t k'+blok(x.n); b.setAttribute('data-n',x.n); b.innerHTML='<b>'+x.n+'-lecture · '+x.s+' h</b>'; b.appendChild(document.createTextNode(x.m)); g.appendChild(b); });
     g.addEventListener('click',function(e){ var b=e.target.closest('.m01-t'); if(!b) return; var x=D[+b.getAttribute('data-n')-1];
       Array.prototype.forEach.call(g.children,function(c){ c.classList.toggle('sel',c===b); });
-      d.innerHTML='<h4>'+x.n+'-lecture ('+x.s+' soat) · <span style="color:var(--accent)">'+KN[blok(x.n)]+'</span></h4><div><b>'+x.m+'</b></div><ol>'+x.p.map(function(p){ return '<li>'+p+'</li>'; }).join('')+'</ol><div>🛠 Paired practical class: <i>'+x.a+'</i></div>'; });
+      d.innerHTML='<h4>'+x.n+'-lecture ('+x.s+' h) · <span style="color:var(--accent)">'+KN[blok(x.n)]+'</span></h4><div><b>'+x.m+'</b></div><ol>'+x.p.map(function(p){ return '<li>'+p+'</li>'; }).join('')+'</ol><div>🛠 Paired practical class: <i>'+x.a+'</i></div>'; });
     w.querySelector('.m01-f').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; var k=+b.getAttribute('data-k');
       Array.prototype.forEach.call(w.querySelectorAll('.m01-f button'),function(c){ c.classList.toggle('on',c===b); });
       Array.prototype.forEach.call(g.children,function(c){ c.classList.toggle('dim',k>=0&&blok(+c.getAttribute('data-n'))!==k); }); });
@@ -948,9 +948,9 @@ code{color:var(--accent)}
     <li><b>The market power of platforms</b> and the question of <b>personal data</b>: who owns the data and how do they use it?</li>
   </ul>
   <div class="w-quiz" data-title="Which level?"><script type="application/json">
-  [{"q":"The accounting department scanned an old paper archive and put it on the server as PDFs. This is…","o":["digitization","raqamlashuv (digitalization)","digital transformation","digital divide"],"a":0,"e":"The process did not change — only the form of the information became digital."},
-   {"q":"The shop’s till now records every sale automatically and reduces the warehouse stock by itself. This is…","o":["raqamlashuv (digitalization)","digitization","digital transformation","automatic tax"],"a":0,"e":"An existing process (selling and accounting) was automated with digital tools."},
-   {"q":"A taxi company sold its own cars and became a platform that only brings drivers and passengers together in an app. This is…","o":["digital transformation","raqamlashtirish","raqamlashuv","kiberxavf"],"a":0,"e":"The business model and the way value is created changed fundamentally."}]
+  [{"q":"The accounting department scanned an old paper archive and put it on the server as PDFs. This is…","o":["digitization","digitalization","digital transformation","digital divide"],"a":0,"e":"The process did not change — only the form of the information became digital."},
+   {"q":"The shop’s till now records every sale automatically and reduces the warehouse stock by itself. This is…","o":["digitalization","digitization","digital transformation","automatic tax"],"a":0,"e":"An existing process (selling and accounting) was automated with digital tools."},
+   {"q":"A taxi company sold its own cars and became a platform that only brings drivers and passengers together in an app. This is…","o":["digital transformation","digitization","digitalization","kiberxavf"],"a":0,"e":"The business model and the way value is created changed fundamentally."}]
   </script></div>
 </section>
 
@@ -981,21 +981,21 @@ code{color:var(--accent)}
     <div><span class="e">🏛</span><b>my.gov.uz</b>No need to queue for a certificate: that is e-government.</div>
   </div>
   <div class="w-match" data-title="Concept and example"><script type="application/json">
-  [["Data","Kassa chekidagi «3 × 4 500»"],["Information","“Today’s sales are 1.2 million soum, 10% more than yesterday”"],["Information system","A set of till + database + network + cashier + rules"],["Platforma","A marketplace that brings sellers and buyers together"],["Digital divide","Being unable to use an online service because a remote village has no Internet"]]
+  [["Data","“3 × 4 500” on a till receipt"],["Information","“Today’s sales are 1.2 million soum, 10% more than yesterday”"],["Information system","A set of till + database + network + cashier + rules"],["Platform","A marketplace that brings sellers and buyers together"],["Digital divide","Being unable to use an online service because a remote village has no Internet"]]
   </script></div>
 </section>
 
 <section class="sec" data-toc="Final test" data-sub="Assessment">
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 1"><script type="application/json">
-  [{"q":"What does the abbreviation ICT stand for?","o":["Information and communication technologies","Automated computer system","Information coding technique","Communication and computer network"],"a":0,"e":"Inglizchada ICT — Information and Communication Technologies."},
-   {"q":"Which of the following is an example of “information”?","o":["«Mart oyida tushum 12% oshdi»","«125»","«Olma»","«12.03»"],"a":0,"e":"It has context, is processed and is useful for decisions, so it is information."},
-   {"q":"Find the answer that is not a component of a computerised information system.","o":["Valyuta kursi","People","Jarayonlar","Telekommunikatsiya"],"a":0,"e":"The exchange rate is data inside the system, not a component of the system."},
-   {"q":"What is the total workload of the course?","o":["150 soat, 5 kredit","90 soat, 3 kredit","120 soat, 4 kredit","60 soat, 2 kredit"],"a":0,"e":"30 hours of lectures + 30 hours of practical classes + 90 hours of independent work."},
+  [{"q":"What does the abbreviation ICT stand for?","o":["Information and communication technologies","Automated computer system","Information coding technique","Communication and computer network"],"a":0,"e":"In English, ICT stands for Information and Communication Technologies."},
+   {"q":"Which of the following is an example of “information”?","o":["“In March revenue grew by 12%”","«125»","«Olma»","«12.03»"],"a":0,"e":"It has context, is processed and is useful for decisions, so it is information."},
+   {"q":"Find the answer that is not a component of a computerised information system.","o":["Exchange rate","People","Processes","Telecommunications"],"a":0,"e":"The exchange rate is data inside the system, not a component of the system."},
+   {"q":"What is the total workload of the course?","o":["150 hours, 5 credits","90 hours, 3 credits","120 hours, 4 credits","60 hours, 2 credits"],"a":0,"e":"30 hours of lectures + 30 hours of practical classes + 90 hours of independent work."},
    {"q":"Which topics of the course syllabus belong to the “Digital tools” block?","o":["Databases and technologies for working with data","Fundamentals of AI governance","E-business and m-commerce","The impact of the artificial intelligence revolution on education"],"a":0,"e":"Topics 2–5: spreadsheet editors, networks, databases, cloud."},
-   {"q":"Scanning paper documents to create a digital archive is…","o":["raqamlashtirish","digital transformation","raqamlashuv","artificial intelligence"],"a":0,"e":"Only the form of the information changes."},
-   {"q":"A fundamental change of the business model is typical of which level?","o":["Digital transformation","Raqamlashtirish","Raqamlashuv","E-mail"],"a":0,"e":"In transformation the way value is created is rebuilt."},
-   {"q":"Who wrote the book «The Digital Economy» (1995)?","o":["Don Tapskott","Bill Geyts","Adam Smit","Alan Tyuring"],"a":0,"e":"Don Tapscott’s book popularised the term “digital economy”."},
+   {"q":"Scanning paper documents to create a digital archive is…","o":["digitization","digital transformation","digitalization","artificial intelligence"],"a":0,"e":"Only the form of the information changes."},
+   {"q":"A fundamental change of the business model is typical of which level?","o":["Digital transformation","Digitisation","Digitalization","E-mail"],"a":0,"e":"In transformation the way value is created is rebuilt."},
+   {"q":"Who wrote the book «The Digital Economy» (1995)?","o":["Don Tapskott","Bill Geyts","Adam Smit","Alan Turing"],"a":0,"e":"Don Tapscott’s book popularised the term “digital economy”."},
    {"q":"Which is one of the economic effects of cashless payments and online cash registers?","o":["Greater transparency and a smaller shadow economy","Abolition of taxes","Closure of banks","An automatic fall in prices"],"a":0,"e":"Every transaction leaves a digital trace — accounting and control become transparent."},
    {"q":"What does the “digital divide” mean?","o":["The difference between population groups in access to digital technologies","The difference between two file sizes","The difference between years of study","The difference between digital and analog clocks"],"a":0,"e":"Being left out of digital opportunities because of a lack of Internet, devices or skills."}]
   </script></div>
@@ -1247,7 +1247,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

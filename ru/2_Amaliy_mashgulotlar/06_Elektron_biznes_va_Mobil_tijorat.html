@@ -662,7 +662,7 @@ code{color:var(--accent)}
    {"t":"Юнит-экономика (unit economics)","d":"Способ расчёта доходов и расходов бизнеса на одну единицу (один заказ или одного клиента). Отвечает на вопрос «Есть ли прибыль с одной продажи?»"},
    {"t":"Воронка продаж (sales funnel)","d":"Поэтапный путь потенциального клиента: увидел → нажал → зашёл на сайт → добавил в корзину → оплатил. На каждом этапе часть клиентов «отсеивается»."},
    {"t":"Средний чек (AOV)","d":"Средняя сумма одного заказа: выручка ÷ число заказов."},
-   {"t":"Marja","d":"Доля (в процентах), остающаяся после вычета из выручки себестоимости товара и переменных расходов. Валовая прибыль с заказа = чек × маржа."},
+   {"t":"Маржа","d":"Доля (в процентах), остающаяся после вычета из выручки себестоимости товара и переменных расходов. Валовая прибыль с заказа = чек × маржа."},
    {"t":"CAC","d":"Customer Acquisition Cost — стоимость привлечения одного нового клиента: расходы на маркетинг ÷ новые клиенты."},
    {"t":"LTV","d":"Lifetime Value — вся валовая прибыль, которую клиент приносит за время отношений с бизнесом: средний чек × маржа × число покупок."},
    {"t":"Точка безубыточности (break-even)","d":"Объём продаж, при котором доход ровно покрывает расходы: прибыль = 0. Продадите больше — прибыль, меньше — убыток."},
@@ -788,7 +788,7 @@ code{color:var(--accent)}
       c.fillStyle=css.getPropertyValue('--text')||'#000'; c.fillText('yalpi foyda',X(maxO)-70,Y(maxO*gpo)+14); c.fillText('расходы (реклама + постоянные)',X(0)+4,Y(mk+fx)-5);
       c.fillStyle=css.getPropertyValue('--accent')||'#080'; c.beginPath(); c.arc(X(ord),Y(gp),5,0,7); c.fill(); c.fillText('siz: '+ord,X(ord)+6,Y(gp)-6);
       var m={1:pr>0&&mk<=6000000&&chk<=200000, 2:rat>=3&&ord>=150, 3:be<=150&&pr>=2000000&&fx>=3000000};
-      [1,2,3].forEach(function(k){ if(m[k]&&!done[k]){ done[k]=1; if(window.KG) window.KG.toast('✅ Missiya '+k+' выполнено!'); } w.querySelector('[data-m="'+k+'"]').classList.toggle('ok',!!done[k]); });
+      [1,2,3].forEach(function(k){ if(m[k]&&!done[k]){ done[k]=1; if(window.KG) window.KG.toast('✅ Миссия '+k+' выполнено!'); } w.querySelector('[data-m="'+k+'"]').classList.toggle('ok',!!done[k]); });
       try{ localStorage.setItem('ia26:a06-ue',JSON.stringify(done)); }catch(e){}
       if(window.KG) window.KG.setScore('a06-ue',Object.keys(done).length,3,'Симулятор стартапа: миссии');
     }
@@ -812,8 +812,8 @@ code{color:var(--accent)}
   <div class="w-trials" data-title="Предскажите результат заранее"><script type="application/json">
   [{"t":"Конверсия вдвое","task":"<p>Верните симулятор в исходное состояние и увеличьте конверсию с 1,5% до 3,0%.</p>","predict":{"q":"Как изменится CAC?","o":["Уменьшится вдвое","Увеличится вдвое","Не меняется","Упадёт до нуля"],"a":0},"result":"CAC 50 000 → 25 000 сумов","why":"Бюджет тот же, клиентов вдвое больше — расходы на каждого уменьшаются вдвое.","more":"Поэтому удобство сайта/приложения (UX) — дешёвый «двигатель» маркетинга."},
    {"t":"Повторные покупки","task":"<p>В исходном состоянии увеличьте число покупок с 2 до 4.</p>","predict":{"q":"Что изменится?","o":["LTV и LTV/CAC растут, месячная прибыль (в симуляторе) не меняется","Месячная прибыль увеличится вдвое","CAC уменьшится","Ничего"],"a":0},"result":"LTV 90 000 → 180 000; LTV/CAC 1,8 → 3,6; месячная прибыль не изменилась","why":"Повторные покупки увеличивают будущую прибыль — в отчёте P&L за этот месяц это ещё не видно, но инвестиция в привлечение клиента окупается.","more":"Поэтому инвесторы, помимо месячной прибыли, спрашивают и LTV/CAC."},
-   {"t":"Маржа и безубыточность","task":"<p>В исходном состоянии поднимите маржу с 30% до 40%.</p>","predict":{"q":"Как изменится точка безубыточности?","o":["Снизится (примерно 223 → 167)","Увеличится","Не меняется","Увеличится вдвое"],"a":0},"result":"≈ 223 → 167 buyurtma","why":"Если каждый заказ даёт больше валовой прибыли, для покрытия расходов нужно меньше заказов: 10 млн ÷ 45 000 и 10 млн ÷ 60 000.","more":"Поднять маржу на 1 пункт часто дешевле, чем вдвое увеличить рекламу."},
-   {"t":"QR ssenariysi","task":"<p>Небольшой магазин внедрил QR-оплату, и покупатели стали меньше стоять в очереди.</p>","predict":{"q":"На какой показатель это влияет в первую очередь?","o":["Конверсия (не бросить покупку)","Постоянные расходы","Tovar tannarxi","Ijara"],"a":0},"result":"Конверсия растёт","why":"Чем проще оплата, тем реже «бросают корзину».","more":"И в интернет-магазинах каждое лишнее поле на этапе оплаты снижает конверсию."}]
+   {"t":"Маржа и безубыточность","task":"<p>В исходном состоянии поднимите маржу с 30% до 40%.</p>","predict":{"q":"Как изменится точка безубыточности?","o":["Снизится (примерно 223 → 167)","Увеличится","Не меняется","Увеличится вдвое"],"a":0},"result":"≈ 223 → 167 заказов","why":"Если каждый заказ даёт больше валовой прибыли, для покрытия расходов нужно меньше заказов: 10 млн ÷ 45 000 и 10 млн ÷ 60 000.","more":"Поднять маржу на 1 пункт часто дешевле, чем вдвое увеличить рекламу."},
+   {"t":"сценарий QR","task":"<p>Небольшой магазин внедрил QR-оплату, и покупатели стали меньше стоять в очереди.</p>","predict":{"q":"На какой показатель это влияет в первую очередь?","o":["Конверсия (не бросить покупку)","Постоянные расходы","Себестоимость товара","Аренда"],"a":0},"result":"Конверсия растёт","why":"Чем проще оплата, тем реже «бросают корзину».","more":"И в интернет-магазинах каждое лишнее поле на этапе оплаты снижает конверсию."}]
   </script></div>
 </section>
 
@@ -847,7 +847,7 @@ code{color:var(--accent)}
     var w=document.getElementById('a06-calc'); if(!w) return;
     var ts=w.querySelectorAll('.a06-t'), st={};
     try{ st=JSON.parse(localStorage.getItem('ia26:a06-calc')||'{}'); }catch(e){}
-    function sc(){ var k=Object.keys(st).filter(function(x){return st[x];}).length; if(window.KG) window.KG.setScore('a06-calc',k,ts.length,'Hisob-kitob topshiriqlari'); try{ localStorage.setItem('ia26:a06-calc',JSON.stringify(st)); }catch(e){} }
+    function sc(){ var k=Object.keys(st).filter(function(x){return st[x];}).length; if(window.KG) window.KG.setScore('a06-calc',k,ts.length,'Платёжные поручения'); try{ localStorage.setItem('ia26:a06-calc',JSON.stringify(st)); }catch(e){} }
     ts.forEach(function(t,i){
       var inp=t.querySelector('input'), r=t.querySelector('.a06-r');
       if(st[i]){ t.classList.add('ok'); r.innerHTML='✅ Выполнено'; }
@@ -913,7 +913,7 @@ code{color:var(--accent)}
   </script>
 
   <div class="w-quiz" data-title="Дополнительно: кейсы интернет-сервисов"><script type="application/json">
-  [{"q":"Бухгалтер предприятия перевёл зарплату 40 сотрудников на карты, не посещая банк. Какая это услуга?","o":["Интернет-банкинг (для юридических лиц)","Internet-treyding","Интернет-страхование","Мобильная игра"],"a":0,"e":"Зарплатный проект — типичная функция интернет-банкинга для юридических лиц."},
+  [{"q":"Бухгалтер предприятия перевёл зарплату 40 сотрудников на карты, не посещая банк. Какая это услуга?","o":["Интернет-банкинг (для юридических лиц)","Интернет-трейдинг","Интернет-страхование","Мобильная игра"],"a":0,"e":"Зарплатный проект — типичная функция интернет-банкинга для юридических лиц."},
    {"q":"Магазин потратил на рекламу 3 млн сумов и получил с неё 2,4 млн сумов валовой прибыли. ROMI?","o":["−20%","20%","80%","−80%"],"a":0,"e":"(2,4 − 3) ÷ 3 × 100% = −20%: реклама не окупилась."},
    {"q":"Какой самый дешёвый мобильный канал для MVP стартапа?","o":["Telegram-bot","Своя операционная система","Отдельный процессинговый центр","Телевизионная реклама"],"a":0,"e":"Бот не требует установки приложения и запускается быстро."},
    {"q":"Как интернет-магазину правильно принимать данные карт?","o":["Через страницу платёжного шлюза (банка/платёжной организации)","Храня номер карты и код в своей базе","Запрашивая фото карты через Telegram","Записывая в файл Excel"],"a":0,"e":"Данные карты вводятся на защищённой странице платёжного сервиса; магазин их не хранит."}]
@@ -963,7 +963,7 @@ code{color:var(--accent)}
       <div class="a06-cg">
         <div class="a06-cell"><b>1. Название проекта и ценностное предложение</b><input type="text" class="c-name" placeholder="Название"><textarea class="c-val" rows="3" style="margin-top:6px" placeholder="Какую проблему вы решаете и почему клиент выберет именно вас? (не менее 40 знаков)"></textarea></div>
         <div class="a06-cell"><b>2. Бизнес-модель</b><select class="c-mod"><option value="">— выберите —</option><option>B2C</option><option>B2B</option><option>C2C</option><option>C2B</option><option>Marketpleys (B2C/C2C)</option></select></div>
-        <div class="a06-cell"><b>3. Целевые клиенты</b><select class="c-seg"><option value="">— выберите —</option><option value="Talabalar va yoshlar">Студенты и молодёжь</option><option>Ishlovchi oilalar</option><option value="Kichik biznes egalari">Владельцы малого бизнеса</option><option>Korxonalar (yuridik shaxslar)</option><option value="Hunarmand va fermerlar">Ремесленники и фермеры</option></select></div>
+        <div class="a06-cell"><b>3. Целевые клиенты</b><select class="c-seg"><option value="">— выберите —</option><option value="Talabalar va yoshlar">Студенты и молодёжь</option><option value="Ishlovchi oilalar">Работающие семьи</option><option value="Kichik biznes egalari">Владельцы малого бизнеса</option><option value="Korxonalar (yuridik shaxslar)">Предприятия (юридические лица)</option><option value="Hunarmand va fermerlar">Ремесленники и фермеры</option></select></div>
         <div class="a06-cell"><b>4. Электронные платежи</b><label class="ck"><input type="checkbox" value="karta"> Банковская карта / платёжный шлюз</label><label class="ck"><input type="checkbox" value="ilova"> Платёжные приложения</label><label class="ck"><input type="checkbox" value="qr"> QR-оплата</label><label class="ck"><input type="checkbox" value="otkazma"> Банковский перевод (расчётный счёт)</label><label class="ck"><input type="checkbox" value="naqd"> Оплата при доставке</label></div>
         <div class="a06-cell"><b>5. Маркетинговые каналы</b><label class="ck"><input type="checkbox" class="mk" value="smm"> SMM (Telegram, Instagram)</label><label class="ck"><input type="checkbox" class="mk" value="seo"> SEO</label><label class="ck"><input type="checkbox" class="mk" value="target"> Таргетированная / контекстная реклама</label><label class="ck"><input type="checkbox" class="mk" value="bloger"> Блогеры</label><label class="ck"><input type="checkbox" class="mk" value="crm"> Повторные сообщения через бота/e-mail</label></div>
         <div class="a06-cell"><b>6. Концепция платформы</b><select class="c-pl"><option value="">— выберите —</option><option value="Telegram-bot (MVP)">Telegram-бот (MVP)</option><option value="Veb-sayt">Веб-сайт</option><option value="Mobil ilova">Мобильное приложение</option><option value="Veb-sayt + mobil ilova">Веб-сайт + мобильное приложение</option></select></div>
@@ -997,7 +997,7 @@ code{color:var(--accent)}
         ];
         var ok=R.filter(function(r){return r[0];}).length;
         w.querySelector('.a06-res').innerHTML=R.map(function(r){ return '<div class="'+(r[0]?'ok':'no')+'">'+(r[0]?'✓ '+r[1]:'✕ '+r[2])+'</div>'; }).join('');
-        w.querySelector('.a06-sum').textContent='Оценка инвестора: '+ok+' / 8'+(ok===8?' — investitsiya olindi! 💰':'');
+        w.querySelector('.a06-sum').textContent='Оценка инвестора: '+ok+' / 8'+(ok===8?' — инвестиции получены! 💰':'');
         if(window.KG){ window.KG.setScore('a06-cv',ok,8,'Босс: проект электронного бизнеса'); if(ok===8) window.KG.toast('💰 Уровень босса пройден!'); }
       });
     })();
@@ -1264,7 +1264,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

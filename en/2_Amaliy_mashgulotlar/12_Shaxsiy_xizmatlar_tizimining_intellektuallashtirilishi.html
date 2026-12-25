@@ -665,7 +665,7 @@ code{color:var(--accent)}
    {"t":"Content-based filtering","d":"Recommending according to how well a product’s features (category, brand, tags) match the user’s interests."},
    {"t":"Cosine similarity","d":"The cosine of the angle between two vectors: close to 1 means very similar, 0 means nothing in common. Used to compare users’ rating vectors."},
    {"t":"Cold start problem","d":"The difficulty of recommending because there is no information about a new user or new product."},
-   {"t":"Niyat (intent)","d":"The purpose of a user’s message to a chatbot: “block the card”, “check the balance”, “talk to an operator”."},
+   {"t":"Intent","d":"The purpose of a user’s message to a chatbot: “block the card”, “check the balance”, “talk to an operator”."},
    {"t":"Consent","d":"A user’s informed and free permission for their personal data to be used for a particular purpose. It must also be possible to withdraw it."}
   ]
   </script></div>
@@ -740,11 +740,11 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a12-rc'); if(!w) return;
-    var IT=['👟 Krossovka','🎧 Headphones','📚 Kitob','🍳 Tova','⌚ Fitnes-soat','🎒 Ryukzak'];
+    var IT=['👟 Sneakers','🎧 Headphones','📚 Kitob','🍳 Tova','⌚ Fitness watch','🎒 Backpack'];
     var U=[['Aziz',[5,4,0,1,0,2]],['Dilnoza',[4,0,0,1,5,4]],['Kamola',[1,2,5,5,0,1]],['Jasur',[5,5,1,0,4,0]]];
     var me=[5,0,0,1,0,0];
     var th=w.querySelector('.a12-h'),tb=w.querySelector('.a12-b'),out=w.querySelector('.a12-out');
-    th.innerHTML='<tr><th>Xaridor</th>'+IT.map(function(t){return '<th>'+t+'</th>';}).join('')+'<th>Similarity</th></tr>';
+    th.innerHTML='<tr><th>Buyer</th>'+IT.map(function(t){return '<th>'+t+'</th>';}).join('')+'<th>Similarity</th></tr>';
     function cos(a,b){var d=0,x=0,y=0;for(var i=0;i<a.length;i++){d+=a[i]*b[i];x+=a[i]*a[i];y+=b[i]*b[i];}return (x&&y)?d/Math.sqrt(x*y):0;}
     function stars(v,i){var s='';for(var k=1;k<=5;k++)s+='<span data-i="'+i+'" data-k="'+k+'" class="'+(k<=v?'on':'')+'">★</span>';return '<span class="a12-s">'+s+'</span>';}
     function draw(){
@@ -758,7 +758,7 @@ code{color:var(--accent)}
       var best=-1;pred.forEach(function(p,i){if(p!==null&&p!==undefined&&(best<0||p>pred[best]))best=i;});
       var top=0;sims.forEach(function(s,j){if(s>sims[top])top=j;});
       if(best<0){out.innerHTML='You have rated all the products, or similar buyers have given no information about them: a new product is needed for a recommendation.';return;}
-      out.innerHTML=(pred[best]>=3.5?'✅ <b>Tavsiya: '+IT[best]+'</b> (bashorat ≈ '+pred[best].toFixed(1)+' ball).':'🤔 Highest prediction: '+IT[best]+' (≈ '+pred[best].toFixed(1)+'), but it is below 3.5, so the system recommends nothing.')+'<br>Why? The buyer most similar to you is <b>'+U[top][0]+'</b> (similarity '+sims[top].toFixed(2)+'). The system offers products that people like you rated highly.<br><span style="color:var(--text-2)">Experiment: give 📚 Book and 🍳 Frying pan 5 points: the most similar buyer changes to Kamola; watch how the predictions for the other products changed. Then give ⌚ Fitness watch 1 point: the recommendation changes too.</span>';
+      out.innerHTML=(pred[best]>=3.5?'✅ <b>Recommendation: '+IT[best]+'</b> (forecast ≈ '+pred[best].toFixed(1)+' ball).':'🤔 Highest prediction: '+IT[best]+' (≈ '+pred[best].toFixed(1)+'), but it is below 3.5, so the system recommends nothing.')+'<br>Why? The buyer most similar to you is <b>'+U[top][0]+'</b> (similarity '+sims[top].toFixed(2)+'). The system offers products that people like you rated highly.<br><span style="color:var(--text-2)">Experiment: give 📚 Book and 🍳 Frying pan 5 points: the most similar buyer changes to Kamola; watch how the predictions for the other products changed. Then give ⌚ Fitness watch 1 point: the recommendation changes too.</span>';
     }
     tb.addEventListener('click',function(e){var s=e.target.closest('span[data-k]');if(!s)return;var i=+s.dataset.i,k=+s.dataset.k;me[i]=(me[i]===k?0:k);draw();});
     draw();
@@ -837,7 +837,7 @@ print("O‘xshashlik:", round(cos, 2))
       if(!tot)ans='Sorry, I did not understand your question (confidence 0%). I help with banking services. Shall I connect you to an operator? <i>[Rule: for an unclear request, do not invent an answer]</i>';
       else if(risk)ans='⚠ This is a sensitive situation. '+(sc[1]?'First I suggest blocking your card immediately. ':'')+'I am connecting you to a <b>security department operator</b>. Do not tell anyone SMS codes or card details. <i>[Rule: fraud means human oversight]</i>';
       else if(conf<0.6)ans='Your question may relate to several topics (confidence '+Math.round(conf*100)+'%). Can you clarify, or shall I connect you to an operator? <i>[Rule: confidence &lt; 60%: ask or hand over to a human]</i>';
-      else ans=I[best][2]+' <i>[Niyat: '+I[best][0]+', ishonch '+Math.round(conf*100)+'%]</i>';
+      else ans=I[best][2]+' <i>[Intent: '+I[best][0]+', confidence '+Math.round(conf*100)+'%]</i>';
       chat.insertAdjacentHTML('beforeend','<div class="a12-msg u">'+esc(txt)+'</div><div class="a12-msg b">'+ans+'</div>');
       while(chat.children.length>9)chat.removeChild(chat.children[1]);
       q.value='';
@@ -897,7 +897,7 @@ a = list(map(int, input().split()))
 b = list(map(int, input().split()))
 # o‘xshashlikni hisoblang
   </script>
-  <script type="application/json" class="testlar">[{"in":"5 0 0 1 0 0\n5 4 0 1 0 2","out":"0.75","nom":"Siz va Aziz"},{"in":"2 4 2\n1 2 1","out":"1.00","nom":"proporsional"},{"in":"5 0 0\n0 4 3","out":"0.00","nom":"umumiylik yo‘q"},{"in":"0 0 0\n3 4 5","out":"0.00","nom":"nol vektor"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5 0 0 1 0 0\n5 4 0 1 0 2","out":"0.75","nom":"You and Aziz"},{"in":"2 4 2\n1 2 1","out":"1.00","nom":"proportional"},{"in":"5 0 0\n0 4 3","out":"0.00","nom":"nothing in common"},{"in":"0 0 0\n3 4 5","out":"0.00","nom":"zero vector"}]</script>
   <script type="text/plain" class="yechim">
 import math
 a = list(map(int, input().split()))
@@ -915,7 +915,7 @@ x = set(input().split())
 y = set(input().split())
 # & — kesishma, | — birlashma
   </script>
-  <script type="application/json" class="testlar">[{"in":"sport musiqa texnika\ntexnika sport simsiz","out":"0.50","nom":"2 / 4"},{"in":"kitob tarix\nkitob tarix","out":"1.00","nom":"to‘liq mos"},{"in":"oshxona\nsport texnika","out":"0.00","nom":"umumiy yo‘q"},{"in":"a b c d e\na","out":"0.20","nom":"1 / 5"}]</script>
+  <script type="application/json" class="testlar">[{"in":"sport musiqa texnika\ntexnika sport simsiz","out":"0.50","nom":"2 / 4"},{"in":"kitob tarix\nkitob tarix","out":"1.00","nom":"full match"},{"in":"oshxona\nsport texnika","out":"0.00","nom":"nothing in common"},{"in":"a b c d e\na","out":"0.20","nom":"1 / 5"}]</script>
   <script type="text/plain" class="yechim">
 x = set(input().split())
 y = set(input().split())
@@ -932,7 +932,7 @@ for _ in range(n):
     mahsulotlar.append((nom, float(ball)))
 # saralash: sorted(..., key=lambda m: -m[1])
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\nkrossovka 4.6\nkitob 2.1\nsoat 4.9\nryukzak 3.7","out":"soat krossovka"},{"in":"3\nA 2.0\nB 3.4\nC 1.0","out":"Tavsiya yo‘q","nom":"hammasi past"},{"in":"3\ntova 3.5\nchoynak 2\nqoshiq 1","out":"tova","nom":"faqat bitta, chegara 3.5"},{"in":"3\nX 4.0\nY 4.0\nZ 4.5","out":"Z X","nom":"teng ballar — kiritish tartibi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\nkrossovka 4.6\nkitob 2.1\nsoat 4.9\nryukzak 3.7","out":"soat krossovka"},{"in":"3\nA 2.0\nB 3.4\nC 1.0","out":"Tavsiya yo‘q","nom":"all low"},{"in":"3\ntova 3.5\nchoynak 2\nqoshiq 1","out":"tova","nom":"only one, threshold 3.5"},{"in":"3\nX 4.0\nY 4.0\nZ 4.5","out":"Z X","nom":"equal scores — input order"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 mahsulotlar = []
@@ -991,7 +991,7 @@ def cos(a, b):
 
 # davom ettiring
     </script>
-    <script type="application/json" class="testlar">[{"in":"4\n5 0 0 1 0 0\n5 4 0 1 0 2\n4 0 0 1 5 4\n1 2 5 5 0 1\n5 5 1 0 4 0","out":"Eng o‘xshash: 1\nTavsiya: 2","nom":"darsdagi misol"},{"in":"2\n0 5 5 0\n1 4 5 4\n5 0 0 5","out":"Eng o‘xshash: 1\nTavsiya: 4","nom":"1 ball tavsiya emas"},{"in":"2\n0 0 0\n5 4 3\n1 1 1","out":"Sovuq start","nom":"hech narsa baholanmagan"},{"in":"2\n5 5 0\n5 5 3\n4 4 2","out":"Eng o‘xshash: 2\nTavsiya yo‘q","nom":"o‘xshash bor, lekin yuqori baho yo‘q"},{"in":"3\n4 0 0 0\n0 5 5 0\n4 0 0 0\n4 4 0 5","out":"Eng o‘xshash: 2\nTavsiya yo‘q","nom":"aynan bir xil xaridor"}]</script>
+    <script type="application/json" class="testlar">[{"in":"4\n5 0 0 1 0 0\n5 4 0 1 0 2\n4 0 0 1 5 4\n1 2 5 5 0 1\n5 5 1 0 4 0","out":"Eng o‘xshash: 1\nTavsiya: 2","nom":"example from the lesson"},{"in":"2\n0 5 5 0\n1 4 5 4\n5 0 0 5","out":"Eng o‘xshash: 1\nTavsiya: 4","nom":"a score of 1 is not a recommendation"},{"in":"2\n0 0 0\n5 4 3\n1 1 1","out":"Sovuq start","nom":"nothing has been rated"},{"in":"2\n5 5 0\n5 5 3\n4 4 2","out":"Eng o‘xshash: 2\nTavsiya yo‘q","nom":"there is a similar one, but no high rating"},{"in":"3\n4 0 0 0\n0 5 5 0\n4 0 0 0\n4 4 0 5","out":"Eng o‘xshash: 2\nTavsiya yo‘q","nom":"exactly identical buyer"}]</script>
     <script type="text/plain" class="yechim">
 import math
 n = int(input())
@@ -1274,7 +1274,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

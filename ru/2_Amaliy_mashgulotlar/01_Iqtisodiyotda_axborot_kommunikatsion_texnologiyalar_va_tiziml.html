@@ -660,7 +660,7 @@ code{color:var(--accent)}
   <div class="w-flip" data-title="8 терминов"><script type="application/json">
   [
    {"t":"Информационный поток","d":"Как информация проходит через процесс: от кого к кому, в каком виде и когда: заказ → склад → касса → бухгалтерия."},
-   {"t":"Biznes-jarayon","d":"Последовательность действий, ведущая к результату: закупка, производство, продажа, отчётность."},
+   {"t":"Бизнес-процесс","d":"Последовательность действий, ведущая к результату: закупка, производство, продажа, отчётность."},
    {"t":"Цифровая зрелость","d":"Уровень использования организацией цифровых технологий: учёт, данные, связь, продажи, платежи, безопасность."},
    {"t":"Доля безналичных платежей","d":"Доля суммы безналичных платежей в общей выручке — простой показатель цифровизации расчётов."},
    {"t":"ROI (рентабельность инвестиций)","d":"Рентабельность инвестиций: <code>(прибыль − затраты) / затраты × 100%</code>."},
@@ -745,10 +745,10 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('a01-audit'); if(!w) return;
     var A=[
-      ['Hisob-kitob',['тетрадь и калькулятор','простая электронная таблица','таблица + формулы, регулярно','бухгалтерская/кассовая программа','интегрированная система (ERP)']],
+      ['Расчёты',['тетрадь и калькулятор','простая электронная таблица','таблица + формулы, регулярно','бухгалтерская/кассовая программа','интегрированная система (ERP)']],
       ['Данные',['записей почти нет','разрозненные файлы','клиенты и товары в единой таблице','база данных / CRM','используются для анализа и прогнозов']],
-      ['Связь и сеть',['только телефон','mobil Internet','офисный Wi‑Fi, почта, мессенджер','LAN + облачная совместная работа','VPN, резервный канал, сеть филиалов']],
-      ['Savdo kanallari',['только офлайн','объявления в соцсетях','заказы через Telegram-бот или сайт','маркетплейс / интернет-магазин','омниканальные продажи']],
+      ['Связь и сеть',['только телефон','мобильный интернет','офисный Wi‑Fi, почта, мессенджер','LAN + облачная совместная работа','VPN, резервный канал, сеть филиалов']],
+      ['Каналы продаж',['только офлайн','объявления в соцсетях','заказы через Telegram-бот или сайт','маркетплейс / интернет-магазин','омниканальные продажи']],
       ['Платежи',['только наличные','иногда карта','оплата картой и по QR','в основном безнал, онлайн-касса','полностью цифровой, автоматический учёт']],
       ['Безопасность',['защиты нет','простые пароли','антивирус, отдельные учётные записи','2FA, резервные копии, обученные сотрудники','политика безопасности и регулярный аудит']]
     ];
@@ -781,7 +781,7 @@ code{color:var(--accent)}
 
   <h3>Эксперименты: сначала прогноз, затем проверка</h3>
   <div class="w-trials" data-title="Предскажите результат заранее"><script type="application/json">
-  [{"t":"Опасный дисбаланс","task":"<p>Выберите на радаре профиль «Продавец на маркетплейсе», затем снизьте <b>Безопасность</b> до 1.</p>","predict":{"q":"На что будет направлена рекомендация?","o":["Hisob-kitobga","На безопасность — с предупреждением","Savdo kanallariga","Рекомендация не изменится"],"a":1},"result":"Появляется рекомендация по безопасности со знаком ⚠.","why":"Там, где онлайн-продажи и платежи развиты, а защита слаба, кража аккаунта или мошенничество могут остановить весь бизнес."},
+  [{"t":"Опасный дисбаланс","task":"<p>Выберите на радаре профиль «Продавец на маркетплейсе», затем снизьте <b>Безопасность</b> до 1.</p>","predict":{"q":"На что будет направлена рекомендация?","o":["К учёту и расчётам","На безопасность — с предупреждением","В каналы продаж","Рекомендация не изменится"],"a":1},"result":"Появляется рекомендация по безопасности со знаком ⚠.","why":"Там, где онлайн-продажи и платежи развиты, а защита слаба, кража аккаунта или мошенничество могут остановить весь бизнес."},
    {"t":"Доля безнала","task":"<p>Дневная выручка: наличными 300 тыс., безналично 200 тыс. сумов.</p>","predict":{"q":"Сколько процентов составляет безнал?","o":["66,7%","40%","20%","50%"],"a":1},"result":"40%","why":"200 / (300 + 200) × 100% = 40%. В знаменателе вся выручка, а не сумма наличных!"},
    {"t":"Признак ROI","task":"<p>На программу потрачено 20 млн сумов, за год получено 18 млн сумов дополнительной прибыли.</p>","predict":{"q":"ROI за один год?","o":["+10%","−10%","90%","−2%"],"a":1},"result":"−10%","why":"(18 − 20) / 20 × 100% = −10%. За год не окупилось, но если прибыль сохранится во второй год — окупится. Поэтому считаем и срок окупаемости."}]
   </script></div>
@@ -796,15 +796,15 @@ code{color:var(--accent)}
   </script></div>
 
   <div class="w-match" data-title="2. Часть информационной системы и пример"><script type="application/json">
-  [["Аппаратное обеспечение","POS-терминал и сканер штрихкодов"],["Программное обеспечение","Кассовая и бухгалтерская программа"],["База данных","Таблица товаров и цен"],["Telekommunikatsiya","Wi‑Fi магазина и интернет-канал"],["Люди","Кассир, кладовщик, бухгалтер"],["Jarayonlar","Правило «Каждый день в 21:00 касса закрывается и отправляется отчёт»"]]
+  [["Аппаратное обеспечение","POS-терминал и сканер штрихкодов"],["Программное обеспечение","Кассовая и бухгалтерская программа"],["База данных","Таблица товаров и цен"],["Телекоммуникации","Wi‑Fi магазина и интернет-канал"],["Люди","Кассир, кладовщик, бухгалтер"],["Процессы","Правило «Каждый день в 21:00 касса закрывается и отправляется отчёт»"]]
   </script></div>
 
   <div class="w-quiz" data-title="3. Какой уровень?"><script type="application/json">
-  [{"q":"Библиотека перенесла бумажную картотеку в таблицу Excel.","o":["Raqamlashtirish","Raqamlashuv","Цифровая трансформация","Hech biri"],"a":0,"e":"Цифровой стала только форма информации."},
-   {"q":"Касса магазина автоматически фиксирует продажу, уменьшает остаток и в конце дня отправляет отчёт.","o":["Raqamlashuv","Raqamlashtirish","Цифровая трансформация","Hech biri"],"a":0,"e":"Существующий процесс автоматизирован."},
-   {"q":"Книжный магазин перестал продавать книги и стал платформой аудиокниг по месячной подписке.","o":["Цифровая трансформация","Raqamlashuv","Raqamlashtirish","Hech biri"],"a":0,"e":"Изменились бизнес-модель и источник дохода."},
-   {"q":"Больница вместо бумажной очереди внедрила электронную, а процесс остался прежним.","o":["Raqamlashuv","Цифровая трансформация","Raqamlashtirish","Hech biri"],"a":0,"e":"Процесс сохранён, но автоматизирован цифровым средством."},
-   {"q":"Страховая компания отсканировала старые полисы и создала PDF-архив.","o":["Raqamlashtirish","Raqamlashuv","Цифровая трансформация","Hech biri"],"a":0,"e":"Изменилась только форма."}]
+  [{"q":"Библиотека перенесла бумажную картотеку в таблицу Excel.","o":["Оцифровка","Цифровизация","Цифровая трансформация","Ни один из них"],"a":0,"e":"Цифровой стала только форма информации."},
+   {"q":"Касса магазина автоматически фиксирует продажу, уменьшает остаток и в конце дня отправляет отчёт.","o":["Цифровизация","Оцифровка","Цифровая трансформация","Ни один из них"],"a":0,"e":"Существующий процесс автоматизирован."},
+   {"q":"Книжный магазин перестал продавать книги и стал платформой аудиокниг по месячной подписке.","o":["Цифровая трансформация","Цифровизация","Оцифровка","Ни один из них"],"a":0,"e":"Изменились бизнес-модель и источник дохода."},
+   {"q":"Больница вместо бумажной очереди внедрила электронную, а процесс остался прежним.","o":["Цифровизация","Цифровая трансформация","Оцифровка","Ни один из них"],"a":0,"e":"Процесс сохранён, но автоматизирован цифровым средством."},
+   {"q":"Страховая компания отсканировала старые полисы и создала PDF-архив.","o":["Оцифровка","Цифровизация","Цифровая трансформация","Ни один из них"],"a":0,"e":"Изменилась только форма."}]
   </script></div>
 
   <div class="w-order" data-title="4. Этапы проекта цифровизации" data-desc="Расположите этапы проекта цифровизации на малом предприятии в правильном порядке."><script type="application/json">
@@ -817,7 +817,7 @@ naqd = int(input())
 naqdsiz = int(input())
 # ulushni hisoblang
   </script>
-  <script type="application/json" class="testlar">[{"in":"300000\n200000","out":"Naqdsiz ulush: 40.0%"},{"in":"30000\n50000","out":"Naqdsiz ulush: 62.5%"},{"in":"1\n2","out":"Naqdsiz ulush: 66.7%"},{"in":"0\n100","out":"Naqdsiz ulush: 100.0%"},{"in":"0\n0","out":"Ma’lumot yo‘q","nom":"bo‘sh kun"}]</script>
+  <script type="application/json" class="testlar">[{"in":"300000\n200000","out":"Naqdsiz ulush: 40.0%"},{"in":"30000\n50000","out":"Naqdsiz ulush: 62.5%"},{"in":"1\n2","out":"Naqdsiz ulush: 66.7%"},{"in":"0\n100","out":"Naqdsiz ulush: 100.0%"},{"in":"0\n0","out":"Ma’lumot yo‘q","nom":"пустой день"}]</script>
   <script type="text/plain" class="yechim">
 naqd = int(input())
 naqdsiz = int(input())
@@ -833,7 +833,7 @@ else:
 investitsiya = int(input())
 foyda = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"20000000\n26000000","out":"ROI: 30.0%\nLoyiha bir yilda o‘zini oqlaydi"},{"in":"50000000\n40000000","out":"ROI: -20.0%\nBir yilda o‘zini oqlamaydi"},{"in":"10\n10","out":"ROI: 0.0%\nLoyiha bir yilda o‘zini oqlaydi","nom":"chegara: ROI = 0"},{"in":"3000000\n3500000","out":"ROI: 16.7%\nLoyiha bir yilda o‘zini oqlaydi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"20000000\n26000000","out":"ROI: 30.0%\nLoyiha bir yilda o‘zini oqlaydi"},{"in":"50000000\n40000000","out":"ROI: -20.0%\nBir yilda o‘zini oqlamaydi"},{"in":"10\n10","out":"ROI: 0.0%\nLoyiha bir yilda o‘zini oqlaydi","nom":"граница: ROI = 0"},{"in":"3000000\n3500000","out":"ROI: 16.7%\nLoyiha bir yilda o‘zini oqlaydi"}]</script>
   <script type="text/plain" class="yechim">
 investitsiya = int(input())
 foyda = int(input())
@@ -851,7 +851,7 @@ import math
 investitsiya = int(input())
 tejash = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"12000000\n1500000","out":"Qoplash muddati: 8 oy"},{"in":"10000000\n3000000","out":"Qoplash muddati: 4 oy","nom":"3,33 → 4"},{"in":"9\n3","out":"Qoplash muddati: 3 oy"},{"in":"5000000\n0","out":"Qoplanmaydi"},{"in":"5000000\n-200","out":"Qoplanmaydi","nom":"manfiy tejash"}]</script>
+  <script type="application/json" class="testlar">[{"in":"12000000\n1500000","out":"Qoplash muddati: 8 oy"},{"in":"10000000\n3000000","out":"Qoplash muddati: 4 oy","nom":"3,33 → 4"},{"in":"9\n3","out":"Qoplash muddati: 3 oy"},{"in":"5000000\n0","out":"Qoplanmaydi"},{"in":"5000000\n-200","out":"Qoplanmaydi","nom":"отрицательная экономия"}]</script>
   <script type="text/plain" class="yechim">
 import math
 investitsiya = int(input())
@@ -887,7 +887,7 @@ else:
   <h2>Boss level</h2>
   <div class="boss">
     <h3>Boss level: план цифровизации при ограниченном бюджете</h3>
-    <p>Предприятие выделило на цифровизацию <b>B млн сумов</b>. В коде даны 7 решений: название, цена (млн) и <b>балл эффекта</b> от экспертов. Правило (жадный алгоритм): рассматривайте решения по убыванию отношения <code>samara / narx</code> (при равенстве — сначала более дешёвое). Если решение помещается в остаток бюджета — берите, если нет — пропускайте. <span class="xp">+60 XP</span></p>
+    <p>Предприятие выделило на цифровизацию <b>B млн сумов</b>. В коде даны 7 решений: название, цена (млн) и <b>балл эффекта</b> от экспертов. Правило (жадный алгоритм): рассматривайте решения по убыванию отношения <code>эффект / цена</code> (при равенстве — сначала более дешёвое). Если решение помещается в остаток бюджета — берите, если нет — пропускайте. <span class="xp">+60 XP</span></p>
     <p>Вывод: для каждого выбранного решения <code>+ Nomi (N mln)</code>; если ничего не выбрано — <code>Hech narsa tanlanmadi</code>; в конце <code>Jami: X mln, qoldiq: Y mln</code>.</p>
     <div class="w-py" id="py-4" data-title="Бюджет цифровизации" data-stdin="15" data-rows="16">
     <script type="text/plain" class="kod">
@@ -903,7 +903,7 @@ yechimlar = [
 ]
 # 1) saralang  2) byudjetga sig‘ganlarini tanlang  3) natijani chiqaring
     </script>
-    <script type="application/json" class="testlar">[{"in":"15","out":"+ Elektron jadval va o‘qitish (2 mln)\n+ Bulutli hujjatlar (3 mln)\n+ Xavfsizlik paketi (5 mln)\n+ Telegram-bot buyurtma (4 mln)\nJami: 14 mln, qoldiq: 1 mln","nom":"B = 15"},{"in":"25","out":"+ Elektron jadval va o‘qitish (2 mln)\n+ Bulutli hujjatlar (3 mln)\n+ Xavfsizlik paketi (5 mln)\n+ Telegram-bot buyurtma (4 mln)\n+ Onlayn-kassa (6 mln)\nJami: 20 mln, qoldiq: 5 mln","nom":"B = 25 (teng nisbat)"},{"in":"1","out":"Hech narsa tanlanmadi\nJami: 0 mln, qoldiq: 1 mln","nom":"B = 1"},{"in":"50","out":"+ Elektron jadval va o‘qitish (2 mln)\n+ Bulutli hujjatlar (3 mln)\n+ Xavfsizlik paketi (5 mln)\n+ Telegram-bot buyurtma (4 mln)\n+ Onlayn-kassa (6 mln)\n+ CRM tizimi (10 mln)\n+ SI-prognoz moduli (12 mln)\nJami: 42 mln, qoldiq: 8 mln","nom":"B = 50"}]</script>
+    <script type="application/json" class="testlar">[{"in":"15","out":"+ Elektron jadval va o‘qitish (2 mln)\n+ Bulutli hujjatlar (3 mln)\n+ Xavfsizlik paketi (5 mln)\n+ Telegram-bot buyurtma (4 mln)\nJami: 14 mln, qoldiq: 1 mln","nom":"B = 15"},{"in":"25","out":"+ Elektron jadval va o‘qitish (2 mln)\n+ Bulutli hujjatlar (3 mln)\n+ Xavfsizlik paketi (5 mln)\n+ Telegram-bot buyurtma (4 mln)\n+ Onlayn-kassa (6 mln)\nJami: 20 mln, qoldiq: 5 mln","nom":"B = 25 (равное отношение)"},{"in":"1","out":"Hech narsa tanlanmadi\nJami: 0 mln, qoldiq: 1 mln","nom":"B = 1"},{"in":"50","out":"+ Elektron jadval va o‘qitish (2 mln)\n+ Bulutli hujjatlar (3 mln)\n+ Xavfsizlik paketi (5 mln)\n+ Telegram-bot buyurtma (4 mln)\n+ Onlayn-kassa (6 mln)\n+ CRM tizimi (10 mln)\n+ SI-prognoz moduli (12 mln)\nJami: 42 mln, qoldiq: 8 mln","nom":"B = 50"}]</script>
     <script type="text/plain" class="yechim">
 B = int(input())
 yechimlar = [
@@ -938,7 +938,7 @@ print(f"Jami: {jami} mln, qoldiq: {qoldiq} mln")
    {"q":"Наличными 600 тыс., безналом 400 тыс. сумов. Доля безнала?","o":["40%","66,7%","60%","150%"],"a":0,"e":"400 / 1000 × 100% = 40%."},
    {"q":"Инвестиция 10 млн, дополнительная прибыль за год 12 млн. ROI?","o":["20%","120%","−20%","2%"],"a":0,"e":"(12 − 10) / 10 × 100% = 20%."},
    {"q":"Инвестиция 7 млн, ежемесячная экономия 2 млн. Срок окупаемости?","o":["4 oy","3 oy","3,5 oy","14 oy"],"a":0,"e":"7 / 2 = 3,5 → округляем вверх до 4 полных месяцев."},
-   {"q":"«Кассир каждый день в 21:00 закрывает кассу и отправляет отчёт» — какая это часть информационной системы?","o":["Процессы (правила)","Аппаратура","База данных","Telekommunikatsiya"],"a":0,"e":"Кто, когда и что должен делать — это процесс (procedure)."}]
+   {"q":"«Кассир каждый день в 21:00 закрывает кассу и отправляет отчёт» — какая это часть информационной системы?","o":["Процессы (правила)","Аппаратура","База данных","Телекоммуникации"],"a":0,"e":"Кто, когда и что должен делать — это процесс (procedure)."}]
   </script></div>
 </section>
 
@@ -1180,7 +1180,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

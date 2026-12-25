@@ -659,10 +659,10 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"Moravek paradoksi","d":"“Higher” mental tasks that are hard for humans (calculation, chess) are relatively easy for a machine, while perception and movement that are easy for humans (walking, picking things up) are very hard for a machine."},
+   {"t":"Moravec’s paradox","d":"“Higher” mental tasks that are hard for humans (calculation, chess) are relatively easy for a machine, while perception and movement that are easy for humans (walking, picking things up) are very hard for a machine."},
    {"t":"Theory of multiple intelligences","d":"H. Gardner (1983): intelligence is not a single thing: linguistic, logical-mathematical, spatial, musical, bodily-kinaesthetic, interpersonal, intrapersonal (self-awareness) and naturalistic types."},
    {"t":"Common sense","d":"Self-evident knowledge about how the world works: water spills, people get tired, money has to be earned."},
-   {"t":"Umumlashtirish","d":"The ability to find a pattern from a few examples and apply it to new, unseen cases."},
+   {"t":"Generalization","d":"The ability to find a pattern from a few examples and apply it to new, unseen cases."},
    {"t":"Cognitive bias","d":"Systematic errors in human thinking: clinging to the first impression, looking for facts that confirm one’s own view, a drop in quality when tired."},
    {"t":"Emotional intelligence","d":"The ability to understand and manage one’s own and others’ emotions: communicating with customers, leading a team."},
    {"t":"Human-in-the-loop system","d":"The machine gives a recommendation or preliminary decision; in important or unclear cases a human makes the final decision."},
@@ -809,10 +809,10 @@ else:
 
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Human and machine: make a prediction"><script type="application/json">
-  [{"t":"Inkor","task":"<p>Type <code>yomon emas</code> (“not bad”) into the review analyser.</p>","predict":{"q":"What will the machine conclude?","o":["Ijobiy","Salbiy","Neytral","It raises an error"],"a":1},"result":"<code>Salbiy 🙁</code>","why":"The program found the word “yomon” (bad) and gave −1; “emas” (not) is not on its list. A person, however, understands “yomon emas” (not bad) as close to positive.","more":"Negation, irony and context are the classic weak point of simple models."},
-   {"t":"Kinoya","task":"<p>Type: <code>zo‘r xizmat, buyurtmam ikki hafta kech keldi</code></p> (“great service, my order arrived two weeks late”)","predict":{"q":"Mashina xulosasi?","o":["Ijobiy","Salbiy","Neytral"],"a":2},"result":"<code>Neytral 😐</code> (ball 0)","why":"“zo‘r” (great) +1, “kech” (late) −1 → 0. But the customer is in fact very unhappy.","more":"That is why unclear cases in review analysis are sent to a human."},
+  [{"t":"Negation","task":"<p>Type <code>yomon emas</code> (“not bad”) into the review analyser.</p>","predict":{"q":"What will the machine conclude?","o":["Positive","Negative","Neutral","It raises an error"],"a":1},"result":"<code>Negative 🙁</code>","why":"The program found the word “yomon” (bad) and gave −1; “emas” (not) is not on its list. A person, however, understands “yomon emas” (not bad) as close to positive.","more":"Negation, irony and context are the classic weak point of simple models."},
+   {"t":"Irony","task":"<p>Type: <code>zo‘r xizmat, buyurtmam ikki hafta kech keldi</code></p> (“great service, my order arrived two weeks late”)","predict":{"q":"The machine’s verdict?","o":["Positive","Negative","Neutral"],"a":2},"result":"<code>Neutral 😐</code> (score 0)","why":"“zo‘r” (great) +1, “kech” (late) −1 → 0. But the customer is in fact very unhappy.","more":"That is why unclear cases in review analysis are sent to a human."},
    {"t":"Multiplication","task":"<p>The browser performs 1,000,000 two-digit multiplications.</p>","predict":{"q":"How long do you think it will take?","o":["A few minutes","A few seconds","A small fraction of a second","An hour"],"a":2},"result":"Usually a small fraction of a second","why":"A modern processor performs billions of simple operations per second.","more":"The exact time depends on your computer: measure it in the race widget."},
-   {"t":"Moravek paradoksi","task":"<p>Two tasks: (A) calculate the average of 20 product prices; (B) pick up various objects lying in disorder on a table and place them in a box.</p>","predict":{"q":"Which is harder to teach to a robot or program?","o":["A","B","Both are the same"],"a":1},"result":"B: grasping and placing objects","why":"Perception and fine movement seem “easy” to us thanks to millions of years of evolution, but they are very complex for a machine. Calculation, on the other hand, follows exact rules.","more":"That is why office calculations are automated, while all-purpose house-cleaning robots are still rare."}]
+   {"t":"Moravec’s paradox","task":"<p>Two tasks: (A) calculate the average of 20 product prices; (B) pick up various objects lying in disorder on a table and place them in a box.</p>","predict":{"q":"Which is harder to teach to a robot or program?","o":["A","B","Both are the same"],"a":1},"result":"B: grasping and placing objects","why":"Perception and fine movement seem “easy” to us thanks to millions of years of evolution, but they are very complex for a machine. Calculation, on the other hand, follows exact rules.","more":"That is why office calculations are automated, while all-purpose house-cleaning robots are still rare."}]
   </script></div>
 </section>
 
@@ -821,15 +821,15 @@ else:
   <p class="lead-p">7 tasks. Code tasks come with a ready “template”: just add the necessary lines and click the 🧪 Check button.</p>
 
   <div class="w-quiz" data-title="1. Who does it better?"><script type="application/json">
-  [{"q":"Screening 2 million transactions a month for signs of fraud","o":["Mashina","Inson","Both are the same"],"a":0,"e":"Large volume and speed are the machine’s strength; a human then reviews the suspicious ones."},
-   {"q":"Negotiating to settle a dispute with an upset key customer","o":["Inson","Mashina","Both are the same"],"a":0,"e":"Empathy, context and trust are human strengths."},
+  [{"q":"Screening 2 million transactions a month for signs of fraud","o":["Machine","A human","Both are the same"],"a":0,"e":"Large volume and speed are the machine’s strength; a human then reviews the suspicious ones."},
+   {"q":"Negotiating to settle a dispute with an upset key customer","o":["A human","Machine","Both are the same"],"a":0,"e":"Empathy, context and trust are human strengths."},
    {"q":"Choosing an unconventional business strategy for a new market","o":["Human (with AI analysis)","Machine only","Nobody"],"a":0,"e":"AI prepares options and data; uncertainty and responsibility rest with the human."},
-   {"q":"Extracting the amount and date from 10,000 scanned receipts","o":["Machine (a human checks samples)","Human only","Hech biri"],"a":0,"e":"A repetitive perception task: it is automated, with quality checked by sampling."},
-   {"q":"The final decision on dismissing an employee","o":["Inson","Mashina","Random choice"],"a":0,"e":"A decision about people’s lives: moral and legal responsibility lies with a human."}]
+   {"q":"Extracting the amount and date from 10,000 scanned receipts","o":["Machine (a human checks samples)","Human only","None of them"],"a":0,"e":"A repetitive perception task: it is automated, with quality checked by sampling."},
+   {"q":"The final decision on dismissing an employee","o":["A human","Machine","Random choice"],"a":0,"e":"A decision about people’s lives: moral and legal responsibility lies with a human."}]
   </script></div>
 
   <div class="w-match" data-title="2. Gardner: type of intelligence and example"><script type="application/json">
-  [["Lingvistik","Writing a persuasive business letter"],["Logical-mathematical","Drawing up a profit and loss calculation"],["Fazoviy","Planning the layout of goods on a shop floor"],["Shaxslararo","Reconciling a conflict within a team"],["Intrapersonal (self-awareness)","Assessing one’s own strengths and weaknesses"],["Bodily-kinaesthetic","A craftsman’s delicate handiwork"],["Musiqiy","A memorable tune for an advert"],["Tabiiy-ekologik","Assessing the state of a crop by looking at the field"]]
+  [["Linguistic","Writing a persuasive business letter"],["Logical-mathematical","Drawing up a profit and loss calculation"],["Spatial","Planning the layout of goods on a shop floor"],["Interpersonal","Reconciling a conflict within a team"],["Intrapersonal (self-awareness)","Assessing one’s own strengths and weaknesses"],["Bodily-kinaesthetic","A craftsman’s delicate handiwork"],["Musical","A memorable tune for an advert"],["Naturalistic","Assessing the state of a crop by looking at the field"]]
   </script></div>
 
   <div class="w-order" data-title="3. A hybrid credit decision: the correct order" data-desc="Put in order the process of reviewing a loan application with human–AI cooperation."><script type="application/json">
@@ -840,7 +840,7 @@ else:
   [{"s":"A tired credit officer’s decision quality may drop by the end of the day; this is not a machine-type error.","a":true,"e":"Fatigue is a source of human error."},
    {"s":"If a model learns from unfair decisions of past years, it may repeat that unfairness.","a":true,"e":"Data bias is a source of error specific to machines."},
    {"s":"Human and machine errors always occur in the same places, so cooperation is useless.","a":false,"e":"Their errors differ, which is why they complement each other."},
-   {"s":"Sending low-confidence cases to a human is good practice.","a":true,"e":"Human-in-the-loop yondashuvi."},
+   {"s":"Sending low-confidence cases to a human is good practice.","a":true,"e":"The human-in-the-loop approach."},
    {"s":"A chatbot’s confident tone guarantees that its answer is correct.","a":false,"e":"A hallucination also comes in a confident tone."}]
   </script></div>
 
@@ -852,7 +852,7 @@ kechikish = int(input())
 ulush = tolov / daromad
 # shartlarni yozing
   </script>
-  <script type="application/json" class="testlar">[{"in":"8000000\n2000000\n0","out":"Avtomatik tasdiq","nom":"ulush 0.25"},{"in":"6000000\n1800000\n0","out":"Avtomatik tasdiq","nom":"ulush aynan 0.3"},{"in":"6000000\n2400000\n0","out":"Mutaxassis ko‘rib chiqadi","nom":"ulush 0.4"},{"in":"9000000\n1000000\n1","out":"Mutaxassis ko‘rib chiqadi","nom":"bitta kechikish"},{"in":"5000000\n3000000\n0","out":"Avtomatik rad (tushuntirish bilan)","nom":"ulush 0.6"},{"in":"10000000\n1000000\n3","out":"Avtomatik rad (tushuntirish bilan)","nom":"3 ta kechikish"},{"in":"4000000\n2000000\n2","out":"Mutaxassis ko‘rib chiqadi","nom":"ulush aynan 0.5"}]</script>
+  <script type="application/json" class="testlar">[{"in":"8000000\n2000000\n0","out":"Avtomatik tasdiq","nom":"share 0.25"},{"in":"6000000\n1800000\n0","out":"Avtomatik tasdiq","nom":"share exactly 0.3"},{"in":"6000000\n2400000\n0","out":"Mutaxassis ko‘rib chiqadi","nom":"share 0.4"},{"in":"9000000\n1000000\n1","out":"Mutaxassis ko‘rib chiqadi","nom":"one delay"},{"in":"5000000\n3000000\n0","out":"Avtomatik rad (tushuntirish bilan)","nom":"share 0.6"},{"in":"10000000\n1000000\n3","out":"Avtomatik rad (tushuntirish bilan)","nom":"3 delays"},{"in":"4000000\n2000000\n2","out":"Mutaxassis ko‘rib chiqadi","nom":"share exactly 0.5"}]</script>
   <script type="text/plain" class="yechim">
 daromad = int(input())
 tolov = int(input())
@@ -875,7 +875,7 @@ for s in sozlar:
     sanoq[s] = sanoq.get(s, 0) + 1
 # eng ko‘p uchraganini toping (teng bo‘lsa — birinchi uchragani)
   </script>
-  <script type="application/json" class="testlar">[{"in":"Yetkazish tez. Narx qimmat, lekin yetkazish juda tez, sifat ham yaxshi","out":"yetkazish: 2","nom":"namuna (teng — birinchisi)"},{"in":"sifat sifat yaxshi, narx yaxshi, sifat","out":"sifat: 3"},{"in":"Kech keldi. Kech, juda kech","out":"kech: 3","nom":"katta-kichik harf"},{"in":"rahmat","out":"rahmat: 1","nom":"bitta so‘z"}]</script>
+  <script type="application/json" class="testlar">[{"in":"Yetkazish tez. Narx qimmat, lekin yetkazish juda tez, sifat ham yaxshi","out":"yetkazish: 2","nom":"sample (tie — the first one)"},{"in":"sifat sifat yaxshi, narx yaxshi, sifat","out":"sifat: 3"},{"in":"Kech keldi. Kech, juda kech","out":"kech: 3","nom":"uppercase and lowercase"},{"in":"rahmat","out":"rahmat: 1","nom":"one and the same word"}]</script>
   <script type="text/plain" class="yechim">
 matn = input().lower().replace(",", " ").replace(".", " ")
 sozlar = matn.split()
@@ -913,7 +913,7 @@ if ishonch > 0.9
 else:
     print("Avtomatik")
   </script>
-  <script type="application/json" class="testlar">[{"in":"0.95","out":"Avtomatik"},{"in":"0.9","out":"Avtomatik","nom":"chegara 0.9"},{"in":"0.42","out":"Insonga"}]</script>
+  <script type="application/json" class="testlar">[{"in":"0.95","out":"Avtomatik"},{"in":"0.9","out":"Avtomatik","nom":"boundary 0.9"},{"in":"0.42","out":"Insonga"}]</script>
   <script type="text/plain" class="yechim">
 ishonch = float(input())
 if ishonch >= 0.9:
@@ -944,7 +944,7 @@ for _ in range(n):
     # qarorni aniqlang va chiqaring
 print(f"Inson yuklamasi: {round(inson * 100 / n)}%")
     </script>
-    <script type="application/json" class="testlar">[{"in":"5\nA1 0.92 0\nA2 0.55 0\nA3 0.12 0\nA4 0.97 1\nA5 0.8 0","out":"A1: TASDIQ\nA2: INSON\nA3: RAD\nA4: INSON\nA5: TASDIQ\nInson yuklamasi: 40%","nom":"namuna"},{"in":"3\nB1 0.3 0\nB2 0.29 0\nB3 0.79 0","out":"B1: INSON\nB2: RAD\nB3: INSON\nInson yuklamasi: 67%","nom":"chegaralar"},{"in":"2\nC1 0.99 0\nC2 0.05 0","out":"C1: TASDIQ\nC2: RAD\nInson yuklamasi: 0%"},{"in":"1\nD1 0.1 1","out":"D1: INSON\nInson yuklamasi: 100%","nom":"bayroq ustun"}]</script>
+    <script type="application/json" class="testlar">[{"in":"5\nA1 0.92 0\nA2 0.55 0\nA3 0.12 0\nA4 0.97 1\nA5 0.8 0","out":"A1: TASDIQ\nA2: INSON\nA3: RAD\nA4: INSON\nA5: TASDIQ\nInson yuklamasi: 40%","nom":"example"},{"in":"3\nB1 0.3 0\nB2 0.29 0\nB3 0.79 0","out":"B1: INSON\nB2: RAD\nB3: INSON\nInson yuklamasi: 67%","nom":"boundaries"},{"in":"2\nC1 0.99 0\nC2 0.05 0","out":"C1: TASDIQ\nC2: RAD\nInson yuklamasi: 0%"},{"in":"1\nD1 0.1 1","out":"D1: INSON\nInson yuklamasi: 100%","nom":"the flag takes precedence"}]</script>
     <script type="text/plain" class="yechim">
 n = int(input())
 inson = 0
@@ -972,9 +972,9 @@ print(f"Inson yuklamasi: {round(inson * 100 / n)}%")
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"On which criterion is today’s AI clearly superior to humans?","o":["Fast processing of large volumes of data","Common sense","Empatiya","Moral responsibility"],"a":0,"e":"Speed and scale are the machine’s strength."},
+  [{"q":"On which criterion is today’s AI clearly superior to humans?","o":["Fast processing of large volumes of data","Common sense","Empathy","Moral responsibility"],"a":0,"e":"Speed and scale are the machine’s strength."},
    {"q":"A word-counting program rated the review “yomon emas” (not bad) as negative. Why?","o":["The program ignores context and negation","The program works slowly","The review is very long","The computer is broken"],"a":0,"e":"Counting words is not understanding meaning."},
-   {"q":"According to Gardner’s theory, which type of intelligence does resolving a team conflict belong to?","o":["Shaxslararo","Logical-mathematical","Fazoviy","Musiqiy"],"a":0,"e":"Understanding others and communicating with them."},
+   {"q":"According to Gardner’s theory, which type of intelligence does resolving a team conflict belong to?","o":["Interpersonal","Logical-mathematical","Spatial","Musical"],"a":0,"e":"Understanding others and communicating with them."},
    {"q":"What happens if the threshold in a hybrid system is raised from 0.8 → 0.95?","o":["Fewer automatic approvals, more human workload","Human workload decreases","Nothing changes","All applications are rejected"],"a":0,"e":"Fewer applications pass the automatic approval threshold."},
    {"q":"Why is the final word in important decisions left to a human?","o":["Responsibility, context and moral judgement rest with the human","A human is always faster","A machine cannot make decisions","The law bans computers"],"a":0,"e":"The machine recommends, while a person and an organisation take responsibility."}]
   </script></div>
@@ -1004,7 +1004,7 @@ print(f"Inson yuklamasi: {round(inson * 100 / n)}%")
     <li>“Can AI fully replace this profession?” — 5 “yes” and 5 “no” arguments, plus a hybrid work scheme (who does what, where human control is).</li>
   </ol>
   <div class="w-variant" data-title="Individual task: profession"><script type="application/json">
-  ["Bank credit officer","Buxgalter","Soliq inspektori","Marketing manager","Sales manager (call centre)","Auditor","Moliyaviy tahlilchi","Human resources (HR) specialist","Logistika dispetcheri","Insurance agent","Statistics department employee","Small business owner (shop)"]
+  ["Bank credit officer","Accountant","Tax inspector","Marketing manager","Sales manager (call centre)","Auditor","Financial analyst","Human resources (HR) specialist","Logistics dispatcher","Insurance agent","Statistics department employee","Small business owner (shop)"]
   </script></div>
   <div class="table-wrap"><div class="cap">Assessment criteria (individual assignment)</div>
   <table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody>
@@ -1224,7 +1224,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

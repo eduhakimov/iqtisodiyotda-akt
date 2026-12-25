@@ -661,13 +661,13 @@ code{color:var(--accent)}
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
    {"t":"Computer network","d":"A set of computers and devices connected by communication channels to exchange data and share resources."},
-   {"t":"Tugun (node)","d":"Any device connected to a network: computer, server, printer, POS terminal, smartphone, router."},
-   {"t":"Protokol","d":"A set of agreed rules by which devices exchange data: TCP/IP, HTTP, SMTP, DNS."},
-   {"t":"IP-manzil","d":"The numeric address of a device on a network. In IPv4 it looks like <code>192.168.1.15</code> (4 numbers, each 0–255)."},
+   {"t":"Node","d":"Any device connected to a network: computer, server, printer, POS terminal, smartphone, router."},
+   {"t":"Protocol","d":"A set of agreed rules by which devices exchange data: TCP/IP, HTTP, SMTP, DNS."},
+   {"t":"IP address","d":"The numeric address of a device on a network. In IPv4 it looks like <code>192.168.1.15</code> (4 numbers, each 0–255)."},
    {"t":"DNS","d":"Domain Name System — a service that turns a domain name (bank.uz) into an IP address, the “phone book” of the Internet."},
    {"t":"Switch","d":"A device that connects devices within a local network and forwards data to the right one."},
-   {"t":"Marshrutizator (router)","d":"A device that connects different networks and chooses the best path for packets (for example, office network ↔ Internet)."},
-   {"t":"Topologiya","d":"The layout of network nodes and communication links: bus, star, ring, fully connected (mesh)."},
+   {"t":"Router","d":"A device that connects different networks and chooses the best path for packets (for example, office network ↔ Internet)."},
+   {"t":"Topology","d":"The layout of network nodes and communication links: bus, star, ring, fully connected (mesh)."},
    {"t":"Internet service provider (ISP)","d":"Internet Service Provider — a company that connects organisations and households to the Internet."},
    {"t":"Bandwidth (bandwidth)","d":"The amount of data sent over a channel per unit of time: Mbit/s, Gbit/s. 1 byte = 8 bits!"}
   ]
@@ -771,7 +771,7 @@ code{color:var(--accent)}
   </script>
   <div class="w-trials" data-title="Experiment in the simulator: make a prediction"><script type="application/json">
   [{"t":"The heart of the star","task":"<p>In the “star” topology, click the <b>switch</b> in the centre.</p>","predict":{"q":"How many pairs stay connected (6 computers)?","o":["15 / 15","10 / 15","0 / 15","5 / 15"],"a":2},"result":"<b>0 / 15</b> — the whole network stopped.","why":"All paths go through the switch. That is why important offices keep a spare switch or a second connection path."},
-   {"t":"One break in a ring","task":"<p>Choose “Ring” and click <b>one</b> cable.</p>","predict":{"q":"Natija?","o":["Everyone stays connected","The network splits in two","Everyone is disconnected","Only 1 computer is disconnected"],"a":0},"result":"15 / 15 — everyone is connected.","why":"In a ring every computer has a path from two sides. Now cut a second cable too — the network splits in two."},
+   {"t":"One break in a ring","task":"<p>Choose “Ring” and click <b>one</b> cable.</p>","predict":{"q":"Result?","o":["Everyone stays connected","The network splits in two","Everyone is disconnected","Only 1 computer is disconnected"],"a":0},"result":"15 / 15 — everyone is connected.","why":"In a ring every computer has a path from two sides. Now cut a second cable too — the network splits in two."},
    {"t":"What does a mesh cost?","task":"<p>Choose “Fully connected” and increase the number of computers to 9.</p>","predict":{"q":"Number of cables?","o":["9","18","36","81"],"a":2},"result":"<b>36</b> = 9·8/2","why":"A separate cable for each pair: n(n−1)/2. For 100 computers that is 4950 cables, so a full mesh is built only between a few important nodes."}]
   </script></div>
 
@@ -824,7 +824,7 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m03-pay'); if(!w) return;
-    var N=[['📱','App',20],['📶','Wi‑Fi / 4G',115],['🌐','Provider',210],['📖','DNS',305],['🔀','Internet',400],['🖧','Payment service',495],['🏦','Protsessing + bank',600]];
+    var N=[['📱','App',20],['📶','Wi‑Fi / 4G',115],['🌐','Provider',210],['📖','DNS',305],['🔀','Internet',400],['🖧','Payment service',495],['🏦','Processing + bank',600]];
     var S=[
       [0,'<b>1. The app.</b> You scan the QR code and tap “Pay”. The app prepares a request: the amount, the seller’s identifier and the <b>token</b> of your card (not the card number itself).'],
       [3,'<b>2. DNS.</b> The app knows the domain name of the payment server but not its IP address. The DNS server turns the name into an IP address — like finding a number in a phone book.'],
@@ -859,7 +859,7 @@ code{color:var(--accent)}
     <li><b>Internet of Things (IoT)</b>: sensors and devices exchange data automatically with each other and with a server: warehouse temperature, irrigation, meters.</li>
   </ul>
   <div class="w-match" data-title="Situation and technology"><script type="application/json">
-  [["An accountant needs to connect securely from home to the 1C database on the company server","VPN"],["The temperature of the warehouse refrigerator must be sent to the server automatically","Internet of Things (IoT)"],["Dealers need to see the status of their orders","Extranet"],["12 computers and a printer in one office need to be connected","LAN (star topology)"],["14 branches in the regions need to be connected with the head office","Korporativ WAN"]]
+  [["An accountant needs to connect securely from home to the 1C database on the company server","VPN"],["The temperature of the warehouse refrigerator must be sent to the server automatically","Internet of Things (IoT)"],["Dealers need to see the status of their orders","Extranet"],["12 computers and a printer in one office need to be connected","LAN (star topology)"],["14 branches in the regions need to be connected with the head office","Corporate WAN"]]
   </script></div>
 </section>
 
@@ -947,7 +947,7 @@ code{color:var(--accent)}
   <div class="w-quiz" data-title="Internet services: quick test"><script type="application/json">
   [{"q":"Which protocol is used to <b>send</b> an e-mail?","o":["SMTP","IMAP","HTTP","DNS"],"a":0,"e":"SMTP — Simple Mail Transfer Protocol; IMAP/POP3 are for receiving."},
    {"q":"Which query searches for “electronic commerce” only on the lex.uz website?","o":["<code>elektron tijorat site:lex.uz</code>","<code>elektron tijorat filetype:lex.uz</code>","<code>\"lex.uz\" -elektron</code>","<code>elektron OR lex.uz</code>"],"a":0,"e":"The site: operator limits the search to one website."},
-   {"q":"Where does the link <code>https://example.uz@203.0.113.7/pay</code> actually lead?","o":["203.0.113.7 manzilidagi serverga","example.uz saytiga","Nowhere — it is an error","Bank ilovasiga"],"a":0,"e":"The part before “@” is treated as a user name; the real host is the part after “@”."}]
+   {"q":"Where does the link <code>https://example.uz@203.0.113.7/pay</code> actually lead?","o":["To the server at 203.0.113.7","To the example.uz website","Nowhere — it is an error","To the banking app"],"a":0,"e":"The part before “@” is treated as a user name; the real host is the part after “@”."}]
   </script></div>
 </section>
 
@@ -994,7 +994,7 @@ code{color:var(--accent)}
    {"q":"What is used so that an employee can connect securely to the company network from home?","o":["VPN","FTP","Bluetooth","POP3"],"a":0,"e":"VPN creates an encrypted tunnel."},
    {"q":"The part of a corporate network partly opened to suppliers is…","o":["Extranet","Intranet","Internet","PAN"],"a":0,"e":"An extranet is controlled access for external partners."},
    {"q":"In ideal conditions, roughly how many seconds does it take to download a 50 MB file at 100 Mbit/s?","o":["4 s","0,5 s","50 s","8 s"],"a":0,"e":"50 MB × 8 = 400 Mbit; 400 / 100 = 4 s."},
-   {"q":"In the TCP/IP model, at which layer is the IP protocol?","o":["Network (internet) layer","Application layer","Transport qatlami","Physical layer"],"a":0,"e":"IP is responsible for addressing and routing."},
+   {"q":"In the TCP/IP model, at which layer is the IP protocol?","o":["Network (internet) layer","Application layer","Transport layer","Physical layer"],"a":0,"e":"IP is responsible for addressing and routing."},
    {"q":"What is the main domain of the link <code>http://bank.uz.karta-tasdiq.example/login</code>?","o":["karta-tasdiq.example","bank.uz","bank.uz.karta-tasdiq","login"],"a":0,"e":"The main domain is the last two parts. Here «bank.uz» is just a subdomain."}]
   </script></div>
 </section>
@@ -1240,7 +1240,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

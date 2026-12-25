@@ -660,7 +660,7 @@ code{color:var(--accent)}
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
    {"t":"Cloud storage","d":"A service for keeping files on a provider’s server, opening them from any device and sharing them (Google Drive, OneDrive, Yandex Disk, Dropbox)."},
-   {"t":"Sinxronlash (sync)","d":"Automatically keeping the folder on the computer and its copy in the cloud identical. Note: deletion is synchronised too!"},
+   {"t":"Synchronization (sync)","d":"Automatically keeping the folder on the computer and its copy in the cloud identical. Note: deletion is synchronised too!"},
    {"t":"Sharing","d":"Giving other users access to a file with a certain permission: to a specific person or via a link."},
    {"t":"Access permission (role)","d":"Owner, editor, commenter and viewer: each allows different actions."},
    {"t":"Principle of least privilege","d":"Each user is given the smallest permission needed to do their job. If viewing is enough, do not grant editing."},
@@ -765,7 +765,7 @@ code{color:var(--accent)}
       {t:'Ombor_Qoldiq_Hisobi.xlsx',s:'To: 3 storekeepers (enter stock levels every day)',r:'e',h:'p',e:'The storekeepers enter data: editor, only for specific people.'}];
     var ROL={v:0,c:1,e:2}, HAV={p:0,o:1,a:2};
     var i=0, ok=0, sel1=w.querySelector('#a05-rol'), sel2=w.querySelector('#a05-hav');
-    function show(){ var d=D[i]; w.querySelector('.a05-t').textContent=d.t; w.querySelector('.a05-s').textContent=d.s; w.querySelector('.a05-n').textContent='Vaziyat '+(i+1)+' / '+D.length+' · correct: '+ok;
+    function show(){ var d=D[i]; w.querySelector('.a05-t').textContent=d.t; w.querySelector('.a05-s').textContent=d.s; w.querySelector('.a05-n').textContent='Situation '+(i+1)+' / '+D.length+' · correct: '+ok;
       sel1.value='e'; sel2.value='a'; w.querySelector('.a05-go').disabled=false; w.querySelector('.a05-next').disabled=true; w.querySelector('.a05-f').textContent='Choose a role and method, then press “Confirm”.'; w.querySelector('.a05-risk i').style.width='0'; }
     w.querySelector('.a05-go').addEventListener('click',function(){
       var d=D[i], r=sel1.value, h=sel2.value;
@@ -838,7 +838,7 @@ code{color:var(--accent)}
       var n=s.length, turlar={}, boshqa=0, ver=0;
       s.forEach(function(k){turlar[O[k].tur]=1; if(O[k].joy==='boshqa') boshqa++; if(O[k].ver) ver++;});
       var t=Object.keys(turlar).length;
-      var K=[['3 copies',n>=3],['2 xil saqlovchi',t>=2],['1 of them in another place',boshqa>=1]];
+      var K=[['3 copies',n>=3],['2 kinds of storage',t>=2],['1 of them in another place',boshqa>=1]];
       w.querySelector('.a05-k').innerHTML=K.map(function(k){return '<span class="'+(k[1]?'ok':'no')+'">'+(k[1]?'✓ ':'✕ ')+k[0]+'</span>';}).join('');
       var ofisdan=s.some(function(k){return O[k].joy==='boshqa';});
       var verOk=s.some(function(k){return O[k].ver;});
@@ -876,8 +876,8 @@ code{color:var(--accent)}
 
   <div class="w-quiz" data-title="2. Choose the right permission" data-desc="In each situation choose the answer that follows the principle of least privilege."><script type="application/json">
   [{"q":"An intern needs only to view and study the banner layouts in the marketing folder.","o":["Viewer","Editor","Owner","Anyone with the link — editor"],"a":0,"e":"Viewing is enough."},
-   {"q":"An auditor checks the annual report and writes questions in the margin of the document.","o":["Izohlovchi","Editor","Owner","Viewer"],"a":0,"e":"Writing a question is commenting; it does not change the text."},
-   {"q":"The chief accountant keeps filling in the new monthly report file.","o":["Editor","Viewer","Izohlovchi","No permission at all"],"a":0,"e":"Filling in a file requires editing permission."},
+   {"q":"An auditor checks the annual report and writes questions in the margin of the document.","o":["Explanatory","Editor","Owner","Viewer"],"a":0,"e":"Writing a question is commenting; it does not change the text."},
+   {"q":"The chief accountant keeps filling in the new monthly report file.","o":["Editor","Viewer","Explanatory","No permission at all"],"a":0,"e":"Filling in a file requires editing permission."},
    {"q":"An employee has left the company. What is done with their permissions?","o":["They are revoked at once, and file ownership is transferred to a company account","They are left as a viewer","Nothing is done","They are given ownership"],"a":0,"e":"When someone leaves, permissions are revoked immediately, which prevents insider threats."}]
   </script></div>
 
@@ -917,12 +917,12 @@ code{color:var(--accent)}
     var w=document.getElementById('a05-saas'); if(!w) return;
     var Q=[
       {n:'📁 Files and documents',o:[['Each employee uses their own free account',0,'Files are scattered among employees and lost when they leave'],['An office SaaS suite with company accounts (email + drive + documents)',1200,''],['We buy our own server',0,'This is not SaaS and requires a large CAPEX']],a:1},
-      {n:'🧮 Buxgalteriya',o:[['Online accounting (SaaS) that can connect to bank and tax services',600,''],['Paper notebook',0,'No remote work and no automation'],['A database on one computer, with no backup',0,'If the computer breaks, the database is lost']],a:0},
+      {n:'🧮 Accounting',o:[['Online accounting (SaaS) that can connect to bank and tax services',600,''],['Paper notebook',0,'No remote work and no automation'],['A database on one computer, with no backup',0,'If the computer breaks, the database is lost']],a:0},
       {n:'🤝 Working with customers',o:[['Cloud CRM (deals, customer history)',700,''],['Managers’ personal Telegram chats',0,'If a manager leaves, the customer history goes too'],['The most expensive corporate ERP system',4000,'Excessive for a 12-person firm and over budget']],a:0},
-      {n:'💾 Zaxira',o:[['Sync alone is enough',0,'Sync is not a backup'],['Cloud backup service + monthly external drive (3-2-1)',300,''],['No backup is needed at all',0,'Very high risk of data loss']],a:1},
+      {n:'💾 Backup',o:[['Sync alone is enough',0,'Sync is not a backup'],['Cloud backup service + monthly external drive (3-2-1)',300,''],['No backup is needed at all',0,'Very high risk of data loss']],a:1},
       {n:'🔐 Access security',o:[['One shared password for everyone',0,'No one knows who did what; one leak exposes everything'],['A separate account for each + mandatory 2FA + roles',0,''],['Sticking the password on the monitor',0,'Physical leakage']],a:1}];
     var box=w.querySelector('.a05-qs');
-    box.innerHTML=Q.map(function(q,i){return '<div class="a05-q"><b>'+q.n+'</b><select data-i="'+i+'"><option value="">— tanlang —</option>'+q.o.map(function(o,j){return '<option value="'+j+'">'+o[0]+(o[1]?' ('+o[1]+')':'')+'</option>';}).join('')+'</select></div>';}).join('');
+    box.innerHTML=Q.map(function(q,i){return '<div class="a05-q"><b>'+q.n+'</b><select data-i="'+i+'"><option value="">— select —</option>'+q.o.map(function(o,j){return '<option value="'+j+'">'+o[0]+(o[1]?' ('+o[1]+')':'')+'</option>';}).join('')+'</select></div>';}).join('');
     w.querySelector('.a05-chk').addEventListener('click',function(){
       var sum=0, ok=0, msg=[];
       Q.forEach(function(q,i){ var v=w.querySelector('select[data-i="'+i+'"]').value; if(v===''){msg.push('⬜ '+q.n+': not selected'); return;} var o=q.o[+v]; sum+=o[1]; if(+v===q.a){ok++;} else msg.push('❌ '+q.n+': '+o[2]); });
@@ -1036,8 +1036,8 @@ code{color:var(--accent)}
 <section class="sec" data-toc="Reinforcement" data-sub="Exercises">
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
-  [{"q":"A partner firm’s lawyer only needs to write suggestions on a contract. Which role is right?","o":["Izohlovchi","Editor","Owner","Anyone with the link — editor"],"a":0,"e":"Suggestions are comments; the text does not change."},
-   {"q":"What does the “1” in the 3-2-1 rule mean?","o":["At least one copy is kept in another place (outside the office)","One copy alone is enough","A backup once a day","Bitta parol"],"a":0,"e":"3 copies, 2 types of storage, 1 offsite."},
+  [{"q":"A partner firm’s lawyer only needs to write suggestions on a contract. Which role is right?","o":["Explanatory","Editor","Owner","Anyone with the link — editor"],"a":0,"e":"Suggestions are comments; the text does not change."},
+   {"q":"What does the “1” in the 3-2-1 rule mean?","o":["At least one copy is kept in another place (outside the office)","One copy alone is enough","A backup once a day","One password"],"a":0,"e":"3 copies, 2 types of storage, 1 offsite."},
    {"q":"Why can sync not replace a backup?","o":["Deletion and encryption (by a virus) are also carried over to the cloud","Sync is very slow","Sync costs money","Sync is only for pictures"],"a":0,"e":"Sync makes both sides identical, mistakes included."},
    {"q":"Which security principle does version history support?","o":["Integrity (and availability through restoring)","Confidentiality only","None of them","Speed only"],"a":0,"e":"You can see who changed what and when, and the earlier state can be restored."},
    {"q":"The main economic advantage of moving to the cloud for a small firm?","o":["A predictable monthly fee instead of a large one-off capital expense","Being exempt from taxes","No more need for the Internet","No more need for employees"],"a":0,"e":"CAPEX → OPEX."}]
@@ -1292,7 +1292,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

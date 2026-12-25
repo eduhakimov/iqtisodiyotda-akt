@@ -659,14 +659,14 @@ code{color:var(--accent)}
   <h2>Key terms</h2>
   <div class="w-flip" data-title="8 terms"><script type="application/json">
   [
-   {"t":"Paradigma","d":"The pattern of thinking that prevails in a given period, a system of ways of posing and solving problems. The term was popularised in the philosophy of science by T. Kuhn (“The Structure of Scientific Revolutions”, 1962)."},
-   {"t":"Texnologik paradigma","d":"A model for solving particular technological problems: which principles, materials and approaches are used (G. Dosi, 1982)."},
+   {"t":"Paradigm","d":"The pattern of thinking that prevails in a given period, a system of ways of posing and solving problems. The term was popularised in the philosophy of science by T. Kuhn (“The Structure of Scientific Revolutions”, 1962)."},
+   {"t":"Technological paradigm","d":"A model for solving particular technological problems: which principles, materials and approaches are used (G. Dosi, 1982)."},
    {"t":"Techno-economic paradigm","d":"A “common sense” with which new core technologies restructure the whole economy, organisational forms and management methods (C. Perez)."},
    {"t":"Kondratiev waves","d":"The idea of long economic cycles of about 40–60 years put forward by N. Kondratiev in the 1920s. It is scientifically disputed but used in analysing technological eras."},
    {"t":"S-curve","d":"An innovation spreads slowly at first, then speeds up and finally saturates: the graph of total users looks like the letter S."},
    {"t":"Diffusion of innovations","d":"E. Rogers’s theory: adopters of an innovation fall into 5 categories: innovators, early adopters, early majority, late majority and laggards."},
    {"t":"Bass model","d":"A model of new product diffusion proposed by F. Bass (1969): p is the coefficient of innovation (advertising), q the coefficient of imitation (“word of mouth”), M the market potential."},
-   {"t":"Buzuvchi innovatsiya","d":"An innovation that is simple and cheap at first, enters from the edge of the market and in time pushes out the leaders (C. Christensen, 1997)."}
+   {"t":"Disruptive innovation","d":"An innovation that is simple and cheap at first, enters from the edge of the market and in time pushes out the leaders (C. Christensen, 1997)."}
   ]
   </script></div>
 </section>
@@ -739,7 +739,7 @@ N(t)    = N(t−1) + yangi(t)        <span class="tc"># N — jami foydalanuvchi
     <div class="a11-c">
       <label>p (innovation): <b class="a11-pv"></b><input type="range" class="a11-p" min="0.001" max="0.1" step="0.001" value="0.03" aria-label="p"></label>
       <label>q (imitation): <b class="a11-qv"></b><input type="range" class="a11-q" min="0" max="0.8" step="0.01" value="0.38" aria-label="q"></label>
-      <label>M (market potential): <b class="a11-mv"></b><input type="range" class="a11-m" min="50000" max="1000000" step="50000" value="400000" aria-label="and M"></label>
+      <label>M (market potential): <b class="a11-mv"></b><input type="range" class="a11-m" min="50000" max="1000000" step="50000" value="400000" aria-label="M"></label>
     </div>
     <div class="a11-pre">
       <button class="btn sm a11-ps" data-p="0.03" data-q="0.38" type="button">Average product</button>
@@ -768,9 +768,9 @@ N(t)    = N(t−1) + yangi(t)        <span class="tc"># N — jami foydalanuvchi
       cx.strokeStyle=mut;cx.lineWidth=1;cx.beginPath();cx.moveTo(L,Tp);cx.lineTo(L,B);cx.lineTo(R,B);cx.stroke();
       for(i=0;i<T;i++){var h=a[i]/amax*(B-Tp)*0.9;cx.fillStyle=i===pk?ac2:acc;cx.globalAlpha=i===pk?0.95:0.45;cx.fillRect(L+i*bw+3,B-h,bw-6,h);}
       cx.globalAlpha=1;cx.strokeStyle=ac2;cx.lineWidth=2.5;cx.beginPath();for(i=0;i<T;i++){var x=L+i*bw+bw/2,y=B-c[i]/M*(B-Tp);if(i)cx.lineTo(x,y);else cx.moveTo(x,y);}cx.stroke();
-      cx.fillStyle=mut;cx.font='11px sans-serif';for(i=0;i<T;i+=2)cx.fillText(String(i+1),L+i*bw+bw/2-4,B+14);cx.fillText('davr (chorak) →',R-90,H-4);
+      cx.fillStyle=mut;cx.font='11px sans-serif';for(i=0;i<T;i+=2)cx.fillText(String(i+1),L+i*bw+bw/2-4,B+14);cx.fillText('period (quarter) →',R-90,H-4);
       cx.fillText('100%',6,Tp+8);cx.fillText('50%',10,B-(B-Tp)/2+4);
-      cx.fillStyle=acc;cx.fillText('■ new users',L+8,Tp+10);cx.fillStyle=ac2;cx.fillText('— jami (S-egri, % M)',L+170,Tp+10);
+      cx.fillStyle=acc;cx.fillText('■ new users',L+8,Tp+10);cx.fillStyle=ac2;cx.fillText('— cumulative (S-curve, % of M)',L+170,Tp+10);
       var msg=q>p*3?'Imitation (q) dominates: slow at first, then spreading fast by “word of mouth”, the classic S-curve. Referral programmes work well in marketing.':'Innovation (p) dominates: fast growth from the start, then slowing; the peak comes early and the S shape is weak. If advertising stops, growth falls too.';
       w.querySelector('.a11-ins').innerHTML='💡 '+msg+'<br><span style="color:var(--text-2)">After the peak, new users decline: a sign that the market is saturating. This is when a business should think about a new service (the next step within the paradigm).</span>';
     }
@@ -807,9 +807,9 @@ for t in range(1, 7):
   <h3>Test cases: predict first, then check</h3>
   <div class="w-trials" data-title="Say the result in advance"><script type="application/json">
   [{"t":"When q is zero","task":"<p>In the Bass model, <code>q = 0</code>, <code>p = 0.05</code>. That is, no one joins on an acquaintance’s recommendation.</p>","predict":{"q":"What will the graph of new users look like?","o":["A classic bell shape with the peak in the middle","Highest in period 1, then falling every period","The same every period","Doubling every period"],"a":1},"result":"A monotonic decrease.","why":"With q = 0, yangi(t) = p · (M − N): as the remaining market shrinks, new users decrease too. Without the imitation effect, no S-curve forms.","more":"Set q to 0 with the slider and check."},
-   {"t":"First period","task":"<p>M = 400 000, p = 0,03, q = 0,38, N(0) = 0.</p>","predict":{"q":"The number of new users in period 1?","o":["12 000","152 000","164 000","0"],"a":0},"result":"12 000.","why":"Since N(0) = 0, the imitation part is zero: yangi(1) = 0.03 · 400,000 = 12,000. At the start only the “innovators” join.","more":"2-davrda: (0,03 + 0,38 · 12 000 / 400 000) · 388 000 = (0,03 + 0,0114) · 388 000 ≈ 16 063."},
-   {"t":"Buzuvchi innovatsiyami?","task":"<p>A large bank said “our customers want sophisticated financial services” and did not take a simple, free mobile transfer app seriously. The app first spread among students.</p>","predict":{"q":"What phenomenon does this resemble?","o":["Buzuvchi innovatsiya","The end of a Kondratiev wave","A data quality problem","An unchanged paradigm"],"a":0},"result":"The signs of a disruptive innovation.","why":"A simple, cheap solution starts in a less demanding segment at the edge of the market; the leader ignores it as “not serious”.","more":"As Christensen stresses, leaders often miss a disruptive innovation precisely because they listen to their best customers."},
-   {"t":"Within a paradigm or a shift?","task":"<p>A company released a new version of its point-of-sale software: it runs faster and has an attractive design.</p>","predict":{"q":"What is this?","o":["Paradigma almashinuvi","An improvement within the existing paradigm (incremental innovation)","Texnologik inqilob","Buzuvchi innovatsiya"],"a":1},"result":"Inkremental innovatsiya.","why":"The logic of operation, infrastructure and business model did not change: only the existing solution improved.","more":"A paradigm shift gives a new answer to the very question of “how”."}]
+   {"t":"First period","task":"<p>M = 400 000, p = 0,03, q = 0,38, N(0) = 0.</p>","predict":{"q":"The number of new users in period 1?","o":["12 000","152 000","164 000","0"],"a":0},"result":"12 000.","why":"Since N(0) = 0, the imitation part is zero: yangi(1) = 0.03 · 400,000 = 12,000. At the start only the “innovators” join.","more":"In period 2: (0.03 + 0.38 · 12,000 / 400,000) · 388,000 = (0.03 + 0.0114) · 388,000 ≈ 16,063."},
+   {"t":"Is it a disruptive innovation?","task":"<p>A large bank said “our customers want sophisticated financial services” and did not take a simple, free mobile transfer app seriously. The app first spread among students.</p>","predict":{"q":"What phenomenon does this resemble?","o":["Disruptive innovation","The end of a Kondratiev wave","A data quality problem","An unchanged paradigm"],"a":0},"result":"The signs of a disruptive innovation.","why":"A simple, cheap solution starts in a less demanding segment at the edge of the market; the leader ignores it as “not serious”.","more":"As Christensen stresses, leaders often miss a disruptive innovation precisely because they listen to their best customers."},
+   {"t":"Within a paradigm or a shift?","task":"<p>A company released a new version of its point-of-sale software: it runs faster and has an attractive design.</p>","predict":{"q":"What is this?","o":["Paradigm shift","An improvement within the existing paradigm (incremental innovation)","Technological revolution","Disruptive innovation"],"a":1},"result":"Incremental innovation.","why":"The logic of operation, infrastructure and business model did not change: only the existing solution improved.","more":"A paradigm shift gives a new answer to the very question of “how”."}]
   </script></div>
 </section>
 
@@ -818,19 +818,19 @@ for t in range(1, 7):
   <p class="lead-p">7 tasks arranged from easy to hard. Each is checked automatically. In Python tasks, write <code>input()</code> without any prompt text.</p>
 
   <div class="w-order" data-title="1. Order of Perez's revolutions" data-desc="Arrange the technological revolutions in the order they began."><script type="application/json">
-  ["Mexanizatsiyalashgan fabrika (1771)","Steam engine and railways (1829)","Cheap steel and electricity (1875)","Automobile, oil and the assembly line (1908)","Microprocessor and information technology (1971)"]
+  ["Mechanized factory (1771)","Steam engine and railways (1829)","Cheap steel and electricity (1875)","Automobile, oil and the assembly line (1908)","Microprocessor and information technology (1971)"]
   </script></div>
 
   <div class="w-match" data-title="2. A technology and its era" data-desc="Match each technology with the revolution in which it played the main role."><script type="application/json">
-  [["Telegraf","The age of steam and railways"],["Telephone and power stations","The age of steel, electricity and heavy industry"],["Konveyer liniyasi","The age of oil, the automobile and mass production"],["Internet and mobile communications","The age of information and telecommunications"],["Mechanised spinning mill","Sanoat inqilobi"]]
+  [["Telegraph","The age of steam and railways"],["Telephone and power stations","The age of steel, electricity and heavy industry"],["Assembly line","The age of oil, the automobile and mass production"],["Internet and mobile communications","The age of information and telecommunications"],["Mechanised spinning mill","Industrial revolution"]]
   </script></div>
 
   <div class="w-quiz" data-title="3. Diffusion and paradigm concepts"><script type="application/json">
-  [{"q":"Which is one of the largest groups, adopting an innovation after others have tried it and they are convinced of its practical benefit?","o":["Early majority","Innovatorlar","Laggards","None of them"],"a":0,"e":"The early majority: 34%, practical and cautious."},
-   {"q":"Which parameter of the Bass model expresses “word-of-mouth” spread?","o":["q","p","M","t"],"a":0,"e":"q — taqlid koeffitsiyenti."},
-   {"q":"Which scholar popularised the term “paradigm” in the philosophy of science?","o":["Tomas Kun","Adam Smit","Alan Tyuring","Jon Keyns"],"a":0,"e":"“The Structure of Scientific Revolutions”, 1962."},
-   {"q":"Which researcher is associated with the concept of the techno-economic paradigm?","o":["Karlota Peres","Everett Rojers","Frenk Bass","Klayton Kristensen"],"a":0,"e":"Perez: the theory of technological revolutions and financial capital."},
-   {"q":"Which innovation enters from the edge of the market with a cheap, simple solution and pushes out the leaders?","o":["Buzuvchi innovatsiya","Inkremental innovatsiya","Kondratiev wave","Data lake"],"a":0,"e":"Christensen, “The Innovator’s Dilemma”, 1997."}]
+  [{"q":"Which is one of the largest groups, adopting an innovation after others have tried it and they are convinced of its practical benefit?","o":["Early majority","Innovators","Laggards","None of them"],"a":0,"e":"The early majority: 34%, practical and cautious."},
+   {"q":"Which parameter of the Bass model expresses “word-of-mouth” spread?","o":["q","p","M","t"],"a":0,"e":"q is the imitation coefficient."},
+   {"q":"Which scholar popularised the term “paradigm” in the philosophy of science?","o":["Thomas Kuhn","Adam Smit","Alan Turing","John Keynes"],"a":0,"e":"“The Structure of Scientific Revolutions”, 1962."},
+   {"q":"Which researcher is associated with the concept of the techno-economic paradigm?","o":["Carlota Perez","Everett Rogers","Frenk Bass","Clayton Christensen"],"a":0,"e":"Perez: the theory of technological revolutions and financial capital."},
+   {"q":"Which innovation enters from the edge of the market with a cheap, simple solution and pushes out the leaders?","o":["Disruptive innovation","Incremental innovation","Kondratiev wave","Data lake"],"a":0,"e":"Christensen, “The Innovator’s Dilemma”, 1997."}]
   </script></div>
 
   <div class="w-tf" data-title="4. True or false?"><script type="application/json">
@@ -848,7 +848,7 @@ q = float(input())
 N = int(input())
 # yangi = ?
   </script>
-  <script type="application/json" class="testlar">[{"in":"400000\n0.03\n0.38\n12000","out":"16063","nom":"2-davr"},{"in":"400000\n0.03\n0.38\n0","out":"12000","nom":"1-davr"},{"in":"100000\n0.01\n0.5\n50000","out":"13000","nom":"bozorning yarmi"},{"in":"5000\n0.02\n0.4\n5000","out":"0","nom":"bozor to‘yingan"}]</script>
+  <script type="application/json" class="testlar">[{"in":"400000\n0.03\n0.38\n12000","out":"16063","nom":"period 2"},{"in":"400000\n0.03\n0.38\n0","out":"12000","nom":"period 1"},{"in":"100000\n0.01\n0.5\n50000","out":"13000","nom":"half of the market"},{"in":"5000\n0.02\n0.4\n5000","out":"0","nom":"market is saturated"}]</script>
   <script type="text/plain" class="yechim">
 M = int(input())
 p = float(input())
@@ -862,7 +862,7 @@ print(round(yangi))
   <script type="text/plain" class="kod">
 x = float(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"1","out":"Innovator"},{"in":"2.5","out":"Innovator","nom":"chegara 2.5"},{"in":"12","out":"Ilk qabul qiluvchi"},{"in":"16","out":"Ilk qabul qiluvchi","nom":"chegara 16"},{"in":"40","out":"Ilk ko‘pchilik"},{"in":"84","out":"Kech ko‘pchilik","nom":"chegara 84"},{"in":"97","out":"Ortda qoluvchi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1","out":"Innovator"},{"in":"2.5","out":"Innovator","nom":"boundary 2.5"},{"in":"12","out":"Ilk qabul qiluvchi"},{"in":"16","out":"Ilk qabul qiluvchi","nom":"boundary 16"},{"in":"40","out":"Ilk ko‘pchilik"},{"in":"84","out":"Kech ko‘pchilik","nom":"boundary 84"},{"in":"97","out":"Ortda qoluvchi"}]</script>
   <script type="text/plain" class="yechim">
 x = float(input())
 if x <= 2.5:
@@ -886,7 +886,7 @@ N = 0
 t = 0
 # while yoki for bilan davom ettiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"400000\n0.03\n0.38","out":"8","nom":"o‘rtacha mahsulot"},{"in":"100000\n0.1\n0.0","out":"7","nom":"faqat reklama"},{"in":"100000\n0.005\n0.6","out":"10","nom":"virusli tarqalish"},{"in":"100000\n0.0\n0.5","out":"Yetmadi","nom":"p = 0: hech kim boshlamaydi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"400000\n0.03\n0.38","out":"8","nom":"average product"},{"in":"100000\n0.1\n0.0","out":"7","nom":"advertising only"},{"in":"100000\n0.005\n0.6","out":"10","nom":"viral spread"},{"in":"100000\n0.0\n0.5","out":"Yetmadi","nom":"p = 0: nobody starts"}]</script>
   <script type="text/plain" class="yechim">
 M = int(input())
 p = float(input())
@@ -929,7 +929,7 @@ T = int(input())
 N = 0
 # har davr uchun hisoblang va chiqaring
     </script>
-    <script type="application/json" class="testlar">[{"in":"400000\n0.03\n0.38\n4","out":"1: yangi=12000 jami=12000\n2: yangi=16063 jami=28063\n3: yangi=21074 jami=49137\n4: yangi=26904 jami=76041\nCho‘qqi: 4","nom":"4 davr"},{"in":"100000\n0.1\n0\n3","out":"1: yangi=10000 jami=10000\n2: yangi=9000 jami=19000\n3: yangi=8100 jami=27100\nCho‘qqi: 1","nom":"faqat reklama (q = 0)"},{"in":"1000\n0.03\n0.38\n12","bor":["Cho‘qqi: 8","1: yangi=30 jami=30","12: yangi=52 jami=906"],"nom":"12 davr — cho‘qqi o‘rtada"}]</script>
+    <script type="application/json" class="testlar">[{"in":"400000\n0.03\n0.38\n4","out":"1: yangi=12000 jami=12000\n2: yangi=16063 jami=28063\n3: yangi=21074 jami=49137\n4: yangi=26904 jami=76041\nCho‘qqi: 4","nom":"4 periods"},{"in":"100000\n0.1\n0\n3","out":"1: yangi=10000 jami=10000\n2: yangi=9000 jami=19000\n3: yangi=8100 jami=27100\nCho‘qqi: 1","nom":"advertising only (q = 0)"},{"in":"1000\n0.03\n0.38\n12","bor":["Cho‘qqi: 8","1: yangi=30 jami=30","12: yangi=52 jami=906"],"nom":"12 periods — peak in the middle"}]</script>
     <script type="text/plain" class="yechim">
 M = int(input())
 p = float(input())
@@ -954,10 +954,10 @@ print("Cho‘qqi:", choqqi)
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
   [{"q":"What distinguishes a paradigm shift from a simple improvement?","o":["The problem-solving logic, infrastructure and business model change","The product’s colour changes","The price falls slightly","The software version number goes up"],"a":0,"e":"A paradigm is a new answer to the question “how do we do it?”"},
-   {"q":"M = 200,000, p = 0.02, N(0) = 0. New users in period 1?","o":["4 000","400","20 000","0"],"a":0,"e":"0,02 · 200 000 = 4 000 (taqlid qismi hali nol)."},
+   {"q":"M = 200,000, p = 0.02, N(0) = 0. New users in period 1?","o":["4 000","400","20 000","0"],"a":0,"e":"0.02 · 200,000 = 4,000 (the imitation part is still zero)."},
    {"q":"What happens in the middle of the S-curve?","o":["Spread is fastest (the early and late majority join)","Spread stops","Only innovators join","The market disappears"],"a":0,"e":"The peak usually falls when the majority is joining."},
    {"q":"What is meant by “institutions” in the move to mobile payments?","o":["Rules for electronic payments, online cash register requirements, digital identification","Smartphone models only","University buildings","Bank branches only"],"a":0,"e":"Laws and rules are an important part of a paradigm."},
-   {"q":"Which paradigm does LLM-based email classification belong to?","o":["The foundation model paradigm","Rule-based expert system","Sorting by hand","Sanoat inqilobi"],"a":0,"e":"A ready-made large model + a prompt."}]
+   {"q":"Which paradigm does LLM-based email classification belong to?","o":["The foundation model paradigm","Rule-based expert system","Sorting by hand","Industrial revolution"],"a":0,"e":"A ready-made large model + a prompt."}]
   </script></div>
 </section>
 
@@ -1205,7 +1205,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

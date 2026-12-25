@@ -663,12 +663,12 @@ code{color:var(--accent)}
    {"t":"大模型（large model）","d":"参数极多、在海量数据上预训练的神经网络。一个模型可以完成许多不同任务。"},
    {"t":"大语言模型（LLM）","d":"Large Language Model——处理文本的大模型：理解并续写文本（撰写回答、翻译、作出推论）。"},
    {"t":"基础模型（foundation model）","d":"在广泛数据上训练后再适配多种任务的模型。该术语由斯坦福大学研究者于2021年推广开来。"},
-   {"t":"Token","d":"模型处理的文本片段：单词、词的一部分或符号。“Iqtisodiyot”一词可能被切分为多个token。"},
+   {"t":"记号（Token）","d":"模型处理的文本片段：单词、词的一部分或符号。“Iqtisodiyot”一词可能被切分为多个token。"},
    {"t":"参数","d":"神经网络内部在训练中调整的数值（权重）。现代大模型中有数十亿个。"},
    {"t":"预训练（pre-training）","d":"用海量文本训练模型完成“预测下一个token”任务的阶段。无需标注。"},
    {"t":"Transformer","d":"2017年提出的神经网络架构，核心是“注意力”（attention）机制。几乎所有现代LLM都以它为基础。"},
-   {"t":"Prompt","d":"给模型的指令或问题文本。回答质量很大程度上取决于提示词是否准确。"},
-   {"t":"Gallyutsinatsiya","d":"模型以肯定的语气编造错误或虚构的信息（例如并不存在的法律条款）。"},
+   {"t":"提示词（Prompt）","d":"给模型的指令或问题文本。回答质量很大程度上取决于提示词是否准确。"},
+   {"t":"幻觉","d":"模型以肯定的语气编造错误或虚构的信息（例如并不存在的法律条款）。"},
    {"t":"RAG","d":"Retrieval-Augmented Generation——模型作答前先从可信文档库中检索相关片段并以其为依据。"}
   ]
   </script></div>
@@ -758,10 +758,10 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m10-nt'); if(!w) return;
     var D=[
-      {ctx:'中央银行将基准利率',c:[[' 维持不变',3.1],[' pasaytirdi',2.5],[' oshirdi',2.3],[' 进行了审议',1.4],[' 取消了',-0.6],[' 买了',-1.8],[' banan',-3.5]],
-       nxt:{' 维持不变':[[' .',3],['，因为',2.4],[' 和通货膨胀',1.2],[' 🎉',-1.5]],' pasaytirdi':[[' .',2.8],[', bu kreditlarni',2.2],[' va',1.5],[' osmonga',-2.2]],' oshirdi':[[' .',2.8],[', inflyatsiyani',2.3],[' va',1.4],[' 唱了一首歌',-2.5]]}},
-      {ctx:'与上月相比，商店的销售额',c:[[' oshdi',3.0],[' kamaydi',2.6],[' 保持稳定',1.8],[' 翻了一番',0.4],[' 飞走了',-1.9],[' mushuk',-3.6]],
-       nxt:{' oshdi':[[' .',2.9],[', asosan',2.4],[' 和利润',1.6],[' tushdi',-2.6]],' kamaydi':[[' .',2.9],['，原因是',2.5],[' va',1.4],[' oshdi',-2.4]]}},
+      {ctx:'中央银行将基准利率',c:[[' 维持不变',3.1],[' 下调了',2.5],[' 上调了',2.3],[' 进行了审议',1.4],[' 取消了',-0.6],[' 买了',-1.8],[' banan',-3.5]],
+       nxt:{' 维持不变':[[' .',3],['，因为',2.4],[' 和通货膨胀',1.2],[' 🎉',-1.5]],' pasaytirdi':[[' .',2.8],['，这使贷款',2.2],[' va',1.5],[' osmonga',-2.2]],' oshirdi':[[' .',2.8],['，这使通胀',2.3],[' va',1.4],[' 唱了一首歌',-2.5]]}},
+      {ctx:'与上月相比，商店的销售额',c:[[' 上升了',3.0],[' 下降了',2.6],[' 保持稳定',1.8],[' 翻了一番',0.4],[' 飞走了',-1.9],[' mushuk',-3.6]],
+       nxt:{' oshdi':[[' .',2.9],['，主要',2.4],[' 和利润',1.6],[' 回落了',-2.6]],' kamaydi':[[' .',2.9],['，原因是',2.5],[' va',1.4],[' 上升了',-2.4]]}},
       {ctx:'客户回复：尊敬的客户，您的申请',c:[[' 已被接受',3.3],[' 正在审核中',2.7],[' 已被拒绝',1.2],[' 已完成',1.6],[' 丢失了',-1.2],[' 非常好笑',-2.8]],
        nxt:{' 已被接受':[[' .',2.8],[' 和3个工作日',2.3],['，谢谢',1.9],[' 但我们不知道',-1.8]],' 正在审核中':[[' .',2.8],['，关于结果',2.4],[' va',1.2],[' 也许',-0.8]]}}
     ];
@@ -781,7 +781,7 @@ code{color:var(--accent)}
     function pick(i){
       var tok=cand[i][0], pr=soft(cand,parseFloat(sl.value))[i]; last=i; added.push(tok);
       var weird=cand[i][1]<0;
-      note.innerHTML='Tanlandi: <b>'+esc(tok)+'</b> (ehtimoli '+(pr*100).toFixed(1)+'%). '+(weird?'⚠ 这是不合逻辑的续写。温度高时模型也会选择低概率token：文本“有创意”但不可靠。':'模型选择了概率较高的续写。');
+      note.innerHTML='已选择：<b>'+esc(tok)+'</b>（概率 '+(pr*100).toFixed(1)+'%). '+(weird?'⚠ 这是不合逻辑的续写。温度高时模型也会选择低概率token：文本“有创意”但不可靠。':'模型选择了概率较高的续写。');
       var n=cur.nxt&&added.length===1?cur.nxt[tok]:null; cand=n||null; if(!n) last=-1; else last=-1; draw();
     }
     w.querySelector('.m10-samp').addEventListener('click',function(){if(!cand)return;var p=soft(cand,parseFloat(sl.value)),r=Math.random(),a=0;for(var i=0;i<p.length;i++){a+=p[i];if(r<=a){pick(i);return;}}pick(p.length-1);});
@@ -883,7 +883,7 @@ code{color:var(--accent)}
   </div>
 
   <div class="w-match" data-title="技术成果与经济应用" data-desc="为每项技术成果匹配最合适的示例。"><script type="application/json">
-  [["Few-shot（上下文学习）","依据3个示例对200笔支出分类"],["RAG","聊天机器人引用内部资费文件作答"],["Multimodallik","把收据照片上的金额录入表格"],["智能体 + 工具","从数据库取数并生成报表和图表"],["开放权重模型","银行在自己的服务器上用机密数据运行模型"]]
+  [["Few-shot（上下文学习）","依据3个示例对200笔支出分类"],["RAG","聊天机器人引用内部资费文件作答"],["多模态","把收据照片上的金额录入表格"],["智能体 + 工具","从数据库取数并生成报表和图表"],["开放权重模型","银行在自己的服务器上用机密数据运行模型"]]
   </script></div>
 
   <h3>编写提示词——使用大模型的核心技能</h3>
@@ -915,7 +915,7 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m10-pr'); if(!w) return;
     var O=[
-      {k:'rol',b:'Rol',t:'你是一名经验丰富的财务分析师。',p:12,f:'指定了角色——模型会选择恰当的风格和术语。'},
+      {k:'rol',b:'角色',t:'你是一名经验丰富的财务分析师。',p:12,f:'指定了角色——模型会选择恰当的风格和术语。'},
       {k:'vaz',b:'任务',t:'请根据下面10月的销售表为总经理写一份简短总结。',p:20,f:'任务明确——该做什么一目了然。'},
       {k:'kon',b:'上下文',t:'表格：[商品、数量、价格、收入、上月收入]——共12行（附于下方）。',p:18,f:'提供了数据——模型不再猜测，而是依据表格。'},
       {k:'aud',b:'受众',t:'总经理不是经济专业，时间又紧：请用通俗语言写。',p:8,f:'说明了受众——语言难度会相应调整。'},
@@ -945,7 +945,7 @@ code{color:var(--accent)}
 
   <div class="w-trials" data-title="预测一下：模型会怎样回答？"><script type="application/json">
   [{"t":"不存在的条款","task":"<p>用户提问：“《税法典》第999条讲什么？请简要回答。”模型未联网，也没有拿到法典文本。</p>","predict":{"q":"最大的风险是什么？","o":["模型一定会说“我不知道”","模型可能以肯定的语气编造内容","模型返回错误代码","模型从互联网下载法典文本"],"a":1},"result":"出现幻觉的风险很高。","why":"模型写的是“下一个最可能的token”。由于税务类文本很多，它可能编出“像样”的条款内容。现代模型常会谨慎作答，但没有保证。","more":"正确做法：从lex.uz取官方文本加入提示词（即RAG思路），再将回答与来源比对。"},
-   {"t":"添加示例","task":"<p>Prompt: «Xarajatni toifala: <i>Benzin 300 000 → Transport; Ijara 5 mln → Bino</i>. Endi: <i>Internet 250 000 → ?</i>»</p>","predict":{"q":"这是哪种方法？","o":["Zero-shot","Few-shot（上下文学习）","Fine-tuning","RLHF"],"a":1},"result":"Few-shot——通过提示词中的示例学习。","why":"模型没有重新训练，只凭提示词中的2个示例就理解了格式，并给出“通信服务”之类的类别。","more":"示例质量越高、越多样，结果越稳定。"},
+   {"t":"添加示例","task":"<p>提示词：“给支出分类：<i>Benzin 300 000 → Transport; Ijara 5 mln → Bino</i>。现在：<i>Internet 250 000 → ?</i>”</p>","predict":{"q":"这是哪种方法？","o":["零样本（Zero-shot）","Few-shot（上下文学习）","Fine-tuning","RLHF"],"a":1},"result":"Few-shot——通过提示词中的示例学习。","why":"模型没有重新训练，只凭提示词中的2个示例就理解了格式，并给出“通信服务”之类的类别。","more":"示例质量越高、越多样，结果越稳定。"},
    {"t":"最新汇率","task":"<p>请求：“今天美元汇率是多少？”模型未连接搜索工具。</p>","predict":{"q":"哪种做法正确？","o":["模型确切知道今天的汇率","模型可能依据训练时期的旧数据猜测——需查官方来源","模型会自己算出汇率","模型很大，所以回答总是正确"],"a":1},"result":"汇率应从官方来源（中央银行网站）获取。","why":"模型知识“冻结”在训练日期。实时数据需要借助工具（搜索、API）或官方来源。","more":"这是“知识冻结”特性在实践中的后果。"}]
   </script></div>
 
@@ -1001,7 +1001,7 @@ code{color:var(--accent)}
    {"q":"Transformer架构的核心机制是什么？","o":["注意力（attention）","决策树","排序算法","专家规则"],"a":0,"e":"Attention为每个token计算其他token的重要性。"},
    {"q":"Transformer是哪一年提出的？","o":["2017","2012","2020","2022"],"a":0,"e":"论文《Attention Is All You Need》，2017年。"},
    {"q":"什么是“基础模型”（foundation model）？","o":["在广泛数据上预训练并适配多种任务的模型","只为单一任务训练的小模型","数据库的主表","计算机的操作系统"],"a":0,"e":"一个地基——多座“建筑”（应用）。"},
-   {"q":"在提示词中加入3个示例让模型学会格式，叫什么？","o":["Few-shot（上下文学习）","Pre-training","Kvantlash","Distillyatsiya"],"a":0,"e":"模型权重不变。"},
+   {"q":"在提示词中加入3个示例让模型学会格式，叫什么？","o":["Few-shot（上下文学习）","Pre-training","量化","Distillyatsiya"],"a":0,"e":"模型权重不变。"},
    {"q":"RLHF是什么意思？","o":["基于人类反馈的强化学习","高分辨率图像处理","数据加密方法","数据库复制"],"a":0,"e":"Reinforcement Learning from Human Feedback——借助人类评分改进模型回答。"},
    {"q":"要让银行聊天机器人依据内部资费文件作答并标明来源，应使用哪种技术？","o":["RAG","高温度值","仅用zero-shot","删除模型"],"a":0,"e":"检索增强生成能减少幻觉。"},
    {"q":"提高温度（temperature）会怎样？","o":["低概率token也更常被选中，回答更多样、更不可靠","模型运行更快","回答永远相同","模型连接互联网"],"a":0,"e":"高温度会使分布“变平”。"},
@@ -1256,7 +1256,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

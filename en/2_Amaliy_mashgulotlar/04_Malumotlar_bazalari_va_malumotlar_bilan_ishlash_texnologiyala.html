@@ -677,10 +677,10 @@ code{color:var(--accent)}
   <figure class="fig"><svg viewBox="0 0 700 300" role="img" aria-label="Schema of the Baraka Market database">
     <g font-family="Roboto Mono, monospace" font-size="11.5">
       <g><rect x="10" y="20" width="160" height="92" rx="10" fill="rgba(16,185,129,.08)" stroke="#10B981"/><text x="90" y="38" text-anchor="middle" fill="#10B981" font-weight="700">Customers</text><text x="22" y="60" fill="currentColor">🔑 id</text><text x="22" y="78" fill="currentColor">ism</text><text x="22" y="96" fill="currentColor">city</text></g>
-      <g><rect x="10" y="180" width="160" height="92" rx="10" fill="rgba(16,185,129,.08)" stroke="#10B981"/><text x="90" y="198" text-anchor="middle" fill="#10B981" font-weight="700">Xodimlar</text><text x="22" y="220" fill="currentColor">🔑 id</text><text x="22" y="238" fill="currentColor">ism</text><text x="22" y="256" fill="currentColor">lavozim</text></g>
+      <g><rect x="10" y="180" width="160" height="92" rx="10" fill="rgba(16,185,129,.08)" stroke="#10B981"/><text x="90" y="198" text-anchor="middle" fill="#10B981" font-weight="700">Xodimlar</text><text x="22" y="220" fill="currentColor">🔑 id</text><text x="22" y="238" fill="currentColor">ism</text><text x="22" y="256" fill="currentColor">position</text></g>
       <g><rect x="250" y="90" width="170" height="110" rx="10" fill="rgba(245,158,11,.08)" stroke="#F59E0B"/><text x="335" y="108" text-anchor="middle" fill="#F59E0B" font-weight="700">Orders</text><text x="262" y="130" fill="currentColor">🔑 id</text><text x="262" y="148" fill="currentColor">🔗 mijoz_id</text><text x="262" y="166" fill="currentColor">🔗 xodim_id</text><text x="262" y="184" fill="currentColor">date</text></g>
       <g><rect x="500" y="10" width="190" height="92" rx="10" fill="rgba(96,165,250,.08)" stroke="#60A5FA"/><text x="595" y="28" text-anchor="middle" fill="#60A5FA" font-weight="700">BuyurtmaTarkibi</text><text x="512" y="50" fill="currentColor">🔑🔗 buyurtma_id</text><text x="512" y="68" fill="currentColor">🔑🔗 mahsulot_id</text><text x="512" y="86" fill="currentColor">quantity</text></g>
-      <g><rect x="500" y="122" width="190" height="128" rx="10" fill="rgba(16,185,129,.08)" stroke="#10B981"/><text x="595" y="140" text-anchor="middle" fill="#10B981" font-weight="700">Products</text><text x="512" y="162" fill="currentColor">🔑 id</text><text x="512" y="180" fill="currentColor">nomi, toifa</text><text x="512" y="198" fill="currentColor">narx, tannarx</text><text x="512" y="216" fill="currentColor">qoldiq</text></g>
+      <g><rect x="500" y="122" width="190" height="128" rx="10" fill="rgba(16,185,129,.08)" stroke="#10B981"/><text x="595" y="140" text-anchor="middle" fill="#10B981" font-weight="700">Products</text><text x="512" y="162" fill="currentColor">🔑 id</text><text x="512" y="180" fill="currentColor">nomi, toifa</text><text x="512" y="198" fill="currentColor">narx, tannarx</text><text x="512" y="216" fill="currentColor">remainder</text></g>
       <g><rect x="250" y="226" width="170" height="70" rx="10" fill="rgba(167,139,250,.08)" stroke="#A78BFA"/><text x="335" y="244" text-anchor="middle" fill="#A78BFA" font-weight="700">Tolovlar</text><text x="262" y="264" fill="currentColor">🔑 id · 🔗 buyurtma_id</text><text x="262" y="282" fill="currentColor">summa · usul</text></g>
       <g stroke="currentColor" opacity=".55" fill="none"><path d="M170 60 C 210 60, 210 144, 250 144"/><path d="M170 220 C 210 220, 210 162, 250 162"/><path d="M420 126 C 460 126, 460 46, 500 46"/><path d="M690 64 C 700 100, 700 150, 690 160"/><path d="M335 200 L 335 226"/></g>
       <g fill="currentColor" font-size="10.5"><text x="196" y="96">1 : N</text><text x="196" y="206">1 : N</text><text x="440" y="72">1 : N</text><text x="640" y="116">N : 1</text><text x="342" y="216">1 : N</text></g>
@@ -777,7 +777,7 @@ SELECT * FROM Buyurtmalar;
       btns.forEach(function(b){ var t=b.dataset.r===b.dataset.a; if(t) ok++; b.classList.toggle('ok',t); b.classList.toggle('no',!t);
         if(!t && !maslahat){ if(b.dataset.a==='PKFK') maslahat='In BuyurtmaTarkibi the primary key consists of two columns (a composite key), and each of them also references another table.'; else if(b.dataset.a==='FK') maslahat='Columns that end in “_id” and point to another table’s name are usually foreign keys.'; else if(b.dataset.a==='PK') maslahat='In every main table, “id” is the primary key.'; else maslahat='Ordinary data columns (price, date, name…) are not keys: their values may repeat.'; } });
       var r=w.querySelector('.a04e-res'); r.style.borderColor=ok===btns.length?'var(--ok)':'var(--bad)';
-      r.innerHTML=ok===btns.length?'🎉 <b>Mukammal!</b> '+ok+' / '+btns.length+' columns are correct. You have designed a database with 6 tables, 6 PKs and 5 FK relationships.':'Correct: <b>'+ok+' / '+btns.length+'</b>. Check the columns marked in red again. 💡 '+maslahat;
+      r.innerHTML=ok===btns.length?'🎉 <b>Perfect!</b> '+ok+' / '+btns.length+' columns are correct. You have designed a database with 6 tables, 6 PKs and 5 FK relationships.':'Correct: <b>'+ok+' / '+btns.length+'</b>. Check the columns marked in red again. 💡 '+maslahat;
       if(window.KG) window.KG.setScore('a04-er',ok,btns.length,'Key workshop');
     });
     w.querySelector('.a04e-rst').addEventListener('click',function(){ btns.forEach(function(b){ b.dataset.r=''; var s=b.querySelector('span'); s.className=''; s.textContent='—'; b.classList.remove('ok','no'); }); });
@@ -834,12 +834,12 @@ ORDER BY qoldiq;
     <div class="a04q-g">
       <fieldset><legend>SELECT: columns</legend><div class="a04q-cols"></div></fieldset>
       <fieldset><legend>WHERE: condition</legend>
-        <select class="a04q-wf"><option value="">(no condition)</option><option>toifa</option><option>narx</option><option>qoldiq</option></select>
+        <select class="a04q-wf"><option value="">(no condition)</option><option>toifa</option><option>narx</option><option value="qoldiq">remainder</option></select>
         <select class="a04q-wo"><option>=</option><option>&gt;</option><option>&lt;</option><option>&gt;=</option><option>&lt;=</option></select>
         <input type="text" class="a04q-wv" placeholder="value">
       </fieldset>
       <fieldset><legend>ORDER BY: order</legend>
-        <select class="a04q-of"><option value="">(do not sort)</option><option value="nomi">name</option><option>toifa</option><option>narx</option><option>qoldiq</option></select>
+        <select class="a04q-of"><option value="">(do not sort)</option><option value="nomi">name</option><option>toifa</option><option>narx</option><option value="qoldiq">remainder</option></select>
         <select class="a04q-od"><option value="ASC">ASC (ascending)</option><option value="DESC">DESC (descending)</option></select>
       </fieldset>
       <fieldset><legend>LIMIT: number of rows</legend><input type="number" class="a04q-lim" min="0" max="10" placeholder="all"></fieldset>
@@ -853,7 +853,7 @@ ORDER BY qoldiq;
   (function(){
     var w=document.getElementById('a04-qb'); if(!w) return;
     function q(s){return w.querySelector(s);}
-    var D=[[1,'Tea (green), 100 g','Ichimliklar',18000,120],[2,'Coffee, 250 g','Ichimliklar',65000,40],[3,'Mineral suv, 1 l','Ichimliklar',5000,300],[4,'Rice, 1 kg','Oziq-ovqat',22000,200],[5,'Un, 2 kg','Oziq-ovqat',19000,150],[6,'Cottonseed oil, 1 l','Oziq-ovqat',24000,90],[7,'Shokolad','Shirinliklar',15000,80],[8,'Biscuit assortment','Shirinliklar',42000,25],[9,'Laundry detergent','Maishiy kimyo',56000,35],[10,'Dishwashing liquid','Maishiy kimyo',17000,60]];
+    var D=[[1,'Tea (green), 100 g','Ichimliklar',18000,120],[2,'Coffee, 250 g','Ichimliklar',65000,40],[3,'Mineral suv, 1 l','Ichimliklar',5000,300],[4,'Rice, 1 kg','Oziq-ovqat',22000,200],[5,'Un, 2 kg','Oziq-ovqat',19000,150],[6,'Cottonseed oil, 1 l','Oziq-ovqat',24000,90],[7,'Shokolad','Shirinliklar',15000,80],[8,'Biscuit assortment','Shirinliklar',42000,25],[9,'Laundry detergent','Household chemicals',56000,35],[10,'Dishwashing liquid','Household chemicals',17000,60]];
     var C=['id','nomi','toifa','narx','qoldiq'];
     var M=[{t:'<b>Mission 1.</b> Output only the <b>name and price</b> of the products <b>cheaper than 20,000 soum</b>.',cfg:{cols:['nomi','narx'],wf:'narx',wo:'<',wv:'20000',of:'',lim:''},ord:false},
            {t:'<b>Mission 2.</b> The name and price of the <b>3 most expensive</b> products (starting from the most expensive).',cfg:{cols:['nomi','narx'],wf:'',of:'narx',od:'DESC',lim:'3'},ord:true},
@@ -951,9 +951,9 @@ ORDER BY oy;
   <h3>Test cases: predict first, then check</h3>
   <p>Execute each query in the “Lab” window below and check your prediction.</p>
   <div class="w-trials" data-title="Predict the SQL result"><script type="application/json">
-  [{"t":"Upper and lower case","task":"<pre class=\"code\">SELECT COUNT(*) FROM Mahsulotlar\nWHERE toifa = 'ichimliklar';</pre>","predict":{"q":"Natija qanday?","o":["3","0","Error","1"],"a":1},"result":"<code>0</code>","why":"In the database, “Ichimliklar” is written with a capital letter. In SQLite, <code>=</code> compares text character by character, so no row matched.","more":"A safe way: <code>WHERE lower(toifa) = 'ichimliklar'</code>."},
+  [{"t":"Upper and lower case","task":"<pre class=\"code\">SELECT COUNT(*) FROM Mahsulotlar\nWHERE toifa = 'ichimliklar';</pre>","predict":{"q":"What is the result?","o":["3","0","Error","1"],"a":1},"result":"<code>0</code>","why":"In the database, “Ichimliklar” is written with a capital letter. In SQLite, <code>=</code> compares text character by character, so no row matched.","more":"A safe way: <code>WHERE lower(toifa) = 'ichimliklar'</code>."},
    {"t":"Integer division","task":"<pre class=\"code\">SELECT 7 / 2, 7 / 2.0;</pre>","predict":{"q":"What will appear in the two columns?","o":["3.5 and 3.5","3 and 3.5","3 and 3","Error"],"a":1},"result":"<code>3 | 3.5</code>","why":"In SQLite, dividing two integers gives an integer result (the fractional part is dropped). If one of them is a decimal, the result is a decimal too.","more":"Do not forget this when calculating percentages and averages: <code>summa * 100.0 / jami</code>."},
-   {"t":"COUNT(*) and COUNT(column)","task":"<pre class=\"code\">SELECT COUNT(*), COUNT(t.id)\nFROM Buyurtmalar b\nLEFT JOIN Tolovlar t ON t.buyurtma_id = b.id;</pre>","predict":{"q":"Natija qanday?","o":["12 and 12","12 and 11","11 and 11","11 and 12"],"a":1},"result":"<code>12 | 11</code>","why":"Order 12 has not been paid yet: LEFT JOIN keeps it, but <code>t.id</code> is NULL. <code>COUNT(*)</code> counts all rows, while <code>COUNT(column)</code> counts only the non-NULL ones.","more":"Finding unpaid orders: <code>WHERE t.id IS NULL</code>."},
+   {"t":"COUNT(*) and COUNT(column)","task":"<pre class=\"code\">SELECT COUNT(*), COUNT(t.id)\nFROM Buyurtmalar b\nLEFT JOIN Tolovlar t ON t.buyurtma_id = b.id;</pre>","predict":{"q":"What is the result?","o":["12 and 12","12 and 11","11 and 11","11 and 12"],"a":1},"result":"<code>12 | 11</code>","why":"Order 12 has not been paid yet: LEFT JOIN keeps it, but <code>t.id</code> is NULL. <code>COUNT(*)</code> counts all rows, while <code>COUNT(column)</code> counts only the non-NULL ones.","more":"Finding unpaid orders: <code>WHERE t.id IS NULL</code>."},
    {"t":"Comparing with NULL","task":"<pre class=\"code\">SELECT b.id FROM Buyurtmalar b\nLEFT JOIN Tolovlar t ON t.buyurtma_id = b.id\nWHERE t.summa = NULL;</pre>","predict":{"q":"How many rows are returned?","o":["1 row (order 12)","0 ta","12 ta","Error"],"a":1},"result":"<i>0 rows</i>","why":"NULL is an “unknown” value; comparing it with <code>=</code> is never true. NULL can be checked only with <code>IS NULL</code> / <code>IS NOT NULL</code>.","more":"The correct form: <code>WHERE t.summa IS NULL</code> → 12."}]
   </script></div>
   <div class="w-sql" data-title="Lab: the “Baraka Market” database" data-desc="Run the queries from the trial tasks here. The “📋 Tables” button shows all tables and columns." data-rows="5">
@@ -1256,7 +1256,7 @@ SELECT m.ism FROM Mijozlar m LEFT JOIN Buyurtmalar b ON b.mijoz_id = m.id WHERE 
   <div class="table-wrap"><table><thead><tr><th>Error</th><th>Consequence</th><th>Correct answer</th></tr></thead><tbody>
     <tr><td><code>WHERE shahar = Andijon</code></td><td>“no such column: Andijon”: text without quotes is read as a column name</td><td><code>WHERE shahar = 'Andijon'</code></td></tr>
     <tr><td><code>UPDATE Mahsulotlar SET narx = 0;</code></td><td>No WHERE: <b>all</b> prices became zero</td><td>First check with <code>SELECT … WHERE</code>, then UPDATE with the same WHERE</td></tr>
-    <tr><td><code>JOIN Mijozlar m</code> (Not included)</td><td>Every order is paired with every customer (12 × 9 = 108 rows)</td><td><code>JOIN Mijozlar m ON b.mijoz_id = m.id</code></td></tr>
+    <tr><td><code>JOIN Mijozlar m</code> (no ON)</td><td>Every order is paired with every customer (12 × 9 = 108 rows)</td><td><code>JOIN Mijozlar m ON b.mijoz_id = m.id</code></td></tr>
     <tr><td><code>WHERE SUM(summa) &gt; 100000</code></td><td>Error: an aggregate cannot be used in WHERE</td><td><code>GROUP BY … HAVING SUM(summa) &gt; 100000</code></td></tr>
     <tr><td><code>SELECT toifa, nomi, COUNT(*) … GROUP BY toifa</code></td><td>There are several “nomi” values in a group, so the result is meaningless (SQLite takes one at random)</td><td>Only GROUP BY columns and aggregates in SELECT</td></tr>
     <tr><td><code>WHERE summa = NULL</code></td><td>Nothing is found</td><td><code>WHERE summa IS NULL</code></td></tr>
@@ -1362,7 +1362,7 @@ GROUP BY p.id ORDER BY foyda DESC LIMIT 3;
   <h2>Reinforcement</h2>
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
   [{"q":"Which query finds “the number of customers in each city”?","o":["<code>SELECT shahar, COUNT(*) FROM Mijozlar GROUP BY shahar;</code>","<code>SELECT COUNT(shahar) FROM Mijozlar;</code>","<code>SELECT shahar FROM Mijozlar ORDER BY shahar;</code>","<code>SELECT * FROM Mijozlar WHERE COUNT(*) &gt; 0;</code>"],"a":0,"e":"Grouping column + aggregate function."},
-   {"q":"What kind of key is the <code>mijoz_id</code> column in the Buyurtmalar table?","o":["Foreign key (FK)","Primary key (PK)","Kompozit kalit","Not a key"],"a":0,"e":"It references the PK of the Mijozlar table."},
+   {"q":"What kind of key is the <code>mijoz_id</code> column in the Buyurtmalar table?","o":["Foreign key (FK)","Primary key (PK)","Composite key","Not a key"],"a":0,"e":"It references the PK of the Mijozlar table."},
    {"q":"What happens if <code>UPDATE Mahsulotlar SET qoldiq = 0;</code> is executed?","o":["The stock of all products becomes 0","Only the first product changes","An error occurs","Nothing changes"],"a":0,"e":"There is no WHERE, so all rows are affected."},
    {"q":"Which keyword filters groups by the result of an aggregate?","o":["HAVING","WHERE","ORDER BY","LIMIT"],"a":0,"e":"WHERE filters rows before grouping, HAVING filters groups after grouping."},
    {"q":"Which join is needed to keep customers with no orders in the list too?","o":["<code>Mijozlar LEFT JOIN Buyurtmalar</code>","<code>Mijozlar JOIN Buyurtmalar</code>","<code>Buyurtmalar JOIN Mijozlar</code>","GROUP BY"],"a":0,"e":"LEFT JOIN keeps all rows of the left table."}]
@@ -1615,7 +1615,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

@@ -660,7 +660,7 @@ code{color:var(--accent)}
   <p class="lead-p">First try to recall the meaning of the term yourself, then click the card to check.</p>
   <div class="w-flip" data-title="10 key terms"><script type="application/json">
   [
-   {"t":"Avtomatlashtirish","d":"A machine or AI performing a task entirely instead of a person (for example, automatic entry of receipt data)."},
+   {"t":"Automation","d":"A machine or AI performing a task entirely instead of a person (for example, automatic entry of receipt data)."},
    {"t":"Augmentation","d":"AI helping a person work faster and better without replacing them (for example, an analysis draft for an accountant)."},
    {"t":"Task-based approach","d":"Analysing a profession not as a whole but as a set of separate tasks: which are automated, which are augmented, which stay with people."},
    {"t":"Computational social science","d":"Computational social science — a field that studies society using big digital data, algorithms and modelling."},
@@ -728,7 +728,7 @@ code{color:var(--accent)}
     var w=document.getElementById('m12-tk'); if(!w) return;
     var I=['🤖','🤝','🧑'];
     var J=[
-      [['Entering primary documents into the system',0,'Can be automated with scanning and text recognition.'],['Reconciling bank statements with accounting entries',0,'Rule-based repetitive work.'],['Xarajatlarni toifalash',1,'AI suggests, the accountant resolves unclear cases.'],['Writing an analytical comment to the monthly report',1,'AI produces a draft, a specialist checks that it is correct.'],['Defending the company in a tax audit',2,'Requires responsibility, negotiation and professional judgement.'],['Advising a manager on a financial decision',2,'Context, trust and accountability stay with the human.']],
+      [['Entering primary documents into the system',0,'Can be automated with scanning and text recognition.'],['Reconciling bank statements with accounting entries',0,'Rule-based repetitive work.'],['Categorizing expenses',1,'AI suggests, the accountant resolves unclear cases.'],['Writing an analytical comment to the monthly report',1,'AI produces a draft, a specialist checks that it is correct.'],['Defending the company in a tax audit',2,'Requires responsibility, negotiation and professional judgement.'],['Advising a manager on a financial decision',2,'Context, trust and accountability stay with the human.']],
       [['Answering standard questions (balance, tariff)',0,'Automated with a chatbot.'],['Routing an enquiry to a department',0,'Text classification is a typical task for AI.'],['A draft reply to a complex complaint',1,'AI drafts, the operator adapts and approves.'],['Explaining a new service to a customer',1,'AI provides information, the operator identifies the need.'],['Reassuring and helping a customer who has fallen victim to fraud',2,'Empathy and a quick, responsible decision.'],['Asking permission to depart from the rules in an exceptional case',2,'Authority and accountability stay with the human.']],
       [['Writing 10 versions of an advertising text',1,'AI produces them quickly, the marketer chooses and adapts to the brand.'],['Compiling a report on campaign results',0,'Automatic data collection and a table.'],['Grouping customer reviews',1,'AI groups them, the marketer draws conclusions.'],['Defining brand strategy',2,'A long-term decision, market intuition.'],['Negotiating with a partner',2,'Trust and relationships.'],['A recommendation on allocating the advertising budget across channels',1,'The model recommends, the final decision stays with a person.']],
       [['Monitoring stock and signalling reorders',0,'A forecasting model signals automatically.'],['Forecasting demand by season',1,'The model forecasts, the manager takes holidays and local factors into account.'],['Till shift schedule',1,'The algorithm proposes, staff preferences are taken into account.'],['Updating price tags',0,'Automated with electronic labels.'],['Hiring and motivating staff',2,'Human relations and responsibility.'],['Resolving a conflict with a customer',2,'Empathy and flexibility.']]
@@ -830,11 +830,11 @@ Keshbek yaxshi, kurs foydali</textarea>
           if(NG.indexOf(n)>=0&&lastIdx>=0&&i-lastIdx<=2){sc-=2*lastVal;out[lastIdx]='<span class="nt">'+out[lastIdx]+'</span>';lastIdx=-1;cls='nt';}
           sc+=v; if(v){lastIdx=i;lastVal=v;}
           out.push(cls?'<span class="'+cls+'">'+esc(wd)+'</span>':esc(wd));});
-        var lab=sc>0?'🙂 ijobiy':sc<0?'🙁 salbiy':'😐 neytral'; s[sc>0?0:sc<0?1:2]++; tot+=sc;
+        var lab=sc>0?'🙂 positive':sc<0?'🙁 negative':'😐 neutral'; s[sc>0?0:sc<0?1:2]++; tot+=sc;
         h+='<div class="m12-l"><b class="sc">'+(sc>0?'+':'')+sc+' '+lab+'</b>'+out.join(' ')+'</div>';});
       o.innerHTML=h||'<p>Write a review…</p>';
       var n=lines.length||1;
-      ag.innerHTML='<b>Umumiy:</b> ijobiy '+s[0]+', salbiy '+s[1]+', neytral '+s[2]+' · average score '+(tot/n).toFixed(2)+'<br><span style="color:var(--text-2)">Note: “Great, the app has frozen yet again” is sarcasm! The dictionary method rates it neutral, while a person reads it as negative. “The design is nice but login is slow” — the part after “but” matters more. That is why modern studies use machine learning or LLM models, and the result is evaluated by human review.</span>';
+      ag.innerHTML='<b>Total:</b> positive '+s[0]+', negative '+s[1]+', neutral '+s[2]+' · average score '+(tot/n).toFixed(2)+'<br><span style="color:var(--text-2)">Note: “Great, the app has frozen yet again” is sarcasm! The dictionary method rates it neutral, while a person reads it as negative. “The design is nice but login is slow” — the part after “but” matters more. That is why modern studies use machine learning or LLM models, and the result is evaluated by human review.</span>';
     }
     ta.addEventListener('input',run);run();
   })();
@@ -910,7 +910,7 @@ Keshbek yaxshi, kurs foydali</textarea>
       [[ca,acc],[cr,ac2]].forEach(function(p){cx.strokeStyle=p[1];cx.lineWidth=2.5;cx.beginPath();p[0].forEach(function(v,k){if(k===0)cx.moveTo(px(k),py(v));else cx.lineTo(px(k),py(v));});cx.stroke();});
       cx.strokeStyle=mut;cx.setLineDash([4,4]);cx.beginPath();cx.moveTo(px(N),10);cx.lineTo(px(N),H-20);cx.stroke();cx.setLineDash([]);
       cx.fillStyle=acc;cx.fillText('SI saralagan',40,20);cx.fillStyle=ac2;cx.fillText('tasodifiy',40,34);
-      w.querySelector('.m12-msg').textContent=Q<0.15?'Model quality is very low — the AI hardly differs from random selection. A bad model wastes resources.':(ca[N]>cr[N]?'SI saralashi '+N+' trials gave '+ca[N]+' discoveries, random selection — '+cr[N]+' . AI does not replace experiments; it directs them to the most promising candidates.':'With this budget the difference is small. Try changing the budget or the model quality.');
+      w.querySelector('.m12-msg').textContent=Q<0.15?'Model quality is very low — the AI hardly differs from random selection. A bad model wastes resources.':(ca[N]>cr[N]?'AI classification '+N+' trials gave '+ca[N]+' discoveries, random selection — '+cr[N]+' . AI does not replace experiments; it directs them to the most promising candidates.':'With this budget the difference is small. Try changing the budget or the model quality.');
     }
     q.addEventListener('input',upd);n.addEventListener('input',upd);upd();
   })();
@@ -923,7 +923,7 @@ Keshbek yaxshi, kurs foydali</textarea>
 
   <div class="w-trials" data-title="Predict"><script type="application/json">
   [{"t":"The correlation trap","task":"<p>A researcher found that in regions with more online payments, average income is also higher.</p>","predict":{"q":"Which conclusion is correct?","o":["Online payments increase income","There is a link, but cause and effect must be checked separately (for example, urbanisation may affect both)","The link is chance and should be ignored","Income does not depend on online payment at all"],"a":1},"result":"Correlation ≠ causation.","why":"A third factor (urbanisation, Internet coverage, type of work) may affect both indicators.","more":"Establishing causation needs an experiment or special econometric methods."},
-   {"t":"Sampling bias","task":"<p>A bank analysed only Instagram comments and concluded that “all customers are happy with the new app”.</p>","predict":{"q":"The main problem?","o":["Instagram comments do not represent all customers","Sentiment analysis does not work at all","There are too many comments","There is no problem"],"a":0},"result":"Tanlanma noreprezentativ.","why":"The opinion of customers who do not use the app or are not on Instagram (for example, elderly people) was not taken into account.","more":"Several sources should be combined and checked with a traditional survey."},
+   {"t":"Sampling bias","task":"<p>A bank analysed only Instagram comments and concluded that “all customers are happy with the new app”.</p>","predict":{"q":"The main problem?","o":["Instagram comments do not represent all customers","Sentiment analysis does not work at all","There are too many comments","There is no problem"],"a":0},"result":"The sample is not representative.","why":"The opinion of customers who do not use the app or are not on Instagram (for example, elderly people) was not taken into account.","more":"Several sources should be combined and checked with a traditional survey."},
    {"t":"AI and the laboratory","task":"<p>An AI model pointed to 10 of 1000 molecules as the “most promising”.</p>","predict":{"q":"The next step?","o":["Produce them as medicine at once","Test and confirm them in the laboratory","Throw out the other 990 too and finish the research","Announce the result and patent it without testing"],"a":1},"result":"Experimental confirmation.","why":"An AI result is a hypothesis that needs checking.","more":"The value of AI is in reducing the number of trials and the time."}]
   </script></div>
 </section>
@@ -973,7 +973,7 @@ Keshbek yaxshi, kurs foydali</textarea>
    {"q":"Which data are best for nowcasting?","o":["Fast indicators such as the volume of card payments","The population census of ten years ago","Historical novels","Annual reports only"],"a":0,"e":"Fast, high-frequency data."},
    {"q":"The main weakness of dictionary-based sentiment analysis?","o":["It does not understand sarcasm and context","It works very slowly","It works only with numbers","It requires the Internet"],"a":0,"e":"“Great, it froze again” is sarcasm."},
    {"q":"What does “sampling bias” mean in digital social research?","o":["The data source does not represent the whole population evenly","Moving data to another server","The research period getting longer","Changes to the survey questions"],"a":0,"e":"For example, only Internet users."},
-   {"q":"In which field did AlphaFold achieve a revolutionary result?","o":["Predicting the structure of proteins","Forecasting exchange rates","Translating text","A game of chess"],"a":0,"e":"Strukturaviy biologiya."},
+   {"q":"In which field did AlphaFold achieve a revolutionary result?","o":["Predicting the structure of proteins","Forecasting exchange rates","Translating text","A game of chess"],"a":0,"e":"Structural biology."},
    {"q":"What is meant by the “fourth paradigm”?","o":["Data-intensive science","Theoretical physics only","Calculation by hand","Observation only"],"a":0,"e":"The stage after observation, theory and simulation."},
    {"q":"What is the proper status of an AI prediction in the natural sciences?","o":["A hypothesis that must be tested experimentally","A final scientific proof","Merely an advertising tool","A conclusion with the force of law"],"a":0,"e":"AI guides experiments but does not replace them."}]
   </script></div>
@@ -1225,7 +1225,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

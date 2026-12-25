@@ -661,15 +661,15 @@ code{color:var(--accent)}
   <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
    {"t":"大语言模型（LLM，large language model）","d":"在超大文本语料上训练、拥有数十亿参数的神经网络。通过预测文本中的下一个“token”来工作。"},
-   {"t":"Gallyutsinatsiya (hallucination)","d":"模型以自信的语气生成与事实不符的信息（虚构的事实、来源、数字）。"},
+   {"t":"幻觉（hallucination）","d":"模型以自信的语气生成与事实不符的信息（虚构的事实、来源、数字）。"},
    {"t":"知识截止日期（knowledge cutoff）","d":"模型训练数据的最后日期。没有额外工具时，模型不知道此后的事件。"},
    {"t":"上下文窗口（context window）","d":"模型一次能“看到”的文本量（以token计）。超出部分不予考虑。"},
    {"t":"规模定律（scaling laws）","d":"经验规律：随着参数、数据和算力增加，模型误差按幂律（power-law）下降，且降速递减。"},
    {"t":"算力（compute，FLOP）","d":"训练模型所耗费的运算次数。FLOP指一次浮点运算。训练大模型的量级为10²³–10²⁵ FLOP。"},
    {"t":"“数据墙”（data wall）","d":"由于互联网上高质量人写公开文本的存量有限，仅靠增加数据来扩大模型的空间走到尽头。"},
-   {"t":"Interpretatsiya (interpretability)","d":"理解模型为何如此回答的能力。大模型往往是“黑箱”。"},
+   {"t":"可解释性（interpretability）","d":"理解模型为何如此回答的能力。大模型往往是“黑箱”。"},
    {"t":"通用人工智能（AGI，artificial general intelligence）","d":"一种假设中的AI，能像人一样学习并完成广泛的智力任务。尚无公认的统一定义。"},
-   {"t":"Moravek paradoksi","d":"一种观察：对人难的事（下棋、计算）对机器容易，而对人容易的事（走路、抓取物品）对机器却极难。"}
+   {"t":"莫拉维克悖论","d":"一种观察：对人难的事（下棋、计算）对机器容易，而对人容易的事（走路、抓取物品）对机器却极难。"}
   ]
   </script></div>
 </section>
@@ -827,10 +827,10 @@ code{color:var(--accent)}
   <div class="grid c3">
     <div class="card"><h4 style="margin-top:0;color:var(--accent)">图灵测试（1950年）</h4><p style="margin:0">艾伦·图灵的设想：如果对话者无法区分机器和人，就可以认为机器“在思考”。质疑：该测试只衡量<b>行为表现</b>；如今的模型在对话中可能像人，但这并不能证明它具备通用智能。</p></div>
     <div class="card"><h4 style="margin-top:0;color:var(--accent)">“中文屋”（1980年）</h4><p style="margin:0">哲学家约翰·塞尔的思想实验：一个不懂中文的人借助规则手册，对中文问题给出正确回答。他“懂”这门语言吗？塞尔认为不懂：操作符号（句法）并不等于理解意义（语义）。</p></div>
-    <div class="card"><h4 style="margin-top:0;color:var(--accent)">Moravek paradoksi</h4><p style="margin:0">20世纪80年代，机器人学家（H. 莫拉维克等人）注意到：教机器下棋很容易，而复现一岁幼儿的行走、抓握和感知却极难。因此，“会写聪明文字”与“聪明的机器人”之间还有很大距离。</p></div>
+    <div class="card"><h4 style="margin-top:0;color:var(--accent)">莫拉维克悖论</h4><p style="margin:0">20世纪80年代，机器人学家（H. 莫拉维克等人）注意到：教机器下棋很容易，而复现一岁幼儿的行走、抓握和感知却极难。因此，“会写聪明文字”与“聪明的机器人”之间还有很大距离。</p></div>
   </div>
   <div class="w-match" data-title="流派及其主张"><script type="application/json">
-  [["Masshtablash gipotezasi","更多数据和算力会带来通用能力"],["神经符号AI","神经网络 + 逻辑规则"],["具身AI","智能在与物理世界的交互中形成"],["强化学习","智能体通过试错使奖励最大化"],["“中文房间”","操作符号还不等于理解意义"],["Moravek paradoksi","对人容易的事对机器很难"]]
+  [["规模化假说","更多数据和算力会带来通用能力"],["神经符号AI","神经网络 + 逻辑规则"],["具身AI","智能在与物理世界的交互中形成"],["强化学习","智能体通过试错使奖励最大化"],["“中文房间”","操作符号还不等于理解意义"],["莫拉维克悖论","对人容易的事对机器很难"]]
   </script></div>
 
   <h3>3. 实际障碍</h3>
@@ -935,7 +935,7 @@ code{color:var(--accent)}
       [bozor,real,huq,tot].forEach(function(v,i){ $("m14-g"+i).textContent=v+"/100"; $("m14-i"+i).style.width=v+"%"; });
       var nm=$("m14-xs").options[$("m14-xs").selectedIndex].text.replace(/^\S+\s/,"");
       $("m14-out").innerHTML="";
-      [["问题",nm+" sohasida "+sec[0]+"."],["解决办法","在我们的方案中， "+T[t]+"."],["数据","Model "+M[m][0]+" 是其运行依据。"],["Daromad",R[r]+"."],["责任",H[h][0]+"."]].forEach(function(p){ var e=document.createElement("p"); var b=document.createElement("b"); b.textContent=p[0]+": "; e.appendChild(b); e.appendChild(document.createTextNode(p[1])); $("m14-out").appendChild(e); });
+      [["问题",nm+" 领域中 "+sec[0]+"."],["解决办法","在我们的方案中， "+T[t]+"."],["数据","Model "+M[m][0]+" 是其运行依据。"],["Daromad",R[r]+"."],["责任",H[h][0]+"."]].forEach(function(p){ var e=document.createElement("p"); var b=document.createElement("b"); b.textContent=p[0]+": "; e.appendChild(b); e.appendChild(document.createTextNode(p[1])); $("m14-out").appendChild(e); });
       var vd=$("m14-vd"), q=[];
       if(t==="agi") q.push("投资人：“没人知道AGI何时出现。基于当下可用技术的计划在哪里？”");
       if(fit<=1&&t!=="agi") q.push("投资人：“为什么偏偏选这项技术？在这个领域，别的AI类型不是更有效吗？”");
@@ -953,8 +953,8 @@ code{color:var(--accent)}
   </script>
 
   <div class="w-trials" data-title="来当一回投资人"><script type="application/json">
-  [{"t":"«AGI-buxgalter»","task":"<p>初创公司：“2028年前AGI就会出现，所以我们现在就请求投资一套取代所有会计的全自主系统”。</p>","predict":{"q":"主要弱点在哪里？","o":["商业计划建立在不确定的假设上","会计并不需要","价格太低","毫无弱点"],"a":0},"result":"依赖不确定的假设","why":"关于AGI的时间表，科学界没有共识。明智的计划是用当下可用的窄AI（文档识别、错误检测）创造价值，并随技术发展扩展。"},
-   {"t":"Agro-prognoz","task":"<p>初创公司：“基于卫星图像和气象数据预测棉花产量的服务；向农户收订阅费，向地方政府提供分析报告”。</p>","predict":{"q":"技术上的现实性如何？","o":["高：属于窄AI任务，数据可得","低：需要AGI","零：AI在农业中不起作用","只能用LLM完成"],"a":0},"result":"Realizm yuqori","why":"计算机视觉和预测模型在世界上广泛用于此类任务。关键问题是数据质量、本地化适配和农户的支付能力。"}]
+  [{"t":"“AGI 会计”","task":"<p>初创公司：“2028年前AGI就会出现，所以我们现在就请求投资一套取代所有会计的全自主系统”。</p>","predict":{"q":"主要弱点在哪里？","o":["商业计划建立在不确定的假设上","会计并不需要","价格太低","毫无弱点"],"a":0},"result":"依赖不确定的假设","why":"关于AGI的时间表，科学界没有共识。明智的计划是用当下可用的窄AI（文档识别、错误检测）创造价值，并随技术发展扩展。"},
+   {"t":"农业预测","task":"<p>初创公司：“基于卫星图像和气象数据预测棉花产量的服务；向农户收订阅费，向地方政府提供分析报告”。</p>","predict":{"q":"技术上的现实性如何？","o":["高：属于窄AI任务，数据可得","低：需要AGI","零：AI在农业中不起作用","只能用LLM完成"],"a":0},"result":"现实性高","why":"计算机视觉和预测模型在世界上广泛用于此类任务。关键问题是数据质量、本地化适配和农户的支付能力。"}]
   </script></div>
 </section>
 
@@ -998,7 +998,7 @@ code{color:var(--accent)}
    {"q":"规模定律的经济含义接近哪个原理？","o":["边际收益递减","需求定律","货币数量论","绝对优势"],"a":0,"e":"每多投入一份资源，带来的改进都比前一份少。"},
    {"q":"Chinchilla研究（2022）得出什么结论？","o":["给定算力下应平衡参数与数据（约20 token/参数）","只增加参数就够了","数据量无关紧要","小模型总是不好"],"a":0,"e":"结果发现许多大模型训练数据不足。"},
    {"q":"什么是“数据墙”？","o":["高质量公开人写文本存量有限","数据库中的安全防火墙","上下文窗口的边界","数据中心的实体墙"],"a":0,"e":"仅靠增加数据来扩大模型的空间受到限制。"},
-   {"q":"下列哪一项是资源瓶颈？","o":["数据中心的能源消耗","Gallyutsinatsiya","图灵测试","神经符号方法"],"a":0,"e":"能源、芯片和数据是资源瓶颈。"},
+   {"q":"下列哪一项是资源瓶颈？","o":["数据中心的能源消耗","幻觉","图灵测试","神经符号方法"],"a":0,"e":"能源、芯片和数据是资源瓶颈。"},
    {"q":"AGI与窄AI的主要区别是什么？","o":["能学习并完成广泛的新任务","只会下棋","计算速度更快","它连接了互联网"],"a":0,"e":"泛化和适应新领域是主要标准。"},
    {"q":"约翰·塞尔的“中文房间”思想实验旨在说明什么？","o":["操作符号并不等于理解意义","机器无法学会汉语","图灵测试完美无缺","人工智能翻译时会出错"],"a":0,"e":"“语法不等于语义”的哲学论证。"},
    {"q":"莫拉维克悖论指的是什么？","o":["对人很容易的感知运动任务对机器却很难","机器总是比人聪明","机器人正在变得便宜","国际象棋对机器很难"],"a":0,"e":"行走、抓取和感知属于对机器最困难的任务。"},
@@ -1253,7 +1253,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

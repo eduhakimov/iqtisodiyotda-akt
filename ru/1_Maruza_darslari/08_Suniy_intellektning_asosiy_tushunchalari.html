@@ -669,7 +669,7 @@ code{color:var(--accent)}
    {"t":"Машинное обучение (machine learning)","d":"Направление ИИ: система узнаёт правила не от программиста, а из закономерностей в данных."},
    {"t":"Глубокое обучение (deep learning)","d":"Машинное обучение на многослойных искусственных нейросетях: дало большие успехи в работе с изображениями, речью, текстом."},
    {"t":"Генеративный ИИ (generative AI)","d":"Модели, создающие новый контент — тексты, изображения, звук, код. Например, чат-боты на основе больших языковых моделей."},
-   {"t":"Gallyutsinatsiya","d":"Выдача генеративной моделью уверенным тоном неверных или выдуманных сведений (несуществующий источник, неправильная цифра)."}
+   {"t":"Галлюцинации","d":"Выдача генеративной моделью уверенным тоном неверных или выдуманных сведений (несуществующий источник, неправильная цифра)."}
   ]
   </script></div>
 </section>
@@ -693,8 +693,8 @@ code{color:var(--accent)}
   <figure class="fig">
     <svg viewBox="0 0 640 250" role="img" aria-label="Четыре подхода Рассела — Норвига">
       <g font-family="Inter, sans-serif" text-anchor="middle" font-size="13">
-        <text x="250" y="22" fill="#6F8C80" font-size="12">insondek</text><text x="480" y="22" fill="#6F8C80" font-size="12">рационально (оптимально)</text>
-        <text x="70" y="90" fill="#6F8C80" font-size="12">fikrlash</text><text x="70" y="195" fill="#6F8C80" font-size="12">действие</text>
+        <text x="250" y="22" fill="#6F8C80" font-size="12">как человек</text><text x="480" y="22" fill="#6F8C80" font-size="12">рационально (оптимально)</text>
+        <text x="70" y="90" fill="#6F8C80" font-size="12">мышление</text><text x="70" y="195" fill="#6F8C80" font-size="12">действие</text>
         <rect x="140" y="35" width="220" height="100" rx="14" fill="#10B981" fill-opacity=".1" stroke="#10B981"/>
         <text x="250" y="70" fill="#10B981" font-weight="700">Мыслить как человек</text><text x="250" y="92" fill="#6F8C80" font-size="11">когнитивное моделирование:</text><text x="250" y="108" fill="#6F8C80" font-size="11">как работает человеческий мозг?</text>
         <rect x="370" y="35" width="220" height="100" rx="14" fill="#F59E0B" fill-opacity=".1" stroke="#F59E0B"/>
@@ -719,7 +719,7 @@ code{color:var(--accent)}
   <div class="callout info"><span class="ct">В Узбекистане</span><p>ИИ поднят и на уровень государственной политики: в феврале 2021 года принято постановление Президента о создании условий для ускоренного внедрения технологий искусственного интеллекта, позже в этом направлении вышли новые документы. Действующие тексты найдите на <b>lex.uz</b> по запросу «sun’iy intellekt» (искусственный интеллект) и укажите их как источник в самостоятельной работе.</p></div>
 
   <div class="w-match" data-title="Определение и подход"><script type="application/json">
-  [["«Если в разговоре не отличить от человека…»","Поведение (тест Тьюринга)"],["«Наука и инженерия создания разумных машин»","Инженерный (Маккарти)"],["«Выбирает лучшее действие для достижения цели»","Ratsional agent"],["«Знание — это правила и логические символы»","Символьный ИИ"],["«Сеть, похожая на нейроны, учится на данных»","Konneksionizm"],["«Машинная система, выдающая прогноз, рекомендацию или решение»","Политико-правовое определение"]]
+  [["«Если в разговоре не отличить от человека…»","Поведение (тест Тьюринга)"],["«Наука и инженерия создания разумных машин»","Инженерный (Маккарти)"],["«Выбирает лучшее действие для достижения цели»","Рациональный агент"],["«Знание — это правила и логические символы»","Символьный ИИ"],["«Сеть, похожая на нейроны, учится на данных»","Konneksionizm"],["«Машинная система, выдающая прогноз, рекомендацию или решение»","Политико-правовое определение"]]
   </script></div>
 </section>
 
@@ -805,7 +805,7 @@ code{color:var(--accent)}
     var list=w.querySelector('.m08-list'), res=w.querySelector('.m08-res'), got=0, done=0;
     D.forEach(function(d,i){ var it=document.createElement('div'); it.className='m08-it'; it.innerHTML='<b>'+(i+1)+'. '+d[0]+'</b><div class="m08-ch"></div><div class="m08-e"></div>';
       C.forEach(function(c,j){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.textContent=c; b.addEventListener('click',function(){ if(it.classList.contains('done')) return; var ok=j===d[1]; it.classList.add('done',ok?'ok':'no'); b.classList.add('primary'); done++; if(ok) got++;
-        it.querySelector('.m08-e').innerHTML=(ok?'✅ ':'❌ Правильный ответ: <b>'+C[d[1]]+'</b>. ')+d[2]; res.textContent='Natija: '+got+' / '+done+(done===D.length?(got>=7?' — отлично!':' — перечитайте пояснения.'):''); }); it.querySelector('.m08-ch').appendChild(b); });
+        it.querySelector('.m08-e').innerHTML=(ok?'✅ ':'❌ Правильный ответ: <b>'+C[d[1]]+'</b>. ')+d[2]; res.textContent='Результат: '+got+' / '+done+(done===D.length?(got>=7?' — отлично!':' — перечитайте пояснения.'):''); }); it.querySelector('.m08-ch').appendChild(b); });
       list.appendChild(it); });
   })();
   </script>
@@ -887,7 +887,7 @@ code{color:var(--accent)}
       <div>
         <div class="row"><label>Данные: <select class="m08-ds"><option value="lin">Линейно разделимые</option><option value="xor">XOR (линейно неразделимые)</option></select></label></div>
         <div class="row" style="margin-top:8px"><button class="btn sm primary m08-ep" type="button">▶ 1 эпоха</button><button class="btn sm m08-auto" type="button">⏩ 20 эпох</button><button class="btn sm m08-rs" type="button">↻ Обнулить</button></div>
-        <div class="row" style="margin-top:8px"><span style="font-size:.85rem;color:var(--text-2)">Нажмите на поле, чтобы добавить точку:</span><button class="btn sm m08-cl" type="button" data-c="1">🟢 qaytargan</button></div>
+        <div class="row" style="margin-top:8px"><span style="font-size:.85rem;color:var(--text-2)">Нажмите на поле, чтобы добавить точку:</span><button class="btn sm m08-cl" type="button" data-c="1">🟢 вернул</button></div>
         <div class="m08-st"></div>
         <p style="font-size:.85rem;color:var(--text-2);margin:.5em 0 0">Цвет фона — «мнение» модели: новому клиенту в зелёной зоне кредит выдаётся. Линия — граница решения.</p>
       </div>
@@ -911,15 +911,15 @@ code{color:var(--accent)}
       if(W[2]!==0||W[1]!==0){ ctx.strokeStyle='#F59E0B'; ctx.lineWidth=2.5; ctx.beginPath();
         if(Math.abs(W[2])>1e-9){ var y0=-(W[0])/W[2], y1=-(W[0]+W[1])/W[2]; ctx.moveTo(0,(1-y0)*S); ctx.lineTo(S,(1-y1)*S); } else { var xx=-W[0]/W[1]; ctx.moveTo(xx*S,0); ctx.lineTo(xx*S,S); } ctx.stroke(); }
       P.forEach(function(p){ ctx.beginPath(); ctx.arc(p[0]*S,(1-p[1])*S,6,0,7); ctx.fillStyle=p[2]>0?'#10B981':'#FB7185'; ctx.fill(); ctx.lineWidth=1.5; ctx.strokeStyle=pred(p[0],p[1])===p[2]?'#ffffff':'#111827'; ctx.stroke(); });
-      ctx.fillStyle='#6F8C80'; ctx.font='11px sans-serif'; ctx.fillText('daromad →',S-70,S-6); ctx.save(); ctx.translate(12,70); ctx.rotate(-Math.PI/2); ctx.fillText('qarz yuki →',0,0); ctx.restore();
+      ctx.fillStyle='#6F8C80'; ctx.font='11px sans-serif'; ctx.fillText('доход →',S-70,S-6); ctx.save(); ctx.translate(12,70); ctx.rotate(-Math.PI/2); ctx.fillText('долговая нагрузка →',0,0); ctx.restore();
       var a=Math.round(acc()*100);
-      st.textContent='Epoxa: '+ep+'   Точность: '+a+'%\nВеса: w0='+W[0].toFixed(2)+'  w1='+W[1].toFixed(2)+'  w2='+W[2].toFixed(2)+(ds.value==='xor'&&ep>=10?'\n⚠ XOR: одной прямой все точки не разделить. Нужна более сложная модель (многослойная сеть).':a===100&&ep>0?'\n✅ Модель полностью разделила обучающие данные.':'');
+      st.textContent='Эпоха: '+ep+'   Точность: '+a+'%\nВеса: w0='+W[0].toFixed(2)+'  w1='+W[1].toFixed(2)+'  w2='+W[2].toFixed(2)+(ds.value==='xor'&&ep>=10?'\n⚠ XOR: одной прямой все точки не разделить. Нужна более сложная модель (многослойная сеть).':a===100&&ep>0?'\n✅ Модель полностью разделила обучающие данные.':'');
     }
     w.querySelector('.m08-ep').addEventListener('click',epoch);
     w.querySelector('.m08-auto').addEventListener('click',function(){ for(var i=0;i<20;i++) epoch(); });
     w.querySelector('.m08-rs').addEventListener('click',function(){ W=[0,0,0]; ep=0; draw(); });
     ds.addEventListener('change',gen);
-    clb.addEventListener('click',function(){ addC=-addC; clb.textContent=addC>0?'🟢 qaytargan':'🔴 qaytarmagan'; });
+    clb.addEventListener('click',function(){ addC=-addC; clb.textContent=addC>0?'🟢 вернул':'🔴 не вернул'; });
     cv.addEventListener('click',function(e){ var r=cv.getBoundingClientRect(); P.push([(e.clientX-r.left)/r.width,1-(e.clientY-r.top)/r.height,addC]); draw(); });
     gen();
   })();
@@ -928,8 +928,8 @@ code{color:var(--accent)}
 
   <div class="w-quiz" data-title="Быстрая проверка: тема 8.3"><script type="application/json">
   [{"q":"Какое соотношение верно?","o":["Генеративный ИИ ⊂ глубокое обучение ⊂ машинное обучение ⊂ ИИ","ИИ ⊂ машинное обучение ⊂ глубокое обучение","Машинное обучение и ИИ — одно и то же","Глубокое обучение не входит в ИИ"],"a":0,"e":"Отношение вложенности: каждая генеративная модель относится к глубокому обучению, а оно — к машинному."},
-   {"q":"Модель банка обучена только на данных 2019–2021 годов и начала ошибаться в новых экономических условиях. Какое это ограничение?","o":["Изменение условий (сдвиг распределения данных)","Gallyutsinatsiya","Чёрный ящик","Javobgarlik"],"a":0,"e":"Модель выучила старые закономерности; мир изменился."},
-   {"q":"Чат-бот сослался в отчёте на несуществующий источник. Это…","o":["gallyutsinatsiya","tarafkashlik","изменение условий","не переобучение, а норма"],"a":0,"e":"Генеративная модель уверенным тоном создала выдуманные сведения."}]
+   {"q":"Модель банка обучена только на данных 2019–2021 годов и начала ошибаться в новых экономических условиях. Какое это ограничение?","o":["Изменение условий (сдвиг распределения данных)","Галлюцинации","Чёрный ящик","Ответственность"],"a":0,"e":"Модель выучила старые закономерности; мир изменился."},
+   {"q":"Чат-бот сослался в отчёте на несуществующий источник. Это…","o":["галлюцинация","предвзятость","изменение условий","не переобучение, а норма"],"a":0,"e":"Генеративная модель уверенным тоном создала выдуманные сведения."}]
   </script></div>
 </section>
 
@@ -974,12 +974,12 @@ code{color:var(--accent)}
   [{"q":"С каким событием связано появление термина «искусственный интеллект»?","o":["Заявка на Дартмутский семинар (1955) и сам семинар (1956)","Презентация первого компьютера ENIAC","Появление Интернета","Статья Тьюринга 1936 года"],"a":0,"e":"Дж. Маккарти с коллегами употребил термин в заявке 1955 года, семинар прошёл в 1956-м."},
    {"q":"Чем Тьюринг в 1950 году предложил заменить вопрос «Может ли машина мыслить?»?","o":["Игра в имитацию (тест Тьюринга)","Тест IQ","Игра в шахматы","Логическое доказательство"],"a":0,"e":"Проверка: можно ли в разговоре отличить машину от человека."},
    {"q":"По каким двум осям группируются определения ИИ в подходе Рассела–Норвига?","o":["Мышление/действие и по-человечески/рационально","Быстро/медленно и дёшево/дорого","Аппаратура/программа","Символьный/статистический и открытый/закрытый"],"a":0,"e":"Четыре группы: мыслить как человек, мыслить рационально, действовать как человек, действовать рационально."},
-   {"q":"Кто в 1980 году чётко определил различие «сильного» и «слабого» ИИ?","o":["Jon Serl","Alan Tyuring","Jon Makkarti","Ada Lavleys"],"a":0,"e":"Статья «Сознание, мозг и программы»."},
+   {"q":"Кто в 1980 году чётко определил различие «сильного» и «слабого» ИИ?","o":["Джон Сёрл","Алан Тьюринг","Джон Маккарти","Ада Лавлейс"],"a":0,"e":"Статья «Сознание, мозг и программы»."},
    {"q":"Каков главный вывод мысленного эксперимента «китайская комната»?","o":["Обработка символов по правилам не есть понимание смысла","Компьютеры не могут выучить китайский","Программы-переводчики не нужны","Тест Тьюринга всегда верен"],"a":0,"e":"Синтаксис не обеспечивает семантику."},
-   {"q":"К какому типу относятся все реальные системы ИИ сегодня?","o":["Слабый (узкий) ИИ","Сильный ИИ","Общий ИИ (AGI)","Super-intellekt"],"a":0,"e":"Каждая работает в рамках определённых задач."},
+   {"q":"К какому типу относятся все реальные системы ИИ сегодня?","o":["Слабый (узкий) ИИ","Сильный ИИ","Общий ИИ (AGI)","Суперинтеллект"],"a":0,"e":"Каждая работает в рамках определённых задач."},
    {"q":"Что понимают под AGI?","o":["Гипотетическая система, способная освоить любую интеллектуальную задачу на уровне человека","Любой чат-бот","Только роботы","Экспертная система на правилах"],"a":0,"e":"Общий искусственный интеллект ещё не создан."},
    {"q":"В каком направлении правила из данных находит не программист, а сама система?","o":["Машинное обучение","Классическое программирование","Электронная таблица","База данных"],"a":0,"e":"Определение ML."},
-   {"q":"Скоринг, обученный только на данных городских клиентов, неверно оценивает сельских. Главная причина?","o":["Обучающие данные нерепрезентативны (зависимость от данных, предвзятость)","Kompyuter sekin","У модели слишком маленький экран","Gallyutsinatsiya"],"a":0,"e":"Модель не знает закономерностей группы, которую не видела."},
+   {"q":"Скоринг, обученный только на данных городских клиентов, неверно оценивает сельских. Главная причина?","o":["Обучающие данные нерепрезентативны (зависимость от данных, предвзятость)","Компьютер работает медленно","У модели слишком маленький экран","Галлюцинации"],"a":0,"e":"Модель не знает закономерностей группы, которую не видела."},
    {"q":"Какую задачу не решить перцептроном, разделяющим классы одной прямой?","o":["XOR","Два линейно разделимых класса","Две группы по доходу","Разделение высокой и низкой цены"],"a":0,"e":"В XOR классы линейно неразделимы (Минский и Пейперт, 1969)."}]
   </script></div>
 </section>
@@ -1232,7 +1232,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

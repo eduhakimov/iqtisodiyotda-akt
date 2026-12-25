@@ -668,7 +668,7 @@ code{color:var(--accent)}
    {"t":"Primary key (PK)","d":"A field that uniquely identifies each record. It is never repeated and never empty: customer_id, taxpayer number, passport number."},
    {"t":"Foreign key (FK)","d":"A field that points to the primary key of another table. It links tables: Buyurtmalar.mijoz_id → Mijozlar.id."},
    {"t":"SQL","d":"Structured Query Language — the standard language for working with relational databases: SELECT, INSERT, UPDATE, DELETE, CREATE …"},
-   {"t":"Tranzaksiya (transaction)","d":"A group of operations performed on the “all or nothing” principle. For example, a money transfer: debiting one account and crediting another."},
+   {"t":"Transaction","d":"A group of operations performed on the “all or nothing” principle. For example, a money transfer: debiting one account and crediting another."},
    {"t":"Data models","d":"A way of organising data and expressing the links between them: hierarchical, network, relational, object-oriented, NoSQL."}
   ]
   </script></div>
@@ -851,12 +851,12 @@ code{color:var(--accent)}
   </div>
 
   <div class="w-match" data-title="Task and suitable model"><script type="application/json">
-  [["Bank accounts and money transfers (strict integrity)","Relational model"],["The tree of a company’s organisational structure","Ierarxik model"],["Finding a fraud scheme in the chain of “who transferred money to whom”","Graph (NoSQL) model"],["A catalogue of product cards with differing properties","Document-oriented (NoSQL) model"],["One product is supplied by several suppliers (a system of the 1960s–70s)","Network model"]]
+  [["Bank accounts and money transfers (strict integrity)","Relational model"],["The tree of a company’s organisational structure","Hierarchical model"],["Finding a fraud scheme in the chain of “who transferred money to whom”","Graph (NoSQL) model"],["A catalogue of product cards with differing properties","Document-oriented (NoSQL) model"],["One product is supplied by several suppliers (a system of the 1960s–70s)","Network model"]]
   </script></div>
 
   <h3>The “anatomy” of a relational database</h3>
   <div class="table-wrap"><div class="cap">Table 4.2. A sample “Products” table (prices are fictitious)</div>
-  <table><thead><tr><th>id 🔑</th><th>name</th><th>toifa</th><th>narx</th><th>qoldiq</th></tr></thead><tbody>
+  <table><thead><tr><th>id 🔑</th><th>name</th><th>toifa</th><th>narx</th><th>remainder</th></tr></thead><tbody>
     <tr><td>1</td><td>Tea (green), 100 g</td><td>Drinks</td><td>18 000</td><td>120</td></tr>
     <tr><td>2</td><td>Coffee, 250 g</td><td>Drinks</td><td>65 000</td><td>40</td></tr>
     <tr><td>4</td><td>Rice, 1 kg</td><td>Food</td><td>22 000</td><td>200</td></tr>
@@ -986,10 +986,10 @@ INSERT INTO Xodimlar VALUES (4, 'Sardor', 'Sotuvchi', -5000);
   <h3>ACID: the four properties of a reliable DBMS</h3>
   <p>For a bank, an exchange or a tax system there is no such thing as “almost right”. A DBMS that works with transactions guarantees the following four properties:</p>
   <div class="grid c2">
-    <div class="feature"><div class="ic">The</div><h4>Atomicity</h4><p>A transaction is either carried out completely or not at all. There is no half a transfer.</p></div>
-    <div class="feature"><div class="ic">C from</div><h4>Consistency</h4><p>A transaction takes the database from one correct state to another; all rules and constraints are preserved.</p></div>
-    <div class="feature"><div class="ic">I to</div><h4>Isolation</h4><p>Concurrent transactions do not see each other’s “half-finished” results.</p></div>
-    <div class="feature"><div class="ic">D. Other</div><h4>Durability</h4><p>A COMMITted result is preserved even if the power fails, after the server restarts.</p></div>
+    <div class="feature"><div class="ic">A</div><h4>Atomicity</h4><p>A transaction is either carried out completely or not at all. There is no half a transfer.</p></div>
+    <div class="feature"><div class="ic">C</div><h4>Consistency</h4><p>A transaction takes the database from one correct state to another; all rules and constraints are preserved.</p></div>
+    <div class="feature"><div class="ic">I</div><h4>Isolation</h4><p>Concurrent transactions do not see each other’s “half-finished” results.</p></div>
+    <div class="feature"><div class="ic">D</div><h4>Durability</h4><p>A COMMITted result is preserved even if the power fails, after the server restarts.</p></div>
   </div>
 
   <p>Now see atomicity with your own eyes. A shop is transferring 2 000 000 soums to a supplier (the amounts are fictitious). The transfer has two steps: <b>debiting the shop’s account</b> and <b>crediting the supplier’s account</b>. What happens if the server goes down between them?</p>
@@ -1090,7 +1090,7 @@ INSERT INTO Xodimlar VALUES (4, 'Sardor', 'Sotuvchi', -5000);
   <p>In the ANSI/SPARC architecture a database is viewed at three levels: <b>external</b> (each user sees the “view” they need: the cashier sees prices, the director sees the report), <b>conceptual</b> (the single logical structure of the whole database) and <b>internal</b> (physical storage on disk). Thanks to this separation, even if you change how data is stored on disk, applications and reports keep working unchanged: this is <b>data independence</b>.</p>
 
   <div class="w-quiz" data-title="Can you recognise the task?"><script type="application/json">
-  [{"q":"A cashier cannot open the salary table. Which function of the DBMS is this?","o":["Managing security and access rights","Backup","Data definition (DDL)","Normallashtirish"],"a":0,"e":"Rights are managed with DCL commands (GRANT/REVOKE)."},
+  [{"q":"A cashier cannot open the salary table. Which function of the DBMS is this?","o":["Managing security and access rights","Backup","Data definition (DDL)","Normalization"],"a":0,"e":"Rights are managed with DCL commands (GRANT/REVOKE)."},
    {"q":"Two buyers ordered the last item left in the warehouse in the same second; it was sold to only one. Which function is this?","o":["Concurrent access control (isolation)","Data dictionary","Export","DDL"],"a":0,"e":"Through locking, the DBMS puts the transactions in a queue."},
    {"q":"Which group does <code>ALTER TABLE Mijozlar ADD email TEXT;</code> belong to?","o":["DDL","DML","DCL","TCL"],"a":0,"e":"Changing the structure — data definition language."},
    {"q":"After the server restarted, the confirmed payments are still there. Which letter of ACID is this?","o":["D — Durability","A — Atomicity","I — Isolation","C — Consistency"],"a":0,"e":"Durability: a committed result survives even after a failure."}]
@@ -1139,13 +1139,13 @@ INSERT INTO Xodimlar VALUES (4, 'Sardor', 'Sotuvchi', -5000);
   <h2>Final test</h2>
   <div class="w-quiz" data-title="Final test for Lecture 4"><script type="application/json">
   [{"q":"A database management system (DBMS) is …","o":["software for creating, maintaining, protecting and restoring a database","the set of all tables in the database","a program that only opens Excel files","the computer’s hard disk"],"a":0,"e":"The database is the data; the DBMS is what manages them."},
-   {"q":"In one large table the customer’s phone is written in 3 places and only one was changed. What anomaly is this?","o":["Update anomaly","Deletion anomaly","Insertion anomaly","Izolyatsiya"],"a":0,"e":"If one fact is stored in several places, the problem of updating them in sync arises."},
-   {"q":"In what form is data stored in the relational model?","o":["Tables linked to each other by keys","Only a tree","JSON-hujjatlar","Key–value pairs"],"a":0,"e":"A relation is a table; a relationship is PK/FK."},
+   {"q":"In one large table the customer’s phone is written in 3 places and only one was changed. What anomaly is this?","o":["Update anomaly","Deletion anomaly","Insertion anomaly","Isolation"],"a":0,"e":"If one fact is stored in several places, the problem of updating them in sync arises."},
+   {"q":"In what form is data stored in the relational model?","o":["Tables linked to each other by keys","Only a tree","JSON documents","Key–value pairs"],"a":0,"e":"A relation is a table; a relationship is PK/FK."},
    {"q":"Which of the following is the most suitable primary key?","o":["The company’s taxpayer number","Customer name","Product price","Order date"],"a":0,"e":"The taxpayer number is unique and never changes; names, prices and dates repeat."},
-   {"q":"“One order contains many products, one product appears in many orders.” Relationship type and solution?","o":["M:N — through a junction table","1:1 — one table","1:N — FK mahsulotda","They cannot be linked"],"a":0,"e":"M:N is split into two 1:N relationships by a third table (BuyurtmaTarkibi)."},
-   {"q":"Which design stage is the ER diagram typical of?","o":["Konseptual","Physical","Ekspluatatsiya","Zaxiralash"],"a":0,"e":"The conceptual model describes entities and relationships independently of the DBMS."},
+   {"q":"“One order contains many products, one product appears in many orders.” Relationship type and solution?","o":["M:N — through a junction table","1:1 — one table","1:N — FK in the product table","They cannot be linked"],"a":0,"e":"M:N is split into two 1:N relationships by a third table (BuyurtmaTarkibi)."},
+   {"q":"Which design stage is the ER diagram typical of?","o":["Conceptual","Physical","Operation","Backup"],"a":0,"e":"The conceptual model describes entities and relationships independently of the DBMS."},
    {"q":"Which group does the command <code>GRANT SELECT ON Narxlar TO kassir;</code> belong to?","o":["DCL","DDL","DML","TCL"],"a":0,"e":"Granting and revoking rights is Data Control Language."},
-   {"q":"The server went down with a money transfer half done; on restart the change was cancelled. Which ACID property is this?","o":["Atomicity (indivisibility)","Durability","Isolation","Normallashtirish"],"a":0,"e":"Either everything or nothing."},
+   {"q":"The server went down with a money transfer half done; on restart the change was cancelled. Which ACID property is this?","o":["Atomicity (indivisibility)","Durability","Isolation","Normalization"],"a":0,"e":"Either everything or nothing."},
    {"q":"Which DBMS is widely used inside mobile apps and needs no separate server?","o":["SQLite","Oracle Database","MS SQL Server","Neo4j"],"a":0,"e":"SQLite is an embedded DBMS that works as a single file."},
    {"q":"Which model is usually chosen for bank accounts and why?","o":["Relational — for strict integrity and ACID transactions","Graph — because it is the newest","Hierarchical — because a tree is fast","Key–value — because it is simple"],"a":0,"e":"In finance, consistency and transactions come first."}]
   </script></div>
@@ -1400,7 +1400,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

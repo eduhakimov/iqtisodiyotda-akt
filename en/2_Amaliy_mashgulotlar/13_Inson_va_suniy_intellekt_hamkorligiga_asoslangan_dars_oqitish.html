@@ -662,11 +662,11 @@ code{color:var(--accent)}
    {"t":"Human–AI co-teaching","d":"A model in which the roles of teacher and AI in designing and delivering a lesson are clearly divided: AI provides speed and volume, the teacher provides goals, quality and responsibility."},
    {"t":"Lesson scenario","d":"A step-by-step lesson plan: the time, activity, leader, tools and expected result of each stage."},
    {"t":"Prompt","d":"The text of a task given to AI. A good prompt contains a role, context, task, format and constraints."},
-   {"t":"Rubrika","d":"A table of assessment criteria: it states clearly what is required for each criterion at each level."},
+   {"t":"Rubric","d":"A table of assessment criteria: it states clearly what is required for each criterion at each level."},
    {"t":"Socratic method","d":"Leading the student to their own conclusion with guiding questions instead of a ready answer. An AI tutor can be set up to work this way."},
    {"t":"Reflection","d":"The student’s own analysis at the end of a lesson of what they learned, what they did not understand and what they will do next."},
    {"t":"Fact-checking","d":"Comparing definitions, figures and sources given by AI with a reliable source (textbook, official website)."},
-   {"t":"SI deklaratsiyasi","d":"A short statement openly showing which AI tool was used in the work, at which stage and for what purpose."}
+   {"t":"AI declaration","d":"A short statement openly showing which AI tool was used in the work, at which stage and for what purpose."}
   ]
   </script></div>
 </section>
@@ -736,9 +736,9 @@ Cheklovlar: jami aynan 80 daqiqa; har bosqichda talaba faol bo‘lsin;
   <div class="callout warn"><span class="ct">An excerpt from an AI draft (it contains errors!)</span><p>1) <b>The law of demand:</b> other things being equal, when the price of a good rises, the quantity demanded also rises.<br>2) <b>The equilibrium price</b> is the price at the point where the demand and supply curves intersect.<br>3) If the absolute value of the price elasticity of demand is greater than 1 (|E| &gt; 1), demand is called <b>inelastic</b>.<br>4) The law of supply: when the price rises, producers increase the quantity supplied.</p></div>
 
   <div class="w-trials" data-title="Trial work: check the AI draft"><script type="application/json">
-  [{"t":"1-band","task":"<p>Read item 1 of the draft: “when the price rises, the quantity demanded also rises.”</p>","predict":{"q":"Is this definition correct?","o":["Correct","Wrong: if the price rises, the quantity demanded falls","Correct only for expensive goods","Correct only for services"],"a":1},"result":"Wrong: the relationship is inverse","why":"The law of demand: other things being equal, there is an <b>inverse</b> relationship between price and quantity demanded. AI wrote the error in a confident tone, which is exactly why checking is essential.","more":"Exceptions (for example, Giffen goods) are discussed separately in textbooks, but the general law is an inverse relationship."},
-   {"t":"3-band","task":"<p>Read item 3: “if |E| &gt; 1, demand is inelastic.”</p>","predict":{"q":"Which is the correct term?","o":["|E| > 1 — elastic demand","|E| > 1 — inelastic demand","|E| > 1: unit elasticity","|E| > 1 — perfectly inelastic"],"a":0},"result":"|E| &gt; 1 — elastic demand","why":"|E| &gt; 1: elastic, |E| &lt; 1: inelastic, |E| = 1: unit elasticity. AI swapped the terms."},
-   {"t":"Vaqt balansi","task":"<p>Stages in the AI plan: introduction 15, new topic 40, practice 25, group work 20, check 15, reflection 5 minutes.</p>","predict":{"q":"What is the main problem?","o":["120 minutes in total: it does not fit into 80 minutes","Reflection is unnecessary","There is not enough practice","There is no problem"],"a":0},"result":"Jami 120 daqiqa","why":"AI does not always keep to constraints. The teacher reallocates the time: for example, cuts the new topic to 20 and group work to 15 minutes."}]
+  [{"t":"Item 1","task":"<p>Read item 1 of the draft: “when the price rises, the quantity demanded also rises.”</p>","predict":{"q":"Is this definition correct?","o":["Correct","Wrong: if the price rises, the quantity demanded falls","Correct only for expensive goods","Correct only for services"],"a":1},"result":"Wrong: the relationship is inverse","why":"The law of demand: other things being equal, there is an <b>inverse</b> relationship between price and quantity demanded. AI wrote the error in a confident tone, which is exactly why checking is essential.","more":"Exceptions (for example, Giffen goods) are discussed separately in textbooks, but the general law is an inverse relationship."},
+   {"t":"Item 3","task":"<p>Read item 3: “if |E| &gt; 1, demand is inelastic.”</p>","predict":{"q":"Which is the correct term?","o":["|E| > 1 — elastic demand","|E| > 1 — inelastic demand","|E| > 1: unit elasticity","|E| > 1 — perfectly inelastic"],"a":0},"result":"|E| &gt; 1 — elastic demand","why":"|E| &gt; 1: elastic, |E| &lt; 1: inelastic, |E| = 1: unit elasticity. AI swapped the terms."},
+   {"t":"Time budget","task":"<p>Stages in the AI plan: introduction 15, new topic 40, practice 25, group work 20, check 15, reflection 5 minutes.</p>","predict":{"q":"What is the main problem?","o":["120 minutes in total: it does not fit into 80 minutes","Reflection is unnecessary","There is not enough practice","There is no problem"],"a":0},"result":"120 minutes in total","why":"AI does not always keep to constraints. The teacher reallocates the time: for example, cuts the new topic to 20 and group work to 15 minutes."}]
   </script></div>
 
   <h3>Simulator: collaborative lesson planner</h3>
@@ -852,7 +852,7 @@ Cheklovlar: jami aynan 80 daqiqa; har bosqichda talaba faol bo‘lsin;
       var st=start.map(function(p){return p.slice(1);});
       var wrap=document.createElement("div"); wrap.className="a13-wrap";
       var tb=document.createElement("table"); tb.className="a13-tb";
-      var hr=document.createElement("tr"); ["Stage","Daqiqa","Yetakchi","AI tool"].forEach(function(h){ var th=document.createElement("th"); th.textContent=h; hr.appendChild(th); }); tb.appendChild(hr);
+      var hr=document.createElement("tr"); ["Stage","Minute","Yetakchi","AI tool"].forEach(function(h){ var th=document.createElement("th"); th.textContent=h; hr.appendChild(th); }); tb.appendChild(hr);
       var mins=[]; for(var m=0;m<=40;m+=5) mins.push([m,m+" daq"]);
       PH.forEach(function(p,i){
         var tr=document.createElement("tr"), td=document.createElement("td"); td.textContent=(i+1)+". "+p[0]; tr.appendChild(td);
@@ -874,7 +874,7 @@ Cheklovlar: jami aynan 80 daqiqa; har bosqichda talaba faol bo‘lsin;
         st.forEach(function(r){ tot+=r[0]; if(r[1]==="ai"||r[1]==="h"||r[2]!=="yoq") ait+=r[0]; });
         tl.innerHTML=""; st.forEach(function(r,i){ if(!r[0]) return; var s=document.createElement("span"); s.style.width=(r[0]/Math.max(tot,80)*100)+"%"; s.style.background=COL[i]; s.textContent=r[0]; s.title=PH[i][0]; tl.appendChild(s); });
         var share=tot?Math.round(ait/tot*100):0;
-        if(tot===80){ pts+=15; } else f.push("✕ Jami vaqt "+tot+" minutes: it must be exactly 80 (−15).");
+        if(tot===80){ pts+=15; } else f.push("✕ Total time "+tot+" minutes: it must be exactly 80 (−15).");
         if(share>=20&&share<=60){ pts+=15; } else if(share<20){ pts+=5; f.push("ℹ Share of AI "+share+"%: the opportunity is underused (−10)."); } else f.push("⚠ Share of AI "+share+"%: the lesson has become screen-dependent (−15).");
         var r2=st[1]; if(r2[1]==="o"||r2[1]==="h") pts+=15; else if(r2[1]==="ai"){ pts+=3; f.push("⚠ The new topic is handed over entirely to AI: risk of errors and lost motivation (−12)."); } else { pts+=8; f.push("ℹ Students are learning the new topic entirely on their own: the teacher should guide them (−7)."); }
         var r3=st[2]; if(r3[2]==="tutor"||r3[1]==="h"||r3[1]==="ai") pts+=15; else { pts+=7; f.push("ℹ In practice, an AI tutor would allow personalisation (−8)."); }
@@ -906,7 +906,7 @@ Cheklovlar: jami aynan 80 daqiqa; har bosqichda talaba faol bo‘lsin;
   <div class="w-quiz" data-title="5 questions"><script type="application/json">
   [{"q":"Which is the most suitable task for AI in the co-teaching model?","o":["Quickly drafting graded exercises and tests","Setting the goal of the course","Giving the final grade","Reviewing appeals"],"a":0,"e":"Volume and speed belong to AI; goals, grades and appeals to the teacher."},
    {"q":"Which line gives all the components of a good prompt?","o":["Role, context, task, format, constraints","Only the topic name","The topic and the word “faster”","Only the format"],"a":0,"e":"These five make the result precise and easy to check."},
-   {"q":"What should be done if an AI draft contains a precise statistic without a source?","o":["Check it in an official source; if unconfirmed, remove it or mark it “hypothetical”","Leave it unchanged","Yaxlitlanadi","Have students memorise it"],"a":0,"e":"An unchecked figure may be a hallucination."},
+   {"q":"What should be done if an AI draft contains a precise statistic without a source?","o":["Check it in an official source; if unconfirmed, remove it or mark it “hypothetical”","Leave it unchanged","It is rounded","Have students memorise it"],"a":0,"e":"An unchecked figure may be a hallucination."},
    {"q":"What is a reasonable range for the AI share in an 80-minute co-taught lesson (by the planner’s criterion)?","o":["About 20–60%","0%","100%","More than 90%"],"a":0,"e":"Too little and an opportunity is lost; too much and live interaction disappears."},
    {"q":"If some students in a group have no device, what is the most correct solution?","o":["Plan pair work, classroom computers and a paper alternative","Excuse them from the lesson","Require independent work only with an AI tutor","Give them a low grade"],"a":0,"e":"The co-teaching model must ensure equal opportunity."}]
   </script></div>
@@ -1157,7 +1157,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

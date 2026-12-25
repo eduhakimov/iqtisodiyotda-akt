@@ -661,13 +661,13 @@ code{color:var(--accent)}
   <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
    {"t":"计算机网络","d":"通过通信信道连接、用于交换数据和共享资源的计算机与设备的集合。"},
-   {"t":"Tugun (node)","d":"接入网络的任何设备：计算机、服务器、打印机、POS终端、智能手机、路由器。"},
-   {"t":"Protokol","d":"设备之间交换数据所依据的约定规则：TCP/IP、HTTP、SMTP、DNS。"},
-   {"t":"IP-manzil","d":"设备在网络中的数字地址。IPv4形式如 <code>192.168.1.15</code>（4个数字，每个为0–255）。"},
+   {"t":"节点（node）","d":"接入网络的任何设备：计算机、服务器、打印机、POS终端、智能手机、路由器。"},
+   {"t":"协议","d":"设备之间交换数据所依据的约定规则：TCP/IP、HTTP、SMTP、DNS。"},
+   {"t":"IP 地址","d":"设备在网络中的数字地址。IPv4形式如 <code>192.168.1.15</code>（4个数字，每个为0–255）。"},
    {"t":"DNS","d":"Domain Name System——把域名（bank.uz）转换为IP地址的服务，相当于互联网的“电话簿”。"},
    {"t":"交换机（switch）","d":"在局域网内连接各设备，并把数据转发给目标设备的设备。"},
-   {"t":"Marshrutizator (router)","d":"连接不同网络并为数据包选择最佳路径的设备（例如办公网络 ↔ 互联网）。"},
-   {"t":"Topologiya","d":"网络节点与通信线路的布局方式：总线型、星型、环型、全连接（mesh）。"},
+   {"t":"路由器（router）","d":"连接不同网络并为数据包选择最佳路径的设备（例如办公网络 ↔ 互联网）。"},
+   {"t":"拓扑","d":"网络节点与通信线路的布局方式：总线型、星型、环型、全连接（mesh）。"},
    {"t":"互联网服务提供商（ISP）","d":"Internet Service Provider——为单位和居民接入互联网的公司。"},
    {"t":"带宽（bandwidth）","d":"单位时间内通过信道传输的数据量：Mbit/s、Gbit/s。1字节 = 8位！"}
   ]
@@ -771,7 +771,7 @@ code{color:var(--accent)}
   </script>
   <div class="w-trials" data-title="模拟器实验：先做预测"><script type="application/json">
   [{"t":"星型网络的心脏","task":"<p>在“星型”拓扑中点击中心的<b>交换机</b>。</p>","predict":{"q":"还有多少对节点能通信（6台计算机）？","o":["15 / 15","10 / 15","0 / 15","5 / 15"],"a":2},"result":"<b>0 / 15</b>——整个网络瘫痪。","why":"所有通路都经过交换机。因此重要的办公室会配备备用交换机或第二条连接线路。"},
-   {"t":"环网中的一处断线","task":"<p>选择“环型”，然后点击<b>一根</b>电缆。</p>","predict":{"q":"Natija?","o":["所有节点仍然连通","网络分成两半","全部断开","只有1台计算机断开"],"a":0},"result":"15 / 15——全部已连通。","why":"在环网中，每台计算机两侧都有通路。现在再断开第二根电缆——网络就会分成两半。"},
+   {"t":"环网中的一处断线","task":"<p>选择“环型”，然后点击<b>一根</b>电缆。</p>","predict":{"q":"结果是什么？","o":["所有节点仍然连通","网络分成两半","全部断开","只有1台计算机断开"],"a":0},"result":"15 / 15——全部已连通。","why":"在环网中，每台计算机两侧都有通路。现在再断开第二根电缆——网络就会分成两半。"},
    {"t":"全连接网络的代价有多大？","task":"<p>选择“全连接”，并把计算机数量增加到9台。</p>","predict":{"q":"电缆数量是多少？","o":["9","18","36","81"],"a":2},"result":"<b>36</b> = 9·8/2","why":"每对节点单独一根电缆：n(n−1)/2。100台计算机需要4950根，因此全连接只建在少数几个重要节点之间。"}]
   </script></div>
 
@@ -824,7 +824,7 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m03-pay'); if(!w) return;
-    var N=[['📱','应用',20],['📶','Wi‑Fi / 4G',115],['🌐','服务商',210],['📖','DNS',305],['🔀','Internet',400],['🖧','支付服务',495],['🏦','Protsessing + bank',600]];
+    var N=[['📱','应用',20],['📶','Wi‑Fi / 4G',115],['🌐','服务商',210],['📖','DNS',305],['🔀','Internet',400],['🖧','支付服务',495],['🏦','支付处理中心 + 银行',600]];
     var S=[
       [0,'<b>1. 应用。</b>你扫描二维码并点击“支付”。应用生成请求：金额、商户标识和你银行卡的<b>令牌</b>（不是卡号本身）。'],
       [3,'<b>2. DNS。</b>应用知道支付服务器的域名，却不知道它的IP地址。DNS服务器把域名转换为IP地址——就像在电话簿里查号码。'],
@@ -859,7 +859,7 @@ code{color:var(--accent)}
     <li><b>物联网（IoT）</b>：传感器和设备之间以及与服务器自动交换数据：仓库温度、灌溉、计量表。</li>
   </ul>
   <div class="w-match" data-title="场景与技术"><script type="application/json">
-  [["会计需要在家中安全地连接到企业服务器上的1C数据库","VPN"],["仓库冷柜的温度需要自动发送到服务器","物联网（IoT）"],["经销商需要查看自己订单的状态","Extranet"],["需要把同一办公室的12台计算机和打印机连接起来","局域网LAN（星型拓扑）"],["需要把各州的14家分行与总部连接起来","Korporativ WAN"]]
+  [["会计需要在家中安全地连接到企业服务器上的1C数据库","VPN"],["仓库冷柜的温度需要自动发送到服务器","物联网（IoT）"],["经销商需要查看自己订单的状态","Extranet"],["需要把同一办公室的12台计算机和打印机连接起来","局域网LAN（星型拓扑）"],["需要把各州的14家分行与总部连接起来","企业 WAN"]]
   </script></div>
 </section>
 
@@ -947,7 +947,7 @@ code{color:var(--accent)}
   <div class="w-quiz" data-title="互联网服务：快速测验"><script type="application/json">
   [{"q":"<b>发送</b>电子邮件使用哪种协议？","o":["SMTP","IMAP","HTTP","DNS"],"a":0,"e":"SMTP即Simple Mail Transfer Protocol；IMAP/POP3用于接收。"},
    {"q":"只在lex.uz网站上搜索“电子商务”，应使用哪个查询语句？","o":["<code>elektron tijorat site:lex.uz</code>","<code>elektron tijorat filetype:lex.uz</code>","<code>\"lex.uz\" -elektron</code>","<code>elektron OR lex.uz</code>"],"a":0,"e":"site: 运算符把搜索限定在一个网站内。"},
-   {"q":"链接 <code>https://example.uz@203.0.113.7/pay</code> 实际指向哪里？","o":["203.0.113.7 manzilidagi serverga","example.uz saytiga","哪里也到不了——这是错误","Bank ilovasiga"],"a":0,"e":"“@”之前的部分被当作用户名；真正的主机是“@”之后的部分。"}]
+   {"q":"链接 <code>https://example.uz@203.0.113.7/pay</code> 实际指向哪里？","o":["地址为 203.0.113.7 的服务器","example.uz 网站","哪里也到不了——这是错误","发送到银行应用"],"a":0,"e":"“@”之前的部分被当作用户名；真正的主机是“@”之后的部分。"}]
   </script></div>
 </section>
 
@@ -992,9 +992,9 @@ code{color:var(--accent)}
    {"q":"用全连接（mesh）拓扑连接8台计算机需要多少根电缆？","o":["28","8","16","64"],"a":0,"e":"n(n−1)/2 = 8·7/2 = 28."},
    {"q":"哪种服务把域名转换为IP地址？","o":["DNS","SMTP","FTP","VPN"],"a":0,"e":"Domain Name System。"},
    {"q":"员工要在家中安全地接入企业网络，应使用什么？","o":["VPN","FTP","Bluetooth","POP3"],"a":0,"e":"VPN建立加密隧道。"},
-   {"q":"企业网络中部分向供应商开放的部分是……","o":["Extranet","Intranet","Internet","PAN"],"a":0,"e":"外联网（extranet）是为外部合作伙伴提供的受控访问。"},
+   {"q":"企业网络中部分向供应商开放的部分是……","o":["Extranet","Intranet","互联网","PAN"],"a":0,"e":"外联网（extranet）是为外部合作伙伴提供的受控访问。"},
    {"q":"在100 Mbit/s的速度下，理想状态下下载一个50 MB的文件大约需要几秒？","o":["4 s","0,5 s","50 s","8 s"],"a":0,"e":"50 MB × 8 = 400 Mbit; 400 / 100 = 4 s."},
-   {"q":"在TCP/IP模型中，IP协议位于哪一层？","o":["网络层（internet层）","应用层","Transport qatlami","物理层"],"a":0,"e":"IP负责寻址和路由。"},
+   {"q":"在TCP/IP模型中，IP协议位于哪一层？","o":["网络层（internet层）","应用层","传输层","物理层"],"a":0,"e":"IP负责寻址和路由。"},
    {"q":"链接 <code>http://bank.uz.karta-tasdiq.example/login</code> 的主域名是哪个？","o":["karta-tasdiq.example","bank.uz","bank.uz.karta-tasdiq","login"],"a":0,"e":"主域名是最后两段。这里的“bank.uz”只是一个子域名。"}]
   </script></div>
 </section>
@@ -1240,7 +1240,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

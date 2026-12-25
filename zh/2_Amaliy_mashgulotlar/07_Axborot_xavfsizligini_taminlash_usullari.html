@@ -660,7 +660,7 @@ code{color:var(--accent)}
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
    {"t":"社会工程学攻击","d":"“攻破”的不是设备而是人：利用信任、恐惧、贪心或匆忙来套取信息。"},
-   {"t":"Smishing / vishing","d":"短信钓鱼（smishing）和电话钓鱼（vishing，“银行员工”来电）。"},
+   {"t":"短信钓鱼 / 语音钓鱼（Smishing / vishing）","d":"短信钓鱼（smishing）和电话钓鱼（vishing，“银行员工”来电）。"},
    {"t":"领域","d":"网址的主体部分。在 <code>pay.example.uz/kirish</code> 中域名是 <code>example.uz</code>。它要从右往左读。"},
    {"t":"访问权限矩阵","d":"一张表格：行是岗位，列是资源，单元格表示是否有权限。"},
    {"t":"职责分离","d":"把重要操作分给两个人：一人编制付款，另一人审批。任何人都不能自己编制又自己审批。"},
@@ -738,7 +738,7 @@ code{color:var(--accent)}
     var w=document.getElementById('a07-ph'); if(!w) return;
     var M=[
       {f:["SMS","+998 9X XXX XX XX"],t:"恭喜！您在“年度顾客”活动中赢得 5,000,000 苏姆。领奖请发送卡号、有效期和短信验证码：<u>t.me/yutuq_bonus_uz</u>",p:1,r:["意外“中奖”——好得不像真的","索要银行卡信息和短信验证码","私人号码和陌生的 Telegram 频道"]},
-      {f:["SMS","Bank alfa-nomi"],t:"卡 *4417：消费 85,000 苏姆，“KAFE NAVRO‘Z”。余额：1,240,300 苏姆。",p:0,r:["不索要任何东西，没有链接","关于你本人消费的常规通知","有疑问就到官方应用中查看记录"]},
+      {f:["SMS","银行的短信发送者名称"],t:"卡 *4417：消费 85,000 苏姆，“KAFE NAVRO‘Z”。余额：1,240,300 苏姆。",p:0,r:["不索要任何东西，没有链接","关于你本人消费的常规通知","有疑问就到官方应用中查看记录"]},
       {f:["E-pochta","buxgalteriya@savdo-p1us.uz"],t:"您好！经理要求今天紧急给供应商转账 4800万苏姆。新的收款信息见附件。请不要打电话，我在开会。",p:1,r:["域名“savdo-p<b>1</b>us”——用“1”代替“l”（仿冒域名）","紧急、大额、新收款信息","“不要打电话”——逃避核实（冒充领导诈骗）"]},
       {f:["E-pochta","noreply@my.gov.uz"],t:"您的申请 №… 已审核完毕。可在个人账户中查看结果。请自行登录门户：my.gov.uz",p:0,r:["不索要任何信息或验证码","无需点击链接——你自己登录门户","如果你确实提交过申请，这就是意料之中的消息"]},
       {f:["Telegram","@Uzum_Support_Official24"],t:"尊敬的商家！您的店铺因违规即将关闭。申诉请安装应用：<u>Uzum_Seller_Update.apk</u>",p:1,r:["官方客服不会用个人 Telegram 账号发送 .apk","恐吓：“您的店铺即将关闭”","来路不明的 .apk 可能是恶意程序（木马）"]},
@@ -749,12 +749,12 @@ code{color:var(--accent)}
       {f:["E-pochta","invoice@xizmat-cloud.com"],t:"尊敬的客户，附件为月度订阅发票：<u>Hisob_faktura_noyabr.pdf.exe</u>。请启用宏后打开。",p:1,r:["双重扩展名：.pdf<b>.exe</b>——是程序，不是文档","“启用宏”是让恶意代码运行的经典手法","你订过这项服务吗？发票来得意外"]}
     ];
     var i=0, got=0, ans=[], fr=w.querySelector('.a07-from'), tx=w.querySelector('.a07-txt'), ex=w.querySelector('.a07-ex'), nx=w.querySelector('.a07-nx'), bs=w.querySelectorAll('.a07-bs button'), sc=w.querySelector('.a07-sc'), pr=w.querySelector('.a07-prog i');
-    function show(){ pr.style.width=(i/M.length*100)+'%'; sc.textContent='Ball: '+got+' / '+M.length; ex.className='a07-ex';
+    function show(){ pr.style.width=(i/M.length*100)+'%'; sc.textContent='得分： '+got+' / '+M.length; ex.className='a07-ex';
       if(i>=M.length){ fr.innerHTML='<span>本班结束</span>'; tx.innerHTML='结果：<b>'+got+' / '+M.length+'</b> — '+(got>=9?'🏆 安全冠军！':got>=7?'👍 识别力不错，但哪怕一个失误也可能让企业付出高昂代价。':'⚠ 请重读“钓鱼的 7 个特征”，然后再试一次。'); nx.disabled=true; for(var k=0;k<bs.length;k++) bs[k].disabled=true; return; }
       var m=M[i]; fr.innerHTML='<span>'+(i+1)+'/'+M.length+'</span><span>'+m.f[0]+'</span><span>'+m.f[1]+'</span>'; tx.innerHTML=m.t; nx.disabled=true; for(var k2=0;k2<bs.length;k2++) bs[k2].disabled=false; }
     for(var k=0;k<bs.length;k++) bs[k].addEventListener('click',function(){ var m=M[i]; if(!m||ans[i]!=null) return; var ok=+this.dataset.v===m.p; ans[i]=ok; if(ok) got++;
-      ex.className='a07-ex '+(ok?'ok':'no'); ex.innerHTML=(ok?'✅ <b>正确！</b> ':'❌ <b>错误。</b> ')+'Bu xabar — <b>'+(m.p?'firibgarlik':'xavfsiz')+'</b>.<ul>'+m.r.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';
-      for(var j=0;j<bs.length;j++) bs[j].disabled=true; nx.disabled=false; sc.textContent='Ball: '+got+' / '+M.length; });
+      ex.className='a07-ex '+(ok?'ok':'no'); ex.innerHTML=(ok?'✅ <b>正确！</b> ':'❌ <b>错误。</b> ')+'这条消息是 <b>'+(m.p?'firibgarlik':'xavfsiz')+'</b>.<ul>'+m.r.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';
+      for(var j=0;j<bs.length;j++) bs[j].disabled=true; nx.disabled=false; sc.textContent='得分： '+got+' / '+M.length; });
     nx.addEventListener('click',function(){ i++; show(); });
     w.querySelector('.a07-rs').addEventListener('click',function(){ i=0; got=0; ans=[]; show(); });
     show();
@@ -840,7 +840,7 @@ else:
   <div class="w-trials" data-title="链接与信息判断"><script type="application/json">
   [{"t":"域名要从右往左读","task":"<p>链接：<code>https://bank.uz.kartani-tasdiqlash.com/login</code></p>","predict":{"q":"这个链接属于哪个域名？","o":["bank.uz","kartani-tasdiqlash.com","login","uz"],"a":1},"result":"<code>kartani-tasdiqlash.com</code>","why":"域名是 <code>/</code> 之前部分的<b>最后两段</b>：<code>kartani-tasdiqlash.com</code>。这里的“bank.uz”只是子域名，任何人都能这样写。","more":"规则：从第一个 <code>/</code> 开始，从右往左读网址。"},
    {"t":"锁形图标","task":"<p>一个假冒的“缴税”网站在浏览器中打开时带有小锁图标（HTTPS）。</p>","predict":{"q":"这表示什么？","o":["网站是官方的","只说明与网站的连接经过加密","网站已通过病毒检测","已获得政府认证"],"a":1},"result":"只是连接被加密","why":"HTTPS 的意思是“没人能偷听你们的通话”，但不保证“你在和谁通话”。骗子同样能申请免费证书。","more":"是否可信，要看域名和官方渠道（例如银行应用）。"},
-   {"t":"Fayl kengaytmasi","task":"<p>邮件附件是 <code>Shartnoma_2026.docx.exe</code> 文件，图标看起来像 Word 文档。</p>","predict":{"q":"打开它会发生什么？","o":["打开一个 Word 文档","启动一个程序","什么都没有","文件被删除"],"a":1},"result":"启动一个程序（.exe）","why":"文件类型由<b>最后一个</b>扩展名决定。图标可以随意更换——这是传播木马的老手法。","more":"请在 Windows 中开启“显示文件扩展名”。"},
+   {"t":"文件扩展名","task":"<p>邮件附件是 <code>Shartnoma_2026.docx.exe</code> 文件，图标看起来像 Word 文档。</p>","predict":{"q":"打开它会发生什么？","o":["打开一个 Word 文档","启动一个程序","什么都没有","文件被删除"],"a":1},"result":"启动一个程序（.exe）","why":"文件类型由<b>最后一个</b>扩展名决定。图标可以随意更换——这是传播木马的老手法。","more":"请在 Windows 中开启“显示文件扩展名”。"},
    {"t":"冒充领导的邮件","task":"<p>来自经理邮箱：“现在就把 2000万苏姆转到新账户，我在开会，别打电话。”</p>","predict":{"q":"会计应该怎么做？","o":["立刻转账——这是经理的指示","回复邮件请求确认","通过其他渠道（电话、当面）请经理确认","删除邮件"],"a":2},"result":"通过其他渠道核实","why":"如果邮箱被盗，回信会直接发给骗子本人。涉及钱款的异常要求，要通过<b>独立渠道</b>核实。","more":"这种手法英文称为“Business Email Compromise”（BEC，商业邮件诈骗）。"}]
   </script></div>
 </section>
@@ -872,7 +872,7 @@ if len(p) < 12:
     print("Rad: kamida 12 belgi")
 # davom ettiring: elif ... raqam, katta harf, kichik harf; else ...
   </script>
-  <script type="application/json" class="testlar">[{"in":"Aziz2007","out":"Rad: kamida 12 belgi","nom":"qisqa"},{"in":"SavdoPlusFirma","out":"Rad: raqam yo‘q","nom":"raqamsiz"},{"in":"savdoplus2026x","out":"Rad: katta harf yo‘q","nom":"katta harfsiz"},{"in":"SAVDOPLUS2026","out":"Rad: kichik harf yo‘q","nom":"kichik harfsiz"},{"in":"Savdo-Plus2026","out":"Qabul qilindi","nom":"to‘g‘ri parol"},{"in":"Andijon20260","out":"Qabul qilindi","nom":"aynan 12 belgi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"Aziz2007","out":"Rad: kamida 12 belgi","nom":"过短"},{"in":"SavdoPlusFirma","out":"Rad: raqam yo‘q","nom":"没有数字"},{"in":"savdoplus2026x","out":"Rad: katta harf yo‘q","nom":"没有大写字母"},{"in":"SAVDOPLUS2026","out":"Rad: kichik harf yo‘q","nom":"没有小写字母"},{"in":"Savdo-Plus2026","out":"Qabul qilindi","nom":"正确的密码"},{"in":"Andijon20260","out":"Qabul qilindi","nom":"恰好 12 个字符"}]</script>
   <script type="text/plain" class="yechim">
 p = input()
 if len(p) < 12:
@@ -898,7 +898,7 @@ for c in s:
     natija += c
 print(natija)
   </script>
-  <script type="application/json" class="testlar">[{"in":"WRORY 500000 VRP\n3","out":"TOLOV 500000 SOM","nom":"k = 3"},{"in":"KLVRELJD\n3","out":"HISOBIGA","nom":"bitta so‘z"},{"in":"BCD\n1","out":"ABC","nom":"k = 1"},{"in":"CDB\n2","out":"ABZ","nom":"alifbo boshidan oxiriga o‘tish"},{"in":"ZRUOG 2026\n13","out":"MEHBT 2026","nom":"k = 13"}]</script>
+  <script type="application/json" class="testlar">[{"in":"WRORY 500000 VRP\n3","out":"TOLOV 500000 SOM","nom":"k = 3"},{"in":"KLVRELJD\n3","out":"HISOBIGA","nom":"其实是同一个单词"},{"in":"BCD\n1","out":"ABC","nom":"k = 1"},{"in":"CDB\n2","out":"ABZ","nom":"从字母表末尾绕回开头"},{"in":"ZRUOG 2026\n13","out":"MEHBT 2026","nom":"k = 13"}]</script>
   <script type="text/plain" class="yechim">
 s = input()
 k = int(input())
@@ -923,7 +923,7 @@ for _ in range(n):
     # shartni yozing va kerak bo‘lsa shubhali.append(t_id)
 # natijani chiqaring
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\nT1 250000 14\nT2 7000000 11\nT3 90000 3\nT4 5000000 9","out":"T2 T3","nom":"namuna"},{"in":"2\nA 100 12\nB 4999999 23","out":"Shubhali to‘lov yo‘q","nom":"hammasi toza"},{"in":"3\nX1 10 0\nX2 10 5\nX3 10 6","out":"X1 X2","nom":"tungi chegara 0–5"},{"in":"1\nK 5000001 18","out":"K","nom":"summa chegarasi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\nT1 250000 14\nT2 7000000 11\nT3 90000 3\nT4 5000000 9","out":"T2 T3","nom":"示例"},{"in":"2\nA 100 12\nB 4999999 23","out":"Shubhali to‘lov yo‘q","nom":"全部正常"},{"in":"3\nX1 10 0\nX2 10 5\nX3 10 6","out":"X1 X2","nom":"夜间时段 0–5"},{"in":"1\nK 5000001 18","out":"K","nom":"金额阈值"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 shubhali = []
@@ -941,7 +941,7 @@ else:
 
   <div class="w-quiz" data-title="7. 依据风险矩阵作决策"><script type="application/json">
   [{"q":"风险 A：可能性 4，影响 2。风险 B：可能性 2，影响 5。哪个更高？","o":["B (10 ball)","A (8 ball)","相等","无法确定"],"a":0,"e":"A = 4 × 2 = 8, B = 2 × 5 = 10."},
-   {"q":"企业把火灾风险交给了保险公司。这属于哪种风险管理方式？","o":["转移","降低","Qochish","接受"],"a":0,"e":"财务后果转移给了另一方（保险公司）。"},
+   {"q":"企业把火灾风险交给了保险公司。这属于哪种风险管理方式？","o":["转移","降低","回避","接受"],"a":0,"e":"财务后果转移给了另一方（保险公司）。"},
    {"q":"风险分值 2（可能性 1、影响 2），防护成本很高。合理的决定是？","o":["有意识地接受风险","把全部预算花在这项风险上","关闭企业","什么都不记录"],"a":0,"e":"如果防范小风险的成本超过损失，接受它在经济上是合理的——但决定要记录在案。"}]
   </script></div>
 </section>
@@ -979,7 +979,7 @@ if summa > 5000000 and 0 <= soat <= 5:
 else
     print("Toza")
   </script>
-  <script type="application/json" class="testlar">[{"in":"7000000\n14","out":"Shubhali","nom":"katta summa kunduzi"},{"in":"100000\n3","out":"Shubhali","nom":"kichik summa tunda"},{"in":"100000\n12","out":"Toza"},{"in":"5000000\n6","out":"Toza","nom":"chegaralar"}]</script>
+  <script type="application/json" class="testlar">[{"in":"7000000\n14","out":"Shubhali","nom":"白天大额"},{"in":"100000\n3","out":"Shubhali","nom":"夜间小额"},{"in":"100000\n12","out":"Toza"},{"in":"5000000\n6","out":"Toza","nom":"边界值"}]</script>
   <script type="text/plain" class="yechim">
 summa = int(input())
 soat = int(input())
@@ -1015,7 +1015,7 @@ for _ in range(n):
     # ...
 print("Jami shubhali:", jami)
     </script>
-    <script type="application/json" class="testlar">[{"in":"5\nT1 Aziz 200000 13\nT2 Aziz 300000 15\nT3 Aziz 2000000 2\nT4 Malika 1500000 4\nT5 Malika 400000 12","out":"T3: odatdan 3 baravar ko‘p, tungi yirik to‘lov\nT4: tungi yirik to‘lov\nJami shubhali: 2","nom":"namuna"},{"in":"3\nA1 Bobur 100000 10\nA2 Bobur 300000 11\nA3 Bobur 300001 12","out":"Jami shubhali: 0","nom":"aynan 3 baravar — shubhali emas"},{"in":"4\nB1 Dilnoza 100000 10\nB2 Dilnoza 100000 11\nB3 Dilnoza 300001 12\nB4 Sardor 1000000 3","out":"B3: odatdan 3 baravar ko‘p\nJami shubhali: 1","nom":"chegaralar"},{"in":"2\nC1 Olim 5000000 1\nC2 Olim 900000 23","out":"C1: tungi yirik to‘lov\nJami shubhali: 1","nom":"birinchi to‘lovda tarix yo‘q"}]</script>
+    <script type="application/json" class="testlar">[{"in":"5\nT1 Aziz 200000 13\nT2 Aziz 300000 15\nT3 Aziz 2000000 2\nT4 Malika 1500000 4\nT5 Malika 400000 12","out":"T3: odatdan 3 baravar ko‘p, tungi yirik to‘lov\nT4: tungi yirik to‘lov\nJami shubhali: 2","nom":"示例"},{"in":"3\nA1 Bobur 100000 10\nA2 Bobur 300000 11\nA3 Bobur 300001 12","out":"Jami shubhali: 0","nom":"恰好 3 倍——不算可疑"},{"in":"4\nB1 Dilnoza 100000 10\nB2 Dilnoza 100000 11\nB3 Dilnoza 300001 12\nB4 Sardor 1000000 3","out":"B3: odatdan 3 baravar ko‘p\nJami shubhali: 1","nom":"边界值"},{"in":"2\nC1 Olim 5000000 1\nC2 Olim 900000 23","out":"C1: tungi yirik to‘lov\nJami shubhali: 1","nom":"首笔支付没有历史记录"}]</script>
     <script type="text/plain" class="yechim">
 n = int(input())
 tarix = {}
@@ -1295,7 +1295,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

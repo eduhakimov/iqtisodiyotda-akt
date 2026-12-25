@@ -668,7 +668,7 @@ code{color:var(--accent)}
    {"t":"Pre-training","d":"The stage of training a model on an enormous text collection with the task “predict the next token”. It needs no labelling."},
    {"t":"Transformer","d":"A neural network architecture proposed in 2017. At its centre is the “attention” mechanism. Almost all modern LLMs are based on it."},
    {"t":"Prompt","d":"The text of an instruction or question given to the model. The quality of the answer depends largely on how precise the prompt is."},
-   {"t":"Gallyutsinatsiya","d":"A model producing wrong or made-up information in a confident tone (for example, a non-existent article of a law)."},
+   {"t":"Hallucination","d":"A model producing wrong or made-up information in a confident tone (for example, a non-existent article of a law)."},
    {"t":"RAG","d":"Retrieval-Augmented Generation — before writing an answer, the model retrieves the needed passages from a base of trusted documents and relies on them."}
   ]
   </script></div>
@@ -758,10 +758,10 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m10-nt'); if(!w) return;
     var D=[
-      {ctx:'The Central Bank’s key rate',c:[[' was left unchanged',3.1],[' pasaytirdi',2.5],[' oshirdi',2.3],[' was reviewed',1.4],[' cancelled',-0.6],[' bought',-1.8],[' banan',-3.5]],
-       nxt:{' was left unchanged':[[' .',3],[', because',2.4],[' and inflation',1.2],[' 🎉',-1.5]],' pasaytirdi':[[' .',2.8],[', bu kreditlarni',2.2],[' va',1.5],[' osmonga',-2.2]],' oshirdi':[[' .',2.8],[', inflyatsiyani',2.3],[' va',1.4],[' sang a song',-2.5]]}},
-      {ctx:'Compared with last month, the shop’s sales',c:[[' oshdi',3.0],[' kamaydi',2.6],[' remained stable',1.8],[' doubled',0.4],[' flew away',-1.9],[' mushuk',-3.6]],
-       nxt:{' oshdi':[[' .',2.9],[', asosan',2.4],[' and profit',1.6],[' tushdi',-2.6]],' kamaydi':[[' .',2.9],[', the reason',2.5],[' va',1.4],[' oshdi',-2.4]]}},
+      {ctx:'The Central Bank’s key rate',c:[[' was left unchanged',3.1],[' lowered',2.5],[' raised',2.3],[' was reviewed',1.4],[' cancelled',-0.6],[' bought',-1.8],[' banan',-3.5]],
+       nxt:{' was left unchanged':[[' .',3],[', because',2.4],[' and inflation',1.2],[' 🎉',-1.5]],' pasaytirdi':[[' .',2.8],[', which makes loans',2.2],[' va',1.5],[' osmonga',-2.2]],' oshirdi':[[' .',2.8],[', which makes inflation',2.3],[' va',1.4],[' sang a song',-2.5]]}},
+      {ctx:'Compared with last month, the shop’s sales',c:[[' increased',3.0],[' decreased',2.6],[' remained stable',1.8],[' doubled',0.4],[' flew away',-1.9],[' mushuk',-3.6]],
+       nxt:{' oshdi':[[' .',2.9],[', mainly',2.4],[' and profit',1.6],[' fell',-2.6]],' kamaydi':[[' .',2.9],[', the reason',2.5],[' va',1.4],[' increased',-2.4]]}},
       {ctx:'Reply to customer: Dear customer, your application',c:[[' was accepted',3.3],[' is being reviewed',2.7],[' was rejected',1.2],[' done',1.6],[' has got lost',-1.2],[' very funny',-2.8]],
        nxt:{' was accepted':[[' .',2.8],[' and 3 working days',2.3],[', thank you',1.9],[' but we don’t know',-1.8]],' is being reviewed':[[' .',2.8],[', about the result',2.4],[' va',1.2],[' perhaps',-0.8]]}}
     ];
@@ -781,7 +781,7 @@ code{color:var(--accent)}
     function pick(i){
       var tok=cand[i][0], pr=soft(cand,parseFloat(sl.value))[i]; last=i; added.push(tok);
       var weird=cand[i][1]<0;
-      note.innerHTML='Tanlandi: <b>'+esc(tok)+'</b> (ehtimoli '+(pr*100).toFixed(1)+'%). '+(weird?'⚠ This is an illogical continuation. At a high temperature the model starts choosing low-probability tokens too: the text is “creative” but unreliable.':'The model chose the probable continuation.');
+      note.innerHTML='Selected: <b>'+esc(tok)+'</b> (probability '+(pr*100).toFixed(1)+'%). '+(weird?'⚠ This is an illogical continuation. At a high temperature the model starts choosing low-probability tokens too: the text is “creative” but unreliable.':'The model chose the probable continuation.');
       var n=cur.nxt&&added.length===1?cur.nxt[tok]:null; cand=n||null; if(!n) last=-1; else last=-1; draw();
     }
     w.querySelector('.m10-samp').addEventListener('click',function(){if(!cand)return;var p=soft(cand,parseFloat(sl.value)),r=Math.random(),a=0;for(var i=0;i<p.length;i++){a+=p[i];if(r<=a){pick(i);return;}}pick(p.length-1);});
@@ -883,7 +883,7 @@ code{color:var(--accent)}
   </div>
 
   <div class="w-match" data-title="Achievement and economic application" data-desc="Match each technological achievement with the example that suits it best."><script type="application/json">
-  [["Few-shot (in-context learning)","Categorising 200 expenses on the basis of 3 examples"],["RAG","A chatbot answers by quoting an internal tariff document"],["Multimodallik","Copying amounts from a photo of a receipt into a spreadsheet"],["Agent + tools","Fetching data from a database and preparing a report and chart"],["Open-weight model","A bank runs the model on its own server with confidential data"]]
+  [["Few-shot (in-context learning)","Categorising 200 expenses on the basis of 3 examples"],["RAG","A chatbot answers by quoting an internal tariff document"],["Multimodality","Copying amounts from a photo of a receipt into a spreadsheet"],["Agent + tools","Fetching data from a database and preparing a report and chart"],["Open-weight model","A bank runs the model on its own server with confidential data"]]
   </script></div>
 
   <h3>The prompt is the key skill for working with a large model</h3>
@@ -915,7 +915,7 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m10-pr'); if(!w) return;
     var O=[
-      {k:'rol',b:'Rol',t:'You are an experienced financial analyst.',p:12,f:'A role is given — the model picks the right style and terminology.'},
+      {k:'rol',b:'Role',t:'You are an experienced financial analyst.',p:12,f:'A role is given — the model picks the right style and terminology.'},
       {k:'vaz',b:'Task',t:'Write a brief summary for the director based on the October sales table below.',p:20,f:'The task is clear — it is obvious what has to be done.'},
       {k:'kon',b:'Context',t:'Table: [product, quantity, price, revenue, last month’s revenue] — 12 rows (attached below).',p:18,f:'The data are given — the model does not guess but relies on the table.'},
       {k:'aud',b:'Audience',t:'The director is not an economist and has little time: write in plain language.',p:8,f:'The audience is specified — the language complexity adapts.'},
@@ -945,7 +945,7 @@ code{color:var(--accent)}
 
   <div class="w-trials" data-title="Predict: how will the model answer?"><script type="application/json">
   [{"t":"A non-existent article","task":"<p>The user asks: “What is Article 999 of the Tax Code about? Answer briefly.” The model is not connected to the Internet and has not been given the text of the code.</p>","predict":{"q":"What is the biggest risk?","o":["The model will definitely say “I don’t know”","The model may write made-up content in a confident tone","The model returns an error code","The model downloads the code’s text from the Internet"],"a":1},"result":"The risk of hallucination is high.","why":"The model writes the “next probable token”. Since there is a lot of text on tax, it may invent a “convincing” article. Modern models often answer cautiously, but there is no guarantee.","more":"The right way: take the official text from lex.uz, add it to the prompt (the RAG idea) and compare the answer with the source."},
-   {"t":"Adding examples","task":"<p>Prompt: «Xarajatni toifala: <i>Benzin 300 000 → Transport; Ijara 5 mln → Bino</i>. Endi: <i>Internet 250 000 → ?</i>»</p>","predict":{"q":"Which method is this?","o":["Zero-shot","Few-shot (in-context learning)","Fine-tuning","RLHF"],"a":1},"result":"Few-shot — learning from examples in the prompt.","why":"The model was not retrained; it understood the format just from the 2 examples in the prompt and suggests a category such as “Aloqa xizmatlari” (communication services).","more":"The higher the quality and variety of the examples, the more stable the result."},
+   {"t":"Adding examples","task":"<p>Prompt: “Categorize the expense: <i>Benzin 300 000 → Transport; Ijara 5 mln → Bino</i>. Now: <i>Internet 250 000 → ?</i>”</p>","predict":{"q":"Which method is this?","o":["Zero-shot","Few-shot (in-context learning)","Fine-tuning","RLHF"],"a":1},"result":"Few-shot — learning from examples in the prompt.","why":"The model was not retrained; it understood the format just from the 2 examples in the prompt and suggests a category such as “Aloqa xizmatlari” (communication services).","more":"The higher the quality and variety of the examples, the more stable the result."},
    {"t":"The latest exchange rate","task":"<p>Request: “What is today’s dollar rate?” The model is not connected to a search tool.</p>","predict":{"q":"Which approach is correct?","o":["The model knows today’s rate exactly","The model may guess from old training-period data — the official source must be checked","The model calculates the rate itself","The model always answers correctly because it is large"],"a":1},"result":"The rate must be taken from an official source (the Central Bank’s website).","why":"The model’s knowledge is “frozen” at the training date. Real-time data need a tool (search, API) or an official source.","more":"This is the practical consequence of the “frozen knowledge” property."}]
   </script></div>
 
@@ -1001,7 +1001,7 @@ code{color:var(--accent)}
    {"q":"Which mechanism is at the centre of the Transformer architecture?","o":["Attention","Decision tree","Sorting algorithm","Expert rules"],"a":0,"e":"Attention computes, for each token, the importance of the other tokens."},
    {"q":"In which year was the Transformer proposed?","o":["2017","2012","2020","2022"],"a":0,"e":"The paper “Attention Is All You Need”, 2017."},
    {"q":"What is meant by a “foundation model”?","o":["A model pre-trained on broad data and adapted to many tasks","A small model trained for one task only","The main table of a database","A computer’s operating system"],"a":0,"e":"One foundation — many “buildings” (applications)."},
-   {"q":"What is it called to add 3 examples to a prompt to teach the model a format?","o":["Few-shot (in-context learning)","Pre-training","Kvantlash","Distillyatsiya"],"a":0,"e":"The model’s weights do not change."},
+   {"q":"What is it called to add 3 examples to a prompt to teach the model a format?","o":["Few-shot (in-context learning)","Pre-training","Quantization","Distillyatsiya"],"a":0,"e":"The model’s weights do not change."},
    {"q":"What does RLHF mean?","o":["Reinforcement learning from human feedback","High-resolution image processing","A method of encrypting data","Database replication"],"a":0,"e":"Reinforcement Learning from Human Feedback — improving the model’s answers using human ratings."},
    {"q":"Which technology suits a bank chatbot that must answer from an internal tariff document and cite the source?","o":["RAG","High temperature","Zero-shot only","Deleting the model"],"a":0,"e":"Retrieval-augmented generation reduces hallucination."},
    {"q":"What happens if the temperature is raised?","o":["Low-probability tokens are chosen more often too, the answer is more varied and less reliable","The model works faster","The answer is always the same","The model connects to the Internet"],"a":0,"e":"A high temperature “flattens” the distribution."},
@@ -1256,7 +1256,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Key terms','Click a card to see its definition');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>click — definition</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' opened';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Expand all'), b=el('button','btn sm','Collapse all'), s=el('button','btn sm','↻ Shuffle'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

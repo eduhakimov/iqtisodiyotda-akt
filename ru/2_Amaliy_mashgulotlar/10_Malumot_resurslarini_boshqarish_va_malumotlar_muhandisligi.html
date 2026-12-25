@@ -747,7 +747,7 @@ code{color:var(--accent)}
       #a10-cl .a10-kpi{margin-top:8px;padding:10px 14px;border-radius:12px;border:1px dashed var(--accent);font-weight:600}
     </style>
     <h4 style="margin-top:0">🧹 Дашборд очистки данных — «Vodiy Savdo», 15 октября</h4>
-    <div class="table-wrap"><table class="a10-t"><thead><tr><th>#</th><th>chek</th><th>регион</th><th>товар</th><th>количество</th><th>narx</th><th>сумма</th></tr></thead><tbody class="a10-b"></tbody></table></div>
+    <div class="table-wrap"><table class="a10-t"><thead><tr><th>#</th><th>чек</th><th>регион</th><th>товар</th><th>количество</th><th>narx</th><th>сумма</th></tr></thead><tbody class="a10-b"></tbody></table></div>
     <div class="a10-btn">
       <button class="btn sm a10-a" data-a="std" type="button">1. Стандартизировать названия регионов</button>
       <button class="btn sm a10-a" data-a="dup" type="button">2. Удалить дубликаты</button>
@@ -762,7 +762,7 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a10-cl'); if(!w) return;
-    var RAW=[[1001,'Andijon','Shakar 1 kg',20,14000],[1002,'ANDIJON','Un 2 kg',10,22000],[1003,'Namangan','Yog‘ 1 l',15,26000],[1002,' andijon','Un 2 kg',10,22000],[1004,'Фергана','Choy 100 g',30,9000],[1005,'namangan ','Guruch 1 kg',25,null],[1006,'Andijon','Shakar 1 kg',-4,14000],[1007,'Фергана','Un 2 kg',12,22000],[1004,'farg‘ona','Choy 100 g',30,9000],[1008,'Namangan','Makaron',40,8000],[1009,'Andijon','Yog‘ 1 l',0,26000],[1010,'Andijon','Guruch 1 kg',18,17000]];
+    var RAW=[[1001,'Andijon','Сахар 1 кг',20,14000],[1002,'ANDIJON','Un 2 kg',10,22000],[1003,'Namangan','Yog‘ 1 l',15,26000],[1002,' andijon','Un 2 kg',10,22000],[1004,'Фергана','Choy 100 g',30,9000],[1005,'namangan ','Guruch 1 kg',25,null],[1006,'Andijon','Сахар 1 кг',-4,14000],[1007,'Фергана','Un 2 kg',12,22000],[1004,'farg‘ona','Choy 100 g',30,9000],[1008,'Namangan','Makaron',40,8000],[1009,'Andijon','Yog‘ 1 l',0,26000],[1010,'Andijon','Guruch 1 kg',18,17000]];
     var rows,done,log,base;
     var tb=w.querySelector('.a10-b'),kp=w.querySelector('.a10-k'),kpi=w.querySelector('.a10-kpi'),lg=w.querySelector('.a10-log');
     function cap(s){s=s.trim().toLowerCase();return s.charAt(0).toUpperCase()+s.slice(1);}
@@ -776,7 +776,7 @@ code{color:var(--accent)}
       var M=[['Полнота',n?1-nul/n:1,nul+' пуст. цен'],['Yagonalik',n?1-dup/n:1,dup+' дубл.'],['Izchillik',regs<=3?1:3/regs,regs+' вар. написания регионов (должно быть 3)'],['Yaroqlilik',n?1-neg/n:1,neg+' недоп. знач. количества']];
       kp.innerHTML=M.map(function(m){var p=Math.round(m[1]*100),c=p>=99?'var(--ok)':p>=80?'var(--warn)':'var(--bad)';return '<div>'+m[0]+'<b style="color:'+c+'">'+p+'%</b><span style="color:var(--text-2)">'+m[2]+'</span><div class="a10-bar"><span style="width:'+p+'%;background:'+c+'"></span></div></div>';}).join('');
       var s=sum(rows);var regSum={};rows.forEach(function(r){if(r[3]>0&&r[4]){var k=r[1];regSum[k]=(regSum[k]||0)+r[3]*r[4];}});
-      kpi.innerHTML='💰 Jami tushum: <span style="font-family:var(--f-mono)">'+fmt(s)+'</span> сум'+(s!==base?' <span style="color:var(--text-2)">(в начале '+fmt(base)+' — разница '+fmt(base-s)+' сум)</span>':'')+'<br>🗺 По регионам: '+Object.keys(regSum).sort().map(function(k){return '«'+k+'» '+fmt(regSum[k]);}).join(' · ');
+      kpi.innerHTML='💰 Общая выручка: <span style="font-family:var(--f-mono)">'+fmt(s)+'</span> сум'+(s!==base?' <span style="color:var(--text-2)">(в начале '+fmt(base)+' — разница '+fmt(base-s)+' сум)</span>':'')+'<br>🗺 По регионам: '+Object.keys(regSum).sort().map(function(k){return '«'+k+'» '+fmt(regSum[k]);}).join(' · ');
     }
     function draw(){
       var seen={};tb.innerHTML=rows.map(function(r,i){var k=[r[0],cap(r[1]),r[2]].join('|'),d=seen[k];seen[k]=1;
@@ -787,7 +787,7 @@ code{color:var(--accent)}
     }
     function reset(){rows=RAW.map(function(r){return r.slice();});done={};base=sum(rows);log=['Исходное состояние: '+rows.length+' зап. Жёлтая строка — дубликат, красная ячейка — ошибка.'];draw();}
     w.addEventListener('click',function(e){var b=e.target.closest('.a10-a');if(!b||b.disabled)return;var a=b.dataset.a,n0=rows.length;
-      if(a==='std'){var c=0;rows.forEach(function(r){var v=cap(r[1]);if(v!==r[1]){r[1]=v;c++;}});log.push('✓ Standartlash: '+c+' назв. регионов исправлено (TRIM + заглавная буква).');}
+      if(a==='std'){var c=0;rows.forEach(function(r){var v=cap(r[1]);if(v!==r[1]){r[1]=v;c++;}});log.push('✓ Стандартизация: '+c+' назв. регионов исправлено (TRIM + заглавная буква).');}
       if(a==='dup'){var s={},out=[];rows.forEach(function(r){var k=key(r);if(!s[k]){s[k]=1;out.push(r);}});rows=out;log.push('✓ Дубликаты: '+(n0-rows.length)+' шт. удалено.'+(done.std?'':' ⚠ Внимание: выполнено ДО стандартизации — «ANDIJON» и « andijon» считались разными, часть дубликатов осталась!'));}
       if(a==='nul'){rows=rows.filter(function(r){return r[4]!==null;});log.push('✓ Карантин: без цены '+(n0-rows.length)+' зап. перенесено в отдельную таблицу (не удалены — вернутся после уточнения цены).');}
       if(a==='neg'){rows=rows.filter(function(r){return r[3]>0;});log.push('✓ Карантин: с количеством ≤ 0 '+(n0-rows.length)+' зап. выделено (возврат или ошибка ввода — проверяется).');}
@@ -866,13 +866,13 @@ print("Karantinga:", rad, "ta yozuv")
   </script></div>
 
   <div class="w-match" data-title="2. Измерение качества и ошибка" data-desc="Сопоставьте каждую ошибку с нарушенным измерением качества."><script type="application/json">
-  [["В столбце телефона клиента 30% пусто","Полнота"],["Один заказ записан дважды","Yagonalik"],["«Toshkent sh.» и «Toshkent shahri»","Izchillik"],["Год рождения: 2087","Yaroqlilik"],["Прайс-лист не обновлялся 8 месяцев","Актуальность"],["Вес товара записан как 10 кг вместо 1 кг","Точность"]]
+  [["В столбце телефона клиента 30% пусто","Полнота"],["Один заказ записан дважды","Уникальность"],["«Toshkent sh.» и «Toshkent shahri»","Последовательность"],["Год рождения: 2087","Пригодность"],["Прайс-лист не обновлялся 8 месяцев","Актуальность"],["Вес товара записан как 10 кг вместо 1 кг","Точность"]]
   </script></div>
 
   <div class="w-quiz" data-title="3. Роли и понятия"><script type="application/json">
   [{"q":"Какой руководитель отвечает за данные о продажах с точки зрения бизнеса?","o":["Владелец данных (data owner)","Стюард данных","Инженер данных","Каждый кассир"],"a":0,"e":"Владелец утверждает правила и выдаёт права доступа."},
    {"q":"Где хранят сырые данные разных форматов (логи, изображения, таблицы) в исходном виде?","o":["Озеро данных (data lake)","Хранилище данных (data warehouse)","Шаблон Excel","Бумажный архив"],"a":0,"e":"Хранилище — структурированное и очищенное; озеро — сырое и разнообразное."},
-   {"q":"Специалист, строящий конвейеры сбора и очистки данных?","o":["Инженер данных (data engineer)","Сотрудник отдела кадров","Marketolog","Yurist"],"a":0,"e":"Data engineering — это конвейеры и инфраструктура."},
+   {"q":"Специалист, строящий конвейеры сбора и очистки данных?","o":["Инженер данных (data engineer)","Сотрудник отдела кадров","Маркетолог","Юрист"],"a":0,"e":"Data engineering — это конвейеры и инфраструктура."},
    {"q":"Имя столбца, тип, источник, владелец, дата обновления — что это?","o":["Метаданные","Сырые данные","Повторяющиеся данные","Зашифрованные данные"],"a":0,"e":"Данные о данных — основа каталога."}]
   </script></div>
 
@@ -948,7 +948,7 @@ for _ in range(n):
 print("To‘liq:", toliq)
 print("Bo‘sh maydonli:", bosh)
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\nAli;901234567;Andijon\nVali;;Namangan\nSoli;933334455; \nGuli;911112233;Farg‘ona","out":"To‘liq: 2\nBo‘sh maydonli: 2","nom":"namuna"},{"in":"3\nA;1;X\nB;2;Y\nC;3;Z","out":"To‘liq: 3\nBo‘sh maydonli: 0","nom":"hammasi to‘liq"},{"in":"2\n;;\n  ;5;Q","out":"To‘liq: 0\nBo‘sh maydonli: 2","nom":"faqat bo‘sh joy ham bo‘sh hisoblanadi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\nAli;901234567;Andijon\nVali;;Namangan\nSoli;933334455; \nGuli;911112233;Farg‘ona","out":"To‘liq: 2\nBo‘sh maydonli: 2","nom":"образец"},{"in":"3\nA;1;X\nB;2;Y\nC;3;Z","out":"To‘liq: 3\nBo‘sh maydonli: 0","nom":"всё заполнено"},{"in":"2\n;;\n  ;5;Q","out":"To‘liq: 0\nBo‘sh maydonli: 2","nom":"только пробелы тоже считаются пустым"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 toliq = 0
@@ -1001,7 +1001,7 @@ for _ in range(n):
 print("Rad etilgan:", rad)
 print("Takror:", takror)
     </script>
-    <script type="application/json" class="testlar">[{"in":"6\n Andijon ;Shakar;20;14000\nANDIJON;Shakar;20;14000\nNamangan;Un;10;22000\nnamangan;Yog‘;;26000\nFarg‘ona;Choy;-3;9000\nFarg‘ona;Choy;30;9000","out":"Andijon: 280000\nFarg‘ona: 270000\nNamangan: 220000\nRad etilgan: 2\nTakror: 1","nom":"namuna"},{"in":"3\nqo‘qon;Un;5;20000\nQO‘QON;Un;5;20000\nQo‘qon;Un;5;20000","out":"Qo‘qon: 100000\nRad etilgan: 0\nTakror: 2","nom":"uchta bir xil"},{"in":"4\nAndijon;Shakar;0;14000\nAndijon;Un;abc;22000\nNamangan;Choy;3;9000\nNamangan;Choy;4;9000","out":"Namangan: 63000\nRad etilgan: 2\nTakror: 0","nom":"0, matn va farqli soni (takror emas)"},{"in":"2\nAndijon;Shakar;1;\nNamangan;Un;;5","out":"Rad etilgan: 2\nTakror: 0","nom":"hammasi rad etildi"}]</script>
+    <script type="application/json" class="testlar">[{"in":"6\n Andijon ;Shakar;20;14000\nANDIJON;Shakar;20;14000\nNamangan;Un;10;22000\nnamangan;Yog‘;;26000\nFarg‘ona;Choy;-3;9000\nFarg‘ona;Choy;30;9000","out":"Andijon: 280000\nFarg‘ona: 270000\nNamangan: 220000\nRad etilgan: 2\nTakror: 1","nom":"образец"},{"in":"3\nqo‘qon;Un;5;20000\nQO‘QON;Un;5;20000\nQo‘qon;Un;5;20000","out":"Qo‘qon: 100000\nRad etilgan: 0\nTakror: 2","nom":"три одинаковых"},{"in":"4\nAndijon;Shakar;0;14000\nAndijon;Un;abc;22000\nNamangan;Choy;3;9000\nNamangan;Choy;4;9000","out":"Namangan: 63000\nRad etilgan: 2\nTakror: 0","nom":"0, текст и другое количество (не повтор)"},{"in":"2\nAndijon;Shakar;1;\nNamangan;Un;;5","out":"Rad etilgan: 2\nTakror: 0","nom":"всё отклонено"}]</script>
     <script type="text/plain" class="yechim">
 n = int(input())
 ombor = {}
@@ -1286,7 +1286,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

@@ -660,13 +660,13 @@ code{color:var(--accent)}
   <p class="lead-p">先自己回想这个术语的含义，再点击卡片核对。</p>
   <div class="w-flip" data-title="10个核心术语"><script type="application/json">
   [
-   {"t":"Algoritm","d":"解决问题的明确而有限的步骤序列。该词源自花拉子米名字的拉丁化形式（Algoritmi）。"},
-   {"t":"Sillogizm","d":"亚里士多德逻辑中的推理形式：“人皆有一死。苏格拉底是人。所以苏格拉底会死。”"},
+   {"t":"算法","d":"解决问题的明确而有限的步骤序列。该词源自花拉子米名字的拉丁化形式（Algoritmi）。"},
+   {"t":"三段论","d":"亚里士多德逻辑中的推理形式：“人皆有一死。苏格拉底是人。所以苏格拉底会死。”"},
    {"t":"布尔代数","d":"只处理两个值（真/假，1/0）并使用与、或、非运算的代数（G.布尔，1854）。一切数字电路的基础。"},
    {"t":"图灵机","d":"A.图灵于1936年提出的抽象计算模型：纸带、读写头和状态表。一般认为任何算法都可以用它表达。"},
    {"t":"冯·诺依曼体系结构","d":"程序和数据存放在同一存储器中的计算机结构（1945）。当今大多数计算机都基于这一原理。"},
-   {"t":"Tranzistor","d":"放大电信号并起开关作用的半导体器件（1947）。处理器由数十亿个晶体管组成。"},
-   {"t":"Mur qonuni","d":"G.摩尔的观察：芯片上的晶体管数量大约每两年翻一番。这不是物理定律，而是行业趋势。"},
+   {"t":"晶体管","d":"放大电信号并起开关作用的半导体器件（1947）。处理器由数十亿个晶体管组成。"},
+   {"t":"摩尔定律","d":"G.摩尔的观察：芯片上的晶体管数量大约每两年翻一番。这不是物理定律，而是行业趋势。"},
    {"t":"人工智能寒冬（AI winter）","d":"过高期望落空后，AI研究经费和关注度急剧下降的时期。"},
    {"t":"专家系统","d":"把某领域专家的知识以“如果……那么……”规则形式保存并提供建议的程序（20世纪70至80年代）。"},
    {"t":"技术成熟度曲线（hype cycle）","d":"描述对新技术期望变化的模型：炒作高峰 → 幻灭 → 逐步进入生产力平台期。"}
@@ -682,7 +682,7 @@ code{color:var(--accent)}
   <div class="table-wrap"><div class="cap">表 9.1 将思维规则化思想的发展</div>
   <table><thead><tr><th>时期</th><th>思想家</th><th>思路</th><th>对人工智能的意义</th></tr></thead><tbody>
     <tr><td>公元前 4 世纪</td><td>亚里士多德</td><td>三段论——正确推理的形式结构</td><td>逻辑推理可以变成“机械”的规则</td></tr>
-    <tr><td>IX asr</td><td>Muhammad al-Xorazmiy</td><td>系统的计算与解方程规则；《al-jabr》一书</td><td>“算法”和“代数”两个词与他的名字和著作有关</td></tr>
+    <tr><td>IX asr</td><td>花拉子米</td><td>系统的计算与解方程规则；《al-jabr》一书</td><td>“算法”和“代数”两个词与他的名字和著作有关</td></tr>
     <tr><td>10至11世纪</td><td>阿布·纳斯尔·法拉比、伊本·西那</td><td>注释并发展亚里士多德的逻辑学</td><td>逻辑学在东西方得以保存和传承</td></tr>
     <tr><td>13 世纪</td><td>拉蒙·柳利</td><td>用旋转圆盘组合概念以得出新结论</td><td>用机械装置“生产”知识的梦想</td></tr>
     <tr><td>17 世纪</td><td>托马斯·霍布斯</td><td>“理性就是计算（加与减）”</td><td>思维 = 对符号的运算</td></tr>
@@ -694,7 +694,7 @@ code{color:var(--accent)}
   <h3>数学准备：从逻辑到代数</h3>
   <p>19 世纪，英国数学家<b>乔治·布尔</b>于 1854 年出版了《思维规律》。他把逻辑变成了代数：命题只取两个值——<b>真（1）</b>或<b>假（0）</b>，并对它们进行<b>与、或、非</b>运算。1879 年，戈特洛布·弗雷格创立了谓词逻辑——数学证明从此可以完全形式化地书写。后来在 1937 年，克劳德·香农证明继电器电路可以用布尔代数描述：<b>逻辑变成了电路</b>。</p>
   <div class="table-wrap"><div class="cap">表 9.2 基本逻辑运算（真值表）</div>
-  <table><thead><tr><th>一个</th><th>B 时间</th><th>A 与 B（AND）</th><th>A 或 B（OR）</th><th>非 A（NOT）</th><th>A XOR B</th></tr></thead><tbody>
+  <table><thead><tr><th>A</th><th>B</th><th>A 与 B（AND）</th><th>A 或 B（OR）</th><th>非 A（NOT）</th><th>A XOR B</th></tr></thead><tbody>
     <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
     <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
     <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td></tr>
@@ -716,7 +716,7 @@ code{color:var(--accent)}
     <div class="m09-sw"><button class="btn sm on" type="button" data-k="d">收入充足 <b>1</b></button><button class="btn sm" type="button" data-k="k">有担保人 <b>0</b></button><button class="btn sm on" type="button" data-k="g">有抵押物 <b>1</b></button><button class="btn sm" type="button" data-k="q">逾期债务 <b>0</b></button></div>
     <svg viewBox="0 0 640 200" role="img" aria-label="逻辑电路">
       <g font-family="Roboto Mono, monospace" font-size="12" text-anchor="middle">
-        <text x="40" y="34" class="m09-t" data-k="d">没有</text><text x="40" y="94" class="m09-t" data-k="k">没有</text><text x="40" y="124" class="m09-t" data-k="g">在G</text><text x="40" y="184" class="m09-t" data-k="q">Q 时间</text>
+        <text x="40" y="34" class="m09-t" data-k="d">D</text><text x="40" y="94" class="m09-t" data-k="k">K</text><text x="40" y="124" class="m09-t" data-k="g">G</text><text x="40" y="184" class="m09-t" data-k="q">Q</text>
         <path class="m09-w" data-w="k" d="M55 90 H170 V100 H190" fill="none" stroke-width="3"/><path class="m09-w" data-w="g" d="M55 120 H170 V110 H190" fill="none" stroke-width="3"/>
         <rect x="190" y="85" width="70" height="40" rx="10" fill="none" stroke="#60A5FA" stroke-width="2"/><text x="225" y="110" fill="#60A5FA">或</text>
         <path class="m09-w" data-w="q" d="M55 180 H190" fill="none" stroke-width="3"/>
@@ -726,7 +726,7 @@ code{color:var(--accent)}
         <path class="m09-w" data-w="not" d="M260 180 H360 V120 H380" fill="none" stroke-width="3"/>
         <rect x="380" y="75" width="80" height="60" rx="12" fill="none" stroke="#10B981" stroke-width="2"/><text x="420" y="110" fill="#10B981">与</text>
         <path class="m09-w" data-w="out" d="M460 105 H520" fill="none" stroke-width="3"/>
-        <circle class="m09-lamp" cx="560" cy="105" r="28" stroke-width="3"/><text x="560" y="150" fill="#6F8C80">KREDIT</text>
+        <circle class="m09-lamp" cx="560" cy="105" r="28" stroke-width="3"/><text x="560" y="150" fill="#6F8C80">贷款</text>
       </g>
     </svg>
     <div class="m09-out"></div>
@@ -792,13 +792,13 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('m09-tm'); if(!w) return;
-    var RU=[['q0','0','0','→','q0','寻找数的末尾'],['q0','1','1','→','q0','寻找数的末尾'],['q0','_','_','←','q1','到达末尾，返回'],['q1','1','0','←','q1','1+1=10: 0 yozib, eslab qolamiz'],['q1','0','1','·','STOP','0+1=1: tamom'],['q1','_','1','·','STOP','新单元格：1']];
+    var RU=[['q0','0','0','→','q0','寻找数的末尾'],['q0','1','1','→','q0','寻找数的末尾'],['q0','_','_','←','q1','到达末尾，返回'],['q1','1','0','←','q1','1+1=10：写 0 并进位'],['q1','0','1','·','STOP','0+1=1: tamom'],['q1','_','1','·','STOP','新单元格：1']];
     var rb=w.querySelector('.m09-rules'); RU.forEach(function(r){ var tr=document.createElement('tr'); tr.innerHTML='<td>'+r.join('</td><td>')+'</td>'; rb.appendChild(tr); });
     var T, H, Q, n, tape=w.querySelector('.m09-tape'), st=w.querySelector('.m09-st');
     function load(){ var v=w.querySelector('.m09-in').value.replace(/[^01]/g,'')||'0'; T=['_','_'].concat(v.split('')).concat(['_','_']); H=2; Q='q0'; n=0; draw(-1); }
     function draw(ri){ tape.innerHTML=''; T.forEach(function(c,i){ var d=document.createElement('div'); d.className='m09-c'+(i===H?' h':''); d.textContent=c; tape.appendChild(d); });
       [].forEach.call(rb.children,function(tr,i){ tr.className=i===ri?'on':''; });
-      st.textContent='Holat: '+Q+'   步数： '+n+(Q==='STOP'?'   ✅ 结果： '+T.join('').replace(/_/g,''):''); }
+      st.textContent='状态： '+Q+'   步数： '+n+(Q==='STOP'?'   ✅ 结果： '+T.join('').replace(/_/g,''):''); }
     function step(){ if(Q==='STOP') return false; var c=T[H]; for(var i=0;i<RU.length;i++){ var r=RU[i]; if(r[0]===Q&&r[1]===c){ T[H]=r[2]; if(r[3]==='→') H++; else if(r[3]==='←') H--; Q=r[4]; n++;
           if(H<0){ T.unshift('_'); H=0; } if(H>=T.length) T.push('_'); draw(i); return true; } } return false; }
     w.querySelector('.m09-ld').addEventListener('click',load);
@@ -841,7 +841,7 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m09-moore'); if(!w) return; var sl=w.querySelector('input');
     function fmt(x){ if(x>=1e9) return (x/1e9).toFixed(1)+' mlrd'; if(x>=1e6) return (x/1e6).toFixed(1)+' mln'; if(x>=1e3) return (x/1e3).toFixed(1)+' ming'; return Math.round(x)+''; }
-    function upd(){ var y=+sl.value, k=(y-1971)/2, v=2300*Math.pow(2,k); w.querySelector('.m09-y').textContent=y; w.querySelector('.m09-big').textContent='≈ '+fmt(v)+' tranzistor (model)';
+    function upd(){ var y=+sl.value, k=(y-1971)/2, v=2300*Math.pow(2,k); w.querySelector('.m09-y').textContent=y; w.querySelector('.m09-big').textContent='≈ '+fmt(v)+' 个晶体管（型号）';
       w.querySelector('.m09-bar i').style.width=(Math.log(v/2300)/Math.log(Math.pow(2,25))*100)+'%';
       w.querySelector('.m09-cmp').innerHTML='翻番次数：<b>'+k+'</b> → 与 1971 年相比 <b>'+fmt(Math.pow(2,k))+'</b> 倍。刻度为对数刻度：直线上每个相等的区段代表又几次“翻番”。'; }
     sl.addEventListener('input',upd); upd();
@@ -850,7 +850,7 @@ code{color:var(--accent)}
   <div class="callout tip"><span class="ct">经济学者须知</span><p>指数增长与我们的日常直觉相悖。由于计算变得便宜，过去只有国家实验室才能做的计算，如今初创公司按小时租用云资源就能完成。这正是人工智能商业模式得以出现的经济条件。</p></div>
 
   <div class="w-match" data-title="人物与贡献"><script type="application/json">
-  [["Alan Tyuring","抽象计算模型（1936）与“模仿游戏”（1950）"],["约翰·冯·诺依曼","程序与数据同存一个存储器（1945）"],["Ada Lavleys","为分析机编写的算法（1843）"],["Jorj Bul","逻辑代数（1854）"],["Klod Shennon","把布尔代数应用于继电器电路（1937）"],["Kurt Gyodel","不完备性定理（1931）"],["Gordon Mur","关于晶体管数量增长的观察（1965）"]]
+  [["艾伦·图灵","抽象计算模型（1936）与“模仿游戏”（1950）"],["约翰·冯·诺依曼","程序与数据同存一个存储器（1945）"],["阿达·洛夫莱斯","为分析机编写的算法（1843）"],["乔治·布尔","逻辑代数（1854）"],["克劳德·香农","把布尔代数应用于继电器电路（1937）"],["库尔特·哥德尔","不完备性定理（1931）"],["戈登·摩尔","关于晶体管数量增长的观察（1965）"]]
   </script></div>
 </section>
 
@@ -920,7 +920,7 @@ code{color:var(--accent)}
   (function(){
     var w=document.getElementById('m09-tl'); if(!w) return;
     var K={f:['Falsafa','#A78BFA'],m:['数学','#F59E0B'],h:['硬件','#60A5FA'],s:['SI','#10B981'],q:['SI qishi','#FB7185']};
-    var E=[["Mil. av. IV asr","f","Aristotel sillogizmlari","正确推理的形式化格式——“把思维规则化”思想的开端。"],
+    var E=[["Mil. av. IV asr","f","亚里士多德的三段论","正确推理的形式化格式——“把思维规则化”思想的开端。"],
       ["IX asr","m","Al-Xorazmiy","他使计算和解方程的规则系统化。“算法”一词来自他的名字，“代数”（algebra）来自他的著作《al-jabr》。"],
       ["10至11世纪","f","法拉比与伊本·西那","他们注释并发展了亚里士多德逻辑，为逻辑学的保存和传入欧洲作出贡献。"],
       ["1642","h","帕斯卡计算器","能做加减法的机械装置。"],
@@ -932,9 +932,9 @@ code{color:var(--accent)}
       ["1945","h","ENIAC与冯·诺依曼体系结构","电子计算；程序存储在内存中。"],
       ["1947","h","Tranzistor","发明于Bell Labs；此后一切电子技术的基础。"],
       ["1950","s","《计算机器与智能》","图灵的论文：模仿游戏（图灵测试）。"],
-      ["1956","s","Dartmut seminari","SI fan sifatida shakllandi; atama 1955-yilgi taklifnomada."],
+      ["1956","s","达特茅斯会议","人工智能作为一门学科形成；该术语出自 1955 年的提案。"],
       ["1957–1958","s","Perseptron","F.罗森布拉特的可学习人工神经元。"],
-      ["1965","h","Mur kuzatuvi","芯片上元件数量的规律性增长。"],
+      ["1965","h","摩尔的观察","芯片上元件数量的规律性增长。"],
       ["20世纪60年代中期","s","ELIZA","J.维森鲍姆早期的对话程序基于模板作答。"],
       ["1969","s","《感知机》一书","明斯基和帕珀特指出了单层感知机的局限（XOR）。"],
       ["1971","h","Intel 4004","第一款商用微处理器。"],
@@ -958,7 +958,7 @@ code{color:var(--accent)}
   </script>
 
   <div class="w-order" data-title="请按时间顺序排列这些事件"><script type="application/json">
-  ["Aristotel sillogizmlari","花拉子米的计算法则","布尔的《思维规律》","图灵机","Dartmut seminari","第一次人工智能寒冬","XCON专家系统","Deep Blue 战胜了卡斯帕罗夫","AlexNet与深度学习浪潮","ChatGPT 向公众发布"]
+  ["亚里士多德的三段论","花拉子米的计算法则","布尔的《思维规律》","图灵机","达特茅斯会议","第一次人工智能寒冬","XCON专家系统","Deep Blue 战胜了卡斯帕罗夫","AlexNet与深度学习浪潮","ChatGPT 向公众发布"]
   </script></div>
 </section>
 
@@ -1000,16 +1000,16 @@ code{color:var(--accent)}
 <section class="sec" data-toc="总测验" data-sub="考核">
   <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 9 结业测试"><script type="application/json">
-  [{"q":"“算法”一词与谁的名字有关？","o":["Muhammad al-Xorazmiy","Aristotel","Ibn Sino","Leybnits"],"a":0,"e":"通过拉丁文形式“Algoritmi”。"},
-   {"q":"是哪位学者把逻辑变成了0和1的代数？","o":["Jorj Bul","Alan Tyuring","Blez Paskal","Gordon Mur"],"a":0,"e":"«Fikrlash qonunlari», 1854."},
-   {"q":"“理性即计算”的观点是谁提出的？","o":["Tomas Hobbs","Rene Dekart","Ada Lavleys","Jon Makkarti"],"a":0,"e":"17世纪的英国哲学家。"},
+  [{"q":"“算法”一词与谁的名字有关？","o":["花拉子米","亚里士多德","Ibn Sino","莱布尼茨"],"a":0,"e":"通过拉丁文形式“Algoritmi”。"},
+   {"q":"是哪位学者把逻辑变成了0和1的代数？","o":["乔治·布尔","艾伦·图灵","布莱兹·帕斯卡","戈登·摩尔"],"a":0,"e":"《思维规律》，1854 年。"},
+   {"q":"“理性即计算”的观点是谁提出的？","o":["托马斯·霍布斯","勒内·笛卡尔","阿达·洛夫莱斯","约翰·麦卡锡"],"a":0,"e":"17世纪的英国哲学家。"},
    {"q":"什么是图灵机？","o":["抽象计算模型：纸带、读写头、状态表","第二次世界大战中的密码机","第一台个人电脑","一种神经网络"],"a":0,"e":"1936年的理论模型。"},
    {"q":"冯·诺依曼体系结构的核心思想是什么？","o":["程序与数据存放在同一存储器中","每个程序用一台单独的计算机","只做模拟计算","计算机不需要编程"],"a":0,"e":"即“存储程序”原理。"},
    {"q":"第一款商用微处理器是哪一款？","o":["Intel 4004 (1971)","ENIAC（1945）","Deep Blue (1997)","AlexNet (2012)"],"a":0,"e":"约 2300 个晶体管。"},
    {"q":"导致第一次“人工智能寒冬”的因素之一是什么？","o":["莱特希尔报告与经费削减","ChatGPT的问世","GPU arzonlashuvi","互联网的出现"],"a":0,"e":"1973年的报告，以及成果落后于期望。"},
    {"q":"专家系统的主要弱点是什么？","o":["手工编写和更新规则成本高，系统很“脆弱”","它们需要极大量数据","它们只能处理图像","没有互联网就无法运行"],"a":0,"e":"手工录入知识就是“知识获取瓶颈”。"},
    {"q":"是哪三大因素推动了2010年代的深度学习浪潮？","o":["算法 + 大数据 + GPU算力","只是一种新编程语言","只是政府拨款","只是一种新鼠标"],"a":0,"e":"三台“发动机”同时达到了足够水平。"},
-   {"q":"AI历史上对应技术成熟度曲线“幻灭低谷”的例子是？","o":["SI qishlari","Dartmut seminari","Transformer maqolasi","ImageNet yaratilishi"],"a":0,"e":"期望落空后关注度和投资下滑。"}]
+   {"q":"AI历史上对应技术成熟度曲线“幻灭低谷”的例子是？","o":["人工智能寒冬","达特茅斯会议","Transformer 论文","ImageNet 的创建"],"a":0,"e":"期望落空后关注度和投资下滑。"}]
   </script></div>
 </section>
 
@@ -1259,7 +1259,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

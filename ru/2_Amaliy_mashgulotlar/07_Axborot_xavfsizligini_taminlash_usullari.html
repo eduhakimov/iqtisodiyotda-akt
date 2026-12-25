@@ -660,7 +660,7 @@ code{color:var(--accent)}
   <div class="w-flip" data-title="8 терминов"><script type="application/json">
   [
    {"t":"Социальная инженерия","d":"«Взлом» не техники, а человека: получение информации с помощью доверия, страха, жадности или спешки."},
-   {"t":"Smishing / vishing","d":"Фишинг по SMS (смишинг) и по телефону (вишинг, звонок «сотрудника банка»)."},
+   {"t":"Смишинг / вишинг (Smishing / vishing)","d":"Фишинг по SMS (смишинг) и по телефону (вишинг, звонок «сотрудника банка»)."},
    {"t":"Домен","d":"Основная часть адреса сайта. В <code>pay.example.uz/kirish</code> домен — <code>example.uz</code>. Читается справа налево."},
    {"t":"Матрица прав доступа","d":"Таблица: в строках должности, в столбцах ресурсы, в ячейках — есть разрешение или нет."},
    {"t":"Разделение обязанностей","d":"Разделение важной операции между двумя людьми: один готовит платёж, другой утверждает. Один человек не может сам подготовить и сам утвердить."},
@@ -738,7 +738,7 @@ code{color:var(--accent)}
     var w=document.getElementById('a07-ph'); if(!w) return;
     var M=[
       {f:["SMS","+998 9X XXX XX XX"],t:"Поздравляем! Вы выиграли 5 000 000 сумов в акции «Покупатель года». Чтобы получить деньги, отправьте номер карты, срок действия и SMS-код: <u>t.me/yutuq_bonus_uz</u>",p:1,r:["Неожиданный «выигрыш» — слишком уж хорошее предложение","Просят данные карты и SMS-код","Личный номер и неизвестный Telegram-канал"]},
-      {f:["SMS","Bank alfa-nomi"],t:"Карта *4417: покупка 85 000 сумов, «KAFE NAVRO‘Z». Баланс: 1 240 300 сумов.",p:0,r:["Ничего не просят, ссылки нет","Обычное уведомление о покупке, сделанной вами","Есть сомнения — проверьте историю в официальном приложении"]},
+      {f:["SMS","Альфа-имя банка"],t:"Карта *4417: покупка 85 000 сумов, «KAFE NAVRO‘Z». Баланс: 1 240 300 сумов.",p:0,r:["Ничего не просят, ссылки нет","Обычное уведомление о покупке, сделанной вами","Есть сомнения — проверьте историю в официальном приложении"]},
       {f:["E-pochta","buxgalteriya@savdo-p1us.uz"],t:"Здравствуйте! Директор просит сегодня срочно перевести поставщику 48 млн сумов. Новые реквизиты во вложении. Пожалуйста, не звоните, я на совещании.",p:1,r:["Домен «savdo-p<b>1</b>us» — «1» вместо «l» (похожий домен)","Срочность, крупная сумма, новые реквизиты","«Не звоните» — уход от подтверждения (мошенничество от имени руководителя)"]},
       {f:["E-pochta","noreply@my.gov.uz"],t:"Ваше заявление №… рассмотрено. С результатом можно ознакомиться в личном кабинете. Зайдите на портал самостоятельно: my.gov.uz",p:0,r:["Никаких данных или кода не просят","Нажимать на ссылку не нужно — вы сами заходите на портал","Если вы действительно подавали заявление, это ожидаемое сообщение"]},
       {f:["Telegram","@Uzum_Support_Official24"],t:"Уважаемый продавец! Ваш магазин закрывается за нарушение. Для апелляции установите приложение: <u>Uzum_Seller_Update.apk</u>",p:1,r:["Официальная служба поддержки не присылает .apk с личного Telegram-аккаунта","Запугивание: «ваш магазин закрывается»","Неизвестный .apk может оказаться вредоносной программой (троян)"]},
@@ -749,12 +749,12 @@ code{color:var(--accent)}
       {f:["E-pochta","invoice@xizmat-cloud.com"],t:"Уважаемый клиент, во вложении счёт-фактура за ежемесячную подписку: <u>Hisob_faktura_noyabr.pdf.exe</u>. Чтобы открыть, включите макросы.",p:1,r:["Два расширения: .pdf<b>.exe</b> — это программа, а не документ","«Включите макросы» — классический способ запустить вредоносный код","Вы подписывались на такую услугу? Неожиданный счёт"]}
     ];
     var i=0, got=0, ans=[], fr=w.querySelector('.a07-from'), tx=w.querySelector('.a07-txt'), ex=w.querySelector('.a07-ex'), nx=w.querySelector('.a07-nx'), bs=w.querySelectorAll('.a07-bs button'), sc=w.querySelector('.a07-sc'), pr=w.querySelector('.a07-prog i');
-    function show(){ pr.style.width=(i/M.length*100)+'%'; sc.textContent='Ball: '+got+' / '+M.length; ex.className='a07-ex';
+    function show(){ pr.style.width=(i/M.length*100)+'%'; sc.textContent='Баллы: '+got+' / '+M.length; ex.className='a07-ex';
       if(i>=M.length){ fr.innerHTML='<span>Итоги смены</span>'; tx.innerHTML='Результат: <b>'+got+' / '+M.length+'</b> — '+(got>=9?'🏆 Чемпион по безопасности!':got>=7?'👍 Хороший детектор, но даже одна ошибка может дорого обойтись предприятию.':'⚠ Перечитайте «7 признаков фишинга» и попробуйте ещё раз.'); nx.disabled=true; for(var k=0;k<bs.length;k++) bs[k].disabled=true; return; }
       var m=M[i]; fr.innerHTML='<span>'+(i+1)+'/'+M.length+'</span><span>'+m.f[0]+'</span><span>'+m.f[1]+'</span>'; tx.innerHTML=m.t; nx.disabled=true; for(var k2=0;k2<bs.length;k2++) bs[k2].disabled=false; }
     for(var k=0;k<bs.length;k++) bs[k].addEventListener('click',function(){ var m=M[i]; if(!m||ans[i]!=null) return; var ok=+this.dataset.v===m.p; ans[i]=ok; if(ok) got++;
-      ex.className='a07-ex '+(ok?'ok':'no'); ex.innerHTML=(ok?'✅ <b>Верно!</b> ':'❌ <b>Неверно.</b> ')+'Bu xabar — <b>'+(m.p?'firibgarlik':'xavfsiz')+'</b>.<ul>'+m.r.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';
-      for(var j=0;j<bs.length;j++) bs[j].disabled=true; nx.disabled=false; sc.textContent='Ball: '+got+' / '+M.length; });
+      ex.className='a07-ex '+(ok?'ok':'no'); ex.innerHTML=(ok?'✅ <b>Верно!</b> ':'❌ <b>Неверно.</b> ')+'Это сообщение — <b>'+(m.p?'firibgarlik':'xavfsiz')+'</b>.<ul>'+m.r.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';
+      for(var j=0;j<bs.length;j++) bs[j].disabled=true; nx.disabled=false; sc.textContent='Баллы: '+got+' / '+M.length; });
     nx.addEventListener('click',function(){ i++; show(); });
     w.querySelector('.a07-rs').addEventListener('click',function(){ i=0; got=0; ans=[]; show(); });
     show();
@@ -840,7 +840,7 @@ else:
   <div class="w-trials" data-title="Прогнозы по ссылкам и сообщениям"><script type="application/json">
   [{"t":"Домен читается справа","task":"<p>Ссылка: <code>https://bank.uz.kartani-tasdiqlash.com/login</code></p>","predict":{"q":"Какому домену принадлежит эта ссылка?","o":["bank.uz","kartani-tasdiqlash.com","login","uz"],"a":1},"result":"<code>kartani-tasdiqlash.com</code>","why":"Домен — это <b>две последние части</b> фрагмента до знака <code>/</code>: <code>kartani-tasdiqlash.com</code>. «bank.uz» здесь — всего лишь имя поддомена, которое может написать кто угодно.","more":"Правило: читайте адрес справа налево, начиная с первого знака <code>/</code>."},
    {"t":"Значок замка","task":"<p>Поддельный сайт «уплаты налогов» открылся в браузере со значком замка (HTTPS).</p>","predict":{"q":"Что это означает?","o":["Сайт официальный","Лишь то, что связь с сайтом зашифрована","Сайт проверен на вирусы","Одобрен государством"],"a":1},"result":"Зашифрована только связь","why":"HTTPS значит «никто не может подслушать ваш разговор», но не гарантирует, «с кем вы разговариваете». Мошенники тоже получают бесплатные сертификаты.","more":"Доверие проверяйте по доменному имени и официальному источнику (например, приложению банка)."},
-   {"t":"Fayl kengaytmasi","task":"<p>К письму приложен файл <code>Shartnoma_2026.docx.exe</code>, значок похож на документ Word.</p>","predict":{"q":"Что будет, если открыть?","o":["Откроется документ Word","Запустится программа","Ничего","Файл удалится"],"a":1},"result":"Запустится программа (.exe)","why":"Тип файла определяется <b>последним</b> расширением. Значок можно заменить на любой — старый способ распространения троянов.","more":"Включите в Windows параметр «Показывать расширения имён файлов»."},
+   {"t":"Расширение файла","task":"<p>К письму приложен файл <code>Shartnoma_2026.docx.exe</code>, значок похож на документ Word.</p>","predict":{"q":"Что будет, если открыть?","o":["Откроется документ Word","Запустится программа","Ничего","Файл удалится"],"a":1},"result":"Запустится программа (.exe)","why":"Тип файла определяется <b>последним</b> расширением. Значок можно заменить на любой — старый способ распространения троянов.","more":"Включите в Windows параметр «Показывать расширения имён файлов»."},
    {"t":"Письмо от имени руководителя","task":"<p>С почты директора: «Сейчас переведите 20 млн сумов на новый счёт, я на совещании, не звоните».</p>","predict":{"q":"Что должен сделать бухгалтер?","o":["Сразу перевести — приказ директора","Ответить на письмо с просьбой подтвердить","Получить подтверждение директора по другому каналу (телефон, лично)","Удалить письмо"],"a":2},"result":"Подтверждение по другому каналу","why":"Если почта взломана, ответ на письмо уйдёт самому мошеннику. Необычную просьбу о деньгах проверяют по <b>независимому каналу</b>.","more":"Этот способ называется по-английски «Business Email Compromise» (BEC)."}]
   </script></div>
 </section>
@@ -872,7 +872,7 @@ if len(p) < 12:
     print("Rad: kamida 12 belgi")
 # davom ettiring: elif ... raqam, katta harf, kichik harf; else ...
   </script>
-  <script type="application/json" class="testlar">[{"in":"Aziz2007","out":"Rad: kamida 12 belgi","nom":"qisqa"},{"in":"SavdoPlusFirma","out":"Rad: raqam yo‘q","nom":"raqamsiz"},{"in":"savdoplus2026x","out":"Rad: katta harf yo‘q","nom":"katta harfsiz"},{"in":"SAVDOPLUS2026","out":"Rad: kichik harf yo‘q","nom":"kichik harfsiz"},{"in":"Savdo-Plus2026","out":"Qabul qilindi","nom":"to‘g‘ri parol"},{"in":"Andijon20260","out":"Qabul qilindi","nom":"aynan 12 belgi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"Aziz2007","out":"Rad: kamida 12 belgi","nom":"короткий"},{"in":"SavdoPlusFirma","out":"Rad: raqam yo‘q","nom":"без цифры"},{"in":"savdoplus2026x","out":"Rad: katta harf yo‘q","nom":"без заглавной буквы"},{"in":"SAVDOPLUS2026","out":"Rad: kichik harf yo‘q","nom":"без строчной буквы"},{"in":"Savdo-Plus2026","out":"Qabul qilindi","nom":"правильный пароль"},{"in":"Andijon20260","out":"Qabul qilindi","nom":"ровно 12 символов"}]</script>
   <script type="text/plain" class="yechim">
 p = input()
 if len(p) < 12:
@@ -898,7 +898,7 @@ for c in s:
     natija += c
 print(natija)
   </script>
-  <script type="application/json" class="testlar">[{"in":"WRORY 500000 VRP\n3","out":"TOLOV 500000 SOM","nom":"k = 3"},{"in":"KLVRELJD\n3","out":"HISOBIGA","nom":"bitta so‘z"},{"in":"BCD\n1","out":"ABC","nom":"k = 1"},{"in":"CDB\n2","out":"ABZ","nom":"alifbo boshidan oxiriga o‘tish"},{"in":"ZRUOG 2026\n13","out":"MEHBT 2026","nom":"k = 13"}]</script>
+  <script type="application/json" class="testlar">[{"in":"WRORY 500000 VRP\n3","out":"TOLOV 500000 SOM","nom":"k = 3"},{"in":"KLVRELJD\n3","out":"HISOBIGA","nom":"одно и то же слово"},{"in":"BCD\n1","out":"ABC","nom":"k = 1"},{"in":"CDB\n2","out":"ABZ","nom":"переход с конца алфавита в начало"},{"in":"ZRUOG 2026\n13","out":"MEHBT 2026","nom":"k = 13"}]</script>
   <script type="text/plain" class="yechim">
 s = input()
 k = int(input())
@@ -923,7 +923,7 @@ for _ in range(n):
     # shartni yozing va kerak bo‘lsa shubhali.append(t_id)
 # natijani chiqaring
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\nT1 250000 14\nT2 7000000 11\nT3 90000 3\nT4 5000000 9","out":"T2 T3","nom":"namuna"},{"in":"2\nA 100 12\nB 4999999 23","out":"Shubhali to‘lov yo‘q","nom":"hammasi toza"},{"in":"3\nX1 10 0\nX2 10 5\nX3 10 6","out":"X1 X2","nom":"tungi chegara 0–5"},{"in":"1\nK 5000001 18","out":"K","nom":"summa chegarasi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\nT1 250000 14\nT2 7000000 11\nT3 90000 3\nT4 5000000 9","out":"T2 T3","nom":"образец"},{"in":"2\nA 100 12\nB 4999999 23","out":"Shubhali to‘lov yo‘q","nom":"всё чисто"},{"in":"3\nX1 10 0\nX2 10 5\nX3 10 6","out":"X1 X2","nom":"ночной интервал 0–5"},{"in":"1\nK 5000001 18","out":"K","nom":"порог суммы"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 shubhali = []
@@ -941,7 +941,7 @@ else:
 
   <div class="w-quiz" data-title="7. Решение по матрице рисков"><script type="application/json">
   [{"q":"Риск А: вероятность 4, воздействие 2. Риск Б: вероятность 2, воздействие 5. Какой выше?","o":["B (10 ball)","A (8 ball)","Равны","Определить невозможно"],"a":0,"e":"A = 4 × 2 = 8, B = 2 × 5 = 10."},
-   {"q":"Предприятие передало риск пожара страховой компании. Какой это способ управления риском?","o":["Передача","Снижение","Qochish","Принятие"],"a":0,"e":"Финансовые последствия переданы другой стороне (страховщику)."},
+   {"q":"Предприятие передало риск пожара страховой компании. Какой это способ управления риском?","o":["Передача","Снижение","Уклонение","Принятие"],"a":0,"e":"Финансовые последствия переданы другой стороне (страховщику)."},
    {"q":"Балл риска 2 (вероятность 1, воздействие 2), защита очень дорогая. Разумное решение?","o":["Осознанно принять риск","Потратить на этот риск весь бюджет","Закрыть предприятие","Ничего не записывать"],"a":0,"e":"Если защита от малого риска стоит дороже ущерба, принять его экономически правильно — но решение оформляют документально."}]
   </script></div>
 </section>
@@ -979,7 +979,7 @@ if summa > 5000000 and 0 <= soat <= 5:
 else
     print("Toza")
   </script>
-  <script type="application/json" class="testlar">[{"in":"7000000\n14","out":"Shubhali","nom":"katta summa kunduzi"},{"in":"100000\n3","out":"Shubhali","nom":"kichik summa tunda"},{"in":"100000\n12","out":"Toza"},{"in":"5000000\n6","out":"Toza","nom":"chegaralar"}]</script>
+  <script type="application/json" class="testlar">[{"in":"7000000\n14","out":"Shubhali","nom":"крупная сумма днём"},{"in":"100000\n3","out":"Shubhali","nom":"малая сумма ночью"},{"in":"100000\n12","out":"Toza"},{"in":"5000000\n6","out":"Toza","nom":"границы"}]</script>
   <script type="text/plain" class="yechim">
 summa = int(input())
 soat = int(input())
@@ -1015,7 +1015,7 @@ for _ in range(n):
     # ...
 print("Jami shubhali:", jami)
     </script>
-    <script type="application/json" class="testlar">[{"in":"5\nT1 Aziz 200000 13\nT2 Aziz 300000 15\nT3 Aziz 2000000 2\nT4 Malika 1500000 4\nT5 Malika 400000 12","out":"T3: odatdan 3 baravar ko‘p, tungi yirik to‘lov\nT4: tungi yirik to‘lov\nJami shubhali: 2","nom":"namuna"},{"in":"3\nA1 Bobur 100000 10\nA2 Bobur 300000 11\nA3 Bobur 300001 12","out":"Jami shubhali: 0","nom":"aynan 3 baravar — shubhali emas"},{"in":"4\nB1 Dilnoza 100000 10\nB2 Dilnoza 100000 11\nB3 Dilnoza 300001 12\nB4 Sardor 1000000 3","out":"B3: odatdan 3 baravar ko‘p\nJami shubhali: 1","nom":"chegaralar"},{"in":"2\nC1 Olim 5000000 1\nC2 Olim 900000 23","out":"C1: tungi yirik to‘lov\nJami shubhali: 1","nom":"birinchi to‘lovda tarix yo‘q"}]</script>
+    <script type="application/json" class="testlar">[{"in":"5\nT1 Aziz 200000 13\nT2 Aziz 300000 15\nT3 Aziz 2000000 2\nT4 Malika 1500000 4\nT5 Malika 400000 12","out":"T3: odatdan 3 baravar ko‘p, tungi yirik to‘lov\nT4: tungi yirik to‘lov\nJami shubhali: 2","nom":"образец"},{"in":"3\nA1 Bobur 100000 10\nA2 Bobur 300000 11\nA3 Bobur 300001 12","out":"Jami shubhali: 0","nom":"ровно в 3 раза — не подозрительно"},{"in":"4\nB1 Dilnoza 100000 10\nB2 Dilnoza 100000 11\nB3 Dilnoza 300001 12\nB4 Sardor 1000000 3","out":"B3: odatdan 3 baravar ko‘p\nJami shubhali: 1","nom":"границы"},{"in":"2\nC1 Olim 5000000 1\nC2 Olim 900000 23","out":"C1: tungi yirik to‘lov\nJami shubhali: 1","nom":"у первого платежа нет истории"}]</script>
     <script type="text/plain" class="yechim">
 n = int(input())
 tarix = {}
@@ -1295,7 +1295,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'Ключевые понятия','Нажмите на карточку, чтобы увидеть определение');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>нажмите — определение</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' открыто';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','Развернуть все'), b=el('button','btn sm','Свернуть все'), s=el('button','btn sm','↻ Перемешать'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

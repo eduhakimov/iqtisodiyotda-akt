@@ -659,14 +659,14 @@ code{color:var(--accent)}
   <h2>关键术语</h2>
   <div class="w-flip" data-title="8 个术语"><script type="application/json">
   [
-   {"t":"Paradigma","d":"某一时期占主导地位的思维范例，即提出和解决问题的方法体系。该术语由 T. 库恩在科学哲学中推广开来（《科学革命的结构》，1962）。"},
-   {"t":"Texnologik paradigma","d":"解决特定技术问题的范式：采用哪些原理、材料和方法（G. 多西，1982）。"},
+   {"t":"范式","d":"某一时期占主导地位的思维范例，即提出和解决问题的方法体系。该术语由 T. 库恩在科学哲学中推广开来（《科学革命的结构》，1962）。"},
+   {"t":"技术范式","d":"解决特定技术问题的范式：采用哪些原理、材料和方法（G. 多西，1982）。"},
    {"t":"技术经济范式","d":"一种“共识”：新的核心技术据此重塑整个经济、组织形式和管理方法（C. 佩雷斯）。"},
    {"t":"康德拉季耶夫长波","d":"N. 康德拉季耶夫在 1920 年代提出的约 40–60 年经济长周期思想。学术上有争议，但常用于分析技术时代。"},
    {"t":"S 曲线","d":"新事物起初传播缓慢，随后加速，最后趋于饱和——累计用户数曲线形似字母 S。"},
    {"t":"创新扩散","d":"E. 罗杰斯的理论：创新采纳者分为 5 类——创新者、早期采纳者、早期大众、晚期大众和落后者。"},
    {"t":"巴斯模型","d":"F. 巴斯（1969）提出的新产品扩散模型：p 为创新（广告）系数，q 为模仿（“口碑”）系数，M 为市场潜量。"},
-   {"t":"Buzuvchi innovatsiya","d":"起初简单廉价、从市场边缘切入、随着时间推移挤垮领先者的创新（C. 克里斯坦森，1997）。"}
+   {"t":"颠覆性创新","d":"起初简单廉价、从市场边缘切入、随着时间推移挤垮领先者的创新（C. 克里斯坦森，1997）。"}
   ]
   </script></div>
 </section>
@@ -739,7 +739,7 @@ N(t)    = N(t−1) + yangi(t)        <span class="tc"># N — jami foydalanuvchi
     <div class="a11-c">
       <label>p（创新）：<b class="a11-pv"></b><input type="range" class="a11-p" min="0.001" max="0.1" step="0.001" value="0.03" aria-label="p"></label>
       <label>q（模仿）：<b class="a11-qv"></b><input type="range" class="a11-q" min="0" max="0.8" step="0.01" value="0.38" aria-label="q"></label>
-      <label>M（市场潜力）：<b class="a11-mv"></b><input type="range" class="a11-m" min="50000" max="1000000" step="50000" value="400000" aria-label="没有"></label>
+      <label>M（市场潜力）：<b class="a11-mv"></b><input type="range" class="a11-m" min="50000" max="1000000" step="50000" value="400000" aria-label="M"></label>
     </div>
     <div class="a11-pre">
       <button class="btn sm a11-ps" data-p="0.03" data-q="0.38" type="button">普通产品</button>
@@ -768,9 +768,9 @@ N(t)    = N(t−1) + yangi(t)        <span class="tc"># N — jami foydalanuvchi
       cx.strokeStyle=mut;cx.lineWidth=1;cx.beginPath();cx.moveTo(L,Tp);cx.lineTo(L,B);cx.lineTo(R,B);cx.stroke();
       for(i=0;i<T;i++){var h=a[i]/amax*(B-Tp)*0.9;cx.fillStyle=i===pk?ac2:acc;cx.globalAlpha=i===pk?0.95:0.45;cx.fillRect(L+i*bw+3,B-h,bw-6,h);}
       cx.globalAlpha=1;cx.strokeStyle=ac2;cx.lineWidth=2.5;cx.beginPath();for(i=0;i<T;i++){var x=L+i*bw+bw/2,y=B-c[i]/M*(B-Tp);if(i)cx.lineTo(x,y);else cx.moveTo(x,y);}cx.stroke();
-      cx.fillStyle=mut;cx.font='11px sans-serif';for(i=0;i<T;i+=2)cx.fillText(String(i+1),L+i*bw+bw/2-4,B+14);cx.fillText('davr (chorak) →',R-90,H-4);
+      cx.fillStyle=mut;cx.font='11px sans-serif';for(i=0;i<T;i+=2)cx.fillText(String(i+1),L+i*bw+bw/2-4,B+14);cx.fillText('时期（季度）→',R-90,H-4);
       cx.fillText('100%',6,Tp+8);cx.fillText('50%',10,B-(B-Tp)/2+4);
-      cx.fillStyle=acc;cx.fillText('■ 新用户',L+8,Tp+10);cx.fillStyle=ac2;cx.fillText('— jami (S-egri, % M)',L+170,Tp+10);
+      cx.fillStyle=acc;cx.fillText('■ 新用户',L+8,Tp+10);cx.fillStyle=ac2;cx.fillText('——累计（S 曲线，占 M 的 %）',L+170,Tp+10);
       var msg=q>p*3?'模仿（q）占优：起初缓慢，随后靠“口碑”迅速传播——典型的 S 曲线。营销上推荐返利类活动效果好。':'创新（p）占优：一开始增长就快，随后放缓——峰值来得早，S 形不明显。广告一停，增长也随之下降。';
       w.querySelector('.a11-ins').innerHTML='💡 '+msg+'<br><span style="color:var(--text-2)">峰值过后新用户减少——这是市场趋于饱和的信号。此时企业应考虑新服务（范式内的下一步）。</span>';
     }
@@ -807,9 +807,9 @@ for t in range(1, 7):
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="先说出结果"><script type="application/json">
   [{"t":"当 q 等于零时","task":"<p>巴斯模型中 <code>q = 0</code>、<code>p = 0.05</code>。也就是说，没有人因熟人推荐而加入。</p>","predict":{"q":"新用户曲线会是什么样？","o":["典型的钟形，峰值在中间","第 1 期最多，之后每期递减","每期都一样","每期增加一倍"],"a":1},"result":"单调递减。","why":"当 q = 0 时 yangi(t) = p · (M − N)：随着剩余市场缩小，新用户也减少。没有模仿效应就不会形成 S 曲线。","more":"用滑块把 q 调到 0 验证一下。"},
-   {"t":"第一阶段","task":"<p>M = 400 000, p = 0,03, q = 0,38, N(0) = 0.</p>","predict":{"q":"第 1 期的新用户数是多少？","o":["12 000","152 000","164 000","0"],"a":0},"result":"12 000.","why":"由于 N(0) = 0，模仿部分为零：yangi(1) = 0.03 · 400,000 = 12,000。起初只有“创新者”加入。","more":"2-davrda: (0,03 + 0,38 · 12 000 / 400 000) · 388 000 = (0,03 + 0,0114) · 388 000 ≈ 16 063."},
-   {"t":"Buzuvchi innovatsiyami?","task":"<p>一家大银行认为“我们的客户要的是复杂的金融服务”，没有把一款简单免费的手机转账应用当回事。这款应用起初在学生中传开。</p>","predict":{"q":"这像是哪种现象？","o":["Buzuvchi innovatsiya","康德拉季耶夫长波的结束","数据质量问题","范式没有变化"],"a":0},"result":"颠覆性创新的特征。","why":"简单廉价的方案从市场边缘要求不高的细分市场起步；领先者认为它“不成气候”而忽视。","more":"正如克里斯坦森所强调的，领先者往往正是因为听取最优质客户的意见而错过颠覆性创新。"},
-   {"t":"范式内改进还是范式更替？","task":"<p>一家公司发布了收银软件新版本：运行更快，设计更美观。</p>","predict":{"q":"这是什么？","o":["Paradigma almashinuvi","现有范式内的改进（渐进式创新）","Texnologik inqilob","Buzuvchi innovatsiya"],"a":1},"result":"Inkremental innovatsiya.","why":"运作逻辑、基础设施和商业模式都没变——只是现有方案得到改进。","more":"而范式更替是对“怎么做”这个问题本身给出新答案。"}]
+   {"t":"第一阶段","task":"<p>M = 400 000, p = 0,03, q = 0,38, N(0) = 0.</p>","predict":{"q":"第 1 期的新用户数是多少？","o":["12 000","152 000","164 000","0"],"a":0},"result":"12 000.","why":"由于 N(0) = 0，模仿部分为零：yangi(1) = 0.03 · 400,000 = 12,000。起初只有“创新者”加入。","more":"第 2 期：(0.03 + 0.38 · 12000 / 400000) · 388000 = (0.03 + 0.0114) · 388000 ≈ 16063。"},
+   {"t":"这是颠覆性创新吗？","task":"<p>一家大银行认为“我们的客户要的是复杂的金融服务”，没有把一款简单免费的手机转账应用当回事。这款应用起初在学生中传开。</p>","predict":{"q":"这像是哪种现象？","o":["颠覆性创新","康德拉季耶夫长波的结束","数据质量问题","范式没有变化"],"a":0},"result":"颠覆性创新的特征。","why":"简单廉价的方案从市场边缘要求不高的细分市场起步；领先者认为它“不成气候”而忽视。","more":"正如克里斯坦森所强调的，领先者往往正是因为听取最优质客户的意见而错过颠覆性创新。"},
+   {"t":"范式内改进还是范式更替？","task":"<p>一家公司发布了收银软件新版本：运行更快，设计更美观。</p>","predict":{"q":"这是什么？","o":["范式转换","现有范式内的改进（渐进式创新）","技术革命","颠覆性创新"],"a":1},"result":"渐进式创新。","why":"运作逻辑、基础设施和商业模式都没变——只是现有方案得到改进。","more":"而范式更替是对“怎么做”这个问题本身给出新答案。"}]
   </script></div>
 </section>
 
@@ -818,19 +818,19 @@ for t in range(1, 7):
   <p class="lead-p">7道任务，由易到难。每道都自动检查。Python题中<code>input()</code>不写提示文字。</p>
 
   <div class="w-order" data-title="1. 佩雷斯技术革命的顺序" data-desc="请按开始时间顺序排列各次技术革命。"><script type="application/json">
-  ["Mexanizatsiyalashgan fabrika (1771)","蒸汽机与铁路（1829）","廉价钢铁与电力（1875）","汽车、石油与流水线（1908）","微处理器与信息技术（1971）"]
+  ["机械化工厂（1771）","蒸汽机与铁路（1829）","廉价钢铁与电力（1875）","汽车、石油与流水线（1908）","微处理器与信息技术（1971）"]
   </script></div>
 
   <div class="w-match" data-title="2. 技术与其时代" data-desc="将每项技术与其发挥主要作用的那次革命配对。"><script type="application/json">
-  [["Telegraf","蒸汽与铁路时代"],["电话与发电站","钢铁、电力与重工业时代"],["Konveyer liniyasi","石油、汽车与大规模生产时代"],["互联网与移动通信","信息与通信时代"],["机械化纺纱厂","Sanoat inqilobi"]]
+  [["电报","蒸汽与铁路时代"],["电话与发电站","钢铁、电力与重工业时代"],["流水装配线","石油、汽车与大规模生产时代"],["互联网与移动通信","信息与通信时代"],["机械化纺纱厂","工业革命"]]
   </script></div>
 
   <div class="w-quiz" data-title="3. 扩散与范式概念"><script type="application/json">
-  [{"q":"哪一类是人数最多的群体之一，在别人试过、确信有实际好处后才采纳新事物？","o":["早期大众","Innovatorlar","落后者","都不是"],"a":0,"e":"早期大众——34%，务实而谨慎。"},
-   {"q":"巴斯模型中用哪个参数表示“口碑”传播？","o":["q","p","M","t"],"a":0,"e":"q — taqlid koeffitsiyenti."},
-   {"q":"是哪位学者在科学哲学中推广了“范式”一词？","o":["Tomas Kun","Adam Smit","Alan Tyuring","Jon Keyns"],"a":0,"e":"《科学革命的结构》，1962。"},
-   {"q":"与“技术经济范式”概念相关的研究者是？","o":["Karlota Peres","Everett Rojers","Frenk Bass","Klayton Kristensen"],"a":0,"e":"佩雷斯——技术革命与金融资本理论。"},
-   {"q":"哪种创新以廉价简单的方案从市场边缘切入并挤走领先者？","o":["Buzuvchi innovatsiya","Inkremental innovatsiya","康德拉季耶夫长波","数据湖"],"a":0,"e":"克里斯坦森，《创新者的窘境》，1997。"}]
+  [{"q":"哪一类是人数最多的群体之一，在别人试过、确信有实际好处后才采纳新事物？","o":["早期大众","创新者","落后者","都不是"],"a":0,"e":"早期大众——34%，务实而谨慎。"},
+   {"q":"巴斯模型中用哪个参数表示“口碑”传播？","o":["q","p","M","t"],"a":0,"e":"q 是模仿系数。"},
+   {"q":"是哪位学者在科学哲学中推广了“范式”一词？","o":["托马斯·库恩","Adam Smit","艾伦·图灵","约翰·凯恩斯"],"a":0,"e":"《科学革命的结构》，1962。"},
+   {"q":"与“技术经济范式”概念相关的研究者是？","o":["卡洛塔·佩雷斯","埃弗雷特·罗杰斯","Frenk Bass","克莱顿·克里斯坦森"],"a":0,"e":"佩雷斯——技术革命与金融资本理论。"},
+   {"q":"哪种创新以廉价简单的方案从市场边缘切入并挤走领先者？","o":["颠覆性创新","渐进式创新","康德拉季耶夫长波","数据湖"],"a":0,"e":"克里斯坦森，《创新者的窘境》，1997。"}]
   </script></div>
 
   <div class="w-tf" data-title="4. 判断对错"><script type="application/json">
@@ -848,7 +848,7 @@ q = float(input())
 N = int(input())
 # yangi = ?
   </script>
-  <script type="application/json" class="testlar">[{"in":"400000\n0.03\n0.38\n12000","out":"16063","nom":"2-davr"},{"in":"400000\n0.03\n0.38\n0","out":"12000","nom":"1-davr"},{"in":"100000\n0.01\n0.5\n50000","out":"13000","nom":"bozorning yarmi"},{"in":"5000\n0.02\n0.4\n5000","out":"0","nom":"bozor to‘yingan"}]</script>
+  <script type="application/json" class="testlar">[{"in":"400000\n0.03\n0.38\n12000","out":"16063","nom":"第 2 期"},{"in":"400000\n0.03\n0.38\n0","out":"12000","nom":"第 1 期"},{"in":"100000\n0.01\n0.5\n50000","out":"13000","nom":"市场的一半"},{"in":"5000\n0.02\n0.4\n5000","out":"0","nom":"市场已饱和"}]</script>
   <script type="text/plain" class="yechim">
 M = int(input())
 p = float(input())
@@ -862,7 +862,7 @@ print(round(yangi))
   <script type="text/plain" class="kod">
 x = float(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"1","out":"Innovator"},{"in":"2.5","out":"Innovator","nom":"chegara 2.5"},{"in":"12","out":"Ilk qabul qiluvchi"},{"in":"16","out":"Ilk qabul qiluvchi","nom":"chegara 16"},{"in":"40","out":"Ilk ko‘pchilik"},{"in":"84","out":"Kech ko‘pchilik","nom":"chegara 84"},{"in":"97","out":"Ortda qoluvchi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"1","out":"Innovator"},{"in":"2.5","out":"Innovator","nom":"边界值 2.5"},{"in":"12","out":"Ilk qabul qiluvchi"},{"in":"16","out":"Ilk qabul qiluvchi","nom":"边界值 16"},{"in":"40","out":"Ilk ko‘pchilik"},{"in":"84","out":"Kech ko‘pchilik","nom":"边界值 84"},{"in":"97","out":"Ortda qoluvchi"}]</script>
   <script type="text/plain" class="yechim">
 x = float(input())
 if x <= 2.5:
@@ -886,7 +886,7 @@ N = 0
 t = 0
 # while yoki for bilan davom ettiring
   </script>
-  <script type="application/json" class="testlar">[{"in":"400000\n0.03\n0.38","out":"8","nom":"o‘rtacha mahsulot"},{"in":"100000\n0.1\n0.0","out":"7","nom":"faqat reklama"},{"in":"100000\n0.005\n0.6","out":"10","nom":"virusli tarqalish"},{"in":"100000\n0.0\n0.5","out":"Yetmadi","nom":"p = 0: hech kim boshlamaydi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"400000\n0.03\n0.38","out":"8","nom":"普通产品"},{"in":"100000\n0.1\n0.0","out":"7","nom":"仅靠广告"},{"in":"100000\n0.005\n0.6","out":"10","nom":"病毒式传播"},{"in":"100000\n0.0\n0.5","out":"Yetmadi","nom":"p = 0：没有人开始"}]</script>
   <script type="text/plain" class="yechim">
 M = int(input())
 p = float(input())
@@ -929,7 +929,7 @@ T = int(input())
 N = 0
 # har davr uchun hisoblang va chiqaring
     </script>
-    <script type="application/json" class="testlar">[{"in":"400000\n0.03\n0.38\n4","out":"1: yangi=12000 jami=12000\n2: yangi=16063 jami=28063\n3: yangi=21074 jami=49137\n4: yangi=26904 jami=76041\nCho‘qqi: 4","nom":"4 davr"},{"in":"100000\n0.1\n0\n3","out":"1: yangi=10000 jami=10000\n2: yangi=9000 jami=19000\n3: yangi=8100 jami=27100\nCho‘qqi: 1","nom":"faqat reklama (q = 0)"},{"in":"1000\n0.03\n0.38\n12","bor":["Cho‘qqi: 8","1: yangi=30 jami=30","12: yangi=52 jami=906"],"nom":"12 davr — cho‘qqi o‘rtada"}]</script>
+    <script type="application/json" class="testlar">[{"in":"400000\n0.03\n0.38\n4","out":"1: yangi=12000 jami=12000\n2: yangi=16063 jami=28063\n3: yangi=21074 jami=49137\n4: yangi=26904 jami=76041\nCho‘qqi: 4","nom":"4 期"},{"in":"100000\n0.1\n0\n3","out":"1: yangi=10000 jami=10000\n2: yangi=9000 jami=19000\n3: yangi=8100 jami=27100\nCho‘qqi: 1","nom":"仅靠广告（q = 0）"},{"in":"1000\n0.03\n0.38\n12","bor":["Cho‘qqi: 8","1: yangi=30 jami=30","12: yangi=52 jami=906"],"nom":"12 期——峰值在中间"}]</script>
     <script type="text/plain" class="yechim">
 M = int(input())
 p = float(input())
@@ -954,10 +954,10 @@ print("Cho‘qqi:", choqqi)
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"范式更替与普通改进的区别是什么？","o":["解决问题的逻辑、基础设施和商业模式都改变","产品颜色改变","价格略有下降","软件版本号提高"],"a":0,"e":"范式是对“我们怎么做”这一问题的新回答。"},
-   {"q":"M = 200,000，p = 0.02，N(0) = 0。第 1 期新用户数是多少？","o":["4 000","400","20 000","0"],"a":0,"e":"0,02 · 200 000 = 4 000 (taqlid qismi hali nol)."},
+   {"q":"M = 200,000，p = 0.02，N(0) = 0。第 1 期新用户数是多少？","o":["4 000","400","20 000","0"],"a":0,"e":"0.02 · 200000 = 4000（模仿部分仍为零）。"},
    {"q":"S 曲线中段发生什么？","o":["扩散最快（早期和晚期大众加入）","扩散停止","只有创新者加入","市场消失"],"a":0,"e":"峰值通常出现在大众加入之时。"},
    {"q":"在向移动支付过渡时，“制度”指的是什么？","o":["电子支付规则、联网收银要求、数字身份认证","只是智能手机型号","大学建筑","只是银行网点"],"a":0,"e":"法律和规则是范式的重要组成部分。"},
-   {"q":"基于 LLM 的邮件分类属于哪种范式？","o":["基础模型范式","基于规则的专家系统","人工分类","Sanoat inqilobi"],"a":0,"e":"现成的大模型 + 提示词。"}]
+   {"q":"基于 LLM 的邮件分类属于哪种范式？","o":["基础模型范式","基于规则的专家系统","人工分类","工业革命"],"a":0,"e":"现成的大模型 + 提示词。"}]
   </script></div>
 </section>
 
@@ -1205,7 +1205,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

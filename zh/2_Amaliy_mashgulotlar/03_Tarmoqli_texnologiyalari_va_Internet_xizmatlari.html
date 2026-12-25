@@ -664,7 +664,7 @@ code{color:var(--accent)}
    {"t":"nslookup","d":"向 DNS 查询域名对应的 IP 地址。"},
    {"t":"tracert","d":"显示数据包到达目标地址途经哪些路由器（Linux 中为 <code>traceroute</code>）。"},
    {"t":"默认网关（default gateway）","d":"通往局域网外部的出口——通常是办公室路由器的地址。"},
-   {"t":"Xususiy IP-manzil","d":"仅在局域网内使用的地址段：10.x.x.x、172.16–31.x.x、192.168.x.x。"},
+   {"t":"私有 IP 地址","d":"仅在局域网内使用的地址段：10.x.x.x、172.16–31.x.x、192.168.x.x。"},
    {"t":"延迟（latency）","d":"数据包往返时间，单位为毫秒（ms）。对视频通话和在线支付很重要。"},
    {"t":"端口（交换机端口）","d":"插网线的接口。常见的办公交换机有 8、16、24 或 48 个端口。"}
   ]
@@ -684,7 +684,7 @@ code{color:var(--accent)}
   <div class="callout info"><span class="ct">你知道吗？</span><p>IPv4地址由32位组成，理论上共有2<sup>32</sup> ≈ 43亿个地址。由于联网设备数量早已远超此数，于是采用两种办法：办公室内部使用<b>私有地址</b>，由路由器将其“隐藏”在一个公网地址之后（NAT）；以及使用128位的<b>IPv6</b>地址（例如<code>2001:db8::1</code>）。因此，你在ipconfig中看到的<code>192.168.1.37</code>并不是你在互联网上的“外部”地址。</p></div>
   <div class="callout tip"><span class="ct">经济学者须知</span><p>对企业来说，网络是一项<b>基础设施支出</b>。做规划时，预算里除了设备价格，还要列入安装调试、每月网费、备用线路、维护和安全工具。今天的boss level正是这种预算的简化模型。</p></div>
   <div class="w-tf" data-title="热身：4个要点"><script type="application/json">
-  [{"s":"<code>192.168.5.20</code> — xususiy (lokal) IP-manzil.","a":true,"e":"192.168.x.x 地址段专供专用网络使用。"},
+  [{"s":"<code>192.168.5.20</code> 是私有（局域网）IP 地址。","a":true,"e":"192.168.x.x 地址段专供专用网络使用。"},
    {"s":"<code>300.10.1.1</code> 是正确的 IPv4 地址。","a":false,"e":"每个数字必须在 0–255 之间，不可能是 300。"},
    {"s":"如果 ping 不通网关，问题多半出在局域网内（网线、Wi‑Fi、路由器）。","a":true,"e":"网关是离你最近的路由器。连它都到不了，说明还远没到达互联网。"},
    {"s":"用星形拓扑连接 10 台计算机需要 45 根网线。","a":false,"e":"星形结构中每台计算机用一根网线连到交换机：共 10 根。45 根是网状结构的数量。"}]
@@ -767,7 +767,7 @@ code{color:var(--accent)}
   <h3>测试：先预测，再验证</h3>
   <div class="w-trials" data-title="先说出结果"><script type="application/json">
   [{"t":"拼写错误的名称","task":"<p>在终端输入：<code>ping exmaple.uz</code>（字母顺序颠倒）。</p>","predict":{"q":"输出什么？","o":["收到 4 个应答","Request timed out","could not find host","网站会打开"],"a":2},"result":"<code>Ping request could not find host…</code>","why":"DNS 中没有这个域名——名称无法转换为 IP 地址。钓鱼网站使用的正是这类“形似”的名称。"},
-   {"t":"关机的服务器","task":"<p><code>tracert ombor.lan</code></p>","predict":{"q":"哪个节点会应答？","o":["Hech biri","只有 192.168.1.1（路由器）","全部","只有服务器"],"a":0},"result":"一个都不应答——每一行都是“Request timed out”。","why":"ombor.lan（192.168.1.50）与你的计算机处于同一局域网，数据包直接发给它，不经过路由器。ping 网关成功说明局域网正常，因此问题就出在服务器本身或它的网线上。"},
+   {"t":"关机的服务器","task":"<p><code>tracert ombor.lan</code></p>","predict":{"q":"哪个节点会应答？","o":["以上都不是","只有 192.168.1.1（路由器）","全部","只有服务器"],"a":0},"result":"一个都不应答——每一行都是“Request timed out”。","why":"ombor.lan（192.168.1.50）与你的计算机处于同一局域网，数据包直接发给它，不经过路由器。ping 网关成功说明局域网正常，因此问题就出在服务器本身或它的网线上。"},
    {"t":"比特与字节","task":"<p>套餐带宽为 50 Mbit/s。下载一个 100 MB 的报告文件。</p>","predict":{"q":"理想情况下需要多少秒？","o":["2 s","16 s","0,5 s","50 s"],"a":1},"result":"16 s","why":"100 MB × 8 = 800 Mbit；800 / 50 = 16 s。现实中会稍长一些——因为协议“开销”和网络负载。"}]
   </script></div>
 </section>
@@ -782,7 +782,7 @@ code{color:var(--accent)}
 
   <div class="w-quiz" data-title="2. 选择拓扑结构"><script type="application/json">
   [{"q":"小型办公室：12 台电脑，需要便宜且易于扩展的方案。","o":["星形（交换机）","全网状结构","环形","每台各接一条互联网线路"],"a":0,"e":"办公室最常见的拓扑结构；网线数 = 电脑数。"},
-   {"q":"支付处理中心的 4 台主服务器：即使一条链路中断，服务也不能停。","o":["全连接（mesh）","Shina","单交换机星形结构","Daisy-chain"],"a":0,"e":"对少量关键节点，网状结构能提高可靠性（4 个节点——6 条链路）。"},
+   {"q":"支付处理中心的 4 台主服务器：即使一条链路中断，服务也不能停。","o":["全连接（mesh）","总线","单交换机星形结构","Daisy-chain"],"a":0,"e":"对少量关键节点，网状结构能提高可靠性（4 个节点——6 条链路）。"},
    {"q":"星形拓扑的主要风险是什么？","o":["中心交换机是单一故障点","网线用量太多","无法增加电脑","速度非常慢"],"a":0,"e":"因此重要的办公场所会配备备用交换机或第二条链路。"},
    {"q":"6 个节点的环形网络中，网线有两处断开。结果会怎样？","o":["网络可能分裂成两部分","什么都不会改变","只有一台电脑断开","速度会提高"],"a":0,"e":"环形网络能承受一处断裂，两处则不行。"}]
   </script></div>
@@ -792,7 +792,7 @@ code{color:var(--accent)}
 hajm = float(input())
 tezlik = float(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"800\n100","out":"Vaqt: 64.0 s"},{"in":"50\n100","out":"Vaqt: 4.0 s"},{"in":"1.5\n12","out":"Vaqt: 1.0 s"},{"in":"700\n25","out":"Vaqt: 224.0 s"},{"in":"3\n7","out":"Vaqt: 3.4 s","nom":"kasr natija"}]</script>
+  <script type="application/json" class="testlar">[{"in":"800\n100","out":"Vaqt: 64.0 s"},{"in":"50\n100","out":"Vaqt: 4.0 s"},{"in":"1.5\n12","out":"Vaqt: 1.0 s"},{"in":"700\n25","out":"Vaqt: 224.0 s"},{"in":"3\n7","out":"Vaqt: 3.4 s","nom":"小数结果"}]</script>
   <script type="text/plain" class="yechim">
 hajm = float(input())
 tezlik = float(input())
@@ -804,7 +804,7 @@ print(f"Vaqt: {hajm * 8 / tezlik:.1f} s")
 tur = input().strip().lower()
 n = int(input())
   </script>
-  <script type="application/json" class="testlar">[{"in":"mesh\n6","out":"Kabellar: 15"},{"in":"yulduz\n12","out":"Kabellar: 12"},{"in":"shina\n5","out":"Kabellar: 4"},{"in":"Halqa\n8","out":"Kabellar: 8","nom":"katta harf bilan"},{"in":"mesh\n100","out":"Kabellar: 4950"},{"in":"daraxt\n7","out":"Noma’lum topologiya"}]</script>
+  <script type="application/json" class="testlar">[{"in":"mesh\n6","out":"Kabellar: 15"},{"in":"yulduz\n12","out":"Kabellar: 12"},{"in":"shina\n5","out":"Kabellar: 4"},{"in":"Halqa\n8","out":"Kabellar: 8","nom":"大写字母开头"},{"in":"mesh\n100","out":"Kabellar: 4950"},{"in":"daraxt\n7","out":"Noma’lum topologiya"}]</script>
   <script type="text/plain" class="yechim">
 tur = input().strip().lower()
 n = int(input())
@@ -827,7 +827,7 @@ else:
 url = input().strip()
 # maslahat: split("://", 1), split("?")[0], split("/", 1)
   </script>
-  <script type="application/json" class="testlar">[{"in":"https://www.example.uz/katalog/telefonlar?narx=max","out":"Protokol: https\nDomen: www.example.uz\nYo‘l: /katalog/telefonlar"},{"in":"http://example.com","out":"Protokol: http\nDomen: example.com\nYo‘l: /","nom":"yo‘lsiz"},{"in":"https://my.gov.uz/oz#xizmatlar","out":"Protokol: https\nDomen: my.gov.uz\nYo‘l: /oz","nom":"fragment bilan"},{"in":"ftp://files.example.org/hisobot/2026/yanvar.xlsx","out":"Protokol: ftp\nDomen: files.example.org\nYo‘l: /hisobot/2026/yanvar.xlsx"}]</script>
+  <script type="application/json" class="testlar">[{"in":"https://www.example.uz/katalog/telefonlar?narx=max","out":"Protokol: https\nDomen: www.example.uz\nYo‘l: /katalog/telefonlar"},{"in":"http://example.com","out":"Protokol: http\nDomen: example.com\nYo‘l: /","nom":"没有路径"},{"in":"https://my.gov.uz/oz#xizmatlar","out":"Protokol: https\nDomen: my.gov.uz\nYo‘l: /oz","nom":"带片段标识"},{"in":"ftp://files.example.org/hisobot/2026/yanvar.xlsx","out":"Protokol: ftp\nDomen: files.example.org\nYo‘l: /hisobot/2026/yanvar.xlsx"}]</script>
   <script type="text/plain" class="yechim">
 url = input().strip()
 protokol, qolgan = url.split("://", 1)
@@ -847,7 +847,7 @@ print("Yo‘l:", yol)
 s = input().strip()
 qismlar = s.split(".")
   </script>
-  <script type="application/json" class="testlar">[{"in":"192.168.1.15","out":"To‘g‘ri\nXususiy manzil"},{"in":"203.0.113.25","out":"To‘g‘ri\nOmmaviy manzil"},{"in":"10.0.0.1","out":"To‘g‘ri\nXususiy manzil"},{"in":"172.20.5.4","out":"To‘g‘ri\nXususiy manzil","nom":"172.16–31 oralig‘i"},{"in":"172.32.0.1","out":"To‘g‘ri\nOmmaviy manzil","nom":"172.32 — xususiy emas"},{"in":"256.1.1.1","out":"Noto‘g‘ri"},{"in":"10.0.0","out":"Noto‘g‘ri","nom":"3 qism"},{"in":"1.2.3.a","out":"Noto‘g‘ri"},{"in":"1..2.3","out":"Noto‘g‘ri","nom":"bo‘sh qism"}]</script>
+  <script type="application/json" class="testlar">[{"in":"192.168.1.15","out":"To‘g‘ri\nXususiy manzil"},{"in":"203.0.113.25","out":"To‘g‘ri\nOmmaviy manzil"},{"in":"10.0.0.1","out":"To‘g‘ri\nXususiy manzil"},{"in":"172.20.5.4","out":"To‘g‘ri\nXususiy manzil","nom":"172.16–31 范围"},{"in":"172.32.0.1","out":"To‘g‘ri\nOmmaviy manzil","nom":"172.32 不是私有地址"},{"in":"256.1.1.1","out":"Noto‘g‘ri"},{"in":"10.0.0","out":"Noto‘g‘ri","nom":"3 段"},{"in":"1.2.3.a","out":"Noto‘g‘ri"},{"in":"1..2.3","out":"Noto‘g‘ri","nom":"空段"}]</script>
   <script type="text/plain" class="yechim">
 s = input().strip()
 qismlar = s.split(".")
@@ -899,7 +899,7 @@ F = int(input())   # filiallar soni
 K = int(input())   # har bir filialdagi kompyuterlar
 # smetani hisoblang
     </script>
-    <script type="application/json" class="testlar">[{"in":"3\n30","out":"Routerlar: 3\nKommutatorlar: 6\nKabellar: 90\nJami: 13200000 so‘m","nom":"3 filial × 30"},{"in":"1\n24","out":"Routerlar: 1\nKommutatorlar: 1\nKabellar: 24\nJami: 2820000 so‘m","nom":"1 filial, VPN yo‘q"},{"in":"1\n25","out":"Routerlar: 1\nKommutatorlar: 2\nKabellar: 25\nJami: 3750000 so‘m","nom":"25 kompyuter → 2 kommutator"},{"in":"2\n50","out":"Routerlar: 2\nKommutatorlar: 6\nKabellar: 100\nJami: 11800000 so‘m","nom":"2 filial × 50"}]</script>
+    <script type="application/json" class="testlar">[{"in":"3\n30","out":"Routerlar: 3\nKommutatorlar: 6\nKabellar: 90\nJami: 13200000 so‘m","nom":"3 个分支 × 30"},{"in":"1\n24","out":"Routerlar: 1\nKommutatorlar: 1\nKabellar: 24\nJami: 2820000 so‘m","nom":"1 个分支，无 VPN"},{"in":"1\n25","out":"Routerlar: 1\nKommutatorlar: 2\nKabellar: 25\nJami: 3750000 so‘m","nom":"25 台电脑 → 2 台交换机"},{"in":"2\n50","out":"Routerlar: 2\nKommutatorlar: 6\nKabellar: 100\nJami: 11800000 so‘m","nom":"2 个分支 × 50"}]</script>
     <script type="text/plain" class="yechim">
 import math
 F = int(input())
@@ -922,7 +922,7 @@ print(f"Jami: {jami} so‘m")
   <h2>巩固</h2>
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"哪个命令显示计算机的 IP 地址和网关（Windows）？","o":["ipconfig","ping","tracert","nslookup"],"a":0,"e":"ipconfig——网络配置。"},
-   {"q":"<code>ping ombor.lan</code>：“Lost = 4 (100% loss)”。最正确的结论是？","o":["服务器没有应答——已关机或断开","DNS ishlamayapti","网速低","一切正常"],"a":0,"e":"名称已解析为 IP（地址已显示），但设备没有应答。"},
+   {"q":"<code>ping ombor.lan</code>：“Lost = 4 (100% loss)”。最正确的结论是？","o":["服务器没有应答——已关机或断开","DNS 不工作","网速低","一切正常"],"a":0,"e":"名称已解析为 IP（地址已显示），但设备没有应答。"},
    {"q":"理想情况下，在 40 Mbit/s 的线路上下载 200 MB 的文件需要多少秒？","o":["40 s","5 s","8 s","25 s"],"a":0,"e":"200 × 8 / 40 = 40 s."},
    {"q":"哪个地址是专用（本地）地址？","o":["172.18.0.9","172.40.0.9","203.0.113.9","8.8.4.4"],"a":0,"e":"172.16.0.0–172.31.255.255 是私有地址段。"},
    {"q":"7 个节点的网状拓扑中有多少条通信链路？","o":["21","49","42","7"],"a":0,"e":"7·6/2 = 21."}]
@@ -1167,7 +1167,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

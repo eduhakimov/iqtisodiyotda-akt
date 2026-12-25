@@ -661,12 +661,12 @@ code{color:var(--accent)}
   [
    {"t":"人机协同教学（human–AI co-teaching）","d":"在课程设计和实施中明确划分教师与人工智能任务的模式：人工智能提供速度和数量，教师保证目标、质量和责任。"},
    {"t":"课程脚本","d":"分步骤的教学计划：每个环节的时间、活动、主导者、工具和预期成果。"},
-   {"t":"Prompt","d":"交给人工智能的任务文本。好的提示词包含角色、背景、任务、格式和限制。"},
-   {"t":"Rubrika","d":"作业评分标准表：清楚写明每项指标在每个等级上的要求。"},
+   {"t":"提示词（Prompt）","d":"交给人工智能的任务文本。好的提示词包含角色、背景、任务、格式和限制。"},
+   {"t":"评分量规","d":"作业评分标准表：清楚写明每项指标在每个等级上的要求。"},
    {"t":"苏格拉底教学法","d":"不给现成答案，而用引导性问题让学生自己得出结论。可以把人工智能辅导员设置成这种模式。"},
    {"t":"反思","d":"课程结束时学生自己分析学到了什么、哪里没懂、接下来做什么。"},
    {"t":"事实核查（fact-checking）","d":"把人工智能给出的定义、数字和来源与可靠来源（教材、官方网站）进行比对。"},
-   {"t":"SI deklaratsiyasi","d":"公开说明作业中在哪个环节、出于什么目的使用了哪种人工智能工具的简短声明。"}
+   {"t":"AI 使用声明","d":"公开说明作业中在哪个环节、出于什么目的使用了哪种人工智能工具的简短声明。"}
   ]
   </script></div>
 </section>
@@ -736,9 +736,9 @@ Cheklovlar: jami aynan 80 daqiqa; har bosqichda talaba faol bo‘lsin;
   <div class="callout warn"><span class="ct">AI初稿节选（其中有错误！）</span><p>1）<b>需求定律：</b>在其他条件不变时，商品价格上涨，其需求量也随之增加。<br>2）<b>均衡价格</b>是需求曲线与供给曲线交点处的价格。<br>3）如果需求价格弹性系数的绝对值大于1（|E| &gt; 1），则称需求<b>缺乏弹性</b>。<br>4）供给定律：价格上涨时，生产者增加供给量。</p></div>
 
   <div class="w-trials" data-title="练习：检查AI初稿"><script type="application/json">
-  [{"t":"1-band","task":"<p>阅读草稿第 1 条：“价格上涨时，需求量也增加。”</p>","predict":{"q":"这个表述正确吗？","o":["正确","错误：价格上涨，需求量减少","只对贵重商品成立","只对服务成立"],"a":1},"result":"错误——两者是反向关系","why":"需求定律：其他条件不变时，价格与需求量之间呈<b>反向</b>关系。人工智能用自信的语气写错了——正因如此必须核查。","more":"例外情况（如吉芬商品）在教材中单独讨论，但一般规律是反向关系。"},
-   {"t":"3-band","task":"<p>阅读第 3 条：“若 |E| &gt; 1，则需求缺乏弹性。”</p>","predict":{"q":"正确的术语是哪个？","o":["|E| > 1 — 富有弹性的需求","|E| > 1 — 缺乏弹性的需求","|E| > 1——单位弹性","|E| > 1 — 完全无弹性"],"a":0},"result":"|E| &gt; 1 — 富有弹性的需求","why":"|E| &gt; 1——富有弹性，|E| &lt; 1——缺乏弹性，|E| = 1——单位弹性。人工智能把术语弄反了。"},
-   {"t":"Vaqt balansi","task":"<p>人工智能教案中的环节：导入 15、新课 40、练习 25、小组活动 20、检测 15、反思 5 分钟。</p>","predict":{"q":"主要问题是什么？","o":["总计 120 分钟——80 分钟装不下","反思是多余的","练习不够","没有任何问题"],"a":0},"result":"Jami 120 daqiqa","why":"人工智能并不总是遵守限制条件。教师重新分配时间：例如把新课压缩到 20 分钟、小组活动压缩到 15 分钟。"}]
+  [{"t":"第 1 项","task":"<p>阅读草稿第 1 条：“价格上涨时，需求量也增加。”</p>","predict":{"q":"这个表述正确吗？","o":["正确","错误：价格上涨，需求量减少","只对贵重商品成立","只对服务成立"],"a":1},"result":"错误——两者是反向关系","why":"需求定律：其他条件不变时，价格与需求量之间呈<b>反向</b>关系。人工智能用自信的语气写错了——正因如此必须核查。","more":"例外情况（如吉芬商品）在教材中单独讨论，但一般规律是反向关系。"},
+   {"t":"第 3 项","task":"<p>阅读第 3 条：“若 |E| &gt; 1，则需求缺乏弹性。”</p>","predict":{"q":"正确的术语是哪个？","o":["|E| > 1 — 富有弹性的需求","|E| > 1 — 缺乏弹性的需求","|E| > 1——单位弹性","|E| > 1 — 完全无弹性"],"a":0},"result":"|E| &gt; 1 — 富有弹性的需求","why":"|E| &gt; 1——富有弹性，|E| &lt; 1——缺乏弹性，|E| = 1——单位弹性。人工智能把术语弄反了。"},
+   {"t":"时间分配","task":"<p>人工智能教案中的环节：导入 15、新课 40、练习 25、小组活动 20、检测 15、反思 5 分钟。</p>","predict":{"q":"主要问题是什么？","o":["总计 120 分钟——80 分钟装不下","反思是多余的","练习不够","没有任何问题"],"a":0},"result":"共 120 分钟","why":"人工智能并不总是遵守限制条件。教师重新分配时间：例如把新课压缩到 20 分钟、小组活动压缩到 15 分钟。"}]
   </script></div>
 
   <h3>模拟器：人机协作课堂规划器</h3>
@@ -852,7 +852,7 @@ Cheklovlar: jami aynan 80 daqiqa; har bosqichda talaba faol bo‘lsin;
       var st=start.map(function(p){return p.slice(1);});
       var wrap=document.createElement("div"); wrap.className="a13-wrap";
       var tb=document.createElement("table"); tb.className="a13-tb";
-      var hr=document.createElement("tr"); ["阶段","Daqiqa","Yetakchi","AI 工具"].forEach(function(h){ var th=document.createElement("th"); th.textContent=h; hr.appendChild(th); }); tb.appendChild(hr);
+      var hr=document.createElement("tr"); ["阶段","分钟","Yetakchi","AI 工具"].forEach(function(h){ var th=document.createElement("th"); th.textContent=h; hr.appendChild(th); }); tb.appendChild(hr);
       var mins=[]; for(var m=0;m<=40;m+=5) mins.push([m,m+" daq"]);
       PH.forEach(function(p,i){
         var tr=document.createElement("tr"), td=document.createElement("td"); td.textContent=(i+1)+". "+p[0]; tr.appendChild(td);
@@ -874,7 +874,7 @@ Cheklovlar: jami aynan 80 daqiqa; har bosqichda talaba faol bo‘lsin;
         st.forEach(function(r){ tot+=r[0]; if(r[1]==="ai"||r[1]==="h"||r[2]!=="yoq") ait+=r[0]; });
         tl.innerHTML=""; st.forEach(function(r,i){ if(!r[0]) return; var s=document.createElement("span"); s.style.width=(r[0]/Math.max(tot,80)*100)+"%"; s.style.background=COL[i]; s.textContent=r[0]; s.title=PH[i][0]; tl.appendChild(s); });
         var share=tot?Math.round(ait/tot*100):0;
-        if(tot===80){ pts+=15; } else f.push("✕ Jami vaqt "+tot+" 分钟——应正好为 80（−15）。");
+        if(tot===80){ pts+=15; } else f.push("✕ 总时间 "+tot+" 分钟——应正好为 80（−15）。");
         if(share>=20&&share<=60){ pts+=15; } else if(share<20){ pts+=5; f.push("ℹ AI 占比 "+share+"%——没有充分利用（−10）。"); } else f.push("⚠ AI 占比 "+share+"%——课堂变得依赖屏幕（−15）。");
         var r2=st[1]; if(r2[1]==="o"||r2[1]==="h") pts+=15; else if(r2[1]==="ai"){ pts+=3; f.push("⚠ 新课完全交给人工智能：有出错和学习动力下降的风险（−12）。"); } else { pts+=8; f.push("ℹ 新课只靠学生自学——教师应当引导（−7）。"); }
         var r3=st[2]; if(r3[2]==="tutor"||r3[1]==="h"||r3[1]==="ai") pts+=15; else { pts+=7; f.push("ℹ 练习环节用人工智能辅导员可实现个性化（−8）。"); }
@@ -906,7 +906,7 @@ Cheklovlar: jami aynan 80 daqiqa; har bosqichda talaba faol bo‘lsin;
   <div class="w-quiz" data-title="5 个问题"><script type="application/json">
   [{"q":"在协同模式中，人工智能最适合的任务是什么？","o":["快速起草分层练习和测试题","确定课程目标","评定最终成绩","处理申诉"],"a":0,"e":"数量和速度归人工智能；目标、成绩和申诉归教师。"},
    {"q":"哪一项完整列出了好提示词的组成部分？","o":["角色、背景、任务、格式、限制","只有主题名称","主题加“快点”二字","只有格式"],"a":0,"e":"这五项让结果明确且便于核查。"},
-   {"q":"如果人工智能初稿中出现无来源的精确统计数据，应怎么办？","o":["在官方来源中核实，无法证实就删除或标注“假设”","原样保留","Yaxlitlanadi","让学生背下来"],"a":0,"e":"未经核实的数字可能是幻觉。"},
+   {"q":"如果人工智能初稿中出现无来源的精确统计数据，应怎么办？","o":["在官方来源中核实，无法证实就删除或标注“假设”","原样保留","会四舍五入","让学生背下来"],"a":0,"e":"未经核实的数字可能是幻觉。"},
    {"q":"在 80 分钟的协同课堂中，AI 占比的合理区间是多少（按规划器的标准）？","o":["大约 20–60%","0%","100%","90% 以上"],"a":0,"e":"太少——错失机会；太多——失去面对面交流。"},
    {"q":"如果小组里有学生没有设备，最合适的解决办法是什么？","o":["在教案中安排结对学习、教室电脑和纸质替代方案","让他们不用上课","只要求他们用人工智能辅导员自学","给他们打低分"],"a":0,"e":"协同模式应当保障机会均等。"}]
   </script></div>
@@ -1157,7 +1157,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

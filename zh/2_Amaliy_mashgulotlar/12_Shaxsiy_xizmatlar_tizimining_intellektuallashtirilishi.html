@@ -665,7 +665,7 @@ code{color:var(--accent)}
    {"t":"基于内容的过滤","d":"根据商品特征（类别、品牌、标签）与用户兴趣的匹配程度推荐。"},
    {"t":"余弦相似度","d":"两个向量夹角的余弦：接近 1 表示非常相似，0 表示毫无共同点。用于比较用户的评分向量。"},
    {"t":"冷启动问题","d":"由于缺少新用户或新商品的信息而难以推荐。"},
-   {"t":"Niyat (intent)","d":"聊天机器人中用户消息的目的：“挂失银行卡”“查询余额”“找人工客服”。"},
+   {"t":"意图（intent）","d":"聊天机器人中用户消息的目的：“挂失银行卡”“查询余额”“找人工客服”。"},
    {"t":"同意（consent）","d":"用户对其个人数据用于特定目的所作的知情、自愿的许可。还应当可以撤回。"}
   ]
   </script></div>
@@ -687,7 +687,7 @@ code{color:var(--accent)}
     <svg viewBox="0 0 760 150" role="img" aria-label="个性化循环">
       <g font-family="Inter, sans-serif" font-size="13" text-anchor="middle">
         <rect x="10" y="40" width="130" height="64" rx="12" style="fill:var(--surface-2);stroke:var(--accent)" stroke-width="2"/><text x="75" y="68" style="fill:var(--text)" font-weight="700">数据</text><text x="75" y="88" style="fill:var(--text-2)" font-size="11">浏览、购买、评分</text>
-        <rect x="165" y="40" width="130" height="64" rx="12" style="fill:var(--surface-2);stroke:var(--accent)" stroke-width="2"/><text x="230" y="68" style="fill:var(--text)" font-weight="700">画像</text><text x="230" y="88" style="fill:var(--text-2)" font-size="11">兴趣向量</text>
+        <rect x="165" y="40" width="130" height="64" rx="12" style="fill:var(--surface-2);stroke:var(--accent)" stroke-width="2"/><text x="230" y="68" style="fill:var(--text)" font-weight="700">配置文件</text><text x="230" y="88" style="fill:var(--text-2)" font-size="11">兴趣向量</text>
         <rect x="320" y="40" width="130" height="64" rx="12" style="fill:rgba(var(--accent-rgb),.14);stroke:var(--accent)" stroke-width="2"/><text x="385" y="68" style="fill:var(--text)" font-weight="700">模型</text><text x="385" y="88" style="fill:var(--text-2)" font-size="11">相似度、概率</text>
         <rect x="475" y="40" width="130" height="64" rx="12" style="fill:var(--surface-2);stroke:var(--accent)" stroke-width="2"/><text x="540" y="68" style="fill:var(--text)" font-weight="700">推送</text><text x="540" y="88" style="fill:var(--text-2)" font-size="11">推荐、回答</text>
         <rect x="630" y="40" width="120" height="64" rx="12" style="fill:var(--surface-2);stroke:var(--accent-2)" stroke-width="2"/><text x="690" y="68" style="fill:var(--text)" font-weight="700">反应</text><text x="690" y="88" style="fill:var(--text-2)" font-size="11">点击/略过</text>
@@ -740,11 +740,11 @@ code{color:var(--accent)}
   <script>
   (function(){
     var w=document.getElementById('a12-rc'); if(!w) return;
-    var IT=['👟 Krossovka','🎧 耳机','📚 Kitob','🍳 Tova','⌚ Fitnes-soat','🎒 Ryukzak'];
+    var IT=['👟 运动鞋','🎧 耳机','📚 Kitob','🍳 Tova','⌚ 运动手表','🎒 背包'];
     var U=[['Aziz',[5,4,0,1,0,2]],['Dilnoza',[4,0,0,1,5,4]],['Kamola',[1,2,5,5,0,1]],['Jasur',[5,5,1,0,4,0]]];
     var me=[5,0,0,1,0,0];
     var th=w.querySelector('.a12-h'),tb=w.querySelector('.a12-b'),out=w.querySelector('.a12-out');
-    th.innerHTML='<tr><th>Xaridor</th>'+IT.map(function(t){return '<th>'+t+'</th>';}).join('')+'<th>相似度</th></tr>';
+    th.innerHTML='<tr><th>顾客</th>'+IT.map(function(t){return '<th>'+t+'</th>';}).join('')+'<th>相似度</th></tr>';
     function cos(a,b){var d=0,x=0,y=0;for(var i=0;i<a.length;i++){d+=a[i]*b[i];x+=a[i]*a[i];y+=b[i]*b[i];}return (x&&y)?d/Math.sqrt(x*y):0;}
     function stars(v,i){var s='';for(var k=1;k<=5;k++)s+='<span data-i="'+i+'" data-k="'+k+'" class="'+(k<=v?'on':'')+'">★</span>';return '<span class="a12-s">'+s+'</span>';}
     function draw(){
@@ -758,7 +758,7 @@ code{color:var(--accent)}
       var best=-1;pred.forEach(function(p,i){if(p!==null&&p!==undefined&&(best<0||p>pred[best]))best=i;});
       var top=0;sims.forEach(function(s,j){if(s>sims[top])top=j;});
       if(best<0){out.innerHTML='你已给所有商品评分，或相似买家没有提供相关信息——需要有新商品才能推荐。';return;}
-      out.innerHTML=(pred[best]>=3.5?'✅ <b>Tavsiya: '+IT[best]+'</b> (bashorat ≈ '+pred[best].toFixed(1)+' ball).':'🤔 预测最高的是—— '+IT[best]+' (≈ '+pred[best].toFixed(1)+')，但低于 3.5：系统不作任何推荐。')+'<br>为什么？与你最相似的买家是 <b>'+U[top][0]+'</b>（相似度 '+sims[top].toFixed(2)+'）。系统会推荐与你相似的人打高分的商品。<br><span style="color:var(--text-2)">试一试：给 📚 书和 🍳 煎锅打 5 分——最相似的买家会变成 Kamola；观察其他商品的预测值如何变化。再给 ⌚ 健身手表打 1 分——推荐结果也会改变。</span>';
+      out.innerHTML=(pred[best]>=3.5?'✅ <b>推荐： '+IT[best]+'</b>（预测 ≈ '+pred[best].toFixed(1)+' ball).':'🤔 预测最高的是—— '+IT[best]+' (≈ '+pred[best].toFixed(1)+')，但低于 3.5：系统不作任何推荐。')+'<br>为什么？与你最相似的买家是 <b>'+U[top][0]+'</b>（相似度 '+sims[top].toFixed(2)+'）。系统会推荐与你相似的人打高分的商品。<br><span style="color:var(--text-2)">试一试：给 📚 书和 🍳 煎锅打 5 分——最相似的买家会变成 Kamola；观察其他商品的预测值如何变化。再给 ⌚ 健身手表打 1 分——推荐结果也会改变。</span>';
     }
     tb.addEventListener('click',function(e){var s=e.target.closest('span[data-k]');if(!s)return;var i=+s.dataset.i,k=+s.dataset.k;me[i]=(me[i]===k?0:k);draw();});
     draw();
@@ -837,7 +837,7 @@ print("O‘xshashlik:", round(cos, 2))
       if(!tot)ans='抱歉，我没有理解您的问题（置信度 0%）。我提供银行业务方面的帮助。需要转人工吗？<i>[规则：听不懂的请求——不编造答案]</i>';
       else if(risk)ans='⚠ 这是敏感情况。 '+(sc[1]?'建议您先立即冻结银行卡。 ':'')+'正在为您转接<b>安全部门客服</b>。请勿向任何人透露短信验证码和银行卡信息。<i>[规则：涉及诈骗——人工监督]</i>';
       else if(conf<0.6)ans='您的问题可能涉及多个主题（置信度 '+Math.round(conf*100)+'%）。请说明清楚，或者需要转人工吗？<i>[规则：置信度 &lt; 60%——追问或转交人工]</i>';
-      else ans=I[best][2]+' <i>[Niyat: '+I[best][0]+', ishonch '+Math.round(conf*100)+'%]</i>';
+      else ans=I[best][2]+' <i>[意图： '+I[best][0]+'，置信度 '+Math.round(conf*100)+'%]</i>';
       chat.insertAdjacentHTML('beforeend','<div class="a12-msg u">'+esc(txt)+'</div><div class="a12-msg b">'+ans+'</div>');
       while(chat.children.length>9)chat.removeChild(chat.children[1]);
       q.value='';
@@ -897,7 +897,7 @@ a = list(map(int, input().split()))
 b = list(map(int, input().split()))
 # o‘xshashlikni hisoblang
   </script>
-  <script type="application/json" class="testlar">[{"in":"5 0 0 1 0 0\n5 4 0 1 0 2","out":"0.75","nom":"Siz va Aziz"},{"in":"2 4 2\n1 2 1","out":"1.00","nom":"proporsional"},{"in":"5 0 0\n0 4 3","out":"0.00","nom":"umumiylik yo‘q"},{"in":"0 0 0\n3 4 5","out":"0.00","nom":"nol vektor"}]</script>
+  <script type="application/json" class="testlar">[{"in":"5 0 0 1 0 0\n5 4 0 1 0 2","out":"0.75","nom":"你和 Aziz"},{"in":"2 4 2\n1 2 1","out":"1.00","nom":"成比例"},{"in":"5 0 0\n0 4 3","out":"0.00","nom":"没有共同项"},{"in":"0 0 0\n3 4 5","out":"0.00","nom":"零向量"}]</script>
   <script type="text/plain" class="yechim">
 import math
 a = list(map(int, input().split()))
@@ -915,7 +915,7 @@ x = set(input().split())
 y = set(input().split())
 # & — kesishma, | — birlashma
   </script>
-  <script type="application/json" class="testlar">[{"in":"sport musiqa texnika\ntexnika sport simsiz","out":"0.50","nom":"2 / 4"},{"in":"kitob tarix\nkitob tarix","out":"1.00","nom":"to‘liq mos"},{"in":"oshxona\nsport texnika","out":"0.00","nom":"umumiy yo‘q"},{"in":"a b c d e\na","out":"0.20","nom":"1 / 5"}]</script>
+  <script type="application/json" class="testlar">[{"in":"sport musiqa texnika\ntexnika sport simsiz","out":"0.50","nom":"2 / 4"},{"in":"kitob tarix\nkitob tarix","out":"1.00","nom":"完全匹配"},{"in":"oshxona\nsport texnika","out":"0.00","nom":"没有交集"},{"in":"a b c d e\na","out":"0.20","nom":"1 / 5"}]</script>
   <script type="text/plain" class="yechim">
 x = set(input().split())
 y = set(input().split())
@@ -932,7 +932,7 @@ for _ in range(n):
     mahsulotlar.append((nom, float(ball)))
 # saralash: sorted(..., key=lambda m: -m[1])
   </script>
-  <script type="application/json" class="testlar">[{"in":"4\nkrossovka 4.6\nkitob 2.1\nsoat 4.9\nryukzak 3.7","out":"soat krossovka"},{"in":"3\nA 2.0\nB 3.4\nC 1.0","out":"Tavsiya yo‘q","nom":"hammasi past"},{"in":"3\ntova 3.5\nchoynak 2\nqoshiq 1","out":"tova","nom":"faqat bitta, chegara 3.5"},{"in":"3\nX 4.0\nY 4.0\nZ 4.5","out":"Z X","nom":"teng ballar — kiritish tartibi"}]</script>
+  <script type="application/json" class="testlar">[{"in":"4\nkrossovka 4.6\nkitob 2.1\nsoat 4.9\nryukzak 3.7","out":"soat krossovka"},{"in":"3\nA 2.0\nB 3.4\nC 1.0","out":"Tavsiya yo‘q","nom":"全部偏低"},{"in":"3\ntova 3.5\nchoynak 2\nqoshiq 1","out":"tova","nom":"只有一个，阈值 3.5"},{"in":"3\nX 4.0\nY 4.0\nZ 4.5","out":"Z X","nom":"分数相同按输入顺序"}]</script>
   <script type="text/plain" class="yechim">
 n = int(input())
 mahsulotlar = []
@@ -991,7 +991,7 @@ def cos(a, b):
 
 # davom ettiring
     </script>
-    <script type="application/json" class="testlar">[{"in":"4\n5 0 0 1 0 0\n5 4 0 1 0 2\n4 0 0 1 5 4\n1 2 5 5 0 1\n5 5 1 0 4 0","out":"Eng o‘xshash: 1\nTavsiya: 2","nom":"darsdagi misol"},{"in":"2\n0 5 5 0\n1 4 5 4\n5 0 0 5","out":"Eng o‘xshash: 1\nTavsiya: 4","nom":"1 ball tavsiya emas"},{"in":"2\n0 0 0\n5 4 3\n1 1 1","out":"Sovuq start","nom":"hech narsa baholanmagan"},{"in":"2\n5 5 0\n5 5 3\n4 4 2","out":"Eng o‘xshash: 2\nTavsiya yo‘q","nom":"o‘xshash bor, lekin yuqori baho yo‘q"},{"in":"3\n4 0 0 0\n0 5 5 0\n4 0 0 0\n4 4 0 5","out":"Eng o‘xshash: 2\nTavsiya yo‘q","nom":"aynan bir xil xaridor"}]</script>
+    <script type="application/json" class="testlar">[{"in":"4\n5 0 0 1 0 0\n5 4 0 1 0 2\n4 0 0 1 5 4\n1 2 5 5 0 1\n5 5 1 0 4 0","out":"Eng o‘xshash: 1\nTavsiya: 2","nom":"课堂示例"},{"in":"2\n0 5 5 0\n1 4 5 4\n5 0 0 5","out":"Eng o‘xshash: 1\nTavsiya: 4","nom":"1 分不构成推荐"},{"in":"2\n0 0 0\n5 4 3\n1 1 1","out":"Sovuq start","nom":"没有任何评分"},{"in":"2\n5 5 0\n5 5 3\n4 4 2","out":"Eng o‘xshash: 2\nTavsiya yo‘q","nom":"有相似用户，但没有高分"},{"in":"3\n4 0 0 0\n0 5 5 0\n4 0 0 0\n4 4 0 5","out":"Eng o‘xshash: 2\nTavsiya yo‘q","nom":"完全相同的买家"}]</script>
     <script type="text/plain" class="yechim">
 import math
 n = int(input())
@@ -1274,7 +1274,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};

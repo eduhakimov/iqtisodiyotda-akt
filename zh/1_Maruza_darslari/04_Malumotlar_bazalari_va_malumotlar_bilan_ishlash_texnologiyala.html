@@ -668,7 +668,7 @@ code{color:var(--accent)}
    {"t":"主键（Primary Key，PK）","d":"唯一标识每条记录的字段。不重复、不为空：mijoz_id、纳税人识别号、护照号。"},
    {"t":"外键（Foreign Key，FK）","d":"指向另一张表主键的字段。它把表关联起来：Buyurtmalar.mijoz_id → Mijozlar.id。"},
    {"t":"SQL","d":"Structured Query Language——操作关系数据库的标准语言：SELECT、INSERT、UPDATE、DELETE、CREATE ……"},
-   {"t":"Tranzaksiya (transaction)","d":"按“要么全做，要么全不做”原则执行的一组操作。例如转账：从一个账户扣款，再记入另一个账户。"},
+   {"t":"事务（transaction）","d":"按“要么全做，要么全不做”原则执行的一组操作。例如转账：从一个账户扣款，再记入另一个账户。"},
    {"t":"数据模型","d":"组织数据并表达数据间联系的方式：层次模型、网状模型、关系模型、面向对象模型、NoSQL。"}
   ]
   </script></div>
@@ -810,7 +810,7 @@ code{color:var(--accent)}
           <rect x="40" y="20" width="130" height="34" rx="9" fill="rgba(16,185,129,.15)" stroke="#10B981"/><text x="105" y="42" fill="currentColor">供应商 A</text>
           <rect x="390" y="20" width="130" height="34" rx="9" fill="rgba(16,185,129,.15)" stroke="#10B981"/><text x="455" y="42" fill="currentColor">供应商 B</text>
           <rect x="40" y="116" width="130" height="34" rx="9" fill="rgba(245,158,11,.15)" stroke="#F59E0B"/><text x="105" y="138" fill="currentColor">大米</text>
-          <rect x="215" y="116" width="130" height="34" rx="9" fill="rgba(245,158,11,.15)" stroke="#F59E0B"/><text x="280" y="138" fill="currentColor">面粉：</text>
+          <rect x="215" y="116" width="130" height="34" rx="9" fill="rgba(245,158,11,.15)" stroke="#F59E0B"/><text x="280" y="138" fill="currentColor">面粉</text>
           <rect x="390" y="116" width="130" height="34" rx="9" fill="rgba(245,158,11,.15)" stroke="#F59E0B"/><text x="455" y="138" fill="currentColor">食用油</text>
           <g stroke="currentColor" opacity=".55"><line x1="105" y1="54" x2="105" y2="116"/><line x1="105" y1="54" x2="280" y2="116"/><line x1="455" y1="54" x2="280" y2="116"/><line x1="455" y1="54" x2="455" y2="116"/></g>
         </g></svg><figcaption><b>图 4.2</b> 网状模型：“面粉”来自两个供应商</figcaption></figure>
@@ -851,12 +851,12 @@ code{color:var(--accent)}
   </div>
 
   <div class="w-match" data-title="任务与合适的模型"><script type="application/json">
-  [["银行账户与转账（严格的完整性）","关系模型"],["企业组织结构树","Ierarxik model"],["从“谁给谁转过钱”的链条中发现欺诈模式","图模型（NoSQL）"],["属性各异的商品卡片目录","面向文档的模型（NoSQL）"],["一种产品由多家供应商供货（20世纪60至70年代的系统）","网状模型"]]
+  [["银行账户与转账（严格的完整性）","关系模型"],["企业组织结构树","层次模型"],["从“谁给谁转过钱”的链条中发现欺诈模式","图模型（NoSQL）"],["属性各异的商品卡片目录","面向文档的模型（NoSQL）"],["一种产品由多家供应商供货（20世纪60至70年代的系统）","网状模型"]]
   </script></div>
 
   <h3>关系数据库的“解剖结构”</h3>
   <div class="table-wrap"><div class="cap">表 4.2 “商品”表示例（价格为虚构）</div>
-  <table><thead><tr><th>id 🔑</th><th>名称</th><th>toifa</th><th>narx</th><th>qoldiq</th></tr></thead><tbody>
+  <table><thead><tr><th>id 🔑</th><th>名称</th><th>toifa</th><th>narx</th><th>余数</th></tr></thead><tbody>
     <tr><td>1</td><td>绿茶，100 克</td><td>饮品</td><td>18 000</td><td>120</td></tr>
     <tr><td>2</td><td>咖啡，250 克</td><td>饮品</td><td>65 000</td><td>40</td></tr>
     <tr><td>4</td><td>大米，1 千克</td><td>食品</td><td>22 000</td><td>200</td></tr>
@@ -986,10 +986,10 @@ INSERT INTO Xodimlar VALUES (4, 'Sardor', 'Sotuvchi', -5000);
   <h3>ACID：可靠 DBMS 的四个特性</h3>
   <p>对银行、交易所或税务系统来说，不存在“差不多正确”。处理事务的 DBMS 保证以下四个特性：</p>
   <div class="grid c2">
-    <div class="feature"><div class="ic">一个</div><h4>Atomicity：原子性</h4><p>事务要么完整执行，要么完全不执行，不存在转了一半的账。</p></div>
-    <div class="feature"><div class="ic">C 类型</div><h4>Consistency：一致性</h4><p>事务使数据库从一个正确状态转到另一个正确状态，所有规则和约束都保持成立。</p></div>
-    <div class="feature"><div class="ic">第一个</div><h4>Isolation — 隔离性</h4><p>并发事务看不到彼此“做了一半”的结果。</p></div>
-    <div class="feature"><div class="ic">没有</div><h4>Durability：持久性</h4><p>已经 COMMIT 的结果即使遇到断电，服务器重启后依然保留。</p></div>
+    <div class="feature"><div class="ic">A</div><h4>Atomicity：原子性</h4><p>事务要么完整执行，要么完全不执行，不存在转了一半的账。</p></div>
+    <div class="feature"><div class="ic">C</div><h4>Consistency：一致性</h4><p>事务使数据库从一个正确状态转到另一个正确状态，所有规则和约束都保持成立。</p></div>
+    <div class="feature"><div class="ic">I</div><h4>Isolation——隔离性</h4><p>并发事务看不到彼此“做了一半”的结果。</p></div>
+    <div class="feature"><div class="ic">D</div><h4>Durability：持久性</h4><p>已经 COMMIT 的结果即使遇到断电，服务器重启后依然保留。</p></div>
   </div>
 
   <p>现在亲眼看看原子性。商店要向供应商转账 2 000 000 苏姆（金额为虚构）。转账分两步：<b>从商店账户扣款</b>和<b>向供应商账户入账</b>。如果两步之间服务器断电，会怎样？</p>
@@ -1090,7 +1090,7 @@ INSERT INTO Xodimlar VALUES (4, 'Sardor', 'Sotuvchi', -5000);
   <p>按照 ANSI/SPARC 体系结构，数据库分三个层次看待：<b>外部层</b>（每个用户看到自己需要的“视图”：收银员看价格，经理看报表）、<b>概念层</b>（整个数据库统一的逻辑结构）和<b>内部层</b>（在磁盘上的物理存储）。由于这种分离，即使改变磁盘上的存储方式，应用程序和报表仍照常运行，这就是<b>数据独立性</b>。</p>
 
   <div class="w-quiz" data-title="你能认出这是哪项职能吗？"><script type="application/json">
-  [{"q":"收银员打不开工资表。这是DBMS的哪项功能？","o":["安全与访问权限管理","备份","数据定义（DDL）","Normallashtirish"],"a":0,"e":"权限由DCL命令（GRANT/REVOKE）管理。"},
+  [{"q":"收银员打不开工资表。这是DBMS的哪项功能？","o":["安全与访问权限管理","备份","数据定义（DDL）","归一化"],"a":0,"e":"权限由DCL命令（GRANT/REVOKE）管理。"},
    {"q":"两位买家在同一秒下单购买仓库里最后一件商品，只卖给了一位。这是哪项功能？","o":["并发访问控制（隔离性）","数据字典","导出","DDL"],"a":0,"e":"DBMS通过加锁机制让事务排队执行。"},
    {"q":"<code>ALTER TABLE Mijozlar ADD email TEXT;</code> 属于哪一类？","o":["DDL","DML","DCL","TCL"],"a":0,"e":"修改结构——属于数据定义语言。"},
    {"q":"服务器重启后，已确认的付款仍然存在。这对应ACID中的哪个字母？","o":["D — Durability","A — Atomicity","I — Isolation","C — Consistency"],"a":0,"e":"持久性：已COMMIT的结果在发生故障后依然保留。"}]
@@ -1139,13 +1139,13 @@ INSERT INTO Xodimlar VALUES (4, 'Sardor', 'Sotuvchi', -5000);
   <h2>总测验</h2>
   <div class="w-quiz" data-title="讲座 4 结业测试"><script type="application/json">
   [{"q":"数据库管理系统（DBMS）是……","o":["用于创建、维护、保护和恢复数据库的软件","数据库中所有表的集合","只能打开Excel文件的程序","计算机的硬盘"],"a":0,"e":"数据库是数据；DBMS负责对其进行管理。"},
-   {"q":"在一张大表中，客户电话写在3个地方，却只改了其中一处。这是什么异常？","o":["更新异常","删除异常","插入异常","Izolyatsiya"],"a":0,"e":"同一事实存放在多处，就会出现同步更新的问题。"},
-   {"q":"关系模型中数据以什么形式存储？","o":["通过键相互关联的表","仅为树形结构","JSON-hujjatlar","键值对"],"a":0,"e":"关系就是表；联系靠PK/FK实现。"},
+   {"q":"在一张大表中，客户电话写在3个地方，却只改了其中一处。这是什么异常？","o":["更新异常","删除异常","插入异常","隔离"],"a":0,"e":"同一事实存放在多处，就会出现同步更新的问题。"},
+   {"q":"关系模型中数据以什么形式存储？","o":["通过键相互关联的表","仅为树形结构","JSON 文档","键值对"],"a":0,"e":"关系就是表；联系靠PK/FK实现。"},
    {"q":"下列哪一项最适合作主键？","o":["企业纳税人识别号","客户姓名","商品价格","订单日期"],"a":0,"e":"纳税人识别号唯一且不变；姓名、价格、日期会重复。"},
-   {"q":"“一个订单包含多种商品，一种商品出现在多个订单中。”联系类型及解决办法是什么？","o":["M:N——通过连接表","1:1——一张表","1:N — FK mahsulotda","无法关联"],"a":0,"e":"M:N借助第三张表（BuyurtmaTarkibi）拆分为两个1:N。"},
-   {"q":"ER图是哪个设计阶段的典型产物？","o":["Konseptual","物理","Ekspluatatsiya","Zaxiralash"],"a":0,"e":"概念模型独立于DBMS来表达实体与联系。"},
+   {"q":"“一个订单包含多种商品，一种商品出现在多个订单中。”联系类型及解决办法是什么？","o":["M:N——通过连接表","1:1——一张表","1:N——FK 位于商品表","无法关联"],"a":0,"e":"M:N借助第三张表（BuyurtmaTarkibi）拆分为两个1:N。"},
+   {"q":"ER图是哪个设计阶段的典型产物？","o":["概念层","物理","运维","备份"],"a":0,"e":"概念模型独立于DBMS来表达实体与联系。"},
    {"q":"命令 <code>GRANT SELECT ON Narxlar TO kassir;</code> 属于哪一类？","o":["DCL","DDL","DML","TCL"],"a":0,"e":"授予/收回权限属于Data Control Language。"},
-   {"q":"转账执行到一半时服务器宕机；重启后该更改被撤销。这是ACID的哪一特性？","o":["Atomicity（原子性）","Durability","Isolation","Normallashtirish"],"a":0,"e":"要么全部成功，要么全部不成功。"},
+   {"q":"转账执行到一半时服务器宕机；重启后该更改被撤销。这是ACID的哪一特性？","o":["Atomicity（原子性）","Durability","Isolation","归一化"],"a":0,"e":"要么全部成功，要么全部不成功。"},
    {"q":"哪种DBMS常用于移动应用内部，且不需要单独的服务器？","o":["SQLite","Oracle Database","MS SQL Server","Neo4j"],"a":0,"e":"SQLite是嵌入式DBMS，以单个文件形式运行。"},
    {"q":"银行账户通常选用哪种模型，为什么？","o":["关系模型——为了严格的完整性和ACID事务","图模型——因为它最新","层次模型——因为树形结构速度快","键值模型——因为它简单"],"a":0,"e":"在金融领域，一致性和事务是首要的。"}]
   </script></div>
@@ -1400,7 +1400,7 @@ $$('.w-flip').forEach(function(w){
   var data=readJSON(w); if(!data) return; shell(w,'关键术语','点击卡片查看定义');
   var g=el('div','flip-grid'); w.appendChild(g); var opened=0;
   data.forEach(function(d){ var f=el('div','flip','<div class="fi"><div class="ff"><b>'+d.t+'</b><small>点击查看定义</small></div><div class="fbk">'+d.d+'</div></div>'); f.tabIndex=0; f.setAttribute('role','button');
-    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' ochildi';} }
+    function tog(){ f.classList.toggle('on'); if(!f.dataset.o){f.dataset.o=1;opened++; $('.w-score',w).textContent=opened+' / '+data.length+' 已打开';} }
     f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();} }); g.appendChild(f); });
   var row=el('div','row'); row.style.marginTop='14px'; var a=el('button','btn sm','全部展开'), b=el('button','btn sm','全部收起'), s=el('button','btn sm','↻ 打乱'); a.type=b.type=s.type='button';
   a.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.add('on');});}; b.onclick=function(){$$('.flip',g).forEach(function(f){f.classList.remove('on');});}; s.onclick=function(){shuffle($$('.flip',g)).forEach(function(f){g.appendChild(f);});};
