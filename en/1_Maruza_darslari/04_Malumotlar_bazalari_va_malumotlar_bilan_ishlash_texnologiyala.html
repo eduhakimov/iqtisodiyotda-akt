@@ -788,7 +788,7 @@ code{color:var(--accent)}
   <p>A <b>data model</b> is a set of rules defining the structure in which data is stored and how the relationships between data are expressed. Historically several models appeared; each met the technical possibilities and business needs of its time.</p>
 
   <div class="tabs">
-    <div class="tab" data-label="Ierarxik">
+    <div class="tab" data-label="Hierarchical">
       <p><b>Hierarchical model</b>: data is shaped like a <b>tree</b>: each element has only <b>one</b> “parent”. It appeared in the 1960s (for example, IBM’s IMS system). Organisational structures, file folders and charts of accounts fit it well.</p>
       <figure class="fig"><svg viewBox="0 0 560 190" role="img" aria-label="Diagram of the hierarchical model">
         <g font-family="Inter, sans-serif" font-size="13" text-anchor="middle">
@@ -803,7 +803,7 @@ code{color:var(--accent)}
         </g></svg><figcaption><b>Figure 4.1.</b> Hierarchical model: every node has one parent</figcaption></figure>
       <p><b>Advantage:</b> “top-down” searching is very fast. <b>Disadvantage:</b> a case like “one employee works in two departments” is hard to express, so data has to be duplicated.</p>
     </div>
-    <div class="tab" data-label="Tarmoq">
+    <div class="tab" data-label="Network">
       <p><b>Network model</b> is an extension of the hierarchy: an element can have <b>several</b> “parents”, that is, an arbitrary graph. It developed in the 1960s–70s on the basis of the CODASYL standard. It can express “many-to-many” relationships.</p>
       <figure class="fig"><svg viewBox="0 0 560 170" role="img" aria-label="Diagram of the network model">
         <g font-family="Inter, sans-serif" font-size="13" text-anchor="middle">
@@ -816,7 +816,7 @@ code{color:var(--accent)}
         </g></svg><figcaption><b>Figure 4.2.</b> Network model: “Flour” comes from both suppliers</figcaption></figure>
       <p><b>Advantage:</b> complex relationships without duplication. <b>Disadvantage:</b> the structure is complex, the programmer has to move manually along pointers (“paths”), and changing the structure is difficult.</p>
     </div>
-    <div class="tab" data-label="Relyatsion">
+    <div class="tab" data-label="Relational">
       <p><b>Relational model</b>: data is in the form of <b>tables</b> (relations), and tables are linked through <b>keys</b>. It was proposed in 1970 by IBM employee Edgar Codd (E. F. Codd). Today it is the main model of banking, trade, accounting and government systems. Its language is SQL.</p>
       <figure class="fig"><svg viewBox="0 0 600 190" role="img" aria-label="Diagram of the relational model">
         <g font-family="Roboto Mono, monospace" font-size="12">
@@ -835,7 +835,7 @@ code{color:var(--accent)}
         </g></svg><figcaption><b>Figure 4.3.</b> Relational model: tables are linked through foreign keys (🔗)</figcaption></figure>
       <p><b>Advantage:</b> simple and clear (everyone knows what a table is), a strict mathematical basis (set theory), a powerful query language, integrity control. <b>Disadvantage:</b> performance may drop with very large data, data whose structure changes quickly or data that “does not fit into a table” (videos, a social network graph).</p>
     </div>
-    <div class="tab" data-label="Obyektga yo‘naltirilgan">
+    <div class="tab" data-label="Object-oriented">
       <p><b>Object-oriented model</b>: data is stored as <b>objects</b>, as in programming: an object’s properties (attributes) and behaviour (methods), inheritance. Convenient for data with a complex structure (engineering designs, multimedia). In practice many systems use an <b>object-relational</b> approach (for example, PostgreSQL adds object features to a relational database).</p>
     </div>
     <div class="tab" data-label="NoSQL">

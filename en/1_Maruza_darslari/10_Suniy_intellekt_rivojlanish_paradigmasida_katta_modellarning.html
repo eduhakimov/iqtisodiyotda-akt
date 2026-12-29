@@ -856,27 +856,27 @@ code{color:var(--accent)}
   <p class="lead-p">Size alone was not enough. There are a number of technological achievements that made today’s large models useful. We look at each using an economic task — from the life of the hypothetical “Vodiy Savdo” LLC and the “Fintex Andijon” startup.</p>
 
   <div class="tabs">
-    <div class="tab" data-label="1. Kontekstda o‘rganish">
+    <div class="tab" data-label="1. In-context learning">
       <p><b>What:</b> teaching a model a new format through a few examples in the prompt, without retraining. A request without examples is <b>zero-shot</b>; with a few examples it is <b>few-shot</b>.</p>
       <p><b>Example:</b> an accountant wants to sort expense records into categories. She adds 3 examples to the prompt: “Fuel — 450 000 soum → Transport”, “Rent — 6 000 000 → Premises costs”… The model sorts the remaining 200 records the same way.</p>
     </div>
-    <div class="tab" data-label="2. Ko‘rsatmaga moslash">
+    <div class="tab" data-label="2. Instruction tuning">
       <p><b>What:</b> further training a pre-trained model on “question – correct answer” pairs (instruction tuning) and reinforcing it with human ratings (RLHF — Reinforcement Learning from Human Feedback).</p>
       <p><b>Result:</b> the model no longer just continues text but <b>carries out the task</b>, refuses dangerous requests and gives polite, structured answers. Bank chatbots are built on exactly such models.</p>
     </div>
-    <div class="tab" data-label="3. Multimodallik">
+    <div class="tab" data-label="3. Multimodality">
       <p><b>What:</b> one model can work with images, table screenshots, PDFs and sound as well as text.</p>
       <p><b>Example:</b> a shop manager uploads a photo of a till receipt — the model extracts the amounts and turns them into a table. An agronomist sends a photo of a field and asks about the state of the plants (the final conclusion is for the specialist).</p>
     </div>
-    <div class="tab" data-label="4. Uzun kontekst va RAG">
+    <div class="tab" data-label="4. Long context and RAG">
       <p><b>What:</b> a model can take very long text (hundreds of pages) in one request. <b>RAG</b>, in turn, searches the company’s document base for relevant passages before answering and gives them to the model.</p>
       <p><b>Example:</b> the “Fintex Andijon” customer support service connects its internal tariff and rules document through RAG. As a result, the chatbot does not “make things up” but answers on the basis of the official document and shows a link to the source.</p>
     </div>
-    <div class="tab" data-label="5. Vositalar va agentlar">
+    <div class="tab" data-label="5. Tools and agents">
       <p><b>What:</b> a model can call external tools: a calculator, spreadsheet, search, a company system (API). Systems that plan and carry out multi-step tasks are called <b>AI agents</b>.</p>
       <p><b>Example:</b> an agent receives the task “prepare the monthly sales report”: it requests data from the database → calculates → draws a chart → writes a summary. Important decisions (payments, contracts) must still go through human approval.</p>
     </div>
-    <div class="tab" data-label="6. Samaradorlik va ochiq modellar">
+    <div class="tab" data-label="6. Efficiency and open models">
       <p><b>What:</b> quantisation (storing numbers more compactly), distillation (transferring knowledge from a large model to a small “student” model), open-weight models.</p>
       <p><b>Significance:</b> a bank or government body can run a model on its own server without sending confidential information to an external one. This matters for data security.</p>
     </div>

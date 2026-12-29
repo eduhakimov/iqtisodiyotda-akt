@@ -788,7 +788,7 @@ code{color:var(--accent)}
   <p><b>数据模型</b>是一套规则，规定数据以什么结构存储、数据之间的联系如何表达。历史上出现过多种模型，每一种都适应了当时的技术条件和业务需求。</p>
 
   <div class="tabs">
-    <div class="tab" data-label="Ierarxik">
+    <div class="tab" data-label="层次型">
       <p><b>层次模型</b>：数据呈<b>树状</b>：每个元素只有<b>一个</b>“父节点”。它出现于 20 世纪 60 年代（例如 IBM 的 IMS 系统），很适合组织结构、文件夹和会计科目表。</p>
       <figure class="fig"><svg viewBox="0 0 560 190" role="img" aria-label="层次模型示意图">
         <g font-family="Inter, sans-serif" font-size="13" text-anchor="middle">
@@ -803,7 +803,7 @@ code{color:var(--accent)}
         </g></svg><figcaption><b>图 4.1</b> 层次模型：每个节点只有一个父节点</figcaption></figure>
       <p><b>优点：</b>“自上而下”查找非常快。<b>缺点：</b>难以表达“一名员工在两个部门工作”这类情况，只能重复存储数据。</p>
     </div>
-    <div class="tab" data-label="Tarmoq">
+    <div class="tab" data-label="网状型">
       <p><b>网状模型</b>是层次模型的扩展：一个元素可以有<b>多个</b>“父节点”，即任意的图结构。它在 20 世纪 60–70 年代以 CODASYL 标准为基础发展起来，能够表达“多对多”联系。</p>
       <figure class="fig"><svg viewBox="0 0 560 170" role="img" aria-label="网状模型示意图">
         <g font-family="Inter, sans-serif" font-size="13" text-anchor="middle">
@@ -816,7 +816,7 @@ code{color:var(--accent)}
         </g></svg><figcaption><b>图 4.2</b> 网状模型：“面粉”来自两个供应商</figcaption></figure>
       <p><b>优点：</b>复杂联系无需重复存储。<b>缺点：</b>结构复杂，程序员要手动沿指针（“路径”）移动；结构难以修改。</p>
     </div>
-    <div class="tab" data-label="Relyatsion">
+    <div class="tab" data-label="关系型">
       <p><b>关系模型</b>：数据以<b>表</b>（关系，relations）的形式组织，表与表通过<b>键</b>关联。它由 IBM 员工 Edgar Codd（E. F. Codd）于 1970 年提出，如今是银行、商贸、会计和政府系统的主要模型。其语言是 SQL。</p>
       <figure class="fig"><svg viewBox="0 0 600 190" role="img" aria-label="关系模型示意图">
         <g font-family="Roboto Mono, monospace" font-size="12">
@@ -835,7 +835,7 @@ code{color:var(--accent)}
         </g></svg><figcaption><b>图 4.3</b> 关系模型：各表通过外键（🔗）关联</figcaption></figure>
       <p><b>优点：</b>简单易懂（人人都熟悉表格）、有严格的数学基础（集合论）、查询语言强大、能控制完整性。<b>缺点：</b>对于超大规模、结构变化频繁或“装不进表格”的数据（视频、社交网络图），性能可能下降。</p>
     </div>
-    <div class="tab" data-label="Obyektga yo‘naltirilgan">
+    <div class="tab" data-label="面向对象">
       <p><b>面向对象模型</b>：像编程中那样，数据以<b>对象</b>的形式存储：对象有属性和行为（方法），支持继承。适合结构复杂的数据（工程设计、多媒体）。实践中许多系统采用<b>对象-关系</b>方式（例如 PostgreSQL 为关系数据库增加了面向对象的功能）。</p>
     </div>
     <div class="tab" data-label="NoSQL">

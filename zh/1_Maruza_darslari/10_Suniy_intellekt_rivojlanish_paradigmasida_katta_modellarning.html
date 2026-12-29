@@ -856,27 +856,27 @@ code{color:var(--accent)}
   <p class="lead-p">仅靠“大”是不够的。有一系列技术成果使今天的大模型变得有用。我们以经济任务为例逐一讲解——取材于假设的“Vodiy Savdo”有限责任公司和初创公司“Fintex Andijon”。</p>
 
   <div class="tabs">
-    <div class="tab" data-label="1. Kontekstda o‘rganish">
+    <div class="tab" data-label="1. 上下文学习">
       <p><b>是什么：</b>不重新训练模型，只靠提示词中的几个示例让它学会新格式。不带示例的请求称为<b>零样本（zero-shot）</b>，带几个示例的称为<b>少样本（few-shot）</b>。</p>
       <p><b>示例：</b>会计想把开支记录分类。她在提示词中加入 3 个示例：“燃油——450 000 苏姆 → 交通”、“租金——6 000 000 → 场地费用”……模型就按这种方式给其余 200 条记录分类。</p>
     </div>
-    <div class="tab" data-label="2. Ko‘rsatmaga moslash">
+    <div class="tab" data-label="2. 指令微调">
       <p><b>是什么：</b>用“问题—正确答案”对继续训练预训练模型（instruction tuning），并根据人类评价进行强化（RLHF——Reinforcement Learning from Human Feedback）。</p>
       <p><b>结果：</b>模型不再只是续写文本，而是<b>执行任务</b>，拒绝危险请求，回答礼貌而有条理。银行聊天机器人正是建立在这类模型上的。</p>
     </div>
-    <div class="tab" data-label="3. Multimodallik">
+    <div class="tab" data-label="3. 多模态">
       <p><b>是什么：</b>一个模型除了文本，还能处理图片、表格截图、PDF 和声音。</p>
       <p><b>示例：</b>商店经理上传一张收银小票照片——模型提取金额并整理成表格。农艺师发来一张田地照片询问作物状况（最终结论由专家作出）。</p>
     </div>
-    <div class="tab" data-label="4. Uzun kontekst va RAG">
+    <div class="tab" data-label="4. 长上下文与 RAG">
       <p><b>是什么：</b>模型能在一次请求中接收很长的文本（数百页）。而 <b>RAG</b> 会在回答前从公司文档库中检索相关片段并交给模型。</p>
       <p><b>示例：</b>“Fintex Andijon”的客服部门通过 RAG 接入内部资费和规则文件。结果聊天机器人不再“胡编”，而是依据官方文件作答，并给出来源链接。</p>
     </div>
-    <div class="tab" data-label="5. Vositalar va agentlar">
+    <div class="tab" data-label="5. 工具与智能体">
       <p><b>是什么：</b>模型能调用外部工具：计算器、电子表格、搜索、公司系统（API）。能规划并完成多步任务的系统称为<b>人工智能智能体</b>。</p>
       <p><b>示例：</b>智能体接到任务“编写月度销售报告”：从数据库查询数据 → 计算 → 绘制图表 → 撰写结论。重要决定（付款、合同）仍须经人工确认。</p>
     </div>
-    <div class="tab" data-label="6. Samaradorlik va ochiq modellar">
+    <div class="tab" data-label="6. 效率与开放模型">
       <p><b>是什么：</b>量化（用更紧凑的方式存储数值）、蒸馏（把知识从大模型传给小型“学生”模型）、开放权重模型。</p>
       <p><b>意义：</b>银行或政府机构可以在自己的服务器上运行模型，无须把机密信息发送到外部服务器。这对数据安全很重要。</p>
     </div>
