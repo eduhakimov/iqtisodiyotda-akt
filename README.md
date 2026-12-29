@@ -2,7 +2,7 @@
 
 Iqtisodiyotda axborot kommunikatsion texnologiyalar va tizimlar – interaktiv darslik
 
-**Ochish:** https://eduhakimov.github.io/iqtisodiyotda-akt/
+**Ochish:** https://eduhakimov.uz/iqtisodiyotda-akt/
 
 O'rnatish talab qilinmaydi: brauzerda ishlaydi.
 

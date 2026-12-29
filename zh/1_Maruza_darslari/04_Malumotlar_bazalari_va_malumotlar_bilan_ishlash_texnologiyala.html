@@ -6,7 +6,7 @@
 <title>讲座 4. 数据库与数据处理技术 — 经济学中的信息通信技术与系统</title>
 <meta name="description" content="你在 Uzum 上的订单、银行卡余额、图书馆里的书、税务局里的申报表——这些都存放在某个数据库里。本课中，你将通过商业案例和模拟器了解为什么 Excel 表格总有一天会“崩掉”、数据按哪些模型组织，以及数据库管理系统（DBMS）究竟做哪些工作。">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/iqtisodiyotda-akt/zh/1_Maruza_darslari/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html">
+<link rel="canonical" href="https://eduhakimov.uz/iqtisodiyotda-akt/zh/1_Maruza_darslari/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html">
 <meta name="theme-color" content="#F4F7F5">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('ia26:theme')||'light')}catch(e){}</script>
@@ -618,7 +618,7 @@ code{color:var(--accent)}
 .hook,.hook .q{overflow-wrap:anywhere}.sec .card [class$="-fn"]{overflow-wrap:anywhere}
 
 </style>
-<link rel="alternate" hreflang="uz" href="https://eduhakimov.github.io/iqtisodiyotda-akt/1_Maruza_darslari/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.github.io/iqtisodiyotda-akt/en/1_Maruza_darslari/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.github.io/iqtisodiyotda-akt/ru/1_Maruza_darslari/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.github.io/iqtisodiyotda-akt/zh/1_Maruza_darslari/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.github.io/iqtisodiyotda-akt/1_Maruza_darslari/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html">
+<link rel="alternate" hreflang="uz" href="https://eduhakimov.uz/iqtisodiyotda-akt/1_Maruza_darslari/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"><link rel="alternate" hreflang="en" href="https://eduhakimov.uz/iqtisodiyotda-akt/en/1_Maruza_darslari/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"><link rel="alternate" hreflang="ru" href="https://eduhakimov.uz/iqtisodiyotda-akt/ru/1_Maruza_darslari/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"><link rel="alternate" hreflang="zh" href="https://eduhakimov.uz/iqtisodiyotda-akt/zh/1_Maruza_darslari/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"><link rel="alternate" hreflang="x-default" href="https://eduhakimov.uz/iqtisodiyotda-akt/1_Maruza_darslari/04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html">
 </head>
 <body data-prog="iakt">
 <script type="application/json" id="lesson-meta">{"id": "M04", "kind": "maruza", "num": 4, "prog": "iakt", "title": "数据库与数据处理技术", "lead": "你在 Uzum 上的订单、银行卡余额、图书馆里的书、税务局里的申报表——这些都存放在某个<b>数据库</b>里。本课中，你将通过商业案例和模拟器了解为什么 Excel 表格总有一天会“崩掉”、数据按哪些模型组织，以及数据库管理系统（DBMS）究竟做哪些工作。", "duration": "2课时（80分钟）", "goals": ["用经济实例解释数据库、DBMS、表、记录、字段和键的概念", "指出普通文件/表格与数据库的区别以及数据异常现象", "比较层次、网状、关系和 NoSQL 模型，并按业务需求选择合适的模型", "区分数据库设计的阶段（概念、逻辑、物理）和联系类型（1:1、1:N、M:N）", "解释 DBMS 的主要职能（DDL、DML、查询、完整性、安全、事务、备份）和 ACID 特性", "在浏览器中的 SQLite 里执行自己的第一批 SQL 查询"], "plan": ["数据库及其构建模型", "数据库管理系统的主要功能与特性"], "file": "04_Malumotlar_bazalari_va_malumotlar_bilan_ishlash_texnologiyala.html"}</script>
@@ -1213,7 +1213,7 @@ INSERT INTO Xodimlar VALUES (4, 'Sardor', 'Sotuvchi', -5000);
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ 清除成绩</button></div>
 </section>
 <nav class="pager"><a class="prev" href="03_Tarmoqli_texnologiyalari_va_Internet_xizmatlari.html"><small>← 上一课</small><b>讲座 3. 网络技术与互联网服务</b></a><a class="next" href="05_Bulutli_texnologiyalar_va_ular_bilan_ishlash.html"><small>下一课 →</small><b>讲座 5. 云技术及其使用</b></a></nav>
-<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《经济学中的信息通信技术与系统》课程大纲（IAKTT105） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.github.io/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.github.io</a></footer>
+<footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · 依据《经济学中的信息通信技术与系统》课程大纲（IAKTT105） · 安集延国立大学 · <a href="../index.html">课程主页</a> · <a href="https://eduhakimov.uz/?lang=zh" rel="author">:ik-uy: 首页 · eduhakimov.uz</a></footer>
 </main>
 </div>
 <button class="icon-btn to-top" type="button" aria-label="返回顶部">↑</button>
